@@ -7996,6 +7996,473 @@ def engelsk_hreflang(norsk_sti, engelsk_sti):
             f'\n  <link rel="alternate" hreflang="x-default" href="https://exday.no{norsk_sti}"/>')
 
 
+# Felles for den norske og den engelske aksjesiden (engelsk.py), så de to ser
+# like ut. Flyttet ut av _aksje_side_html() 2026-11-28; vanlige parenteser,
+# siden de settes inn som verdier og ikke er del av en f-streng.
+AKSJE_SIDE_CSS = r"""
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+    /* Lenker og knapper i green-700: roligere enn green-600, og grønt er
+       ellers forbeholdt retning (kursgrafen) og aksenter (STYLE.md). */
+    a { color: #275f45; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { margin-bottom: 0.25rem; }
+    .sub { font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .ingress { font-size: 1rem; line-height: 1.6; margin: -0.75rem 0 1.25rem; color: #374151; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem;
+              border-radius: 9999px; margin-bottom: 1.25rem; }
+    /* Kurshodet: kurs, 52-ukers spenn og tre nøkkeltall, nøytrale farger. */
+    .kurshode { margin: 0 0 1.25rem; }
+    .kh-pris, .kh-spenn-tall, .kh-tall dd, .korttall dd { font-variant-numeric: tabular-nums; }
+    .kh-topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }
+    .kh-pris { font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #111827; }
+    .kh-valuta { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #6b7280; margin-left: 0.35rem; }
+    .kh-meta { font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; }
+    .kh-endring { font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 0.4rem; white-space: nowrap; }
+    .kh-opp { color: #2f7352; } .kh-ned { color: #a8433b; } .kh-flat { color: #4b5563; }
+    .kh-spenn { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: #6b7280; flex: 0 1 300px; min-width: 240px; }
+    .kh-spenn-tekst { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .kh-spenn-linje { position: relative; flex: 1; height: 4px; min-width: 70px; border-radius: 2px; background: #e5e7eb; }
+    .kh-spenn-punkt { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #111827; box-shadow: 0 0 0 2px #f9fafb; }
+    .kh-tall { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; }
+    .kh-tall > div { padding: 0.75rem 1rem; min-width: 0; }
+    .kh-tall > div + div { border-left: 1px solid #e5e7eb; }
+    .kh-tall dt { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    .kh-tall dd { font-size: 1.15rem; font-weight: 600; color: #111827; margin-top: 0.15rem; white-space: nowrap; }
+    .kh-note { display: block; font-size: 0.72rem; color: #6b7280; margin-top: 0.1rem; }
+    .kh-ukjent { font-weight: 500; color: #6b7280; }
+    .kcard-note { font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+    .kh-note .kcard-note { opacity: 1; }
+    @media (max-width: 480px) {
+      .kh-pris { font-size: 1.9rem; }
+      .kh-tall > div { padding: 0.6rem 0.65rem; }
+      .kh-tall dd { font-size: 0.98rem; }
+    }
+    /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
+    .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
+    .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
+    .korttall dt { color: #6b7280; }
+    .korttall dd { font-weight: 600; color: #111827; text-align: right; white-space: nowrap; }
+    @media (max-width: 560px) { .korttall { grid-template-columns: 1fr; } }
+    .hist-paagaar { font-size: 0.7rem; font-weight: 500; color: #6b7280; white-space: nowrap; }
+    .dark .hist-paagaar { color: #9ca3af; }
+    .desc { border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 1px solid; }
+    .desc h2 { margin-bottom: 0.5rem; }
+    .desc p + p { margin-top: 0.75rem; }
+    .desc-fakta { font-size: 0.92em; opacity: 0.85; }
+    .analyse { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
+    .analyse h2 { margin-bottom: 0.4rem; }
+    .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
+    .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
+    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
+    .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
+    .cta a:hover { background: #214d39; }
+    .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
+    .kurs-varsel { font-size: 0.8rem; line-height: 1.5; color: #805a22; margin: 0.25rem 0 1rem; }
+    .dark .kurs-varsel { color: #cfa65a; }
+    .mini-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; font-size: 0.85rem; }
+    .utbytte-sep { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 1.25rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9ca3af; }
+    .utbytte-sep::before, .utbytte-sep::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+    .dark .utbytte-sep { color: #6b7280; }
+    .dark .utbytte-sep::before, .dark .utbytte-sep::after { background: #1f2937; }
+    .mini-nav a { color: #275f45; display: inline-flex; align-items: center; min-height: 44px; }
+    .til-toppen { position: fixed; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); right: calc(1.25rem + env(safe-area-inset-right, 0px)); z-index: 40; background: #275f45; color: #fff; border: none; border-radius: 9999px; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.18); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .til-toppen.synlig { opacity: 1; pointer-events: auto; }
+    .til-toppen:hover { background: #214d39; }
+    .profil-seksjon { margin: 1.5rem 0; }
+    .profil-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .profil-badge { font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; }
+    /* Profilmerkene har én nøytral stil. Fem farger uten fast betydning
+       konkurrerte med tallene (STYLE.md). */
+    .profil-badge { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+    .profil-tekst { font-size: 0.9rem; line-height: 1.65; }
+    .historikk-prosa { margin: 1.5rem 0; }
+    .historikk-prosa p { font-size: 0.9rem; line-height: 1.7; }
+    .vurdering-seksjon { margin: 1.5rem 0; padding: 1.1rem 1.25rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }
+    .vurdering-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .vurdering-tekst { font-size: 0.9rem; line-height: 1.75; color: #374151; margin: 0; }
+    .dark .vurdering-seksjon { background: #0f172a; border-color: #1e293b; }
+    .dark .vurdering-tekst { color: #cbd5e1; }
+    /* Betingede seksjoner — vises bare på sider der de har noe å si. */
+    .rekke-seksjon, .nedtur-seksjon, .utbetalingsaar-seksjon, .delaar-seksjon, .betalt-seksjon, .rapport-seksjon { margin: 1.5rem 0; padding: 1.1rem 1.25rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }
+    .rekke-seksjon h2, .nedtur-seksjon h2, .utbetalingsaar-seksjon h2, .delaar-seksjon h2, .betalt-seksjon h2, .rapport-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .rekke-seksjon p, .nedtur-seksjon p, .utbetalingsaar-seksjon p, .delaar-seksjon p, .betalt-seksjon p, .rapport-seksjon p { font-size: 0.9rem; line-height: 1.75; color: #374151; margin: 0 0 0.6rem; }
+    .rekke-seksjon p:last-child, .nedtur-seksjon p:last-child, .utbetalingsaar-seksjon p:last-child, .delaar-seksjon p:last-child { margin-bottom: 0; }
+    .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
+    .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
+    .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
+    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
+    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
+    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
+    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
+    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
+    @media (max-width: 30rem) {
+      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
+      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
+      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
+      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
+      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
+      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
+      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
+    .rekke-seksjon { border-left: 3px solid #3f8a63; }
+    .nedtur-seksjon { border-left: 3px solid #b98a3a; }
+    .delaar-seksjon { border-left: 3px solid #b98a3a; }
+    /* Den mørke regelen over setter border-color på alle sider og tok med seg
+       den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
+    .dark .delaar-seksjon { border-left-color: #b98a3a; }
+    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
+    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
+    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
+    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
+    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
+    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
+    .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
+    .betalt-seksjon .nowrap { white-space: nowrap; }
+    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
+    .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
+    .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
+    .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
+    .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
+    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
+    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #9ca3af; background: #f1f5f9; border-radius: 0.25rem; }
+    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
+    .dark .mnd-celle { background: #1e293b; color: #64748b; }
+    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
+    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
+    .driver-seksjon { margin: 1.5rem 0; }
+    .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
+    .dark .driver-tekst { color: #9ca3af; }
+    .passer-seksjon { margin: 1.5rem 0; }
+    .passer-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .passer-liste { list-style: none; padding: 0; margin: 0; }
+    .passer-liste li { font-size: 0.875rem; padding: 0.45rem 0.75rem; border-left: 3px solid #9cc2ad; margin-bottom: 0.4rem; line-height: 1.5; color: #374151; }
+    .dark .passer-liste li { color: #d1d5db; border-left-color: #214d39; }
+    .risiko-seksjon { margin: 1.5rem 0; }
+    .risiko-liste { list-style: none; padding: 0; margin: 0; }
+    .risiko-liste li { font-size: 0.875rem; padding: 0.5rem 0.75rem; border-left: 3px solid #dca19b; margin-bottom: 0.5rem; line-height: 1.5; }
+    .kontoer-seksjon { margin: 1.5rem 0; }
+    .kontoer-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .konto-rad { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.85rem 1rem; border: 1px solid #e3eee8; border-radius: 0.65rem; margin-bottom: 0.5rem; background: #f3f7f5; }
+    .konto-rad.konto-ikke { border-color: #dca19b; background: #fbf4f3; }
+    .konto-rad strong { font-size: 0.875rem; }
+    .konto-rad p { font-size: 0.8rem; color: #4b5563; margin: 0.2rem 0 0; line-height: 1.5; }
+    .konto-ok { font-size: 1rem; color: #2f7352; flex-shrink: 0; margin-top: 0.1rem; }
+    .konto-nei { font-size: 1rem; color: #a8433b; flex-shrink: 0; margin-top: 0.1rem; }
+    .dark .konto-rad { background: #0f251b; border-color: #214d39; }
+    .dark .konto-rad p { color: #9ca3af; }
+    .dark .konto-rad.konto-ikke { background: #2d0a0a; border-color: #602a26; }
+    .konto-rad.konto-uavklart { border-color: #ead9b0; background: #fbf8f0; }
+    .konto-usikker { font-size: 1rem; font-weight: 700; color: #805a22; flex-shrink: 0; margin-top: 0.1rem; }
+    .dark .konto-rad.konto-uavklart { background: #2a1f05; border-color: #573d1b; }
+    .dark .konto-usikker { color: #cfa65a; }
+    .investor-profil-seksjon { margin: 1rem 0; }
+    .investor-badges-rad { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+    .investor-forklaring { border-radius: 0.6rem; padding: 0.75rem 1rem; margin-bottom: 0.6rem; border: 1px solid; }
+    /* Boksen er nøytral; merket inni beholder fargen, for der betyr den noe. */
+    .risiko-lav, .risiko-moderat, .risiko-hoy { background: #fff; border-color: #e5e7eb; }
+    .dark .risiko-lav, .dark .risiko-moderat, .dark .risiko-hoy { background: #111827; border-color: #1f2937; }
+    .investor-forklaring-tittel { margin-bottom: 0.5rem; }
+    .investor-forklaring-liste { list-style: none; padding: 0; margin: 0; }
+    .investor-forklaring-liste li { font-size: 0.8rem; line-height: 1.55; padding: 0.2rem 0; color: #374151; }
+    .investor-forklaring-liste li::before { content: "· "; color: #9ca3af; }
+    .dark .investor-forklaring-liste li { color: #d1d5db; }
+    .investor-mal-seksjon { border: 1px solid #e5e7eb; border-radius: 0.6rem; padding: 0.75rem 1rem; }
+    .dark .investor-mal-seksjon { border-color: #374151; }
+    .investor-mal-header { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem; }
+    .investor-mal-rad { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid #f3f4f6; }
+    .investor-mal-rad:last-child { border-bottom: none; }
+    .dark .investor-mal-rad { border-color: #1f2937; }
+    .investor-mal-tekst { font-size: 0.8rem; color: #4b5563; line-height: 1.45; margin-top: 0.15rem; }
+    .dark .investor-mal-tekst { color: #9ca3af; }
+    .investor-badge { display: inline-flex; align-items: center; padding: 0.2rem 0.7rem; border-radius: 9999px; font-size: 0.73rem; font-weight: 600; border: 1px solid; }
+    .investor-risiko-lav { background: #e3eee8; color: #275f45; border-color: #9cc2ad; }
+    .investor-risiko-moderat { background: #f5edd8; color: #69491e; border-color: #dcc183; }
+    .investor-risiko-hoy { background: #f6e4e2; color: #74302b; border-color: #dca19b; }
+    .investor-mal { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+    .dark .investor-risiko-lav { background: #0f251b; color: #9cc2ad; border-color: #214d39; }
+    .dark .investor-risiko-moderat { background: #30210f; color: #dcc183; border-color: #69491e; }
+    .dark .investor-risiko-hoy { background: #2d0a0a; color: #dca19b; border-color: #602a26; }
+    .dark .investor-mal { background: #1f2937; color: #d1d5db; border-color: #374151; }
+    .relaterte { margin: 1.5rem 0; }
+    .relaterte h2 { margin-bottom: 0.75rem; }
+    .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; }
+    .rel-kort { border-radius: 0.75rem; padding: 0.75rem 1rem; border: 1px solid; display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; transition: border-color 0.15s; }
+    .rel-kort:hover { border-color: #2f7352; text-decoration: none; }
+    .rel-ticker { font-weight: 700; font-size: 1rem; color: #111827; }
+    .rel-navn { font-size: 0.75rem; }
+    .rel-yield { font-size: 0.8rem; font-weight: 600; color: #374151; font-variant-numeric: tabular-nums; }
+
+    /* Light mode */
+    body { background: #f9fafb; color: #111827; }
+    .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
+    .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
+    h2 { color: #374151; }
+    table { background: #fff; border-color: #e5e7eb; }
+    th { background: #f3f4f6; color: #6b7280; }
+    td { border-color: #f3f4f6; }
+    tr:hover td { background: #f9fafb; }
+    .cta { background: #fff; border-color: #e5e7eb; }
+    .cta p { color: #374151; }
+    .updated { color: #6b7280; }
+    .sub { color: #6b7280; }
+    .faq { margin: 2rem 0; }
+    .faq h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: #374151; }
+    .faq-item { border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; margin-bottom: 0.5rem; }
+    .faq-item details summary { padding: 0.9rem 1.25rem; cursor: pointer; font-weight: 500; font-size: 0.875rem; color: #111827; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    .faq-item details summary::-webkit-details-marker { display: none; }
+    .faq-item details summary::after { content: '+'; font-size: 1.1rem; flex-shrink: 0; margin-left: 0.5rem; color: #9ca3af; }
+    .faq-item details[open] summary::after { content: '−'; }
+    .faq-item details summary:hover { background: #f9fafb; }
+    .faq-item details[open] summary { background: #f9fafb; color: #111827; }
+    .faq-svar { padding: 0.75rem 1.25rem 1rem; font-size: 0.85rem; color: #4b5563; line-height: 1.65; border-top: 1px solid #f3f4f6; }
+    .rel-kort { background: #fff; border-color: #e5e7eb; }
+    .rel-navn { color: #6b7280; }
+    .badge { background: #e3eee8; color: #275f45; }
+    .kurs-lenker { margin: 1.5rem 0; }
+    .kurs-lenker h2 { margin-bottom: 0.75rem; }
+    .kp-btn { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.55rem; min-width: 44px; min-height: 44px; border: 9px solid transparent; border-left-width: 0; border-right-width: 0; border-radius: 6px / 15px; background-clip: padding-box; cursor: pointer; background-color: transparent; color: #6b7280; transition: background 0.12s, color 0.12s; }
+    .kp-btn:hover, .kp-aktiv { background-color: #f3f4f6; color: #111827; font-weight: 600; }
+    .dark .kp-btn { color: #9ca3af; }
+    .dark .kp-btn:hover, .dark .kp-aktiv { background-color: #1f2937; color: #f3f4f6; }
+
+    /* Dark mode */
+    .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
+    .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
+    .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
+    .dark .kh-tall { background: #111827; border-color: #1f2937; }
+    .dark .kh-tall > div + div, .dark .korttall > div { border-color: #1f2937; }
+    .dark .kh-spenn-linje { background: #374151; }
+    .dark .kh-spenn-punkt { background: #f3f4f6; box-shadow: 0 0 0 2px #030712; }
+    .dark .kh-ukjent { color: #9ca3af; }
+    .dark .rel-ticker { color: #f3f4f6; }
+    .dark .rel-yield { color: #d1d5db; }
+    .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .dark h2 { color: #d1d5db; }
+    .dark table { background: #111827; border-color: #1f2937; }
+    .dark th { background: #1f2937; color: #9ca3af; }
+    .dark td { border-color: #1f2937; }
+    .dark tr:hover td { background: #1f2937; }
+    .dark .cta { background: #111827; border-color: #1f2937; }
+    .dark .cta p { color: #d1d5db; }
+    .dark .updated { color: #9ca3af; }
+    .dark .sub { color: #9ca3af; }
+    .dark .ingress { color: #d1d5db; }
+    .dark .badge { background: #1b3f2f; color: #9cc2ad; }
+    .dark a { color: #6fa98a; }
+    .dark .cta a { background: #275f45; color: #fff !important; }
+    .dark .ytick { stroke: #1f2937; }
+    .dark .hbar { fill: #3f8a63; }
+    .dark .profil-badge { background: #1f2937; color: #d1d5db; border-color: #374151; }
+    .dark .profil-tekst { color: #9ca3af; }
+    .dark .historikk-prosa p { color: #9ca3af; }
+    .dark .risiko-liste li { border-left-color: #602a26; color: #9ca3af; }
+    .dark .rel-kort { background: #111827; border-color: #1f2937; }
+    .dark .rel-navn { color: #9ca3af; }
+    .dark .faq h2 { color: #d1d5db; }
+    .dark .faq-item { border-color: #374151; }
+    .dark .faq-item details summary { color: #e5e7eb; }
+    .dark .faq-item details summary:hover { background: #1f2937; }
+    .dark .faq-item details[open] summary { background: #1f2937; color: #f3f4f6; }
+    .dark .faq-svar { color: #9ca3af; border-top-color: #1f2937; }
+"""
+AKSJE_SIDE_CSS = AKSJE_SIDE_CSS.strip("\n")
+
+AKSJE_SIDE_SKRIPT = r"""<script>
+  (function() {
+    // Mørk/lys modus
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon');
+    var moon = btn.querySelector('.moon-icon');
+    function syncIcons() {
+      var dark = root.classList.contains('dark');
+      sun.style.display = dark ? 'none' : '';
+      moon.style.display = dark ? '' : 'none';
+    }
+    syncIcons();
+    btn.addEventListener('click', function() {
+      var isDark = root.classList.toggle('dark');
+      localStorage.setItem('tema', isDark ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    // Tab-navigasjon: smooth scroll med offset for sticky header
+    var seksjoner = ['oversikt','utbytte','nokkeltall','faq']
+      .map(function(id) { return document.getElementById(id); })
+      .filter(Boolean);
+    var tabLinker = document.querySelectorAll('.ak-tab');
+    var OFFSET = 100; // ak-header + ak-tabnav høyde
+
+    tabLinker.forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        var maal = document.querySelector(a.getAttribute('href'));
+        if (!maal) return;
+        var topp = maal.getBoundingClientRect().top + window.scrollY - OFFSET;
+        window.scrollTo({ top: topp, behavior: 'smooth' });
+        // Oppdater URL uten hopp
+        history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+
+    // Scroll-spy: marker aktiv fane basert på synlig seksjon
+    var headerH = OFFSET;
+    function oppdaterTab() {
+      var aktiv = seksjoner[0] ? seksjoner[0].id : 'oversikt';
+      for (var i = 0; i < seksjoner.length; i++) {
+        if (seksjoner[i].getBoundingClientRect().top < headerH + 40) {
+          aktiv = seksjoner[i].id;
+        }
+      }
+      tabLinker.forEach(function(a) {
+        a.classList.toggle('aktiv', a.getAttribute('href') === '#' + aktiv);
+      });
+    }
+    window.addEventListener('scroll', oppdaterTab, {passive: true});
+    oppdaterTab();
+
+    // Til toppen-knapp
+    var tilToppenBtn = document.getElementById('til-toppen');
+    window.addEventListener('scroll', function() {
+      tilToppenBtn.classList.toggle('synlig', window.scrollY > 300);
+    }, {passive: true});
+    tilToppenBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>"""
+
+# Tekstene i kursgrafen per språk. Resten av grafen er lik.
+KURSGRAF_TEKST = {
+    "nb": {"tittel": "Kursgraf", "1ar": "1 år", "2ar": "2 år", "3ar": "3 år", "5ar": "5 år",
+           "perioder": "{'1ar':'Siste år','ytd':'Hittil i år','2ar':'Siste 2 år','3ar':'Siste 3 år','5ar':'Siste 5 år'}",
+           "hele": "Hele perioden", "lokale": "nb-NO", "pst": "\u00a0%", "datoskille": "."},
+    "en": {"tittel": "Price chart", "1ar": "1Y", "2ar": "2Y", "3ar": "3Y", "5ar": "5Y",
+           "perioder": "{'1ar':'Last year','ytd':'Year to date','2ar':'Last 2 years','3ar':'Last 3 years','5ar':'Last 5 years'}",
+           "hele": "Whole period", "lokale": "en-GB", "pst": "%", "datoskille": "/"},
+}
+
+
+def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
+    """Kursgrafen på aksjesiden, på norsk eller engelsk. Tom uten kurshistorikk."""
+    if not kurs_hist:
+        return ""
+    T = KURSGRAF_TEKST[sprak]
+    kurs_json_str = json.dumps(kurs_hist, ensure_ascii=False)
+    return f"""
+<div class="kurs-lenker">
+  <h2>{T["tittel"]}</h2>
+  <div style="display:flex;gap:4px;margin-bottom:8px;">
+    <button class="kp-btn kp-aktiv" data-p="1ar">{T["1ar"]}</button>
+    <button class="kp-btn" data-p="ytd">YTD</button>
+    <button class="kp-btn" data-p="2ar">{T["2ar"]}</button>
+    <button class="kp-btn" data-p="3ar">{T["3ar"]}</button>
+    <button class="kp-btn" data-p="5ar">{T["5ar"]}</button>
+  </div>
+  <div id="kurs-header-{ticker}" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
+  <canvas id="kurs-canvas-{ticker}" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <script>
+  (function() {{
+    var ALLE = {kurs_json_str};
+    var VAL = '{valuta}';
+    function filtrer(p) {{
+      var now = new Date(), ar = now.getFullYear();
+      if (p === 'ytd') return ALLE.filter(function(x) {{ return x.d >= ar + '-01-01'; }});
+      var years = (p==='2ar'?2:p==='3ar'?3:p==='5ar'?5:1);
+      var d = new Date(now); d.setFullYear(d.getFullYear()-years);
+      var s = d.toISOString().slice(0,10);
+      return ALLE.filter(function(x) {{ return x.d >= s; }});
+    }}
+    // Samme funksjon som pentAkse() i assets/ui.js (TestEnGrafstil).
+    function pentAkse(min, maks, maksTikk = 6) {{
+      if (!Number.isFinite(min) || !Number.isFinite(maks)) return null;
+      if (maks <= min) {{ const d = Math.abs(min) * 0.05 || 1; min -= d; maks += d; }}
+      const span = maks - min;
+      const tier0 = Math.pow(10, Math.floor(Math.log10(span)) - 1);
+      let best = null;
+      // Prøv steg 1–2–2,5–5 over to tierpotenser og velg den tetteste aksen
+      // med 3 til maksTikk verdier, så kurven fyller mest mulig av høyden.
+      for (const t of [tier0, tier0 * 10]) {{
+        for (const f of [1, 2, 2.5, 5]) {{
+          const steg = f * t;
+          const fra = Math.floor(min / steg + 1e-9) * steg;
+          const til = Math.ceil(maks / steg - 1e-9) * steg;
+          const antall = Math.round((til - fra) / steg) + 1;
+          if (antall < 3 || antall > maksTikk) continue;
+          if (!best || til - fra < best.til - best.fra - 1e-12) best = {{ fra, til, steg, f }};
+        }}
+      }}
+      if (!best) best = {{ fra: min, til: maks, steg: span / 4, f: 1 }};
+      const desimaler = Math.max(0, -Math.floor(Math.log10(best.steg) + 1e-9) + (best.f === 2.5 ? 1 : 0));
+      const verdier = [];
+      for (let v = best.fra; v <= best.til + best.steg / 2; v += best.steg) verdier.push(+v.toFixed(desimaler));
+      return {{ fra: +best.fra.toFixed(desimaler), til: +best.til.toFixed(desimaler), steg: best.steg, verdier, desimaler }};
+    }}
+    function tegn(periode) {{
+      var data = filtrer(periode), hele = false; if (data.length<4) {{ data=ALLE; hele = true; }} if (data.length<4) return;
+      var PERIODER = {T['perioder']};
+      var pr = data.map(function(x){{return x.k;}}), da = data.map(function(x){{return x.d;}}), n=pr.length;
+      var akse=pentAkse(Math.min.apply(null,pr), Math.max.apply(null,pr));
+      var mn=akse.fra, mx=akse.til, rng=mx-mn||1;
+      var opp=pr[n-1]>=pr[0], fg=opp?'#3f8a63':'#bd534a';
+      var end=((pr[n-1]-pr[0])/pr[0]*100).toLocaleString('{T["lokale"]}',{{minimumFractionDigits:1,maximumFractionDigits:1}});
+      var hdr=document.getElementById('kurs-header-{ticker}');
+      var dkHdr=document.documentElement.classList.contains('dark');
+      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'{T["hele"]}':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+fg+'">'+(opp?'▲ +':'▼ ')+end+'{T["pst"]}</span>';
+      var cv=document.getElementById('kurs-canvas-{ticker}'); if(!cv) return;
+      var dk=document.documentElement.classList.contains('dark');
+      var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var pL=54,pR=12,pT=14,pB=30;
+      cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
+      var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
+      var sx=function(i){{return pL+i/(n-1)*(CW-pL-pR);}};
+      var sy=function(p){{return pT+(1-(p-mn)/rng)*(CH-pT-pB);}};
+      ctx.fillStyle=dk?'#111827':'#f9fafb'; ctx.fillRect(0,0,CW,CH);
+      ctx.strokeStyle=dk?'#1f2937':'#e5e7eb'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+      akse.verdier.forEach(function(v){{ctx.beginPath();ctx.moveTo(pL,sy(v));ctx.lineTo(CW-pR,sy(v));ctx.stroke();}});
+      ctx.setLineDash([]);
+      ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.font='11px Inter, system-ui, sans-serif'; ctx.textAlign='right';
+      akse.verdier.forEach(function(v){{ctx.fillText(v.toLocaleString('{T["lokale"]}',{{minimumFractionDigits:akse.desimaler,maximumFractionDigits:akse.desimaler}}),pL-4,sy(v)+4);}});
+      var grad=ctx.createLinearGradient(0,pT,0,CH-pB);
+      grad.addColorStop(0,opp?'rgba(63,138,99,0.12)':'rgba(189,83,74,0.1)'); grad.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.beginPath(); ctx.moveTo(sx(0),CH-pB);
+      pr.forEach(function(p,i){{ctx.lineTo(sx(i),sy(p));}});
+      ctx.lineTo(sx(n-1),CH-pB); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+      ctx.beginPath(); ctx.lineWidth=1.75; ctx.strokeStyle=fg; ctx.lineJoin='round';
+      pr.forEach(function(p,i){{if(i===0)ctx.moveTo(sx(i),sy(p));else ctx.lineTo(sx(i),sy(p));}});
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
+      ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
+      [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){{var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'{T["datoskille"]}'+d.slice(0,2),sx(i),CH-8);}});
+    }}
+    document.querySelectorAll('.kp-btn').forEach(function(btn){{
+      btn.addEventListener('click',function(){{
+        document.querySelectorAll('.kp-btn').forEach(function(b){{b.classList.remove('kp-aktiv');}});
+        btn.classList.add('kp-aktiv'); tegn(btn.dataset.p);
+      }});
+    }});
+    if(ALLE.length>0) tegn('1ar');
+  }})();
+  </script>
+</div>"""
+
+
 def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None):
     ticker  = a["ticker"]
     navn    = a["navn"]
@@ -8182,106 +8649,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     # Kursgraf-seksjon med Canvas og periodeknapper
     kurs_hist = a.get("kurs_historikk") or []
     kurs_json_str = json.dumps(kurs_hist, ensure_ascii=False)
-    if kurs_hist:
-        tv_chart_seksjon = f"""
-<div class="kurs-lenker">
-  <h2>Kursgraf</h2>
-  <div style="display:flex;gap:4px;margin-bottom:8px;">
-    <button class="kp-btn kp-aktiv" data-p="1ar">1 år</button>
-    <button class="kp-btn" data-p="ytd">YTD</button>
-    <button class="kp-btn" data-p="2ar">2 år</button>
-    <button class="kp-btn" data-p="3ar">3 år</button>
-    <button class="kp-btn" data-p="5ar">5 år</button>
-  </div>
-  <div id="kurs-header-{ticker}" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
-  <canvas id="kurs-canvas-{ticker}" style="display:block;border-radius:10px;width:100%;"></canvas>
-  <script>
-  (function() {{
-    var ALLE = {kurs_json_str};
-    var VAL = '{valuta}';
-    function filtrer(p) {{
-      var now = new Date(), ar = now.getFullYear();
-      if (p === 'ytd') return ALLE.filter(function(x) {{ return x.d >= ar + '-01-01'; }});
-      var years = (p==='2ar'?2:p==='3ar'?3:p==='5ar'?5:1);
-      var d = new Date(now); d.setFullYear(d.getFullYear()-years);
-      var s = d.toISOString().slice(0,10);
-      return ALLE.filter(function(x) {{ return x.d >= s; }});
-    }}
-    // Samme funksjon som pentAkse() i assets/ui.js (TestEnGrafstil).
-    function pentAkse(min, maks, maksTikk = 6) {{
-      if (!Number.isFinite(min) || !Number.isFinite(maks)) return null;
-      if (maks <= min) {{ const d = Math.abs(min) * 0.05 || 1; min -= d; maks += d; }}
-      const span = maks - min;
-      const tier0 = Math.pow(10, Math.floor(Math.log10(span)) - 1);
-      let best = null;
-      // Prøv steg 1–2–2,5–5 over to tierpotenser og velg den tetteste aksen
-      // med 3 til maksTikk verdier, så kurven fyller mest mulig av høyden.
-      for (const t of [tier0, tier0 * 10]) {{
-        for (const f of [1, 2, 2.5, 5]) {{
-          const steg = f * t;
-          const fra = Math.floor(min / steg + 1e-9) * steg;
-          const til = Math.ceil(maks / steg - 1e-9) * steg;
-          const antall = Math.round((til - fra) / steg) + 1;
-          if (antall < 3 || antall > maksTikk) continue;
-          if (!best || til - fra < best.til - best.fra - 1e-12) best = {{ fra, til, steg, f }};
-        }}
-      }}
-      if (!best) best = {{ fra: min, til: maks, steg: span / 4, f: 1 }};
-      const desimaler = Math.max(0, -Math.floor(Math.log10(best.steg) + 1e-9) + (best.f === 2.5 ? 1 : 0));
-      const verdier = [];
-      for (let v = best.fra; v <= best.til + best.steg / 2; v += best.steg) verdier.push(+v.toFixed(desimaler));
-      return {{ fra: +best.fra.toFixed(desimaler), til: +best.til.toFixed(desimaler), steg: best.steg, verdier, desimaler }};
-    }}
-    function tegn(periode) {{
-      var data = filtrer(periode), hele = false; if (data.length<4) {{ data=ALLE; hele = true; }} if (data.length<4) return;
-      var PERIODER = {{'1ar':'Siste år','ytd':'Hittil i år','2ar':'Siste 2 år','3ar':'Siste 3 år','5ar':'Siste 5 år'}};
-      var pr = data.map(function(x){{return x.k;}}), da = data.map(function(x){{return x.d;}}), n=pr.length;
-      var akse=pentAkse(Math.min.apply(null,pr), Math.max.apply(null,pr));
-      var mn=akse.fra, mx=akse.til, rng=mx-mn||1;
-      var opp=pr[n-1]>=pr[0], fg=opp?'#3f8a63':'#bd534a';
-      var end=((pr[n-1]-pr[0])/pr[0]*100).toLocaleString('nb-NO',{{minimumFractionDigits:1,maximumFractionDigits:1}});
-      var hdr=document.getElementById('kurs-header-{ticker}');
-      var dkHdr=document.documentElement.classList.contains('dark');
-      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Hele perioden':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+fg+'">'+(opp?'▲ +':'▼ ')+end+'\u00a0%</span>';
-      var cv=document.getElementById('kurs-canvas-{ticker}'); if(!cv) return;
-      var dk=document.documentElement.classList.contains('dark');
-      var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
-      var pL=54,pR=12,pT=14,pB=30;
-      cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
-      var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
-      var sx=function(i){{return pL+i/(n-1)*(CW-pL-pR);}};
-      var sy=function(p){{return pT+(1-(p-mn)/rng)*(CH-pT-pB);}};
-      ctx.fillStyle=dk?'#111827':'#f9fafb'; ctx.fillRect(0,0,CW,CH);
-      ctx.strokeStyle=dk?'#1f2937':'#e5e7eb'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
-      akse.verdier.forEach(function(v){{ctx.beginPath();ctx.moveTo(pL,sy(v));ctx.lineTo(CW-pR,sy(v));ctx.stroke();}});
-      ctx.setLineDash([]);
-      ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.font='11px Inter, system-ui, sans-serif'; ctx.textAlign='right';
-      akse.verdier.forEach(function(v){{ctx.fillText(v.toLocaleString('nb-NO',{{minimumFractionDigits:akse.desimaler,maximumFractionDigits:akse.desimaler}}),pL-4,sy(v)+4);}});
-      var grad=ctx.createLinearGradient(0,pT,0,CH-pB);
-      grad.addColorStop(0,opp?'rgba(63,138,99,0.12)':'rgba(189,83,74,0.1)'); grad.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.beginPath(); ctx.moveTo(sx(0),CH-pB);
-      pr.forEach(function(p,i){{ctx.lineTo(sx(i),sy(p));}});
-      ctx.lineTo(sx(n-1),CH-pB); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
-      ctx.beginPath(); ctx.lineWidth=1.75; ctx.strokeStyle=fg; ctx.lineJoin='round';
-      pr.forEach(function(p,i){{if(i===0)ctx.moveTo(sx(i),sy(p));else ctx.lineTo(sx(i),sy(p));}});
-      ctx.stroke();
-      ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
-      ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
-      ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
-      [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){{var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'.'+d.slice(0,2),sx(i),CH-8);}});
-    }}
-    document.querySelectorAll('.kp-btn').forEach(function(btn){{
-      btn.addEventListener('click',function(){{
-        document.querySelectorAll('.kp-btn').forEach(function(b){{b.classList.remove('kp-aktiv');}});
-        btn.classList.add('kp-aktiv'); tegn(btn.dataset.p);
-      }});
-    }});
-    if(ALLE.length>0) tegn('1ar');
-  }})();
-  </script>
-</div>"""
-    else:
-        tv_chart_seksjon = ""
+    tv_chart_seksjon = kursgraf_html(ticker, kurs_hist, valuta)
 
     # Nye innholdsseksjoner
     profil_html          = _lag_utbytte_profil(a, sektor_snitt or {})
@@ -8392,284 +8760,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     }})();
   </script>
   <style>
-    *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }}
-    /* Lenker og knapper i green-700: roligere enn green-600, og grønt er
-       ellers forbeholdt retning (kursgrafen) og aksenter (STYLE.md). */
-    a {{ color: #275f45; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }}
-    h1 {{ margin-bottom: 0.25rem; }}
-    .sub {{ font-size: 0.95rem; margin-bottom: 1.5rem; }}
-    .ingress {{ font-size: 1rem; line-height: 1.6; margin: -0.75rem 0 1.25rem; color: #374151; }}
-    .badge {{ display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem;
-              border-radius: 9999px; margin-bottom: 1.25rem; }}
-    /* Kurshodet: kurs, 52-ukers spenn og tre nøkkeltall, nøytrale farger. */
-    .kurshode {{ margin: 0 0 1.25rem; }}
-    .kh-pris, .kh-spenn-tall, .kh-tall dd, .korttall dd {{ font-variant-numeric: tabular-nums; }}
-    .kh-topp {{ display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }}
-    .kh-pris {{ font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #111827; }}
-    .kh-valuta {{ font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #6b7280; margin-left: 0.35rem; }}
-    .kh-meta {{ font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; }}
-    .kh-endring {{ font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 0.4rem; white-space: nowrap; }}
-    .kh-opp {{ color: #2f7352; }} .kh-ned {{ color: #a8433b; }} .kh-flat {{ color: #4b5563; }}
-    .kh-spenn {{ display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: #6b7280; flex: 0 1 300px; min-width: 240px; }}
-    .kh-spenn-tekst {{ font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }}
-    .kh-spenn-linje {{ position: relative; flex: 1; height: 4px; min-width: 70px; border-radius: 2px; background: #e5e7eb; }}
-    .kh-spenn-punkt {{ position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #111827; box-shadow: 0 0 0 2px #f9fafb; }}
-    .kh-tall {{ display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; }}
-    .kh-tall > div {{ padding: 0.75rem 1rem; min-width: 0; }}
-    .kh-tall > div + div {{ border-left: 1px solid #e5e7eb; }}
-    .kh-tall dt {{ font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }}
-    .kh-tall dd {{ font-size: 1.15rem; font-weight: 600; color: #111827; margin-top: 0.15rem; white-space: nowrap; }}
-    .kh-note {{ display: block; font-size: 0.72rem; color: #6b7280; margin-top: 0.1rem; }}
-    .kh-ukjent {{ font-weight: 500; color: #6b7280; }}
-    .kcard-note {{ font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; }}
-    .kh-note .kcard-note {{ opacity: 1; }}
-    @media (max-width: 480px) {{
-      .kh-pris {{ font-size: 1.9rem; }}
-      .kh-tall > div {{ padding: 0.6rem 0.65rem; }}
-      .kh-tall dd {{ font-size: 0.98rem; }}
-    }}
-    /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
-    .korttall {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }}
-    .korttall > div {{ display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }}
-    .korttall dt {{ color: #6b7280; }}
-    .korttall dd {{ font-weight: 600; color: #111827; text-align: right; white-space: nowrap; }}
-    @media (max-width: 560px) {{ .korttall {{ grid-template-columns: 1fr; }} }}
-    .hist-paagaar {{ font-size: 0.7rem; font-weight: 500; color: #6b7280; white-space: nowrap; }}
-    .dark .hist-paagaar {{ color: #9ca3af; }}
-    .desc {{ border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 1px solid; }}
-    .desc h2 {{ margin-bottom: 0.5rem; }}
-    .desc p + p {{ margin-top: 0.75rem; }}
-    .desc-fakta {{ font-size: 0.92em; opacity: 0.85; }}
-    .analyse {{ border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }}
-    .analyse h2 {{ margin-bottom: 0.4rem; }}
-    .ai-oppsummering {{ border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }}
-    .ai-oppsummering h2 {{ margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }}
-    h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }}
-    table {{ width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }}
-    th {{ padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }}
-    td {{ padding: 0.6rem 1rem; border-top: 1px solid; }}
-    .cta {{ text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }}
-    .cta a {{ display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }}
-    .cta a:hover {{ background: #214d39; }}
-    .updated {{ font-size: 0.78rem; text-align: right; margin-top: 1rem; }}
-    .kurs-varsel {{ font-size: 0.8rem; line-height: 1.5; color: #805a22; margin: 0.25rem 0 1rem; }}
-    .dark .kurs-varsel {{ color: #cfa65a; }}
-    .mini-nav {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; font-size: 0.85rem; }}
-    .utbytte-sep {{ display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 1.25rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9ca3af; }}
-    .utbytte-sep::before, .utbytte-sep::after {{ content: ''; flex: 1; height: 1px; background: #e5e7eb; }}
-    .dark .utbytte-sep {{ color: #6b7280; }}
-    .dark .utbytte-sep::before, .dark .utbytte-sep::after {{ background: #1f2937; }}
-    .mini-nav a {{ color: #275f45; display: inline-flex; align-items: center; min-height: 44px; }}
-    .til-toppen {{ position: fixed; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); right: calc(1.25rem + env(safe-area-inset-right, 0px)); z-index: 40; background: #275f45; color: #fff; border: none; border-radius: 9999px; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.18); opacity: 0; pointer-events: none; transition: opacity 0.2s; }}
-    .til-toppen.synlig {{ opacity: 1; pointer-events: auto; }}
-    .til-toppen:hover {{ background: #214d39; }}
-    .profil-seksjon {{ margin: 1.5rem 0; }}
-    .profil-badges {{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }}
-    .profil-badge {{ font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 9999px; }}
-    /* Profilmerkene har én nøytral stil. Fem farger uten fast betydning
-       konkurrerte med tallene (STYLE.md). */
-    .profil-badge {{ background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }}
-    .profil-tekst {{ font-size: 0.9rem; line-height: 1.65; }}
-    .historikk-prosa {{ margin: 1.5rem 0; }}
-    .historikk-prosa p {{ font-size: 0.9rem; line-height: 1.7; }}
-    .vurdering-seksjon {{ margin: 1.5rem 0; padding: 1.1rem 1.25rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }}
-    .vurdering-seksjon h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }}
-    .vurdering-tekst {{ font-size: 0.9rem; line-height: 1.75; color: #374151; margin: 0; }}
-    .dark .vurdering-seksjon {{ background: #0f172a; border-color: #1e293b; }}
-    .dark .vurdering-tekst {{ color: #cbd5e1; }}
-    /* Betingede seksjoner — vises bare på sider der de har noe å si. */
-    .rekke-seksjon, .nedtur-seksjon, .utbetalingsaar-seksjon, .delaar-seksjon, .betalt-seksjon, .rapport-seksjon {{ margin: 1.5rem 0; padding: 1.1rem 1.25rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid #e2e8f0; }}
-    .rekke-seksjon h2, .nedtur-seksjon h2, .utbetalingsaar-seksjon h2, .delaar-seksjon h2, .betalt-seksjon h2, .rapport-seksjon h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }}
-    .rekke-seksjon p, .nedtur-seksjon p, .utbetalingsaar-seksjon p, .delaar-seksjon p, .betalt-seksjon p, .rapport-seksjon p {{ font-size: 0.9rem; line-height: 1.75; color: #374151; margin: 0 0 0.6rem; }}
-    .rekke-seksjon p:last-child, .nedtur-seksjon p:last-child, .utbetalingsaar-seksjon p:last-child, .delaar-seksjon p:last-child {{ margin-bottom: 0; }}
-    .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon {{ background: #0f172a; border-color: #1e293b; }}
-    .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p {{ color: #cbd5e1; }}
-    .rapport-seksjon .rapport-meta {{ font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }}
-    .rapport-seksjon .tabell-ramme {{ overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }}
-    .rapport-seksjon table.rapport-tall {{ display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }}
-    .rapport-tall th {{ background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }}
-    .rapport-tall td {{ text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }}
-    .rapport-tall td:first-child, .rapport-tall th:first-child {{ text-align: left; white-space: normal; padding-left: 0; }}
-    .rapport-seksjon .rapport-lenke {{ margin-bottom: 0; font-weight: 600; }}
-    @media (max-width: 30rem) {{
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody {{ display: block; }}
-      .rapport-seksjon .rapport-tall thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }}
-      .rapport-seksjon .rapport-tall tr {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }}
-      .rapport-seksjon .rapport-tall td {{ display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }}
-      .rapport-seksjon .rapport-tall td:first-child {{ grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }}
-      .rapport-seksjon .rapport-tall td[data-p]::before {{ content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }}
-      .dark .rapport-seksjon .rapport-tall tr {{ border-color: #1e293b; }}
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before {{ color: #94a3b8; }}
-    }}
-    .sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }}
-    .dark .rapport-seksjon .rapport-meta {{ color: #94a3b8; }}
-    .rekke-seksjon {{ border-left: 3px solid #3f8a63; }}
-    .nedtur-seksjon {{ border-left: 3px solid #b98a3a; }}
-    .delaar-seksjon {{ border-left: 3px solid #b98a3a; }}
-    /* Den mørke regelen over setter border-color på alle sider og tok med seg
-       den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
-    .dark .delaar-seksjon {{ border-left-color: #b98a3a; }}
-    .betalt-seksjon .betalt-tabell {{ display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }}
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td {{ text-align: left; padding: 0.45rem 0.75rem; }}
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) {{ white-space: nowrap; text-align: right; }}
-    .betalt-tabell th {{ font-weight: 600; color: #6b7280; font-size: 0.75rem; }}
-    .betalt-tabell td:not(:first-child) {{ font-variant-numeric: tabular-nums; }}
-    @media (min-width: 640px) {{ .betalt-seksjon .betalt-tabell {{ display: table; }} }}
-    .betalt-seksjon p.betalt-fotnote {{ font-size: 0.75rem; color: #6b7280; }}
-    .betalt-seksjon .nowrap {{ white-space: nowrap; }}
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote {{ color: #94a3b8; }}
-    /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
-    .delaar-seksjon.delaar-noytral {{ border-left-color: #94a3b8; }}
-    .dark .delaar-seksjon.delaar-noytral {{ border-left-color: #475569; }}
-    .hendelse-seksjon p.hendelse-kilde {{ font-size: 0.8rem; color: #6b7280; }}
-    .dark .hendelse-seksjon p.hendelse-kilde {{ color: #9ca3af; }}
-    .mnd-strip {{ display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }}
-    .mnd-celle {{ text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #9ca3af; background: #f1f5f9; border-radius: 0.25rem; }}
-    .mnd-celle.mnd-ja {{ background: #275f45; color: #fff; }}
-    .dark .mnd-celle {{ background: #1e293b; color: #64748b; }}
-    .dark .mnd-celle.mnd-ja {{ background: #275f45; color: #fff; }}
-    @media (max-width: 480px) {{ .mnd-strip {{ grid-template-columns: repeat(6, 1fr); }} }}
-    .driver-seksjon {{ margin: 1.5rem 0; }}
-    .driver-seksjon h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }}
-    .driver-tekst {{ font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }}
-    .dark .driver-tekst {{ color: #9ca3af; }}
-    .passer-seksjon {{ margin: 1.5rem 0; }}
-    .passer-seksjon h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }}
-    .passer-liste {{ list-style: none; padding: 0; margin: 0; }}
-    .passer-liste li {{ font-size: 0.875rem; padding: 0.45rem 0.75rem; border-left: 3px solid #9cc2ad; margin-bottom: 0.4rem; line-height: 1.5; color: #374151; }}
-    .dark .passer-liste li {{ color: #d1d5db; border-left-color: #214d39; }}
-    .risiko-seksjon {{ margin: 1.5rem 0; }}
-    .risiko-liste {{ list-style: none; padding: 0; margin: 0; }}
-    .risiko-liste li {{ font-size: 0.875rem; padding: 0.5rem 0.75rem; border-left: 3px solid #dca19b; margin-bottom: 0.5rem; line-height: 1.5; }}
-    .kontoer-seksjon {{ margin: 1.5rem 0; }}
-    .kontoer-seksjon h2 {{ font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }}
-    .konto-rad {{ display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.85rem 1rem; border: 1px solid #e3eee8; border-radius: 0.65rem; margin-bottom: 0.5rem; background: #f3f7f5; }}
-    .konto-rad.konto-ikke {{ border-color: #dca19b; background: #fbf4f3; }}
-    .konto-rad strong {{ font-size: 0.875rem; }}
-    .konto-rad p {{ font-size: 0.8rem; color: #4b5563; margin: 0.2rem 0 0; line-height: 1.5; }}
-    .konto-ok {{ font-size: 1rem; color: #2f7352; flex-shrink: 0; margin-top: 0.1rem; }}
-    .konto-nei {{ font-size: 1rem; color: #a8433b; flex-shrink: 0; margin-top: 0.1rem; }}
-    .dark .konto-rad {{ background: #0f251b; border-color: #214d39; }}
-    .dark .konto-rad p {{ color: #9ca3af; }}
-    .dark .konto-rad.konto-ikke {{ background: #2d0a0a; border-color: #602a26; }}
-    .konto-rad.konto-uavklart {{ border-color: #ead9b0; background: #fbf8f0; }}
-    .konto-usikker {{ font-size: 1rem; font-weight: 700; color: #805a22; flex-shrink: 0; margin-top: 0.1rem; }}
-    .dark .konto-rad.konto-uavklart {{ background: #2a1f05; border-color: #573d1b; }}
-    .dark .konto-usikker {{ color: #cfa65a; }}
-    .investor-profil-seksjon {{ margin: 1rem 0; }}
-    .investor-badges-rad {{ display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }}
-    .investor-forklaring {{ border-radius: 0.6rem; padding: 0.75rem 1rem; margin-bottom: 0.6rem; border: 1px solid; }}
-    /* Boksen er nøytral; merket inni beholder fargen, for der betyr den noe. */
-    .risiko-lav, .risiko-moderat, .risiko-hoy {{ background: #fff; border-color: #e5e7eb; }}
-    .dark .risiko-lav, .dark .risiko-moderat, .dark .risiko-hoy {{ background: #111827; border-color: #1f2937; }}
-    .investor-forklaring-tittel {{ margin-bottom: 0.5rem; }}
-    .investor-forklaring-liste {{ list-style: none; padding: 0; margin: 0; }}
-    .investor-forklaring-liste li {{ font-size: 0.8rem; line-height: 1.55; padding: 0.2rem 0; color: #374151; }}
-    .investor-forklaring-liste li::before {{ content: "· "; color: #9ca3af; }}
-    .dark .investor-forklaring-liste li {{ color: #d1d5db; }}
-    .investor-mal-seksjon {{ border: 1px solid #e5e7eb; border-radius: 0.6rem; padding: 0.75rem 1rem; }}
-    .dark .investor-mal-seksjon {{ border-color: #374151; }}
-    .investor-mal-header {{ font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem; }}
-    .investor-mal-rad {{ display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid #f3f4f6; }}
-    .investor-mal-rad:last-child {{ border-bottom: none; }}
-    .dark .investor-mal-rad {{ border-color: #1f2937; }}
-    .investor-mal-tekst {{ font-size: 0.8rem; color: #4b5563; line-height: 1.45; margin-top: 0.15rem; }}
-    .dark .investor-mal-tekst {{ color: #9ca3af; }}
-    .investor-badge {{ display: inline-flex; align-items: center; padding: 0.2rem 0.7rem; border-radius: 9999px; font-size: 0.73rem; font-weight: 600; border: 1px solid; }}
-    .investor-risiko-lav {{ background: #e3eee8; color: #275f45; border-color: #9cc2ad; }}
-    .investor-risiko-moderat {{ background: #f5edd8; color: #69491e; border-color: #dcc183; }}
-    .investor-risiko-hoy {{ background: #f6e4e2; color: #74302b; border-color: #dca19b; }}
-    .investor-mal {{ background: #f3f4f6; color: #374151; border-color: #e5e7eb; }}
-    .dark .investor-risiko-lav {{ background: #0f251b; color: #9cc2ad; border-color: #214d39; }}
-    .dark .investor-risiko-moderat {{ background: #30210f; color: #dcc183; border-color: #69491e; }}
-    .dark .investor-risiko-hoy {{ background: #2d0a0a; color: #dca19b; border-color: #602a26; }}
-    .dark .investor-mal {{ background: #1f2937; color: #d1d5db; border-color: #374151; }}
-    .relaterte {{ margin: 1.5rem 0; }}
-    .relaterte h2 {{ margin-bottom: 0.75rem; }}
-    .rel-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; }}
-    .rel-kort {{ border-radius: 0.75rem; padding: 0.75rem 1rem; border: 1px solid; display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; transition: border-color 0.15s; }}
-    .rel-kort:hover {{ border-color: #2f7352; text-decoration: none; }}
-    .rel-ticker {{ font-weight: 700; font-size: 1rem; color: #111827; }}
-    .rel-navn {{ font-size: 0.75rem; }}
-    .rel-yield {{ font-size: 0.8rem; font-weight: 600; color: #374151; font-variant-numeric: tabular-nums; }}
-
-    /* Light mode */
-    body {{ background: #f9fafb; color: #111827; }}
-    .desc {{ background: #fff; border-color: #e5e7eb; color: #374151; }}
-    .analyse, .ai-oppsummering {{ background: #fff; border-color: #e5e7eb; color: #374151; }}
-    h2 {{ color: #374151; }}
-    table {{ background: #fff; border-color: #e5e7eb; }}
-    th {{ background: #f3f4f6; color: #6b7280; }}
-    td {{ border-color: #f3f4f6; }}
-    tr:hover td {{ background: #f9fafb; }}
-    .cta {{ background: #fff; border-color: #e5e7eb; }}
-    .cta p {{ color: #374151; }}
-    .updated {{ color: #6b7280; }}
-    .sub {{ color: #6b7280; }}
-    .faq {{ margin: 2rem 0; }}
-    .faq h2 {{ font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: #374151; }}
-    .faq-item {{ border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; margin-bottom: 0.5rem; }}
-    .faq-item details summary {{ padding: 0.9rem 1.25rem; cursor: pointer; font-weight: 500; font-size: 0.875rem; color: #111827; list-style: none; display: flex; align-items: center; justify-content: space-between; }}
-    .faq-item details summary::-webkit-details-marker {{ display: none; }}
-    .faq-item details summary::after {{ content: '+'; font-size: 1.1rem; flex-shrink: 0; margin-left: 0.5rem; color: #9ca3af; }}
-    .faq-item details[open] summary::after {{ content: '−'; }}
-    .faq-item details summary:hover {{ background: #f9fafb; }}
-    .faq-item details[open] summary {{ background: #f9fafb; color: #111827; }}
-    .faq-svar {{ padding: 0.75rem 1.25rem 1rem; font-size: 0.85rem; color: #4b5563; line-height: 1.65; border-top: 1px solid #f3f4f6; }}
-    .rel-kort {{ background: #fff; border-color: #e5e7eb; }}
-    .rel-navn {{ color: #6b7280; }}
-    .badge {{ background: #e3eee8; color: #275f45; }}
-    .kurs-lenker {{ margin: 1.5rem 0; }}
-    .kurs-lenker h2 {{ margin-bottom: 0.75rem; }}
-    .kp-btn {{ font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.55rem; min-width: 44px; min-height: 44px; border: 9px solid transparent; border-left-width: 0; border-right-width: 0; border-radius: 6px / 15px; background-clip: padding-box; cursor: pointer; background-color: transparent; color: #6b7280; transition: background 0.12s, color 0.12s; }}
-    .kp-btn:hover, .kp-aktiv {{ background-color: #f3f4f6; color: #111827; font-weight: 600; }}
-    .dark .kp-btn {{ color: #9ca3af; }}
-    .dark .kp-btn:hover, .dark .kp-aktiv {{ background-color: #1f2937; color: #f3f4f6; }}
-
-    /* Dark mode */
-    .dark body {{ background: #030712; color: #f3f4f6; }}
-    .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd {{ color: #f3f4f6; }}
-    .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt {{ color: #9ca3af; }}
-    .dark .kh-opp {{ color: #6fa98a; }} .dark .kh-ned {{ color: #cf7a72; }} .dark .kh-flat {{ color: #d1d5db; }}
-    .dark .kh-tall {{ background: #111827; border-color: #1f2937; }}
-    .dark .kh-tall > div + div, .dark .korttall > div {{ border-color: #1f2937; }}
-    .dark .kh-spenn-linje {{ background: #374151; }}
-    .dark .kh-spenn-punkt {{ background: #f3f4f6; box-shadow: 0 0 0 2px #030712; }}
-    .dark .kh-ukjent {{ color: #9ca3af; }}
-    .dark .rel-ticker {{ color: #f3f4f6; }}
-    .dark .rel-yield {{ color: #d1d5db; }}
-    .dark .desc {{ background: #111827; border-color: #1f2937; color: #d1d5db; }}
-    .dark .analyse, .dark .ai-oppsummering {{ background: #111827; border-color: #1f2937; color: #d1d5db; }}
-    .dark h2 {{ color: #d1d5db; }}
-    .dark table {{ background: #111827; border-color: #1f2937; }}
-    .dark th {{ background: #1f2937; color: #9ca3af; }}
-    .dark td {{ border-color: #1f2937; }}
-    .dark tr:hover td {{ background: #1f2937; }}
-    .dark .cta {{ background: #111827; border-color: #1f2937; }}
-    .dark .cta p {{ color: #d1d5db; }}
-    .dark .updated {{ color: #9ca3af; }}
-    .dark .sub {{ color: #9ca3af; }}
-    .dark .ingress {{ color: #d1d5db; }}
-    .dark .badge {{ background: #1b3f2f; color: #9cc2ad; }}
-    .dark a {{ color: #6fa98a; }}
-    .dark .cta a {{ background: #275f45; color: #fff !important; }}
-    .dark .ytick {{ stroke: #1f2937; }}
-    .dark .hbar {{ fill: #3f8a63; }}
-    .dark .profil-badge {{ background: #1f2937; color: #d1d5db; border-color: #374151; }}
-    .dark .profil-tekst {{ color: #9ca3af; }}
-    .dark .historikk-prosa p {{ color: #9ca3af; }}
-    .dark .risiko-liste li {{ border-left-color: #602a26; color: #9ca3af; }}
-    .dark .rel-kort {{ background: #111827; border-color: #1f2937; }}
-    .dark .rel-navn {{ color: #9ca3af; }}
-    .dark .faq h2 {{ color: #d1d5db; }}
-    .dark .faq-item {{ border-color: #374151; }}
-    .dark .faq-item details summary {{ color: #e5e7eb; }}
-    .dark .faq-item details summary:hover {{ background: #1f2937; }}
-    .dark .faq-item details[open] summary {{ background: #1f2937; color: #f3f4f6; }}
-    .dark .faq-svar {{ color: #9ca3af; border-top-color: #1f2937; }}
+{AKSJE_SIDE_CSS}
   </style>
 </head>
 <body>
@@ -8770,71 +8861,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
 </button>
 
-<script>
-  (function() {{
-    // Mørk/lys modus
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-
-    // Tab-navigasjon: smooth scroll med offset for sticky header
-    var seksjoner = ['oversikt','utbytte','nokkeltall','faq']
-      .map(function(id) {{ return document.getElementById(id); }})
-      .filter(Boolean);
-    var tabLinker = document.querySelectorAll('.ak-tab');
-    var OFFSET = 100; // ak-header + ak-tabnav høyde
-
-    tabLinker.forEach(function(a) {{
-      a.addEventListener('click', function(e) {{
-        e.preventDefault();
-        var maal = document.querySelector(a.getAttribute('href'));
-        if (!maal) return;
-        var topp = maal.getBoundingClientRect().top + window.scrollY - OFFSET;
-        window.scrollTo({{ top: topp, behavior: 'smooth' }});
-        // Oppdater URL uten hopp
-        history.replaceState(null, '', a.getAttribute('href'));
-      }});
-    }});
-
-    // Scroll-spy: marker aktiv fane basert på synlig seksjon
-    var headerH = OFFSET;
-    function oppdaterTab() {{
-      var aktiv = seksjoner[0] ? seksjoner[0].id : 'oversikt';
-      for (var i = 0; i < seksjoner.length; i++) {{
-        if (seksjoner[i].getBoundingClientRect().top < headerH + 40) {{
-          aktiv = seksjoner[i].id;
-        }}
-      }}
-      tabLinker.forEach(function(a) {{
-        a.classList.toggle('aktiv', a.getAttribute('href') === '#' + aktiv);
-      }});
-    }}
-    window.addEventListener('scroll', oppdaterTab, {{passive: true}});
-    oppdaterTab();
-
-    // Til toppen-knapp
-    var tilToppenBtn = document.getElementById('til-toppen');
-    window.addEventListener('scroll', function() {{
-      tilToppenBtn.classList.toggle('synlig', window.scrollY > 300);
-    }}, {{passive: true}});
-    tilToppenBtn.addEventListener('click', function() {{
-      window.scrollTo({{ top: 0, behavior: 'smooth' }});
-    }});
-  }})();
-</script>
+{AKSJE_SIDE_SKRIPT}
 
 </body>
 </html>"""

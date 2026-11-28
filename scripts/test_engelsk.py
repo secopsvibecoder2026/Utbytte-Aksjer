@@ -134,6 +134,30 @@ class TestLansering(unittest.TestCase):
         self.assertNotIn("/en/stocks/", fs._aksje_side_html(b, DAG.isoformat()))
 
 
+class TestSammeUtseende(unittest.TestCase):
+    """Den engelske aksjesiden bruker de samme delene som den norske."""
+
+    def test_samme_deler_som_den_norske(self):
+        a = next(x for x in _data() if x["ticker"] == "EQNR")
+        side = en.aksje_side_en(a, DAG)
+        for del_ in ('class="kurshode"', 'class="kh-tall"', 'class="ak-tabnav"', 'class="korttall"',
+                     'id="oversikt"', 'id="utbytte"', 'id="nokkeltall"', 'id="til-toppen"'):
+            self.assertIn(del_, side)
+        self.assertIn(fs.AKSJE_SIDE_CSS, side)
+        self.assertIn(fs.AKSJE_SIDE_SKRIPT, side)
+        # Ett sett med temaskript: to ville slått mørk modus av og på igjen.
+        self.assertEqual(side.count("getElementById('dark-toggle')"), 1)
+
+    def test_kursgrafen_er_lik_bortsett_fra_ordene(self):
+        hist = [{"d": "2026-01-02", "k": 100.0}, {"d": "2026-06-01", "k": 110.0}]
+        nb, en_ = fs.kursgraf_html("X", hist, "NOK"), fs.kursgraf_html("X", hist, "NOK", "en")
+        self.assertIn("Price chart", en_)
+        self.assertNotIn("Kursgraf", en_)
+        self.assertEqual(fs.kursgraf_html("X", [], "NOK", "en"), "")
+        for kode in ("pentAkse", "kurs-canvas-X", "kp-btn"):
+            self.assertEqual(nb.count(kode), en_.count(kode))
+
+
 class TestOversettPort(unittest.TestCase):
     """scripts/oversett.py: porten som lagrer engelske tekster."""
 

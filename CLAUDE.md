@@ -4496,6 +4496,16 @@ and the sector pages.
   Norwegian on an English page. `generer_engelske_sider()` runs in both
   `fetch_stocks.py` and `regenerer_sider.py` before the sitemap, and removes
   pages for tickers that left the list. The data job commits `en/`.
+- **Same look as the Norwegian page (2026-11-28).** The CSS, the page script
+  (theme button, tab highlighting, back to top) and the price chart were moved
+  out of `_aksje_side_html()` into `AKSJE_SIDE_CSS`, `AKSJE_SIDE_SKRIPT` and
+  `kursgraf_html(ticker, kurs_hist, valuta, sprak)` (labels in
+  `KURSGRAF_TEKST`). The Norwegian pages were checked byte for byte before and
+  after. The English page uses them, plus `kurshode_en()`, `korttall_en()` and
+  `faner_en()`, which mirror `_lag_kurshode()`, `_lag_korttall()` and
+  `lag_aksje_faner()` with the same classes and section ids. Change the
+  Norwegian header or tiles and the English copy must follow;
+  `TestSammeUtseende` checks the parts are there.
 - **Norwegian pages** carry hreflang and an «In English» line under the
   subtitle when the ticker is on the list. `/aksjer/` and `/en/stocks/` point
   at each other.

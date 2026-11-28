@@ -238,24 +238,112 @@ def ingress(a, today):
     return " ".join(deler)
 
 
-def nokkeltall(a, today):
-    t = fs.utbytte_i_tittel(a, today)
-    ruter = [("Price", html.escape(belop(a.get("pris")))),
-             ("Annual dividend", html.escape(belop(a.get("utbytte_per_aksje"))),
-              html.escape(rate_merke_en(a))),
-             ("Yield", pst(a.get("utbytte_yield")))]
-    ruter.append(("Frequency", FREKVENS_EN.get(a.get("frekvens"), "—")))
-    ex = a.get("ex_dato") or ""
-    if ex and ex >= str(today)[:10]:
-        ruter.append(("Next ex-date", dato(ex), "proposed" if t and t.get("forbehold") else ""))
-    elif a.get("utbetalingsmaaneder"):
-        ruter.append(("Usual ex-months", ", ".join(MND_EN[m - 1] for m in a["utbetalingsmaaneder"])))
+def _endring_en(e):
+    """«−5.90 (−1.52%)» med ekte minus. Samme klasser som _endring_html()."""
+    krs, pct = round(e["krs"], 2), round(e["pct"], 2)
+    if krs > 0:
+        tegn, klasse, ord_ = "+", "opp", "up"
+    elif krs < 0:
+        tegn, klasse, ord_ = "\u2212", "ned", "down"
     else:
-        ruter.append(("Next ex-date", "Not known"))
-    payout = a.get("payout_ratio") or 0
-    # 0 betyr ukjent, ikke lav (se «payout_ratio artifacts» i CLAUDE.md).
-    ruter.append(("Payout ratio", pst(payout, 0) if payout > 0 else "—"))
-    return fs.tallruter_html(ruter, merkelapp="Key figures")
+        tegn, klasse, ord_ = "", "flat", "unchanged"
+    return (f'<span class="kh-endring kh-{klasse}" title="Change from previous close, {ord_}">'
+            f'{tegn}{nf(abs(krs))} ({tegn}{pst(abs(pct))})</span>')
+
+
+def kurshode_en(a, today, priser=None):
+    """Kurshodet som på den norske siden (_lag_kurshode()), på engelsk:
+    kurs med dagens endring, 52-ukers spenn og tre nøkkeltall."""
+    valuta = a.get("valuta") or "NOK"
+    pris = a.get("pris") or 0
+    yield_ = a.get("utbytte_yield") or 0
+    upa = a.get("utbytte_per_aksje") or 0
+    ex = a.get("ex_dato") or ""
+    hoy52, lav52 = a.get("52u_hoy") or 0, a.get("52u_lav") or 0
+    kursdag = fs._kursdag(a.get("hentet") or fs.DATA_SIST_OPPDATERT)
+    meta = f"Price {dato(kursdag.isoformat())}" if kursdag else "Price"
+    if priser is None:
+        priser = fs._priser_fra_disk()
+    endring = fs.dagsendring(pris, kursdag, priser.get(a.get("ticker") or ""))
+    if endring and kursdag:
+        meta = f'{_endring_en(endring)} <span class="kh-meta-dato">{meta}</span>'
+    spenn = ""
+    # Samme vilkår som den norske siden: kursen innenfor spennet, toppen under 3× kursen.
+    if 0 < lav52 <= pris <= hoy52 and hoy52 <= 3 * pris and hoy52 > lav52:
+        pos = (pris - lav52) / (hoy52 - lav52) * 100
+        spenn = (f'<div class="kh-spenn" aria-label="52-week range from {nf(lav52)} to {nf(hoy52)}">'
+                 f'<span class="kh-spenn-tekst">52 weeks</span>'
+                 f'<span class="kh-spenn-tall">{nf(lav52)}</span>'
+                 f'<span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:{pos:.1f}%"></span></span>'
+                 f'<span class="kh-spenn-tall">{nf(hoy52)}</span></div>')
+    forbehold = " · proposed" if fs.ex_forbehold_gjelder(a) else ""
+    ex_verdi = dato(ex) if ex and ex >= str(today)[:10] else '<span class="kh-ukjent">Not known</span>'
+    merke = rate_merke_en(a)
+    upa_note = f'<span class="kh-note">{html.escape(merke)}</span>' if merke else ""
+    return (f'<div class="kurshode"><div class="kh-topp">'
+            f'<div><div class="kh-pris">{nf(pris) if pris else "—"}'
+            f'<span class="kh-valuta">{valuta if pris else ""}</span></div>'
+            f'<div class="kh-meta">{meta}</div></div>{spenn}</div>'
+            f'<dl class="kh-tall">'
+            f'<div><dt>Yield</dt><dd>{pst(yield_) if yield_ else "—"}</dd></div>'
+            f'<div><dt>Dividend/share</dt><dd>{nf(upa)} {valuta}</dd>{upa_note}</div>'
+            f'<div><dt>Ex-date{forbehold}</dt><dd>{ex_verdi}</dd></div>'
+            f'</dl></div>')
+
+
+def korttall_en(a, today):
+    """De samme radene som _lag_korttall() på den norske siden. Tomme utelates."""
+    rader = []
+    bet = a.get("betaling_dato") or ""
+    if bet and bet >= str(today)[:10]:
+        rader.append(("Payment date", dato(bet)))
+    if a.get("rapport_dato"):
+        rader.append(("Next quarterly report", dato(a["rapport_dato"])))
+    ex = a.get("ex_dato") or ""
+    if not (ex and ex >= str(today)[:10]) and a.get("utbetalingsmaaneder"):
+        mnd = a["utbetalingsmaaneder"]
+        rader.append(("Usual ex-months", "Every month" if len(mnd) == 12 else ", ".join(MND_EN[m - 1] for m in mnd)))
+    if (a.get("snitt_yield_5ar") or 0) > 0:
+        rader.append((f"{a.get('snitt_yield_ar') or 5}-year average yield", pst(a["snitt_yield_5ar"])))
+    if a.get("ar_med_utbytte"):
+        rader.append(("Years with dividend", str(a["ar_med_utbytte"])))
+    if (a.get("pe_ratio") or 0) > 0:
+        rader.append(("P/E", nf(a["pe_ratio"], 1)))
+    # 0 betyr ukjent, ikke lav.
+    if (a.get("payout_ratio") or 0) > 0:
+        rader.append(("Payout ratio", pst(a["payout_ratio"], 0)))
+    if (a.get("markedsverdi_mrd") or 0) > 0:
+        rader.append(("Market cap", f"NOK {nf(a['markedsverdi_mrd'], 1)} bn"))
+    if not rader:
+        return ""
+    return '<dl class="korttall">' + "".join(f"<div><dt>{n}</dt><dd>{v}</dd></div>" for n, v in rader) + "</dl>"
+
+
+EN_FANER = (("oversikt", "Overview"), ("utbytte", "Dividends"), ("nokkeltall", "Key figures"))
+
+
+def faner_en():
+    """Fanemenyen som på den norske siden. Ankrene har samme id, så sideskriptet
+    (AKSJE_SIDE_SKRIPT) markerer aktiv fane på samme måte."""
+    lenker = "".join(f'<a href="#{sid}" class="ak-tab{" aktiv" if i == 0 else ""}">{navn}</a>'
+                     for i, (sid, navn) in enumerate(EN_FANER))
+    return f'<nav class="ak-tabnav" id="ak-tabnav" aria-label="Page sections">{lenker}</nav>'
+
+
+def nokkeltall_tabell(a):
+    """Seksjonen «Key figures»: fakta om selskapet og aksjen i én tabell."""
+    land = a.get("inkorporeringsland") or ""
+    rader = [("Company", html.escape(navn_en(a))), ("Ticker", a["ticker"]),
+             ("Sector", SEKTOR_EN.get(a.get("sektor"), "—")),
+             ("Marketplace", html.escape(a.get("bors") or "Oslo Børs")),
+             ("Registered in", LAND_EN.get(land, land) or "—"),
+             ("Dividend frequency", FREKVENS_EN.get(a.get("frekvens"), "—"))]
+    lav, hoy = a.get("52u_lav") or 0, a.get("52u_hoy") or 0
+    if 0 < lav < hoy:
+        rader.append(("52-week range", f"{nf(lav)} – {nf(hoy)}"))
+    celler = "".join(f'<tr><td>{n}</td><td class="tall">{v}</td></tr>' for n, v in rader)
+    return ('<h2>Key figures</h2><div class="tabell-ramme"><table class="en-tabell">'
+            f'<tbody>{celler}</tbody></table></div>')
 
 
 def betalt_tabell(a):
@@ -391,10 +479,11 @@ GA_HEAD = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-
   </script>
   <script src="/assets/consent.js" defer></script>"""
 
-CSS = """
+# Grunnstil for oversiktssiden. Aksjesiden bruker den norske sidens CSS
+# (fs.AKSJE_SIDE_CSS) i stedet, så de to aksjesidene ser like ut.
+CSS_BASIS = """
     body { margin: 0; background: #f9fafb; color: #111827; }
     .dark body { background: #030712; color: #f3f4f6; }
-    .en-tabell td, .norsk-boks p { color: inherit; }
     .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
     .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
     .dark .sub { color: #9ca3af; }
@@ -402,6 +491,12 @@ CSS = """
     h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
     p { line-height: 1.6; }
     a { color: #275f45; } .dark a { color: #6fa98a; }
+"""
+
+CSS = """
+    .en-tabell td, .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.en-tabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
       border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }
@@ -478,6 +573,11 @@ MAANE = ('<svg class="moon-icon" width="18" height="18" fill="none" stroke="curr
          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>')
 
 
+TIL_TOPPEN = ('<button class="til-toppen" id="til-toppen" aria-label="Back to top">'
+              '<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">'
+              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>\n')
+
+
 def url_en(ticker):
     return f"/en/stocks/{ticker}/"
 
@@ -510,7 +610,7 @@ def _smule(ledd):
     return '<nav class="brodsmule" aria-label="Breadcrumb">' + skille.join(deler) + '</nav>', ld
 
 
-def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold):
+def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen)."""
     kanonisk = f"https://exday.no{sti_en}"
     ld = {"@context": "https://schema.org", "@graph": [
@@ -542,7 +642,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold):
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>{CSS}  </style>
+  <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main menu">
@@ -562,7 +662,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold):
 {innhold}
 {FOOTER}
 </div>
-{TEMA_SKRIPT}
+{TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else TEMA_SKRIPT}
 </body>
 </html>
 """
@@ -585,22 +685,41 @@ def aksje_side_en(a, today):
     hentet = hentet_dato(a.get("hentet"))
     hentet_linje = f'<p class="note">Figures fetched {hentet}.</p>' if hentet else ""
     om = om_selskapet(a)
+    kurs_hist = a.get("kurs_historikk") or fs._last_kurshistorikk_fra_disk(
+        ticker, os.path.join(ROT, "data", "kurs")) or []
+    graf = fs.kursgraf_html(ticker, kurs_hist, a.get("valuta") or "NOK", "en")
     innhold = f"""  {smule}
   <h1 class="side-h1">{html.escape(h1)}</h1>
   <p class="sub">{sub}</p>
   {hendelse_boks(a)}
   <p class="ingress les">{html.escape(ingress(a, today))}</p>
-  {nokkeltall(a, today)}
+
+  {kurshode_en(a, today)}
+
+  {faner_en()}
+
+  <section id="oversikt" class="les">
+  {graf}
+  {korttall_en(a, today)}
   {hentet_linje}
-  {om}
   {betalt_tabell(a)}
+  {om}
+  </section>
+
+  <section id="utbytte" class="les">
   {historikk(a, today)}
   {skatt(a)}
+  </section>
+
+  <section id="nokkeltall">
+  {nokkeltall_tabell(a)}
+  </section>
+
   <div class="norsk-boks les">
-    <p>{"Frequently asked questions" if om else "The company description, frequently asked questions"}, quarterly report summaries and the price chart
+    <p>{"Frequently asked questions" if om else "The company description, frequently asked questions"}, quarterly report summaries and more analysis
     are on the <a href="{url_nb(ticker)}" hreflang="nb">Norwegian page for {ticker}</a>.</p>
   </div>"""
-    return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold)
+    return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold, aksjeside=True)
 
 
 OVERSIKT_TITTEL = "Norwegian dividend stocks: yields and ex-dates | exday.no"
