@@ -6153,8 +6153,9 @@ class TestTrykkflater(unittest.TestCase):
 
     def test_periodeknappene_paa_aksjesiden(self):
         import re as _re
-        kilde = open(os.path.join(_REPO, "scripts", "fetch_stocks.py"), encoding="utf-8").read()
-        regel = _re.search(r"\.kp-btn \{\{([^}]*)\}\}", kilde).group(1)
+        # CSS-en til aksjesiden står i AKSJE_SIDE_CSS siden 2026-11-28 (engelsk side).
+        import fetch_stocks
+        regel = _re.search(r"\.kp-btn \{([^}]*)\}", fetch_stocks.AKSJE_SIDE_CSS).group(1)
         self.assertIn("min-height: 44px", regel)
         self.assertIn("min-width: 44px", regel)
 
@@ -6209,7 +6210,9 @@ class TestEnGrafstil(unittest.TestCase):
         import re as _re
         ui = open(os.path.join(_REPO, "assets", "ui.js"), encoding="utf-8").read()
         kilde = open(os.path.join(_REPO, "scripts", "fetch_stocks.py"), encoding="utf-8").read()
-        mal = _re.findall(r'class="kp-btn[^"]*" data-p="(\w+)">([^<]+)</button>', kilde)
+        import fetch_stocks
+        graf = fetch_stocks.kursgraf_html("X", [{"d": "2026-01-02", "k": 1.0}], "NOK")
+        mal = _re.findall(r'class="kp-btn[^"]*" data-p="(\w+)">([^<]+)</button>', graf)
         app = _re.findall(r"\['([^']+)','(\w+)'\]", _re.search(r"const perioder = \[(.*?)\];", ui).group(1))
         self.assertEqual([(p, l) for p, l in mal], [(p, l) for l, p in app])
         self.assertEqual([l for _, l in mal], ["1 år", "YTD", "2 år", "3 år", "5 år"])
