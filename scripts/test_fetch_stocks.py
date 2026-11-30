@@ -7655,6 +7655,21 @@ class TestRapportrunden3011(unittest.TestCase):
         self.assertIn("25. november 2026", tekst)
         self.assertIn("Euronext Growth Oslo 17. mars 2026", tekst)   # historien står
 
+    def test_enh_teksten_sier_at_utdelingene_for_andre_halvaar_er_utsatt(self):
+        # Rapporten (687604): utdelingene for andre halvår 2026 er utsatt til etter
+        # sammenslåingen med Ventura Offshore, uten at politikken er endret.
+        tekst = self._rad("ENH")["beskrivelse"]
+        self.assertIn("andre halvår 2026", tekst)
+        self.assertIn("utsatt", tekst)
+        self.assertIn("politikken er endret", tekst)
+
+    def test_enh_hendelsen_er_fortsatt_intensjonsavtale(self):
+        # Rapporten sier fortsatt «letter of intent» og «subject to execution of a
+        # definitive combination agreement», så mulig_fusjon står.
+        h = self._rad("ENH")["hendelse"]
+        self.assertEqual((h["type"], h["melding"]), ("mulig_fusjon", "682083"))
+        self.assertIn("ingen endelig avtale", h["tekst"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

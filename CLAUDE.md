@@ -3690,6 +3690,39 @@ said the company «vil vurdere å flytte» to the main list.
 Tests: `TestRapportrunden3011` (4, three fail on the old data; the Euronext test
 pads the list to `MIN_NOTERINGER`, since a shorter list gives no alert at all).
 
+**ENH defers its distributions for the second half of 2026.** The third-quarter
+report (687604) says they are deferred until the combination with Ventura
+Offshore is completed, because the transaction agreements do not permit
+distributions before closing, and that this is not a change of policy. The Q2
+distribution stands (ex 7 December, USD 0,0342 per share, about NOK 0,32, notice
+685738). The company text described the aim of a distribution every quarter and
+said nothing about the deferral. One sentence was added, and the unconnected
+sentence on the lag between proposal and ex-date was removed to stay within the
+280 words of `valider_innledning.py`.
+
+- **The text was not contradicted**, since the report keeps «quarterly
+  distributions» in its boilerplate. It was incomplete, and the sentence states
+  only what the report says.
+- **The event stays `mulig_fusjon`.** The report still says «letter of intent» and
+  «subject to execution of a definitive combination agreement».
+- **The rate is not changed**, and it is the owner's call. `ingen_utbytte` (the
+  BNOR route) would not work as it stands: `pause_opphevet()` counts an ex-date
+  after the event date as the end of the pause, and ENH's announced 7 December
+  falls after both 11 September and the report. After 7 December the paid-12m
+  rule holds four payments (February, May, August, December) and gives about
+  NOK 1,19, 18 %, falling back when February leaves the window.
+
+**Left to the owner this round:** CAPT's `frekvens` (derived «Kvartalsvis» comes
+by itself on 9 December), ENH's annual rate, and a type for PLSV's strategic
+review of Seagems (no existing type fits; `mulig_fusjon` would promise a merger).
+Noted but not fixed: CAPT's `kapital_tilbake` is null although notice 687730 says
+«by way of return of paid-in capital» (the title «declares dividend» is not in
+`_KAPITAL_TITTEL`), and PLSV's company text still says Petrobras had accepted the
+bid on the vessel Seagems has access to «men kontrakten var ikke signert», which
+the report of 27 November overtakes (Safira awarded 17 November).
+
+Tests: `TestRapportrunden3011` (+2, one fails on the old text).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
