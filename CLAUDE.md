@@ -3656,6 +3656,40 @@ down, which explains a click rate near 1 %.
 
 Tests: `TestUtbyttekalenderTabell` (+1, one rewritten).
 
+## From the report round of 2026-11-30
+
+The rapport agents flagged four findings while summarising the third quarter.
+Each was checked against the notices first.
+
+**CAPT moved to Oslo Børs on 25 November.** Capital Tankers' own notice
+(687346, «successful transfer of the Company's common shares to Euronext Oslo
+Børs», ticker unchanged) follows the admission decision of Euronext Oslo Børs
+(686913). `tickers.json` still said «Euronext Growth Oslo», and the company text
+said the company «vil vurdere å flytte» to the main list.
+
+- **`bors` is now «Oslo Børs».** `finn_feil_bors()` in `sjekk_utdaterte.py`
+  treats every market without «growth» as Oslo Børs, so Euronext's wording for
+  the main list needs no new case. `ask_status()` gave «growth» only because of
+  `bors`, and CAPT is registered in the Marshall Islands and run from Greece
+  (`ask_egnet: null`), so the answer is now «uavklart», the same as for OET. The
+  FAQ no longer says ASK is closed because of Growth.
+- **The company text** says the shares moved on 25 November 2026 and trade
+  under the same ticker. It also said the company would consider a US listing.
+  Nothing in the notices read this round repeats that, so the sentence was taken
+  out rather than kept as a claim we cannot date. It passed
+  `valider_innledning.py --skriv`.
+- **The English text.** CAPT is not in `EN_TICKERE`, so `data/tekster_en.json`
+  has no translation of it and nothing became stale.
+- Simulated over all 155 rows: only CAPT moves (`bors`, `ask_status` and the
+  text). The change reaches the generated pages with the data run that
+  `kodeendring.yml` starts.
+- Left alone: `artikler/norske-shippingaksjer/` still calls CAPT a Growth stock
+  in two sentences. Its «Fakta sist kontrollert» date would have to move with an
+  edit, and nobody has rechecked the rest of that article.
+
+Tests: `TestRapportrunden3011` (4, three fail on the old data; the Euronext test
+pads the list to `MIN_NOTERINGER`, since a shorter list gives no alert at all).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
