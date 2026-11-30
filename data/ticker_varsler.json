@@ -1,15 +1,8 @@
 {
-  "generert": "2026-11-30T20:37:52Z",
-  "antall": 2,
-  "antall_kritiske": 1,
+  "generert": "2026-11-30T22:13:36Z",
+  "antall": 1,
+  "antall_kritiske": 0,
   "varsler": [
-    {
-      "ticker": "CAPT",
-      "type": "feil_bors",
-      "alvorlighet": "kritisk",
-      "melding": "tickers.json sier «Euronext Growth Oslo», men Euronext oppgir markedet «Oslo Børs». Aksjesiden sier dermed feil om ASK.",
-      "forslag": "Sett bors til «Oslo Børs» i data/tickers.json."
-    },
     {
       "ticker": "BAKKA",
       "type": "navnavvik",
