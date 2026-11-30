@@ -7622,5 +7622,54 @@ class TestForsideListe(unittest.TestCase):
             self.assertIn("oppdater_forside_liste(", open(os.path.join(_REPO, "scripts", f), encoding="utf-8").read(), f)
 
 
+class TestRapportrunden3011(unittest.TestCase):
+    """Funn fra rapportrunden 30.11.2026: CAPT flyttet til Oslo Børs 25.11 (687346)."""
+
+    @staticmethod
+    def _rad(ticker):
+        with open(os.path.join(_REPO, "data", "tickers.json"), encoding="utf-8") as f:
+            return next(t for t in json.load(f) if t["ticker"] == ticker)
+
+    def test_capt_staar_paa_oslo_bors(self):
+        self.assertEqual(self._rad("CAPT")["bors"], "Oslo Børs")
+
+    def test_capt_ask_er_uavklart_ikke_growth(self):
+        # Marshalløyene, styrt fra Hellas: hjemstedet er uavklart (ask_egnet null).
+        # Growth-svaret var grunnen til at siden sa at ASK ikke går, og den grunnen er borte.
+        t = self._rad("CAPT")
+        self.assertIsNone(t["ask_egnet"])
+        self.assertEqual(fs.ask_status(t["ask_egnet"], t["bors"], datetime.date(2026, 11, 30)), "uavklart")
+
+    def test_capt_er_ikke_feil_bors_mot_euronext(self):
+        import sjekk_utdaterte as su
+        # Under MIN_NOTERINGER oppføringer gir sjekken ingenting, så listen fylles opp.
+        instr = {f"X{i}": {"navn": "x", "isin": "NO0", "marked": "Oslo Børs"} for i in range(su.MIN_NOTERINGER)}
+        instr["CAPT"] = {"navn": "Capital Tankers", "isin": "MHXXXXXXXXXX", "marked": "Euronext Oslo Børs"}
+        self.assertEqual(su.finn_feil_bors([self._rad("CAPT")], instr), [])
+        self.assertEqual(len(su.finn_feil_bors([dict(self._rad("CAPT"), bors="Euronext Growth Oslo")], instr)), 1)
+
+    def test_capt_teksten_sier_ikke_lenger_at_flytting_vurderes(self):
+        tekst = self._rad("CAPT")["beskrivelse"]
+        self.assertNotIn("vurdere å flytte", tekst)
+        self.assertNotIn("Euronext Growth Oslo", tekst.split("Aksjen flyttet")[1] if "Aksjen flyttet" in tekst else "x")
+        self.assertIn("25. november 2026", tekst)
+        self.assertIn("Euronext Growth Oslo 17. mars 2026", tekst)   # historien står
+
+    def test_enh_teksten_sier_at_utdelingene_for_andre_halvaar_er_utsatt(self):
+        # Rapporten (687604): utdelingene for andre halvår 2026 er utsatt til etter
+        # sammenslåingen med Ventura Offshore, uten at politikken er endret.
+        tekst = self._rad("ENH")["beskrivelse"]
+        self.assertIn("andre halvår 2026", tekst)
+        self.assertIn("utsatt", tekst)
+        self.assertIn("politikken er endret", tekst)
+
+    def test_enh_hendelsen_er_fortsatt_intensjonsavtale(self):
+        # Rapporten sier fortsatt «letter of intent» og «subject to execution of a
+        # definitive combination agreement», så mulig_fusjon står.
+        h = self._rad("ENH")["hendelse"]
+        self.assertEqual((h["type"], h["melding"]), ("mulig_fusjon", "682083"))
+        self.assertIn("ingen endelig avtale", h["tekst"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
