@@ -3751,13 +3751,39 @@ before closing.
 - **Simulated** over all 155 rows on 2 and 10 December, old rule and old
   `tickers.json` against new: only ENH moves (0,61 → 0). BNOR, ARCH and HSPG
   stay at 0.
-- **Left as it is, on every paused page** (ARCH, BNOR, HSPG and now ENH): the
-  payment-year section still says «betaler ut fire ganger i året», and the
-  downturn test and the payout FAQ still read the payout ratio as if the dividend
-  ran. ENH's lead says the amount is not announced, because `annonsert_utland`
-  is empty although 685738 gives USD 0,0342 per share.
+- **The paused pages are fixed the same day**, see «Paused pages say nothing
+  about a running dividend» below.
 
 Tests: `TestEnhUtsatteUtdelinger` (6), `TestRapportbunken2211Del2` (1 changed).
+
+### Paused pages say nothing about a running dividend (2026-12-02)
+
+On ARCH, BNOR, HSPG and ENH (`arsrate_kilde: "pause"`) the payment-year section
+said «betaler ut fire ganger i året» with an amount per payment, the downturn
+test and the payout FAQ read the payout ratio as if the dividend ran, HSPG's two
+risk lists said «deler ut mer enn det tjener» (104 %), and ENH, whose
+`mulig_fusjon` is not in `HENDELSE_UTEN_MAL`, kept «Passer for … utbyttet kommer
+fire ganger i året». The owner chose to remove these parts, not to write them
+in the past tense.
+
+- `utdelinger_paa_pause()` in `fetch_stocks.py` and `utdelingerPaaPause()` in
+  `ui.js` read `arsrate_kilde`. On a paused page `_lag_utbetalingsaar()` and
+  `_lag_nedtur_test()` return nothing, the FAQ has no payout answer,
+  `_beregn_mal_py()` / `beregnMal()` give no goals, and the payout points in
+  `_selskapsrisikoer()`, `_lag_investor_badges()` and `forklarRisiko()` are
+  left out. The risk score is unchanged.
+- **The subtitle** reads «utdelinger på pause» instead of «Kvartalsvis
+  utbytte», as the card does, and the key figure reads «Kvartalsvis før
+  pausen». The frequency FAQ already said what the rhythm was.
+- **What stays:** «Faktisk betalt», the history table and chart, «Utbyttehistorikken
+  kort fortalt», the payout ratio as a number in the key figures, and on ENH the
+  announced ex-date, which the event text says stands. None of the removed
+  sections had an anchor or a tab.
+- **Simulated** by rendering all 155 stock pages with old and new code: ARCH,
+  BNOR, HSPG and ENH change, nothing else. In the app only ENH (goals) and HSPG
+  (payout point) change.
+
+Tests: `TestPauseSider` (7, six fail on the old code) and `ui.test.js` (+1).
 
 **CAPT's dividend is paid-in capital.** The Q3 dividend (NOK 3,50, ex
 9 December) is «by way of return of paid-in capital» in the board's notice

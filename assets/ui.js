@@ -1110,6 +1110,14 @@ function hendelseUtenMal(a) {
   return !!(a && gyldigHendelse(a.hendelse) && HENDELSE_UTEN_MAL.has(a.hendelse.type));
 }
 
+// Speiler utdelinger_paa_pause() i fetch_stocks.py (eierens valg 30.11.2026):
+// på pause er det ingen «Passer for» og ingen tolkning av payout, siden ingen
+// av dem har et løpende utbytte å handle om. ENH (mulig_fusjon) beholdt ellers
+// «utbyttet kommer fire ganger i året».
+function utdelingerPaaPause(a) {
+  return !!(a && a.arsrate_kilde === 'pause');
+}
+
 // Speiler i_rangering() i fetch_stocks.py. BlueNord toppet «Høyeste yield»
 // med 28,53 % etter å ha sagt at det ikke vedtar flere utbytter før fusjonen
 // (30.10.2026). Aksjen står fortsatt i den fullstendige lista, med merke.
@@ -1190,7 +1198,7 @@ function modalHendelse(a) {
 
 function beregnMal(a) {
   const mål = [];
-  if (hendelseUtenMal(a)) return mål;
+  if (hendelseUtenMal(a) || utdelingerPaaPause(a)) return mål;
   if (_DEFENSIVE_SEKTORER.has(a.sektor) && stabileAr(a) >= 7 && (a.payout_ratio || 0) < 80 && (a.payout_ratio || 0) > 0
       && !utbytteKutt(a).length && !aaretsNedgang(a, null, KUTT_ANDEL)) {
     mål.push('stabil');
@@ -1250,7 +1258,8 @@ function forklarRisiko(a) {
     punkter.push(`Utbyttet er satt ned før, sist i ${sistKutt}` + (pauser.length ? `, og for ${liste} har vi ikke registrert noe utbytte` : ''));
   }
 
-  if (payout > 90)       punkter.push(`Svært høy payout ratio (${fmtPst(payout, 0)}) — lite buffer ved inntjeningsfall`);
+  if (utdelingerPaaPause(a)) { /* HSPG: ingen buffer å tolke uten utbytte */ }
+  else if (payout > 90)  punkter.push(`Svært høy payout ratio (${fmtPst(payout, 0)}) — lite buffer ved inntjeningsfall`);
   else if (payout > 75)  punkter.push(`Høy payout ratio (${fmtPst(payout, 0)}) — begrenset reinvesteringsevne`);
   else if (payout > 0 && payout < 50) punkter.push(`Sunn payout ratio (${fmtPst(payout, 0)}) — god buffer`);
 
@@ -6280,4 +6289,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { utdelingerPaaPause, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

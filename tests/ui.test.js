@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { utdelingerPaaPause, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1357,4 +1357,23 @@ test('modalEndring viser endring med dato, grønt opp og rødt ned', () => {
   } finally {
     delete global.escHtml;
   }
+});
+
+// ── Utdelinger på pause (eierens valg 30.11.2026, rettet 02.12) ────────────
+// Samme regel som TestPauseSider i scripts/test_fetch_stocks.py. ENH
+// (mulig_fusjon) beholdt «Kvartalsvis utbytte … fire ganger i året», og HSPG
+// fikk «lite buffer ved inntjeningsfall» om et utbytte banken ikke betaler.
+test('pause: ingen «Passer for» og ingen payout-punkter (ENH, HSPG)', () => {
+  const enh = { sektor: 'Energi', frekvens: 'Kvartalsvis', payout_ratio: 104, utbytte_yield: 0,
+    arsrate_kilde: 'pause', ask_status: 'ja',
+    hendelse: { type: 'mulig_fusjon', tekst: 'Intensjonsavtale.', ingen_utbytte: true } };
+  assert.equal(utdelingerPaaPause(enh), true);
+  assert.deepEqual(beregnMal(enh), []);
+  assert.deepEqual(forklarMal(enh), []);
+  assert.ok(!forklarRisiko(enh).some(p => p.includes('payout')), forklarRisiko(enh).join(' | '));
+  const aktiv = { ...enh, arsrate_kilde: 'betalt_12m' };
+  delete aktiv.hendelse;
+  assert.equal(utdelingerPaaPause(aktiv), false);
+  assert.ok(beregnMal(aktiv).includes('kvartalsvis'));
+  assert.ok(forklarRisiko(aktiv).some(p => p.startsWith('Svært høy payout ratio')));
 });

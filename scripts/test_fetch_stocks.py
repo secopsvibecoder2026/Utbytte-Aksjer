@@ -7747,6 +7747,96 @@ class TestEnhUtsatteUtdelinger(unittest.TestCase):
         self.assertNotIn("står fast", tekst)
 
 
+class TestPauseSider(unittest.TestCase):
+    """Sider med utdelinger på pause (eierens valg 30.11.2026, rettet 02.12).
+
+    ARCH, BNOR, HSPG og ENH har `arsrate_kilde: "pause"`. Utbetalingsåret sa
+    «betaler ut fire ganger i året» og regnet beløp per utbetaling, nedturtesten
+    og payout-svaret i FAQ regnet som om utbyttet gikk, og ENH (mulig_fusjon,
+    ikke i HENDELSE_UTEN_MAL) fikk «Passer for … utbyttet kommer fire ganger i
+    året». Eieren valgte å ta delene bort, ikke å skrive dem i fortid. Det som
+    er betalt (historikk, «Faktisk betalt»), står.
+    """
+
+    H = {"type": "mulig_fusjon", "dato": "2026-09-11", "melding": "682083",
+         "ingen_utbytte": True, "pause_etter": "2026-12-07",
+         "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale."}
+
+    def rad(self, **kw):
+        a = {"ticker": "ENH", "navn": "SED Energy Holdings PLC", "sektor": "Energi",
+             "frekvens": "Kvartalsvis", "pris": 6.58, "valuta": "NOK",
+             "utbytte_per_aksje": 0.0, "utbytte_yield": 0.0, "arsrate_kilde": "pause",
+             "payout_ratio": 73.0, "utbetalingsmaaneder": [2, 5, 8, 12],
+             "ex_dato": "2026-12-07", "betaling_dato": "2026-12-11",
+             "utbytte_vekst_5ar": 0, "ar_med_utbytte": 3, "utbytteaar": [2024, 2025, 2026],
+             "utbytte_12m": 0.8721, "utbytte_12m_antall": 3, "utbytte_forste_ar": 2024,
+             "utbytte_per_ar": {"2024": 0.5, "2025": 0.948},
+             "historiske_utbytter": [{"ar": 2024, "utbytte": 0.5, "yield": 7.6},
+                                     {"ar": 2025, "utbytte": 0.948, "yield": 14.41},
+                                     {"ar": 2026, "utbytte": 0.8721, "yield": 13.25}],
+             "hendelse": dict(self.H), "markedsverdi": 4.8e9, "pe": 6.2,
+             "inkorporeringsland": "Kypros", "ask_egnet": True, "ask_status": "ja",
+             "bors": "Oslo Børs", "kurs_historikk": []}
+        a.update(kw)
+        return a
+
+    def ikke_pause(self, **kw):
+        a = self.rad(**kw)
+        a.update(arsrate_kilde="betalt_12m", utbytte_per_aksje=1.19, utbytte_yield=18.1)
+        a.pop("hendelse")
+        return a
+
+    def test_utbetalingsaaret_er_borte(self):
+        self.assertEqual(fs._lag_utbetalingsaar(self.rad()), "")
+        self.assertIn("fire ganger i året", fs._lag_utbetalingsaar(self.ikke_pause()))
+
+    def test_nedturtesten_er_borte(self):
+        self.assertEqual(fs._lag_nedtur_test(self.rad()), "")
+        self.assertIn("Tåler utbyttet en nedtur?", fs._lag_nedtur_test(self.ikke_pause()))
+
+    def test_payout_svaret_i_faq_er_borte(self):
+        faq, ld = fs._lag_faq_seksjon(self.rad(), "2026-12-02")
+        self.assertNotIn("bærekraftig", faq + ld)
+        self.assertIn("har utsatt utdelingene", faq)        # frekvenssvaret står
+        faq2, _ = fs._lag_faq_seksjon(self.ikke_pause(), "2026-12-02")
+        self.assertIn("bærekraftig", faq2)
+
+    def test_ingen_passer_for_paa_pause(self):
+        self.assertEqual(fs._beregn_mal_py(self.rad()), [])
+        self.assertIn("kvartalsvis", fs._beregn_mal_py(self.ikke_pause()))
+        self.assertNotIn("Passer for", fs._lag_investor_badges(self.rad()))
+
+    def test_payout_tolkes_ikke_som_loepende_paa_pause(self):
+        # HSPG: payout 104 %, «deler ut mer enn det tjener» mens banken ikke deler ut.
+        hspg = self.rad(payout_ratio=104.0)
+        self.assertNotIn("payout", fs._lag_investor_badges(hspg).lower())
+        self.assertFalse([r for r in fs._selskapsrisikoer(hspg) if "Payout" in r])
+        aktiv = self.ikke_pause(payout_ratio=104.0)
+        self.assertIn("Svært høy payout ratio", fs._lag_investor_badges(aktiv))
+        self.assertTrue([r for r in fs._selskapsrisikoer(aktiv) if "Payout" in r])
+
+    def test_siden_paastaar_ingen_loepende_rytme(self):
+        side = fs._aksje_side_html(self.rad(), "2026-12-02")
+        self.assertNotIn("Kvartalsvis utbytte ·", side)
+        self.assertIn("· utdelinger på pause ·", side)
+        self.assertIn("<td>Frekvens</td><td>Kvartalsvis før pausen</td>", side)
+        for borte in ("Utbyttet gjennom året", "Tåler utbyttet en nedtur?", "betaler ut fire ganger",
+                      "Grovt regnet blir det", "jevn kontantstrøm", "Er utbyttet fra"):
+            self.assertNotIn(borte, side, borte)
+        # Det som er betalt, står.
+        for staar in ("Faktisk betalt utbytte", "Historiske utbytter", "Payout ratio"):
+            self.assertIn(staar, side, staar)
+        # Ingen fane eller lenke til et anker som ikke finnes.
+        ider = set(re.findall(r'id="([^"]+)"', side))
+        for anker in re.findall(r'href="#([^"]+)"', side):
+            self.assertIn(anker, ider, anker)
+
+    def test_vanlig_side_er_uendret(self):
+        side = fs._aksje_side_html(self.ikke_pause(), "2026-12-02")
+        self.assertIn("Kvartalsvis utbytte ·", side)
+        self.assertIn("<td>Frekvens</td><td>Kvartalsvis</td>", side)
+
+
 class TestPlsvTekst(unittest.TestCase):
     """PLSV (rapportrunden 30.11.2026): selskapsteksten sa at budet på skipet
     Seagems har tilgang til, var godtatt, «men kontrakten var ikke signert».

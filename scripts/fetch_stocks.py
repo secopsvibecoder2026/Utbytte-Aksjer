@@ -2062,6 +2062,19 @@ def bruk_utbytte_pause(a, h, i_dag=None):
     return True
 
 
+def utdelinger_paa_pause(a):
+    """Om siden står med utdelinger på pause (`arsrate_kilde: "pause"`).
+
+    Eierens valg 30.11.2026 (rettet 02.12): på disse sidene tas delene som
+    regner som om utbyttet går, bort, i stedet for å skrives i fortid.
+    Utbetalingsåret («betaler ut fire ganger i året», beløp per utbetaling),
+    nedturtesten, payout-svaret i FAQ, payout-punktene i risikolistene og
+    «Passer for». Historikken og «Faktisk betalt» står, for de er fakta.
+    Speiles av `utdelingerPaaPause()` i ui.js.
+    """
+    return (a or {}).get("arsrate_kilde") == "pause"
+
+
 def i_rangering(a):
     """Om aksjen kan stå i en rangering (topplister, «Høyeste yield»).
 
@@ -5543,7 +5556,10 @@ def _selskapsrisikoer(a):
     # Payout: bare når vi faktisk har tallet. 0 betyr ukjent, ikke lav.
     # Over 100 % er ikke «nesten hele»: SPOG fikk det med 130 %, mens samme
     # side sa «deler i dag ut mer enn selskapet tjener» (2026-10-19).
-    if payout >= 100:
+    # På pause deles ingenting ut (HSPG med 104 %, 02.12.2026).
+    if utdelinger_paa_pause(a):
+        pass
+    elif payout >= 100:
         ut.append(
             f"Payout ratio på {_pst(payout, 0)} betyr at selskapet deler ut mer "
             f"enn det tjener. Det kan ikke vare uten at inntjeningen tar seg opp"
@@ -5900,6 +5916,9 @@ def _lag_nedtur_test(a):
     payout = a.get("payout_ratio") or 0
     if not 70 < payout < 500:
         return ""
+    # Ikke noe løpende utbytte å teste (ENH, payout 73 %, 02.12.2026).
+    if utdelinger_paa_pause(a):
+        return ""
 
     navn = a.get("navn") or a.get("ticker") or ""
     # Hvor mye kan inntjeningen falle før payout treffer 100 %?
@@ -5984,6 +6003,10 @@ def _lag_utbetalingsaar(a):
     """
     mnd = a.get("utbetalingsmaaneder") or []
     if len(mnd) < 2:
+        return ""
+    # «Betaler ut fire ganger i året» sto på ENH og ARCH etter at utdelingene
+    # var satt på pause (eierens valg 30.11.2026: bort, ikke fortid).
+    if utdelinger_paa_pause(a):
         return ""
 
     navn = a.get("navn") or a.get("ticker") or ""
@@ -6710,7 +6733,9 @@ def vekst_fra_topp(a, i_dag=None):
 
 def _beregn_mal_py(a):
     mal = []
-    if hendelse_uten_mal(a):
+    # Også på pause når hendelsen ellers beholder målene: ENH (mulig_fusjon)
+    # fikk «utbyttet kommer fire ganger i året» med utdelingene utsatt (02.12.2026).
+    if hendelse_uten_mal(a) or utdelinger_paa_pause(a):
         return mal
     sektor = a.get('sektor', '')
     # Uten kutt: SRHA fikk «Stabil inntekt … uten store overraskelser» med
@@ -6782,7 +6807,10 @@ def _lag_investor_badges(a):
         risiko_punkter.append(f'Utbyttet er satt ned før, sist i {kutt[-1][1]["ar"]}'
                               + _pauser_etter_tekst(a, kutt[-1][1]["ar"]))
 
-    if payout > 90:
+    if utdelinger_paa_pause(a):
+        # HSPG: «lite buffer ved inntjeningsfall» om et utbytte banken ikke betaler.
+        pass
+    elif payout > 90:
         risiko_punkter.append(f'Svært høy payout ratio ({_pst(payout, 0)}) — lite buffer ved inntjeningsfall')
     elif payout > 75:
         risiko_punkter.append(f'Høy payout ratio ({_pst(payout, 0)}) — begrenset reinvesteringsevne')
@@ -7254,7 +7282,8 @@ def _lag_faq_seksjon(a, today):
         qas.append((f"Hva er skatten på utbytte fra {ticker}?", svar))
 
     # 5. Utbyttebærekraft — ikke når det ikke er noe løpende utbytte å bære.
-    if payout > 0 and a.get("arsrate_kilde") not in ("ingen_lopende", "kun_engangs"):
+    #    Heller ikke på pause: ENH fikk «anses bærekraftig» med 73 % (02.12.2026).
+    if payout > 0 and a.get("arsrate_kilde") not in ("ingen_lopende", "kun_engangs", "pause"):
         if payout < 50:
             vurd = (f"En payout ratio under 50 % betyr at mer enn halvparten av overskuddet beholdes i selskapet. "
                     f"Det gir {navn} god buffer til å opprettholde — eller øke — utbyttet selv om inntjeningen svinger.")
@@ -8533,6 +8562,12 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
                     "" if delaar else
                     ' <span class="kcard-note">annualisert</span>'
                     if frekvens in ("Kvartalsvis", "Halvårlig", "Månedlig") else "")
+    # «Kvartalsvis utbytte» i undertittelen sa at utbyttet går, på sider der
+    # utdelingene er på pause (ARCH, BNOR, HSPG, ENH, 02.12.2026). Rytmen før
+    # pausen står i nøkkeltallene og i FAQ-svaret om frekvens.
+    pause = utdelinger_paa_pause(a)
+    frekvens_sub = "utdelinger på pause" if pause else f"{frekvens} utbytte"
+    frekvens_rad = f"{frekvens} før pausen" if pause and frekvens != "—" else frekvens
     snitt5  = a.get("snitt_yield_5ar") or 0
     valuta  = a.get("valuta") or "NOK"
     payout  = a.get("payout_ratio") or 0
@@ -8652,7 +8687,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
         "<thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead>"
         "<tbody>"
         f"<tr><td>Sektor</td><td>{sektor}</td></tr>"
-        f"<tr><td>Frekvens</td><td>{frekvens}</td></tr>"
+        f"<tr><td>Frekvens</td><td>{frekvens_rad}</td></tr>"
         f"<tr><td>Utbytte per aksje</td><td>{_nf(upa, 2)} {valuta}</td></tr>"
         f"<tr><td>Direkteavkastning</td><td>{f'{_pst(yield_, 2)}' if yield_ else '—'}</td></tr>"
         f"<tr><td>{snitt_navn(a)} yield</td><td>{_pst(snitt5, 2) if snitt5 else '—'}</td></tr>"
@@ -8801,7 +8836,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   {brod_html}
 
   <h1 class="side-h1">{h1_tekst}</h1>
-  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens} utbytte · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if ticker in EN_TICKERE else ""}
+  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if ticker in EN_TICKERE else ""}
   {ingress_html}
 
   {kurshode_html}
