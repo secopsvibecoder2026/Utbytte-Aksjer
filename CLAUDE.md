@@ -3778,6 +3778,21 @@ and widening the title filter alone would not have been enough:
 
 Tests: `TestCaptKapitalTilbake` (4, two fail on the old code).
 
+**PLSV's company text was overtaken by the tender.** It said Petrobras had
+accepted the bid on the vessel Seagems has access to, «men kontrakten var ikke
+signert i september 2026». Seagems was awarded a four-year contract for Safira on
+17 November (686686, report 687610), and Petrobras has accepted the bid for Jade
+(686006). The sentence now says so, and one more names the strategic review the
+two owners started on 18 November, with no decision to transact (686756). Two
+claims from the same sources went with it: the co-owner is Vantris Energy in the
+notices (the text said Sapura), and «vurderer fortsatt om pengene fra salget skal
+gå til nye investeringer eller til å betale ned gjeld» is gone, since the report
+says the cash at closing went to a partial bond redemption. No `hendelse`, by the
+owner's choice. Passed `valider_innledning.py --skriv` (274 words). PLSV is not
+in `EN_TICKERE`, so no English translation goes stale.
+
+Tests: `TestPlsvTekst` (3, all fail on the old text).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at

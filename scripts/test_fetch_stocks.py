@@ -7747,6 +7747,37 @@ class TestEnhUtsatteUtdelinger(unittest.TestCase):
         self.assertNotIn("står fast", tekst)
 
 
+class TestPlsvTekst(unittest.TestCase):
+    """PLSV (rapportrunden 30.11.2026): selskapsteksten sa at budet på skipet
+    Seagems har tilgang til, var godtatt, «men kontrakten var ikke signert».
+    Seagems fikk kontrakten for Safira 17. november (686686, rapporten 687610),
+    og eierne startet en strategisk gjennomgang 18. november (686756).
+    """
+
+    @staticmethod
+    def _tekst():
+        with open(os.path.join(_REPO, "data", "tickers.json"), encoding="utf-8") as f:
+            return next(t for t in json.load(f) if t["ticker"] == "PLSV")["beskrivelse"]
+
+    def test_safira_er_tildelt(self):
+        tekst = self._tekst()
+        self.assertNotIn("ikke signert", tekst)
+        self.assertIn("kontrakt på fire år for Safira", tekst)
+
+    def test_gjennomgangen_uten_beslutning(self):
+        tekst = self._tekst()
+        self.assertIn("strategisk gjennomgang", tekst)
+        self.assertIn("ingen av dem har bestemt seg for en transaksjon", tekst)
+
+    def test_medeier_og_salgspengene(self):
+        # Meldingene kaller medeieren Vantris Energy Berhad, og rapporten sier at
+        # kontantene fra salget av Fontis gikk til å innfri obligasjoner.
+        tekst = self._tekst()
+        self.assertIn("Vantris", tekst)
+        self.assertNotIn("Sapura", tekst)
+        self.assertNotIn("vurderer fortsatt om pengene fra salget", tekst)
+
+
 class TestCaptKapitalTilbake(unittest.TestCase):
     """CAPT (rapportrunden 30.11.2026): utbyttet for tredje kvartal er
     tilbakebetaling av innbetalt kapital, men siden skattla det som utbytte.
