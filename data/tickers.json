@@ -1426,7 +1426,9 @@
       "type": "mulig_fusjon",
       "dato": "2026-09-11",
       "melding": "682083",
-      "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale om å slå seg sammen gjennom et aksjebytte. SED Energy Holdings skal være det børsnoterte morselskapet etterpå. Det er ennå ingen endelig avtale."
+      "ingen_utbytte": true,
+      "pause_etter": "2026-12-07",
+      "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale om å slå seg sammen gjennom et aksjebytte. SED Energy Holdings skal være det børsnoterte morselskapet etterpå. Det er ennå ingen endelig avtale. I rapporten for tredje kvartal skriver selskapet at utdelingene for andre halvår 2026 er utsatt til sammenslåingen er gjennomført, fordi avtalene ikke tillater utdelinger før det. Utdelingen for andre kvartal står fast."
     },
     "ask_egnet": true,
     "inkorporeringsland": "Kypros"

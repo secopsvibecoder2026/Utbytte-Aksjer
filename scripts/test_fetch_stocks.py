@@ -5482,9 +5482,10 @@ class TestRapportbunken2211Del2(unittest.TestCase):
         self.assertNotIn("på pause (24. aug", tekst)
         self.assertNotIn("betaler utbytte fire ganger", tekst)
 
-    def test_bare_bnor_har_flagget_i_tickers_json(self):
-        med = [t for t, h in fs.HENDELSE.items() if h.get("ingen_utbytte")]
-        self.assertEqual(med, ["BNOR"])
+    def test_bare_bnor_og_enh_har_flagget_i_tickers_json(self):
+        # ENH fikk flagget 02.12.2026 (eierens valg), se TestEnhUtsatteUtdelinger.
+        med = sorted(t for t, h in fs.HENDELSE.items() if h.get("ingen_utbytte"))
+        self.assertEqual(med, ["BNOR", "ENH"])
         h = fs.HENDELSE["BNOR"]
         self.assertEqual((h["type"], h["melding"], h["dato"]), ("fusjon", "680568", "2026-08-24"))
         self.assertTrue(fs.gyldig_hendelse(h))
@@ -7669,6 +7670,81 @@ class TestRapportrunden3011(unittest.TestCase):
         h = self._rad("ENH")["hendelse"]
         self.assertEqual((h["type"], h["melding"]), ("mulig_fusjon", "682083"))
         self.assertIn("ingen endelig avtale", h["tekst"])
+
+
+class TestEnhUtsatteUtdelinger(unittest.TestCase):
+    """ENH (eierens valg 30.11.2026): årsrate 0 til sammenslåingen med Ventura.
+
+    Rapporten for tredje kvartal (687604) sier at utdelingene for andre halvår
+    2026 er utsatt til etter sammenslåingen. Utdelingen for andre kvartal står
+    fast: ex 7. desember 2026, USD 0,0342 per aksje (685738). Den er kunngjort
+    etter hendelsens dato (11.09), så `pause_opphevet()` tok den som slutten på
+    pausen, og `ingen_utbytte` alene ville ikke nullet raten. `pause_etter` i
+    hendelsen sier at bare en ex-dato eller betaling etter den datoen opphever
+    pausen.
+    """
+
+    H = {"type": "mulig_fusjon", "dato": "2026-09-11", "melding": "682083",
+         "ingen_utbytte": True, "pause_etter": "2026-12-07",
+         "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale."}
+    ENH = {"ticker": "ENH", "navn": "SED Energy Holdings PLC", "frekvens": "Kvartalsvis",
+           "pris": 6.56, "utbytte_per_aksje": 0.61, "utbytte_yield": 9.3,
+           "ex_dato": "2026-12-07", "betaling_dato": "2026-12-11", "utbytte_12m": 0.872,
+           "utbytte_12m_liste": [{"ex_dato": "2026-02-18", "belop": 0.2631},
+                                 {"ex_dato": "2026-05-18", "belop": 0.2858},
+                                 {"ex_dato": "2026-08-17", "belop": 0.3231}],
+           "utbetalinger": [["2025-09-29", 0.5481], ["2026-02-18", 0.2631],
+                            ["2026-05-18", 0.2858], ["2026-08-17", 0.3231]],
+           "ar_med_utbytte": 3, "utbytteaar": [2024, 2025, 2026], "payout_ratio": 0}
+
+    def test_vedtatt_utdeling_foer_pause_etter_opphever_ikke_pausen(self):
+        a = dict(self.ENH)
+        self.assertTrue(fs.bruk_utbytte_pause(a, self.H, datetime.date(2026, 12, 2)))
+        self.assertEqual((a["utbytte_per_aksje"], a["utbytte_yield"], a["arsrate_kilde"]),
+                         (0.0, 0.0, "pause"))
+        self.assertEqual(a["utbytte_12m"], 0.872)          # det som er betalt, står
+
+    def test_utbetalingen_7_desember_opphever_ikke_pausen(self):
+        a = dict(self.ENH, utbetalinger=self.ENH["utbetalinger"] + [["2026-12-07", 0.32]],
+                 utbytte_12m_liste=self.ENH["utbytte_12m_liste"] + [{"ex_dato": "2026-12-07", "belop": 0.32}])
+        self.assertFalse(fs.pause_opphevet(a, self.H, datetime.date(2026, 12, 10)))
+        self.assertTrue(fs.bruk_utbytte_pause(a, self.H, datetime.date(2026, 12, 10)))
+
+    def test_ny_ex_dato_eller_betaling_etter_pause_etter_opphever_pausen(self):
+        i_dag = datetime.date(2027, 2, 1)
+        self.assertTrue(fs.pause_opphevet(dict(self.ENH, ex_dato="2027-03-01"), self.H, i_dag))
+        ny = dict(self.ENH, utbetalinger=self.ENH["utbetalinger"] + [["2027-01-20", 0.5]])
+        self.assertTrue(fs.pause_opphevet(ny, self.H, i_dag))
+
+    def test_uten_pause_etter_gjelder_hendelsens_dato_som_foer(self):
+        h = {k: v for k, v in self.H.items() if k != "pause_etter"}
+        self.assertTrue(fs.pause_opphevet(dict(self.ENH), h, datetime.date(2026, 12, 2)))
+        self.assertFalse(fs.bruk_utbytte_pause(dict(self.ENH), h, datetime.date(2026, 12, 2)))
+
+    def test_enh_i_tickers_json(self):
+        h = fs.HENDELSE["ENH"]
+        self.assertEqual((h["type"], h["melding"], h["dato"]), ("mulig_fusjon", "682083", "2026-09-11"))
+        self.assertIs(h["ingen_utbytte"], True)
+        self.assertEqual(h["pause_etter"], "2026-12-07")
+        self.assertTrue(fs.gyldig_hendelse(h))
+
+    def test_faq_sier_ikke_at_kunngjort_utdeling_er_stanset(self):
+        i_dag = datetime.date(2026, 12, 2)
+        a = dict(self.ENH)
+        fs.sett_hendelse(a, self.H, i_dag)
+        fs.bruk_utbytte_pause(a, self.H, i_dag)
+        tekst = json.dumps(fs._lag_faq_seksjon(a, i_dag), ensure_ascii=False)
+        self.assertIn("har utsatt utdelingene til sammenslåingen er gjennomført", tekst)
+        self.assertIn("ex-dato 7. des 2026, står fast", tekst)
+        self.assertNotIn("ikke kunngjort noen ny", tekst)
+        self.assertNotIn("på pause (11. sep", tekst)
+        # Etter ex-datoen er det ingen kunngjort utdeling å vise til.
+        etter = dict(self.ENH)
+        fs.sett_hendelse(etter, self.H, datetime.date(2026, 12, 10))
+        fs.bruk_utbytte_pause(etter, self.H, datetime.date(2026, 12, 10))
+        tekst = json.dumps(fs._lag_faq_seksjon(etter, datetime.date(2026, 12, 10)), ensure_ascii=False)
+        self.assertIn("har utsatt utdelingene", tekst)
+        self.assertNotIn("står fast", tekst)
 
 
 if __name__ == "__main__":

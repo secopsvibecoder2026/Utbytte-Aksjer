@@ -3705,8 +3705,8 @@ sentence on the lag between proposal and ex-date was removed to stay within the
   only what the report says.
 - **The event stays `mulig_fusjon`.** The report still says «letter of intent» and
   «subject to execution of a definitive combination agreement».
-- **The rate is not changed**, and it is the owner's call. `ingen_utbytte` (the
-  BNOR route) would not work as it stands: `pause_opphevet()` counts an ex-date
+- **The rate was left for the owner** (settled 2026-12-02, see «Owner's decisions
+  of 2026-11-30»). `ingen_utbytte` (the BNOR route) would not work as it stood: `pause_opphevet()` counts an ex-date
   after the event date as the end of the pause, and ENH's announced 7 December
   falls after both 11 September and the report. After 7 December the paid-12m
   rule holds four payments (February, May, August, December) and gives about
@@ -3722,6 +3722,41 @@ bid on the vessel Seagems has access to «men kontrakten var ikke signert», whi
 the report of 27 November overtakes (Safira awarded 17 November).
 
 Tests: `TestRapportrunden3011` (+2, one fails on the old text).
+
+## Owner's decisions of 2026-11-30 (fixed 2026-12-02)
+
+**ENH: annual rate 0 until the combination.** The owner chose to treat the
+deferral (report 687604) as a pause. SED Energy Holdings showed 0,61 kr (9,3 %)
+«annualisert», and after 7 December the paid-12m rule would have given about
+1,19 kr (18 %) from four payments, while the company has said nothing more comes
+before closing.
+
+- **Why `ingen_utbytte` alone did nothing.** `pause_opphevet()` counted any
+  ex-date or payment after the event date as the end of the pause. The event is
+  the letter of intent (11 September), and the Q2 distribution that stands (ex
+  7 December, 685738) falls after it, so the pause was lifted before it began.
+- **`pause_etter` in the event** moves that limit: only an ex-date or payment
+  after that date ends the pause. ENH carries `"ingen_utbytte": true,
+  "pause_etter": "2026-12-07"` on its `mulig_fusjon` event, which stays. Without
+  `pause_etter` the event date applies as before. The rule has no copy in
+  `ui.js`; the app reads `arsrate_kilde`.
+- **The page does not say the Q2 distribution is stopped.** The frequency FAQ
+  for a `mulig_fusjon` with a pause says the company has deferred its
+  distributions until the combination is completed, and while `ex_dato` is
+  ahead: «Utdelingen som alt er kunngjort, med ex-dato 7. des 2026, står fast».
+  The event text names the deferral and says the Q2 distribution stands. The
+  ex-date, the last day to buy and the payment date still show, which agrees
+  with that. The card reads «0,00 NOK, utdelinger på pause».
+- **Simulated** over all 155 rows on 2 and 10 December, old rule and old
+  `tickers.json` against new: only ENH moves (0,61 → 0). BNOR, ARCH and HSPG
+  stay at 0.
+- **Left as it is, on every paused page** (ARCH, BNOR, HSPG and now ENH): the
+  payment-year section still says «betaler ut fire ganger i året», and the
+  downturn test and the payout FAQ still read the payout ratio as if the dividend
+  ran. ENH's lead says the amount is not announced, because `annonsert_utland`
+  is empty although 685738 gives USD 0,0342 per share.
+
+Tests: `TestEnhUtsatteUtdelinger` (6), `TestRapportbunken2211Del2` (1 changed).
 
 ## App review of 2026-10-20
 
