@@ -3705,8 +3705,8 @@ sentence on the lag between proposal and ex-date was removed to stay within the
   only what the report says.
 - **The event stays `mulig_fusjon`.** The report still says «letter of intent» and
   «subject to execution of a definitive combination agreement».
-- **The rate is not changed**, and it is the owner's call. `ingen_utbytte` (the
-  BNOR route) would not work as it stands: `pause_opphevet()` counts an ex-date
+- **The rate was left for the owner** (settled 2026-12-02, see «Owner's decisions
+  of 2026-11-30»). `ingen_utbytte` (the BNOR route) would not work as it stood: `pause_opphevet()` counts an ex-date
   after the event date as the end of the pause, and ENH's announced 7 December
   falls after both 11 September and the report. After 7 December the paid-12m
   rule holds four payments (February, May, August, December) and gives about
@@ -3715,13 +3715,83 @@ sentence on the lag between proposal and ex-date was removed to stay within the
 **Left to the owner this round:** CAPT's `frekvens` (derived «Kvartalsvis» comes
 by itself on 9 December), ENH's annual rate, and a type for PLSV's strategic
 review of Seagems (no existing type fits; `mulig_fusjon` would promise a merger).
-Noted but not fixed: CAPT's `kapital_tilbake` is null although notice 687730 says
+Noted but not fixed then (both fixed 2026-12-02, see «Owner's decisions of
+2026-11-30»): CAPT's `kapital_tilbake` is null although notice 687730 says
 «by way of return of paid-in capital» (the title «declares dividend» is not in
 `_KAPITAL_TITTEL`), and PLSV's company text still says Petrobras had accepted the
 bid on the vessel Seagems has access to «men kontrakten var ikke signert», which
 the report of 27 November overtakes (Safira awarded 17 November).
 
 Tests: `TestRapportrunden3011` (+2, one fails on the old text).
+
+## Owner's decisions of 2026-11-30 (fixed 2026-12-02)
+
+**ENH: annual rate 0 until the combination.** The owner chose to treat the
+deferral (report 687604) as a pause. SED Energy Holdings showed 0,61 kr (9,3 %)
+«annualisert», and after 7 December the paid-12m rule would have given about
+1,19 kr (18 %) from four payments, while the company has said nothing more comes
+before closing.
+
+- **Why `ingen_utbytte` alone did nothing.** `pause_opphevet()` counted any
+  ex-date or payment after the event date as the end of the pause. The event is
+  the letter of intent (11 September), and the Q2 distribution that stands (ex
+  7 December, 685738) falls after it, so the pause was lifted before it began.
+- **`pause_etter` in the event** moves that limit: only an ex-date or payment
+  after that date ends the pause. ENH carries `"ingen_utbytte": true,
+  "pause_etter": "2026-12-07"` on its `mulig_fusjon` event, which stays. Without
+  `pause_etter` the event date applies as before. The rule has no copy in
+  `ui.js`; the app reads `arsrate_kilde`.
+- **The page does not say the Q2 distribution is stopped.** The frequency FAQ
+  for a `mulig_fusjon` with a pause says the company has deferred its
+  distributions until the combination is completed, and while `ex_dato` is
+  ahead: «Utdelingen som alt er kunngjort, med ex-dato 7. des 2026, står fast».
+  The event text names the deferral and says the Q2 distribution stands. The
+  ex-date, the last day to buy and the payment date still show, which agrees
+  with that. The card reads «0,00 NOK, utdelinger på pause».
+- **Simulated** over all 155 rows on 2 and 10 December, old rule and old
+  `tickers.json` against new: only ENH moves (0,61 → 0). BNOR, ARCH and HSPG
+  stay at 0.
+- **Left as it is, on every paused page** (ARCH, BNOR, HSPG and now ENH): the
+  payment-year section still says «betaler ut fire ganger i året», and the
+  downturn test and the payout FAQ still read the payout ratio as if the dividend
+  ran. ENH's lead says the amount is not announced, because `annonsert_utland`
+  is empty although 685738 gives USD 0,0342 per share.
+
+Tests: `TestEnhUtsatteUtdelinger` (6), `TestRapportbunken2211Del2` (1 changed).
+
+**CAPT's dividend is paid-in capital.** The Q3 dividend (NOK 3,50, ex
+9 December) is «by way of return of paid-in capital» in the board's notice
+(687730), and the page taxed it as a dividend. Two things stood in the way,
+and widening the title filter alone would not have been enough:
+
+- `_KAPITAL_TITTEL` did not read «Board of Directors declares dividend of …».
+  It now takes `declares dividend` and nothing wider.
+- **The newest matching notice decided alone.** «Key information» (687733)
+  came a minute after the board's notice and says nothing about the
+  classification, so `hent_kapitaltilbake()` returned None. A notice without
+  an answer now leaves the question to the other matching notices from the same
+  day. A notice from another day is about another payment and still ends the
+  search with None.
+- **Simulated** against NewsWeb for all 155 issuers, old code against new: only
+  CAPT moves (None → 1.0, 687730). The new title form matches three CAPT
+  notices and nothing else. Text lookups per run go from 95 to 100.
+
+Tests: `TestCaptKapitalTilbake` (4, two fail on the old code).
+
+**PLSV's company text was overtaken by the tender.** It said Petrobras had
+accepted the bid on the vessel Seagems has access to, «men kontrakten var ikke
+signert i september 2026». Seagems was awarded a four-year contract for Safira on
+17 November (686686, report 687610), and Petrobras has accepted the bid for Jade
+(686006). The sentence now says so, and one more names the strategic review the
+two owners started on 18 November, with no decision to transact (686756). Two
+claims from the same sources went with it: the co-owner is Vantris Energy in the
+notices (the text said Sapura), and «vurderer fortsatt om pengene fra salget skal
+gå til nye investeringer eller til å betale ned gjeld» is gone, since the report
+says the cash at closing went to a partial bond redemption. No `hendelse`, by the
+owner's choice. Passed `valider_innledning.py --skriv` (274 words). PLSV is not
+in `EN_TICKERE`, so no English translation goes stale.
+
+Tests: `TestPlsvTekst` (3, all fail on the old text).
 
 ## App review of 2026-10-20
 

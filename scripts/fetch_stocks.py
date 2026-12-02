@@ -1874,7 +1874,10 @@ _KAPITAL_TITTEL = re.compile(
     r"|\binformation relating to the (?:proposed |cash )?(?:dividend|distribution)"
     r"|\bdeclaration of (?:(?:extraordinary|special|interim)\s+)?(?:cash\s+)?"
     r"(?:dividend|distribution)"
-    r"|\bdistribution of shareholder return\b",
+    r"|\bdistribution of shareholder return\b"
+    # Capital Tankers (687730, 30.11.2026): «Board of Directors declares
+    # dividend of NOK 3.50 per share … by way of return of paid-in capital».
+    r"|\bdeclares dividend\b",
     re.I)
 
 
@@ -1888,22 +1891,30 @@ def hent_kapitaltilbake(ticker, i_dag=None):
     Skillet mellom None og UKJENT er hele poenget: en feilet henting er ikke
     bevis for at utbetalingen er vanlig utbytte, og skal ikke slette et merke
     vi hadde. Samme lærdom som «a failed fetch is evidence of nothing».
+
+    Sier den nyeste meldingen ingenting om kapital, leses de andre
+    utbyttemeldingene fra samme dag før svaret blir None. Capital Tankers sendte
+    «Key information» (687733) uten klassifisering og styremeldingen (687730)
+    med «by way of return of paid-in capital» samme morgen. En melding fra en
+    annen dag gjelder en annen utbetaling og avgjør ikke.
     """
     i_dag = i_dag or datetime.date.today()
     grense = (i_dag - datetime.timedelta(days=KAPITAL_MAKS_DAGER)).isoformat()
+    uten_svar_dag = None
     try:
         for msg in _newsweb_meldinger(ticker):
             if not _KAPITAL_TITTEL.search(msg.get("title") or ""):
                 continue
             dato = (msg.get("publishedTime") or "")[:10]
-            if dato < grense:
+            if dato < grense or (uten_svar_dag and dato != uten_svar_dag):
                 return None
             tekst = _newsweb_tekst(msg.get("messageId"))
             if not tekst.strip():
                 continue
             andel = _parse_kapitaltilbake(tekst)
             if andel is None:
-                return None
+                uten_svar_dag = dato
+                continue
             return {"andel": andel, "melding_dato": dato,
                     "melding_id": msg.get("messageId")}
     except Exception as e:
@@ -1995,9 +2006,18 @@ def pause_opphevet(a, h, i_dag=None):
     etter den, i serien vi har, eller en kunngjort ex-dato som ikke er passert
     (`ex_dato` kan være siste, passerte dato) betyr at utdelingene er tatt opp
     igjen. Uten dato i hendelsen kan vi ikke si det, og pausen står.
+
+    `pause_etter` i hendelsen flytter grensen når en utdeling som alt er
+    vedtatt, skal betales før pausen begynner. SED Energy Holdings (ENH)
+    utsatte utdelingene for andre halvår 2026 til etter sammenslåingen med
+    Ventura Offshore (rapporten 687604), men utdelingen for andre kvartal, ex
+    7. desember 2026 (685738), står fast. Med hendelsens dato (11.09) som grense
+    opphevet den kunngjorte ex-datoen pausen før den begynte. Med `pause_etter:
+    "2026-12-07"` er det bare en ex-dato eller betaling etter 7. desember som
+    gjør det.
     """
     i_dag = i_dag or datetime.date.today()
-    fra = (h or {}).get("dato") or ""
+    fra = (h or {}).get("pause_etter") or (h or {}).get("dato") or ""
     if not fra:
         return False
     ex = a.get("ex_dato") or ""
@@ -7133,6 +7153,15 @@ def _lag_faq_seksjon(a, today):
             meldt = f" ({_fmt_dato(dato)})" if dato else ""
             svar = (f"{navn} har satt utdelingene til aksjonærene på pause{meldt}, og det er "
                     f"ikke kunngjort noen ny. Før pausen betalte selskapet ut {freq_tekst}.")
+            if (a.get("hendelse") or {}).get("type") == "mulig_fusjon":
+                # SED Energy Holdings (02.12.2026): utdelingene for andre halvår er
+                # utsatt til sammenslåingen, men den som alt er kunngjort, står.
+                # «Ikke kunngjort noen ny» ville sagt at den også er stanset.
+                ex = a.get("ex_dato") or ""
+                fast = (f" Utdelingen som alt er kunngjort, med ex-dato {_fmt_dato(ex)}, står fast."
+                        if ex and ex >= str(today)[:10] else "")
+                svar = (f"{navn} har utsatt utdelingene til sammenslåingen er gjennomført.{fast} "
+                        f"Til nå har selskapet betalt ut {freq_tekst}.")
             if (a.get("hendelse") or {}).get("type") == "fusjon":
                 # BlueNord (24.11.2026): datoen er fusjonsvedtaket, ikke en pause.
                 # Selskapet har sagt at det ikke vedtar flere utbytter før
