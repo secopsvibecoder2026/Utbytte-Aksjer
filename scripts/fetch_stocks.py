@@ -1874,7 +1874,10 @@ _KAPITAL_TITTEL = re.compile(
     r"|\binformation relating to the (?:proposed |cash )?(?:dividend|distribution)"
     r"|\bdeclaration of (?:(?:extraordinary|special|interim)\s+)?(?:cash\s+)?"
     r"(?:dividend|distribution)"
-    r"|\bdistribution of shareholder return\b",
+    r"|\bdistribution of shareholder return\b"
+    # Capital Tankers (687730, 30.11.2026): «Board of Directors declares
+    # dividend of NOK 3.50 per share … by way of return of paid-in capital».
+    r"|\bdeclares dividend\b",
     re.I)
 
 
@@ -1888,22 +1891,30 @@ def hent_kapitaltilbake(ticker, i_dag=None):
     Skillet mellom None og UKJENT er hele poenget: en feilet henting er ikke
     bevis for at utbetalingen er vanlig utbytte, og skal ikke slette et merke
     vi hadde. Samme lærdom som «a failed fetch is evidence of nothing».
+
+    Sier den nyeste meldingen ingenting om kapital, leses de andre
+    utbyttemeldingene fra samme dag før svaret blir None. Capital Tankers sendte
+    «Key information» (687733) uten klassifisering og styremeldingen (687730)
+    med «by way of return of paid-in capital» samme morgen. En melding fra en
+    annen dag gjelder en annen utbetaling og avgjør ikke.
     """
     i_dag = i_dag or datetime.date.today()
     grense = (i_dag - datetime.timedelta(days=KAPITAL_MAKS_DAGER)).isoformat()
+    uten_svar_dag = None
     try:
         for msg in _newsweb_meldinger(ticker):
             if not _KAPITAL_TITTEL.search(msg.get("title") or ""):
                 continue
             dato = (msg.get("publishedTime") or "")[:10]
-            if dato < grense:
+            if dato < grense or (uten_svar_dag and dato != uten_svar_dag):
                 return None
             tekst = _newsweb_tekst(msg.get("messageId"))
             if not tekst.strip():
                 continue
             andel = _parse_kapitaltilbake(tekst)
             if andel is None:
-                return None
+                uten_svar_dag = dato
+                continue
             return {"andel": andel, "melding_dato": dato,
                     "melding_id": msg.get("messageId")}
     except Exception as e:

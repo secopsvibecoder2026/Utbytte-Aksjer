@@ -7747,5 +7747,61 @@ class TestEnhUtsatteUtdelinger(unittest.TestCase):
         self.assertNotIn("står fast", tekst)
 
 
+class TestCaptKapitalTilbake(unittest.TestCase):
+    """CAPT (rapportrunden 30.11.2026): utbyttet for tredje kvartal er
+    tilbakebetaling av innbetalt kapital, men siden skattla det som utbytte.
+
+    Styremeldingen (687730, «Board of Directors declares dividend of NOK 3.50 per
+    share») sier «by way of return of paid-in capital». «Key information»-
+    meldingen samme morgen (687733) sier ingenting om klassifiseringen, og den
+    er nyest. Tittelfilteret slapp ikke inn styremeldingen, og den tomme
+    «Key information»-meldingen avgjorde alene.
+    """
+
+    LISTE = [
+        {"title": "Key information relating to the cash dividend to be paid by Capital Tankers Corp.",
+         "messageId": 687733, "publishedTime": "2026-11-30T07:01:05Z"},
+        {"title": "Capital Tankers Corp.   Board of Directors declares dividend of NOK 3.50 per share",
+         "messageId": 687730, "publishedTime": "2026-11-30T07:00:10Z"},
+    ]
+    TEKST = {
+        687733: ("Dividend amount: NOK 3.50 per share\nAnnounced currency: NOK\n"
+                 "Ex-date: 9 December 2026\nPayment date: on or about 17 December 2026"),
+        687730: ("the Company's board of directors has resolved a cash dividend payment of "
+                 "NOK 3.50 per share in the Company for the third quarter of 2026, by way of "
+                 "return of paid-in capital (the \"Dividend\")."),
+    }
+
+    def _hent(self, liste, tekst):
+        gml_liste, gml_tekst = fs._newsweb_meldinger, fs._newsweb_tekst
+        fs._newsweb_meldinger = lambda _t: liste
+        fs._newsweb_tekst = lambda m: tekst.get(m, "")
+        try:
+            return fs.hent_kapitaltilbake("CAPT", i_dag=datetime.date(2026, 12, 2))
+        finally:
+            fs._newsweb_meldinger, fs._newsweb_tekst = gml_liste, gml_tekst
+
+    def test_tittelen_leses(self):
+        self.assertTrue(fs._KAPITAL_TITTEL.search(self.LISTE[1]["title"]))
+        self.assertEqual(fs._parse_kapitaltilbake(self.TEKST[687730]), 1.0)
+
+    def test_styremeldingen_samme_dag_gir_kapital(self):
+        kt = self._hent(self.LISTE, self.TEKST)
+        self.assertEqual((kt["andel"], kt["melding_id"], kt["melding_dato"]),
+                         (1.0, 687730, "2026-11-30"))
+
+    def test_en_eldre_melding_avgjoer_ikke_den_nyeste_utbetalingen(self):
+        # Den nyeste utbyttemeldingen sier ingenting. En kapitalmelding fra en
+        # annen dag gjelder en annen utbetaling og skal ikke merke denne.
+        liste = [self.LISTE[0], dict(self.LISTE[1], publishedTime="2026-08-28T07:00:00Z")]
+        self.assertIsNone(self._hent(liste, self.TEKST))
+
+    def test_andre_tittelformer_leses_ikke(self):
+        for t in ("Capital Tankers Corp. Announces Q3 2026 Financial Results",
+                  "Company X declares intention to pay dividend",
+                  "Board declares a special dividend"):
+            self.assertFalse(fs._KAPITAL_TITTEL.search(t), t)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

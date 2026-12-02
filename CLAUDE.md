@@ -3715,7 +3715,8 @@ sentence on the lag between proposal and ex-date was removed to stay within the
 **Left to the owner this round:** CAPT's `frekvens` (derived «Kvartalsvis» comes
 by itself on 9 December), ENH's annual rate, and a type for PLSV's strategic
 review of Seagems (no existing type fits; `mulig_fusjon` would promise a merger).
-Noted but not fixed: CAPT's `kapital_tilbake` is null although notice 687730 says
+Noted but not fixed then (both fixed 2026-12-02, see «Owner's decisions of
+2026-11-30»): CAPT's `kapital_tilbake` is null although notice 687730 says
 «by way of return of paid-in capital» (the title «declares dividend» is not in
 `_KAPITAL_TITTEL`), and PLSV's company text still says Petrobras had accepted the
 bid on the vessel Seagems has access to «men kontrakten var ikke signert», which
@@ -3757,6 +3758,25 @@ before closing.
   is empty although 685738 gives USD 0,0342 per share.
 
 Tests: `TestEnhUtsatteUtdelinger` (6), `TestRapportbunken2211Del2` (1 changed).
+
+**CAPT's dividend is paid-in capital.** The Q3 dividend (NOK 3,50, ex
+9 December) is «by way of return of paid-in capital» in the board's notice
+(687730), and the page taxed it as a dividend. Two things stood in the way,
+and widening the title filter alone would not have been enough:
+
+- `_KAPITAL_TITTEL` did not read «Board of Directors declares dividend of …».
+  It now takes `declares dividend` and nothing wider.
+- **The newest matching notice decided alone.** «Key information» (687733)
+  came a minute after the board's notice and says nothing about the
+  classification, so `hent_kapitaltilbake()` returned None. A notice without
+  an answer now leaves the question to the other matching notices from the same
+  day. A notice from another day is about another payment and still ends the
+  search with None.
+- **Simulated** against NewsWeb for all 155 issuers, old code against new: only
+  CAPT moves (None → 1.0, 687730). The new title form matches three CAPT
+  notices and nothing else. Text lookups per run go from 95 to 100.
+
+Tests: `TestCaptKapitalTilbake` (4, two fail on the old code).
 
 ## App review of 2026-10-20
 
