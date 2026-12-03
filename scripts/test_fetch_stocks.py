@@ -976,7 +976,9 @@ class TestYieldErDelaar(unittest.TestCase):
         deres = {a["ticker"] for a in aksjer if sjekk7(a)}
         self.assertEqual(mine, deres,
                          f"regelen har glidd fra hverandre: {mine ^ deres}")
-        self.assertTrue(mine, "ingen aksjer flagget — er datasettet tomt?")
+        # Ingen flagget er et gyldig utfall (alle delår er rettet). Vakten gjelder
+        # bare at datasettet ikke er tomt, ellers sammenlignes to tomme mengder.
+        self.assertTrue(aksjer, "datasettet er tomt")
 
 
 class TestUtbetaltHittil(unittest.TestCase):
@@ -1585,17 +1587,18 @@ class TestNoramMaanedsmelding(unittest.TestCase):
 
 
 class TestAkvaHendelse(unittest.TestCase):
-    """AKVA-teksten sto på 92 % og «akseptperioden løper til 20. november» etter at
-    perioden var over. Meldingen 687133 (23.11.2026) sier 98,82 %, godkjenning fra
-    Konkurransetilsynet 13. november, og at bare godkjenning i Storbritannia mangler."""
+    """AKVA-teksten sto på «oppgjøret skjer innen ti virkedager» etter at tilbudet var
+    gjennomført. Meldingen 687980 (02.12.2026) sier at oppgjøret er gjort og at
+    kjøperen eier om lag 98,83 prosent; tvangsinnløsning og avnotering er ikke datert."""
 
     def test_teksten_folger_meldingen(self):
         h = fs.HENDELSE["AKVA"]
-        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "687133"))
-        for ledd in ("98,82 prosent", "Akseptperioden gikk ut 20. november 2026",
-                     "Konkurransetilsynet godkjente 13. november", "britiske myndigheter"):
+        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "687980"))
+        for ledd in ("gjennomført", "2. desember 2026", "98,83 prosent",
+                     "ikke kunngjort"):
             self.assertIn(ledd, h["tekst"])
-        for gammelt in ("92 prosent", "løper til"):
+        for gammelt in ("92 prosent", "løper til", "innen ti virkedager",
+                        "britiske myndigheter"):
             self.assertNotIn(gammelt, h["tekst"])
         self.assertTrue(fs.gyldig_hendelse(h))
 

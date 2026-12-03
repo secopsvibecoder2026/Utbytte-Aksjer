@@ -6256,3 +6256,23 @@ real dataset.
 
 Tests: `TestBetaltFraSerie`, `TestUtbyttePerioder`, `TestVistOverBetalt` (13)
 and the same cases in `ui.test.js` (6), so template and app cannot drift.
+
+## AKVA's settlement and a test that needed a flagged stock (2026-12-03)
+
+Yanmar's offer for AKVA was settled on 2 December (NewsWeb 687980, 687988):
+the offeror holds about 98,83 %, and compulsory acquisition and delisting
+follow with no date. The event text still said settlement would come within ten
+business days of the buyer's notice. It now says the offer is completed.
+**Move AKVA to `/avnoteringer/` when Oslo Børs strikes the shares.**
+
+`TestYieldErDelaar.test_samsvar_med_valider_data` asserted that at least one
+stock is flagged by Sjekk 7. After the HAFNI and OKEA fixes none is, so the
+test failed on main after the 19:35 data run (the previous CI run was earlier).
+Zero flagged stocks is a good outcome; the guard now only requires a non-empty
+dataset. The two implementations are still compared on every run.
+
+The queue of `kvartalsrapport.py --ko` held two false hits: NORAM (the Q3
+presentation, 687417, is the same period as the saved 687324) and OTEC (a
+Bemobi report, 686525).
+
+Tests: `TestAkvaHendelse` (1 rewritten).
