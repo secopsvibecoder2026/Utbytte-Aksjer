@@ -3751,13 +3751,69 @@ before closing.
 - **Simulated** over all 155 rows on 2 and 10 December, old rule and old
   `tickers.json` against new: only ENH moves (0,61 → 0). BNOR, ARCH and HSPG
   stay at 0.
-- **Left as it is, on every paused page** (ARCH, BNOR, HSPG and now ENH): the
-  payment-year section still says «betaler ut fire ganger i året», and the
-  downturn test and the payout FAQ still read the payout ratio as if the dividend
-  ran. ENH's lead says the amount is not announced, because `annonsert_utland`
-  is empty although 685738 gives USD 0,0342 per share.
+- **The paused pages are fixed the same day**, see «Paused pages say nothing
+  about a running dividend» below.
 
 Tests: `TestEnhUtsatteUtdelinger` (6), `TestRapportbunken2211Del2` (1 changed).
+
+### Paused pages say nothing about a running dividend (2026-12-02)
+
+On ARCH, BNOR, HSPG and ENH (`arsrate_kilde: "pause"`) the payment-year section
+said «betaler ut fire ganger i året» with an amount per payment, the downturn
+test and the payout FAQ read the payout ratio as if the dividend ran, HSPG's two
+risk lists said «deler ut mer enn det tjener» (104 %), and ENH, whose
+`mulig_fusjon` is not in `HENDELSE_UTEN_MAL`, kept «Passer for … utbyttet kommer
+fire ganger i året». The owner chose to remove these parts, not to write them
+in the past tense.
+
+- `utdelinger_paa_pause()` in `fetch_stocks.py` and `utdelingerPaaPause()` in
+  `ui.js` read `arsrate_kilde`. On a paused page `_lag_utbetalingsaar()` and
+  `_lag_nedtur_test()` return nothing, the FAQ has no payout answer,
+  `_beregn_mal_py()` / `beregnMal()` give no goals, and the payout points in
+  `_selskapsrisikoer()`, `_lag_investor_badges()` and `forklarRisiko()` are
+  left out. The risk score is unchanged.
+- **The subtitle** reads «utdelinger på pause» instead of «Kvartalsvis
+  utbytte», as the card does, and the key figure reads «Kvartalsvis før
+  pausen». The frequency FAQ already said what the rhythm was.
+- **What stays:** «Faktisk betalt», the history table and chart, «Utbyttehistorikken
+  kort fortalt», the payout ratio as a number in the key figures, and on ENH the
+  announced ex-date, which the event text says stands. None of the removed
+  sections had an anchor or a tab.
+- **Simulated** by rendering all 155 stock pages with old and new code: ARCH,
+  BNOR, HSPG and ENH change, nothing else. In the app only ENH (goals) and HSPG
+  (payout point) change.
+
+Tests: `TestPauseSider` (7, six fail on the old code) and `ui.test.js` (+1).
+
+### ENH's amount per share was in a parenthesis (2026-12-02)
+
+ENH's lead said «beløpet er ikke kunngjort ennå» for the distribution with
+ex-date 7 December, and `annonsert_utland` was empty. The notice (685738, and
+685635 and 681651 before it) reads «Distribution amount: USD 25.0 million (USD
+0.0342 / NOK 0.32 per share)». `_BLOKK_BELOP_RE` rejects «25.0 million» as the
+total, which is right, and nothing read the parenthesis. Neither the title
+filter, the currency nor the pause was the cause.
+
+- `_parentes_belop()` reads the amounts in a parenthesis that ends «per share»
+  on the amount line, and only when that line gave no amount. One amount per
+  currency and at most one foreign currency, or nothing.
+- **The kroner figure is an estimate.** The notice says «The NOK amount per
+  share will be announced on 7 December … currently estimated to NOK 0.32».
+  `_NOK_ANSLAG_RE` drops a NOK amount the notice calls an estimate, so ENH
+  gets USD 0,0342 in `annonsert_utland` and no `annonsert_utbytte`. Without
+  that wording the kroner amount is the main one, as for BW LPG.
+- **The page:** title «SED Energy utbytte 2026: 0,0342 USD per aksje – ex-dato
+  7. des», the lead says the amount is declared in USD and converted at
+  payment, and `/utbyttekalender/` shows «0,0342 USD». The annual rate stays 0
+  (pause); `annonsert_utland` does not feed rule 5 because ENH has no
+  `annonsert_utbytte`.
+- **Simulated** against NewsWeb for all 155 issuers, old parser against new:
+  888 dividend and distribution notices since 1 August 2025, three change, all
+  ENH. `hent_newsweb_ex_dato()` moves only ENH (amount added), and
+  `ekstraordinaere_i_vindu()` and `annonsert_er_ekstraordinaer()` give the same
+  answer for every issuer.
+
+Tests: `TestEnhParentesBelop` (5, three fail on the old code).
 
 **CAPT's dividend is paid-in capital.** The Q3 dividend (NOK 3,50, ex
 9 December) is «by way of return of paid-in capital» in the board's notice

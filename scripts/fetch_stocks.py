@@ -1036,6 +1036,57 @@ _PROSA_PER_AKSJE_RE = re.compile(
     + r"(?!\s*(?:m\b|mn\b|mill|bn\b|billion|mrd))", re.I)
 
 
+# Beløpet per aksje i parentes etter totalen. ENH skriver «Distribution amount:
+# USD 25.0 million (USD 0.0342 / NOK 0.32 per share)» (685738). `_BLOKK_BELOP_RE`
+# avviser totalen, og parentesen ble aldri lest: `annonsert_utland` var tom, og
+# ingressen sa at beløpet ikke var kunngjort (eierens gjennomgang 30.11.2026).
+# Parentesen må ende på «per share» og stå på samme linje som beløpsetiketten.
+_PARENTES_PER_AKSJE_RE = re.compile(
+    r"(?:dividend|distribution)\s+amount\s*:[^\n(]*\(([^()\n]{1,80}?)\s*per\s+share\s*\)", re.I)
+_PARENTES_BELOP_RE = re.compile(_PROSA_VALUTA + r"\s*" + _PROSA_TALL, re.I)
+# Et kronebeløp meldingen selv kaller et anslag. ENH: «The NOK amount per share
+# will be announced on 7 December … and is currently estimated to NOK 0.32».
+_NOK_ANSLAG_RE = re.compile(
+    r"\b(?:estimated|approximately|approx\.|indicative(?:ly)?)\s+(?:to\s+|at\s+)?NOK\b"
+    r"|\bNOK\s+amount\b[^.\n]{0,60}\bwill\s+be\s+(?:announced|published|set|fixed)", re.I)
+
+
+def _parentes_belop(tekst, kroner_anslag=None):
+    """Beløpet per aksje fra parentesen etter totalen, eller None.
+
+    Samme form som `_prosa_belop()`: kroner er hovedbeløpet og selskapets
+    valuta står som `belop_utland`. Et kronebeløp meldingen kaller et anslag,
+    tas ikke med; da er dollarbeløpet hovedbeløpet. None når parentesen er
+    tvetydig: samme valuta to ganger, to fremmede valutaer, eller intet
+    beløp med valuta. Dollar regnes aldri om. `kroner_anslag` gis av
+    kallstedet når anslaget står et annet sted i meldingen enn blokken.
+    """
+    m = _PARENTES_PER_AKSJE_RE.search(tekst or "")
+    if not m:
+        return None
+    per_valuta = {}
+    for b in _PARENTES_BELOP_RE.finditer(m.group(1)):
+        kode = b.group(1).upper()
+        valuta = "USD" if kode in ("US$", "$") else kode
+        belop = round(_tall(b.group(2)), 6)
+        if belop <= 0 or valuta in per_valuta:
+            return None
+        per_valuta[valuta] = belop
+    if kroner_anslag is None:
+        kroner_anslag = bool(_NOK_ANSLAG_RE.search(tekst))
+    if "NOK" in per_valuta and kroner_anslag:
+        per_valuta.pop("NOK")
+    utenlandske = [v for v in per_valuta if v != "NOK"]
+    if not per_valuta or len(utenlandske) > 1:
+        return None
+    if "NOK" in per_valuta:
+        return {"belop": per_valuta["NOK"], "valuta": "NOK",
+                "belop_utland": per_valuta[utenlandske[0]] if utenlandske else None,
+                "valuta_utland": utenlandske[0] if utenlandske else None}
+    return {"belop": per_valuta[utenlandske[0]], "valuta": utenlandske[0],
+            "belop_utland": None, "valuta_utland": None}
+
+
 def _prosa_belop(tekst):
     """Beløpet per aksje når en melding oppgir det i løpende tekst, ellers None.
 
@@ -1192,6 +1243,13 @@ def _parse_utbetalinger(tekst):
         kode = (b.group(1) or "").upper() if b else ""
         valuta = (("USD" if kode == "$" else kode) or valuta_i_teksten) if b else None
         belop_utland = valuta_utland = None
+        # Står bare totalen på linjen, kan beløpet per aksje stå i parentes etter
+        # den (ENH 685738). Kronebeløpet brukes ikke når meldingen kaller det et
+        # anslag; det gjelder hele meldingen, ikke bare blokken.
+        par = None if b else _parentes_belop(blokk, kroner_anslag=bool(_NOK_ANSLAG_RE.search(tekst)))
+        if par:
+            belop, valuta = par["belop"], par["valuta"]
+            belop_utland, valuta_utland = par["belop_utland"], par["valuta_utland"]
         # Finnes ingen «Dividend amount»-linje, leses beløpet i teksten (BW LPG).
         # En linje uten valuta (DNB) går ikke den veien: den har et beløp vi ikke
         # kan sette en valuta på, og teksten kan gjelde noe annet.
@@ -2060,6 +2118,19 @@ def bruk_utbytte_pause(a, h, i_dag=None):
     a.pop("arsrate_ekstra_trukket", None)
     a.pop("arsrate_antall", None)
     return True
+
+
+def utdelinger_paa_pause(a):
+    """Om siden står med utdelinger på pause (`arsrate_kilde: "pause"`).
+
+    Eierens valg 30.11.2026 (rettet 02.12): på disse sidene tas delene som
+    regner som om utbyttet går, bort, i stedet for å skrives i fortid.
+    Utbetalingsåret («betaler ut fire ganger i året», beløp per utbetaling),
+    nedturtesten, payout-svaret i FAQ, payout-punktene i risikolistene og
+    «Passer for». Historikken og «Faktisk betalt» står, for de er fakta.
+    Speiles av `utdelingerPaaPause()` i ui.js.
+    """
+    return (a or {}).get("arsrate_kilde") == "pause"
 
 
 def i_rangering(a):
@@ -5543,7 +5614,10 @@ def _selskapsrisikoer(a):
     # Payout: bare når vi faktisk har tallet. 0 betyr ukjent, ikke lav.
     # Over 100 % er ikke «nesten hele»: SPOG fikk det med 130 %, mens samme
     # side sa «deler i dag ut mer enn selskapet tjener» (2026-10-19).
-    if payout >= 100:
+    # På pause deles ingenting ut (HSPG med 104 %, 02.12.2026).
+    if utdelinger_paa_pause(a):
+        pass
+    elif payout >= 100:
         ut.append(
             f"Payout ratio på {_pst(payout, 0)} betyr at selskapet deler ut mer "
             f"enn det tjener. Det kan ikke vare uten at inntjeningen tar seg opp"
@@ -5900,6 +5974,9 @@ def _lag_nedtur_test(a):
     payout = a.get("payout_ratio") or 0
     if not 70 < payout < 500:
         return ""
+    # Ikke noe løpende utbytte å teste (ENH, payout 73 %, 02.12.2026).
+    if utdelinger_paa_pause(a):
+        return ""
 
     navn = a.get("navn") or a.get("ticker") or ""
     # Hvor mye kan inntjeningen falle før payout treffer 100 %?
@@ -5984,6 +6061,10 @@ def _lag_utbetalingsaar(a):
     """
     mnd = a.get("utbetalingsmaaneder") or []
     if len(mnd) < 2:
+        return ""
+    # «Betaler ut fire ganger i året» sto på ENH og ARCH etter at utdelingene
+    # var satt på pause (eierens valg 30.11.2026: bort, ikke fortid).
+    if utdelinger_paa_pause(a):
         return ""
 
     navn = a.get("navn") or a.get("ticker") or ""
@@ -6710,7 +6791,9 @@ def vekst_fra_topp(a, i_dag=None):
 
 def _beregn_mal_py(a):
     mal = []
-    if hendelse_uten_mal(a):
+    # Også på pause når hendelsen ellers beholder målene: ENH (mulig_fusjon)
+    # fikk «utbyttet kommer fire ganger i året» med utdelingene utsatt (02.12.2026).
+    if hendelse_uten_mal(a) or utdelinger_paa_pause(a):
         return mal
     sektor = a.get('sektor', '')
     # Uten kutt: SRHA fikk «Stabil inntekt … uten store overraskelser» med
@@ -6782,7 +6865,10 @@ def _lag_investor_badges(a):
         risiko_punkter.append(f'Utbyttet er satt ned før, sist i {kutt[-1][1]["ar"]}'
                               + _pauser_etter_tekst(a, kutt[-1][1]["ar"]))
 
-    if payout > 90:
+    if utdelinger_paa_pause(a):
+        # HSPG: «lite buffer ved inntjeningsfall» om et utbytte banken ikke betaler.
+        pass
+    elif payout > 90:
         risiko_punkter.append(f'Svært høy payout ratio ({_pst(payout, 0)}) — lite buffer ved inntjeningsfall')
     elif payout > 75:
         risiko_punkter.append(f'Høy payout ratio ({_pst(payout, 0)}) — begrenset reinvesteringsevne')
@@ -7254,7 +7340,8 @@ def _lag_faq_seksjon(a, today):
         qas.append((f"Hva er skatten på utbytte fra {ticker}?", svar))
 
     # 5. Utbyttebærekraft — ikke når det ikke er noe løpende utbytte å bære.
-    if payout > 0 and a.get("arsrate_kilde") not in ("ingen_lopende", "kun_engangs"):
+    #    Heller ikke på pause: ENH fikk «anses bærekraftig» med 73 % (02.12.2026).
+    if payout > 0 and a.get("arsrate_kilde") not in ("ingen_lopende", "kun_engangs", "pause"):
         if payout < 50:
             vurd = (f"En payout ratio under 50 % betyr at mer enn halvparten av overskuddet beholdes i selskapet. "
                     f"Det gir {navn} god buffer til å opprettholde — eller øke — utbyttet selv om inntjeningen svinger.")
@@ -8533,6 +8620,12 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
                     "" if delaar else
                     ' <span class="kcard-note">annualisert</span>'
                     if frekvens in ("Kvartalsvis", "Halvårlig", "Månedlig") else "")
+    # «Kvartalsvis utbytte» i undertittelen sa at utbyttet går, på sider der
+    # utdelingene er på pause (ARCH, BNOR, HSPG, ENH, 02.12.2026). Rytmen før
+    # pausen står i nøkkeltallene og i FAQ-svaret om frekvens.
+    pause = utdelinger_paa_pause(a)
+    frekvens_sub = "utdelinger på pause" if pause else f"{frekvens} utbytte"
+    frekvens_rad = f"{frekvens} før pausen" if pause and frekvens != "—" else frekvens
     snitt5  = a.get("snitt_yield_5ar") or 0
     valuta  = a.get("valuta") or "NOK"
     payout  = a.get("payout_ratio") or 0
@@ -8652,7 +8745,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
         "<thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead>"
         "<tbody>"
         f"<tr><td>Sektor</td><td>{sektor}</td></tr>"
-        f"<tr><td>Frekvens</td><td>{frekvens}</td></tr>"
+        f"<tr><td>Frekvens</td><td>{frekvens_rad}</td></tr>"
         f"<tr><td>Utbytte per aksje</td><td>{_nf(upa, 2)} {valuta}</td></tr>"
         f"<tr><td>Direkteavkastning</td><td>{f'{_pst(yield_, 2)}' if yield_ else '—'}</td></tr>"
         f"<tr><td>{snitt_navn(a)} yield</td><td>{_pst(snitt5, 2) if snitt5 else '—'}</td></tr>"
@@ -8801,7 +8894,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   {brod_html}
 
   <h1 class="side-h1">{h1_tekst}</h1>
-  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens} utbytte · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if ticker in EN_TICKERE else ""}
+  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if ticker in EN_TICKERE else ""}
   {ingress_html}
 
   {kurshode_html}
