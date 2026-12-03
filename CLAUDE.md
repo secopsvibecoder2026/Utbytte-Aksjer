@@ -3785,6 +3785,36 @@ in the past tense.
 
 Tests: `TestPauseSider` (7, six fail on the old code) and `ui.test.js` (+1).
 
+### ENH's amount per share was in a parenthesis (2026-12-02)
+
+ENH's lead said «beløpet er ikke kunngjort ennå» for the distribution with
+ex-date 7 December, and `annonsert_utland` was empty. The notice (685738, and
+685635 and 681651 before it) reads «Distribution amount: USD 25.0 million (USD
+0.0342 / NOK 0.32 per share)». `_BLOKK_BELOP_RE` rejects «25.0 million» as the
+total, which is right, and nothing read the parenthesis. Neither the title
+filter, the currency nor the pause was the cause.
+
+- `_parentes_belop()` reads the amounts in a parenthesis that ends «per share»
+  on the amount line, and only when that line gave no amount. One amount per
+  currency and at most one foreign currency, or nothing.
+- **The kroner figure is an estimate.** The notice says «The NOK amount per
+  share will be announced on 7 December … currently estimated to NOK 0.32».
+  `_NOK_ANSLAG_RE` drops a NOK amount the notice calls an estimate, so ENH
+  gets USD 0,0342 in `annonsert_utland` and no `annonsert_utbytte`. Without
+  that wording the kroner amount is the main one, as for BW LPG.
+- **The page:** title «SED Energy utbytte 2026: 0,0342 USD per aksje – ex-dato
+  7. des», the lead says the amount is declared in USD and converted at
+  payment, and `/utbyttekalender/` shows «0,0342 USD». The annual rate stays 0
+  (pause); `annonsert_utland` does not feed rule 5 because ENH has no
+  `annonsert_utbytte`.
+- **Simulated** against NewsWeb for all 155 issuers, old parser against new:
+  888 dividend and distribution notices since 1 August 2025, three change, all
+  ENH. `hent_newsweb_ex_dato()` moves only ENH (amount added), and
+  `ekstraordinaere_i_vindu()` and `annonsert_er_ekstraordinaer()` give the same
+  answer for every issuer.
+
+Tests: `TestEnhParentesBelop` (5, three fail on the old code).
+
 **CAPT's dividend is paid-in capital.** The Q3 dividend (NOK 3,50, ex
 9 December) is «by way of return of paid-in capital» in the board's notice
 (687730), and the page taxed it as a dividend. Two things stood in the way,

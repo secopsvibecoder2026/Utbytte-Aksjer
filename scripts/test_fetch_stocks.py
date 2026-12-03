@@ -7837,6 +7837,63 @@ class TestPauseSider(unittest.TestCase):
         self.assertIn("<td>Frekvens</td><td>Kvartalsvis</td>", side)
 
 
+class TestEnhParentesBelop(unittest.TestCase):
+    """ENH 685738: beløpet per aksje står i parentes etter totalen (02.12.2026).
+
+    «Distribution amount: USD 25.0 million (USD 0.0342 / NOK 0.32 per share)».
+    `_BLOKK_BELOP_RE` avviste «25.0 million» som totalen og leste aldri
+    parentesen, så `annonsert_utland` var tom og ingressen sa at beløpet ikke
+    var kunngjort. Kronebeløpet er et anslag («currently estimated to NOK
+    0.32»; det endelige kunngjøres 7. desember) og brukes ikke.
+    """
+
+    ENH = ("The proposed cash distribution of USD 25.0 million for the second quarter will be "
+           "distributed as a repayment of paid in capital. The distribution for shares registered "
+           "with Euronext VPS will be paid out in NOK. The NOK amount per share will be announced "
+           "on 7 December, along with the ex-distribution notice, and is currently estimated to "
+           "NOK 0.32 per share.\n\n"
+           "Distribution amount: USD 25.0 million (USD 0.0342 / NOK 0.32 per share)\n"
+           "Last day including right: 4 December 2026*\nEx-date: 7 December 2026*\n"
+           "Record date: 8 December 2026*\nPayment date: on or about 11 December 2026*\n")
+    I_DAG = datetime.date(2026, 12, 3)
+
+    def test_enh_gir_dollarbelopet_per_aksje(self):
+        u = fs.neste_utbetaling(self.ENH, self.I_DAG)
+        self.assertEqual((u["ex_dato"], u["betaling_dato"]), ("2026-12-07", "2026-12-11"))
+        self.assertEqual((u["belop"], u["valuta"]), (0.0342, "USD"))
+        # Kronebeløpet er et anslag, ikke kunngjort.
+        self.assertIsNone(u["belop_utland"])
+
+    def test_kroner_uten_anslag_er_hovedbelopet(self):
+        tekst = ("Distribution amount: USD 25.0 million (USD 0.0342 / NOK 0.35 per share)\n"
+                 "Ex-date: 7 December 2026\n")
+        u = fs.neste_utbetaling(tekst, self.I_DAG)
+        self.assertEqual((u["belop"], u["valuta"], u["belop_utland"], u["valuta_utland"]),
+                         (0.35, "NOK", 0.0342, "USD"))
+
+    def test_bare_totalen_gir_fortsatt_intet(self):
+        tekst = "Distribution amount: USD 25.0 million\nEx-date: 7 December 2026\n"
+        self.assertIsNone(fs.neste_utbetaling(tekst, self.I_DAG)["belop"])
+
+    def test_tvetydig_parentes_gir_intet(self):
+        for par in ("(USD 0.0342 / USD 0.05 per share)", "(USD 0.0342 / EUR 0.03 per share)",
+                    "(USD 0.0342)"):
+            tekst = f"Distribution amount: USD 25.0 million {par}\nEx-date: 7 December 2026\n"
+            self.assertIsNone(fs.neste_utbetaling(tekst, self.I_DAG)["belop"], par)
+
+    def test_siden_far_belopet(self):
+        u = fs.neste_utbetaling(self.ENH, self.I_DAG)
+        a = {"ticker": "ENH", "navn": "SED Energy Holdings PLC", "ex_dato": "2026-12-07",
+             "betaling_dato": "2026-12-11", "pris": 6.58, "utbytte_per_aksje": 0.0,
+             "utbytte_yield": 0.0, "arsrate_kilde": "pause", "frekvens": "Kvartalsvis"}
+        self.assertFalse(fs.bruk_newsweb_belop(a, u))
+        self.assertEqual(a["annonsert_utland"], {"belop": 0.0342, "valuta": "USD", "ex": "2026-12-07"})
+        self.assertNotIn("annonsert_utbytte", a)
+        ingress = fs.lag_aksje_ingress(a, "2026-12-03")
+        self.assertIn("0,0342\u00a0USD per aksje med ex-dato 7. des 2026", ingress)
+        self.assertNotIn("ikke kunngjort", ingress)
+
+
 class TestPlsvTekst(unittest.TestCase):
     """PLSV (rapportrunden 30.11.2026): selskapsteksten sa at budet på skipet
     Seagems har tilgang til, var godtatt, «men kontrakten var ikke signert».

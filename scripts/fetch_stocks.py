@@ -1036,6 +1036,57 @@ _PROSA_PER_AKSJE_RE = re.compile(
     + r"(?!\s*(?:m\b|mn\b|mill|bn\b|billion|mrd))", re.I)
 
 
+# Beløpet per aksje i parentes etter totalen. ENH skriver «Distribution amount:
+# USD 25.0 million (USD 0.0342 / NOK 0.32 per share)» (685738). `_BLOKK_BELOP_RE`
+# avviser totalen, og parentesen ble aldri lest: `annonsert_utland` var tom, og
+# ingressen sa at beløpet ikke var kunngjort (eierens gjennomgang 30.11.2026).
+# Parentesen må ende på «per share» og stå på samme linje som beløpsetiketten.
+_PARENTES_PER_AKSJE_RE = re.compile(
+    r"(?:dividend|distribution)\s+amount\s*:[^\n(]*\(([^()\n]{1,80}?)\s*per\s+share\s*\)", re.I)
+_PARENTES_BELOP_RE = re.compile(_PROSA_VALUTA + r"\s*" + _PROSA_TALL, re.I)
+# Et kronebeløp meldingen selv kaller et anslag. ENH: «The NOK amount per share
+# will be announced on 7 December … and is currently estimated to NOK 0.32».
+_NOK_ANSLAG_RE = re.compile(
+    r"\b(?:estimated|approximately|approx\.|indicative(?:ly)?)\s+(?:to\s+|at\s+)?NOK\b"
+    r"|\bNOK\s+amount\b[^.\n]{0,60}\bwill\s+be\s+(?:announced|published|set|fixed)", re.I)
+
+
+def _parentes_belop(tekst, kroner_anslag=None):
+    """Beløpet per aksje fra parentesen etter totalen, eller None.
+
+    Samme form som `_prosa_belop()`: kroner er hovedbeløpet og selskapets
+    valuta står som `belop_utland`. Et kronebeløp meldingen kaller et anslag,
+    tas ikke med; da er dollarbeløpet hovedbeløpet. None når parentesen er
+    tvetydig: samme valuta to ganger, to fremmede valutaer, eller intet
+    beløp med valuta. Dollar regnes aldri om. `kroner_anslag` gis av
+    kallstedet når anslaget står et annet sted i meldingen enn blokken.
+    """
+    m = _PARENTES_PER_AKSJE_RE.search(tekst or "")
+    if not m:
+        return None
+    per_valuta = {}
+    for b in _PARENTES_BELOP_RE.finditer(m.group(1)):
+        kode = b.group(1).upper()
+        valuta = "USD" if kode in ("US$", "$") else kode
+        belop = round(_tall(b.group(2)), 6)
+        if belop <= 0 or valuta in per_valuta:
+            return None
+        per_valuta[valuta] = belop
+    if kroner_anslag is None:
+        kroner_anslag = bool(_NOK_ANSLAG_RE.search(tekst))
+    if "NOK" in per_valuta and kroner_anslag:
+        per_valuta.pop("NOK")
+    utenlandske = [v for v in per_valuta if v != "NOK"]
+    if not per_valuta or len(utenlandske) > 1:
+        return None
+    if "NOK" in per_valuta:
+        return {"belop": per_valuta["NOK"], "valuta": "NOK",
+                "belop_utland": per_valuta[utenlandske[0]] if utenlandske else None,
+                "valuta_utland": utenlandske[0] if utenlandske else None}
+    return {"belop": per_valuta[utenlandske[0]], "valuta": utenlandske[0],
+            "belop_utland": None, "valuta_utland": None}
+
+
 def _prosa_belop(tekst):
     """Beløpet per aksje når en melding oppgir det i løpende tekst, ellers None.
 
@@ -1192,6 +1243,13 @@ def _parse_utbetalinger(tekst):
         kode = (b.group(1) or "").upper() if b else ""
         valuta = (("USD" if kode == "$" else kode) or valuta_i_teksten) if b else None
         belop_utland = valuta_utland = None
+        # Står bare totalen på linjen, kan beløpet per aksje stå i parentes etter
+        # den (ENH 685738). Kronebeløpet brukes ikke når meldingen kaller det et
+        # anslag; det gjelder hele meldingen, ikke bare blokken.
+        par = None if b else _parentes_belop(blokk, kroner_anslag=bool(_NOK_ANSLAG_RE.search(tekst)))
+        if par:
+            belop, valuta = par["belop"], par["valuta"]
+            belop_utland, valuta_utland = par["belop_utland"], par["valuta_utland"]
         # Finnes ingen «Dividend amount»-linje, leses beløpet i teksten (BW LPG).
         # En linje uten valuta (DNB) går ikke den veien: den har et beløp vi ikke
         # kan sette en valuta på, og teksten kan gjelde noe annet.
