@@ -7981,5 +7981,123 @@ class TestCaptKapitalTilbake(unittest.TestCase):
             self.assertFalse(fs._KAPITAL_TITTEL.search(t), t)
 
 
+class TestHafniKommendeSaerutbytte(unittest.TestCase):
+    """HAFNI (statuskontroll 3.12.2026): 3,93 kr (4,44 %) mot 10,96 kr betalt.
+
+    Fire ordinære kvartalsutbytter i vinduet (1,45 / 1,7381 / 2,8379 / 4,935
+    kr). Meldingene 18. og 25. november (686775, 687340) om et kommende
+    «Special Dividend», uten beløp og ex-dato, stoppet regelen for betalt
+    årsrate, og vakten i velg_arsrate() lot fjorårets kalendersum stå.
+    """
+
+    RAD = {"ticker": "HAFNI", "frekvens": "Kvartalsvis", "pris": 88.5,
+           "utbytte_per_aksje": 3.93, "utbytte_yield": 4.44,
+           "utbytte_12m": 10.961, "utbytte_12m_antall": 4,
+           "utbytte_12m_liste": [{"ex_dato": "2025-12-08", "belop": 1.45},
+                                 {"ex_dato": "2026-03-05", "belop": 1.7381},
+                                 {"ex_dato": "2026-06-03", "belop": 2.8379},
+                                 {"ex_dato": "2026-09-07", "belop": 4.935}],
+           "utbytte_per_ar": {"2021": 0.0, "2022": 4.8068, "2023": 10.6148,
+                              "2024": 13.5267, "2025": 3.9348}}
+    LISTE = [
+        {"title": "HAFNIA LIMITED: Update relating to dividend for the third quarter 2026",
+         "messageId": 687340, "publishedTime": "2026-11-25T07:00:00Z"},
+        {"title": "HAFNIA LIMITED: Key information relating to dividend for the third quarter 2026",
+         "messageId": 686775, "publishedTime": "2026-11-18T07:00:00Z"},
+        {"title": "HAFNIA LIMITED: Key information relating to dividend for the second quarter 2026",
+         "messageId": 681108, "publishedTime": "2026-08-28T07:00:00Z"},
+    ]
+    TEKST = {
+        687340: ("the Company has decided to extend the date by which it expects to announce "
+                 "the dividend record date and whether it will declare the Special Dividend "
+                 "by way of a Share Distribution or apply its existing cash dividend policy."),
+        686775: ("announcing the Company's third quarter 2026 results and intention to pay a "
+                 "special interim dividend (the \"Special Dividend\"). The Company expects to "
+                 "announce the dividend record date no later than 25 November 2026."),
+        681108: ("Dividend amount: USD 0.5003 per share\nDeclared currency: USD\n"
+                 "Ex-date: 7 September 2026\nPayment date: on or about 16 September 2026"),
+    }
+
+    def _funn(self):
+        gml = fs._newsweb_meldinger, fs._newsweb_tekst
+        fs._newsweb_meldinger = lambda _t: self.LISTE
+        fs._newsweb_tekst = lambda m: self.TEKST.get(m, "")
+        try:
+            return fs.ekstraordinaere_i_vindu("HAFNI", i_dag=datetime.date(2026, 12, 3))
+        finally:
+            fs._newsweb_meldinger, fs._newsweb_tekst = gml
+
+    def test_funnene_er_uten_belop_og_stoppet_regelen(self):
+        funn = self._funn()
+        self.assertEqual(sorted(f["melding_dato"] for f in funn), ["2026-11-18", "2026-11-25"])
+        self.assertTrue(all(f["ekstra"] is None and f["ex_dato"] is None for f in funn))
+        self.assertIsNone(fs.ekstra_i_kroner(self.RAD, funn))
+
+    def test_kommende_engangsutbytte_er_ikke_i_vinduet(self):
+        funn = fs.uten_kommende_engangsfunn(self.RAD, self._funn())
+        self.assertEqual(funn, [])
+        a = dict(self.RAD)
+        self.assertTrue(fs.betalt_kan_bli_arsrate(a))
+        fs.bruk_betalt_som_arsrate(a, 0.0)
+        self.assertEqual((a["utbytte_per_aksje"], a["utbytte_yield"]), (10.96, 12.39))
+        self.assertEqual(fs.arsrate_merke(a), "siste 12 mnd")
+        import engelsk
+        self.assertEqual(engelsk.arsrate_merke_en(a), "last 12 months")
+
+    def test_andre_funn_staar(self):
+        # Med beløp, med ex-dato, eller fra før den nyeste utbetalingen: som før.
+        funn = [{"ex_dato": None, "ekstra": 0.5, "total": None, "valuta": "NOK",
+                 "melding_dato": "2026-11-18"},
+                {"ex_dato": "2026-12-10", "ekstra": None, "total": None, "valuta": None,
+                 "melding_dato": "2026-11-18"},
+                {"ex_dato": None, "ekstra": None, "total": None, "valuta": None,
+                 "melding_dato": "2026-09-07"},
+                {"ex_dato": None, "ekstra": None, "total": None, "valuta": None,
+                 "melding_dato": "2026-08-28"}]
+        self.assertEqual(fs.uten_kommende_engangsfunn(self.RAD, funn), funn)
+        # Uten utbetalinger i vinduet vet vi ingenting om rekkefølgen.
+        tom = dict(self.RAD, utbytte_12m_liste=[])
+        self.assertEqual(fs.uten_kommende_engangsfunn(tom, funn[3:]), funn[3:])
+
+    def test_main_bruker_filteret(self):
+        kilde = inspect.getsource(fs.main)
+        self.assertIn("funn = uten_kommende_engangsfunn(kandidat, funn)", kilde)
+        self.assertLess(kilde.index("uten_kommende_engangsfunn(kandidat, funn)"),
+                        kilde.index("ekstra = ekstra_i_kroner(kandidat, funn)"))
+
+
+class TestOkeaPaaExDagen(unittest.TestCase):
+    """OKEA 2.12.2026: på ex-dagen ga DNB-steget 8,00 kr (17,09 %).
+
+    Yahoo hadde alt utbetalingen med ex-dato samme dag, så vinduet var ikke
+    tomt, og 2,00 kr ble ganget med fire. Kjøringen dagen etter ga 2,00 kr
+    «siste 12 mnd».
+    """
+
+    OKEA = {"ticker": "OKEA", "frekvens": "Kvartalsvis", "pris": 46.8,
+            "utbytte_12m": 2.0, "utbytte_12m_antall": 1,
+            "utbytte_12m_liste": [{"ex_dato": "2026-12-02", "belop": 2.0}]}
+
+    def test_den_kunngjorte_teller_ikke_som_tidligere(self):
+        self.assertEqual(fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-02"), 2.0)
+        # Yahoo kan ha en annen dato enn DNB innen noen dager.
+        self.assertEqual(fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-04"), 2.0)
+
+    def test_samme_tall_og_merke_som_dagen_etter(self):
+        a = dict(self.OKEA, utbytte_per_aksje=fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-02"))
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual(fs.arsrate_merke(a), "siste 12 mnd")
+
+    def test_en_tidligere_utbetaling_gir_ganging_som_for(self):
+        a = dict(self.OKEA, utbytte_12m_antall=2,
+                 utbytte_12m_liste=[{"ex_dato": "2026-09-01", "belop": 2.0}] + self.OKEA["utbytte_12m_liste"])
+        self.assertEqual(fs.dnb_arsrate(a, 2.0, "2026-12-02"), 8.0)
+        # Før ex-dagen, uten listen: antallet avgjør, som før.
+        self.assertEqual(fs.dnb_arsrate({"frekvens": "Kvartalsvis", "utbytte_12m_antall": 4},
+                                        2.0, "2026-12-02"), 8.0)
+        self.assertEqual(fs.dnb_arsrate({"frekvens": "Kvartalsvis", "utbytte_12m_antall": 0,
+                                         "utbytte_12m_liste": []}, 2.0, "2026-12-02"), 2.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

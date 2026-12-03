@@ -3668,6 +3668,37 @@ def delt_arsutbytte(a, belop, ex_dato, slingring=RUNDE_SLINGRING_DAGER):
     return round(sum_for + belop, 4) if antall else None
 
 
+def uten_kommende_engangsfunn(a, funn):
+    """Funnene uten dem som gjelder et engangsutbytte som ikke er betalt ennå.
+
+    Hafnia meldte 18. november 2026 at selskapet vil dele ut et «Special
+    Dividend» for tredje kvartal, helst som aksjer i TORM, og 25. november at
+    valget og datoene kommer senest 9. desember (686775, 687340). Ingen av
+    meldingene har beløp eller ex-dato, så de sto som funn uten beløp, og
+    regelen for betalt årsrate sto ned. Siden falt fra 10,96 kr betalt siste
+    12 mnd til fjorårets 3,93 kr (4,44 %), lavere enn én enkelt av de fire
+    ordinære utbetalingene i vinduet.
+
+    Et funn uten beløp og uten ex-dato fra en melding publisert etter den
+    nyeste utbetalingen i `utbytte_12m_liste` kan ikke handle om en
+    utbetaling i vinduet: det som er betalt, gikk ex før meldingen kom.
+    Det tas bort. Et funn med ex-dato eller beløp, eller fra en melding fra
+    før eller samme dag som den nyeste utbetalingen, står som før. Uten
+    utbetalinger i vinduet endres ingenting. Ren funksjon.
+
+    Målt 3.12.2026 over alle 155: bare HAFNIs to funn er av dette slaget.
+    """
+    if not funn:
+        return funn
+    datoer = [b.get("ex_dato") for b in a.get("utbytte_12m_liste") or [] if b.get("ex_dato")]
+    if not datoer:
+        return funn
+    nyeste = max(datoer)
+    return [f for f in funn
+            if f.get("ekstra") is not None or f.get("ex_dato")
+            or (f.get("melding_dato") or "") <= nyeste]
+
+
 def _i_vinduet(a, ex_dato, toleranse_dager=3):
     """Har `utbytte_12m_liste` en utbetaling med denne ex-datoen (± noen dager)?"""
     if not ex_dato:
@@ -3987,6 +4018,35 @@ def merk_kunngjort_rate(a, i_dag=None):
     return True
 
 
+def _utbetalinger_for_kunngjort(aksje, ex_dato, toleranse_dager=3):
+    """Antall utbetalinger i vinduet som ikke er den kunngjorte selv.
+
+    På ex-dagen har Yahoo alt utbetalingen som DNB fortsatt melder som
+    kommende. OKEA gikk ex 2. desember 2026 med 2,00 kr, og kjøringen samme
+    dag talte den som en tidligere utbetaling: vinduet var ikke tomt, så
+    DNB-steget ganget 2,00 med fire og siden viste 8,00 kr og 17,09 % til
+    neste kjøring. En utbetaling med ex-dato innen `toleranse_dager` fra den
+    kunngjorte (samme toleranse som _i_vinduet()) telles derfor ikke. Uten
+    liste brukes `utbytte_12m_antall`, som før.
+    """
+    liste = aksje.get("utbytte_12m_liste")
+    if not liste:
+        return aksje.get("utbytte_12m_antall") or 0
+    try:
+        ex = datetime.date.fromisoformat(ex_dato) if ex_dato else None
+    except ValueError:
+        ex = None
+    n = 0
+    for b in liste:
+        try:
+            if ex and abs((datetime.date.fromisoformat(b["ex_dato"]) - ex).days) <= toleranse_dager:
+                continue
+        except (KeyError, ValueError, TypeError):
+            pass
+        n += 1
+    return n
+
+
 def dnb_arsrate(aksje, dnb_belop, dnb_ex):
     """Årsraten av et beløp DNB har kunngjort: beløpet ganget med frekvensen.
 
@@ -4004,7 +4064,7 @@ def dnb_arsrate(aksje, dnb_belop, dnb_ex):
     # for 2027 (685403, 685404). Som «Kvartalsvis» ble det 8,00 kr
     # og 17,4 %. Beløpet står som det er, merket «kunngjort
     # utbetaling» (merk_kunngjort_rate()).
-    if not (aksje.get("utbytte_12m_antall") or 0):
+    if not _utbetalinger_for_kunngjort(aksje, dnb_ex):
         per_ar = 1
     return delt_arsutbytte(aksje, dnb_belop, dnb_ex) or round(dnb_belop * per_ar, 4)
 
@@ -12654,6 +12714,9 @@ def main():
             print(f"    {aksje['ticker']}: beholder {aksje.get('utbytte_yield')} % (meldingene kunne ikke leses)")
             continue
         funn = med_saerutbytte(funn, saer)
+        # Et kommende engangsutbytte uten beløp og dato er ikke i vinduet
+        # (HAFNI 3.12.2026, se uten_kommende_engangsfunn()).
+        funn = uten_kommende_engangsfunn(kandidat, funn)
         fyll_total_fra_serie(kandidat, funn)
         ekstra = 0.0
         if funn:
