@@ -3849,6 +3849,36 @@ in `EN_TICKERE`, so no English translation goes stale.
 
 Tests: `TestPlsvTekst` (3, all fail on the old text).
 
+## From the status check of 2026-12-03
+
+**HAFNI showed 3,93 kr (4,44 %) against 10,96 kr paid.** The window holds four
+ordinary quarterly dividends (1,45, 1,7381, 2,8379 and 4,935 kr, ex 8 December
+2025 to 7 September 2026), and `valider_data.py` Sjekk 7 reported a rate below
+one payment. On 18 November Hafnia announced the intention to pay a «Special
+Dividend» for the third quarter, preferably as its TORM shares, and on 25
+November moved the decision and record date to no later than 9 December
+(686775, 687340). Neither notice has an amount or an ex-date, so
+`ekstraordinaere_i_vindu()` returned two unquantified findings, the paid-12m
+rule stood down, and the guard in `velg_arsrate()` left last year's calendar
+total (the rule there only ever lowers).
+
+- `uten_kommende_engangsfunn()` drops a finding with neither amount nor
+  ex-date from a notice published after the newest payment in the window: what
+  was paid went ex before the notice, so the notice cannot be about it. A
+  finding with an amount or an ex-date, or from a notice on or before the newest
+  payment, stands as before. It runs in the paid-12m step after
+  `med_saerutbytte()`.
+- **Simulated** over all 155 rows with the same NewsWeb findings, old step
+  against new: only HAFNI moves, 3,93 → 10,96 kr (12,39 %), «siste 12 mnd»
+  («last 12 months» on the English page, which reads the same fields).
+- **It holds until Hafnia's next ex-date.** Once a payment after 25 November is
+  in the window, the two notices are no longer «after the newest payment» and
+  stop the rule again, unless the December notice quantifies the special
+  dividend. If it is paid in TORM shares, there is no NOK amount to subtract.
+  Both cases are the owner's to read after 9 December.
+
+Tests: `TestHafniKommendeSaerutbytte` (4, three fail on the old code).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at

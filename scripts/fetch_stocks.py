@@ -3668,6 +3668,37 @@ def delt_arsutbytte(a, belop, ex_dato, slingring=RUNDE_SLINGRING_DAGER):
     return round(sum_for + belop, 4) if antall else None
 
 
+def uten_kommende_engangsfunn(a, funn):
+    """Funnene uten dem som gjelder et engangsutbytte som ikke er betalt ennå.
+
+    Hafnia meldte 18. november 2026 at selskapet vil dele ut et «Special
+    Dividend» for tredje kvartal, helst som aksjer i TORM, og 25. november at
+    valget og datoene kommer senest 9. desember (686775, 687340). Ingen av
+    meldingene har beløp eller ex-dato, så de sto som funn uten beløp, og
+    regelen for betalt årsrate sto ned. Siden falt fra 10,96 kr betalt siste
+    12 mnd til fjorårets 3,93 kr (4,44 %), lavere enn én enkelt av de fire
+    ordinære utbetalingene i vinduet.
+
+    Et funn uten beløp og uten ex-dato fra en melding publisert etter den
+    nyeste utbetalingen i `utbytte_12m_liste` kan ikke handle om en
+    utbetaling i vinduet: det som er betalt, gikk ex før meldingen kom.
+    Det tas bort. Et funn med ex-dato eller beløp, eller fra en melding fra
+    før eller samme dag som den nyeste utbetalingen, står som før. Uten
+    utbetalinger i vinduet endres ingenting. Ren funksjon.
+
+    Målt 3.12.2026 over alle 155: bare HAFNIs to funn er av dette slaget.
+    """
+    if not funn:
+        return funn
+    datoer = [b.get("ex_dato") for b in a.get("utbytte_12m_liste") or [] if b.get("ex_dato")]
+    if not datoer:
+        return funn
+    nyeste = max(datoer)
+    return [f for f in funn
+            if f.get("ekstra") is not None or f.get("ex_dato")
+            or (f.get("melding_dato") or "") <= nyeste]
+
+
 def _i_vinduet(a, ex_dato, toleranse_dager=3):
     """Har `utbytte_12m_liste` en utbetaling med denne ex-datoen (± noen dager)?"""
     if not ex_dato:
@@ -12654,6 +12685,9 @@ def main():
             print(f"    {aksje['ticker']}: beholder {aksje.get('utbytte_yield')} % (meldingene kunne ikke leses)")
             continue
         funn = med_saerutbytte(funn, saer)
+        # Et kommende engangsutbytte uten beløp og dato er ikke i vinduet
+        # (HAFNI 3.12.2026, se uten_kommende_engangsfunn()).
+        funn = uten_kommende_engangsfunn(kandidat, funn)
         fyll_total_fra_serie(kandidat, funn)
         ekstra = 0.0
         if funn:
