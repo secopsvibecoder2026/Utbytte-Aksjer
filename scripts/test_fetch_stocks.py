@@ -8066,5 +8066,38 @@ class TestHafniKommendeSaerutbytte(unittest.TestCase):
                         kilde.index("ekstra = ekstra_i_kroner(kandidat, funn)"))
 
 
+class TestOkeaPaaExDagen(unittest.TestCase):
+    """OKEA 2.12.2026: på ex-dagen ga DNB-steget 8,00 kr (17,09 %).
+
+    Yahoo hadde alt utbetalingen med ex-dato samme dag, så vinduet var ikke
+    tomt, og 2,00 kr ble ganget med fire. Kjøringen dagen etter ga 2,00 kr
+    «siste 12 mnd».
+    """
+
+    OKEA = {"ticker": "OKEA", "frekvens": "Kvartalsvis", "pris": 46.8,
+            "utbytte_12m": 2.0, "utbytte_12m_antall": 1,
+            "utbytte_12m_liste": [{"ex_dato": "2026-12-02", "belop": 2.0}]}
+
+    def test_den_kunngjorte_teller_ikke_som_tidligere(self):
+        self.assertEqual(fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-02"), 2.0)
+        # Yahoo kan ha en annen dato enn DNB innen noen dager.
+        self.assertEqual(fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-04"), 2.0)
+
+    def test_samme_tall_og_merke_som_dagen_etter(self):
+        a = dict(self.OKEA, utbytte_per_aksje=fs.dnb_arsrate(dict(self.OKEA), 2.0, "2026-12-02"))
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual(fs.arsrate_merke(a), "siste 12 mnd")
+
+    def test_en_tidligere_utbetaling_gir_ganging_som_for(self):
+        a = dict(self.OKEA, utbytte_12m_antall=2,
+                 utbytte_12m_liste=[{"ex_dato": "2026-09-01", "belop": 2.0}] + self.OKEA["utbytte_12m_liste"])
+        self.assertEqual(fs.dnb_arsrate(a, 2.0, "2026-12-02"), 8.0)
+        # Før ex-dagen, uten listen: antallet avgjør, som før.
+        self.assertEqual(fs.dnb_arsrate({"frekvens": "Kvartalsvis", "utbytte_12m_antall": 4},
+                                        2.0, "2026-12-02"), 8.0)
+        self.assertEqual(fs.dnb_arsrate({"frekvens": "Kvartalsvis", "utbytte_12m_antall": 0,
+                                         "utbytte_12m_liste": []}, 2.0, "2026-12-02"), 2.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

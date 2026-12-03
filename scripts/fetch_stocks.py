@@ -4018,6 +4018,35 @@ def merk_kunngjort_rate(a, i_dag=None):
     return True
 
 
+def _utbetalinger_for_kunngjort(aksje, ex_dato, toleranse_dager=3):
+    """Antall utbetalinger i vinduet som ikke er den kunngjorte selv.
+
+    På ex-dagen har Yahoo alt utbetalingen som DNB fortsatt melder som
+    kommende. OKEA gikk ex 2. desember 2026 med 2,00 kr, og kjøringen samme
+    dag talte den som en tidligere utbetaling: vinduet var ikke tomt, så
+    DNB-steget ganget 2,00 med fire og siden viste 8,00 kr og 17,09 % til
+    neste kjøring. En utbetaling med ex-dato innen `toleranse_dager` fra den
+    kunngjorte (samme toleranse som _i_vinduet()) telles derfor ikke. Uten
+    liste brukes `utbytte_12m_antall`, som før.
+    """
+    liste = aksje.get("utbytte_12m_liste")
+    if not liste:
+        return aksje.get("utbytte_12m_antall") or 0
+    try:
+        ex = datetime.date.fromisoformat(ex_dato) if ex_dato else None
+    except ValueError:
+        ex = None
+    n = 0
+    for b in liste:
+        try:
+            if ex and abs((datetime.date.fromisoformat(b["ex_dato"]) - ex).days) <= toleranse_dager:
+                continue
+        except (KeyError, ValueError, TypeError):
+            pass
+        n += 1
+    return n
+
+
 def dnb_arsrate(aksje, dnb_belop, dnb_ex):
     """Årsraten av et beløp DNB har kunngjort: beløpet ganget med frekvensen.
 
@@ -4035,7 +4064,7 @@ def dnb_arsrate(aksje, dnb_belop, dnb_ex):
     # for 2027 (685403, 685404). Som «Kvartalsvis» ble det 8,00 kr
     # og 17,4 %. Beløpet står som det er, merket «kunngjort
     # utbetaling» (merk_kunngjort_rate()).
-    if not (aksje.get("utbytte_12m_antall") or 0):
+    if not _utbetalinger_for_kunngjort(aksje, dnb_ex):
         per_ar = 1
     return delt_arsutbytte(aksje, dnb_belop, dnb_ex) or round(dnb_belop * per_ar, 4)
 

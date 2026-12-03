@@ -3879,6 +3879,28 @@ total (the rule there only ever lowers).
 
 Tests: `TestHafniKommendeSaerutbytte` (4, three fail on the old code).
 
+**OKEA showed 8,00 kr (17,09 %) on its ex-date.** The data run of 2 December
+16:42 UTC, the ex-date of the 2,00 kr dividend (685403), still had DNB listing
+it as coming, while Yahoo already had the payment. The rule «do not multiply
+when nothing was paid in the last 12 months» (see «From the report summaries of
+2026-11-22») read `utbytte_12m_antall`, which was 1, so `dnb_arsrate()`
+multiplied by four. The next run gave 2,00 kr «siste 12 mnd».
+
+- `_utbetalinger_for_kunngjort()` counts the payments in `utbytte_12m_liste`
+  that are not the announced one: an ex-date within three days of DNB's (the
+  tolerance of `_i_vinduet()`) does not count. Without a list it uses
+  `utbytte_12m_antall` as before. On the ex-day OKEA now gets 2,00 kr and the
+  label «siste 12 mnd», the same as the day after.
+- **Simulated** with the same DNB amounts: no row moves today (EQNR, MPCC,
+  BWLPG, FRO, ENH, PUBLI, CMBTO and CAPT have announced dates and keep their
+  numbers). Rebuilding the window for each of 530 ex-dates since December 2024
+  from `utbetalinger`, as if DNB listed the payment on its ex-day, 20 give
+  another number, all of them the first payment after at least a year without
+  one (new or resumed payers, among them OKEA, IWS, SATS, BNOR and CMBTO). The
+  old rule multiplied the single amount on each of those days.
+
+Tests: `TestOkeaPaaExDagen` (3, two fail on the old code).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
