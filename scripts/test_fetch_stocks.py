@@ -8102,5 +8102,61 @@ class TestOkeaPaaExDagen(unittest.TestCase):
                                          "utbytte_12m_liste": []}, 2.0, "2026-12-02"), 2.0)
 
 
+def _med_newsweb(liste, tekst, funk, *args, **kw):
+    """Kjører `funk` med en fast meldingsliste og faste tekster."""
+    gml_liste, gml_tekst = fs._newsweb_meldinger, fs._newsweb_tekst
+    fs._newsweb_meldinger = lambda _t: liste
+    fs._newsweb_tekst = lambda m: tekst.get(m, "")
+    try:
+        return funk(*args, **kw)
+    finally:
+        fs._newsweb_meldinger, fs._newsweb_tekst = gml_liste, gml_tekst
+
+
+class TestBewiEngangsEtterPause(unittest.TestCase):
+    """BEWI (/status 04.12.2026): 1,15 kr (6,24 %) som løpende rate.
+
+    1,15 kr med ex-dato 2. desember var et ekstraordinært utbytte, vedtatt på
+    en ekstraordinær generalforsamling 1. desember (685533, 685546). Før
+    ex-dagen var vinduet tomt og frekvensen utledet til «Uregelmessig», så
+    NewsWeb ble spurt. Med utbetalingen i vinduet ble den «Årlig», det betalte
+    var lik det viste, og NewsWeb ble ikke spurt.
+    """
+
+    BEWI = {"ticker": "BEWI", "frekvens": "Årlig", "pris": 18.42,
+            "utbytte_per_aksje": 1.15, "utbytte_yield": 6.24,
+            "utbytte_12m": 1.15, "utbytte_12m_antall": 1,
+            "utbytte_12m_liste": [{"ex_dato": "2026-12-02", "belop": 1.15}],
+            "utbytte_per_ar": {"2021": 0.42, "2022": 1.1, "2023": 0.0, "2024": 0.0, "2025": 0.0},
+            "utbytte_forste_ar": 2021}
+    I_DAG = datetime.date(2026, 12, 4)
+    FUNN = [{"ex_dato": "2026-12-02", "ekstra": 1.15, "total": 1.15, "valuta": "NOK",
+             "melding_dato": "2026-11-04"}]
+
+    def test_gjenopptatt_etter_et_aar_uten_utbytte(self):
+        self.assertTrue(fs.gjenopptatt_etter_pause(self.BEWI, self.I_DAG))
+
+    def test_newsweb_spoerres(self):
+        self.assertTrue(fs.sporre_om_engangsutbytte(self.BEWI, dict(self.BEWI), None, self.I_DAG))
+
+    def test_raten_blir_null_med_funnet(self):
+        self.assertTrue(fs.bare_engangsutbytte(self.BEWI, self.FUNN, 1.15, self.I_DAG))
+        a = dict(self.BEWI)
+        fs.bruk_bare_engangsutbytte(a)
+        self.assertEqual((a["utbytte_per_aksje"], a["utbytte_yield"], a["arsrate_kilde"]),
+                         (0.0, 0.0, "kun_engangs"))
+
+    def test_ny_betaler_og_betalt_fjor_spoerres_ikke(self):
+        # Første utbytte i år (ENDUR, SNTIA, SWON, DELIA 04.12.2026): ingen pause.
+        ny = dict(self.BEWI, utbytte_forste_ar=2026,
+                  utbytte_per_ar={"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0})
+        self.assertFalse(fs.gjenopptatt_etter_pause(ny, self.I_DAG))
+        self.assertFalse(fs.sporre_om_engangsutbytte(ny, dict(ny), None, self.I_DAG))
+        # Betalte i fjor: avvikskravet gjelder som før.
+        fjor = dict(self.BEWI, utbytte_per_ar=dict(self.BEWI["utbytte_per_ar"], **{"2025": 1.15}))
+        self.assertFalse(fs.gjenopptatt_etter_pause(fjor, self.I_DAG))
+        self.assertFalse(fs.sporre_om_engangsutbytte(fjor, dict(fjor), None, self.I_DAG))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

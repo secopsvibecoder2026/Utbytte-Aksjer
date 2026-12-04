@@ -3811,6 +3811,59 @@ def stor_enkeltutbetaling(a):
     return vist > 0 and storst >= ENKELT_STOR * vist / forventet
 
 
+def gjenopptatt_etter_pause(a, i_dag=None):
+    """Kom utbetalingene i vinduet etter et helt år uten utbytte? Ren funksjon.
+
+    True når fjoråret er registrert med 0 og selskapet har betalt før det.
+    En slik utbetaling kan like gjerne være et engangsutbytte som starten på
+    en ny rytme. BEWI betalte ikke noe i 2023, 2024 eller 2025, og 1,15 kr
+    med ex-dato 2. desember 2026 var et ekstraordinært utbytte (685533,
+    685546). Før ex-dagen var vinduet tomt, frekvensen ble utledet til
+    «Uregelmessig», og NewsWeb ble spurt. Med utbetalingen i vinduet ble den
+    «Årlig», det betalte var lik det viste, og NewsWeb ble aldri spurt, så
+    siden viste 6,24 % som løpende rate (/status 04.12.2026).
+
+    Et selskap med sitt første utbytte i år er ikke med: det har ingen pause,
+    og de fire som var der 04.12.2026 (ENDUR, SNTIA, SWON, DELIA) hadde ikke
+    noe å gjenoppta.
+    """
+    i_dag = i_dag or datetime.date.today()
+    fjor = i_dag.year - 1
+    per_ar = a.get("utbytte_per_ar") or {}
+    forste = a.get("utbytte_forste_ar")
+    if not isinstance(per_ar, dict) or not forste or forste >= fjor:
+        return False
+    if str(fjor) not in per_ar or (per_ar.get(str(fjor)) or 0) > 0:
+        return False
+    return (a.get("utbytte_12m") or 0) > 0
+
+
+def sporre_om_engangsutbytte(aksje, kandidat, saer=None, i_dag=None):
+    """Skal NewsWeb spørres om engangsutbytte i vinduet? Ren funksjon.
+
+    `kandidat` er raden med runden i stedet for vinduet (med_runde()), `saer`
+    særutbyttet fra tickers.json i vinduet (saerutbytte_i_vindu()). Spørsmålet
+    koster tid hver kjøring, så det stilles bare når svaret kan flytte tallet:
+
+    * summen alene oppfyller vilkårene (30 % avvik);
+    * yielden er så høy at et engangsutbytte kan ligge i den (WAWI);
+    * én utbetaling er så stor at den kan skjule et kutt (KOG);
+    * et særutbytte fra tickers.json ligger i vinduet (SOFF);
+    * en uregelmessig betaler har utbetalinger i vinduet (WEST, HUNT);
+    * utbetalingene kom etter et helt år uten utbytte (BEWI,
+      gjenopptatt_etter_pause()).
+    """
+    if betalt_kan_bli_arsrate(kandidat, i_dag):
+        return True
+    if (aksje.get("utbytte_yield") or 0) >= HOY_YIELD_FOR_SPLITT:
+        return True
+    if not betalt_kan_bli_arsrate(kandidat, i_dag, min_avvik=0):
+        return False
+    return bool(stor_enkeltutbetaling(kandidat) or saer
+                or kandidat.get("frekvens") == "Uregelmessig"
+                or gjenopptatt_etter_pause(kandidat, i_dag))
+
+
 def bruk_betalt_som_arsrate(a, ekstra=0.0):
     """Setter årsraten til det som er betalt siste 12 mnd. Muterer `a`.
 
@@ -12691,23 +12744,13 @@ def main():
         # Regelen ser runden, ikke det strenge vinduet (se utbetalingsrunde()).
         kandidat = med_runde(aksje)
         merk_rate_lik_runden(aksje)
-        # NewsWeb spørres når summen alene oppfyller vilkårene, og når yielden
-        # er så høy at et engangsutbytte kan ligge i den. WAWI viste 8,97 %
-        # med to ekstraordinære deler inne; summen var lik den viste raten, så
-        # vilkåret om 30 % avvik slapp den aldri til.
-        # Og når én utbetaling er så stor at den kan være et engangsutbytte
-        # som skjuler et kutt (KOG, se stor_enkeltutbetaling()).
-        # Og når et særutbytte fra tickers.json ligger i vinduet (SOFF, se
-        # saerutbytte_i_vindu()).
-        # Og for en uregelmessig betaler med utbetalinger i vinduet: der kan
-        # hver utbetaling være et engangsutbytte, og avviket sier ingenting
-        # (BEWI fra 2. desember 2026, se bare_engangsutbytte()).
+        # Når NewsWeb spørres, står i sporre_om_engangsutbytte(). WAWI viste
+        # 8,97 % med to ekstraordinære deler inne, og summen var lik den viste
+        # raten, så vilkåret om 30 % avvik alene slapp den aldri til. BEWI
+        # sto med 6,24 % fra et engangsutbytte etter tre år uten utbytte
+        # (gjenopptatt_etter_pause()).
         saer = saerutbytte_i_vindu(kandidat)
-        if not (betalt_kan_bli_arsrate(kandidat)
-                or (aksje.get("utbytte_yield") or 0) >= HOY_YIELD_FOR_SPLITT
-                or (betalt_kan_bli_arsrate(kandidat, min_avvik=0)
-                    and (stor_enkeltutbetaling(kandidat) or saer
-                         or kandidat.get("frekvens") == "Uregelmessig"))):
+        if not sporre_om_engangsutbytte(aksje, kandidat, saer):
             continue
         funn = ekstraordinaere_i_vindu(aksje["ticker"])
         if funn is UKJENT:

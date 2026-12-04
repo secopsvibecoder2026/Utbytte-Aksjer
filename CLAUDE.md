@@ -6301,3 +6301,30 @@ should be 0, «bare engangsutbytte»), and CAPT at 1,9 % as «Halvårlig» while
 pays every quarter. Both are on the page for the fikser.
 
 Tests: `test_tallkontroll_side.py` (+2).
+
+## Fixes from /status of 2026-12-04
+
+The owner said «go 1–4» on the status page. Each finding was checked against
+`aksjer.json` and the notice first. Each rule change was simulated against all
+155 issuers with the same NewsWeb messages, old code against new. None of the
+four rules has a copy in `ui.js` or `valider_data.py`: the app reads the fields.
+
+**BEWI showed 1,15 kr (6,24 %) from a one-off that had gone ex.** The 1,15 kr
+with ex-date 2 December was an extraordinary dividend, approved by an EGM on
+1 December (685533, 685546). The rule from «third batch» was right, but NewsWeb
+was never asked. Before the ex-date the window was empty, so the derived
+frequency was «Uregelmessig», and that opened the gate. With the payment in the
+window the label became «Årlig», paid equalled shown (0 % gap), the yield was
+under 8 %, and no other condition held.
+
+- `gjenopptatt_etter_pause()`: last year is recorded as 0 and the company paid
+  before that. Such a payment may be a one-off as easily as a new rhythm, so
+  NewsWeb is asked.
+- The gate is now one pure function, `sporre_om_engangsutbytte()`, with every
+  condition in its docstring.
+- A first-time payer (`utbytte_forste_ar` this year) is left out. ENDUR, SNTIA,
+  SWON and DELIA would have been asked for nothing.
+- **Simulated:** the gate opens for BEWI only, and the paid-12m step moves only
+  BEWI, 1,15 kr → 0, `kun_engangs` («bare engangsutbytte siste 12 mnd»).
+
+Tests: `TestBewiEngangsEtterPause` (4).
