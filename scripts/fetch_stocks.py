@@ -5879,7 +5879,11 @@ def _selskapsrisikoer(a):
             "utbyttet i norske kroner svinger med USDNOK"
         )
 
-    if (a.get("frekvens") or "") == "Uregelmessig":
+    # Ikke på en aksje som aldri har betalt (KMAR, BWE, CDLR, ISLAX, AFISH,
+    # ACR): «Uregelmessig» er der bare standardverdien når serien er tom, og
+    # punktet sto rett under «Ingen registrert utbyttehistorikk»
+    # (tallkontrollen 30.11.2026).
+    if (a.get("frekvens") or "") == "Uregelmessig" and not uten_utbyttebevis(a):
         ut.append(
             "Utbetalingene har ikke fulgt et fast mønster, så tidspunkt og "
             "størrelse er vanskelige å planlegge etter"
@@ -8836,6 +8840,12 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     pause = utdelinger_paa_pause(a)
     frekvens_sub = "utdelinger på pause" if pause else f"{frekvens} utbytte"
     frekvens_rad = f"{frekvens} før pausen" if pause and frekvens != "—" else frekvens
+    # «Uregelmessig utbytte» sto på seks aksjer som aldri har betalt utbytte,
+    # fordi etiketten er standardverdien når utbytteserien er tom
+    # (tallkontrollen 30.11.2026). Samme regel som holder sidene utenfor
+    # indeksen.
+    if uten_utbyttebevis(a):
+        frekvens_sub, frekvens_rad = "ingen registrert utbytte", "—"
     snitt5  = a.get("snitt_yield_5ar") or 0
     valuta  = a.get("valuta") or "NOK"
     payout  = a.get("payout_ratio") or 0

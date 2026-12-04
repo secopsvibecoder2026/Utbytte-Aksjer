@@ -1118,6 +1118,24 @@ function utdelingerPaaPause(a) {
   return !!(a && a.arsrate_kilde === 'pause');
 }
 
+// Speiler uten_utbyttebevis() i fetch_stocks.py: ingen historikk, ingen år med
+// utbytte, ingen yield og ingen årsrate. «Uregelmessig» er bare
+// standardverdien når utbytteserien er tom, og sto som etikett på seks aksjer
+// som aldri har betalt (KMAR, BWE, CDLR, ISLAX, AFISH, ACR; tallkontrollen
+// 30.11.2026). Da vises ingen frekvens.
+function utenUtbyttebevis(a) {
+  return !a || !((a.historiske_utbytter || []).length || a.ar_med_utbytte
+    || a.utbytte_yield || a.utbytte_per_aksje);
+}
+
+function frekvensTekst(a) {
+  return utenUtbyttebevis(a) ? '—' : (a.frekvens || '—');
+}
+
+function frekvensBadge(a) {
+  return utenUtbyttebevis(a) || !a.frekvens ? '' : `<span class="frekvens-badge">${escHtml(a.frekvens)}</span>`;
+}
+
 // Speiler i_rangering() i fetch_stocks.py. BlueNord toppet «Høyeste yield»
 // med 28,53 % etter å ha sagt at det ikke vedtar flere utbytter før fusjonen
 // (30.10.2026). Aksjen står fortsatt i den fullstendige lista, med merke.
@@ -1391,7 +1409,7 @@ function filtrerteAksjer() {
     if (listeTickers && !listeTickers.has(a.ticker)) return false;
     if (sok && !a.ticker.toLowerCase().includes(sok) && !a.navn.toLowerCase().includes(sok)) return false;
     if (sektor && a.sektor !== sektor) return false;
-    if (frekvens && a.frekvens !== frekvens) return false;
+    if (frekvens && frekvensTekst(a) !== frekvens) return false;
     if (a.utbytte_yield < minYield) return false;
     if (aktivRisikoFilter && beregnRisiko(a) !== aktivRisikoFilter) return false;
     if (aktivMalFilter && !beregnMal(a).includes(aktivMalFilter)) return false;
@@ -1743,7 +1761,7 @@ function visOversikt(bevarSide = false) {
         ${snartEx ? `<span class="block text-xs font-normal">${dagerTilTekst(dagerTil(a.ex_dato))}</span>` : ''}
         ${a.rapport_dato ? `<span class="block text-xs font-normal ${snartRapport ? 'text-gray-600 dark:text-gray-300' : 'text-gray-400 dark:text-gray-500'}">Rapport ${datoKort(a.rapport_dato)}</span>` : ''}
       </td>
-      <td class="col-lg px-4 py-3 text-left text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">${escHtml(a.frekvens)}</td>
+      <td class="col-lg px-4 py-3 text-left text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">${escHtml(frekvensTekst(a))}</td>
       <td class="px-2 py-3 text-center">
         <button class="sammenlign-btn p-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Legg til i sammenligning" title="Sammenlign">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-2 8M21 8l-2 8M3 16h4M17 16h4M5 8h4m6 0h4"/><circle cx="12" cy="3" r="1"/></svg>
@@ -1803,7 +1821,7 @@ function visOversikt(bevarSide = false) {
         <div class="flex items-center gap-2">
           ${stjerne(a.ticker, 'shrink-0')}
           <span class="font-semibold text-gray-900 dark:text-gray-100 text-sm">${escHtml(a.ticker)}</span>
-          <span class="frekvens-badge">${escHtml(a.frekvens)}</span>
+          ${frekvensBadge(a)}
           ${snartEx ? `<span class="text-xs text-amber-700 dark:text-amber-400 font-medium whitespace-nowrap">Ex ${dagerTilTekst(dager)}</span>` : ''}
         </div>
         <div class="text-xs text-gray-500 dark:text-gray-400 truncate">${hendelseMerke(a) ? hendelseMerke(a) + ' · ' : ''}${escHtml(a.navn)}</div>
@@ -1841,7 +1859,7 @@ function visOversikt(bevarSide = false) {
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="font-semibold text-base text-gray-900 dark:text-gray-100">${escHtml(a.ticker)}</span>
-              <span class="frekvens-badge">${escHtml(a.frekvens)}</span>
+              ${frekvensBadge(a)}
             </div>
             <div class="text-sm text-gray-600 dark:text-gray-400 leading-tight truncate">${escHtml(a.navn)}</div>
             ${kildeStr}
@@ -3627,7 +3645,7 @@ function visModal(a) {
           </div>` : ''}
           <div class="flex justify-between">
             <span class="text-gray-500">Frekvens</span>
-            <span class="frekvens-badge">${escHtml(a.frekvens)}</span>
+            ${frekvensBadge(a) || '<span class="font-medium">—</span>'}
           </div>
         </div>
       </div>
@@ -3652,7 +3670,7 @@ function visModal(a) {
           ['Payout ratio',     a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—'],
           ['Utbyttevekst 5 år', a.utbytte_vekst_5ar !== 0 ? (a.utbytte_vekst_5ar > 0 ? '+' : '') + fmtPst(a.utbytte_vekst_5ar, 1) + ' p.a.' : '—'],
           ['År m/utbytte',     a.ar_med_utbytte > 0 ? a.ar_med_utbytte + ' år' : '—'],
-          ['Frekvens',             a.frekvens],
+          ['Frekvens',             frekvensTekst(a)],
           ['Neste kvartalsrapport', a.rapport_dato ? formaterDato(a.rapport_dato) : '—'],
           ['Sektor',               a.sektor],
           ['Børs',                 a.bors],
@@ -6008,7 +6026,7 @@ function visKomparasjonsModal() {
     { label: 'År m/utbytte',    fn: a => a.ar_med_utbytte > 0 ? a.ar_med_utbytte + ' år' : '—' },
     { label: 'Markedsverdi',    fn: a => a.markedsverdi_mrd > 0 ? fmtTall(a.markedsverdi_mrd, 1) + ' mrd kr' : '—' },
     { label: 'Sektor',          fn: a => a.sektor },
-    { label: 'Frekvens',        fn: a => `<span class="frekvens-badge">${escHtml(a.frekvens)}</span>` },
+    { label: 'Frekvens',        fn: a => frekvensBadge(a) || '—' },
     { label: 'Ex-dato',         fn: a => a.ex_dato ? formaterDato(a.ex_dato) : '—' },
     { label: 'Betalingsdato',   fn: a => a.betaling_dato ? formaterDato(a.betaling_dato) : '—' },
   ];
@@ -6238,7 +6256,7 @@ function _annOppdaterResultat() {
   const infoDeler = [];
   if (a.navn)    infoDeler.push(`<span class="font-medium">${escHtml(a.navn)}</span>`);
   if (a.sektor)  infoDeler.push(`Sektor: ${escHtml(a.sektor)}`);
-  if (a.frekvens) infoDeler.push(`Utbyttefrekvens: ${escHtml(a.frekvens)}`);
+  if (a.frekvens && !utenUtbyttebevis(a)) infoDeler.push(`Utbyttefrekvens: ${escHtml(a.frekvens)}`);
   if (belop > 0 && faktiskBelop < belop) {
     const rest = belop - faktiskBelop;
     infoDeler.push(`Ubrukt beløp: ${fmtKr(rest)} (${antall} hele aksjer)`);
@@ -6289,4 +6307,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { utdelingerPaaPause, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { utdelingerPaaPause, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

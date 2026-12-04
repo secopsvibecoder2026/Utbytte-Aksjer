@@ -1377,3 +1377,26 @@ test('pause: ingen «Passer for» og ingen payout-punkter (ENH, HSPG)', () => {
   assert.ok(beregnMal(aktiv).includes('kvartalsvis'));
   assert.ok(forklarRisiko(aktiv).some(p => p.startsWith('Svært høy payout ratio')));
 });
+
+// ── Ingen frekvens uten utbytte (tallkontrollen 30.11.2026) ───────────────
+// Samme regel som uten_utbyttebevis() i fetch_stocks.py og TestTallkontroll3011.
+// KMAR, BWE, CDLR, ISLAX, AFISH og ACR har aldri betalt, og «Uregelmessig» er
+// bare standardverdien når utbytteserien er tom.
+test('frekvens: ingen etikett på en aksje som aldri har betalt (KMAR)', () => {
+  const { utenUtbyttebevis, frekvensTekst, frekvensBadge } = require('../assets/ui.js');
+  global.escHtml = s => String(s);
+  try {
+    const kmar = { ticker: 'KMAR', frekvens: 'Uregelmessig', historiske_utbytter: [],
+      ar_med_utbytte: 0, utbytte_yield: 0, utbytte_per_aksje: 0 };
+    assert.equal(utenUtbyttebevis(kmar), true);
+    assert.equal(frekvensTekst(kmar), '—');
+    assert.equal(frekvensBadge(kmar), '');
+    const west = { ...kmar, ticker: 'WEST', ar_med_utbytte: 3, utbytte_yield: 10.8, utbytte_per_aksje: 2.6,
+      historiske_utbytter: [{ ar: 2026, utbytte: 2.6 }] };
+    assert.equal(utenUtbyttebevis(west), false);
+    assert.equal(frekvensTekst(west), 'Uregelmessig');
+    assert.ok(frekvensBadge(west).includes('Uregelmessig'));
+  } finally {
+    delete global.escHtml;
+  }
+});

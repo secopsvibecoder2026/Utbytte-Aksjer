@@ -8299,5 +8299,35 @@ class TestSniProsaExDato(unittest.TestCase):
         self.assertEqual(fs._parse_prosa_utbetaling("The Board approved a dividend of NOK 2.00."), [])
 
 
+class TestTallkontroll3011(unittest.TestCase):
+    """Fire malfeil fra tallkontrollen 30.11.2026 (S3–S6), rettet 04.12."""
+
+    def kmar(self, **kw):
+        a = {"ticker": "KMAR", "navn": "Kongsberg Maritime ASA", "sektor": "Industri",
+             "frekvens": "Uregelmessig", "pris": 60.0, "valuta": "NOK",
+             "utbytte_per_aksje": 0.0, "utbytte_yield": 0.0, "ar_med_utbytte": 0,
+             "utbytteaar": [], "historiske_utbytter": [], "payout_ratio": 0,
+             "bors": "Oslo Børs", "kurs_historikk": []}
+        a.update(kw)
+        return a
+
+    # S3: «Uregelmessig» på seks aksjer som aldri har betalt.
+    def test_ingen_frekvens_uten_utbytte(self):
+        a = self.kmar()
+        side = fs._aksje_side_html(a, "2026-12-04")
+        self.assertNotIn("Uregelmessig utbytte", side)
+        self.assertIn("· ingen registrert utbytte ·", side)
+        self.assertIn("<td>Frekvens</td><td>—</td>", side)
+        self.assertFalse([r for r in fs._selskapsrisikoer(a) if "fast mønster" in r])
+
+    def test_uregelmessig_betaler_beholder_etiketten(self):
+        west = self.kmar(ticker="WEST", navn="Western Bulk Chartering AS", sektor="Shipping",
+                         utbytte_per_aksje=2.6, utbytte_yield=10.8, ar_med_utbytte=3,
+                         utbytteaar=[2022, 2023, 2026],
+                         historiske_utbytter=[{"ar": 2026, "utbytte": 2.6, "yield": 10.8}])
+        self.assertIn("Uregelmessig utbytte ·", fs._aksje_side_html(west, "2026-12-04"))
+        self.assertTrue([r for r in fs._selskapsrisikoer(west) if "fast mønster" in r])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

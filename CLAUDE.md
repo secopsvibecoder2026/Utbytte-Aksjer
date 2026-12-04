@@ -6407,3 +6407,28 @@ filter and the parser stood in the way.
   final dividend for 2026, which last year was announced in late February.
 
 Tests: `TestSniProsaExDato` (4).
+
+## Template faults from the tallkontroll of 2026-11-30 (fixed 2026-12-04)
+
+The owner said «go 5» on the status page: four sentence patterns from the
+tallkontroll (S3 to S6). Each was checked against `aksjer.json` and the code
+first, and every stock page was rendered with old and new code from the same
+data, on 4 December and on each announced ex-date and the day before.
+
+**S3. «Uregelmessig» on stocks that have never paid.** KMAR, BWE, CDLR, ISLAX,
+AFISH and ACR have no payment in the series, and «Uregelmessig» is just the
+label a series with no payments gets. The subtitle said «Uregelmessig
+utbytte», the key figures «Frekvens: Uregelmessig», and the risk list
+«Utbetalingene har ikke fulgt et fast mønster …» right under «Ingen
+registrert utbyttehistorikk».
+
+- `uten_utbyttebevis()`, the rule that keeps these pages out of the index,
+  now also decides this. The subtitle reads «ingen registrert utbytte», the
+  key figure «—», and the risk point is left out. The other 22 irregular
+  payers keep all three.
+- **The app** had the label, not the sentences: the frequency badge in the
+  list, the cards, the modal and the comparison. `utenUtbyttebevis()`,
+  `frekvensTekst()` and `frekvensBadge()` in `ui.js` mirror the rule, and the
+  frequency filter reads `frekvensTekst()`, so «Uregelmessig» no longer lists
+  the six.
+- English pages are not affected: none of the six is in `EN_TICKERE`.
