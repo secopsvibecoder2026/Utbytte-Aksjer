@@ -643,8 +643,8 @@ const ARTIKLER = [
   {
     slug: '/artikler/slik-leser-du-utbyttekalenderen/',
     tittel: 'Slik leser du utbyttekalenderen — planlegg kontantstrømmen din',
-    ingress: '90 % av de kvartalsvise betalerne er sykliske, mot 20 % av de årlige. Jevn kontantstrøm har en pris de færreste regner på.',
-    meta: '21. august 2026 · 11 min',
+    ingress: 'De fleste som betaler utbytte hvert kvartal på Oslo Børs, er sykliske selskaper. Slik planlegger du etter kalenderen, og hva jevn kontantstrøm koster.',
+    meta: '21. august 2026 · 9 min',
     tags: ['Guide', 'Kalender'],
     sektorer: ['Shipping', 'Energi', 'Energitjenester'],
   },
