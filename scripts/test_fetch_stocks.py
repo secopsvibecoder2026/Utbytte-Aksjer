@@ -1680,6 +1680,23 @@ class TestAkvaHendelse(unittest.TestCase):
         self.assertTrue(fs.gyldig_hendelse(h))
 
 
+class TestAquaHendelse(unittest.TestCase):
+    """AQUA-teksten sa «har søkt om å flytte» etter at overføringen var vedtatt.
+    Meldingen 687473 (26.11.2026): Euronext Oslo Børs har besluttet opptak på
+    Euronext Growth Oslo, første handelsdag senest 19. februar 2027. `bors` står til
+    første handelsdag."""
+
+    def test_teksten_folger_vedtaket(self):
+        h = fs.HENDELSE["AQUA"]
+        self.assertEqual((h["type"], h["melding"], h["dato"]),
+                         ("bytte_av_marked", "687473", "2026-11-26"))
+        for ledd in ("vedtok", "26. november 2026", "19. februar 2027"):
+            self.assertIn(ledd, h["tekst"])
+        for gammelt in ("har søkt", "før nyttår"):
+            self.assertNotIn(gammelt, h["tekst"])
+        self.assertTrue(fs.gyldig_hendelse(h))
+
+
 class TestToSifferAar(unittest.TestCase):
     """MPC Container Ships skriver «Ex-date: 21.09.26», året med to sifre.
 

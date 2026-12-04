@@ -6277,6 +6277,11 @@ Bemobi report, 686525).
 
 Tests: `TestAkvaHendelse` (1 rewritten).
 
+**AQUA's move to Growth was decided on 26 November** (NewsWeb 687473). The
+event text said the company «har søkt». It now names the decision and the last
+possible first trading day, 19 February 2027. `bors` stays «Oslo Børs» until
+the first trading day on Growth; change it then. Test: `TestAquaHendelse` (1).
+
 ## `/status`: what should be done next (2026-12-04)
 
 The owner asked for one place to ask «hva bør gjøres?» that can also start the
