@@ -6469,3 +6469,54 @@ the day, and nothing changes the day before.
 
 Tests: `TestTallkontroll3011` (5, four fail on the old code) and `ui.test.js`
 (+1). `TestBransje` covers the new `havvind` texts.
+
+## No yield in the title of a stock that is leaving (2026-12-04)
+
+Point 6 on the status page. Five stock pages with an event in
+`HENDELSE_UTEN_MAL` carried a yield in `<title>`, og:title and twitter:title,
+and the meta description opened «har 11,9 % direkteavkastning. Årlig utbytte
+er …»: AKVA (oppkjøp), STST (avvikling), SUBC, MULTI and ROMER (fusjon).
+`utbytte_i_tittel()` gives no amount for these stocks, so `lag_aksje_tittel()`
+fell back to `_lag_sidetittel()`, whose tail is the yield. The yield promises a
+return the company will not go on paying, which is why `i_rangering()` already
+leaves them out.
+
+- **Title.** `hendelse_i_tittel()` gives a short label from `TITTEL_HENDELSE`
+  («oppkjøp», «fusjon», «avvikling», «på pause»), and `_lag_sidetittel()`
+  takes it in place of the yield (`merke`). An ex-date within
+  `DAGER_EX_DATO_I_TITTEL` still comes first, since it is a fact. The label has
+  no number and no counterparty, so it cannot go stale before the event is
+  removed. The usual 60-character fallbacks apply.
+- **Meta.** `_lag_hendelse_meta()` says what is happening («skal slås sammen
+  med et annet selskap»), the next ex-date when one is announced, and points
+  to the history. No yield, no annual rate, no 5-year average.
+- **H1 and lead were already right:** «Subsea 7 utbytte 2026», no lead.
+- **English pages:** none of these is in `EN_TICKERE` (the launch test keeps
+  them out), and the English title without an amount carries no figure.
+- **Not touched:** AKAST (`utenfor_rangering`, title with its amount), ENH
+  (`mulig_fusjon`, announced amount), BEWI and BOR (`kun_engangs`, no tail
+  already), and every stock without such an event.
+
+Simulated by regenerating every page in two scratch copies, old code against
+new: eight stock pages change (title, meta, og and twitter), nothing else, and
+no H1 moves.
+
+| Page | Before | After |
+|---|---|---|
+| AKVA | AKVA utbytte 2026 – yield 1,2 % \| exday.no | AKVA utbytte 2026 – oppkjøp \| exday.no |
+| STST | Stainless Tankers utbytte 2026 – yield 11,9 % \| STST | Stainless Tankers utbytte 2026 – avvikling \| STST \| exday.no |
+| SUBC | Subsea 7 utbytte 2026 – yield 3,5 % \| SUBC \| exday.no | Subsea 7 utbytte 2026 – fusjon \| SUBC \| exday.no |
+| MULTI | Multiconsult utbytte 2026 – yield 3,8 % \| MULTI \| exday.no | Multiconsult utbytte 2026 – fusjon \| MULTI \| exday.no |
+| ROMER | Romerike Sparebank utbytte 2026 – yield 6,8 % \| ROMER | Romerike Sparebank utbytte 2026 – fusjon \| ROMER \| exday.no |
+| BNOR | BlueNord utbytte 2026 \| BNOR \| exday.no | BlueNord utbytte 2026 – fusjon \| BNOR \| exday.no |
+| ARCH | Archer utbytte 2026 \| ARCH \| exday.no | Archer utbytte 2026 – på pause \| ARCH \| exday.no |
+| HSPG | Høland og Setskog Sparebank utbytte 2026 \| HSPG \| exday.no | Høland og Setskog Sparebank utbytte 2026 – på pause \| HSPG |
+
+BNOR, ARCH and HSPG had no yield (rate 0), but the same rule gives them the
+label. `seo.py --sider` reports two fewer short descriptions (BNOR, ARCH).
+
+**Keep these eight pages out of the title measurement of 16 December.** The
+title change of 18 November is measured on the other pages; these changed
+again on 4 December.
+
+Tests: `TestHendelseITittel` (7, four fail on the old code).
