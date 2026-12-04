@@ -886,7 +886,13 @@ _IKKE_RAPPORT = re.compile(
     r"presentation on|earnings presentation|supplement|tilbudsdokument|offer document|"
     # «… ANNOUNCES Q3 2026 RESULTS ON 26/11/2026» (CMB.TECH) og «resultatpresentasjon
     # tredje kvartal 2026 – fredag 30. oktober» (Sparebanken Norge) varsler rapporten.
-    r"results? on \d|resultatpresentasjon|to (?:publish|release|present)\b", re.I)
+    r"results? on \d|resultatpresentasjon|to (?:publish|release|present)\b|"
+    # Presentasjonen er ikke rapporten (4.12.2026). «NorAm Drilling AS - Third
+    # Quarter 2026 Results Presentation» (687417) kom dagen etter rapporten
+    # (687324) og sto i køen som om 3. kvartal manglet oppsummering. Hafnia
+    # varsler sin med «… FINANCIAL RESULTS PRESENTATION TO BE HELD ON …».
+    # «financial report and presentation» (Atea, Medistim) er rapporten.
+    r"results? presentation|to be held", re.I)
 
 # Gjelder også meldinger som kommer inn via rapportdatoen i hendelser.json. Den
 # lenken peker iblant på en melding samme dag som ikke er rapporten: Mowis og
@@ -894,7 +900,8 @@ _IKKE_RAPPORT = re.compile(
 _ALDRI_RAPPORT = re.compile(
     r"reminder|påminnelse|trading update|invitation|invitasjon|key information|"
     r"nøkkelinformasjon|ex[ .-]?dividend|ex[ .-]?utbytte|results? on \d|resultatpresentasjon|"
-    r"publication date|notice of|upcoming|(?:to|will(?: be)?) (?:publish|release|present)\b",
+    r"publication date|notice of|upcoming|(?:to|will(?: be)?) (?:publish|release|present)\b|"
+    r"results? presentation|to be held",
     re.I)
 _UTBYTTE_ORD = re.compile(r"dividend|utbytte|distribution", re.I)
 # Prefikset før «:» eller « - » når det er et selskapsnavn, ikke «Q3 2026» eller
@@ -927,8 +934,16 @@ def annet_selskaps_rapport(tittel, ticker, navn):
     """
     # «Fremtind Holding-konsernets resultater …» under MING og NONG: Fremtind er
     # et forsikringsselskap bankene eier sammen, ikke banken selv.
+    # «Bemobi 3Q 26 Reporting» under OTEC (686525, 4.12.2026): Otello eier en
+    # post i Bemobi og legger ut rapporten deres, uten skilletegn etter navnet.
+    # Da leses navnet foran perioden «3Q»/«Q3». «Atea Q3 2026 financial report»
+    # og «HAFNIA'S Q3 …» gir vårt eget navn og består. Bare når tittelen selv
+    # sier rapport: Telenor kaller sin «Steady Q1 performance» (671580), og den
+    # kommer inn via rapportdatoen med «Steady» foran perioden.
     m = (re.match(r"\s*([^:]{2,80}?)\s*(?::|\s[-–]\s)", tittel or "")
-         or re.match(r"\s*([^:\d]{2,80}?)-konsern", tittel or "", re.I))
+         or re.match(r"\s*([^:\d]{2,80}?)-konsern", tittel or "", re.I)
+         or (er_rapporttittel(tittel)
+             and re.match(r"\s*([^\W\d][\w.&'’ ]{1,40}?)\s+(?:Q[1-4]|[1-4]Q)\b", tittel or "", re.I)))
     if not m or _GENERISK_PREFIKS.search(m.group(1)) or not navn:
         return False
     # «ABGSC - Q3 2026 Interim Report»: en forkortelse som begynner med tickeren.

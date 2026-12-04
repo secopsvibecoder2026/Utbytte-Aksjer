@@ -130,6 +130,36 @@ class TestMarkedOgStans(unittest.TestCase):
                                    "application for listing of bonds")], KATALOG)
         self.assertEqual(r["marked"], [])
 
+    def test_borsens_vedtak_om_opptak_fanges(self):
+        """Euronexts egne meldinger under selskapets utsteder (4.12.2026). AQUAs
+        vedtak om flytting til Growth og CAPTs til Oslo Børs traff ingenting."""
+        kat = {**KATALOG, "CAPT": ["CAPT"]}
+        r = v.klassifiser([
+            melding("AQUA", "Euronext Oslo Børs - Vedtak om opptak til handel - Aqualis ASA",
+                    mid=687473),
+            melding("AQUA", "Euronext Oslo Børs - Decision on admission to trading - Aqualis ASA",
+                    mid=687472),
+            melding("CAPT", "Euronext Oslo Børs – Vedtak om opptak til handel – Capital "
+                    "Tankers Corp.", mid=686914),
+            melding("CAPT", "Euronext Oslo Børs - Received application for admission to "
+                    "trading – Capital Tankers Corp.", mid=667966)], kat)
+        self.assertEqual(sorted(f["id"] for f in r["marked"]),
+                         [667966, 686914, 687472, 687473])
+
+    def test_opptak_som_ikke_er_markedsbytte(self):
+        # Obligasjoner, sentralbanksertifikater og selskapets egen emisjon.
+        r = v.klassifiser([
+            melding("AKER", "Euronext Oslo Børs - DNB BANK ASA - Received application for "
+                    "listing of bonds"),
+            melding("AKER", "Euronext Oslo Børs - Norges Bank - Received application for "
+                    "admission to trading of central bank certificate", mid=2),
+            melding("AKER", "Aker ASA: Admission to trading of new shares", mid=3),
+            melding("HEDER", "Euronext Oslo Børs - Vedtak om opptak til handel - Heder Bank ASA",
+                    mid=4)], KATALOG)
+        self.assertEqual(r["marked"], [])
+        # Et selskap utenfor katalogen er en ny notering, ikke et markedsbytte.
+        self.assertEqual([f["utsteder"] for f in r["nye_noteringer"]], ["HEDER"])
+
     def test_handelsstans_paa_kategori(self):
         r = v.klassifiser([melding("AKVA", "OSLO BØRS – TRADING SUSPENSION", kategori=1202)],
                           KATALOG)
@@ -184,6 +214,51 @@ class TestInnIKatalogen(unittest.TestCase):
     def test_ukjent_euronext_er_none_ikke_false(self):
         r = v.klassifiser([melding("PPG", "Ex dividend NOK 2.5000 today")], KATALOG)
         self.assertIsNone(r["utbytte_utenfor_katalogen"][0]["pa_euronext"])
+
+
+class TestRapporterUtenOppsummering(unittest.TestCase):
+    """Falske treff i «Kvartalsrapporter uten oppsummering» 4.12.2026. Titlene er ekte."""
+    NAVN = {"SPOL": "SpareBank 1 Østlandet", "GSF": "Grieg Seafood ASA",
+            "OTEC": "Otello Corporation ASA", "NORAM": "NorAm Drilling AS",
+            "DNB": "DNB Bank ASA", "VAR": "Vår Energi ASA", "TEL": "Telenor ASA"}
+
+    def _ko(self, rapportmeldinger=(), hendelser=(), titler=None, med_navn=False):
+        ekstra = {"navn": self.NAVN} if med_navn else {}
+        return v.rapporter_uten_oppsummering(list(rapportmeldinger), list(hendelser), {},
+                                             "2026-10-21", "2026-12-04", {}, titler or {},
+                                             **ekstra)
+
+    @staticmethod
+    def _hendelse(ticker, dato, mid):
+        return {"ticker": ticker, "dato": dato, "type": "rapport",
+                "url": f"https://newsweb.oslobors.no/message/{mid}"}
+
+    def test_feil_melding_via_rapportdatoen(self):
+        hendelser = [self._hendelse("SPOL", "2026-11-04", 685280),
+                     self._hendelse("GSF", "2026-11-12", 686255)]
+        titler = {"685280": "Reminder: Presentation of 3rd quarter 2026 accounts",
+                  "686255": "Grieg Seafood ASA: Q3 2026 extended trading update"}
+        self.assertEqual(self._ko(hendelser=hendelser, titler=titler), [])
+
+    def test_annet_selskap_og_presentasjon_via_tittelen(self):
+        rader = [{"tickere": ["OTEC"], "dato": "2026-11-13", "id": 686525,
+                  "tittel": "Bemobi 3Q 26 Reporting"},
+                 {"tickere": ["NORAM"], "dato": "2026-11-25", "id": 687417,
+                  "tittel": "NorAm Drilling AS - Third Quarter 2026 Results Presentation"}]
+        self.assertEqual(self._ko(rader, med_navn=True), [])
+
+    def test_ekte_rapporter_beholdes(self):
+        hendelser = [self._hendelse("DNB", "2026-10-21", 684467),
+                     self._hendelse("TEL", "2026-10-22", 684500)]
+        titler = {"684467": "Solid results across operations in the Nordics",
+                  "684500": "Steady Q3 performance"}
+        rader = [{"tickere": ["VAR"], "dato": "2026-10-28", "id": 684900,
+                  "tittel": "Vår Energi: Third quarter 2026 results"},
+                 {"tickere": ["NORAM"], "dato": "2026-11-24", "id": 687324,
+                  "tittel": "NorAm Drilling AS - Third Quarter 2026 Results"}]
+        r = self._ko(rader, hendelser, titler)
+        self.assertEqual(r, self._ko(rader, hendelser, titler, med_navn=True))
+        self.assertEqual(sorted(x["ticker"] for x in r), ["DNB", "NORAM", "TEL", "VAR"])
 
 
 class TestPerioder(unittest.TestCase):
