@@ -6407,3 +6407,65 @@ filter and the parser stood in the way.
   final dividend for 2026, which last year was announced in late February.
 
 Tests: `TestSniProsaExDato` (4).
+
+## Template faults from the tallkontroll of 2026-11-30 (fixed 2026-12-04)
+
+The owner said «go 5» on the status page: four sentence patterns from the
+tallkontroll (S3 to S6). Each was checked against `aksjer.json` and the code
+first, and every stock page was rendered with old and new code from the same
+data, on 4 December and on each announced ex-date and the day before.
+
+**S3. «Uregelmessig» on stocks that have never paid.** KMAR, BWE, CDLR, ISLAX,
+AFISH and ACR have no payment in the series, and «Uregelmessig» is just the
+label a series with no payments gets. The subtitle said «Uregelmessig
+utbytte», the key figures «Frekvens: Uregelmessig», and the risk list
+«Utbetalingene har ikke fulgt et fast mønster …» right under «Ingen
+registrert utbyttehistorikk».
+
+- `uten_utbyttebevis()`, the rule that keeps these pages out of the index,
+  now also decides this. The subtitle reads «ingen registrert utbytte», the
+  key figure «—», and the risk point is left out. The other 22 irregular
+  payers keep all three.
+- **The app** had the label, not the sentences: the frequency badge in the
+  list, the cards, the modal and the comparison. `utenUtbyttebevis()`,
+  `frekvensTekst()` and `frekvensBadge()` in `ui.js` mirror the rule, and the
+  frequency filter reads `frekvensTekst()`, so «Uregelmessig» no longer lists
+  the six.
+- English pages are not affected: none of the six is in `EN_TICKERE`.
+
+**S4. «Statlig eierstyring kan påvirke utbyttepolitikk» on the whole Energi
+sector.** It came from `SEKTOR_RISIKOER["Energi"]` and stood on BNOR, BWE, ENH
+and OKEA. Of the energy companies only Equinor has the state as owner, and its
+own risk points already fill the list, so the point was cut there. The point
+is gone from the sector list. `EIER_RISIKOER` holds it for EQNR only, after the
+sector points, so it shows when the list has room. No other sector list had
+the point.
+
+**S5. Oil and gas text on the offshore wind companies.** Cadeler (CDLR) got
+«Aktivitetsnivå i olje- og gassektoren styrer etterspørselen» and Integrated
+Wind Solutions (IWS) the same point plus the Energitjenester driver text about
+the shelf, the oil price and rig rates. Cadeler calls itself «a global leader
+in offshore wind turbine transport and installation» (Q3 release 687131), and
+IWS «offers a fleet of state-of-the-art service vessels to the offshore wind
+industry» (687336). Both now have `bransje: "havvind"` in `tickers.json`, with
+a driver text and three risk points in `_BRANSJE_DRIVER_UTDYPET` and
+`BRANSJE_RISIKOER`. Eidesvik and Solstad Maritime serve both oil and gas and
+wind, so they keep the sector text. CDLR has no driver section (no dividend),
+so only its risk list changes.
+
+**S6. «Meldt, men ikke passert ennå» on the ex-day itself.** BWO's page of
+30 November said November was announced but not passed, while «Utbyttedatoer»
+on the same page said the share trades without the dividend from today.
+`maaneder_kilde()` used `ex >= i_dag`; it is now `ex > i_dag`.
+`aarets_maaneder()` keeps `>=` on purpose: on the ex-day the month belongs to
+this year's ex-dates whether or not Yahoo has the payment yet.
+`aarets_arsutbytte()` also keeps `>=`, since on the ex-day the payment may not
+be in this year's row yet. `ui.js` has no copy of either. Simulated on each
+announced ex-date: MPCC (10 December) and FRO (8 December) lose the clause on
+the day, and nothing changes the day before.
+
+**Moved in the simulation (4 December):** ACR, AFISH, BWE, CDLR, ISLAX, KMAR
+(S3), BNOR, BWE, ENH, OKEA (S4), CDLR, IWS (S5). Nothing else.
+
+Tests: `TestTallkontroll3011` (5, four fail on the old code) and `ui.test.js`
+(+1). `TestBransje` covers the new `havvind` texts.

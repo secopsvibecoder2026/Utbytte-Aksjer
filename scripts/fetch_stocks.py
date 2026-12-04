@@ -5721,7 +5721,6 @@ SEKTOR_RISIKOER = {
     "Energi": [
         "Olje- og gasspris påvirker inntjeningen direkte og kan svinge kraftig",
         "Energiomstilling og ESG-krav kan presse markedsverdi over tid",
-        "Statlig eierstyring kan påvirke utbyttepolitikk",
     ],
     "Energitjenester": [
         "Aktivitetsnivå i olje- og gassektoren styrer etterspørselen",
@@ -5793,6 +5792,14 @@ SEKTOR_RISIKOER = {
         "Regulatoriske krav knyttet til personvern og innhold",
         "Annonseinntekter er konjunkturfølsomme",
     ],
+}
+# Risiko som gjelder ett selskap, ikke sektoren. «Statlig eierstyring kan
+# påvirke utbyttepolitikk» sto i SEKTOR_RISIKOER["Energi"] og dermed på BNOR,
+# BWE og ENH, der staten ikke er eier (tallkontrollen 2026-11-30). Av
+# energiselskapene er det bare Equinor som har staten som største eier.
+# Punktet kommer etter sektorpunktene og faller bort når listen er full.
+EIER_RISIKOER = {
+    "EQNR": "Staten er største eier, og eierstyringen kan påvirke utbyttepolitikken",
 }
 STANDARD_RISIKOER = [
     "Makroøkonomisk nedgang kan påvirke inntjening og utbyttekapasitet",
@@ -5879,7 +5886,11 @@ def _selskapsrisikoer(a):
             "utbyttet i norske kroner svinger med USDNOK"
         )
 
-    if (a.get("frekvens") or "") == "Uregelmessig":
+    # Ikke på en aksje som aldri har betalt (KMAR, BWE, CDLR, ISLAX, AFISH,
+    # ACR): «Uregelmessig» er der bare standardverdien når serien er tom, og
+    # punktet sto rett under «Ingen registrert utbyttehistorikk»
+    # (tallkontrollen 30.11.2026).
+    if (a.get("frekvens") or "") == "Uregelmessig" and not uten_utbyttebevis(a):
         ut.append(
             "Utbetalingene har ikke fulgt et fast mønster, så tidspunkt og "
             "størrelse er vanskelige å planlegge etter"
@@ -6456,8 +6467,10 @@ def _lag_risikofaktorer(a):
     """Risiko for utbyttet: selskapets egne tall først, sektor som utfylling."""
     sektor = a.get("sektor") or ""
     egne = _selskapsrisikoer(a)
-    sektorrisiko = (BRANSJE_RISIKOER.get(BRANSJE.get(a.get("ticker")))
-                    or SEKTOR_RISIKOER.get(sektor, STANDARD_RISIKOER))
+    sektorrisiko = list(BRANSJE_RISIKOER.get(BRANSJE.get(a.get("ticker")))
+                        or SEKTOR_RISIKOER.get(sektor, STANDARD_RISIKOER))
+    if a.get("ticker") in EIER_RISIKOER:
+        sektorrisiko.append(EIER_RISIKOER[a["ticker"]])
 
     # Fyll opp til fire punkter med sektorteksten. Har selskapet mange egne,
     # slipper sektorteksten helt til — da er den bare støy ved siden av noe
@@ -6542,6 +6555,20 @@ _BRANSJE_DRIVER_UTDYPET = {
         "ikke et driftsselskap. Utbyttet kommer når en eierpost selges eller selv "
         "deler ut, og derfor ujevnt. Følg verdien av eierpostene og salg av dem."
     ),
+    # Tallkontrollen 2026-11-30: Cadeler (CDLR) fikk «Aktivitetsnivå i olje- og
+    # gassektoren styrer etterspørselen» og tekst om sokkelen og oljeprisen.
+    # Cadeler installerer havvindturbiner og fundamenter (NewsWeb 687131), IWS
+    # leier ut serviceskip til havvind (687336).
+    "havvind": (
+        "Inntektene kommer fra skip og tjenester til havvind, enten til å bygge "
+        "nye vindparker eller til service på parker som allerede er i drift. "
+        "Oppdragene med utbygging følger hvor mange parker som får en "
+        "investeringsbeslutning, og det avhenger av strømpriser, renter, statlig "
+        "støtte og byggekostnader. Service på parker i drift gir jevnere arbeid. "
+        "Skipene leies ofte ut på kontrakter over flere år, så ordrereserven gir "
+        "sikt på inntektene. Følg nye kontrakter, ordrereserven og "
+        "investeringsbeslutningene for nye parker."
+    ),
     "holding": (
         "Selskapet eier store poster i andre selskaper, børsnoterte og unoterte, "
         "og mye av pengene det deler ut, kommer fra utbyttene det selv mottar fra "
@@ -6589,6 +6616,11 @@ BRANSJE_RISIKOER = {
     "investeringsselskap": [
         "Utbyttet avhenger av salg av eierposter og kommer ujevnt",
         "Verdien av eierpostene følger markedene de er i",
+    ],
+    "havvind": [
+        "Utsatte eller avlyste vindparker gir færre oppdrag og kan gi ledige skip",
+        "Strømpriser, renter og statlig støtte avgjør hvor mange nye parker som bygges",
+        "Nye skip krever store investeringer som binder kontanter",
     ],
     "holding": [
         "Utbyttet avhenger av hva de største eierpostene deler ut",
@@ -7721,7 +7753,12 @@ def maaneder_kilde(a, mnd, i_dag=None):
     mnd = sorted(mnd or [])
     if aarets_maaneder(a, i_dag) == mnd:
         ex = str(a.get("ex_dato") or "")
-        meldt = (int(ex[5:7]) if ex[:4] == str(i_dag.year) and ex >= i_dag.isoformat()
+        # «Meldt, men ikke passert ennå» gjelder bare en ex-dato etter i dag.
+        # På selve ex-dagen sa BWO det om november, mens «Utbyttedatoer» på
+        # samme side sa at aksjen handles uten utbytte fra i dag
+        # (tallkontrollen 30.11.2026). aarets_maaneder() tar med ex-dagen med
+        # vilje: måneden hører til årets ex-datoer uansett.
+        meldt = (int(ex[5:7]) if ex[:4] == str(i_dag.year) and ex > i_dag.isoformat()
                  and ex[5:7].isdigit() else None)
         return "aar", i_dag.year, meldt
     rader = sorted((h for h in a.get("historiske_utbytter") or [] if h.get("maaneder")),
@@ -8836,6 +8873,12 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     pause = utdelinger_paa_pause(a)
     frekvens_sub = "utdelinger på pause" if pause else f"{frekvens} utbytte"
     frekvens_rad = f"{frekvens} før pausen" if pause and frekvens != "—" else frekvens
+    # «Uregelmessig utbytte» sto på seks aksjer som aldri har betalt utbytte,
+    # fordi etiketten er standardverdien når utbytteserien er tom
+    # (tallkontrollen 30.11.2026). Samme regel som holder sidene utenfor
+    # indeksen.
+    if uten_utbyttebevis(a):
+        frekvens_sub, frekvens_rad = "ingen registrert utbytte", "—"
     snitt5  = a.get("snitt_yield_5ar") or 0
     valuta  = a.get("valuta") or "NOK"
     payout  = a.get("payout_ratio") or 0
