@@ -6555,6 +6555,20 @@ _BRANSJE_DRIVER_UTDYPET = {
         "ikke et driftsselskap. Utbyttet kommer når en eierpost selges eller selv "
         "deler ut, og derfor ujevnt. Følg verdien av eierpostene og salg av dem."
     ),
+    # Tallkontrollen 2026-11-30: Cadeler (CDLR) fikk «Aktivitetsnivå i olje- og
+    # gassektoren styrer etterspørselen» og tekst om sokkelen og oljeprisen.
+    # Cadeler installerer havvindturbiner og fundamenter (NewsWeb 687131), IWS
+    # leier ut serviceskip til havvind (687336).
+    "havvind": (
+        "Inntektene kommer fra skip og tjenester til havvind, enten til å bygge "
+        "nye vindparker eller til service på parker som allerede er i drift. "
+        "Oppdragene med utbygging følger hvor mange parker som får en "
+        "investeringsbeslutning, og det avhenger av strømpriser, renter, statlig "
+        "støtte og byggekostnader. Service på parker i drift gir jevnere arbeid. "
+        "Skipene leies ofte ut på kontrakter over flere år, så ordrereserven gir "
+        "sikt på inntektene. Følg nye kontrakter, ordrereserven og "
+        "investeringsbeslutningene for nye parker."
+    ),
     "holding": (
         "Selskapet eier store poster i andre selskaper, børsnoterte og unoterte, "
         "og mye av pengene det deler ut, kommer fra utbyttene det selv mottar fra "
@@ -6602,6 +6616,11 @@ BRANSJE_RISIKOER = {
     "investeringsselskap": [
         "Utbyttet avhenger av salg av eierposter og kommer ujevnt",
         "Verdien av eierpostene følger markedene de er i",
+    ],
+    "havvind": [
+        "Utsatte eller avlyste vindparker gir færre oppdrag og kan gi ledige skip",
+        "Strømpriser, renter og statlig støtte avgjør hvor mange nye parker som bygges",
+        "Nye skip krever store investeringer som binder kontanter",
     ],
     "holding": [
         "Utbyttet avhenger av hva de største eierpostene deler ut",

@@ -8336,6 +8336,23 @@ class TestTallkontroll3011(unittest.TestCase):
         eqnr = self.kmar(ticker="EQNR", navn="Equinor ASA", sektor="Energi")
         self.assertIn("Staten er største eier", fs._lag_risikofaktorer(eqnr))
 
+    # S5: olje- og gasstekst på havvindselskaper.
+    def test_havvind_far_havvindtekst(self):
+        for t, navn in (("CDLR", "Cadeler plc"), ("IWS", "Integrated Wind Solutions ASA")):
+            with self.subTest(ticker=t):
+                self.assertEqual(fs.BRANSJE.get(t), "havvind")
+                a = self.kmar(ticker=t, navn=navn, sektor="Energitjenester",
+                              utbytte_yield=5.0, utbytte_per_aksje=5.0)
+                risiko = fs._lag_risikofaktorer(a)
+                self.assertNotIn("olje- og gassektoren", risiko)
+                self.assertIn("vindparker", risiko)
+                driver = fs._lag_investor_vurdering(a, {})
+                self.assertNotIn("norsk sokkel", driver)
+                self.assertIn("havvind", driver)
+        # Andre i Energitjenester beholder sektorteksten.
+        soff = self.kmar(ticker="SOFF", navn="Solstad Offshore ASA", sektor="Energitjenester")
+        self.assertIn("olje- og gassektoren", fs._lag_risikofaktorer(soff))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

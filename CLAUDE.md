@@ -6440,3 +6440,15 @@ own risk points already fill the list, so the point was cut there. The point
 is gone from the sector list. `EIER_RISIKOER` holds it for EQNR only, after the
 sector points, so it shows when the list has room. No other sector list had
 the point.
+
+**S5. Oil and gas text on the offshore wind companies.** Cadeler (CDLR) got
+«Aktivitetsnivå i olje- og gassektoren styrer etterspørselen» and Integrated
+Wind Solutions (IWS) the same point plus the Energitjenester driver text about
+the shelf, the oil price and rig rates. Cadeler calls itself «a global leader
+in offshore wind turbine transport and installation» (Q3 release 687131), and
+IWS «offers a fleet of state-of-the-art service vessels to the offshore wind
+industry» (687336). Both now have `bransje: "havvind"` in `tickers.json`, with
+a driver text and three risk points in `_BRANSJE_DRIVER_UTDYPET` and
+`BRANSJE_RISIKOER`. Eidesvik and Solstad Maritime serve both oil and gas and
+wind, so they keep the sector text. CDLR has no driver section (no dividend),
+so only its risk list changes.
