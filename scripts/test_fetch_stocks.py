@@ -669,6 +669,83 @@ class TestBelopITittel(unittest.TestCase):
                 self.assertIn(h1.split(": ", 1)[1], t, a["ticker"])
 
 
+class TestHendelseITittel(unittest.TestCase):
+    """Ingen yield i tittel eller meta for en aksje som er på vei ut (2026-12-04).
+
+    Live 4.12: «Stainless Tankers utbytte 2026 – yield 11,9 % | STST» om et
+    selskap under avvikling, og det samme for AKVA, SUBC, MULTI og ROMER.
+    Yielden lover en avkastning selskapet ikke kommer til å gi videre, samme
+    grunn som at aksjene står utenfor rangeringene (i_rangering()).
+    """
+
+    I_DAG = "2026-12-04"
+
+    def rad(self, **kw):
+        a = {"ticker": "STST", "navn": "Stainless Tankers ASA", "pris": 42.6,
+             "utbytte_yield": 11.95, "utbytte_per_aksje": 5.09, "frekvens": "Kvartalsvis",
+             "ex_dato": None, "snitt_yield_5ar": 0,
+             "hendelse": {"type": "avvikling", "dato": "2026-08-05", "melding": "679057",
+                          "tekst": "Styret har vedtatt å selge flåten og avvikle selskapet."}}
+        a.update(kw)
+        return a
+
+    def test_ingen_yield_men_hendelsen_i_tittelen(self):
+        a = self.rad()
+        t = fs.lag_aksje_tittel(a, self.I_DAG)
+        self.assertEqual(t, "Stainless Tankers utbytte 2026 – avvikling | STST | exday.no")
+        self.assertNotIn("%", t)
+        self.assertLessEqual(len(t), fs.TITTEL_MAKS)
+
+    def test_meta_lover_ingen_avkastning(self):
+        m = fs.lag_aksje_meta(self.rad(), self.I_DAG)
+        self.assertNotIn("%", m)
+        self.assertNotIn("direkteavkastning", m)
+        self.assertNotIn("Årlig utbytte", m)
+        self.assertIn("skal avvikles", m)
+        self.assertTrue(70 <= len(m) <= 155, m)
+
+    def test_h1_uten_yield(self):
+        self.assertEqual(fs.lag_aksje_h1(self.rad(), self.I_DAG), "Stainless Tankers utbytte 2026")
+
+    def test_hver_type_har_merke_og_meta(self):
+        for typ in fs.HENDELSE_UTEN_MAL:
+            self.assertIn(typ, fs.TITTEL_HENDELSE)
+            self.assertIn(typ, fs._HENDELSE_META)
+            self.assertNotRegex(fs.TITTEL_HENDELSE[typ], r"\d")
+
+    def test_kommende_ex_dato_gaar_foran(self):
+        t = fs.lag_aksje_tittel(self.rad(ex_dato="2026-12-15"), self.I_DAG)
+        self.assertIn("ex-dato 15. des", t)
+        self.assertNotIn("avvikling", t)
+        self.assertIn("Neste ex-dato er 15. des 2026.",
+                      fs.lag_aksje_meta(self.rad(ex_dato="2026-12-15"), self.I_DAG))
+
+    def test_andre_aksjer_beholder_tittelen(self):
+        # Uten hendelse, og med en hendelse utenfor HENDELSE_UTEN_MAL, står
+        # tittelen som før. Målingen av tittelendringen 16.12 hviler på det.
+        uten = self.rad(hendelse=None)
+        self.assertEqual(fs.lag_aksje_tittel(uten, self.I_DAG),
+                         "Stainless Tankers utbytte 2026: 5,09\xa0kr per aksje i året | STST")
+        mulig = self.rad(hendelse={"type": "mulig_fusjon", "dato": "2026-09-11",
+                                   "melding": "682083", "tekst": "Intensjonsavtale."})
+        self.assertEqual(fs.lag_aksje_tittel(mulig, self.I_DAG), fs.lag_aksje_tittel(uten, self.I_DAG))
+        self.assertEqual(fs.lag_aksje_meta(mulig, self.I_DAG), fs.lag_aksje_meta(uten, self.I_DAG))
+        # Uten beløp (delår): den gamle tittelen med yield står.
+        delaar = self.rad(hendelse=None, utbytte_per_aksje=0)
+        self.assertEqual(fs.lag_aksje_tittel(delaar, self.I_DAG),
+                         "Stainless Tankers utbytte 2026 – yield 11,9\xa0% | STST")
+        self.assertIn("direkteavkastning", fs.lag_aksje_meta(delaar, self.I_DAG))
+
+    def test_datasettet(self):
+        sti = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aksjer.json")
+        with open(sti, encoding="utf-8") as f:
+            rader = json.load(f)["aksjer"]
+        for a in rader:
+            if fs.hendelse_uten_mal(a):
+                self.assertNotIn("yield", fs.lag_aksje_tittel(a, self.I_DAG), a["ticker"])
+                self.assertNotIn("%", fs.lag_aksje_meta(a, self.I_DAG), a["ticker"])
+
+
 class TestUtbetalingsmaaneder(unittest.TestCase):
     """Månedsmønsteret som gjør en utbyttekalender mulig.
 

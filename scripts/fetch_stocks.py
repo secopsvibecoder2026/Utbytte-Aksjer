@@ -7835,7 +7835,7 @@ def _dager_til(iso, today):
 DAGER_EX_DATO_I_TITTEL = 45
 
 
-def _lag_sidetittel(navn, ticker, yield_, ex, today):
+def _lag_sidetittel(navn, ticker, yield_, ex, today, merke=""):
     """Tittel på en aksjeside, bygget for hvordan folk faktisk søker.
 
     Den gamle formen var «EQNR – Equinor ASA | Utbytte og ex-dato | exday.no».
@@ -7850,6 +7850,9 @@ def _lag_sidetittel(navn, ticker, yield_, ex, today):
 
     Google klipper rundt 60 tegn, så tillegget droppes hvis tittelen blir for
     lang. Da er navnet og «utbytte» uansett med.
+
+    `merke` er en kort hendelse («oppkjøp», «fusjon») som står i stedet for
+    yielden, se lag_aksje_tittel(). Ex-datoen går foran, for den er et faktum.
     """
     kort = _kort_selskapsnavn(navn)
     ar = (today or "")[:4]
@@ -7862,6 +7865,8 @@ def _lag_sidetittel(navn, ticker, yield_, ex, today):
     dager = _dager_til(ex, today)
     if dager is not None and 0 <= dager <= DAGER_EX_DATO_I_TITTEL:
         tillegg = f"ex-dato {_fmt_dato(ex)}"
+    elif merke:
+        tillegg = merke
     elif yield_ and yield_ > 0:
         tillegg = f"yield {_pst(yield_, 1)}"
     else:
@@ -8021,6 +8026,24 @@ def _flere_i_aaret(a, t):
     return t["art"] == "arsrate" and a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
 
 
+# Merket i tittelen for en aksje med hendelse i HENDELSE_UTEN_MAL (2026-12-04).
+# Står der yielden ellers ville stått. Ingen tall og ingen navn på motparten,
+# så det kan ikke bli utdatert før hendelsen fjernes.
+TITTEL_HENDELSE = {
+    "oppkjop": "oppkjøp",
+    "fusjon": "fusjon",
+    "avvikling": "avvikling",
+    "utbytte_pause": "på pause",
+}
+
+
+def hendelse_i_tittel(a):
+    """Merket for tittelen, eller «» når aksjen ikke har en slik hendelse."""
+    if not hendelse_uten_mal(a):
+        return ""
+    return TITTEL_HENDELSE.get(a["hendelse"]["type"], "")
+
+
 def lag_aksje_tittel(a, today):
     """<title> for en aksjeside, med beløp per aksje når det er kjent.
 
@@ -8029,12 +8052,21 @@ def lag_aksje_tittel(a, today):
     tittelen blir lang; tickeren blir stående. Yielden ryker over
     TITTEL_MAKS, ex-datoen først over TITTEL_TAK, men aldri beløpet eller et
     forbehold om at utbyttet ikke er vedtatt. Uten beløp: _lag_sidetittel().
+
+    En aksje med hendelse i HENDELSE_UTEN_MAL får aldri yield i tittelen
+    (2026-12-04). AKVA, STST, SUBC, MULTI og ROMER sto med «yield 11,9 %» og
+    lignende, et tall som lover en avkastning selskapet ikke kommer til å gi
+    videre, samme grunn som at de er tatt ut av rangeringene (i_rangering()).
+    Hendelsen står i stedet: «Stainless Tankers utbytte 2026 – avvikling».
     """
     navn, ticker = a["navn"], a["ticker"]
     yield_ = a.get("utbytte_yield") or 0
     t = utbytte_i_tittel(a, today)
     if not t:
-        return _lag_sidetittel(navn, ticker, yield_, a.get("ex_dato") or "", today)
+        merke = hendelse_i_tittel(a)
+        if hendelse_uten_mal(a):
+            yield_ = 0
+        return _lag_sidetittel(navn, ticker, yield_, a.get("ex_dato") or "", today, merke)
     kort = _kort_selskapsnavn(navn)
     base = f"{kort} utbytte {str(today)[:4]}"
     belop = _belop_tekst(t["belop"], t["valuta"])
@@ -8076,11 +8108,14 @@ def _kjop_setning(ex, today):
 def lag_aksje_meta(a, today):
     """Meta-beskrivelse som starter med svaret: beløp per aksje og ex-dato.
 
-    Maks 155 tegn. Uten beløp: _lag_meta_beskrivelse().
+    Maks 155 tegn. Uten beløp: _lag_meta_beskrivelse(), eller
+    _lag_hendelse_meta() for en aksje med hendelse i HENDELSE_UTEN_MAL.
     """
     navn, ticker = a["navn"], a["ticker"]
     yield_ = a.get("utbytte_yield") or 0
     t = utbytte_i_tittel(a, today)
+    if not t and hendelse_uten_mal(a):
+        return _lag_hendelse_meta(a, today)
     if not t:
         return _lag_meta_beskrivelse(navn, ticker, yield_, a.get("ex_dato") or "",
                                      a.get("utbytte_per_aksje") or 0,
@@ -8099,6 +8134,37 @@ def lag_aksje_meta(a, today):
                      "Neste ex-dato er ikke kjent ennå.", ytekst]
     for n in (3, 2, 1):
         tekst = " ".join(s for s in setninger[:n] if s)
+        if len(tekst) <= 155:
+            return tekst
+    return setninger[0][:155]
+
+
+_HENDELSE_META = {
+    "oppkjop": "{n} er i ferd med å bli kjøpt opp.",
+    "fusjon": "{n} skal slås sammen med et annet selskap.",
+    "avvikling": "Virksomheten i {n} skal avvikles.",
+    "utbytte_pause": "{n} har satt utdelingene på pause.",
+}
+
+
+def _lag_hendelse_meta(a, today):
+    """Meta-beskrivelse for en aksje med hendelse i HENDELSE_UTEN_MAL.
+
+    Uten yield og uten årlig utbytte: begge leses som det aksjen gir framover,
+    og det sier hendelsen at den ikke gjør. En kunngjort ex-dato står, for den
+    er et faktum.
+    """
+    kort = _kort_selskapsnavn(a["navn"])
+    n = kort if kort.lower() == (a["ticker"] or "").lower() else f"{kort} ({a['ticker']})"
+    setninger = [_HENDELSE_META.get(a["hendelse"]["type"], "{n} har en meldt selskapshendelse.")
+                 .format(n=n)]
+    ex = a.get("ex_dato") or ""
+    dager = _dager_til(ex, today)
+    if dager is not None and dager >= 0:
+        setninger.append(f"Neste ex-dato er {_fmt_dato(ex)}.")
+    setninger.append("Se hva det betyr for utbyttet og hva selskapet har betalt før.")
+    for k in (3, 2, 1):
+        tekst = " ".join(setninger[:k])
         if len(tekst) <= 155:
             return tekst
     return setninger[0][:155]
