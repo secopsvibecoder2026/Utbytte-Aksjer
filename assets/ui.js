@@ -659,8 +659,8 @@ const ARTIKLER = [
   {
     slug: '/artikler/sparebanker-oslo-bors/',
     tittel: 'Sparebanker på Oslo Børs — hvorfor de gir stabile utbytter år etter år',
-    ingress: 'Egenkapitalbevis, eierbrøk og utjevningsfondet — mekanismen bak børsens mest utholdende utbyttebetalere.',
-    meta: '8. august 2026 · 13 min',
+    ingress: 'Hva du eier når du kjøper en sparebank, hvorfor utbyttet holder seg år etter år, og hvorfor P/B-tallet ofte er feil.',
+    meta: '8. august 2026 · 14 min',
     tags: ['Sektor', 'Guide'],
     sektorer: ['Finans'],
   },
