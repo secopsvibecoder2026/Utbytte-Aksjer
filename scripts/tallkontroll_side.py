@@ -116,7 +116,11 @@ def markdown_til_html(md):
                     punkter[-1] += " " + linjer[i].strip()
                     i += 1
             tag = "ol" if nummerert else "ul"
-            ut.append(f"<{tag}>" + "".join(f"<li>{inline(p)}</li>" for p in punkter) + f"</{tag}>")
+            # Statussiden nummererer på tvers av seksjoner («go 5»), så en
+            # nummerert liste starter på tallet som står i teksten.
+            start = int(re.match(r"\d+", s).group()) if nummerert else 1
+            attr = f' start="{start}"' if start != 1 else ""
+            ut.append(f"<{tag}{attr}>" + "".join(f"<li>{inline(p)}</li>" for p in punkter) + f"</{tag}>")
             continue
         avsnitt = [s]
         i += 1
@@ -206,6 +210,16 @@ RAPPORTTYPER = {
         "bunn": "Skrevet av vedlikeholdsagenten (<code>.claude/agents/vedlikehold.md</code>). "
                 "Siden erstattes hver uke. Agenten leser og foreslår, men endrer ingenting; "
                 "rettingene gjøres i en egen økt.",
+    },
+    "status": {
+        "tittel": "Status",
+        "merke": "exday.no · status og neste steg",
+        "ingress": "Hva som bør gjøres nå, hvilken agent som tar det, og hva som "
+                   "venter på en dato. Ingenting her er startet før eieren sier go.",
+        "neste": "Neste frist",
+        "tom": "Ingen status ennå. Den kommer hit første gang /status kjøres.",
+        "bunn": "Skrevet av <code>/status</code> (<code>.claude/skills/status/SKILL.md</code>). "
+                "Siden erstattes hver gang; den ligger bare her og aldri i repoet.",
     },
 }
 

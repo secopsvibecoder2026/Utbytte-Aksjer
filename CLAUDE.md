@@ -6276,3 +6276,28 @@ presentation, 687417, is the same period as the saved 687324) and OTEC (a
 Bemobi report, 686525).
 
 Tests: `TestAkvaHendelse` (1 rewritten).
+
+## `/status`: what should be done next (2026-12-04)
+
+The owner asked for one place to ask «hva bør gjøres?» that can also start the
+other agents. An agent cannot start agents, so it is a skill the main session
+runs: `.claude/skills/status/SKILL.md` (`.gitignore` lets `.claude/skills/`
+into the repo, as it does `.claude/agents/`).
+
+- **Gather with scripts only:** `vedlikehold.py --dager 8`,
+  `kvartalsrapport.py --ko`, `valider_data.py`, `sjekk_utdaterte.py --tort`,
+  open PRs and issues, the two report pages, and dates in this file.
+- **Sort and assign:** krever handling, klar for agent, eierens valg, venter på
+  dato, rolig. Each numbered point names the agent that takes it.
+- **The report is never in the repo.** It goes to one private page that is
+  replaced each run, https://claude.ai/artifact/WAx9smnVT1CJmmDGN7tTDJ, built by
+  `tallkontroll_side.py --type status`. Numbered lists keep their number across
+  sections (`<ol start>`), so «go 5» means point 5.
+- **Nothing starts before «go».** Then one agent at a time, PR, CI, merge, check
+  on exday.no, and the page is updated.
+
+The first run found BEWI at 6,24 % from a one-off that has gone ex (the rate
+should be 0, «bare engangsutbytte»), and CAPT at 1,9 % as «Halvårlig» while it
+pays every quarter. Both are on the page for the fikser.
+
+Tests: `test_tallkontroll_side.py` (+2).
