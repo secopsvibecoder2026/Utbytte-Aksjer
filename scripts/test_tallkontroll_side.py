@@ -85,6 +85,20 @@ class TestSide(unittest.TestCase):
         self.assertIn("erstattes hver uke", s)
         self.assertNotIn("Tallkontroll", s)
 
+    def test_status_har_egen_tittel(self):
+        s = ts.bygg_side(RAPPORT, dato="2026-12-04", neste="2026-12-09", type="status")
+        self.assertTrue(s.startswith("<title>Status exday.no</title>"))
+        self.assertIn("Status 4. desember 2026", s)
+        self.assertIn("Neste frist: 9. desember 2026.", s)
+        self.assertIn("aldri i repoet", s)
+        self.assertNotIn("Tallkontroll", s)
+
+    def test_nummerering_fortsetter_over_seksjoner(self):
+        s = ts.markdown_til_html("## A\n\n1. en\n\n2. to\n\n## B\n\n3. tre\n")
+        self.assertIn('<ol><li>en</li></ol>', s)
+        self.assertIn('<ol start="2"><li>to</li></ol>', s)
+        self.assertIn('<ol start="3"><li>tre</li></ol>', s)
+
     def test_standard_er_fortsatt_tallkontroll(self):
         # Den ukentlige rutinen kaller skriptet uten --type.
         self.assertIn("ukentlig tallkontroll", ts.bygg_side(RAPPORT))
