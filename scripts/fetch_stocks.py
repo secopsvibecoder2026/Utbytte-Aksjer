@@ -13861,8 +13861,9 @@ def lag_frekvens_blokker(grupper, dato=""):
                  f"sykliske selskaper, mot {_pst(_syklisk_andel(ar), 0)} av de årlige.</strong>")
         topp = [(s, n) for s, n in kv["sektorer"] if s][:3]
         if len(topp) >= 2:
-            deler = [f"{n} {s.lower()}" for s, n in topp]
-            tekst += (f" Av de {kv['antall']} kvartalsvise er "
+            # «8 energi» er ikke norsk. Sektornavnet står alene, så stor forbokstav.
+            deler = [f"{n} til {s}" for s, n in topp]
+            tekst += (f" Av de {kv['antall']} kvartalsvise hører "
                       + ", ".join(deler[:-1]) + " og " + deler[-1] + ".")
         finans = dict(ar["sektorer"]).get("Finans", 0)
         if finans:
@@ -13908,23 +13909,35 @@ def lag_frekvens_blokker(grupper, dato=""):
         blokker["manedlig"] = ("Blant aksjene exday.no følger, er det nå "
                                "<strong>ingen som betaler månedlig</strong>." + slutt)
     else:
-        lenker = []
+        lenker, yielder = [], []
         for a in mnd["aksjer"]:
             ticker = _html.escape(a.get("ticker") or "")
             navn = _html.escape(_kort_selskapsnavn(a.get("navn") or "") or ticker)
-            lenke = (f'<a href="/aksjer/{ticker}/" class="text-green-700 dark:text-green-400 '
-                     f'underline">{navn} ({ticker})</a>')
+            lenker.append(f'<a href="/aksjer/{ticker}/" class="text-green-700 dark:text-green-400 '
+                          f'underline">{navn} ({ticker})</a>')
             y = a.get("utbytte_yield") or 0
-            lenker.append(lenke + (f", med en direkteavkastning på {_pst(y)}" if y > 0 else ""))
-        if len(lenker) == 1:
-            blokker["manedlig"] = ("Blant aksjene exday.no følger, er det nå "
-                                   f"<strong>bare én som betaler månedlig</strong>: {lenker[0]}. "
-                                   "Én aksje er ikke en portefølje." + slutt)
+            if y > 0:
+                yielder.append(f"{_pst(y)} for {ticker}")
+        n = len(lenker)
+        if n == 1:
+            tekst = ("Blant aksjene exday.no følger, er det nå "
+                     f"<strong>bare én som betaler månedlig</strong>: {lenker[0]}.")
         else:
-            blokker["manedlig"] = (
-                "Blant aksjene exday.no følger, er det nå "
-                f"<strong>bare {_antall_ord(len(lenker))} som betaler månedlig</strong>: "
-                + "; ".join(lenker) + ". Så få aksjer er ikke en portefølje." + slutt)
+            tekst = ("Blant aksjene exday.no følger, er det nå "
+                     f"<strong>bare {_antall_ord(n)} som betaler månedlig</strong>: "
+                     + ", ".join(lenker[:-1]) + " og " + lenker[-1] + ".")
+        if yielder:
+            # Yielden flytter seg, så den står med dato. Tabellens fotnote er langt oppe.
+            liste = ", ".join(yielder[:-1]) + " og " + yielder[-1] if len(yielder) > 1 else yielder[0]
+            tekst += (f" Direkteavkastningen var {liste} per {dato}." if dato
+                      else f" Direkteavkastningen er nå {liste}.")
+        if all(a.get("sektor") in SYKLISKE_SEKTORER for a in mnd["aksjer"]):
+            tekst += {1: " Selskapet hører til en syklisk sektor.",
+                      2: " Begge hører til sykliske sektorer."}.get(
+                          n, " Alle hører til sykliske sektorer.")
+        tekst += (" Én aksje er ikke en portefølje." if n == 1
+                  else " Så få aksjer er ikke en portefølje.")
+        blokker["manedlig"] = tekst + slutt
 
     if ha and kv:
         andeler = (f"{_pst(_syklisk_andel(ha), 0)} av dem er sykliske, mot "

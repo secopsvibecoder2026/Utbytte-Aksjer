@@ -4599,7 +4599,9 @@ class TestFrekvensartikkel(unittest.TestCase):
         b = self._blokker()
         self.assertIn("75\u00a0% av de kvartalsvise", b["analyse"])
         self.assertIn("mot 0\u00a0% av de årlige", b["analyse"])
-        self.assertIn("Av de 4 kvartalsvise er 2 shipping, 1 energi og 1 industri.", b["analyse"])
+        # «2 shipping, 1 energi» var ikke norsk (4.12.2026).
+        self.assertIn("Av de 4 kvartalsvise hører 2 til Shipping, 1 til Energi og 1 til Industri.",
+                      b["analyse"])
         self.assertIn("3 av de 4 årlige betalerne finansselskaper, de fleste av dem sparebanker.",
                       b["analyse"])
         # Én av tre sparebanker: ingen påstand om «de fleste».
@@ -4636,6 +4638,24 @@ class TestFrekvensartikkel(unittest.TestCase):
         self.assertIn("ingen som betaler månedlig", self._blokker(kat)["manedlig"])
         kat = self._katalog() + [self._aksje("M2", "Månedlig", "Eiendom", 6.0, [2025, 2026])]
         self.assertIn("bare to som betaler månedlig", self._blokker(kat)["manedlig"])
+
+    def test_manedlig_yield_med_dato_og_vanlig_liste(self):
+        """To navn med semikolon og en yield uten dato langt under fotnoten (4.12.2026)."""
+        b = self._blokker()["manedlig"]
+        self.assertIn("Direkteavkastningen var 11,00\u00a0% for HSHP per 30. oktober 2026.", b)
+        self.assertIn("Selskapet hører til en syklisk sektor.", b)
+        self.assertIn("Direkteavkastningen er nå 11,00\u00a0% for HSHP.",
+                      self._blokker(dato="")["manedlig"])
+        kat = self._katalog() + [self._aksje("M2", "Månedlig", "Energitjenester", 6.0, [2025, 2026])]
+        b = self._blokker(kat)["manedlig"]
+        self.assertNotIn(";", b)
+        self.assertIn("(HSHP)</a> og <a", b)
+        self.assertIn("11,00\u00a0% for HSHP og 6,00\u00a0% for M2 per", b)
+        self.assertIn("Begge hører til sykliske sektorer.", b)
+        kat[-1]["sektor"] = "Eiendom"
+        self.assertNotIn("sykliske sektorer", self._blokker(kat)["manedlig"])
+        kat[-1]["utbytte_yield"] = 0                              # ingen yield, ikke nevnt
+        self.assertNotIn("for M2", self._blokker(kat)["manedlig"])
 
     def test_halvarlig(self):
         b = self._blokker()["halvarlig"]
