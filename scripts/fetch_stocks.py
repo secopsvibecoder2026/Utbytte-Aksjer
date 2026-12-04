@@ -1271,16 +1271,78 @@ def _parse_utbetalinger(tekst):
     return sorted(ut, key=lambda u: u["ex_dato"])
 
 
-def neste_utbetaling(tekst, i_dag):
+# En pressemelding som kunngjør utbyttet uten etiketter. Stolt-Nielsen skriver
+# «approved an interim dividend payment of $1.00 per Common Share, payable on
+# December 3, 2026 … The shares will trade ex-dividend on and after November
+# 24, 2026» (687021), og ingen melding med «Ex-date:» kommer før ex-dagen.
+_PROSA_EX_RE = re.compile(
+    r"\btrade\s+ex[\s-]dividend\s+(?:on\s+and\s+after|as\s+from|from|on)\s+" + _DATO_ENTEN, re.I)
+_PROSA_BETALING_RE = re.compile(r"\bpayable\s+(?:on\s+)?" + _DATO_ENTEN, re.I)
+# «… will be voted on at the Company's Annual General Meeting of Shareholders
+# scheduled for April 16, 2026» (667000).
+_PROSA_GODKJENNING_RE = re.compile(
+    r"\bgeneral\s+meeting\b[^.]{0,60}?\b(?:scheduled\s+for|to\s+be\s+held\s+on|on)\s+" + _DATO_ENTEN,
+    re.I)
+# Bare et vedtatt utbytte gir beløp, som i _prosa_belop(). «Recommended» er et
+# forslag og leses ikke.
+_PROSA_SNI_BELOP_RE = re.compile(
+    r"\b(?:approved|declared)\s+(?:an?\s+)?(?:(?:cash|quarterly|interim|final|ordinary)\s+)*"
+    r"dividend(?:\s+payment)?\s+of\s+" + _PROSA_VALUTA + r"\s*" + _PROSA_TALL
+    + r"\s+per\s+(?:common\s+)?share\b", re.I)
+
+
+def _parse_prosa_utbetaling(tekst):
+    """Én utbetaling fra en pressemelding uten etiketter, som liste, eller [].
+
+    Samme form som _parse_utbetalinger(). Brukes bare når meldingen ikke har
+    en «Ex-date:»-linje, og bare når teksten har nøyaktig én ex-dato i
+    løpende tekst. En melding som nevner et ekstraordinært utbytte gir intet
+    beløp (se _prosa_belop()). Dollar regnes aldri om.
+    """
+    if not tekst:
+        return []
+    ex_treff = {_dato_fra_treff(m) for m in _PROSA_EX_RE.finditer(tekst)} - {None}
+    if len(ex_treff) != 1:
+        return []
+    ex = next(iter(ex_treff))
+    bet = next((d for d in (_dato_fra_treff(m) for m in _PROSA_BETALING_RE.finditer(tekst))
+                if d and d >= ex), None)
+    g = _PROSA_GODKJENNING_RE.search(tekst)
+    belop = valuta = None
+    if not _har_ekstraordinaer(tekst):
+        b = {(("USD" if m.group(1).upper() in ("US$", "$") else m.group(1).upper()),
+              round(_tall(m.group(2)), 6))
+             for m in _PROSA_SNI_BELOP_RE.finditer(tekst)
+             if not _NEKTET_RE.search(tekst[max(0, m.start() - 60):m.start()])}
+        if len(b) == 1:
+            valuta, belop = next(iter(b))
+    return [{
+        "ex_dato": ex,
+        "betaling_dato": bet,
+        "godkjenning_dato": _dato_fra_treff(g) if g else None,
+        "forbehold": bool(_FORBEHOLD_RE.search(tekst)),
+        "belop": belop if belop and belop > 0 else None,
+        "valuta": valuta if belop and belop > 0 else None,
+        "belop_utland": None,
+        "valuta_utland": None,
+    }]
+
+
+def neste_utbetaling(tekst, i_dag, utbetalinger=None):
     """Første utbetaling med ex-dato i dag eller senere, eller None.
 
     `ex_forbehold` er generalforsamlingsdatoen når utbyttet ennå ikke er
     vedtatt: meldingen tar forbehold og godkjenningen er ikke passert. En
     godkjenningsdato som er passert, betyr vedtatt — Telenors andre del ble
     godkjent 19. mai selv om meldingen het «proposed».
+
+    `utbetalinger` er meldingens utbetalinger når kallstedet alt har lest dem
+    (hent_newsweb_ex_dato() med en pressemelding uten etiketter).
     """
     i_dag_iso = i_dag.isoformat()
-    for u in _parse_utbetalinger(tekst):
+    if utbetalinger is None:
+        utbetalinger = _parse_utbetalinger(tekst)
+    for u in utbetalinger:
         if u["ex_dato"] < i_dag_iso:
             continue
         g = u["godkjenning_dato"]
@@ -1342,7 +1404,16 @@ def bruk_newsweb_belop(aksje, nw):
 # information relating to the cash dividend». BW Offshore kaller sin «Dividend
 # information» (687343, 25.11.2026), og den ble aldri lest: aksjesiden hadde
 # verken ex-dato 30. november eller beløpet, selv om parseren leser meldingen.
-_EX_DATO_MELDING_RE = re.compile(r"key information|dividend information", re.I)
+#
+# Stolt-Nielsen kunngjør i en pressemelding fra styret, «Stolt-Nielsen Limited
+# Board Declares Interim Dividend of $1.00 per Common Share» (687021) og «Board
+# Recommends Final Dividend for 2025» (667000), med ex-datoen i løpende tekst.
+# Ex-dagsmeldingen kom først på selve dagen, og siden viste aldri ex-datoen
+# (/status 04.12.2026). Capital Tankers' «Board of Directors declares dividend»
+# har samme form i tittelen.
+_EX_DATO_MELDING_RE = re.compile(
+    r"key information|dividend information"
+    r"|\bboard\b[^:]{0,40}\b(?:declares|recommends)\b[^:]{0,30}\bdividend", re.I)
 
 
 def hent_newsweb_ex_dato(ticker, i_dag=None):
@@ -1376,11 +1447,13 @@ def hent_newsweb_ex_dato(ticker, i_dag=None):
             # Delt mellomlager med hent_kapitaltilbake(), som leser den samme
             # nyeste meldingen.
             tekst = _newsweb_tekst(msg.get("messageId"))
-            if not _parse_utbetalinger(tekst):
+            # Uten «Ex-date:»-linje leses datoen i løpende tekst (Stolt-Nielsen).
+            utbetalinger = _parse_utbetalinger(tekst) or _parse_prosa_utbetaling(tekst)
+            if not utbetalinger:
                 continue
             # Meldingen har datoer. Er alle passert, gjelder eldre meldinger
             # eldre utbytter, og vi stopper.
-            neste = neste_utbetaling(tekst, i_dag)
+            neste = neste_utbetaling(tekst, i_dag, utbetalinger)
             if neste is None:
                 break
             if beste is None or neste["ex_dato"] < beste["ex_dato"]:
@@ -1839,8 +1912,25 @@ _KAPITAL_RE = re.compile(
     r"(?:repayment|return)\s+of\s+(?:the\s+)?(?:company'?s\s+)?"
     r"(?:other\s+)?paid[\s-]?in\s+(?:capital|equity)"
     r"|\breturn\s+of\s+capital\b"
-    r"|tilbakebetaling\s+av\s+innbetalt\s+(?:kapital|egenkapital)",
+    r"|tilbakebetaling\s+av\s+innbetalt\s+(?:kapital|egenkapital)"
+    # CMB.TECH (04.12.2026): «USD 0.43 per share as a distribution out of the
+    # available share premium» (684113), «out of share premium» (675127).
+    # Overkurs er innbetalt kapital. «Contributed Surplus» alene teller
+    # fortsatt ikke (HSHP, NORAM): den kontoen kan ha andre kilder.
+    r"|\bout\s+of\s+(?:the\s+)?(?:available\s+)?share\s+premium\b",
     re.I)
+# Delen fra overkursfondet, med beløp: «USD 0.43 per share as a distribution
+# out of the available share premium» (CMB.TECH 684113), «a payment of USD 0.44
+# per share out of the available share premium» (Q3-rapporten 687247).
+_OVERKURS_DEL_RE = re.compile(
+    r"(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+per\s+(?:common\s+)?share\s+"
+    r"(?:as\s+(?:a\s+)?distribution\s+)?out\s+of\s+(?:the\s+)?(?:available\s+)?share\s+premium\b",
+    re.I)
+# Hele utdelingen når meldingen deler den i løpende tekst: «The total
+# distribution of USD 0.64 per share consists of …» (684113, 675127).
+_TOTAL_UTDELING_RE = re.compile(
+    r"\btotal\s+distribution\s+of\s+(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+per\s+"
+    r"(?:common\s+)?share\b", re.I)
 # «NOK 0.50 as repayment of paid-in capital and NOK 0.08 as ordinary dividend»
 _KAPITAL_DEL_RE = re.compile(
     r"(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+(?:is\s+|will\s+be\s+)?as\s+(?:a\s+)?"
@@ -1871,6 +1961,9 @@ def _parse_kapitaltilbake(tekst):
       paid-in capital and NOK 0.08 as ordinary dividend»), regnes andelen ut
       mot «Dividend amount». Finnes ikke totalen, gis intet svar heller enn et
       gjettet — en delt utbetaling er ikke det samme som en hel.
+    * Delen fra overkursfondet teller på samme måte (CMB.TECH: «USD 0.43 per
+      share as a distribution out of the available share premium», mot «The
+      total distribution of USD 0.64 per share»).
     * En nektende formulering («will not constitute a repayment …») teller
       ikke. Ingen melding vi har sett gjør det, men ordet står for nær til å
       ignoreres.
@@ -1881,9 +1974,9 @@ def _parse_kapitaltilbake(tekst):
              if not _NEKTET_RE.search(tekst[max(0, m.start() - 60):m.start()])]
     if not treff:
         return None
-    deler = list(_KAPITAL_DEL_RE.finditer(tekst))
+    deler = list(_KAPITAL_DEL_RE.finditer(tekst)) + list(_OVERKURS_DEL_RE.finditer(tekst))
     if deler:
-        tot = _UTBYTTEBELOP_RE.search(tekst)
+        tot = _UTBYTTEBELOP_RE.search(tekst) or _TOTAL_UTDELING_RE.search(tekst)
         if not tot:
             return None
         try:
@@ -1935,7 +2028,11 @@ _KAPITAL_TITTEL = re.compile(
     r"|\bdistribution of shareholder return\b"
     # Capital Tankers (687730, 30.11.2026): «Board of Directors declares
     # dividend of NOK 3.50 per share … by way of return of paid-in capital».
-    r"|\bdeclares dividend\b",
+    r"|\bdeclares dividend\b"
+    # CMB.TECH (04.12.2026): fordelingen mellom utbytte og overkurs står bare i
+    # ex-dagsmeldingen, «CMB.TECH - Ex-Distribution Date» (684113, 675127).
+    # «Key information» (687248) sier ingenting om den.
+    r"|\bex[\s-]distribution\s+date\b",
     re.I)
 
 
@@ -3809,6 +3906,59 @@ def stor_enkeltutbetaling(a):
     vist = a.get("utbytte_per_aksje") or 0
     storst = max((x.get("belop") or 0 for x in a.get("utbytte_12m_liste") or []), default=0)
     return vist > 0 and storst >= ENKELT_STOR * vist / forventet
+
+
+def gjenopptatt_etter_pause(a, i_dag=None):
+    """Kom utbetalingene i vinduet etter et helt år uten utbytte? Ren funksjon.
+
+    True når fjoråret er registrert med 0 og selskapet har betalt før det.
+    En slik utbetaling kan like gjerne være et engangsutbytte som starten på
+    en ny rytme. BEWI betalte ikke noe i 2023, 2024 eller 2025, og 1,15 kr
+    med ex-dato 2. desember 2026 var et ekstraordinært utbytte (685533,
+    685546). Før ex-dagen var vinduet tomt, frekvensen ble utledet til
+    «Uregelmessig», og NewsWeb ble spurt. Med utbetalingen i vinduet ble den
+    «Årlig», det betalte var lik det viste, og NewsWeb ble aldri spurt, så
+    siden viste 6,24 % som løpende rate (/status 04.12.2026).
+
+    Et selskap med sitt første utbytte i år er ikke med: det har ingen pause,
+    og de fire som var der 04.12.2026 (ENDUR, SNTIA, SWON, DELIA) hadde ikke
+    noe å gjenoppta.
+    """
+    i_dag = i_dag or datetime.date.today()
+    fjor = i_dag.year - 1
+    per_ar = a.get("utbytte_per_ar") or {}
+    forste = a.get("utbytte_forste_ar")
+    if not isinstance(per_ar, dict) or not forste or forste >= fjor:
+        return False
+    if str(fjor) not in per_ar or (per_ar.get(str(fjor)) or 0) > 0:
+        return False
+    return (a.get("utbytte_12m") or 0) > 0
+
+
+def sporre_om_engangsutbytte(aksje, kandidat, saer=None, i_dag=None):
+    """Skal NewsWeb spørres om engangsutbytte i vinduet? Ren funksjon.
+
+    `kandidat` er raden med runden i stedet for vinduet (med_runde()), `saer`
+    særutbyttet fra tickers.json i vinduet (saerutbytte_i_vindu()). Spørsmålet
+    koster tid hver kjøring, så det stilles bare når svaret kan flytte tallet:
+
+    * summen alene oppfyller vilkårene (30 % avvik);
+    * yielden er så høy at et engangsutbytte kan ligge i den (WAWI);
+    * én utbetaling er så stor at den kan skjule et kutt (KOG);
+    * et særutbytte fra tickers.json ligger i vinduet (SOFF);
+    * en uregelmessig betaler har utbetalinger i vinduet (WEST, HUNT);
+    * utbetalingene kom etter et helt år uten utbytte (BEWI,
+      gjenopptatt_etter_pause()).
+    """
+    if betalt_kan_bli_arsrate(kandidat, i_dag):
+        return True
+    if (aksje.get("utbytte_yield") or 0) >= HOY_YIELD_FOR_SPLITT:
+        return True
+    if not betalt_kan_bli_arsrate(kandidat, i_dag, min_avvik=0):
+        return False
+    return bool(stor_enkeltutbetaling(kandidat) or saer
+                or kandidat.get("frekvens") == "Uregelmessig"
+                or gjenopptatt_etter_pause(kandidat, i_dag))
 
 
 def bruk_betalt_som_arsrate(a, ekstra=0.0):
@@ -12691,23 +12841,13 @@ def main():
         # Regelen ser runden, ikke det strenge vinduet (se utbetalingsrunde()).
         kandidat = med_runde(aksje)
         merk_rate_lik_runden(aksje)
-        # NewsWeb spørres når summen alene oppfyller vilkårene, og når yielden
-        # er så høy at et engangsutbytte kan ligge i den. WAWI viste 8,97 %
-        # med to ekstraordinære deler inne; summen var lik den viste raten, så
-        # vilkåret om 30 % avvik slapp den aldri til.
-        # Og når én utbetaling er så stor at den kan være et engangsutbytte
-        # som skjuler et kutt (KOG, se stor_enkeltutbetaling()).
-        # Og når et særutbytte fra tickers.json ligger i vinduet (SOFF, se
-        # saerutbytte_i_vindu()).
-        # Og for en uregelmessig betaler med utbetalinger i vinduet: der kan
-        # hver utbetaling være et engangsutbytte, og avviket sier ingenting
-        # (BEWI fra 2. desember 2026, se bare_engangsutbytte()).
+        # Når NewsWeb spørres, står i sporre_om_engangsutbytte(). WAWI viste
+        # 8,97 % med to ekstraordinære deler inne, og summen var lik den viste
+        # raten, så vilkåret om 30 % avvik alene slapp den aldri til. BEWI
+        # sto med 6,24 % fra et engangsutbytte etter tre år uten utbytte
+        # (gjenopptatt_etter_pause()).
         saer = saerutbytte_i_vindu(kandidat)
-        if not (betalt_kan_bli_arsrate(kandidat)
-                or (aksje.get("utbytte_yield") or 0) >= HOY_YIELD_FOR_SPLITT
-                or (betalt_kan_bli_arsrate(kandidat, min_avvik=0)
-                    and (stor_enkeltutbetaling(kandidat) or saer
-                         or kandidat.get("frekvens") == "Uregelmessig"))):
+        if not sporre_om_engangsutbytte(aksje, kandidat, saer):
             continue
         funn = ekstraordinaere_i_vindu(aksje["ticker"])
         if funn is UKJENT:

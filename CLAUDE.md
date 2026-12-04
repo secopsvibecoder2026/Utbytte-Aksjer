@@ -6301,3 +6301,109 @@ should be 0, «bare engangsutbytte»), and CAPT at 1,9 % as «Halvårlig» while
 pays every quarter. Both are on the page for the fikser.
 
 Tests: `test_tallkontroll_side.py` (+2).
+
+## Fixes from /status of 2026-12-04
+
+The owner said «go 1–4» on the status page. Each finding was checked against
+`aksjer.json` and the notice first. Each rule change was simulated against all
+155 issuers with the same NewsWeb messages, old code against new. None of the
+four rules has a copy in `ui.js` or `valider_data.py`: the app reads the fields.
+
+**BEWI showed 1,15 kr (6,24 %) from a one-off that had gone ex.** The 1,15 kr
+with ex-date 2 December was an extraordinary dividend, approved by an EGM on
+1 December (685533, 685546). The rule from «third batch» was right, but NewsWeb
+was never asked. Before the ex-date the window was empty, so the derived
+frequency was «Uregelmessig», and that opened the gate. With the payment in the
+window the label became «Årlig», paid equalled shown (0 % gap), the yield was
+under 8 %, and no other condition held.
+
+- `gjenopptatt_etter_pause()`: last year is recorded as 0 and the company paid
+  before that. Such a payment may be a one-off as easily as a new rhythm, so
+  NewsWeb is asked.
+- The gate is now one pure function, `sporre_om_engangsutbytte()`, with every
+  condition in its docstring.
+- A first-time payer (`utbytte_forste_ar` this year) is left out. ENDUR, SNTIA,
+  SWON and DELIA would have been asked for nothing.
+- **Simulated:** the gate opens for BEWI only, and the paid-12m step moves only
+  BEWI, 1,15 kr → 0, `kun_engangs` («bare engangsutbytte siste 12 mnd»).
+
+Tests: `TestBewiEngangsEtterPause` (4).
+
+**CAPT is «Kvartalsvis».** Capital Tankers pays for each quarter: 0,50 kr for
+Q1 (674384, ex 4 June), 3,00 for Q2 (681350, ex 10 September) and 3,50 for Q3
+(687730, ex 9 December). Two payments in the window made the derived label
+«Halvårlig», with 3,50 kr «annualisert».
+
+- `frekvens: Kvartalsvis` in `tickers.json`. No `frekvens_fra`: no payment in
+  the window is from before the rhythm, so `bruk_frekvens_fra()` would do
+  nothing.
+- **Until 9 December:** 3,50 kr (1,90 %), labelled «siste 12 mnd» by
+  `merk_rate_lik_betalt()`, two of four payments.
+- **From 9 December:** the window holds 7,00 kr, three of four. The paid-12m
+  rule needs four, so nothing is multiplied up. The rate is the window, 7,00 kr
+  (about 3,8 %) «siste 12 mnd», unless Yahoo's own rate is within 50 % of it,
+  in which case the guard in `hent_aksje()` keeps Yahoo's. The rule takes over
+  when the window holds four, in March 2027.
+- **Not changed:** if DNB's calendar lists CAPT's next amount in NOK,
+  `dnb_arsrate()` multiplies it by four, as for every quarterly payer. DNB did
+  not list CAPT on 4 December.
+
+Tests: `TestCaptKvartalsvis` (3).
+
+**CMBTO's share-premium part is paid-in capital.** CMB.TECH's June and October
+distributions were USD 0,20 / 0,21 interim dividend plus USD 0,44 / 0,43 «as a
+distribution out of (the available) share premium» (675127, 684113). Share
+premium (overkurs) is paid-in capital, and the page taxed all of it as a
+dividend.
+
+- **Two causes.** `_KAPITAL_RE` did not read «out of … share premium». And the
+  split stands only in the ex-day notice, «CMB.TECH - Ex-Distribution Date»,
+  which `_KAPITAL_TITTEL` did not read.
+- `_KAPITAL_RE` takes `out of (the) (available) share premium`. «Contributed
+  Surplus» alone still does not count (HSHP, NORAM).
+- `_OVERKURS_DEL_RE` reads the part with its amount and `_TOTAL_UTDELING_RE`
+  the total («The total distribution of USD 0.64 per share»), so the share is
+  the part: 0,6719 in October, 0,6875 in June. Without a total there is no
+  answer.
+- `_KAPITAL_TITTEL` takes `ex-distribution date`.
+- **Nothing moves today.** The newest matching notice is «Key information»
+  (687248, 24 November) for the payment with ex-date 8 December, and it says
+  nothing about the split, so the newest notice still decides. The Q3 report
+  (687247) has it, 0,21 interim dividend and 0,44 from the available share
+  premium, but results releases are not read: their titles are not dividend
+  titles, and a report can say «return of capital» about something else. If the
+  ex-day notice on 8 December has the shape of the last two, CMBTO gets about
+  0,677 that day.
+- **Simulated:** of 852 dividend notices only 684113 and 675127 parse
+  differently, `hent_kapitaltilbake()` moves no issuer today, and the new title
+  matches CMBTO's two notices and nothing else.
+
+Tests: `TestCmbtoOverkurs` (4).
+
+**SNI's ex-date was never shown.** Stolt-Nielsen announces its dividend in a
+board press release, «Board Declares Interim Dividend of $1.00 per Common Share»
+(687021) or «Board Recommends Final Dividend» (667000). The dates are prose:
+«The shares will trade ex-dividend on and after November 24, 2026» and «payable
+on December 3, 2026». There is no «Ex-date:» line and no «Key information»
+notice, and the ex-day notice (687246) comes on the day itself. Both the title
+filter and the parser stood in the way.
+
+- `_EX_DATO_MELDING_RE` also takes «Board … declares|recommends … dividend».
+  That matches SNI's two titles and Capital Tankers' «Board of Directors
+  declares dividend», which gives the same dates as the «Key information»
+  beside it.
+- `_parse_prosa_utbetaling()` reads exactly one «trade ex-dividend on and
+  after|from|as from DATE», the payment date after «payable on», and the general
+  meeting date for a recommended dividend. The amount is read only after
+  «approved|declared … dividend [payment] of CUR N per [common] share», so a
+  proposal gives none. Only `hent_newsweb_ex_dato()` uses it, and only for a
+  notice without an «Ex-date:» line.
+- The amount is in dollars and goes to `annonsert_utland`, never converted.
+- **Simulated** day by day from 5 January to 4 December 2026, with only the
+  notices published by each day: only SNI moves, on 61 days (26 February to
+  21 April, «foreslått» until the AGM on 16 April, and 19 to 24 November with
+  1,00 USD). CAPT keeps its dates.
+- **Nothing shows today:** the November ex-date has passed. The next is the
+  final dividend for 2026, which last year was announced in late February.
+
+Tests: `TestSniProsaExDato` (4).

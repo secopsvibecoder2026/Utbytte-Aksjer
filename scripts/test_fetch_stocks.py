@@ -8102,5 +8102,202 @@ class TestOkeaPaaExDagen(unittest.TestCase):
                                          "utbytte_12m_liste": []}, 2.0, "2026-12-02"), 2.0)
 
 
+def _med_newsweb(liste, tekst, funk, *args, **kw):
+    """Kjører `funk` med en fast meldingsliste og faste tekster."""
+    gml_liste, gml_tekst = fs._newsweb_meldinger, fs._newsweb_tekst
+    fs._newsweb_meldinger = lambda _t: liste
+    fs._newsweb_tekst = lambda m: tekst.get(m, "")
+    try:
+        return funk(*args, **kw)
+    finally:
+        fs._newsweb_meldinger, fs._newsweb_tekst = gml_liste, gml_tekst
+
+
+class TestBewiEngangsEtterPause(unittest.TestCase):
+    """BEWI (/status 04.12.2026): 1,15 kr (6,24 %) som løpende rate.
+
+    1,15 kr med ex-dato 2. desember var et ekstraordinært utbytte, vedtatt på
+    en ekstraordinær generalforsamling 1. desember (685533, 685546). Før
+    ex-dagen var vinduet tomt og frekvensen utledet til «Uregelmessig», så
+    NewsWeb ble spurt. Med utbetalingen i vinduet ble den «Årlig», det betalte
+    var lik det viste, og NewsWeb ble ikke spurt.
+    """
+
+    BEWI = {"ticker": "BEWI", "frekvens": "Årlig", "pris": 18.42,
+            "utbytte_per_aksje": 1.15, "utbytte_yield": 6.24,
+            "utbytte_12m": 1.15, "utbytte_12m_antall": 1,
+            "utbytte_12m_liste": [{"ex_dato": "2026-12-02", "belop": 1.15}],
+            "utbytte_per_ar": {"2021": 0.42, "2022": 1.1, "2023": 0.0, "2024": 0.0, "2025": 0.0},
+            "utbytte_forste_ar": 2021}
+    I_DAG = datetime.date(2026, 12, 4)
+    FUNN = [{"ex_dato": "2026-12-02", "ekstra": 1.15, "total": 1.15, "valuta": "NOK",
+             "melding_dato": "2026-11-04"}]
+
+    def test_gjenopptatt_etter_et_aar_uten_utbytte(self):
+        self.assertTrue(fs.gjenopptatt_etter_pause(self.BEWI, self.I_DAG))
+
+    def test_newsweb_spoerres(self):
+        self.assertTrue(fs.sporre_om_engangsutbytte(self.BEWI, dict(self.BEWI), None, self.I_DAG))
+
+    def test_raten_blir_null_med_funnet(self):
+        self.assertTrue(fs.bare_engangsutbytte(self.BEWI, self.FUNN, 1.15, self.I_DAG))
+        a = dict(self.BEWI)
+        fs.bruk_bare_engangsutbytte(a)
+        self.assertEqual((a["utbytte_per_aksje"], a["utbytte_yield"], a["arsrate_kilde"]),
+                         (0.0, 0.0, "kun_engangs"))
+
+    def test_ny_betaler_og_betalt_fjor_spoerres_ikke(self):
+        # Første utbytte i år (ENDUR, SNTIA, SWON, DELIA 04.12.2026): ingen pause.
+        ny = dict(self.BEWI, utbytte_forste_ar=2026,
+                  utbytte_per_ar={"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0})
+        self.assertFalse(fs.gjenopptatt_etter_pause(ny, self.I_DAG))
+        self.assertFalse(fs.sporre_om_engangsutbytte(ny, dict(ny), None, self.I_DAG))
+        # Betalte i fjor: avvikskravet gjelder som før.
+        fjor = dict(self.BEWI, utbytte_per_ar=dict(self.BEWI["utbytte_per_ar"], **{"2025": 1.15}))
+        self.assertFalse(fs.gjenopptatt_etter_pause(fjor, self.I_DAG))
+        self.assertFalse(fs.sporre_om_engangsutbytte(fjor, dict(fjor), None, self.I_DAG))
+
+
+class TestCaptKvartalsvis(unittest.TestCase):
+    """CAPT (/status 04.12.2026): «Halvårlig» og 3,50 kr «annualisert».
+
+    Capital Tankers betaler for hvert kvartal: 0,50 kr for første (674384,
+    ex 4. juni), 3,00 for andre (681350, ex 10. september) og 3,50 for tredje
+    kvartal (687730, ex 9. desember). To utbetalinger i vinduet ga «Halvårlig».
+    """
+
+    CAPT = {"ticker": "CAPT", "frekvens": "Kvartalsvis", "pris": 183.94,
+            "utbytte_per_aksje": 3.5, "utbytte_yield": 1.9,
+            "utbytte_12m": 3.5, "utbytte_12m_antall": 2,
+            "utbytte_12m_liste": [{"ex_dato": "2026-06-04", "belop": 0.5},
+                                  {"ex_dato": "2026-09-10", "belop": 3.0}]}
+
+    def test_frekvensen_er_satt_i_tickers(self):
+        self.assertEqual(fs.FREKVENS_OVERSTYRT.get("CAPT"), "Kvartalsvis")
+
+    def test_raten_er_det_som_er_betalt(self):
+        a = dict(self.CAPT)
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual((a["utbytte_per_aksje"], fs.arsrate_merke(a)), (3.5, "siste 12 mnd"))
+
+    def test_etter_ni_desember(self):
+        a = dict(self.CAPT, utbytte_per_aksje=7.0, utbytte_12m=7.0, utbytte_12m_antall=3,
+                 utbytte_12m_liste=self.CAPT["utbytte_12m_liste"]
+                 + [{"ex_dato": "2026-12-09", "belop": 3.5}])
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual((a["utbytte_per_aksje"], fs.arsrate_merke(a)), (7.0, "siste 12 mnd"))
+        # Tre av fire: regelen for betalt årsrate ganger ikke opp.
+        self.assertFalse(fs.betalt_kan_bli_arsrate(a, datetime.date(2026, 12, 10), min_avvik=0))
+
+
+class TestCmbtoOverkurs(unittest.TestCase):
+    """CMBTO (/status 04.12.2026): to tredeler av juni- og oktoberutdelingen
+    kom fra overkursfondet, og siden skattla alt som utbytte.
+
+    Fordelingen står bare i ex-dagsmeldingen («CMB.TECH - Ex-Distribution
+    Date», 684113 og 675127). «Key information» (687248) sier ingenting.
+    """
+
+    OKT = ("The total distribution of USD 0.64 per share consists of USD 0.21 per share as "
+           "an intermediary dividend and USD 0.43 per share as a distribution out of the "
+           "available share premium, as further described in the press release dated 8 October 2026.")
+    JUNI = ("The total distribution of USD 0.64 per share consists of:\nUSD 0.20 per share as an "
+            "interim dividend, and\nUSD 0.44 per share as a distribution out of share premium,\n"
+            "as further described in the press release dated 26 May 2026.")
+    NOKKEL = ("Distribution amount: 0.65 USD per share \nAnnounced currency: USD.\n"
+              "Ex-date on Euronext Belgium and Euronext Oslo Børs: expected on 8 December 2026\n")
+
+    def test_andelen_er_delen(self):
+        self.assertEqual(fs._parse_kapitaltilbake(self.OKT), 0.6719)
+        self.assertEqual(fs._parse_kapitaltilbake(self.JUNI), 0.6875)
+
+    def test_uten_total_ingen_andel(self):
+        self.assertIsNone(fs._parse_kapitaltilbake(
+            "a payment of USD 0.44 per share out of the available share premium"))
+
+    def test_contributed_surplus_alene_teller_fortsatt_ikke(self):
+        self.assertIsNone(fs._parse_kapitaltilbake(
+            "paid from the Company's Contributed Surplus account which consists of previously "
+            "paid in share premium. Distribution amount: USD 0.045 per share"))
+
+    def test_ex_dagsmeldingen_leses_og_avgjoer(self):
+        self.assertTrue(fs._KAPITAL_TITTEL.search("CMB.TECH - Ex-Distribution Date"))
+        self.assertTrue(fs._KAPITAL_TITTEL.search("CMB.TECH – Ex-Distribution Date"))
+        liste = [
+            {"title": "CMB.TECH - Ex-Distribution Date", "messageId": 9,
+             "publishedTime": "2026-12-08T06:00:00Z"},
+            {"title": "Key information relating to the distribution to be paid by CMB.TECH NV",
+             "messageId": 687248, "publishedTime": "2026-11-24T07:00:00Z"},
+            {"title": "CMB.TECH - Ex-Distribution Date", "messageId": 684113,
+             "publishedTime": "2026-10-15T06:00:00Z"},
+        ]
+        tekst = {9: self.OKT.replace("0.64", "0.65").replace("0.43", "0.44"),
+                 687248: self.NOKKEL, 684113: self.OKT}
+        kt = _med_newsweb(liste, tekst, fs.hent_kapitaltilbake, "CMBTO",
+                          i_dag=datetime.date(2026, 12, 8))
+        self.assertEqual((kt["andel"], kt["melding_id"]), (0.6769, 9))
+        # Før ex-dagen er det «Key information» uten fordeling som er nyest, og
+        # oktobermeldingen gjelder en annen utbetaling.
+        self.assertIsNone(_med_newsweb(liste[1:], tekst, fs.hent_kapitaltilbake, "CMBTO",
+                                       i_dag=datetime.date(2026, 12, 4)))
+
+
+class TestSniProsaExDato(unittest.TestCase):
+    """SNI (/status 04.12.2026): ex-datoen ble aldri vist.
+
+    Stolt-Nielsen kunngjør utbyttet i en pressemelding fra styret uten
+    «Ex-date:»-linje (687021, 667000), og ex-dagsmeldingen kommer på selve
+    dagen.
+    """
+
+    INTERIM = ("LONDON, November 19, 2026 - Stolt-Nielsen Limited (Oslo Børs: SNI) announced\n"
+               "today that the Company's Board of Directors approved an interim dividend payment\n"
+               "of $1.00 per Common Share, payable on December 3, 2026 to shareholders of record\n"
+               "as of November 25, 2026. The shares will trade ex-dividend on and after November\n"
+               "24, 2026.")
+    FINAL = ("LONDON, February 26, 2026 - Stolt-Nielsen Limited (Oslo Børs: SNI) announced\n"
+             "today that the Company's Board of Directors recommended a final dividend for\n"
+             "2025 of $1.00 per Common Share, payable on May 6, 2026 to shareholders of record\n"
+             "as of April 22, 2026. The shares will trade ex-dividend on and after April\n"
+             "21, 2026.\n\nThe dividend, which is subject to shareholder approval, will be voted on at the\n"
+             "Company's Annual General Meeting of Shareholders scheduled for April 16, 2026 in\n"
+             "Bermuda.")
+    LISTE = [{"title": "Stolt-Nielsen Limited Board Declares Interim Dividend of $1.00 per Common Share",
+              "messageId": 687021, "publishedTime": "2026-11-19T16:05:00Z"}]
+
+    def test_tittelen_leses(self):
+        for t in ("Stolt-Nielsen Limited Board Declares Interim Dividend of $1.00 per Common Share",
+                  "Stolt-Nielsen Limited Board Recommends Final Dividend for 2025 of $1 per Common Share",
+                  "Capital Tankers Corp.   Board of Directors declares dividend of NOK 3.50 per share"):
+            self.assertTrue(fs._EX_DATO_MELDING_RE.search(t), t)
+        for t in ("Stolt-Nielsen Limited shares trade ex-dividend",
+                  "Stolt-Nielsen Limited Reports Unaudited Results For the Third Quarter"):
+            self.assertFalse(fs._EX_DATO_MELDING_RE.search(t), t)
+
+    def test_ex_dato_og_beloep_fra_pressemeldingen(self):
+        nw = _med_newsweb(self.LISTE, {687021: self.INTERIM}, fs.hent_newsweb_ex_dato, "SNI",
+                          i_dag=datetime.date(2026, 11, 20))
+        self.assertEqual((nw["ex_dato"], nw["betaling_dato"], nw["belop"], nw["valuta"],
+                          nw["ex_forbehold"]), ("2026-11-24", "2026-12-03", 1.0, "USD", None))
+
+    def test_forslag_gir_forbehold_og_intet_beloep(self):
+        u = fs._parse_prosa_utbetaling(self.FINAL)
+        self.assertEqual(len(u), 1)
+        self.assertEqual((u[0]["ex_dato"], u[0]["betaling_dato"], u[0]["godkjenning_dato"],
+                          u[0]["forbehold"], u[0]["belop"]),
+                         ("2026-04-21", "2026-05-06", "2026-04-16", True, None))
+        nw = fs.neste_utbetaling(self.FINAL, datetime.date(2026, 4, 10), u)
+        self.assertEqual(nw["ex_forbehold"], "2026-04-16")
+
+    def test_etiketter_vinner_og_uklar_prosa_gir_ingenting(self):
+        # Med «Ex-date:» brukes den vanlige parseren, og prosaen leses ikke.
+        self.assertEqual(fs._parse_utbetalinger("Dividend amount: NOK 1.00\nEx-date: 24 November 2026")[0]
+                         ["ex_dato"], "2026-11-24")
+        self.assertEqual(fs._parse_prosa_utbetaling(
+            "The shares will trade ex-dividend on and after November 24, 2026. The second "
+            "part will trade ex-dividend from May 5, 2027."), [])
+        self.assertEqual(fs._parse_prosa_utbetaling("The Board approved a dividend of NOK 2.00."), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
