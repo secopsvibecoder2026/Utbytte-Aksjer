@@ -8190,5 +8190,57 @@ class TestCaptKvartalsvis(unittest.TestCase):
         self.assertFalse(fs.betalt_kan_bli_arsrate(a, datetime.date(2026, 12, 10), min_avvik=0))
 
 
+class TestCmbtoOverkurs(unittest.TestCase):
+    """CMBTO (/status 04.12.2026): to tredeler av juni- og oktoberutdelingen
+    kom fra overkursfondet, og siden skattla alt som utbytte.
+
+    Fordelingen står bare i ex-dagsmeldingen («CMB.TECH - Ex-Distribution
+    Date», 684113 og 675127). «Key information» (687248) sier ingenting.
+    """
+
+    OKT = ("The total distribution of USD 0.64 per share consists of USD 0.21 per share as "
+           "an intermediary dividend and USD 0.43 per share as a distribution out of the "
+           "available share premium, as further described in the press release dated 8 October 2026.")
+    JUNI = ("The total distribution of USD 0.64 per share consists of:\nUSD 0.20 per share as an "
+            "interim dividend, and\nUSD 0.44 per share as a distribution out of share premium,\n"
+            "as further described in the press release dated 26 May 2026.")
+    NOKKEL = ("Distribution amount: 0.65 USD per share \nAnnounced currency: USD.\n"
+              "Ex-date on Euronext Belgium and Euronext Oslo Børs: expected on 8 December 2026\n")
+
+    def test_andelen_er_delen(self):
+        self.assertEqual(fs._parse_kapitaltilbake(self.OKT), 0.6719)
+        self.assertEqual(fs._parse_kapitaltilbake(self.JUNI), 0.6875)
+
+    def test_uten_total_ingen_andel(self):
+        self.assertIsNone(fs._parse_kapitaltilbake(
+            "a payment of USD 0.44 per share out of the available share premium"))
+
+    def test_contributed_surplus_alene_teller_fortsatt_ikke(self):
+        self.assertIsNone(fs._parse_kapitaltilbake(
+            "paid from the Company's Contributed Surplus account which consists of previously "
+            "paid in share premium. Distribution amount: USD 0.045 per share"))
+
+    def test_ex_dagsmeldingen_leses_og_avgjoer(self):
+        self.assertTrue(fs._KAPITAL_TITTEL.search("CMB.TECH - Ex-Distribution Date"))
+        self.assertTrue(fs._KAPITAL_TITTEL.search("CMB.TECH – Ex-Distribution Date"))
+        liste = [
+            {"title": "CMB.TECH - Ex-Distribution Date", "messageId": 9,
+             "publishedTime": "2026-12-08T06:00:00Z"},
+            {"title": "Key information relating to the distribution to be paid by CMB.TECH NV",
+             "messageId": 687248, "publishedTime": "2026-11-24T07:00:00Z"},
+            {"title": "CMB.TECH - Ex-Distribution Date", "messageId": 684113,
+             "publishedTime": "2026-10-15T06:00:00Z"},
+        ]
+        tekst = {9: self.OKT.replace("0.64", "0.65").replace("0.43", "0.44"),
+                 687248: self.NOKKEL, 684113: self.OKT}
+        kt = _med_newsweb(liste, tekst, fs.hent_kapitaltilbake, "CMBTO",
+                          i_dag=datetime.date(2026, 12, 8))
+        self.assertEqual((kt["andel"], kt["melding_id"]), (0.6769, 9))
+        # Før ex-dagen er det «Key information» uten fordeling som er nyest, og
+        # oktobermeldingen gjelder en annen utbetaling.
+        self.assertIsNone(_med_newsweb(liste[1:], tekst, fs.hent_kapitaltilbake, "CMBTO",
+                                       i_dag=datetime.date(2026, 12, 4)))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

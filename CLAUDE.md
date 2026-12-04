@@ -6349,3 +6349,33 @@ Q1 (674384, ex 4 June), 3,00 for Q2 (681350, ex 10 September) and 3,50 for Q3
   not list CAPT on 4 December.
 
 Tests: `TestCaptKvartalsvis` (3).
+
+**CMBTO's share-premium part is paid-in capital.** CMB.TECH's June and October
+distributions were USD 0,20 / 0,21 interim dividend plus USD 0,44 / 0,43 «as a
+distribution out of (the available) share premium» (675127, 684113). Share
+premium (overkurs) is paid-in capital, and the page taxed all of it as a
+dividend.
+
+- **Two causes.** `_KAPITAL_RE` did not read «out of … share premium». And the
+  split stands only in the ex-day notice, «CMB.TECH - Ex-Distribution Date»,
+  which `_KAPITAL_TITTEL` did not read.
+- `_KAPITAL_RE` takes `out of (the) (available) share premium`. «Contributed
+  Surplus» alone still does not count (HSHP, NORAM).
+- `_OVERKURS_DEL_RE` reads the part with its amount and `_TOTAL_UTDELING_RE`
+  the total («The total distribution of USD 0.64 per share»), so the share is
+  the part: 0,6719 in October, 0,6875 in June. Without a total there is no
+  answer.
+- `_KAPITAL_TITTEL` takes `ex-distribution date`.
+- **Nothing moves today.** The newest matching notice is «Key information»
+  (687248, 24 November) for the payment with ex-date 8 December, and it says
+  nothing about the split, so the newest notice still decides. The Q3 report
+  (687247) has it, 0,21 interim dividend and 0,44 from the available share
+  premium, but results releases are not read: their titles are not dividend
+  titles, and a report can say «return of capital» about something else. If the
+  ex-day notice on 8 December has the shape of the last two, CMBTO gets about
+  0,677 that day.
+- **Simulated:** of 852 dividend notices only 684113 and 675127 parse
+  differently, `hent_kapitaltilbake()` moves no issuer today, and the new title
+  matches CMBTO's two notices and nothing else.
+
+Tests: `TestCmbtoOverkurs` (4).

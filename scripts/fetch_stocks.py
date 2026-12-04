@@ -1839,8 +1839,25 @@ _KAPITAL_RE = re.compile(
     r"(?:repayment|return)\s+of\s+(?:the\s+)?(?:company'?s\s+)?"
     r"(?:other\s+)?paid[\s-]?in\s+(?:capital|equity)"
     r"|\breturn\s+of\s+capital\b"
-    r"|tilbakebetaling\s+av\s+innbetalt\s+(?:kapital|egenkapital)",
+    r"|tilbakebetaling\s+av\s+innbetalt\s+(?:kapital|egenkapital)"
+    # CMB.TECH (04.12.2026): «USD 0.43 per share as a distribution out of the
+    # available share premium» (684113), «out of share premium» (675127).
+    # Overkurs er innbetalt kapital. «Contributed Surplus» alene teller
+    # fortsatt ikke (HSHP, NORAM): den kontoen kan ha andre kilder.
+    r"|\bout\s+of\s+(?:the\s+)?(?:available\s+)?share\s+premium\b",
     re.I)
+# Delen fra overkursfondet, med beløp: «USD 0.43 per share as a distribution
+# out of the available share premium» (CMB.TECH 684113), «a payment of USD 0.44
+# per share out of the available share premium» (Q3-rapporten 687247).
+_OVERKURS_DEL_RE = re.compile(
+    r"(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+per\s+(?:common\s+)?share\s+"
+    r"(?:as\s+(?:a\s+)?distribution\s+)?out\s+of\s+(?:the\s+)?(?:available\s+)?share\s+premium\b",
+    re.I)
+# Hele utdelingen når meldingen deler den i løpende tekst: «The total
+# distribution of USD 0.64 per share consists of …» (684113, 675127).
+_TOTAL_UTDELING_RE = re.compile(
+    r"\btotal\s+distribution\s+of\s+(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+per\s+"
+    r"(?:common\s+)?share\b", re.I)
 # «NOK 0.50 as repayment of paid-in capital and NOK 0.08 as ordinary dividend»
 _KAPITAL_DEL_RE = re.compile(
     r"(?:NOK|USD|EUR|SEK|DKK)\s*(?P<belop>\d+(?:[.,]\d+)?)\s+(?:is\s+|will\s+be\s+)?as\s+(?:a\s+)?"
@@ -1871,6 +1888,9 @@ def _parse_kapitaltilbake(tekst):
       paid-in capital and NOK 0.08 as ordinary dividend»), regnes andelen ut
       mot «Dividend amount». Finnes ikke totalen, gis intet svar heller enn et
       gjettet — en delt utbetaling er ikke det samme som en hel.
+    * Delen fra overkursfondet teller på samme måte (CMB.TECH: «USD 0.43 per
+      share as a distribution out of the available share premium», mot «The
+      total distribution of USD 0.64 per share»).
     * En nektende formulering («will not constitute a repayment …») teller
       ikke. Ingen melding vi har sett gjør det, men ordet står for nær til å
       ignoreres.
@@ -1881,9 +1901,9 @@ def _parse_kapitaltilbake(tekst):
              if not _NEKTET_RE.search(tekst[max(0, m.start() - 60):m.start()])]
     if not treff:
         return None
-    deler = list(_KAPITAL_DEL_RE.finditer(tekst))
+    deler = list(_KAPITAL_DEL_RE.finditer(tekst)) + list(_OVERKURS_DEL_RE.finditer(tekst))
     if deler:
-        tot = _UTBYTTEBELOP_RE.search(tekst)
+        tot = _UTBYTTEBELOP_RE.search(tekst) or _TOTAL_UTDELING_RE.search(tekst)
         if not tot:
             return None
         try:
@@ -1935,7 +1955,11 @@ _KAPITAL_TITTEL = re.compile(
     r"|\bdistribution of shareholder return\b"
     # Capital Tankers (687730, 30.11.2026): «Board of Directors declares
     # dividend of NOK 3.50 per share … by way of return of paid-in capital».
-    r"|\bdeclares dividend\b",
+    r"|\bdeclares dividend\b"
+    # CMB.TECH (04.12.2026): fordelingen mellom utbytte og overkurs står bare i
+    # ex-dagsmeldingen, «CMB.TECH - Ex-Distribution Date» (684113, 675127).
+    # «Key information» (687248) sier ingenting om den.
+    r"|\bex[\s-]distribution\s+date\b",
     re.I)
 
 
