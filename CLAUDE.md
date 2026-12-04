@@ -6282,6 +6282,54 @@ event text said the company «har søkt». It now names the decision and the las
 possible first trading day, 19 February 2027. `bors` stays «Oslo Børs» until
 the first trading day on Growth; change it then. Test: `TestAquaHendelse` (1).
 
+## Three misreadings in the maintenance report (2026-12-04)
+
+Point 7 on the status page. Each was reproduced on 45 days of exchange-wide
+messages and the per-issuer lists of all 155, old code against new.
+
+- **A results presentation is not the report.** «NorAm Drilling AS - Third
+  Quarter 2026 Results Presentation» (687417) came the day after the report
+  (687324) and stood in the queue as if Q3 had no summary. «results
+  presentation» and «to be held» (Hafnia's «… FINANCIAL RESULTS PRESENTATION
+  TO BE HELD ON …») are in `_IKKE_RAPPORT` and `_ALDRI_RAPPORT`. «Financial
+  report and presentation» (Atea, Medistim) is still the report.
+- **The report-date links skipped the filters in `vedlikehold.py`.**
+  `rapporter_uten_oppsummering()` now runs `aldri_rapport()` and
+  `annet_selskaps_rapport()` on both sources, as `kvartalsrapport.py` already
+  did, with names from `tickers.json`. That drops SPOL's reminder (685280) and
+  GSF's trading update (686255). A message whose title is unknown still passes.
+- **Another company's report without a separator.** «Bemobi 3Q 26 Reporting»
+  under OTEC (686525) has no «:» or « - » after the name, so neither script saw
+  it. `annet_selskaps_rapport()` also reads the words before «3Q» / «Q3», but
+  only when the title itself says report: Telenor's «Steady Q1 performance»
+  (671580) comes in through the report date, and «Steady» is not a company.
+  With Bemobi gone, `--ko` shows Otello's own first-half report (680445),
+  which has no summary. That is a real entry.
+- **Euronext's own admission notices were not a market change.** «Euronext
+  Oslo Børs - Vedtak om opptak til handel - Aqualis ASA» (687473) and «Decision
+  on admission to trading - Capital Tankers Corp.» (686913) are filed under the
+  company's own issuer sign, so the catalog match works; the title matched
+  nothing. `EURONEXT_OPPTAK` takes a title that starts with «Euronext Oslo
+  Børs», «Euronext Growth Oslo» or «Euronext Expand Oslo» and names admission
+  to trading. For a company already in the catalog that means a new market or
+  a new security (Cadeler plc, PPI as a Swedish AB), so the group heading now
+  says so. Bonds stay out through `IKKE_AKSJE`, and a company outside the
+  catalog is still a new listing.
+
+**Before and after.** On 45 days of messages: «marked» gains AQUA 687472/687473
+and CAPT 686913/686914; «Kvartalsrapporter uten oppsummering» loses SPOL, GSF,
+OTEC and NORAM and is empty; `--ko` loses OTEC 686525 and NORAM 687417 and
+gains OTEC 680445. Over all 10 877 titles in the per-issuer lists (about 16
+months) the report filter drops only the four NorAm presentations, the four
+Hafnia notices, the three Bemobi reports and ATEA's «Change in Q2 2026
+reporting date»; DNB, Vår Energi and Telenor keep every report. «marked»
+gains only Euronext admission notices for BORR, CAPT, KMAR, PUBLI, CDLR and
+AQUA, and loses nothing.
+
+Tests: `TestRapportmeldinger` (+2) in `test_kvartalsrapport.py`,
+`TestMarkedOgStans` (+2) and `TestRapporterUtenOppsummering` (3) in
+`test_vedlikehold.py`.
+
 ## `/status`: what should be done next (2026-12-04)
 
 The owner asked for one place to ask «hva bør gjøres?» that can also start the

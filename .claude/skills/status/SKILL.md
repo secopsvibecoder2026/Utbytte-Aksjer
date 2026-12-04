@@ -120,8 +120,10 @@ Svar i chatten med de nummererte punktene kort og lenken til siden.
 ## Kjente falske treff
 
 - `valider_data.py`: DELIA (52-ukers høy før splitten 1:8) er kjent.
-- `kvartalsrapport.py --ko`: OTEC 686525 (Bemobi, ikke vårt selskap); en
-  resultatpresentasjon for en periode som alt er oppsummert (NORAM 687417).
+- `kvartalsrapport.py --ko` og «Kvartalsrapporter uten oppsummering»: Bemobis
+  rapport under OTEC, «Results Presentation» (NORAM) og påminnelser eller
+  handelsoppdateringer via rapportdatoen (SPOL, GSF) kan ikke lenger oppstå
+  (4.12.2026). Dukker et lignende treff opp, er det et nytt funn for fikseren.
 - `vedlikehold.py`: «Nye noteringer» er ikke kandidater før de er notert og
   betaler utbytte. Utbyttemeldinger fra utstedere utenfor katalogen er en
   ledetråd, ikke en kandidat (Pioneer Property: preferanseaksjer).

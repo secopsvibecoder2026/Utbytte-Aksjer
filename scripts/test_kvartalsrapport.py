@@ -275,6 +275,49 @@ class TestRapportmeldinger(unittest.TestCase):
                 ("ITERA", "Itera ASA", "Korreksjon: Delårsrapport 3. kvartal 2026")):
             self.assertEqual(len(kr.rapportmeldinger([m(1, tittel)], {"1"}, ticker, navn)), 1, tittel)
 
+    def test_presentasjonen_er_ikke_rapporten(self):
+        """NORAM 687417 sto i køen 4.12.2026, dagen etter rapporten 687324."""
+        def m(mid, tittel, dato):
+            return {"messageId": mid, "publishedTime": dato, "title": tittel}
+        meldinger = [
+            m(687417, "NorAm Drilling AS - Third Quarter 2026 Results Presentation",
+              "2026-11-25T07:00"),
+            m(687324, "NorAm Drilling AS - Third Quarter 2026 Results", "2026-11-24T07:00"),
+            m(686176, "HAFNIA'S Q3 2026 FINANCIAL RESULTS PRESENTATION TO BE HELD ON "
+              "18 NOVEMBER 2026", "2026-11-11T07:00")]
+        for t in ("NorAm Drilling AS - Third Quarter 2026 Results Presentation",
+                  "HAFNIA'S Q3 2026 FINANCIAL RESULTS PRESENTATION TO BE HELD ON 18 NOVEMBER 2026"):
+            self.assertFalse(kr.er_rapporttittel(t), t)
+            self.assertTrue(kr.aldri_rapport(t), t)
+        r = kr.rapportmeldinger(meldinger, {"687417"}, "NORAM", "NorAm Drilling AS")
+        self.assertEqual([g["ider"] for g in r], [["687324"]])
+        # Rapporten med presentasjonen i samme melding er fortsatt rapporten.
+        for t in ("Atea Q3 2026 financial report and presentation",
+                  "Financial report and presentation for third quarter for Medistim ASA",
+                  "Icelandic Salmon - Second quarter presentation and first half report 2026"):
+            self.assertTrue(kr.er_rapporttittel(t), t)
+
+    def test_annet_selskap_uten_skilletegn(self):
+        """«Bemobi 3Q 26 Reporting» under OTEC (686525): Otello eier en post i Bemobi."""
+        def m(mid, tittel):
+            return {"messageId": mid, "publishedTime": "2026-11-13T07:00", "title": tittel}
+        self.assertTrue(kr.annet_selskaps_rapport("Bemobi 3Q 26 Reporting", "OTEC",
+                                                  "Otello Corporation ASA"))
+        self.assertEqual(kr.rapportmeldinger([m(686525, "Bemobi 3Q 26 Reporting")], set(),
+                                             "OTEC", "Otello Corporation ASA"), [])
+        for ticker, navn, tittel in (
+                ("ATEA", "Atea ASA", "Atea Q3 2026 financial report and presentation"),
+                ("HAFNI", "Hafnia Limited", "HAFNIA'S Q3 2026 FINANCIAL RESULTS"),
+                ("MAS", "Måsøval AS", "Måsøval AS Q3 26 Report"),
+                ("OTEC", "Otello Corporation ASA",
+                 "Otello Corporation announces first half results")):
+            self.assertFalse(kr.annet_selskaps_rapport(tittel, ticker, navn), tittel)
+        # Telenor kaller rapporten «Steady Q1 performance» (671580), og den kommer
+        # inn via rapportdatoen. «Steady» er ikke et selskapsnavn.
+        r = kr.rapportmeldinger([m(671580, "Steady Q1 performance")], {"671580"},
+                                "TEL", "Telenor ASA")
+        self.assertEqual(len(r), 1)
+
     def test_dnb_via_rapportdatoen(self):
         """DNBs tittel sier ikke hvilket kvartal; lenken i hendelser.json gjør det."""
         meldinger = [{"messageId": 684467, "publishedTime": "2026-10-21T05:30",

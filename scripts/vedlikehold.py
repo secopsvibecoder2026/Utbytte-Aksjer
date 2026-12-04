@@ -84,6 +84,19 @@ MARKED = re.compile(
     r"|re-?listing|overføring (av notering|til)|flytt\w* (av )?notering",
     re.I)
 
+# Børsens eget vedtak om opptak til handel, for et selskap som alt er i
+# katalogen (4.12.2026). Euronext skriver meldingen under selskapets utsteder,
+# og tittelen sier bare «Euronext Oslo Børs - Vedtak om opptak til handel -
+# Aqualis ASA» (687473) eller «Decision on admission to trading - Capital
+# Tankers Corp.» (686913). Ingen av dem traff MARKED, så AQUAs vedtak om
+# flytting til Growth og CAPTs til Oslo Børs ble ikke meldt. For et selskap
+# som alt er notert, betyr et slikt vedtak nytt marked eller nytt papir
+# (Cadeler plc, PPI som svensk AB). Obligasjoner tas av IKKE_AKSJE.
+EURONEXT_OPPTAK = re.compile(
+    r"^\s*euronext (?:oslo børs|growth oslo|expand oslo)\b.*"
+    r"(?:admission to trading|opptak til handel)",
+    re.I)
+
 NAVN = re.compile(
     r"new name|change of (company )?name|name change|navneendring|nytt (selskaps)?navn"
     r"|endring av (fore)?taksnavn|new ticker|ticker change|change of ticker|endring av ticker",
@@ -185,7 +198,8 @@ def klassifiser(meldinger, katalog, euronext_symboler=None):
                 ut["ut_vedtatt"].append(f)
             elif UT_MULIG.search(tittel) and not KONSERNINTERN.search(tittel):
                 ut["ut_mulig"].append(f)
-            if MARKED.search(tittel) and not IKKE_AKSJE.search(tittel):
+            if ((MARKED.search(tittel) or EURONEXT_OPPTAK.search(tittel))
+                    and not IKKE_AKSJE.search(tittel)):
                 ut["marked"].append(f)
             if HJEMLAND.search(tittel):
                 ut["hjemland"].append(f)
@@ -499,7 +513,7 @@ def hent_nettsted():
 # ── Samlet ───────────────────────────────────────────────────────────────────
 
 def rapporter_uten_oppsummering(rapportmeldinger, hendelser, lagret, fra, til, b_aksjer=None,
-                                titler=None):
+                                titler=None, navn=None):
     """[{ticker, dato, ider, tittel}] for rapporter i perioden uten oppsummering. Ren funksjon.
 
     rapportmeldinger  meldinger klassifiser() la i «rapporter» (tittelen sier rapport)
@@ -508,13 +522,25 @@ def rapporter_uten_oppsummering(rapportmeldinger, hendelser, lagret, fra, til, b
                       så tittelen alene finner den ikke.
     lagret            {ticker: [oppsummering]} fra data/rapporter/
     titler            {meldings-id: tittel} for alle meldinger i perioden
+    navn              {ticker: selskapsnavn} fra tickers.json
+
+    Begge kildene går gjennom de samme filtrene som køen i kvartalsrapport.py
+    (4.12.2026). Lenken fra hendelser.json pekte på en påminnelse (SPOL 685280)
+    og en handelsoppdatering (GSF 686255), og tittelen «Bemobi 3Q 26 Reporting»
+    under OTEC er et annet selskaps rapport. En melding uten kjent tittel slipper
+    gjennom som før.
     """
+    from kvartalsrapport import aldri_rapport, annet_selskaps_rapport
     b_aksjer = b_aksjer or {}
     titler = titler or {}
+    navn = navn or {}
     per_ticker = {}
 
     def _legg_til(ticker, dato, mid, tittel):
         if not ticker or ticker in b_aksjer or not (fra <= dato <= til):
+            return
+        if tittel and (aldri_rapport(tittel)
+                       or annet_selskaps_rapport(tittel, ticker, navn.get(ticker, ""))):
             return
         g = per_ticker.setdefault(ticker, {})
         r = g.setdefault(dato, {"ticker": ticker, "dato": dato, "ider": [], "tittel": tittel})
@@ -548,7 +574,8 @@ def kjor(dager, uten_nett=False, naa=None):
     naa = naa or datetime.datetime.now(datetime.timezone.utc)
     til = naa.date()
     fra = til - datetime.timedelta(days=dager - 1)
-    tickere = [t["ticker"] for t in _les_json(os.path.join(ROT, "data", "tickers.json"), [])]
+    katalograder = _les_json(os.path.join(ROT, "data", "tickers.json"), [])
+    tickere = [t["ticker"] for t in katalograder]
     rapport = {"generert": naa.isoformat(timespec="seconds"),
                "periode": {"fra": fra.isoformat(), "til": til.isoformat()},
                "katalog": len(tickere),
@@ -598,7 +625,8 @@ def kjor(dager, uten_nett=False, naa=None):
                 rapport["newsweb"]["rapporter"], hendelser, les_rapporter(),
                 fra.isoformat(), til.isoformat(), _b_aksjer(),
                 {str(m.get("messageId") or m.get("id")): (m.get("title") or "").strip()
-                 for m in meldinger})
+                 for m in meldinger},
+                {t["ticker"]: t.get("navn", "") for t in katalograder})
         except Exception as e:
             print(f"  Rapportkø: {e}", file=sys.stderr)
             rapport["rapporter_venter"] = None
@@ -673,7 +701,7 @@ def som_tekst(r):
             for nokkel, overskrift in (
                     ("ut_vedtatt", "Avgjort ut (avnotering, fusjon gjennomført)"),
                     ("ut_mulig", "Mulig ut (bud, fusjonsplan)"),
-                    ("marked", "Bytter markedsplass (påvirker ASK)"),
+                    ("marked", "Bytter markedsplass eller får nytt opptak til handel (påvirker ASK)"),
                     ("hjemland", "Bytter hjemland, ISIN eller aksjestruktur (påvirker ASK og kurshistorikk)"),
                     ("navn", "Navn eller ticker endres"),
                     ("handelsstans", "Handelsstans"),
