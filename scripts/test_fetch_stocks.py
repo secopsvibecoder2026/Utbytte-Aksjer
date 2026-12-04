@@ -8242,5 +8242,62 @@ class TestCmbtoOverkurs(unittest.TestCase):
                                        i_dag=datetime.date(2026, 12, 4)))
 
 
+class TestSniProsaExDato(unittest.TestCase):
+    """SNI (/status 04.12.2026): ex-datoen ble aldri vist.
+
+    Stolt-Nielsen kunngjør utbyttet i en pressemelding fra styret uten
+    «Ex-date:»-linje (687021, 667000), og ex-dagsmeldingen kommer på selve
+    dagen.
+    """
+
+    INTERIM = ("LONDON, November 19, 2026 - Stolt-Nielsen Limited (Oslo Børs: SNI) announced\n"
+               "today that the Company's Board of Directors approved an interim dividend payment\n"
+               "of $1.00 per Common Share, payable on December 3, 2026 to shareholders of record\n"
+               "as of November 25, 2026. The shares will trade ex-dividend on and after November\n"
+               "24, 2026.")
+    FINAL = ("LONDON, February 26, 2026 - Stolt-Nielsen Limited (Oslo Børs: SNI) announced\n"
+             "today that the Company's Board of Directors recommended a final dividend for\n"
+             "2025 of $1.00 per Common Share, payable on May 6, 2026 to shareholders of record\n"
+             "as of April 22, 2026. The shares will trade ex-dividend on and after April\n"
+             "21, 2026.\n\nThe dividend, which is subject to shareholder approval, will be voted on at the\n"
+             "Company's Annual General Meeting of Shareholders scheduled for April 16, 2026 in\n"
+             "Bermuda.")
+    LISTE = [{"title": "Stolt-Nielsen Limited Board Declares Interim Dividend of $1.00 per Common Share",
+              "messageId": 687021, "publishedTime": "2026-11-19T16:05:00Z"}]
+
+    def test_tittelen_leses(self):
+        for t in ("Stolt-Nielsen Limited Board Declares Interim Dividend of $1.00 per Common Share",
+                  "Stolt-Nielsen Limited Board Recommends Final Dividend for 2025 of $1 per Common Share",
+                  "Capital Tankers Corp.   Board of Directors declares dividend of NOK 3.50 per share"):
+            self.assertTrue(fs._EX_DATO_MELDING_RE.search(t), t)
+        for t in ("Stolt-Nielsen Limited shares trade ex-dividend",
+                  "Stolt-Nielsen Limited Reports Unaudited Results For the Third Quarter"):
+            self.assertFalse(fs._EX_DATO_MELDING_RE.search(t), t)
+
+    def test_ex_dato_og_beloep_fra_pressemeldingen(self):
+        nw = _med_newsweb(self.LISTE, {687021: self.INTERIM}, fs.hent_newsweb_ex_dato, "SNI",
+                          i_dag=datetime.date(2026, 11, 20))
+        self.assertEqual((nw["ex_dato"], nw["betaling_dato"], nw["belop"], nw["valuta"],
+                          nw["ex_forbehold"]), ("2026-11-24", "2026-12-03", 1.0, "USD", None))
+
+    def test_forslag_gir_forbehold_og_intet_beloep(self):
+        u = fs._parse_prosa_utbetaling(self.FINAL)
+        self.assertEqual(len(u), 1)
+        self.assertEqual((u[0]["ex_dato"], u[0]["betaling_dato"], u[0]["godkjenning_dato"],
+                          u[0]["forbehold"], u[0]["belop"]),
+                         ("2026-04-21", "2026-05-06", "2026-04-16", True, None))
+        nw = fs.neste_utbetaling(self.FINAL, datetime.date(2026, 4, 10), u)
+        self.assertEqual(nw["ex_forbehold"], "2026-04-16")
+
+    def test_etiketter_vinner_og_uklar_prosa_gir_ingenting(self):
+        # Med «Ex-date:» brukes den vanlige parseren, og prosaen leses ikke.
+        self.assertEqual(fs._parse_utbetalinger("Dividend amount: NOK 1.00\nEx-date: 24 November 2026")[0]
+                         ["ex_dato"], "2026-11-24")
+        self.assertEqual(fs._parse_prosa_utbetaling(
+            "The shares will trade ex-dividend on and after November 24, 2026. The second "
+            "part will trade ex-dividend from May 5, 2027."), [])
+        self.assertEqual(fs._parse_prosa_utbetaling("The Board approved a dividend of NOK 2.00."), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

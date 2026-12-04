@@ -1271,16 +1271,78 @@ def _parse_utbetalinger(tekst):
     return sorted(ut, key=lambda u: u["ex_dato"])
 
 
-def neste_utbetaling(tekst, i_dag):
+# En pressemelding som kunngjør utbyttet uten etiketter. Stolt-Nielsen skriver
+# «approved an interim dividend payment of $1.00 per Common Share, payable on
+# December 3, 2026 … The shares will trade ex-dividend on and after November
+# 24, 2026» (687021), og ingen melding med «Ex-date:» kommer før ex-dagen.
+_PROSA_EX_RE = re.compile(
+    r"\btrade\s+ex[\s-]dividend\s+(?:on\s+and\s+after|as\s+from|from|on)\s+" + _DATO_ENTEN, re.I)
+_PROSA_BETALING_RE = re.compile(r"\bpayable\s+(?:on\s+)?" + _DATO_ENTEN, re.I)
+# «… will be voted on at the Company's Annual General Meeting of Shareholders
+# scheduled for April 16, 2026» (667000).
+_PROSA_GODKJENNING_RE = re.compile(
+    r"\bgeneral\s+meeting\b[^.]{0,60}?\b(?:scheduled\s+for|to\s+be\s+held\s+on|on)\s+" + _DATO_ENTEN,
+    re.I)
+# Bare et vedtatt utbytte gir beløp, som i _prosa_belop(). «Recommended» er et
+# forslag og leses ikke.
+_PROSA_SNI_BELOP_RE = re.compile(
+    r"\b(?:approved|declared)\s+(?:an?\s+)?(?:(?:cash|quarterly|interim|final|ordinary)\s+)*"
+    r"dividend(?:\s+payment)?\s+of\s+" + _PROSA_VALUTA + r"\s*" + _PROSA_TALL
+    + r"\s+per\s+(?:common\s+)?share\b", re.I)
+
+
+def _parse_prosa_utbetaling(tekst):
+    """Én utbetaling fra en pressemelding uten etiketter, som liste, eller [].
+
+    Samme form som _parse_utbetalinger(). Brukes bare når meldingen ikke har
+    en «Ex-date:»-linje, og bare når teksten har nøyaktig én ex-dato i
+    løpende tekst. En melding som nevner et ekstraordinært utbytte gir intet
+    beløp (se _prosa_belop()). Dollar regnes aldri om.
+    """
+    if not tekst:
+        return []
+    ex_treff = {_dato_fra_treff(m) for m in _PROSA_EX_RE.finditer(tekst)} - {None}
+    if len(ex_treff) != 1:
+        return []
+    ex = next(iter(ex_treff))
+    bet = next((d for d in (_dato_fra_treff(m) for m in _PROSA_BETALING_RE.finditer(tekst))
+                if d and d >= ex), None)
+    g = _PROSA_GODKJENNING_RE.search(tekst)
+    belop = valuta = None
+    if not _har_ekstraordinaer(tekst):
+        b = {(("USD" if m.group(1).upper() in ("US$", "$") else m.group(1).upper()),
+              round(_tall(m.group(2)), 6))
+             for m in _PROSA_SNI_BELOP_RE.finditer(tekst)
+             if not _NEKTET_RE.search(tekst[max(0, m.start() - 60):m.start()])}
+        if len(b) == 1:
+            valuta, belop = next(iter(b))
+    return [{
+        "ex_dato": ex,
+        "betaling_dato": bet,
+        "godkjenning_dato": _dato_fra_treff(g) if g else None,
+        "forbehold": bool(_FORBEHOLD_RE.search(tekst)),
+        "belop": belop if belop and belop > 0 else None,
+        "valuta": valuta if belop and belop > 0 else None,
+        "belop_utland": None,
+        "valuta_utland": None,
+    }]
+
+
+def neste_utbetaling(tekst, i_dag, utbetalinger=None):
     """Første utbetaling med ex-dato i dag eller senere, eller None.
 
     `ex_forbehold` er generalforsamlingsdatoen når utbyttet ennå ikke er
     vedtatt: meldingen tar forbehold og godkjenningen er ikke passert. En
     godkjenningsdato som er passert, betyr vedtatt — Telenors andre del ble
     godkjent 19. mai selv om meldingen het «proposed».
+
+    `utbetalinger` er meldingens utbetalinger når kallstedet alt har lest dem
+    (hent_newsweb_ex_dato() med en pressemelding uten etiketter).
     """
     i_dag_iso = i_dag.isoformat()
-    for u in _parse_utbetalinger(tekst):
+    if utbetalinger is None:
+        utbetalinger = _parse_utbetalinger(tekst)
+    for u in utbetalinger:
         if u["ex_dato"] < i_dag_iso:
             continue
         g = u["godkjenning_dato"]
@@ -1342,7 +1404,16 @@ def bruk_newsweb_belop(aksje, nw):
 # information relating to the cash dividend». BW Offshore kaller sin «Dividend
 # information» (687343, 25.11.2026), og den ble aldri lest: aksjesiden hadde
 # verken ex-dato 30. november eller beløpet, selv om parseren leser meldingen.
-_EX_DATO_MELDING_RE = re.compile(r"key information|dividend information", re.I)
+#
+# Stolt-Nielsen kunngjør i en pressemelding fra styret, «Stolt-Nielsen Limited
+# Board Declares Interim Dividend of $1.00 per Common Share» (687021) og «Board
+# Recommends Final Dividend for 2025» (667000), med ex-datoen i løpende tekst.
+# Ex-dagsmeldingen kom først på selve dagen, og siden viste aldri ex-datoen
+# (/status 04.12.2026). Capital Tankers' «Board of Directors declares dividend»
+# har samme form i tittelen.
+_EX_DATO_MELDING_RE = re.compile(
+    r"key information|dividend information"
+    r"|\bboard\b[^:]{0,40}\b(?:declares|recommends)\b[^:]{0,30}\bdividend", re.I)
 
 
 def hent_newsweb_ex_dato(ticker, i_dag=None):
@@ -1376,11 +1447,13 @@ def hent_newsweb_ex_dato(ticker, i_dag=None):
             # Delt mellomlager med hent_kapitaltilbake(), som leser den samme
             # nyeste meldingen.
             tekst = _newsweb_tekst(msg.get("messageId"))
-            if not _parse_utbetalinger(tekst):
+            # Uten «Ex-date:»-linje leses datoen i løpende tekst (Stolt-Nielsen).
+            utbetalinger = _parse_utbetalinger(tekst) or _parse_prosa_utbetaling(tekst)
+            if not utbetalinger:
                 continue
             # Meldingen har datoer. Er alle passert, gjelder eldre meldinger
             # eldre utbytter, og vi stopper.
-            neste = neste_utbetaling(tekst, i_dag)
+            neste = neste_utbetaling(tekst, i_dag, utbetalinger)
             if neste is None:
                 break
             if beste is None or neste["ex_dato"] < beste["ex_dato"]:

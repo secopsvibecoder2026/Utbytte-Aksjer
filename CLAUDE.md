@@ -6379,3 +6379,31 @@ dividend.
   matches CMBTO's two notices and nothing else.
 
 Tests: `TestCmbtoOverkurs` (4).
+
+**SNI's ex-date was never shown.** Stolt-Nielsen announces its dividend in a
+board press release, «Board Declares Interim Dividend of $1.00 per Common Share»
+(687021) or «Board Recommends Final Dividend» (667000). The dates are prose:
+«The shares will trade ex-dividend on and after November 24, 2026» and «payable
+on December 3, 2026». There is no «Ex-date:» line and no «Key information»
+notice, and the ex-day notice (687246) comes on the day itself. Both the title
+filter and the parser stood in the way.
+
+- `_EX_DATO_MELDING_RE` also takes «Board … declares|recommends … dividend».
+  That matches SNI's two titles and Capital Tankers' «Board of Directors
+  declares dividend», which gives the same dates as the «Key information»
+  beside it.
+- `_parse_prosa_utbetaling()` reads exactly one «trade ex-dividend on and
+  after|from|as from DATE», the payment date after «payable on», and the general
+  meeting date for a recommended dividend. The amount is read only after
+  «approved|declared … dividend [payment] of CUR N per [common] share», so a
+  proposal gives none. Only `hent_newsweb_ex_dato()` uses it, and only for a
+  notice without an «Ex-date:» line.
+- The amount is in dollars and goes to `annonsert_utland`, never converted.
+- **Simulated** day by day from 5 January to 4 December 2026, with only the
+  notices published by each day: only SNI moves, on 61 days (26 February to
+  21 April, «foreslått» until the AGM on 16 April, and 19 to 24 November with
+  1,00 USD). CAPT keeps its dates.
+- **Nothing shows today:** the November ex-date has passed. The next is the
+  final dividend for 2026, which last year was announced in late February.
+
+Tests: `TestSniProsaExDato` (4).
