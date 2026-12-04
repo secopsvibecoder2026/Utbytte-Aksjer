@@ -6328,3 +6328,24 @@ under 8 %, and no other condition held.
   BEWI, 1,15 kr → 0, `kun_engangs` («bare engangsutbytte siste 12 mnd»).
 
 Tests: `TestBewiEngangsEtterPause` (4).
+
+**CAPT is «Kvartalsvis».** Capital Tankers pays for each quarter: 0,50 kr for
+Q1 (674384, ex 4 June), 3,00 for Q2 (681350, ex 10 September) and 3,50 for Q3
+(687730, ex 9 December). Two payments in the window made the derived label
+«Halvårlig», with 3,50 kr «annualisert».
+
+- `frekvens: Kvartalsvis` in `tickers.json`. No `frekvens_fra`: no payment in
+  the window is from before the rhythm, so `bruk_frekvens_fra()` would do
+  nothing.
+- **Until 9 December:** 3,50 kr (1,90 %), labelled «siste 12 mnd» by
+  `merk_rate_lik_betalt()`, two of four payments.
+- **From 9 December:** the window holds 7,00 kr, three of four. The paid-12m
+  rule needs four, so nothing is multiplied up. The rate is the window, 7,00 kr
+  (about 3,8 %) «siste 12 mnd», unless Yahoo's own rate is within 50 % of it,
+  in which case the guard in `hent_aksje()` keeps Yahoo's. The rule takes over
+  when the window holds four, in March 2027.
+- **Not changed:** if DNB's calendar lists CAPT's next amount in NOK,
+  `dnb_arsrate()` multiplies it by four, as for every quarterly payer. DNB did
+  not list CAPT on 4 December.
+
+Tests: `TestCaptKvartalsvis` (3).

@@ -8158,5 +8158,37 @@ class TestBewiEngangsEtterPause(unittest.TestCase):
         self.assertFalse(fs.sporre_om_engangsutbytte(fjor, dict(fjor), None, self.I_DAG))
 
 
+class TestCaptKvartalsvis(unittest.TestCase):
+    """CAPT (/status 04.12.2026): «Halvårlig» og 3,50 kr «annualisert».
+
+    Capital Tankers betaler for hvert kvartal: 0,50 kr for første (674384,
+    ex 4. juni), 3,00 for andre (681350, ex 10. september) og 3,50 for tredje
+    kvartal (687730, ex 9. desember). To utbetalinger i vinduet ga «Halvårlig».
+    """
+
+    CAPT = {"ticker": "CAPT", "frekvens": "Kvartalsvis", "pris": 183.94,
+            "utbytte_per_aksje": 3.5, "utbytte_yield": 1.9,
+            "utbytte_12m": 3.5, "utbytte_12m_antall": 2,
+            "utbytte_12m_liste": [{"ex_dato": "2026-06-04", "belop": 0.5},
+                                  {"ex_dato": "2026-09-10", "belop": 3.0}]}
+
+    def test_frekvensen_er_satt_i_tickers(self):
+        self.assertEqual(fs.FREKVENS_OVERSTYRT.get("CAPT"), "Kvartalsvis")
+
+    def test_raten_er_det_som_er_betalt(self):
+        a = dict(self.CAPT)
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual((a["utbytte_per_aksje"], fs.arsrate_merke(a)), (3.5, "siste 12 mnd"))
+
+    def test_etter_ni_desember(self):
+        a = dict(self.CAPT, utbytte_per_aksje=7.0, utbytte_12m=7.0, utbytte_12m_antall=3,
+                 utbytte_12m_liste=self.CAPT["utbytte_12m_liste"]
+                 + [{"ex_dato": "2026-12-09", "belop": 3.5}])
+        self.assertTrue(fs.merk_rate_lik_betalt(a))
+        self.assertEqual((a["utbytte_per_aksje"], fs.arsrate_merke(a)), (7.0, "siste 12 mnd"))
+        # Tre av fire: regelen for betalt årsrate ganger ikke opp.
+        self.assertFalse(fs.betalt_kan_bli_arsrate(a, datetime.date(2026, 12, 10), min_avvik=0))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
