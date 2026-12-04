@@ -3683,9 +3683,11 @@ said the company «vil vurdere å flytte» to the main list.
 - Simulated over all 155 rows: only CAPT moves (`bors`, `ask_status` and the
   text). The change reaches the generated pages with the data run that
   `kodeendring.yml` starts.
-- Left alone: `artikler/norske-shippingaksjer/` still calls CAPT a Growth stock
-  in two sentences. Its «Fakta sist kontrollert» date would have to move with an
-  edit, and nobody has rechecked the rest of that article.
+- `artikler/norske-shippingaksjer/` called CAPT a Growth stock in two
+  sentences. Fixed 2026-12-04: one sentence names the move with its date, the
+  other drops CAPT from the Growth examples. The «Fakta sist kontrollert» date
+  and `dateModified` stay at 9 October, since the rest of the article was not
+  rechecked; the corrected sentence carries its own date instead.
 
 Tests: `TestRapportrunden3011` (4, three fail on the old data; the Euronext test
 pads the list to `MIN_NOTERINGER`, since a shorter list gives no alert at all).
