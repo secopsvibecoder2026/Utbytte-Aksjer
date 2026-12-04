@@ -8353,6 +8353,16 @@ class TestTallkontroll3011(unittest.TestCase):
         soff = self.kmar(ticker="SOFF", navn="Solstad Offshore ASA", sektor="Energitjenester")
         self.assertIn("olje- og gassektoren", fs._lag_risikofaktorer(soff))
 
+    # S6: «meldt, men ikke passert ennå» på selve ex-dagen (BWO 30.11).
+    def test_ikke_meldt_paa_ex_dagen(self):
+        bwo = {"ticker": "BWO", "frekvens": "Kvartalsvis", "ex_dato": "2026-11-30",
+               "historiske_utbytter": [{"ar": 2026, "utbytte": 2.7, "maaneder": [3, 5, 8]}]}
+        mnd = [3, 5, 8, 11]
+        ex_dag, dagen_foer = datetime.date(2026, 11, 30), datetime.date(2026, 11, 29)
+        self.assertEqual(fs.aarets_maaneder(bwo, ex_dag), mnd)
+        self.assertEqual(fs.maaneder_kilde(bwo, mnd, ex_dag), ("aar", 2026, None))
+        self.assertEqual(fs.maaneder_kilde(bwo, mnd, dagen_foer), ("aar", 2026, 11))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -7753,7 +7753,12 @@ def maaneder_kilde(a, mnd, i_dag=None):
     mnd = sorted(mnd or [])
     if aarets_maaneder(a, i_dag) == mnd:
         ex = str(a.get("ex_dato") or "")
-        meldt = (int(ex[5:7]) if ex[:4] == str(i_dag.year) and ex >= i_dag.isoformat()
+        # «Meldt, men ikke passert ennå» gjelder bare en ex-dato etter i dag.
+        # På selve ex-dagen sa BWO det om november, mens «Utbyttedatoer» på
+        # samme side sa at aksjen handles uten utbytte fra i dag
+        # (tallkontrollen 30.11.2026). aarets_maaneder() tar med ex-dagen med
+        # vilje: måneden hører til årets ex-datoer uansett.
+        meldt = (int(ex[5:7]) if ex[:4] == str(i_dag.year) and ex > i_dag.isoformat()
                  and ex[5:7].isdigit() else None)
         return "aar", i_dag.year, meldt
     rader = sorted((h for h in a.get("historiske_utbytter") or [] if h.get("maaneder")),

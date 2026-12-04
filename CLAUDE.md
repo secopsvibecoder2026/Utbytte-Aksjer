@@ -6452,3 +6452,20 @@ a driver text and three risk points in `_BRANSJE_DRIVER_UTDYPET` and
 `BRANSJE_RISIKOER`. Eidesvik and Solstad Maritime serve both oil and gas and
 wind, so they keep the sector text. CDLR has no driver section (no dividend),
 so only its risk list changes.
+
+**S6. «Meldt, men ikke passert ennå» on the ex-day itself.** BWO's page of
+30 November said November was announced but not passed, while «Utbyttedatoer»
+on the same page said the share trades without the dividend from today.
+`maaneder_kilde()` used `ex >= i_dag`; it is now `ex > i_dag`.
+`aarets_maaneder()` keeps `>=` on purpose: on the ex-day the month belongs to
+this year's ex-dates whether or not Yahoo has the payment yet.
+`aarets_arsutbytte()` also keeps `>=`, since on the ex-day the payment may not
+be in this year's row yet. `ui.js` has no copy of either. Simulated on each
+announced ex-date: MPCC (10 December) and FRO (8 December) lose the clause on
+the day, and nothing changes the day before.
+
+**Moved in the simulation (4 December):** ACR, AFISH, BWE, CDLR, ISLAX, KMAR
+(S3), BNOR, BWE, ENH, OKEA (S4), CDLR, IWS (S5). Nothing else.
+
+Tests: `TestTallkontroll3011` (5, four fail on the old code) and `ui.test.js`
+(+1). `TestBransje` covers the new `havvind` texts.
