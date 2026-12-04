@@ -5721,7 +5721,6 @@ SEKTOR_RISIKOER = {
     "Energi": [
         "Olje- og gasspris påvirker inntjeningen direkte og kan svinge kraftig",
         "Energiomstilling og ESG-krav kan presse markedsverdi over tid",
-        "Statlig eierstyring kan påvirke utbyttepolitikk",
     ],
     "Energitjenester": [
         "Aktivitetsnivå i olje- og gassektoren styrer etterspørselen",
@@ -5793,6 +5792,14 @@ SEKTOR_RISIKOER = {
         "Regulatoriske krav knyttet til personvern og innhold",
         "Annonseinntekter er konjunkturfølsomme",
     ],
+}
+# Risiko som gjelder ett selskap, ikke sektoren. «Statlig eierstyring kan
+# påvirke utbyttepolitikk» sto i SEKTOR_RISIKOER["Energi"] og dermed på BNOR,
+# BWE og ENH, der staten ikke er eier (tallkontrollen 2026-11-30). Av
+# energiselskapene er det bare Equinor som har staten som største eier.
+# Punktet kommer etter sektorpunktene og faller bort når listen er full.
+EIER_RISIKOER = {
+    "EQNR": "Staten er største eier, og eierstyringen kan påvirke utbyttepolitikken",
 }
 STANDARD_RISIKOER = [
     "Makroøkonomisk nedgang kan påvirke inntjening og utbyttekapasitet",
@@ -6460,8 +6467,10 @@ def _lag_risikofaktorer(a):
     """Risiko for utbyttet: selskapets egne tall først, sektor som utfylling."""
     sektor = a.get("sektor") or ""
     egne = _selskapsrisikoer(a)
-    sektorrisiko = (BRANSJE_RISIKOER.get(BRANSJE.get(a.get("ticker")))
-                    or SEKTOR_RISIKOER.get(sektor, STANDARD_RISIKOER))
+    sektorrisiko = list(BRANSJE_RISIKOER.get(BRANSJE.get(a.get("ticker")))
+                        or SEKTOR_RISIKOER.get(sektor, STANDARD_RISIKOER))
+    if a.get("ticker") in EIER_RISIKOER:
+        sektorrisiko.append(EIER_RISIKOER[a["ticker"]])
 
     # Fyll opp til fire punkter med sektorteksten. Har selskapet mange egne,
     # slipper sektorteksten helt til — da er den bare støy ved siden av noe

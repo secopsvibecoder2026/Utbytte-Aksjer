@@ -6432,3 +6432,11 @@ registrert utbyttehistorikk».
   frequency filter reads `frekvensTekst()`, so «Uregelmessig» no longer lists
   the six.
 - English pages are not affected: none of the six is in `EN_TICKERE`.
+
+**S4. «Statlig eierstyring kan påvirke utbyttepolitikk» on the whole Energi
+sector.** It came from `SEKTOR_RISIKOER["Energi"]` and stood on BNOR, BWE, ENH
+and OKEA. Of the energy companies only Equinor has the state as owner, and its
+own risk points already fill the list, so the point was cut there. The point
+is gone from the sector list. `EIER_RISIKOER` holds it for EQNR only, after the
+sector points, so it shows when the list has room. No other sector list had
+the point.

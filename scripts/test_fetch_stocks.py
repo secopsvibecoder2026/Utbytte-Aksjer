@@ -8328,6 +8328,14 @@ class TestTallkontroll3011(unittest.TestCase):
         self.assertIn("Uregelmessig utbytte ·", fs._aksje_side_html(west, "2026-12-04"))
         self.assertTrue([r for r in fs._selskapsrisikoer(west) if "fast mønster" in r])
 
+    # S4: «Statlig eierstyring» sto for hele Energi.
+    def test_statlig_eierskap_bare_for_equinor(self):
+        bnor = self.kmar(ticker="BNOR", navn="BlueNord ASA", sektor="Energi")
+        self.assertNotIn("tatlig", fs._lag_risikofaktorer(bnor))
+        self.assertNotIn("Staten", fs._lag_risikofaktorer(bnor))
+        eqnr = self.kmar(ticker="EQNR", navn="Equinor ASA", sektor="Energi")
+        self.assertIn("Staten er største eier", fs._lag_risikofaktorer(eqnr))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
