@@ -292,21 +292,12 @@
     .dark .faq-item details summary:hover { background: #1f2937; }
     .dark .faq-item details[open] summary { background: #1f2937; color: #f3f4f6; }
     .dark .faq-svar { color: #9ca3af; border-top-color: #1f2937; }
-    .en-tabell td, .norsk-boks p { color: inherit; }
+    .norsk-boks p { color: inherit; }
     section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Tabellene på aksjesidene er .data-tabell i style.css (06.12.2026). Reglene
-       under gjelder bare oversikten på /en/stocks/. */
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
     .tett-ramme { margin-bottom: 0.5rem; }
-    table.en-oversikt { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
-      border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }
-    .dark table.en-oversikt { background: #111827; border-color: #1f2937; }
-    .en-oversikt th, .en-oversikt td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .dark .en-oversikt th, .dark .en-oversikt td { border-color: #1f2937; }
-    .en-oversikt tr:last-child td { border-bottom: 0; }
-    .en-oversikt th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
-    .en-oversikt .tall { text-align: right; white-space: nowrap; }
     .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
     .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
     .dark .varsel { background: rgba(87,61,27,0.25); }
@@ -314,20 +305,6 @@
     .om p { margin: 0 0 1rem; }
     .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
     .dark .en-nav-lenke { color: #d1d5db; }
-    .en-oversikt td { vertical-align: top; }
-    .en-ex { white-space: nowrap; }
-    /* Telefon: selskap, utbytte og yield på én linje, ex-datoen under. */
-    @media (max-width: 40rem) {
-      .en-sektor { display: none; }
-      .en-oversikt thead .en-ex { display: none; }
-      .en-oversikt tr { display: grid; grid-template-columns: 1fr auto auto; border-bottom: 1px solid #e5e7eb; }
-      .dark .en-oversikt tr { border-color: #1f2937; }
-      .en-oversikt td { border-bottom: 0; }
-      .en-oversikt td.en-ex { grid-column: 1 / -1; padding-top: 0; font-size: 0.85rem; color: #4b5563; }
-      .dark .en-oversikt td.en-ex { color: #9ca3af; }
-      .en-oversikt td.en-ex::before { content: "Ex-dividend: "; }
-      .en-oversikt thead tr { border-bottom: 1px solid #e5e7eb; }
-    }
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
