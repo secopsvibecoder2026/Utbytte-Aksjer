@@ -7806,7 +7806,7 @@ class TestForsideListe(unittest.TestCase):
         k[1].update(utbetalingsmaaneder=list(range(1, 13)), frekvens="Månedlig")
         k[2].update(utbetalingsmaaneder=[5, 11])
         h = fs.lag_forside_liste(k, self.I_DAG)
-        self.assertEqual(h.count("<tr><td>"), 20)
+        self.assertEqual(h.count("<tr data-t="), 20)
         self.assertIn('<a href="/aksjer/S00/"><span class="forside-liste-ticker">S00</span>', h)
         self.assertIn("8. des", h)
         self.assertIn("hver måned", h)
@@ -7816,7 +7816,7 @@ class TestForsideListe(unittest.TestCase):
         self.assertIn("Høyest yield blant resten", h)
         self.assertEqual(h.count('<details class="forside-flere">'), 2)
         synlig = re.sub(r"<details.*?</details>", "", h, flags=re.S)
-        self.assertEqual(synlig.count("<tr><td>"), 10)
+        self.assertEqual(synlig.count("<tr data-t="), 10)
         g = fs.forside_grupper(k)
         self.assertEqual([a["ticker"] for a in g["storst"]][:2], ["S00", "S01"])
         self.assertEqual([a["ticker"] for a in g["hoyest"]][:2], ["H00", "H01"])
@@ -7827,6 +7827,47 @@ class TestForsideListe(unittest.TestCase):
         self.assertNotIn("Tallene er hentet", h)
         h2 = fs.lag_forside_liste(k, self.I_DAG, "2026-11-26T19:57:00Z")
         self.assertIn("Tallene er hentet tor. 26. nov kl. 20.57.", h2)
+
+    def test_tett_tabell(self):
+        """Tett tabell 05.12.2026: sju kolonner, fast aksjekolonne, kurs og dagens endring."""
+        k = self._katalog()
+        k[0].update(pris=120.0, hentet="2026-11-26T15:00:00Z")
+        priser = {"S00": {"pris": 120.0, "endring_krs": -1.5, "endring_pct": -1.2346, "dato": "2026-11-26"}}
+        h = fs.lag_forside_liste(k, self.I_DAG, kurs={}, priser=priser)
+        self.assertIn('table class="forside-tabell tabell-fast"', h)
+        self.assertNotRegex(h, r"<table[^>]*overflow")
+        koder = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', h)[:7]
+        self.assertEqual(koder, ["Aksje", "Yield", "I dag", "Kurs", "1 år", "Årsrate", "Ex-dato"])
+        rad = re.search(r'<tr data-t="S00"[^>]*>.*?</tr>', h).group(0)
+        self.assertIn('data-kd="2026-11-26"', rad)
+        self.assertIn('data-p="120.0000"', rad)
+        self.assertIn('<span class="forside-ned">−1,23\xa0%</span>', rad)
+        self.assertIn('<td class="tall forside-liste-kurs">120,00</td>', rad)
+        # Ukjent endring gir en strek, aldri et tall vi ikke kan regne for kursen som vises.
+        rad1 = re.search(r'<tr data-t="S01"[^>]*>.*?</tr>', h).group(0)
+        self.assertIn("forside-liste-ukjent", rad1)
+        self.assertNotRegex(h, r"\d %")
+
+    def test_kurslinje(self):
+        hist = [{"d": (self.I_DAG - datetime.timedelta(weeks=52 - i)).isoformat(), "k": 100.0 + i} for i in range(53)]
+        s = fs.forside_kurslinje(hist, self.I_DAG)
+        self.assertIn("kurslinje-opp", s)
+        self.assertIn('aria-label="Kursen siste år: opp 52,0\xa0%"', s)
+        pts = re.search(r'points="([^"]+)"', s).group(1)
+        for par in pts.split():
+            x, y = par.split(",")          # punktum i koordinatene, komma bare mellom x og y
+            float(x), float(y)
+        ned = [{"d": p["d"], "k": 200.0 - i} for i, p in enumerate(hist)]
+        self.assertIn("kurslinje-ned", fs.forside_kurslinje(ned, self.I_DAG))
+        # For kort eller for gammel serie gir ingen linje.
+        self.assertEqual(fs.forside_kurslinje(hist[:5], self.I_DAG), "")
+        self.assertEqual(fs.forside_kurslinje(hist, self.I_DAG + datetime.timedelta(days=30)), "")
+        self.assertEqual(fs.forside_kurslinje([], self.I_DAG), "")
+
+    def test_skriptet_er_lastet(self):
+        side = open(os.path.join(_REPO, "index.html"), encoding="utf-8").read()
+        self.assertIn('src="/assets/forside-kurs.js"', side)
+        self.assertIn('id="liste-kurstid"', side)
 
     def test_fyller_markorene_og_er_idempotent(self):
         d = tempfile.mkdtemp()

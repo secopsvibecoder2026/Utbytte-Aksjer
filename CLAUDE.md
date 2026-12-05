@@ -6682,3 +6682,34 @@ generated ones included, and the markup `TestSidemeny` guards is unchanged.
   when the marking moves on scroll. The stock pages, the English pages and the
   report pages share the class. The app modal's tabs (`.modal-tab`) are not
   changed.
+
+## The front-page list as a dense table (2026-12-05)
+
+The owner chose the tables from the design prototype for the 20 stocks on the
+front page. The selection, the two groups, «Vis fem til», the links and the
+source line are unchanged.
+
+- **One row per stock, 44 px, thin lines, no cards on phones.** Columns:
+  Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato. Under 48rem the table
+  scrolls in `.tabell-ramme` with the stock fixed (`.tabell-fast`). From 64rem
+  `table-layout: fixed` keeps the two tables column over column. The groups
+  now stand under each other, not side by side.
+- **Kurs and I dag** come from the data job: `_forside_rad()` uses
+  `dagsendring()` with `data/priser.json`, the rule of the stock page header.
+  An unknown change is a dash.
+- **`assets/forside-kurs.js`** reads `/data/priser.json` and replaces price,
+  change and yield (annual rate `data-r` over the new price) when the trading
+  day is newer than `data-kd`, or the same day with another price. An older day
+  never overwrites a newer one. It writes «Kursene er oppdatert …» into
+  `#liste-kurstid` when it changed a row. Without JavaScript the data job's
+  numbers stand.
+- **1 år** is `forside_kurslinje()`: the last 53 weekly points of
+  `data/kurs/{TICKER}.json`, green up and red down over the year, an
+  `aria-label` with the change. Coordinates keep the period. No line when the
+  series has fewer than eight points or ends more than 21 days before today.
+- Measured at 320, 390, 768 and 1280 px in both themes: no page overflow, rows
+  44 px, the stock link 44 px. Section height 1 137 px at 320 (was 1 470 at
+  390) and 1 034 px at 1280 (was 572, since the groups no longer sit side by
+  side).
+
+Tests: `TestForsideListe` (+3) and `tests/forside-kurs.test.js` (3).
