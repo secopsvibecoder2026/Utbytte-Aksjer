@@ -31,6 +31,8 @@ def grunn_uten_belop(a, today):
     """Hvorfor aksjen ikke har beløp i tittelen, som kort tekst."""
     if fs.hendelse_uten_mal(a):
         return f"hendelse ({(a.get('hendelse') or {}).get('type', '?')})"
+    if fs.utenfor_rangering_grunn(a):
+        return f"utenfor rangering ({a['utenfor_rangering']})"
     ex = a.get("ex_dato") or ""
     if ex and ex >= today:
         return f"ex-dato {ex} uten kunngjort beløp"

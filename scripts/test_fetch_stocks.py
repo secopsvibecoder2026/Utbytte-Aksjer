@@ -746,6 +746,108 @@ class TestHendelseITittel(unittest.TestCase):
                 self.assertNotIn("%", fs.lag_aksje_meta(a, self.I_DAG), a["ticker"])
 
 
+class TestUtenforRangeringITittel(unittest.TestCase):
+    """Ingen årsrate eller yield i tittel og meta for utdeling fra salg (2026-12-05).
+
+    Live 5.12: «Akastor utbytte 2026: 4,50 kr per aksje | AKAST» og «Yield
+    45,1 %» i meta, om en aksje som står utenfor rangeringene fordi
+    utdelingene er salgsproveny (`utenfor_rangering`, melding 686167). Samme
+    grunn og samme løsning som for hendelsessidene (TestHendelseITittel).
+    """
+
+    I_DAG = "2026-12-05"
+
+    def rad(self, **kw):
+        a = {"ticker": "AKAST", "navn": "Akastor ASA", "pris": 9.98, "utbytte_yield": 45.09,
+             "utbytte_per_aksje": 4.5, "frekvens": "Uregelmessig", "ex_dato": None,
+             "snitt_yield_5ar": 0, "arsrate_kilde": "betalt_12m",
+             "utenfor_rangering": "salgsproveny"}
+        a.update(kw)
+        return a
+
+    def test_tittel_har_merke_og_ingen_tall(self):
+        t = fs.lag_aksje_tittel(self.rad(), self.I_DAG)
+        self.assertEqual(t, "Akastor utbytte 2026 \u2013 utdeling fra salg | AKAST | exday.no")
+        self.assertNotIn("per aksje", t)
+        self.assertNotIn("%", t)
+        self.assertLessEqual(len(t), fs.TITTEL_MAKS)
+
+    def test_meta_sier_hva_det_er_og_lover_ingenting(self):
+        m = fs.lag_aksje_meta(self.rad(), self.I_DAG)
+        self.assertIn("salgsproveny", m)
+        for ord_ in ("%", "Yield", "direkteavkastning", "Årlig utbytte", "per aksje", "i året"):
+            self.assertNotIn(ord_, m)
+        self.assertTrue(70 <= len(m) <= 155, m)
+
+    def test_h1_og_ingress_lover_ingenting(self):
+        self.assertEqual(fs.lag_aksje_h1(self.rad(), self.I_DAG), "Akastor utbytte 2026")
+        self.assertEqual(fs.lag_aksje_ingress(self.rad(), self.I_DAG), "")
+
+    def test_kunngjort_belop_med_ex_dato_gaar_foran(self):
+        a = self.rad(ex_dato="2026-12-15", annonsert_ex="2026-12-15", annonsert_utbytte=1.0)
+        t = fs.lag_aksje_tittel(a, self.I_DAG)
+        self.assertIn("1,00\xa0kr per aksje \u2013 ex-dato 15. des", t)
+        self.assertNotIn("i året", t)
+        self.assertNotIn("yield", t)
+        self.assertEqual(fs.lag_aksje_h1(a, self.I_DAG), "Akastor utbytte 2026: 1,00\xa0kr per aksje")
+        m = fs.lag_aksje_meta(a, self.I_DAG)
+        self.assertIn("1,00\xa0kr per aksje med ex-dato 15. des 2026", m)
+        self.assertIn("salgsproveny", m)
+        self.assertNotIn("Yield", m)
+        self.assertLessEqual(len(m), 155)
+        ing = fs.lag_aksje_ingress(a, self.I_DAG)
+        self.assertIn("1,00\xa0kr per aksje med ex-dato 15. des 2026", ing)
+        self.assertIn("salgsproveny", ing)
+        self.assertNotIn("Årlig utbytte", ing)
+
+    def test_ex_dato_uten_belop(self):
+        a = self.rad(ex_dato="2026-12-15")
+        self.assertIn("ex-dato 15. des", fs.lag_aksje_tittel(a, self.I_DAG))
+        self.assertNotIn("%", fs.lag_aksje_tittel(a, self.I_DAG))
+        self.assertIn("Neste ex-dato er 15. des 2026.", fs.lag_aksje_meta(a, self.I_DAG))
+        self.assertNotIn("Yield", fs.lag_aksje_meta(a, self.I_DAG))
+        ing = fs.lag_aksje_ingress(a, self.I_DAG)
+        self.assertIn("beløpet er ikke kunngjort", ing)
+        self.assertNotIn("Årlig utbytte", ing)
+        self.assertIn("salgsproveny", ing)
+
+    def test_andre_aksjer_beholder_tittelen(self):
+        # Uten feltet, og med en grunn vi ikke kjenner, står den gamle tittelen.
+        for kw in ({"utenfor_rangering": None}, {"utenfor_rangering": "ukjent"}):
+            a = self.rad(**kw)
+            self.assertEqual(fs.lag_aksje_tittel(a, self.I_DAG),
+                             "Akastor utbytte 2026: 4,50\xa0kr per aksje | AKAST")
+            self.assertIn("Yield 45,1\xa0%", fs.lag_aksje_meta(a, self.I_DAG))
+
+    def test_hendelsen_gaar_foran(self):
+        a = self.rad(hendelse={"type": "avvikling", "dato": "2026-08-05", "melding": "1",
+                               "tekst": "Avvikles."})
+        self.assertEqual(fs.lag_aksje_tittel(a, self.I_DAG),
+                         "Akastor utbytte 2026 \u2013 avvikling | AKAST | exday.no")
+        self.assertIn("skal avvikles", fs.lag_aksje_meta(a, self.I_DAG))
+
+    def test_hver_grunn_har_merke_og_forklaring(self):
+        for grunn, kort in fs.RANGERING_KORT.items():
+            # Samme ord som sektortabellen, og ingen tall som kan bli utdatert.
+            self.assertEqual(fs.TITTEL_UTENFOR_RANGERING[grunn], kort)
+            self.assertIn(grunn, fs.UTENFOR_FORKLARING)
+            self.assertNotRegex(fs.TITTEL_UTENFOR_RANGERING[grunn], r"\d")
+            self.assertNotRegex(fs.UTENFOR_FORKLARING[grunn], r"\d")
+
+    def test_datasettet(self):
+        sti = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aksjer.json")
+        with open(sti, encoding="utf-8") as f:
+            rader = json.load(f)["aksjer"]
+        for a in rader:
+            if fs.utenfor_rangering_grunn(a):
+                for tekst in (fs.lag_aksje_tittel(a, self.I_DAG), fs.lag_aksje_meta(a, self.I_DAG),
+                              fs.lag_aksje_ingress(a, self.I_DAG)):
+                    self.assertNotIn("yield", tekst.lower(), a["ticker"])
+                    self.assertNotIn("%", tekst, a["ticker"])
+                    self.assertNotIn("direkteavkastning", tekst, a["ticker"])
+                self.assertNotIn("i året", fs.lag_aksje_h1(a, self.I_DAG), a["ticker"])
+
+
 class TestUtbetalingsmaaneder(unittest.TestCase):
     """Månedsmønsteret som gjør en utbyttekalender mulig.
 

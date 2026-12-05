@@ -6575,3 +6575,53 @@ title change of 18 November is measured on the other pages; these changed
 again on 4 December.
 
 Tests: `TestHendelseITittel` (7, four fail on the old code).
+
+## No yield in the title of a stock paying out sale proceeds (2026-12-05)
+
+Point 15 on the status page. Akastor (AKAST) has stood outside the rankings
+since 22 November (`utenfor_rangering`, grunn `salgsproveny`, notice 686167),
+but its page still led with «Akastor utbytte 2026: 4,50 kr per aksje» and the
+meta description said «Yield 45,1 %». The payments come from the sale of
+holdings, so an annual rate or a yield in the title promises a return that does
+not repeat. Same reason and same fix as the event pages above.
+
+- **Only AKAST has the field** (checked in `data/aksjer.json`). It is not in
+  `EN_TICKERE`, and `TestLansering` already keeps stocks outside `i_rangering()`
+  off the English list.
+- **Rule.** `utenfor_rangering_grunn()` gives the reason when a stock has a
+  known one and no event in `HENDELSE_UTEN_MAL` (the event rule goes first).
+  `utbytte_i_tittel()` then gives no annual rate, so title, H1, lead and meta
+  have no amount unless an ex-date with an announced amount is ahead. That is a
+  fact and still comes first, as on the event pages.
+- **Title.** `tittel_merke()` takes `hendelse_i_tittel()` or
+  `TITTEL_UTENFOR_RANGERING`, in place of the yield: «Akastor utbytte 2026 –
+  utdeling fra salg | AKAST | exday.no» (59 characters). The label is the word
+  `RANGERING_KORT` uses in the sector table, with no number.
+- **Meta.** `_lag_utenfor_meta()`: «Utdelingene fra Akastor (AKAST) er
+  salgsproveny, ikke løpende utbytte. Se hva selskapet har betalt de siste
+  årene.», with the next ex-date when one is announced. No yield, annual rate or
+  5-year average. With an announced amount the usual sentence stands, minus the
+  yield and with `UTENFOR_FORKLARING` added.
+- **H1 and lead.** The H1 has no amount without an announced one. The lead was
+  «Akastor betaler 4,50 kr per aksje i året …, en direkteavkastning på 45,09 %»
+  and is now empty, as for the event pages; with an ex-date ahead it keeps the
+  date and the last day to buy, drops «Årlig utbytte er …» and adds the
+  explanation.
+- **Unchanged.** The page keeps its key figures, «Faktisk betalt» and the
+  history table, and so do the full lists and the app.
+- **Simulated** by rendering all 155 stock pages with the code on `main` and the
+  new code in a scratch copy, on 5 and 9 December: only `AKAST` changes (title,
+  og:title, twitter:title, meta, og:description, H1 and lead). The eight pages
+  from 4 December (AKVA, STST, SUBC, MULTI, ROMER, BNOR, ARCH, HSPG) are
+  byte for byte the same.
+
+| Page | Before | After |
+|---|---|---|
+| AKAST title | Akastor utbytte 2026: 4,50 kr per aksje \| AKAST | Akastor utbytte 2026 – utdeling fra salg \| AKAST \| exday.no |
+| AKAST H1 | Akastor utbytte 2026: 4,50 kr per aksje | Akastor utbytte 2026 |
+
+**Keep AKAST out of the title measurement of 16 December**, together with the
+eight pages from 4 December.
+
+Tests: `TestUtenforRangeringITittel` (9, seven fail on the old code; the other
+two guard that other stocks and the event rule are unchanged).

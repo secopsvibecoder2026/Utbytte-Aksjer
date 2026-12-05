@@ -8004,6 +8004,10 @@ def utbytte_i_tittel(a, today):
             return None
         return {"belop": belop, "valuta": valuta, "ex": ex, "art": "neste",
                 "forbehold": forbehold}
+    if utenfor_rangering_grunn(a):
+        # Årsraten er et tall om et løpende utbytte, og salgsproveny er ikke
+        # det (Akastor, 05.12.2026). Et kunngjort beløp med ex-dato står over.
+        return None
     if yield_er_delaar(a) and not delaar_motbevist(a):
         return None
     upa = a.get("utbytte_per_aksje") or 0
@@ -8044,6 +8048,32 @@ def hendelse_i_tittel(a):
     return TITTEL_HENDELSE.get(a["hendelse"]["type"], "")
 
 
+# Merket i tittelen for en aksje med `utenfor_rangering` (2026-12-05). Samme
+# ord som RANGERING_KORT i sektortabellen. Ingen tall.
+TITTEL_UTENFOR_RANGERING = {"salgsproveny": "utdeling fra salg"}
+
+# Forklaringen i meta og ingress. Sier hva utdelingen er, og lover ingen
+# direkteavkastning eller årsrate.
+UTENFOR_FORKLARING = {"salgsproveny": "Utdelingene er salgsproveny, ikke løpende utbytte."}
+
+
+def utenfor_rangering_grunn(a):
+    """Grunnen i `utenfor_rangering` for en aksje med utdeling som ikke gjentar seg, ellers «».
+
+    En aksje med hendelse i HENDELSE_UTEN_MAL har sin egen regel
+    (hendelse_i_tittel()), og den går foran.
+    """
+    if not isinstance(a, dict) or hendelse_uten_mal(a):
+        return ""
+    grunn = a.get("utenfor_rangering") or ""
+    return grunn if grunn in TITTEL_UTENFOR_RANGERING else ""
+
+
+def tittel_merke(a):
+    """Merket som står i tittelen i stedet for yielden, eller «»."""
+    return hendelse_i_tittel(a) or TITTEL_UTENFOR_RANGERING.get(utenfor_rangering_grunn(a), "")
+
+
 def lag_aksje_tittel(a, today):
     """<title> for en aksjeside, med beløp per aksje når det er kjent.
 
@@ -8058,13 +8088,18 @@ def lag_aksje_tittel(a, today):
     lignende, et tall som lover en avkastning selskapet ikke kommer til å gi
     videre, samme grunn som at de er tatt ut av rangeringene (i_rangering()).
     Hendelsen står i stedet: «Stainless Tankers utbytte 2026 – avvikling».
+
+    Det samme gjelder en aksje med `utenfor_rangering` (Akastor, 05.12.2026):
+    «Akastor utbytte 2026: 4,50 kr per aksje» og 45 % yield lovet en årsrate
+    av utdelinger som er salgsproveny. Merket er «utdeling fra salg». Et
+    kunngjort beløp med ex-dato står fortsatt først.
     """
     navn, ticker = a["navn"], a["ticker"]
     yield_ = a.get("utbytte_yield") or 0
     t = utbytte_i_tittel(a, today)
     if not t:
-        merke = hendelse_i_tittel(a)
-        if hendelse_uten_mal(a):
+        merke = tittel_merke(a)
+        if hendelse_uten_mal(a) or utenfor_rangering_grunn(a):
             yield_ = 0
         return _lag_sidetittel(navn, ticker, yield_, a.get("ex_dato") or "", today, merke)
     kort = _kort_selskapsnavn(navn)
@@ -8116,6 +8151,8 @@ def lag_aksje_meta(a, today):
     t = utbytte_i_tittel(a, today)
     if not t and hendelse_uten_mal(a):
         return _lag_hendelse_meta(a, today)
+    if not t and utenfor_rangering_grunn(a):
+        return _lag_utenfor_meta(a, today)
     if not t:
         return _lag_meta_beskrivelse(navn, ticker, yield_, a.get("ex_dato") or "",
                                      a.get("utbytte_per_aksje") or 0,
@@ -8125,15 +8162,40 @@ def lag_aksje_meta(a, today):
     belop = _belop_tekst(t["belop"], t["valuta"])
     ytekst = f"Yield {_pst(yield_, 1)}, historikk og neste betaling." if yield_ > 0 else \
         "Historikk og neste betaling."
+    grunn = utenfor_rangering_grunn(a)
     if t["art"] == "neste":
         verb = "har foreslått" if t["forbehold"] else "betaler"
         setninger = [f"{kort} {verb} {belop} per aksje med ex-dato {_fmt_dato(t['ex'])}.",
                      _kjop_setning(t["ex"], today), ytekst]
+        if grunn:
+            # Ingen yield, og forklaringen går foran siste kjøpsdag når det blir trangt.
+            setninger = [setninger[0], UTENFOR_FORKLARING[grunn], setninger[1]]
     else:
         setninger = [f"{kort} betaler {belop} per aksje i året{_arsrate_ledd(a)}.",
                      "Neste ex-dato er ikke kjent ennå.", ytekst]
     for n in (3, 2, 1):
         tekst = " ".join(s for s in setninger[:n] if s)
+        if len(tekst) <= 155:
+            return tekst
+    return setninger[0][:155]
+
+
+def _lag_utenfor_meta(a, today):
+    """Meta-beskrivelse for en aksje med `utenfor_rangering` og uten kunngjort beløp.
+
+    Sier hva utdelingen er. Ingen yield, ingen årsrate og ingen 5-årssnitt:
+    alle tre leses som hva aksjen gir framover.
+    """
+    kort = _kort_selskapsnavn(a["navn"])
+    n = kort if kort.lower() == (a["ticker"] or "").lower() else f"{kort} ({a['ticker']})"
+    setninger = [f"Utdelingene fra {n} er salgsproveny, ikke løpende utbytte."]
+    ex = a.get("ex_dato") or ""
+    dager = _dager_til(ex, today)
+    if dager is not None and dager >= 0:
+        setninger.append(f"Neste ex-dato er {_fmt_dato(ex)}.")
+    setninger.append("Se hva selskapet har betalt de siste årene.")
+    for k in (3, 2, 1):
+        tekst = " ".join(setninger[:k])
         if len(tekst) <= 155:
             return tekst
     return setninger[0][:155]
@@ -8198,7 +8260,10 @@ def lag_aksje_ingress(a, today):
     kort = _kort_selskapsnavn(a["navn"])
     upa = a.get("utbytte_per_aksje") or 0
     yield_ = a.get("utbytte_yield") or 0
-    arsrate_ok = upa > 0 and not (yield_er_delaar(a) and not delaar_motbevist(a))
+    grunn = utenfor_rangering_grunn(a)
+    # Salgsproveny har ingen årsrate å oppgi (Akastor, 05.12.2026).
+    arsrate_ok = (upa > 0 and not (yield_er_delaar(a) and not delaar_motbevist(a))
+                  and not grunn)
     deler = []
     if t and t["art"] == "neste":
         belop = _belop_tekst(t["belop"], t["valuta"])
@@ -8230,6 +8295,8 @@ def lag_aksje_ingress(a, today):
         deler.append("Neste ex-dato er ikke kjent ennå.")
     else:
         return ""
+    if grunn:
+        deler.append(UTENFOR_FORKLARING[grunn])
     return f'<p class="ingress les">{" ".join(d for d in deler if d)}</p>'
 
 
