@@ -263,7 +263,7 @@ function kalStart() {
     if (r.status === 'vedtatt' && r.betaling && r.betaling <= idagIso) {
       r.status = 'betalt';
       r.tr.dataset.status = 'betalt';
-      const celle = r.tr.cells[9];
+      const celle = r.tr.querySelector('.kal-status');
       if (celle) { celle.textContent = 'Betalt'; celle.className = 'kal-status kal-status-betalt'; }
     }
   }
@@ -351,9 +351,12 @@ function kalStart() {
   maanedBoks.hidden = true;
   ingen.after(maanedBoks);
 
-  // Stjerne og kalenderknapp i selskapscellen på hver rad.
+  // Stjerne og kalenderknapp i en egen kolonne ytterst til høyre. Aksjecellen
+  // står fast til venstre på telefon og skal ikke bli bredere av knappene.
   for (const r of rader) {
-    const celle = r.tr.cells[0];
+    const celle = document.createElement('td');
+    celle.className = 'kal-handling';
+    r.tr.appendChild(celle);
     const knapper = document.createElement('span');
     knapper.className = 'kal-radknapper';
     knapper.innerHTML =
@@ -361,7 +364,7 @@ function kalStart() {
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>' +
       `<button type="button" class="kal-ikon" data-handling="ics" aria-label="Legg ex-datoen for ${kalEsc(r.navn)} i kalenderen (.ics)" title="Legg i kalenderen (.ics)">` +
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>';
-    celle.prepend(knapper);
+    celle.appendChild(knapper);
   }
   const visStjerner = () => {
     for (const r of rader) {
@@ -374,6 +377,10 @@ function kalStart() {
 
   // Overskriftene blir knapper, så sorteringen kan brukes med tastatur.
   const kolonner = [...tabell.tHead.rows[0].cells];
+  const handlingHode = document.createElement('th');
+  handlingHode.scope = 'col';
+  handlingHode.setAttribute('aria-label', 'Mine aksjer og kalender');
+  tabell.tHead.rows[0].appendChild(handlingHode);
   for (const th of kolonner) {
     const knapp = document.createElement('button');
     knapp.type = 'button';

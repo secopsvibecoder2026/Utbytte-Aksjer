@@ -6783,3 +6783,27 @@ The four toplists (`/aksjer/hoyest-utbytte/`, `utbyttevekst/`,
   payout»), as on `/aksjer/`.
 
 Tests: `TestTabellForst` (+2, one replaced).
+
+### The same table on `/utbyttekalender/` (2026-12-06)
+
+The calendar table is a dense table too: `kal-tabell tett-tabell tabell-fast
+tett-stablet` in a `kal-ramme tabell-ramme tett-ramme`. The rows are still
+written by `_kal_rad_html()`, not `tett_rad()`, since the columns are the
+calendar's own, and every `data-*` attribute the script reads is unchanged.
+
+- **One stock cell.** «Selskap» and «Ticker» are one column, «Aksje», with
+  the ticker and the name under it, fixed to the left (`data-kol="selskap"`
+  still sorts by name). Numbers are `td.tall`.
+- **No cards on phones.** The `td:nth-child` card layout under 640 px is gone;
+  the table scrolls sideways like the others. Rows are 44 px.
+- **The star and .ics buttons** sit in a last column that the script adds
+  (`td.kal-handling`, header with an `aria-label`), so the fixed column stays
+  narrow and the page without JavaScript has no empty column. The script finds
+  the status cell by `.kal-status`, never by index.
+- `.kal-tabell.tett-tabell` keeps `table-layout: auto` from 64rem: the
+  calendar has nine columns and none of the `k-*` widths.
+- Measured at 320, 390, 768 and 1280 px in both themes: no page overflow, rows
+  44 px, the ticker fixed and hittable at full sideways scroll, buttons 44 px,
+  search and sort work, no script errors.
+
+Tests: `TestUtbyttekalenderTabell` (+1).

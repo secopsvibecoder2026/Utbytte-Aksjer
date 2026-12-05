@@ -13370,7 +13370,7 @@ def oppdater_kalender_maaneder(aksjer, root_dir: str, i_dag=None):
 KAL_BETALT_ETTER_DAGER = 31   # uten kjent betalingsdato: betalt når ex-datoen er så gammel
 KAL_NESTE_DAGER = 7
 _KAL_STATUS_TEKST = {"foreslatt": "Foreslått", "vedtatt": "Vedtatt", "betalt": "Betalt"}
-_KAL_KOLONNER = [("selskap", "Selskap"), ("ticker", "Ticker"), ("sektor", "Sektor"),
+_KAL_KOLONNER = [("selskap", "Aksje"), ("sektor", "Sektor"),
                  ("utbytte", "Utbytte per aksje"), ("yield", "Yield"), ("ex", "Ex-dato"),
                  ("kjop", "Kjøp senest"), ("betaling", "Betaling"), ("frekvens", "Frekvens"),
                  ("status", "Status")]
@@ -13520,11 +13520,11 @@ def _kal_rad_html(r):
     bet = (f'<time datetime="{r["betaling"].isoformat()}">{_kal_dato(r["betaling"])}</time>'
            if r["betaling"] else "—")
     return (f"<tr {attr}>"
-            f'<td class="kal-selskap"><a href="/aksjer/{r["ticker"]}/">{navn}</a></td>'
-            f'<td class="kal-ticker">{r["ticker"]}</td>'
+            f'<td class="kal-selskap"><a href="/aksjer/{r["ticker"]}/"><span class="tett-ticker">{r["ticker"]}</span>'
+            f'<span class="tett-navn">{navn}</span></a></td>'
             f'<td class="kal-sektor">{_html.escape(r["sektor"]) or "—"}</td>'
-            f'<td class="kal-tall">{_kal_belop(r["belop"], r["valuta"])}</td>'
-            f'<td class="kal-tall">{yield_}</td>'
+            f'<td class="tall">{_kal_belop(r["belop"], r["valuta"])}</td>'
+            f'<td class="tall">{yield_}</td>'
             f'<td><time datetime="{r["ex"].isoformat()}">{_kal_dato(r["ex"])}</time></td>'
             f'<td><time datetime="{r["kjop"].isoformat()}">{_kal_dato(r["kjop"])}</time></td>'
             f"<td>{bet}</td>"
@@ -13602,8 +13602,8 @@ def lag_kalender_kropp(rader, i_dag, hentet=None):
         f'      <p class="text-sm text-gray-600 dark:text-gray-400 les" id="kal-oppsummering">{len(rader)} ex-datoer: '
         f'{len(kommende)} kommende, tidligste først, og {passerte} passerte, nyeste først.{hentet_tekst}</p>',
         '      <div id="kal-kontroller" class="kal-kontroller" hidden></div>',
-        '      <div class="kal-ramme">',
-        '      <table class="kal-tabell" id="kal-tabell">',
+        '      <div class="kal-ramme tabell-ramme tett-ramme">',
+        '      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" id="kal-tabell">',
         f'        <caption class="sr-only">Ex-datoer på Oslo Børs {aar}</caption>',
         f"        <thead><tr>{hode}</tr></thead>",
         '        <tbody id="kal-rader">',
