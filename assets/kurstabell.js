@@ -1,9 +1,9 @@
 'use strict';
 
-// Ferske kurser i listen på forsiden (05.12.2026).
+// Ferske kurser i de tette aksjetabellene (forsiden 05.12.2026, /aksjer/ 06.12.2026).
 //
 // Datajobben skriver kurs, dagens endring og yield inn i tabellen fire ganger
-// om dagen (_forside_rad() i fetch_stocks.py). Prisjobben skriver
+// om dagen (tett_rad() i fetch_stocks.py). Prisjobben skriver
 // data/priser.json hvert kvarter. Dette skriptet bytter tallene i en rad når
 // priser.json har en nyere kurs enn den som står der, med samme regel som
 // slaaSammenKurs() i app.js: en eldre børsdag skrives aldri over en nyere.
@@ -48,25 +48,25 @@ function kurstidTekst(iso, naa) {
   return 'Kursene er oppdatert ' + dato + 'kl. ' + kl + '. ';
 }
 
-function oppdaterForsideKurs(data) {
+function oppdaterKurstabell(data) {
   const aksjer = (data && data.aksjer) || {};
   let endret = 0;
-  document.querySelectorAll('.forside-liste tr[data-t]').forEach(tr => {
+  document.querySelectorAll('table.tett-tabell tr[data-t]').forEach(tr => {
     const ny = nyKurs({ kd: tr.dataset.kd, p: Number(tr.dataset.p), r: Number(tr.dataset.r) }, aksjer[tr.dataset.t]);
     if (!ny) return;
-    const kurs = tr.querySelector('.forside-liste-kurs');
-    const idag = tr.querySelector('.forside-liste-idag');
-    const yld = tr.querySelector('.forside-liste-yield');
+    const kurs = tr.querySelector('.tett-kurs');
+    const idag = tr.querySelector('.tett-idag');
+    const yld = tr.querySelector('.tett-yield');
     if (kurs) kurs.textContent = kursTall(ny.pris, 2);
     if (idag) {
       idag.textContent = '';
       const s = document.createElement('span');
       if (ny.endring === null) {
-        s.className = 'forside-liste-ukjent';
+        s.className = 'tett-ukjent';
         s.textContent = '–';
       } else {
         const r = Math.round(ny.endring * 100) / 100;
-        s.className = r > 0 ? 'forside-opp' : r < 0 ? 'forside-ned' : 'forside-flat';
+        s.className = r > 0 ? 'tett-opp' : r < 0 ? 'tett-ned' : 'tett-flat';
         s.textContent = kursPst(ny.endring);
       }
       idag.appendChild(s);
@@ -74,22 +74,24 @@ function oppdaterForsideKurs(data) {
     if (yld && ny.yield !== null) yld.textContent = kursTall(ny.yield, 2) + ' %';
     endret++;
   });
-  const tid = document.getElementById('liste-kurstid');
-  if (endret && tid && data.oppdatert) tid.textContent = kurstidTekst(data.oppdatert);
+  if (endret && data.oppdatert) {
+    const tekst = kurstidTekst(data.oppdatert);
+    document.querySelectorAll('[data-kurstid]').forEach(el => { el.textContent = tekst; });
+  }
   return endret;
 }
 
-function startForsideKurs() {
-  if (!document.querySelector('.forside-liste tr[data-t]') || typeof fetch !== 'function') return;
+function startKurstabell() {
+  if (!document.querySelector('table.tett-tabell tr[data-t]') || typeof fetch !== 'function') return;
   fetch('/data/priser.json', { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : null))
-    .then(d => { if (d) oppdaterForsideKurs(d); })
+    .then(d => { if (d) oppdaterKurstabell(d); })
     .catch(() => {});
 }
 
 if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startForsideKurs);
-  else startForsideKurs();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startKurstabell);
+  else startKurstabell();
 }
 
 if (typeof module !== 'undefined') module.exports = { kursTall, kursPst, nyKurs, kurstidTekst };

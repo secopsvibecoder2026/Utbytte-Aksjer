@@ -7147,7 +7147,7 @@ class TestTabellForst(unittest.TestCase):
     def test_tabellene_har_klassen_og_en_ramme_som_ruller(self):
         sider = self._lag_malene()
         self.assertRegex(sider["sektor"], r'<div class="tabell-ramme">\s*<table class="tabell-fast">')
-        self.assertRegex(sider["oversikt"], r'<div style="overflow-x:auto;">\s*<table class="tabell-fast">')
+        self.assertRegex(sider["oversikt"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast"')
         self.assertRegex(self._stil(sider["sektor"]), r"\.tabell-ramme\s*\{[^}]*overflow-x:\s*auto")
 
     def test_ingen_overflow_paa_selve_tabellen(self):
@@ -7206,14 +7206,37 @@ class TestTabellForst(unittest.TestCase):
         self.assertEqual(mork["--fast-bg"], self._verdi(st, ".dark table", "background"))
         self.assertEqual(mork["--fast-bg-hode"], self._verdi(st, ".dark th", "background"))
         self.assertEqual(mork["--fast-bg-hover"], self._verdi(st, ".dark tr:hover td", "background"))
-        # Oversikten: kortet rundt tabellen er bakgrunnen, og hodet er gray-50 i lyst tema.
-        ov = self._stil(sider["oversikt"])
-        self.assertEqual(lys["--fast-bg"], self._verdi(ov, ".alle-aksjer", "background"))
-        self.assertEqual(self._verdi(ov, ".tabell-fast", "--fast-bg-hode"), self._verdi(ov, "th", "background"))
-        self.assertEqual(lys["--fast-bg-hover"], self._verdi(ov, "tr:hover td", "background"))
-        self.assertEqual(mork["--fast-bg"], self._verdi(ov, ".dark .alle-aksjer", "background"))
-        self.assertEqual(mork["--fast-bg-hode"], self._verdi(ov, ".dark th", "background"))
-        self.assertEqual(mork["--fast-bg-hover"], self._verdi(ov, ".dark tr:hover td", "background"))
+        # Oversikten bruker den tette tabellen fra forsiden (06.12.2026): rammen
+        # er bakgrunnen, og fargene står i style.css.
+        self.assertIn("tett-tabell", sider["oversikt"])
+        self.assertEqual(lys["--fast-bg"], self._verdi(css, ".tett-ramme", "background"))
+        self.assertEqual(self._verdi(css, ".tett-tabell.tabell-fast", "--fast-bg-hode"),
+                         self._verdi(css, ".tett-tabell th", "background"))
+        self.assertEqual(lys["--fast-bg-hover"], self._verdi(css, ".tett-tabell tbody tr:hover td", "background"))
+        self.assertEqual(mork["--fast-bg"], self._verdi(css, ".dark .tett-ramme", "background"))
+        self.assertEqual(self._verdi(css, ".dark .tett-tabell.tabell-fast", "--fast-bg-hode"),
+                         self._verdi(css, ".dark .tett-tabell th", "background"))
+        self.assertEqual(mork["--fast-bg-hover"], self._verdi(css, ".dark .tett-tabell tbody tr:hover td", "background"))
+
+    def test_oversikten_har_den_tette_tabellen(self):
+        """/aksjer/ (06.12.2026): samme rader som forsiden, med sektor sist og skriptet lastet."""
+        ov = self._lag_malene()["oversikt"]
+        hode = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', ov)
+        self.assertEqual(hode[:8], ["Aksje", "Yield", "I dag", "Kurs", "1 år", "Årsrate", "Ex-dato", "Sektor"])
+        self.assertRegex(ov, r'<td class="tett-sektor"><a href="/aksjer/sektor/[a-z0-9-]+/">')
+        self.assertIn('src="/assets/kurstabell.js"', ov)
+        self.assertIn("data-kurstid", ov)
+        self.assertNotIn("alle-aksjer", ov)
+
+    def test_merket_staar_der_frekvensen_staar(self):
+        a = {"ticker": "STST", "navn": "Stainless Tankers ASA", "sektor": "Shipping", "pris": 40.0,
+             "utbytte_per_aksje": 5.0, "utbytte_yield": 12.5, "frekvens": "Kvartalsvis"}
+        rad = fs.tett_rad(a, datetime.date(2026, 12, 6), merke="avvikles", sektor=True)
+        self.assertIn('<span class="tett-merk tett-varsel">avvikles</span>', rad)
+        self.assertNotIn("kvartalsvis", rad)
+        self.assertIn('href="/aksjer/sektor/shipping/"', rad)
+        uten = fs.tett_rad({"ticker": "KMAR", "navn": "Kmar", "pris": 10.0}, datetime.date(2026, 12, 6))
+        self.assertIn('<td class="tall tett-yield">–</td>', uten)
 
     def test_ingen_sebra_som_cellen_maa_matche(self):
         """Ingen av de to malene har radvis bakgrunn. Kommer sebra inn, må den festede
@@ -7807,11 +7830,11 @@ class TestForsideListe(unittest.TestCase):
         k[2].update(utbetalingsmaaneder=[5, 11])
         h = fs.lag_forside_liste(k, self.I_DAG)
         self.assertEqual(h.count("<tr data-t="), 20)
-        self.assertIn('<a href="/aksjer/S00/"><span class="forside-liste-ticker">S00</span>', h)
+        self.assertIn('<a href="/aksjer/S00/"><span class="tett-ticker">S00</span>', h)
         self.assertIn("8. des", h)
         self.assertIn("hver måned", h)
-        self.assertIn('2,00\xa0kr <span class="forside-liste-merk">kvartalsvis</span>', h)
-        self.assertIn("forside-liste-for\">vanligvis</span> mai, nov", h)
+        self.assertIn('2,00\xa0kr <span class="tett-merk">kvartalsvis</span>', h)
+        self.assertIn("tett-for\">vanligvis</span> mai, nov", h)
         self.assertIn("Største selskaper", h)
         self.assertIn("Høyest yield blant resten", h)
         self.assertEqual(h.count('<details class="forside-flere">'), 2)
@@ -7820,7 +7843,7 @@ class TestForsideListe(unittest.TestCase):
         g = fs.forside_grupper(k)
         self.assertEqual([a["ticker"] for a in g["storst"]][:2], ["S00", "S01"])
         self.assertEqual([a["ticker"] for a in g["hoyest"]][:2], ["H00", "H01"])
-        self.assertIn("forside-tabell", h)
+        self.assertIn("tett-tabell", h)
         self.assertNotRegex(h, r"\d %")
         self.assertEqual(fs.lag_forside_liste([], self.I_DAG), "")
         self.assertIn('href="/metode/"', h)
@@ -7834,23 +7857,23 @@ class TestForsideListe(unittest.TestCase):
         k[0].update(pris=120.0, hentet="2026-11-26T15:00:00Z")
         priser = {"S00": {"pris": 120.0, "endring_krs": -1.5, "endring_pct": -1.2346, "dato": "2026-11-26"}}
         h = fs.lag_forside_liste(k, self.I_DAG, kurs={}, priser=priser)
-        self.assertIn('table class="forside-tabell tabell-fast"', h)
+        self.assertIn('table class="tett-tabell tabell-fast"', h)
         self.assertNotRegex(h, r"<table[^>]*overflow")
         koder = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', h)[:7]
         self.assertEqual(koder, ["Aksje", "Yield", "I dag", "Kurs", "1 år", "Årsrate", "Ex-dato"])
         rad = re.search(r'<tr data-t="S00"[^>]*>.*?</tr>', h).group(0)
         self.assertIn('data-kd="2026-11-26"', rad)
         self.assertIn('data-p="120.0000"', rad)
-        self.assertIn('<span class="forside-ned">−1,23\xa0%</span>', rad)
-        self.assertIn('<td class="tall forside-liste-kurs">120,00</td>', rad)
+        self.assertIn('<span class="tett-ned">−1,23\xa0%</span>', rad)
+        self.assertIn('<td class="tall tett-kurs">120,00</td>', rad)
         # Ukjent endring gir en strek, aldri et tall vi ikke kan regne for kursen som vises.
         rad1 = re.search(r'<tr data-t="S01"[^>]*>.*?</tr>', h).group(0)
-        self.assertIn("forside-liste-ukjent", rad1)
+        self.assertIn("tett-ukjent", rad1)
         self.assertNotRegex(h, r"\d %")
 
     def test_kurslinje(self):
         hist = [{"d": (self.I_DAG - datetime.timedelta(weeks=52 - i)).isoformat(), "k": 100.0 + i} for i in range(53)]
-        s = fs.forside_kurslinje(hist, self.I_DAG)
+        s = fs.kurslinje_svg(hist, self.I_DAG)
         self.assertIn("kurslinje-opp", s)
         self.assertIn('aria-label="Kursen siste år: opp 52,0\xa0%"', s)
         pts = re.search(r'points="([^"]+)"', s).group(1)
@@ -7858,16 +7881,16 @@ class TestForsideListe(unittest.TestCase):
             x, y = par.split(",")          # punktum i koordinatene, komma bare mellom x og y
             float(x), float(y)
         ned = [{"d": p["d"], "k": 200.0 - i} for i, p in enumerate(hist)]
-        self.assertIn("kurslinje-ned", fs.forside_kurslinje(ned, self.I_DAG))
+        self.assertIn("kurslinje-ned", fs.kurslinje_svg(ned, self.I_DAG))
         # For kort eller for gammel serie gir ingen linje.
-        self.assertEqual(fs.forside_kurslinje(hist[:5], self.I_DAG), "")
-        self.assertEqual(fs.forside_kurslinje(hist, self.I_DAG + datetime.timedelta(days=30)), "")
-        self.assertEqual(fs.forside_kurslinje([], self.I_DAG), "")
+        self.assertEqual(fs.kurslinje_svg(hist[:5], self.I_DAG), "")
+        self.assertEqual(fs.kurslinje_svg(hist, self.I_DAG + datetime.timedelta(days=30)), "")
+        self.assertEqual(fs.kurslinje_svg([], self.I_DAG), "")
 
     def test_skriptet_er_lastet(self):
         side = open(os.path.join(_REPO, "index.html"), encoding="utf-8").read()
-        self.assertIn('src="/assets/forside-kurs.js"', side)
-        self.assertIn('id="liste-kurstid"', side)
+        self.assertIn('src="/assets/kurstabell.js"', side)
+        self.assertIn('data-kurstid', side)
 
     def test_fyller_markorene_og_er_idempotent(self):
         d = tempfile.mkdtemp()

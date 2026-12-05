@@ -6694,16 +6694,16 @@ source line are unchanged.
   scrolls in `.tabell-ramme` with the stock fixed (`.tabell-fast`). From 64rem
   `table-layout: fixed` keeps the two tables column over column. The groups
   now stand under each other, not side by side.
-- **Kurs and I dag** come from the data job: `_forside_rad()` uses
+- **Kurs and I dag** come from the data job: `tett_rad()` uses
   `dagsendring()` with `data/priser.json`, the rule of the stock page header.
   An unknown change is a dash.
-- **`assets/forside-kurs.js`** reads `/data/priser.json` and replaces price,
+- **`assets/kurstabell.js`** reads `/data/priser.json` and replaces price,
   change and yield (annual rate `data-r` over the new price) when the trading
   day is newer than `data-kd`, or the same day with another price. An older day
   never overwrites a newer one. It writes «Kursene er oppdatert …» into
-  `#liste-kurstid` when it changed a row. Without JavaScript the data job's
+  every `[data-kurstid]` when it changed a row. Without JavaScript the data job's
   numbers stand.
-- **1 år** is `forside_kurslinje()`: the last 53 weekly points of
+- **1 år** is `kurslinje_svg()`: the last 53 weekly points of
   `data/kurs/{TICKER}.json`, green up and red down over the year, an
   `aria-label` with the change. Coordinates keep the period. No line when the
   series has fewer than eight points or ends more than 21 days before today.
@@ -6712,4 +6712,29 @@ source line are unchanged.
   390) and 1 034 px at 1280 (was 572, since the groups no longer sit side by
   side).
 
-Tests: `TestForsideListe` (+3) and `tests/forside-kurs.test.js` (3).
+Tests: `TestForsideListe` (+3) and `tests/kurstabell.test.js` (3).
+
+### The same table on `/aksjer/` (2026-12-06)
+
+The table «Alle N aksjer» on `/aksjer/` uses the same rows. One code path
+serves both pages, so the two cannot drift apart.
+
+- **Shared code.** `tett_rad()`, `tett_tabell()`, `tett_kursdata()`,
+  `tett_ex_celle()`, `tett_endring_celle()` and `kurslinje_svg()` in
+  `fetch_stocks.py`. The CSS classes are `tett-*`. The script is now
+  `assets/kurstabell.js`; it updates every `table.tett-tabell` on a page.
+- **Extra on `/aksjer/`:** a Sektor column that links to the sector page, and
+  `rangering_merke()` («fusjon», «avvikles», «utdeling fra salg», «utdeling på
+  pause») in amber where the frequency would stand. Every stock in the catalog
+  is listed, sorted by yield. A stock without an annual rate that can be shown
+  (`_arsrate_til_liste()`) gets a dash in Yield and Årsrate.
+- **Fixed column widths from 64rem** on every dense table. «1 år» is 6,5rem
+  because the line is 84 px wide. At 1280 px only two cells are cut: 2020
+  Bulkers' yield and BORR's ex-date.
+- **Size.** 245 kB against 67 kB before, 42 kB gzipped against 12 kB. Most of
+  the growth is the 155 price lines.
+- Measured on a regenerated copy at 320, 390, 768 and 1280 px in both themes:
+  no page overflow, rows 44 px, links 44 px, the ticker fixed at full sideways
+  scroll, no script errors.
+
+Tests: `TestTabellForst` (+2, two rewritten).
