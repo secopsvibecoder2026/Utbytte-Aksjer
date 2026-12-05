@@ -7356,7 +7356,7 @@ class TestRapportUtvikling(unittest.TestCase):
     def test_en_rapport_gir_siden_som_foer(self):
         side = self._side([self._q3()])
         for ikke in ('id="utvikling"', "Utvikling over tid", "kol-rolle", "rapport-serie", "rapport-flere",
-                     "tabell-forklaring", fs.RAPPORT_FORKLARING, fs.RAPPORT_SAMMENLIGNING_CSS, "tabell-fast"):
+                     "tabell-forklaring", fs.RAPPORT_FORKLARING, fs.RAPPORT_SAMMENLIGNING_CSS):
             self.assertNotIn(ikke, side)
         self.assertNotIn("Forrige rapport", side)
 
@@ -7364,7 +7364,7 @@ class TestRapportUtvikling(unittest.TestCase):
         q2 = self._r("2026-Q2", [("Resultat til aksjonærene", "137,9 mill. USD", "43,4 mill. USD"),
                                  ("Egenkapitalavkastning før skatt", "27,0 %", "9,1 %")], dato="2026-08-28")
         side = self._side([self._q3(), q2])
-        for ikke in ('id="utvikling"', "kol-rolle", "rapport-serie", "tabell-forklaring", "tabell-fast",
+        for ikke in ('id="utvikling"', "kol-rolle", "rapport-serie", "tabell-forklaring", "rapport-flere",
                      fs.RAPPORT_SAMMENLIGNING_CSS):
             self.assertNotIn(ikke, side)
         self.assertNotIn("Forrige rapport", side)
@@ -7382,11 +7382,11 @@ class TestRapportUtvikling(unittest.TestCase):
 
     def test_kolonnen_forrige_rapport_og_etikett_paa_samme_periode_i_fjor(self):
         side = self._side([self._q3(), self._q2()])
-        hode = side.split('<table class="rapport-tall rapport-flere tabell-fast">')[1].split("</thead>")[0]
+        hode = side.split('<table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">')[1].split("</thead>")[0]
         self.assertEqual(re.findall(r'<span class="kol-rolle">([^<]*)</span><span class="kol-periode">([^<]*)</span>', hode),
                          [("Nå", "3. kv. 2026"), ("Endring", "fra forrige rapport"),
                           ("Forrige rapport", "2. kv. 2026"), ("Samme periode i fjor", "3. kv. 2025")])
-        kropp = side.split('<table class="rapport-tall rapport-flere tabell-fast">')[1].split("<tbody>")[1]
+        kropp = side.split('<table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">')[1].split("<tbody>")[1]
         self.assertIn("137,9\u00a0mill. USD", kropp)      # forrige rapports tall
         self.assertIn("+160,3\u00a0%", kropp)                # endringen
         self.assertIn("56,8\u00a0mill. USD", kropp)       # samme periode i fjor, som før
@@ -7401,7 +7401,7 @@ class TestRapportUtvikling(unittest.TestCase):
                                  ("Egenkapitalavkastning", "5,0 %", "4,0 %")], dato="2026-05-20")
         side = self._side([self._q3(), self._q2(), q1])
         self.assertEqual(side.count('<span class="kol-rolle">Forrige rapport</span>'), 1)
-        self.assertEqual(side.count('<table class="rapport-tall">'), 2)   # de to eldre, som før
+        self.assertEqual(side.count('<table class="rapport-tall data-tabell tall-kolonner tabell-fast">'), 2)   # de to eldre
 
     def test_manglende_kvartal_gir_ingen_forrige_rapport(self):
         """Q3 og Q1 lagret, Q2 mangler: «forrige rapport» er forrige kvartal, og det har vi ikke."""
@@ -7429,7 +7429,7 @@ class TestRapportUtvikling(unittest.TestCase):
         q2 = self._r("2026-Q2", [("A", "underskudd på 3 mill. kr", "1 mill. kr"), ("B", "0 mill. kr", "1 mill. kr"),
                                  ("C", "4 mill. kr", "1 mill. kr")], dato="2026-08-28")
         side = self._side([q3, q2])
-        tbody = side.split('rapport-flere tabell-fast">')[1].split("</tbody>")[0]
+        tbody = side.split('rapport-flere data-tabell tall-kolonner tabell-fast">')[1].split("</tbody>")[0]
         self.assertEqual(tbody.count('class="endring"'), 1)   # bare C
         self.assertIn("+100,0\u00a0%", tbody)
 
@@ -7525,20 +7525,21 @@ class TestRapportUtvikling(unittest.TestCase):
             self.assertNotIn(arctic.lower(), side.lower())
 
     def test_mork_modus_er_tegnet_for_det_nye(self):
-        css = fs.RAPPORT_SAMMENLIGNING_CSS
-        for velger in (".dark .endring", ".dark .rapport-serie th", ".dark .rapport-serie td",
-                       ".dark .rapport-flere.tabell-fast, .dark .rapport-serie.tabell-fast"):
-            self.assertIn(velger, css)
-        # Den festede kolonnen har kortets farger i begge temaer, ellers ruller tall synlig under navnet.
-        self.assertIn("--fast-bg:#fff", css)
-        self.assertIn("--fast-bg:#111827", css)
+        """Tabellene er `.data-tabell` (06.12.2026), og mørk modus kommer fra style.css,
+        der reglene deles med de tette aksjetabellene."""
+        self.assertIn(".dark .endring", fs.RAPPORT_SAMMENLIGNING_CSS)
+        stil = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                 "assets", "style.css"), encoding="utf-8").read()
+        for velger in (".dark .tett-tabell th, .dark .data-tabell th", ".dark .tett-tabell td, .dark .data-tabell td",
+                       ".dark .tett-tabell.tabell-fast, .dark .data-tabell.tabell-fast"):
+            self.assertIn(velger, stil)
 
     def test_tabellene_ruller_i_egen_ramme_og_har_fast_forste_kolonne(self):
         side = self._side(self._tre())
-        for tabell in ('<table class="rapport-tall rapport-flere tabell-fast">',
-                       '<table class="rapport-serie tabell-fast" aria-label="Nøkkeltall rapport for rapport">'):
+        for tabell in ('<table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">',
+                       '<table class="rapport-serie data-tabell tall-kolonner tabell-fast" aria-label="Nøkkeltall rapport for rapport">'):
             ramme = side.split(tabell)[0].rsplit("<", 1)[1]
-            self.assertEqual(ramme, 'div class="tabell-ramme">', tabell)
+            self.assertEqual(ramme, 'div class="tabell-ramme tett-ramme">', tabell)
         # `overflow` står på rammen, aldri på selve tabellen: ellers er tabellen rullefeltet og
         # den festede kolonnen fester seg ikke mot rammen (se «Design round 4»).
         css = self._css(side)
@@ -7558,26 +7559,20 @@ class TestRapportUtvikling(unittest.TestCase):
         self.assertIn("position:relative", regel.group(1))
         side = self._side(self._tre())
         self.assertNotIn("<caption", side)
-        self.assertIn('<table class="rapport-serie tabell-fast" aria-label="Nøkkeltall rapport for rapport">', side)
+        self.assertIn('<table class="rapport-serie data-tabell tall-kolonner tabell-fast" aria-label="Nøkkeltall rapport for rapport">', side)
 
     def test_festet_kolonne_faar_separate_kanter(self):
-        """`table.rapport-tall` har border-collapse: collapse, som slår .tabell-fast (lavere spesifisitet)."""
-        css = fs.RAPPORT_SAMMENLIGNING_CSS
-        self.assertIn("table.rapport-flere { border-collapse:separate; border-spacing:0; }", css)
-        self.assertNotIn("border-collapse:collapse", css)
+        """`.tabell-fast` trenger `border-collapse: separate`. Ingen regel for rapporttabellene
+        på rapportsiden eller aksjesiden setter collapse tilbake (06.12.2026)."""
+        for css in (fs.RAPPORT_SAMMENLIGNING_CSS, self._css(self._side(self._tre())), fs.AKSJE_SIDE_CSS):
+            self.assertNotRegex(css, r"rapport-(?:tall|flere|serie)[^{}]*\{[^{}]*border-collapse")
 
-    def test_smal_skjerm_stabler_ikke_tabellen_med_forrige_rapport(self):
-        """Stablet ble seks rader 982 px ved 390 px, og «Endring» sto ved siden av «Samme periode i
-        fjor» selv om den er regnet mot «Forrige rapport» (designrapporten 25.11.2026). Under 30rem er
-        den en vanlig tabell som ruller sideveis med fast første kolonne, som «Utvikling over tid»."""
-        css = fs.RAPPORT_SAMMENLIGNING_CSS
-        media = css.split("@media (max-width: 30rem) {")[1].split("\n    }")[0]
-        self.assertIn("table.rapport-flere { display:table;", media)
-        self.assertIn(".rapport-flere tr { display:table-row;", media)
-        self.assertIn(".rapport-flere td[data-p]::before { display:none; }", css)
-        # Den festede første kolonnen skal ikke slås av.
-        self.assertNotRegex(media, r"first-child[^{}]*\{[^{}]*position:static")
-        self.assertNotIn("::after { display:none; }", media)
+    def test_smal_skjerm_stabler_ingen_rapporttabell(self):
+        """Stablet ble seks rader 982 px ved 390 px (designrapporten 25.11.2026). Siden 06.12.2026
+        stables ingen av rapporttabellene: alle ruller sideveis med fast første kolonne."""
+        for css in (fs.RAPPORT_SAMMENLIGNING_CSS, self._css(self._side(self._tre())), fs.AKSJE_SIDE_CSS):
+            self.assertNotRegex(css, r"rapport-(?:tall|flere|serie)[^{}]*\{[^{}]*display:\s*(?:block|grid)")
+            self.assertNotRegex(css, r"rapport-(?:tall|flere)[^{}]*thead[^{}]*\{[^{}]*position:\s*absolute")
 
     def test_lesbare_etiketter(self):
         side = self._side(self._tre())
@@ -7612,7 +7607,7 @@ class TestRapportUtvikling(unittest.TestCase):
     def test_boksen_paa_aksjesiden_har_ikke_den_nye_kolonnen(self):
         boks = fs.lag_rapport_boks(dict(self.A), {"AAA": [self._q3(), self._q2()]})
         self.assertIn('id="kvartalsrapport"', boks)
-        for ikke in ("Forrige rapport", "rapport-flere", "kol-rolle", "tabell-fast"):
+        for ikke in ("Forrige rapport", "rapport-flere", "kol-rolle"):
             self.assertNotIn(ikke, boks)
 
     def test_ingen_ny_url(self):
@@ -7680,10 +7675,10 @@ class TestRapportsideDesign2511(unittest.TestCase):
     def test_endring_staar_rett_etter_naa(self):
         """390 px viser to tallkolonner, og endringen er det leseren vil se."""
         side = self._side([self._q3(), self._q2()])
-        hode = side.split('<table class="rapport-tall rapport-flere tabell-fast">')[1].split("</thead>")[0]
+        hode = side.split('<table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">')[1].split("</thead>")[0]
         roller = re.findall(r'<span class="kol-rolle">([^<]*)</span>', hode)
         self.assertEqual(roller[:2], ["Nå", "Endring"])
-        rad = side.split('<table class="rapport-tall rapport-flere tabell-fast">')[1].split("<tbody>")[1].split("</tr>")[0]
+        rad = side.split('<table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">')[1].split("<tbody>")[1].split("</tr>")[0]
         celler = re.findall(r"<td[^>]*>(.*?)</td>", rad)
         self.assertIn("358,9", celler[1])
         self.assertIn("+160,3", celler[2])

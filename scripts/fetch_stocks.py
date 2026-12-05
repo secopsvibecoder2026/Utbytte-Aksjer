@@ -2694,9 +2694,9 @@ def lag_betalt_boks(a, nf):
         '<div class="betalt-seksjon">'
         '<h2>Faktisk betalt utbytte</h2>'
         f'{forklaring}'
-        '<table class="betalt-tabell"><thead><tr><th>Periode</th>'
-        '<th>Per aksje/år</th><th>Yield</th></tr></thead>'
-        f'<tbody>{"".join(html_rader)}</tbody></table>'
+        '<div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner">'
+        '<thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead>'
+        f'<tbody>{"".join(html_rader)}</tbody></table></div>'
         '<p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle '
         'ekstraordinære utbytter. Yield regnet mot dagens kurs. ' + " ".join(fotnoter) + '</p>'
         '</div>'
@@ -8552,9 +8552,9 @@ AKSJE_SIDE_CSS = r"""
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -8592,22 +8592,7 @@ AKSJE_SIDE_CSS = r"""
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -8616,15 +8601,9 @@ AKSJE_SIDE_CSS = r"""
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -8705,10 +8684,6 @@ AKSJE_SIDE_CSS = r"""
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -8748,10 +8723,6 @@ AKSJE_SIDE_CSS = r"""
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -9127,7 +9098,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
 
     nokkeltal_seksjon = (
         "<h2>Nøkkeltall</h2>"
-        "<table>"
+        '<div class="tett-ramme"><table class="data-tabell">'
         "<thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead>"
         "<tbody>"
         f"<tr><td>Sektor</td><td>{sektor}</td></tr>"
@@ -9141,17 +9112,17 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
         f"{vekst_rad}"
         f"{mrd_rad}"
         f"{kurs52_rad}"
-        "</tbody></table>"
+        "</tbody></table></div>"
     )
 
     hist_chart = _generer_hist_chart(hist, valuta)
     hist_seksjon = (
         "<h2>Historiske utbytter</h2>"
         + hist_chart
-        + "<table>"
+        + '<div class="tett-ramme"><table class="data-tabell tall-kolonner">'
         "<thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead>"
         f"<tbody>{hist_rader}</tbody>"
-        "</table>"
+        "</table></div>"
     ) if hist_rader else ""
 
     # Kursgraf-seksjon med Canvas og periodeknapper
@@ -11661,10 +11632,8 @@ RAPPORT_RUTE_KILDE = (
 
 # Stilen til kolonnene «Forrige rapport» og «Endring» og til «Utvikling over tid».
 # Legges til sidens stilark bare når siden bruker dem. Alt er nøytralt: tall og
-# endring står i tekstfarge, ingen grønn eller rød. `.tabell-fast` (style.css)
-# fester første kolonne. Fargene den fester med settes til kortets farge, og
-# `border-collapse: collapse` fra `table.rapport-tall` slås av, siden festet
-# kolonne ikke dekker kanten når tabellen eier kantene.
+# endring står i tekstfarge, ingen grønn eller rød. Selve tabellene er
+# `.data-tabell` i style.css (06.12.2026), med fast første kolonne.
 RAPPORT_SAMMENLIGNING_CSS = """
     .tabell-forklaring { font-size:0.8rem !important; line-height:1.5 !important; color:#4b5563; margin:0.4rem 0 0.75rem !important; }
     .kol-rolle { display:block; }
@@ -11675,36 +11644,8 @@ RAPPORT_SAMMENLIGNING_CSS = """
     .endring { display:block; position:relative; font-size:0.75rem; color:#4b5563; }
     .rapport-flere .endring { font-size:inherit; }
     .endring abbr { text-decoration:none; }
-    .rapport-flere th { white-space:normal; }
-    table.rapport-flere { border-collapse:separate; border-spacing:0; }
-    table.rapport-serie { width:100%; font-size:0.88rem; }
-    .rapport-serie th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-serie td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
-    .rapport-serie td:first-child, .rapport-serie th:first-child { text-align:left; white-space:normal; min-width:8.5rem; max-width:9.5rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-    .rapport-flere.tabell-fast, .rapport-serie.tabell-fast { --fast-bg:#fff; --fast-bg-hode:#fff; --fast-bg-hover:#fff; }
-    /* Under 30rem stables `.rapport-tall` til rader med to tall på linjen. Det ga 982 px for seks
-       rader ved 390 px, og «Endring» sto ved siden av «Samme periode i fjor» selv om den er regnet
-       mot «Forrige rapport». Her er det en vanlig tabell som ruller sideveis med fast første kolonne,
-       som «Utvikling over tid», og kolonneoverskriftene sier hva hver kolonne er. */
-    .rapport-flere td[data-p]::before { display:none; }
-    @media (max-width: 30rem) {
-      table.rapport-flere { display:table; width:100%; }
-      .rapport-flere tbody { display:table-row-group; }
-      .rapport-flere thead { position:static; width:auto; height:auto; overflow:visible; clip:auto; display:table-header-group; }
-      .rapport-flere tr { display:table-row; padding:0; border:0; }
-      .rapport-flere th, .rapport-flere td { display:table-cell; padding:0.45rem 0.4rem; border:0; border-bottom:1px solid #f3f4f6; text-align:right !important; white-space:nowrap; vertical-align:top; }
-      .rapport-flere th { border-bottom-color:#e5e7eb; white-space:normal; }
-      .rapport-flere td:first-child, .rapport-flere th:first-child { text-align:left !important; white-space:normal; min-width:6.5rem; max-width:8rem; font-weight:600; font-size:0.85rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-      .rapport-flere th:first-child { font-weight:600; }
-    }
     .dark .endring { color:#9ca3af; }
     .dark .tabell-forklaring { color:#9ca3af; }
-    @media (max-width: 30rem) {
-      .dark .rapport-flere th, .dark .rapport-flere td { border-bottom-color:#1f2937; }
-    }
-    .dark .rapport-serie th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-serie td { border-color:#1f2937; }
-    .dark .rapport-flere.tabell-fast, .dark .rapport-serie.tabell-fast { --fast-bg:#111827; --fast-bg-hode:#111827; --fast-bg-hover:#111827; --fast-kant:#374151; --fast-skygge:rgba(0,0,0,0.5); }
 """
 
 
@@ -11764,7 +11705,7 @@ def _rapport_tall_tabell(r, maks_rader=None, forrige=None):
         + (f"<td data-p=\"{html.escape(i_fjor)}\">{_rt(x.get('forrige') or '—')}</td>" if har_forrige else "")
         + "</tr>"
         for x in rader)
-    return (f'<div class="tabell-ramme"><table class="rapport-tall">'
+    return (f'<div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast">'
             f'<thead><tr><th><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
             f'<tbody>{kropp}</tbody></table></div>')
 
@@ -11811,7 +11752,7 @@ def _rapport_tall_tabell_flere(rader, mot, naa, forrige_rapport, i_fjor, har_i_f
         if har_i_fjor:
             celler.append(f"<td {_p(*kolonner[-1])}>{_rt(x.get('forrige') or '—')}</td>")
         kropp.append(f"<tr><td>{_rt(x['navn'])}</td>{''.join(celler)}</tr>")
-    return (f'<div class="tabell-ramme"><table class="rapport-tall rapport-flere tabell-fast">'
+    return (f'<div class="tabell-ramme tett-ramme"><table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">'
             f'<thead><tr><th><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
             f'<tbody>{"".join(kropp)}</tbody></table></div>')
 
@@ -11845,7 +11786,7 @@ def _rapport_serie_html(rapporter):
         '<h2 id="utvikling-overskrift">Utvikling over tid</h2>\n'
         '<p class="les">Nøkkeltall som står med samme navn i flere rapporter, den nyeste til venstre. '
         'Under et tall står endringen fra rapporten til høyre, når den er for perioden rett før.</p>\n'
-        '<div class="tabell-ramme"><table class="rapport-serie tabell-fast" aria-label="Nøkkeltall rapport for rapport">'
+        '<div class="tabell-ramme tett-ramme"><table class="rapport-serie data-tabell tall-kolonner tabell-fast" aria-label="Nøkkeltall rapport for rapport">'
         f'<thead><tr><th scope="col"><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
         f'<tbody>{"".join(kropp)}</tbody></table></div>\n'
         '</section>')
@@ -12054,21 +11995,8 @@ def _rapportside_html(a, rapporter, today):
     .rapport-kilde a { display:inline-flex; align-items:center; min-height:44px; }
     .tallruter-kilde { font-size:0.8rem; color:#6b7280; margin:0.6rem 0 1.25rem; }
     .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0.75rem 0 0.25rem; }
-    table.rapport-tall { width:100%; border-collapse:collapse; font-size:0.88rem; }
-    .rapport-tall th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-tall td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align:left; white-space:normal; }
+    /* Tabellene er .data-tabell i style.css, samme stil som aksjetabellene (06.12.2026). */
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-    @media (max-width: 30rem) {
-      table.rapport-tall, .rapport-tall tbody { display:block; }
-      .rapport-tall thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-      .rapport-tall tr { display:grid; grid-template-columns:1fr 1fr; column-gap:0.75rem; padding:0.5rem 0; border-bottom:1px solid #f3f4f6; }
-      .rapport-tall td { display:block; border:0; padding:0; text-align:left !important; white-space:normal; }
-      .rapport-tall td:first-child { grid-column:1 / -1; font-weight:600; font-size:0.85rem; margin-bottom:0.15rem; }
-      .rapport-tall td[data-p]::before { content:attr(data-p); display:block; font-size:0.68rem; color:#6b7280; text-transform:uppercase; letter-spacing:0.03em; }
-      .dark .rapport-tall tr { border-color:#1f2937; }
-      .dark .rapport-tall td[data-p]::before { color:#9ca3af; }
-    }
     .om-oppsummeringene { border-left:3px solid #d1d5db; background:#f3f4f6; border-radius:0.4rem; padding:0.8rem 1rem; font-size:0.85rem; color:#4b5563; margin:1.5rem 0; }
     .om-oppsummeringene p { margin:0 0 0.4rem; }
     .cta { margin-top:1.5rem; border-radius:0.75rem; padding:1.1rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
@@ -12085,8 +12013,6 @@ def _rapportside_html(a, rapporter, today):
     .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
     .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
     .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
-    .dark .rapport-tall th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-tall td { border-color:#1f2937; }
     .dark .om-oppsummeringene { background:#111827; border-color:#374151; color:#9ca3af; }
     .dark .cta { background:#0f251b; border-color:#214d39; }
     .dark a { color:#6fa98a; }

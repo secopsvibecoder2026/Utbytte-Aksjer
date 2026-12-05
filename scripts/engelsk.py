@@ -342,7 +342,7 @@ def nokkeltall_tabell(a):
     if 0 < lav < hoy:
         rader.append(("52-week range", f"{nf(lav)} – {nf(hoy)}"))
     celler = "".join(f'<tr><td>{n}</td><td class="tall">{v}</td></tr>' for n, v in rader)
-    return ('<h2>Key figures</h2><div class="tabell-ramme"><table class="en-tabell">'
+    return ('<h2>Key figures</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell">'
             f'<tbody>{celler}</tbody></table></div>')
 
 
@@ -361,7 +361,7 @@ def betalt_tabell(a):
     if not rader:
         return ""
     return ('<h2 id="paid">Dividends paid</h2>'
-            '<div class="tabell-ramme"><table class="en-tabell"><thead><tr><th>Period</th>'
+            '<div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th>'
             '<th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody>'
             + "".join(rader) + '</tbody></table></div>'
             '<p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured '
@@ -390,7 +390,7 @@ def historikk(a, today):
     linje = (f'<p class="les">{kort_navn(a)} has paid a dividend {rekke} years in a row.</p>'
              if rekke >= 3 else "")
     return ('<h2 id="history">Dividend history</h2>' + linje +
-            '<div class="tabell-ramme"><table class="en-tabell"><thead><tr><th>Year</th>'
+            '<div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Year</th>'
             '<th class="tall">Per share</th></tr></thead><tbody>' + "".join(rader) +
             '</tbody></table></div>')
 
@@ -498,14 +498,17 @@ CSS = """
     section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table.en-tabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
+    /* Tabellene på aksjesidene er .data-tabell i style.css (06.12.2026). Reglene
+       under gjelder bare oversikten på /en/stocks/. */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    table.en-oversikt { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
       border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }
-    .dark table.en-tabell { background: #111827; border-color: #1f2937; }
-    .en-tabell th, .en-tabell td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .dark .en-tabell th, .dark .en-tabell td { border-color: #1f2937; }
-    .en-tabell tr:last-child td { border-bottom: 0; }
-    .en-tabell th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
-    .en-tabell .tall { text-align: right; white-space: nowrap; }
+    .dark table.en-oversikt { background: #111827; border-color: #1f2937; }
+    .en-oversikt th, .en-oversikt td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    .dark .en-oversikt th, .dark .en-oversikt td { border-color: #1f2937; }
+    .en-oversikt tr:last-child td { border-bottom: 0; }
+    .en-oversikt th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
+    .en-oversikt .tall { text-align: right; white-space: nowrap; }
     .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
     .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
     .dark .varsel { background: rgba(87,61,27,0.25); }
