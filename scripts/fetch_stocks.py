@@ -14395,35 +14395,110 @@ def _forside_ex_celle(a, i_dag):
 
 FORSIDE_LISTE_SYNLIG = 5
 
+# Kurslinjen: siste års ukepunkter fra data/kurs/{TICKER}.json (ujustert
+# sluttkurs, samme serie som kursgrafen på aksjesiden). En serie som slutter
+# mer enn KURSLINJE_MAKS_ALDER dager før i dag, gir ingen linje: den viser ikke
+# siste år.
+KURSLINJE_PUNKTER = 53
+KURSLINJE_MAKS_ALDER = 21
+KURSLINJE_B, KURSLINJE_H = 84, 24
 
-def _forside_rad(a, i_dag):
+
+def forside_kurslinje(kurs_hist, i_dag):
+    """SVG med kursen siste år, eller "" når serien er for kort eller gammel.
+
+    Koordinatene skrives med punktum (aldri _nf()), ellers blir attributtet
+    ugyldig og linjen borte. Grønn når kursen er høyere enn for et år siden,
+    rød når den er lavere: farge betyr retning, som i kursgrafen.
+    """
+    pkt = []
+    for p in (kurs_hist or [])[-KURSLINJE_PUNKTER:]:
+        try:
+            k = float(p.get("k"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if k > 0:
+            pkt.append((str(p.get("d") or ""), k))
+    if len(pkt) < 8:
+        return ""
+    siste = _iso_dato(pkt[-1][0])
+    if not siste or (i_dag - siste).days > KURSLINJE_MAKS_ALDER:
+        return ""
+    v = [k for _, k in pkt]
+    lo, hi = min(v), max(v)
+    sp = (hi - lo) or 1.0
+    b, h = KURSLINJE_B, KURSLINJE_H
+    xy = [((i * (b - 4) / (len(v) - 1)) + 2, h - 3 - (k - lo) / sp * (h - 6)) for i, k in enumerate(v)]
+    punkter = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    pct = (v[-1] - v[0]) / v[0] * 100
+    klasse = "opp" if pct > 0 else "ned" if pct < 0 else "flat"
+    ord_ = {"opp": "opp", "ned": "ned", "flat": "uendret"}[klasse]
+    etikett = f"Kursen siste år: {ord_} {_pst(abs(pct), 1)}" if klasse != "flat" else "Kursen siste år: uendret"
+    ex, ey = xy[-1]
+    return (f'<svg class="kurslinje kurslinje-{klasse}" viewBox="0 0 {b} {h}" width="{b}" height="{h}" '
+            f'role="img" aria-label="{etikett}"><polyline points="{punkter}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="2" fill="currentColor"/></svg>')
+
+
+def _forside_endring_celle(e):
+    """«+1,23 %» med ekte minus, eller en strek når endringen ikke er kjent."""
+    if not e:
+        return '<span class="forside-liste-ukjent">–</span>'
+    pct = round(e["pct"], 2)
+    if pct > 0:
+        return f'<span class="forside-opp">+{_pst(pct, 2)}</span>'
+    if pct < 0:
+        return f'<span class="forside-ned">−{_pst(abs(pct), 2)}</span>'
+    return f'<span class="forside-flat">{_pst(0, 2)}</span>'
+
+
+def _forside_rad(a, i_dag, kurs=None, priser=None):
+    """Én rad: Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato.
+
+    `data-*` holder det assets/forside-kurs.js trenger for å bytte kurs, dagens
+    endring og yield når priser.json har en nyere kurs enn datajobben: tickeren,
+    børsdagen kursen gjelder, kursen og årsraten. Punktum i verdiene, de er for
+    skriptet og leses aldri.
+    """
     import html as _html
     t = a["ticker"]
     flere = a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
-    belop = _belop_tekst(_arsrate_til_liste(a))
-    return ("        <tr>"
+    rate = _arsrate_til_liste(a)
+    pris = a.get("pris") or 0
+    kursdag = _kursdag(a.get("hentet") or DATA_SIST_OPPDATERT)
+    endring = dagsendring(pris, kursdag, (priser or {}).get(t))
+    data = (f' data-t="{t}" data-kd="{kursdag.isoformat() if kursdag else ""}"'
+            f' data-p="{pris:.4f}" data-r="{(rate or 0):.4f}"')
+    frek = (f' <span class="forside-liste-merk">{_html.escape(a["frekvens"].lower())}</span>' if flere else "")
+    return (f"        <tr{data}>"
             f'<td><a href="/aksjer/{t}/"><span class="forside-liste-ticker">{t}</span><span class="forside-liste-navn">'
             f"{_html.escape(_kort_selskapsnavn(a.get('navn') or t))}</span></a></td>"
-            f"<td>{belop}" + (f' <span class="forside-liste-merk">{_html.escape(a["frekvens"].lower())}</span>' if flere else "")
-            + f"</td><td>{_pst(a.get('utbytte_yield') or 0, 2)}</td>"
+            f'<td class="tall forside-liste-yield">{_pst(a.get("utbytte_yield") or 0, 2)}</td>'
+            f'<td class="tall forside-liste-idag">{_forside_endring_celle(endring)}</td>'
+            f'<td class="tall forside-liste-kurs">{_nf(pris, 2) if pris > 0 else "–"}</td>'
+            f'<td class="forside-liste-linje">{forside_kurslinje(kurs, i_dag)}</td>'
+            f'<td class="tall">{_belop_tekst(rate)}{frek}</td>'
             f"<td>{_forside_ex_celle(a, i_dag)}</td></tr>")
 
 
 def _forside_tabell(rader, etikett):
     return "\n".join([
-        f'      <div class="tabell-ramme"><table class="forside-tabell" aria-label="{etikett}">',
-        '        <thead><tr><th scope="col">Aksje</th><th scope="col">Utbytte i året</th>'
-        '<th scope="col">Yield</th><th scope="col">Ex-dato</th></tr></thead>',
+        f'      <div class="tabell-ramme"><table class="forside-tabell tabell-fast" aria-label="{etikett}">',
+        '        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Yield</th>'
+        '<th scope="col" class="tall">I dag</th><th scope="col" class="tall">Kurs</th>'
+        '<th scope="col">1 år</th><th scope="col" class="tall">Årsrate</th><th scope="col">Ex-dato</th></tr></thead>',
         "        <tbody>", *rader, "        </tbody>",
         "      </table></div>"])
 
 
-def _forside_gruppe(tittel, aksjer, i_dag):
+def _forside_gruppe(tittel, aksjer, i_dag, kurs=None, priser=None):
     """Én liste: de første FORSIDE_LISTE_SYNLIG radene synlig, resten i <details>.
 
     Innholdet i en <details> står i HTML-en og leses uten JavaScript.
     """
-    rader = [_forside_rad(a, i_dag) for a in aksjer]
+    kurs = kurs or {}
+    rader = [_forside_rad(a, i_dag, kurs.get(a["ticker"]), priser) for a in aksjer]
     deler = ['    <div class="forside-gruppe">',
              f'      <h3 class="forside-gruppe-tittel">{tittel}</h3>',
              _forside_tabell(rader[:FORSIDE_LISTE_SYNLIG], tittel)]
@@ -14435,26 +14510,33 @@ def _forside_gruppe(tittel, aksjer, i_dag):
     return "\n".join(deler)
 
 
-def lag_forside_liste(aksjer, i_dag, hentet=None):
-    """HTML-en mellom <!--LISTE:START--> og <!--LISTE:SLUTT-->. Ren funksjon."""
+def lag_forside_liste(aksjer, i_dag, hentet=None, kurs=None, priser=None):
+    """HTML-en mellom <!--LISTE:START--> og <!--LISTE:SLUTT-->. Ren funksjon.
+
+    `kurs` er {ticker: kurs_historikk} for kurslinjene, `priser` er `aksjer` i
+    priser.json for dagens endring. Uten dem står linjen tom og endringen som
+    en strek.
+    """
     g = forside_grupper(aksjer)
     if not g["storst"] and not g["hoyest"]:
         return ""
     grupper = []
     if g["storst"]:
-        grupper.append(_forside_gruppe("Største selskaper", g["storst"], i_dag))
+        grupper.append(_forside_gruppe("Største selskaper", g["storst"], i_dag, kurs, priser))
     if g["hoyest"]:
-        grupper.append(_forside_gruppe("Høyest yield blant resten", g["hoyest"], i_dag))
+        grupper.append(_forside_gruppe("Høyest yield blant resten", g["hoyest"], i_dag, kurs, priser))
     return "\n".join([
         '  <section class="forside-liste max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="liste-tittel">',
         '    <h2 id="liste-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Utbytteaksjer på Oslo Børs</h2>',
         '    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 les">De største selskapene som betaler utbytte, '
-        "og de med høyest direkteavkastning blant resten. Utbyttet er årsraten, og yielden er målt mot dagens kurs. "
+        "og de med høyest direkteavkastning blant resten. Yielden er årsraten målt mot dagens kurs, «I dag» er "
+        "endringen fra forrige sluttkurs, og linjen viser kursen det siste året. "
         "Aksjer som er på vei ut av børsen eller har stanset utbyttet, er ikke med.</p>",
         '    <div class="forside-grupper">',
         *grupper,
         "    </div>",
         f'    <p class="forside-liste-kilde">{("Tallene er hentet " + _hentet_oslo(hentet) + ". ") if _hentet_oslo(hentet) else ""}'
+        '<span id="liste-kurstid"></span>'
         'Slik velger og regner vi: <a href="/metode/">Metode og datakilder</a>.</p>',
         '    <p class="forside-liste-videre text-sm"><a href="/aksjer/" class="text-green-700 dark:text-green-400 hover:underline font-medium">Alle aksjene</a>'
         '<a href="/aksjer/hoyest-utbytte/" class="text-green-700 dark:text-green-400 hover:underline font-medium">Høyest utbytte</a>'
@@ -14483,7 +14565,18 @@ def oppdater_forside_liste(aksjer, root_dir: str, i_dag=None):
     if not _LISTE_MONSTER.search(innhold):
         print("  Forsiden mangler <!--LISTE:START-->-markøren; listen er ikke oppdatert.")
         return False
-    blokk = lag_forside_liste(aksjer, i_dag, DATA_SIST_OPPDATERT)
+    kurs_dir = os.path.join(root_dir, "data", "kurs")
+    kurs = {}
+    for a in forside_utvalg(aksjer):
+        t = a["ticker"]
+        kurs[t] = a.get("kurs_historikk") or _last_kurshistorikk_fra_disk(t, kurs_dir)
+    priser = {}
+    try:
+        with open(os.path.join(root_dir, "data", "priser.json"), encoding="utf-8") as f:
+            priser = (json.load(f) or {}).get("aksjer") or {}
+    except (OSError, ValueError):
+        pass
+    blokk = lag_forside_liste(aksjer, i_dag, DATA_SIST_OPPDATERT, kurs, priser)
     if not blokk:
         return False
     nytt = _LISTE_MONSTER.sub(lambda m: "<!--LISTE:START-->\n" + blokk + "\n  <!--LISTE:SLUTT-->", innhold, count=1)
