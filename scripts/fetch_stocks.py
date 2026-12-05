@@ -9478,20 +9478,19 @@ def generer_aksjesider(aksjer, root_dir):
         for s, stk in topp_sektorer
     )
 
-    # Tabell med alle aksjer
-    rader = ""
-    for a in sorted(aksjer, key=lambda x: x.get("utbytte_yield", 0), reverse=True):
-        t   = a["ticker"]
-        ex  = _fmt_dato(a.get("ex_dato"))
-        rader += f"""
-        <tr>
-          <td><a href="/aksjer/{t}/">{t}</a></td>
-          <td>{a["navn"]}</td>
-          <td>{a.get("sektor") or "—"}</td>
-          <td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>
-          <td>{_pst(a.get("utbytte_yield", 0), 2)}</td>
-          <td>{ex}</td>
-        </tr>"""
+    # Tabell med alle aksjer: den tette tabellen fra forsiden (06.12.2026),
+    # med sektor som siste kolonne. Sortert etter yield, de uten utbytte sist.
+    try:
+        from zoneinfo import ZoneInfo
+        i_dag = datetime.datetime.now(ZoneInfo("Europe/Oslo")).date()
+    except ImportError:
+        i_dag = datetime.date.today()
+    kurs, priser = tett_kursdata(aksjer, root_dir)
+    rader = "\n".join(
+        tett_rad(a, i_dag, kurs.get(a["ticker"]), priser, sektor=True, merke=rangering_merke(a))
+        for a in sorted(aksjer, key=lambda x: (-(x.get("utbytte_yield") or 0), x["ticker"]))
+        if _TICKER_RE.match(a.get("ticker") or ""))
+    alle_tabell = tett_tabell([rader], "Alle aksjene", sektor=True)
 
     brod_html, brod_ld = brodsmule(sti_aksjer())
     oversikt_html = f"""<!DOCTYPE html>
@@ -9618,19 +9617,8 @@ def generer_aksjesider(aksjer, root_dir):
     .sek-info {{ display: flex; flex-direction: column; min-width: 0; }}
     .sek-navn {{ font-weight: 600; font-size: 0.85rem; color: #111827; }}
     .sek-antall {{ font-size: 0.7rem; color: #9ca3af; }}
-    .alle-aksjer {{ background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }}
-    .alle-aksjer-header {{ padding: 1rem 1.25rem; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }}
-    .alle-aksjer-header h2 {{ font-size: 1.1rem; font-weight: 700; }}
-    .alle-aksjer-header .filter-info {{ font-size: 0.78rem; color: #6b7280; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; }}
-    th {{ background: #f9fafb; padding: 0.65rem 1.25rem; text-align: left; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #e5e7eb; }}
-    /* Tickerkolonnen er festet (.tabell-fast i style.css). Hodet her er gray-50, ikke gray-100. */
-    .tabell-fast {{ --fast-bg-hode: #f9fafb; }}
-    td {{ padding: 0.7rem 1.25rem; border-bottom: 1px solid #f3f4f6; }}
-    tr:last-child td {{ border-bottom: none; }}
-    tr:hover td {{ background: #f9fafb; }}
-    td a {{ color: #111827; font-weight: 600; }}
-    .yield-cell {{ color: #111827; font-weight: 600; font-variant-numeric: tabular-nums; }}
+    .seksjon-tittel .filter-info {{ font-size: 0.78rem; color: #6b7280; }}
+    .dark .seksjon-tittel .filter-info {{ color: #9ca3af; }}
     .verktoy-bar {{
       background: #fff;
       border: 1px solid #e5e7eb;
@@ -9659,18 +9647,12 @@ def generer_aksjesider(aksjer, root_dir):
     .dark a {{ color: #6fa98a; }}
     .dark .seksjon-tittel h2 {{ color: #f3f4f6; }}
     .dark .seksjon-tittel .se-alle {{ color: #6fa98a; }}
-    .dark .ak-kort, .dark .topp-kort, .dark .sek-kort, .dark .alle-aksjer {{ background: #111827; border-color: #1f2937; }}
+    .dark .ak-kort, .dark .topp-kort, .dark .sek-kort {{ background: #111827; border-color: #1f2937; }}
     .dark .ak-kort:hover, .dark .topp-kort:hover, .dark .sek-kort:hover {{ border-color: #3f8a63; }}
     .dark .ak-kort-tk {{ color: #f3f4f6; }}
     .dark .ak-kort-navn {{ color: #d1d5db; }}
     .dark .ak-kort-yield {{ color: #f3f4f6; }}
     .dark .topp-tittel, .dark .sek-navn {{ color: #f3f4f6; }}
-    .dark .alle-aksjer-header {{ border-color: #1f2937; }}
-    .dark th {{ background: #1f2937; border-color: #1f2937; color: #9ca3af; }}
-    .dark td {{ border-color: #1f2937; }}
-    .dark tr:hover td {{ background: #1f2937; }}
-    .dark td a {{ color: #f3f4f6; }}
-    .dark .yield-cell {{ color: #f3f4f6; }}
     .dark .verktoy-bar {{ background: #111827; border-color: #1f2937; }}
     .dark .verktoy-bar h3 {{ color: #f3f4f6; }}
     .dark .verktoy-bar p {{ color: #d1d5db; }}
@@ -9775,19 +9757,13 @@ def generer_aksjesider(aksjer, root_dir):
   </section>
 
   <!-- ALLE AKSJER -->
-  <section class="seksjon">
-    <div class="alle-aksjer">
-      <div class="alle-aksjer-header">
-        <h2>Alle {antall_i_katalog(aksjer)} aksjer</h2>
-        <span class="filter-info">Sortert etter yield</span>
-      </div>
-      <div style="overflow-x:auto;">
-      <table class="tabell-fast">
-        <thead><tr><th>Ticker</th><th>Navn</th><th>Sektor</th><th>Kurs</th><th>Yield</th><th>Ex-dato</th></tr></thead>
-        <tbody>{rader}</tbody>
-      </table>
-      </div>
+  <section class="seksjon" aria-labelledby="alle-tittel">
+    <div class="seksjon-tittel">
+      <h2 id="alle-tittel">Alle {antall_i_katalog(aksjer)} aksjer</h2>
+      <span class="filter-info">Sortert etter yield</span>
     </div>
+{alle_tabell}
+    <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
   </section>
 
 {sist_oppdatert_html()}
@@ -9809,6 +9785,7 @@ def generer_aksjesider(aksjer, root_dir):
     }});
   }})();
 </script>
+<script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
 
@@ -14377,18 +14354,18 @@ def forside_utvalg(aksjer, storst=FORSIDE_LISTE_STORST, hoyest=FORSIDE_LISTE_YIE
     return sorted(g["storst"] + g["hoyest"], key=lambda a: (-(a.get("utbytte_yield") or 0), a["ticker"]))
 
 
-def _forside_ex_celle(a, i_dag):
+def tett_ex_celle(a, i_dag):
     ex = _iso_dato(a.get("ex_dato"))
     if ex and ex >= i_dag:
         tekst = _dato_kort(ex.isoformat(), i_dag.isoformat())
         if ex_forbehold_gjelder(a, i_dag):
-            tekst += ' <span class="forside-liste-merk">foreslått</span>'
+            tekst += ' <span class="tett-merk">foreslått</span>'
         return tekst
     mnd = [m for m in (a.get("utbetalingsmaaneder") or []) if 1 <= m <= 12]
     if len(set(mnd)) == 12:
         return "hver måned"
     if mnd:
-        return ('<span class="forside-liste-merk forside-liste-for">vanligvis</span> '
+        return ('<span class="tett-merk tett-for">vanligvis</span> '
                 + ", ".join(_MND_KORT[m - 1] for m in mnd))
     return "—"
 
@@ -14404,7 +14381,7 @@ KURSLINJE_MAKS_ALDER = 21
 KURSLINJE_B, KURSLINJE_H = 84, 24
 
 
-def forside_kurslinje(kurs_hist, i_dag):
+def kurslinje_svg(kurs_hist, i_dag):
     """SVG med kursen siste år, eller "" når serien er for kort eller gammel.
 
     Koordinatene skrives med punktum (aldri _nf()), ellers blir attributtet
@@ -14441,55 +14418,92 @@ def forside_kurslinje(kurs_hist, i_dag):
             f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="2" fill="currentColor"/></svg>')
 
 
-def _forside_endring_celle(e):
+def tett_endring_celle(e):
     """«+1,23 %» med ekte minus, eller en strek når endringen ikke er kjent."""
     if not e:
-        return '<span class="forside-liste-ukjent">–</span>'
+        return '<span class="tett-ukjent">–</span>'
     pct = round(e["pct"], 2)
     if pct > 0:
-        return f'<span class="forside-opp">+{_pst(pct, 2)}</span>'
+        return f'<span class="tett-opp">+{_pst(pct, 2)}</span>'
     if pct < 0:
-        return f'<span class="forside-ned">−{_pst(abs(pct), 2)}</span>'
-    return f'<span class="forside-flat">{_pst(0, 2)}</span>'
+        return f'<span class="tett-ned">−{_pst(abs(pct), 2)}</span>'
+    return f'<span class="tett-flat">{_pst(0, 2)}</span>'
 
 
-def _forside_rad(a, i_dag, kurs=None, priser=None):
-    """Én rad: Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato.
+def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke=""):
+    """Én rad: Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato (og Sektor).
 
-    `data-*` holder det assets/forside-kurs.js trenger for å bytte kurs, dagens
-    endring og yield når priser.json har en nyere kurs enn datajobben: tickeren,
-    børsdagen kursen gjelder, kursen og årsraten. Punktum i verdiene, de er for
-    skriptet og leses aldri.
+    Brukes av listen på forsiden og oversikten på /aksjer/. `data-*` holder det
+    assets/kurstabell.js trenger for å bytte kurs, dagens endring og yield når
+    priser.json har en nyere kurs enn datajobben: tickeren, børsdagen kursen
+    gjelder, kursen og årsraten. Punktum i verdiene, de er for skriptet og
+    leses aldri. En aksje uten årsrate som kan vises (`_arsrate_til_liste()`)
+    får strek i Årsrate og Yield, og skriptet regner ingen yield for den.
     """
     import html as _html
     t = a["ticker"]
     flere = a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
     rate = _arsrate_til_liste(a)
     pris = a.get("pris") or 0
+    yld = a.get("utbytte_yield") or 0
     kursdag = _kursdag(a.get("hentet") or DATA_SIST_OPPDATERT)
     endring = dagsendring(pris, kursdag, (priser or {}).get(t))
     data = (f' data-t="{t}" data-kd="{kursdag.isoformat() if kursdag else ""}"'
             f' data-p="{pris:.4f}" data-r="{(rate or 0):.4f}"')
-    frek = (f' <span class="forside-liste-merk">{_html.escape(a["frekvens"].lower())}</span>' if flere else "")
+    # `merke` (rangering_merke()) står der frekvensen ellers står, i gult: en
+    # aksje på vei ut eller med utdeling fra salg har ingen løpende rytme.
+    if merke:
+        frek = f' <span class="tett-merk tett-varsel">{_html.escape(merke)}</span>'
+    else:
+        frek = (f' <span class="tett-merk">{_html.escape(a["frekvens"].lower())}</span>' if flere and rate else "")
+    sektor_html = ""
+    if sektor:
+        s = a.get("sektor") or ""
+        sektor_html = (f'<td class="tett-sektor"><a href="/aksjer/sektor/{_sektor_slug(s)}/">{_html.escape(s)}</a></td>'
+                       if s else "<td>—</td>")
     return (f"        <tr{data}>"
-            f'<td><a href="/aksjer/{t}/"><span class="forside-liste-ticker">{t}</span><span class="forside-liste-navn">'
+            f'<td><a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">'
             f"{_html.escape(_kort_selskapsnavn(a.get('navn') or t))}</span></a></td>"
-            f'<td class="tall forside-liste-yield">{_pst(a.get("utbytte_yield") or 0, 2)}</td>'
-            f'<td class="tall forside-liste-idag">{_forside_endring_celle(endring)}</td>'
-            f'<td class="tall forside-liste-kurs">{_nf(pris, 2) if pris > 0 else "–"}</td>'
-            f'<td class="forside-liste-linje">{forside_kurslinje(kurs, i_dag)}</td>'
-            f'<td class="tall">{_belop_tekst(rate)}{frek}</td>'
-            f"<td>{_forside_ex_celle(a, i_dag)}</td></tr>")
+            f'<td class="tall tett-yield">{_pst(yld, 2) if yld > 0 and rate else "–"}</td>'
+            f'<td class="tall tett-idag">{tett_endring_celle(endring)}</td>'
+            f'<td class="tall tett-kurs">{_nf(pris, 2) if pris > 0 else "–"}</td>'
+            f'<td class="tett-linje">{kurslinje_svg(kurs, i_dag)}</td>'
+            f'<td class="tall">{_belop_tekst(rate) if rate else "–"}{frek}</td>'
+            f"<td>{tett_ex_celle(a, i_dag)}</td>{sektor_html}</tr>")
+
+
+def tett_tabell(rader, etikett, sektor=False, klasse=""):
+    """Tabellen rundt `tett_rad()`, i en ramme som ruller sideveis på mobil."""
+    return "\n".join([
+        f'      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast{(" " + klasse) if klasse else ""}" aria-label="{etikett}">',
+        '        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Yield</th>'
+        '<th scope="col" class="tall">I dag</th><th scope="col" class="tall">Kurs</th>'
+        '<th scope="col">1 år</th><th scope="col" class="tall">Årsrate</th><th scope="col">Ex-dato</th>'
+        + ('<th scope="col">Sektor</th>' if sektor else "") + "</tr></thead>",
+        "        <tbody>", *rader, "        </tbody>",
+        "      </table></div>"])
+
+
+def tett_kursdata(aksjer, root_dir):
+    """({ticker: kurs_historikk}, aksjer i priser.json) for `tett_rad()`.
+
+    Kurshistorikken står i data/kurs/{TICKER}.json, ikke i aksjer.json; en rad
+    som fortsatt har den i minnet, bruker den.
+    """
+    kurs_dir = os.path.join(root_dir, "data", "kurs")
+    kurs = {a["ticker"]: a.get("kurs_historikk") or _last_kurshistorikk_fra_disk(a["ticker"], kurs_dir)
+            for a in aksjer if _TICKER_RE.match(a.get("ticker") or "")}
+    priser = {}
+    try:
+        with open(os.path.join(root_dir, "data", "priser.json"), encoding="utf-8") as f:
+            priser = (json.load(f) or {}).get("aksjer") or {}
+    except (OSError, ValueError):
+        pass
+    return kurs, priser
 
 
 def _forside_tabell(rader, etikett):
-    return "\n".join([
-        f'      <div class="tabell-ramme"><table class="forside-tabell tabell-fast" aria-label="{etikett}">',
-        '        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Yield</th>'
-        '<th scope="col" class="tall">I dag</th><th scope="col" class="tall">Kurs</th>'
-        '<th scope="col">1 år</th><th scope="col" class="tall">Årsrate</th><th scope="col">Ex-dato</th></tr></thead>',
-        "        <tbody>", *rader, "        </tbody>",
-        "      </table></div>"])
+    return tett_tabell(rader, etikett)
 
 
 def _forside_gruppe(tittel, aksjer, i_dag, kurs=None, priser=None):
@@ -14498,7 +14512,7 @@ def _forside_gruppe(tittel, aksjer, i_dag, kurs=None, priser=None):
     Innholdet i en <details> står i HTML-en og leses uten JavaScript.
     """
     kurs = kurs or {}
-    rader = [_forside_rad(a, i_dag, kurs.get(a["ticker"]), priser) for a in aksjer]
+    rader = [tett_rad(a, i_dag, kurs.get(a["ticker"]), priser) for a in aksjer]
     deler = ['    <div class="forside-gruppe">',
              f'      <h3 class="forside-gruppe-tittel">{tittel}</h3>',
              _forside_tabell(rader[:FORSIDE_LISTE_SYNLIG], tittel)]
@@ -14536,7 +14550,7 @@ def lag_forside_liste(aksjer, i_dag, hentet=None, kurs=None, priser=None):
         *grupper,
         "    </div>",
         f'    <p class="forside-liste-kilde">{("Tallene er hentet " + _hentet_oslo(hentet) + ". ") if _hentet_oslo(hentet) else ""}'
-        '<span id="liste-kurstid"></span>'
+        '<span data-kurstid></span>'
         'Slik velger og regner vi: <a href="/metode/">Metode og datakilder</a>.</p>',
         '    <p class="forside-liste-videre text-sm"><a href="/aksjer/" class="text-green-700 dark:text-green-400 hover:underline font-medium">Alle aksjene</a>'
         '<a href="/aksjer/hoyest-utbytte/" class="text-green-700 dark:text-green-400 hover:underline font-medium">Høyest utbytte</a>'
@@ -14565,17 +14579,7 @@ def oppdater_forside_liste(aksjer, root_dir: str, i_dag=None):
     if not _LISTE_MONSTER.search(innhold):
         print("  Forsiden mangler <!--LISTE:START-->-markøren; listen er ikke oppdatert.")
         return False
-    kurs_dir = os.path.join(root_dir, "data", "kurs")
-    kurs = {}
-    for a in forside_utvalg(aksjer):
-        t = a["ticker"]
-        kurs[t] = a.get("kurs_historikk") or _last_kurshistorikk_fra_disk(t, kurs_dir)
-    priser = {}
-    try:
-        with open(os.path.join(root_dir, "data", "priser.json"), encoding="utf-8") as f:
-            priser = (json.load(f) or {}).get("aksjer") or {}
-    except (OSError, ValueError):
-        pass
+    kurs, priser = tett_kursdata(forside_utvalg(aksjer), root_dir)
     blokk = lag_forside_liste(aksjer, i_dag, DATA_SIST_OPPDATERT, kurs, priser)
     if not blokk:
         return False

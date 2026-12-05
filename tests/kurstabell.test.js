@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { kursTall, kursPst, nyKurs } = require('../assets/forside-kurs.js');
+const { kursTall, kursPst, nyKurs } = require('../assets/kurstabell.js');
 
 test('kursTall og kursPst skriver desimalkomma, ekte minus og hardt mellomrom', () => {
   assert.strictEqual(kursTall(390.7, 2), '390,70');
