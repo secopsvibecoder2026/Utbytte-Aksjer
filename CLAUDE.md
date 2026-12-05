@@ -6675,3 +6675,10 @@ generated ones included, and the markup `TestSidemeny` guards is unchanged.
   scroll. At 1280 px links under 44 px went from 9 to 2 (the logo and «Åpne
   app»), since the links now fill the bar. On phones «Åpne app» keeps its
   44 px tap area with the border drawn inside it.
+- **The tabs on the stock pages follow (same day).** `.ak-tabnav` marks the
+  current section the way the menu does: full text colour and a green 2 px line
+  (`box-shadow: inset`), no longer green text. The bar's own line is 1 px, as
+  under the menu, and the active tab is not bold, so the tabs keep their width
+  when the marking moves on scroll. The stock pages, the English pages and the
+  report pages share the class. The app modal's tabs (`.modal-tab`) are not
+  changed.

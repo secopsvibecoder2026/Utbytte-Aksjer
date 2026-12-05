@@ -785,7 +785,7 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   z-index: 20;
   display: flex;
   gap: 0;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
   background: #f9fafb;
   margin: 1rem -1rem 1.5rem;
   padding: 0 1rem;
@@ -800,13 +800,14 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   font-weight: 500;
   color: #6b7280;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
   white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, box-shadow 0.15s;
 }
 .ak-tabnav a:hover { color: #111827; }
-.ak-tabnav a.aktiv { color: #2f7352; border-bottom-color: #2f7352; font-weight: 600; }
+/* Samme markering som menyen over (05.12.2026): valgt fane i vanlig
+   tekstfarge med grønn strek under, ikke grønn tekst. Ingen fet skrift,
+   så fanene ikke endrer bredde når markeringen flytter seg ved rulling. */
+.ak-tabnav a.aktiv { color: #111827; box-shadow: inset 0 -2px 0 #2f7352; }
 /* Fem faner med «Rapporter» må få plass på en 360–390 px mobil uten å
    skjule den siste fanen i rulleområdet. */
 @media (max-width: 30rem) {
@@ -816,7 +817,7 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
 .dark .ak-tabnav { background: #030712; border-bottom-color: #1f2937; }
 .dark .ak-tabnav a { color: #9ca3af; }
 .dark .ak-tabnav a:hover { color: #f3f4f6; }
-.dark .ak-tabnav a.aktiv { color: #6fa98a; border-bottom-color: #6fa98a; }
+.dark .ak-tabnav a.aktiv { color: #f3f4f6; box-shadow: inset 0 -2px 0 #6fa98a; }
 section[id] { scroll-margin-top: 100px; }
 
 /* ── KONTOER (Kan handles på) ─────────────────────────────────────────── */
