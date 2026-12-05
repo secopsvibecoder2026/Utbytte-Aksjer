@@ -49,27 +49,15 @@
 
   <style>
     body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-    .avn-tabell { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .avn-boks { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .avn-tabell th, .avn-tabell td {
-      text-align: left; padding: 0.6rem 0.75rem 0.6rem 0;
-      border-bottom: 1px solid #e5e7eb; vertical-align: top;
-    }
-    .dark .avn-tabell th, .dark .avn-tabell td { border-color: #1f2937; }
-    .avn-tabell th {
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
-      color: #6b7280; font-weight: 600;
-    }
-    .dark .avn-tabell th { color: #9ca3af; }
-    .avn-tick {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 600; white-space: nowrap;
-    }
-    .avn-aar { white-space: nowrap; color: #6b7280; font-variant-numeric: tabular-nums; }
+    /* Tabellene er .data-tabell i style.css, samme stil som aksjetabellene (06.12.2026).
+       Siste kolonne er en tekst som brytes og får plassen som er igjen, så tabellen passer
+       i bredden på en telefon uten at teksten må leses sideveis. Radene står øverst i cellen. */
+    .avn-tabell td { vertical-align: top; padding-top: 0.75rem; padding-bottom: 0.75rem; white-space: normal; }
+    .avn-tabell td.avn-aar { white-space: nowrap; }
+    .avn-tabell td:last-child { white-space: normal; min-width: 9rem; line-height: 1.55; }
+    .avn-tick { font-weight: 600; }
+    .avn-aar { color: #6b7280; }
     .dark .avn-aar { color: #9ca3af; }
-    .avn-lever { border-left: 3px solid #2f7352; padding-left: 0.9rem; }
-    .avn-borte  { border-left: 3px solid #d1d5db; padding-left: 0.9rem; }
-    .dark .avn-borte { border-left-color: #374151; }
     .les-ogsa-lenke {
       display: flex;
       align-items: center;
@@ -174,8 +162,8 @@
       du den fortsatt — den heter bare noe annet.
     </p>
 
-    <div class="avn-boks avn-lever mb-8">
-      <table class="avn-tabell">
+    <div class="tabell-ramme tett-ramme mb-8">
+      <table class="avn-tabell data-tabell">
         <thead>
           <tr><th>Gammel</th><th>Ny</th><th>År</th><th>Hva skjedde</th></tr>
         </thead>
@@ -227,8 +215,8 @@
       børs.
     </p>
 
-    <div class="avn-boks avn-borte mb-8">
-      <table class="avn-tabell">
+    <div class="tabell-ramme tett-ramme mb-8">
+      <table class="avn-tabell data-tabell">
         <thead>
           <tr><th>Ticker</th><th>Selskap</th><th>År</th><th>Hva skjedde</th></tr>
         </thead>

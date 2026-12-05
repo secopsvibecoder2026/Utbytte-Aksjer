@@ -6854,3 +6854,24 @@ Tests: `TestRapportUtvikling` (two rewritten, one replaced by
 
 Tests: `TestRapportkalender` (+1, one rewritten for the short names),
 `TestSammeUtseende` (+1).
+
+### The same tables on `/avnoteringer/`, `/bevegelser/` and `/uke/` (2026-12-06)
+
+The last hand-written pages with their own table or list styles.
+
+- **`/avnoteringer/`**: both tables are `.data-tabell` in a `tett-ramme`. The
+  page's own `avn-tabell` header and border rules, the monospace tickers and
+  the coloured left edges (`avn-lever`, `avn-borte`) are gone. The text column
+  wraps and takes the remaining width, with no fixed column, so the tables fit
+  at 390 px and the explanation never has to be read sideways. At 320 px they
+  scroll a little.
+- **`/bevegelser/`** and **`/uke/`**: the rows the scripts build are `<tr>` in
+  a `tett-tabell tabell-fast tett-stablet`, not `<a>` rows in a `<div>`. The
+  stock cell links to `/aksjer/{TICKER}/` (the movements page linked to the
+  app). Columns: Aksje, I dag, Kurs, Yield on `/bevegelser/`; Aksje, Dato,
+  Yield on `/uke/`. The yield pills, the green monospace tickers and the
+  `uke-rad`/`uke-badge` rules are gone.
+- **`.tett-auto`** in style.css gives a dense table automatic column widths from
+  64rem. `/bevegelser/` uses it: a fixed 5.25rem «I dag» cut «−27,31 %».
+
+Tests: `TestTabellerHaandskrevneSider` (2).

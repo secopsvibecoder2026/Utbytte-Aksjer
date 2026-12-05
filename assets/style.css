@@ -1017,6 +1017,8 @@ section[id] { scroll-margin-top: 100px; }
 .kal-tabell td.kal-handling { padding: 0; }
 @media (min-width: 64rem) {
   .kal-tabell.tett-tabell { table-layout: auto; }
+  /* Tabeller med få kolonner og store tall (/bevegelser/) trenger ikke de faste breddene. */
+  .tett-tabell.tett-auto { table-layout: auto; }
 }
 .kalender-lenke { margin-top: 0.75rem; }
 
