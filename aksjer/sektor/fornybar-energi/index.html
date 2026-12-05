@@ -71,38 +71,22 @@
     .sektor-analyse { margin: 0 0 2rem; }
     .sektor-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
     .sektor-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
-    /* Tabellen er bredere enn en mobilskjerm (473 px mot 390 px), så den må
-       scrolle i sin egen ramme. Uten wrapperen dyttet den hele siden ut i
-       horisontal scroll på alle 16 sektorsidene. Ingen overflow på selve
-       tabellen: da blir den, ikke rammen, forelderen den faste tickerkolonnen
-       (.tabell-fast i style.css) fester seg mot. */
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; }
-    table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-    td { padding: 0.65rem 1rem; border-top: 1px solid; white-space: nowrap; }
-    .yield { font-weight: 600; color: #111827; }
+    /* Tabellen er den tette tabellen (tett_tabell(), .tett-* i style.css).
+       Rammen ruller sideveis på mobil, og aksjen står fast til venstre. */
+    .tett-kilde { margin-bottom: 1.5rem; }
     .cta { margin-top: 1.5rem; text-align: center; }
     .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #275f45; }
     .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
 
     body { background: #f9fafb; color: #111827; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .sub { color: #6b7280; }
     .updated { color: #6b7280; }
 
     .dark body { background: #030712; color: #f3f4f6; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .sub { color: #9ca3af; }
     .dark .updated { color: #9ca3af; }
     .dark a { color: #6fa98a; }
-    .dark .yield { color: #f3f4f6; }
     .dark .cta a { background: #2f7352; color: #fff !important; }
   </style>
 </head>
@@ -172,33 +156,15 @@
   <p class="sub">3 norske fornybar energi-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>
   <dl class="tallruter tallruter-n3" aria-label="Sektoren i tall"><div class="tallrute"><dt>Aksjer</dt><dd>3</dd></div><div class="tallrute"><dt>Snitt yield</dt><dd>2,0 %</dd></div><div class="tallrute"><dt>Høyeste yield</dt><dd>2,5 %</dd></div></dl>
   <p class="sektor-hopp"><a href="#sektoranalyse">Les om hva som driver utbyttet i Fornybar energi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></p>
-  <div class="tabell-ramme">
-  <table class="tabell-fast">
-    <thead><tr><th>Ticker</th><th>Navn</th><th>Kurs</th><th>Yield</th><th>Ex-dato</th></tr></thead>
-    <tbody>
-        <tr>
-          <td><a href="/aksjer/BONHR/">BONHR</a></td>
-          <td>Bonheur ASA</td>
-          <td>289,00 NOK</td>
-          <td class="yield">2,53 %</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td><a href="/aksjer/AFK/">AFK</a></td>
-          <td>Arendals Fossekompani ASA (B-aksje)</td>
-          <td>191,50 NOK</td>
-          <td class="yield">1,57 %</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td><a href="/aksjer/SCATC/">SCATC</a></td>
-          <td>Scatec ASA</td>
-          <td>90,05 NOK</td>
-          <td class="yield">0,00 %</td>
-          <td>—</td>
-        </tr></tbody>
-  </table>
-  </div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Fornybar energi-aksjer">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Yield</th><th scope="col" class="tall">I dag</th><th scope="col" class="tall">Kurs</th><th scope="col">1 år</th><th scope="col" class="tall">Årsrate</th><th scope="col">Ex-dato</th></tr></thead>
+        <tbody>
+        <tr data-t="BONHR" data-kd="2026-12-04" data-p="289.0000" data-r="7.3000"><td><a href="/aksjer/BONHR/"><span class="tett-ticker">BONHR</span><span class="tett-navn">Bonheur</span></a></td><td class="tall tett-yield">2,53 %</td><td class="tall tett-idag"><span class="tett-ned">−0,34 %</span></td><td class="tall tett-kurs">289,00</td><td class="tett-linje"><svg class="kurslinje kurslinje-opp" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Kursen siste år: opp 29,0 %"><polyline points="2.0,20.3 3.5,19.4 5.1,17.4 6.6,13.7 8.2,12.9 9.7,13.7 11.2,12.1 12.8,12.2 14.3,13.1 15.8,10.9 17.4,10.4 18.9,7.3 20.5,13.2 22.0,16.2 23.5,17.7 25.1,19.4 26.6,19.0 28.2,15.6 29.7,14.3 31.2,11.9 32.8,13.5 34.3,9.5 35.8,9.9 37.4,11.4 38.9,11.9 40.5,13.1 42.0,13.8 43.5,20.4 45.1,19.0 46.6,18.8 48.2,19.8 49.7,21.0 51.2,19.2 52.8,19.6 54.3,20.1 55.8,16.8 57.4,16.7 58.9,15.3 60.5,12.6 62.0,12.4 63.5,11.4 65.1,11.4 66.6,11.5 68.2,10.9 69.7,10.6 71.2,12.9 72.8,15.3 74.3,10.2 75.8,10.9 77.4,3.0 78.9,5.3 80.5,5.3 82.0,4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="4.2" r="2" fill="currentColor"/></svg></td><td class="tall">7,30 kr</td><td><span class="tett-merk tett-for">vanligvis</span> mai</td></tr>
+        <tr data-t="AFK" data-kd="2026-12-04" data-p="191.5000" data-r="3.0000"><td><a href="/aksjer/AFK/"><span class="tett-ticker">AFK</span><span class="tett-navn">Arendals Fossekompani B</span></a></td><td class="tall tett-yield">1,57 %</td><td class="tall tett-idag"><span class="tett-opp">+2,13 %</span></td><td class="tall tett-kurs">191,50</td><td class="tett-linje"><svg class="kurslinje kurslinje-opp" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Kursen siste år: opp 41,9 %"><polyline points="2.0,20.5 3.5,21.0 5.1,20.5 6.6,20.5 8.2,20.6 9.7,19.9 11.2,15.7 12.8,15.6 14.3,15.2 15.8,16.8 17.4,11.5 18.9,9.9 20.5,10.5 22.0,11.7 23.5,11.6 25.1,14.4 26.6,14.4 28.2,13.5 29.7,10.8 31.2,3.0 32.8,6.7 34.3,6.3 35.8,5.6 37.4,9.0 38.9,8.6 40.5,10.0 42.0,9.8 43.5,9.8 45.1,9.5 46.6,9.1 48.2,9.9 49.7,9.9 51.2,9.6 52.8,7.5 54.3,7.5 55.8,7.2 57.4,5.4 58.9,6.2 60.5,8.0 62.0,7.5 63.5,7.2 65.1,6.3 66.6,6.8 68.2,6.6 69.7,9.2 71.2,6.8 72.8,8.2 74.3,7.2 75.8,6.6 77.4,5.1 78.9,5.8 80.5,7.4 82.0,5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="5.5" r="2" fill="currentColor"/></svg></td><td class="tall">3,00 kr</td><td><span class="tett-merk tett-for">vanligvis</span> mai</td></tr>
+        <tr data-t="SCATC" data-kd="2026-12-04" data-p="90.0500" data-r="0.0000"><td><a href="/aksjer/SCATC/"><span class="tett-ticker">SCATC</span><span class="tett-navn">Scatec</span></a></td><td class="tall tett-yield">–</td><td class="tall tett-idag"><span class="tett-opp">+0,06 %</span></td><td class="tall tett-kurs">90,05</td><td class="tett-linje"><svg class="kurslinje kurslinje-ned" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Kursen siste år: ned 11,7 %"><polyline points="2.0,13.3 3.5,13.3 5.1,12.5 6.6,12.3 8.2,11.5 9.7,11.2 11.2,9.0 12.8,7.7 14.3,9.3 15.8,9.6 17.4,9.4 18.9,8.2 20.5,7.0 22.0,8.9 23.5,8.0 25.1,9.1 26.6,6.8 28.2,3.8 29.7,3.0 31.2,8.2 32.8,7.6 34.3,7.7 35.8,13.3 37.4,12.7 38.9,12.1 40.5,12.9 42.0,12.8 43.5,14.3 45.1,14.7 46.6,16.0 48.2,14.2 49.7,15.5 51.2,15.0 52.8,15.2 54.3,16.5 55.8,16.1 57.4,14.2 58.9,15.0 60.5,14.3 62.0,13.4 63.5,14.2 65.1,13.9 66.6,14.5 68.2,13.0 69.7,12.7 71.2,13.3 72.8,21.0 74.3,18.7 75.8,18.0 77.4,17.8 78.9,19.4 80.5,18.9 82.0,17.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="17.0" r="2" fill="currentColor"/></svg></td><td class="tall">–</td><td><span class="tett-merk tett-for">vanligvis</span> apr</td></tr>
+        </tbody>
+      </table></div>
+  <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
 
   <div class="sektor-analyse les" id="sektoranalyse">
   <h2>Fornybar energi som utbyttesektor</h2>
@@ -308,5 +274,6 @@ risikoen; de med alt i ett marked har ikke.</p>
     });
   })();
 </script>
+<script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>
