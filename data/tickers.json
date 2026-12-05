@@ -2268,5 +2268,15 @@
     "ask_egnet": false,
     "inkorporeringsland": "Bermuda",
     "frekvens": "Kvartalsvis"
+  },
+  {
+    "ticker": "CAMBI",
+    "ticker_yf": "CAMBI.OL",
+    "navn": "Cambi ASA",
+    "sektor": "Industri",
+    "bors": "Euronext Growth Oslo",
+    "beskrivelse": "Cambi ASA leverer teknologi for rensing av avløpsvann og behandling av organisk avfall.",
+    "ask_egnet": true,
+    "inkorporeringsland": "Norge"
   }
 ]
