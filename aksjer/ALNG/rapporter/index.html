@@ -69,21 +69,8 @@
     .rapport-kilde a { display:inline-flex; align-items:center; min-height:44px; }
     .tallruter-kilde { font-size:0.8rem; color:#6b7280; margin:0.6rem 0 1.25rem; }
     .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0.75rem 0 0.25rem; }
-    table.rapport-tall { width:100%; border-collapse:collapse; font-size:0.88rem; }
-    .rapport-tall th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-tall td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align:left; white-space:normal; }
+    /* Tabellene er .data-tabell i style.css, samme stil som aksjetabellene (06.12.2026). */
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-    @media (max-width: 30rem) {
-      table.rapport-tall, .rapport-tall tbody { display:block; }
-      .rapport-tall thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-      .rapport-tall tr { display:grid; grid-template-columns:1fr 1fr; column-gap:0.75rem; padding:0.5rem 0; border-bottom:1px solid #f3f4f6; }
-      .rapport-tall td { display:block; border:0; padding:0; text-align:left !important; white-space:normal; }
-      .rapport-tall td:first-child { grid-column:1 / -1; font-weight:600; font-size:0.85rem; margin-bottom:0.15rem; }
-      .rapport-tall td[data-p]::before { content:attr(data-p); display:block; font-size:0.68rem; color:#6b7280; text-transform:uppercase; letter-spacing:0.03em; }
-      .dark .rapport-tall tr { border-color:#1f2937; }
-      .dark .rapport-tall td[data-p]::before { color:#9ca3af; }
-    }
     .om-oppsummeringene { border-left:3px solid #d1d5db; background:#f3f4f6; border-radius:0.4rem; padding:0.8rem 1rem; font-size:0.85rem; color:#4b5563; margin:1.5rem 0; }
     .om-oppsummeringene p { margin:0 0 0.4rem; }
     .cta { margin-top:1.5rem; border-radius:0.75rem; padding:1.1rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
@@ -100,8 +87,6 @@
     .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
     .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
     .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
-    .dark .rapport-tall th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-tall td { border-color:#1f2937; }
     .dark .om-oppsummeringene { background:#111827; border-color:#374151; color:#9ca3af; }
     .dark .cta { background:#0f251b; border-color:#214d39; }
     .dark a { color:#6fa98a; }
@@ -189,7 +174,7 @@
 <p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/686786" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>
 <h3>Resultatet</h3>
 <p>ALNG gikk med et underskudd på 5,9 millioner dollar i tredje kvartal, mot et underskudd på 0,3 millioner i samme kvartal i fjor. Fraktinntektene var 10,1 millioner dollar mot 12,4 millioner, og EBITDA, driftsresultat før avskrivninger, var 0,1 millioner mot 6,4. Selskapet sier at spotratene for LNG-skip falt til nivåer godt under driftskostnadene mot slutten av kvartalet. Inntekten per dag etter reisekostnader (TCE) var 38 400 dollar mot 32 600 i andre kvartal, og utnyttelsen av skipene var 73 %.</p>
-<div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Fraktinntekter</td><td data-p="3. kv. 2026">10,1 mill. USD</td><td data-p="3. kv. 2025">12,4 mill. USD</td></tr><tr><td>EBITDA</td><td data-p="3. kv. 2026">0,1 mill. USD</td><td data-p="3. kv. 2025">6,4 mill. USD</td></tr><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">-5,9 mill. USD</td><td data-p="3. kv. 2025">-0,3 mill. USD</td></tr><tr><td>Kontanter</td><td data-p="3. kv. 2026">29,8 mill. USD</td><td data-p="3. kv. 2025">19,5 mill. USD</td></tr></tbody></table></div>
+<div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Fraktinntekter</td><td data-p="3. kv. 2026">10,1 mill. USD</td><td data-p="3. kv. 2025">12,4 mill. USD</td></tr><tr><td>EBITDA</td><td data-p="3. kv. 2026">0,1 mill. USD</td><td data-p="3. kv. 2025">6,4 mill. USD</td></tr><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">-5,9 mill. USD</td><td data-p="3. kv. 2025">-0,3 mill. USD</td></tr><tr><td>Kontanter</td><td data-p="3. kv. 2026">29,8 mill. USD</td><td data-p="3. kv. 2025">19,5 mill. USD</td></tr></tbody></table></div>
 <h3>Utbyttet</h3>
 <p>Rapporten for tredje kvartal og børsmeldingen sier ikke noe om utbytte, og det følger ingen utbyttemelding med. Selskapet gikk med underskudd i kvartalet, og kontantbeholdningen var 29,8 millioner dollar ved kvartalets slutt.</p>
 <h3>Ellers i rapporten</h3>

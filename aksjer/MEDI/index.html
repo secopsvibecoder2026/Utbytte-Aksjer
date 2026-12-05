@@ -164,9 +164,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -204,22 +204,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -228,15 +213,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -317,10 +296,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -360,10 +335,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -576,11 +547,11 @@
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><table class="betalt-tabell"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>10,50 kr</td><td>2,96 %</td></tr><tr><td>2025</td><td>6,00 kr</td><td>1,69 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>5,25 kr</td><td>1,48 %</td></tr><tr><td>Snitt <span class="nowrap">2023–25</span></td><td>5,00 kr</td><td>1,41 %</td></tr><tr><td>Snitt <span class="nowrap">2022–25</span></td><td>4,69 kr</td><td>1,32 %</td></tr><tr><td>Snitt <span class="nowrap">2021–25</span></td><td>4,35 kr</td><td>1,23 %</td></tr></tbody></table><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>10,50 kr</td><td>2,96 %</td></tr><tr><td>2025</td><td>6,00 kr</td><td>1,69 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>5,25 kr</td><td>1,48 %</td></tr><tr><td>Snitt <span class="nowrap">2023–25</span></td><td>5,00 kr</td><td>1,41 %</td></tr><tr><td>Snitt <span class="nowrap">2022–25</span></td><td>4,69 kr</td><td>1,32 %</td></tr><tr><td>Snitt <span class="nowrap">2021–25</span></td><td>4,35 kr</td><td>1,23 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Når en hjertekirurg har sydd inn en bypass, er det viktig å vite at blodet faktisk strømmer gjennom den nye åren før brystet lukkes. Medistim, grunnlagt i 1984, lager MiraQ-systemene som måler nettopp det, med en målemetode kalt TTFM, og som i tillegg kan ta ultralydbilder av karene under operasjonen. Utstyret brukes også i karkirurgi og ved transplantasjoner. I Japan, Sentral-Europa og Norden er slik kontroll blitt rutine. I USA er andelen langt lavere, og amerikanske faglige retningslinjer anbefaler ennå ikke metoden. Medistim finansierer derfor en stor, randomisert studie ledet fra Weill Cornell Medicine i New York, som skal gi bedre bevis.</p><p>Pengene kommer i to former. Selve systemene selges eller leies ut, men det meste av salget av egne produkter er gjentakende: prober, smartkort og leieavtaler. Det gir jevnere inntekter enn utstyrssalget alene. Produksjonen skjer i Horten, mens bildeprobene lages av andre. Medistim har egne salgsselskaper i flere land, og i mars 2026 overtok selskapet salget i Japan selv etter over tretti år med en lokal distributør. I Skandinavia selger Medistim også utstyr fra andre produsenter. Det salget svinger med enkeltleveranser, som da nye Drammen sykehus ble utstyrt i 2025. Styreleder Øyvin Brøymer har en stor aksjepost gjennom Intertrade Shipping og Fløtemarken.</p><p>Selskapet har ingen rentebærende banklån, og det meste av overskuddet har gått tilbake til aksjonærene. Politikken er et årlig utbytte, avhengig av hva økonomien tåler og hvor mye som trengs til vekst. Høsten 2026 ba styret en ekstraordinær generalforsamling om fullmakt til å dele ut utbytte hvert kvartal. Størrelsen avgjøres av overskuddet, av kapitalen som bindes i lager av kritiske komponenter, og av kronekursen, fordi salget skjer i mange valutaer.</p></div>
 
-  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 23. okt 2026</p><p>Medistim fikk et resultat etter skatt på 47,8 millioner kroner i tredje kvartal, mot 34,7 millioner i samme kvartal i fjor. Salget økte 25,9 % til 210,0 millioner kroner, og selskapet kaller det rekord. Selskapet peker på vekst i alle regioner, og særlig i Amerika, der salget målt i faste valutakurser økte 51,7 %. Driftsresultatet (EBIT) ble 63,1 millioner kroner, mot 40,6 millioner. Selskapet har ingen rentebærende banklån.</p><div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Salgsinntekter</td><td data-p="3. kv. 2026">210,0 mill. kr</td><td data-p="3. kv. 2025">166,8 mill. kr</td></tr><tr><td>Driftsresultat (EBIT)</td><td data-p="3. kv. 2026">63,1 mill. kr</td><td data-p="3. kv. 2025">40,6 mill. kr</td></tr><tr><td>EBIT-margin</td><td data-p="3. kv. 2026">30,1 %</td><td data-p="3. kv. 2025">24,3 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/MEDI/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
+  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 23. okt 2026</p><p>Medistim fikk et resultat etter skatt på 47,8 millioner kroner i tredje kvartal, mot 34,7 millioner i samme kvartal i fjor. Salget økte 25,9 % til 210,0 millioner kroner, og selskapet kaller det rekord. Selskapet peker på vekst i alle regioner, og særlig i Amerika, der salget målt i faste valutakurser økte 51,7 %. Driftsresultatet (EBIT) ble 63,1 millioner kroner, mot 40,6 millioner. Selskapet har ingen rentebærende banklån.</p><div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Salgsinntekter</td><td data-p="3. kv. 2026">210,0 mill. kr</td><td data-p="3. kv. 2025">166,8 mill. kr</td></tr><tr><td>Driftsresultat (EBIT)</td><td data-p="3. kv. 2026">63,1 mill. kr</td><td data-p="3. kv. 2025">40,6 mill. kr</td></tr><tr><td>EBIT-margin</td><td data-p="3. kv. 2026">30,1 %</td><td data-p="3. kv. 2025">24,3 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/MEDI/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
 
   <div class="investor-profil-seksjon"><div class="investor-badges-rad"><span class="investor-badge investor-risiko-moderat">Moderat risiko</span><span class="investor-badge investor-mal">Utbyttevekst</span><span class="investor-badge investor-mal">Kvartalsvis</span></div><div class="investor-forklaring risiko-moderat"><div class="investor-forklaring-tittel"><span class="investor-badge investor-risiko-moderat">Moderat risiko</span></div><ul class="investor-forklaring-liste"><li>Sektor (Helsevern) har en viss konjunktureksponering</li><li>Lang utbyttehistorikk (22 år på rad)</li><li>Høy payout ratio (82 %) — begrenset reinvesteringsevne</li></ul></div><div class="investor-mal-seksjon"><p class="investor-mal-header">Passer for</p><div class="investor-mal-rad"><span class="investor-badge investor-mal">Utbyttevekst</span><span class="investor-mal-tekst">Passer investorer med lang horisont som vil at utbyttet skal vokse raskere enn inflasjonen. Holder veksten på +18,9 % per år seg, dobles utbyttet på ca. 4 år.</span></div><div class="investor-mal-rad"><span class="investor-badge investor-mal">Kvartalsvis</span><span class="investor-mal-tekst">Passer investorer som trenger jevn kontantstrøm — utbyttet kommer fire ganger i året.</span></div></div></div>
 
@@ -596,7 +567,7 @@
   <h2>Historiske utbytter</h2><svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;display:block;margin-bottom:0.5rem;" aria-label="Historiske utbytter per aksje i NOK"><line x1="52" y1="148.0" x2="408" y2="148.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="152.0" text-anchor="end" font-size="10" fill="#9ca3af">0</text><line x1="52" y1="104.0" x2="408" y2="104.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="108.0" text-anchor="end" font-size="10" fill="#9ca3af">5</text><line x1="52" y1="60.0" x2="408" y2="60.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="64.0" text-anchor="end" font-size="10" fill="#9ca3af">10</text><line x1="52" y1="16.0" x2="408" y2="16.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="20.0" text-anchor="end" font-size="10" fill="#9ca3af">15</text><rect class="hbar" x="69.6" y="115.0" width="36" height="33.0" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="140.8" y="108.4" width="36" height="39.6" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="212.0" y="108.4" width="36" height="39.6" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="283.2" y="95.2" width="36" height="52.8" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="354.4" y="55.6" width="36" height="92.4" rx="3" fill="#2f7352" opacity="0.85"/><text x="87.6" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2022</text><text x="158.8" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2023</text><text x="230.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2024</text><text x="301.2" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2025</text><text x="372.4" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2026</text><rect class="htip-bg" x="35.6" y="87.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="87.6" y="102.0" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">3,75 NOK · 1,1 % yield</text><rect class="htrig" x="52.0" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="0"/><rect class="htip-bg" x="106.8" y="80.4" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="158.8" y="95.4" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">4,50 NOK · 1,3 % yield</text><rect class="htrig" x="123.2" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="1"/><rect class="htip-bg" x="178.0" y="80.4" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="230.0" y="95.4" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">4,50 NOK · 1,3 % yield</text><rect class="htrig" x="194.4" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="2"/><rect class="htip-bg" x="249.2" y="67.2" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="301.2" y="82.2" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">6,00 NOK · 1,7 % yield</text><rect class="htrig" x="265.6" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="3"/><rect class="htip-bg" x="302.0" y="27.6" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="372.4" y="42.6" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">10,50 NOK · 3,0 % yield</text><rect class="htrig" x="336.8" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="4"/><text x="16" y="82.0" text-anchor="middle" font-size="10" fill="#9ca3af" transform="rotate(-90,16,82.0)">NOK per aksje</text></svg><script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}
 function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0');tx.setAttribute('opacity','0');}
-</script><table><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
+</script><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>10,50 NOK</td>
@@ -621,7 +592,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
           <td>2022</td>
           <td>3,75 NOK</td>
           <td>1,06 %</td>
-        </tr></tbody></table>
+        </tr></tbody></table></div>
 
   <div class="rekke-seksjon"><h2>Utbytterekken til MEDI</h2><p>Medistim ASA har betalt utbytte 22 år på rad. Rekken strekker seg minst tilbake til 2005, og har dermed overlevd finanskrisen i 2008, oljeprisfallet i 2014, pandemien i 2020 og renteoppgangen fra 2022. I de årene vi har tall for har utbyttet aldri gått ned fra ett år til det neste.</p><p>En lang rekke er ingen garanti, men den sier noe en enkelt yield ikke gjør: at utbyttet har vært prioritert også i år da det kostet noe å opprettholde det.</p></div>
 
@@ -643,7 +614,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
   <!-- ── NØKKELTALL ── -->
   <section id="nokkeltall">
 
-  <h2>Nøkkeltall</h2><table><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Helsevern</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>10,00 NOK</td></tr><tr><td>Direkteavkastning</td><td>2,82 %</td></tr><tr><td>5-årssnitt yield</td><td>1,23 %</td></tr><tr><td>År med utbytte</td><td>22</td></tr><tr><td>P/E</td><td>36,4</td></tr><tr><td>Payout ratio</td><td>82 %</td></tr><tr><td>Utbyttevekst 5 år</td><td>+18,9 % p.a.</td></tr><tr><td>Markedsverdi</td><td>6,5 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>186,50 – 358,00 NOK</td></tr></tbody></table>
+  <h2>Nøkkeltall</h2><div class="tett-ramme"><table class="data-tabell"><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Helsevern</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>10,00 NOK</td></tr><tr><td>Direkteavkastning</td><td>2,82 %</td></tr><tr><td>5-årssnitt yield</td><td>1,23 %</td></tr><tr><td>År med utbytte</td><td>22</td></tr><tr><td>P/E</td><td>36,4</td></tr><tr><td>Payout ratio</td><td>82 %</td></tr><tr><td>Utbyttevekst 5 år</td><td>+18,9 % p.a.</td></tr><tr><td>Markedsverdi</td><td>6,5 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>186,50 – 358,00 NOK</td></tr></tbody></table></div>
 
   </section>
 

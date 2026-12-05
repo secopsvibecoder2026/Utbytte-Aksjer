@@ -164,9 +164,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -204,22 +204,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -228,15 +213,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -317,10 +296,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -360,10 +335,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -576,11 +547,11 @@
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><table class="betalt-tabell"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>3,50 kr</td><td>1,90 %</td></tr></tbody></table><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div><div class="delaar-seksjon delaar-noytral"><h2>Utbetalingen er tilbakebetaling av kapital</h2><p>Ifølge selskapets siste utbyttemelding til Oslo Børs (30. nov 2026) betaler selskapet ut <strong>tilbakebetaling av innbetalt kapital</strong>, ikke utbytte i skattemessig forstand.</p><p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke skattepliktig når den utbetales. Den trekkes i stedet fra inngangsverdien din, slik at gevinsten blir tilsvarende større — og skatten kommer når du selger. Det gjelder også når tilbakebetalingen overstiger det du betalte for aksjen: inngangsverdien blir da negativ, og alt kommer med i gevinsten ved salg.</p><p>Klassifiseringen gjelder hver utbetaling for seg, og et selskap kan veksle mellom utbytte og tilbakebetaling. Den står i hver utbyttemelding.</p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>3,50 kr</td><td>1,90 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div><div class="delaar-seksjon delaar-noytral"><h2>Utbetalingen er tilbakebetaling av kapital</h2><p>Ifølge selskapets siste utbyttemelding til Oslo Børs (30. nov 2026) betaler selskapet ut <strong>tilbakebetaling av innbetalt kapital</strong>, ikke utbytte i skattemessig forstand.</p><p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke skattepliktig når den utbetales. Den trekkes i stedet fra inngangsverdien din, slik at gevinsten blir tilsvarende større — og skatten kommer når du selger. Det gjelder også når tilbakebetalingen overstiger det du betalte for aksjen: inngangsverdien blir da negativ, og alt kommer med i gevinsten ved salg.</p><p>Klassifiseringen gjelder hver utbetaling for seg, og et selskap kan veksle mellom utbytte og tilbakebetaling. Den står i hver utbyttemelding.</p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Capital Tankers er et nytt rederi bygget opp av den greske skipsgruppen Capital Maritime & Trading (CMTC), som har solgt det både skip og nybyggkontrakter. CMTC står også bak det Nasdaq-noterte Capital Clean Energy Carriers. Selskapet er registrert på Marshalløyene og drives fra Hellas. Aksjen kom på Euronext Growth Oslo 17. mars 2026 etter en rettet emisjon, og CMTC, som eide alle aksjene før det, er fortsatt største eier. Aksjen flyttet til hovedlisten på Euronext Oslo Børs 25. november 2026 og handles der under samme ticker.</p><p>Flåten består av VLCC-er, Suezmax- og Aframax/LR2-tankskip for råolje og produkter, og en stor del av den er fortsatt under bygging med levering fram til 2028. De fleste skipene kan gå på LNG eller er forberedt for det, og mange har scrubber. CMTC har gitt selskapet opsjoner på flere nybygg til kontraktspris ut 2026 og forkjøpsrett i ti år etter noteringen på skip og befraktningsavtaler i de samme størrelsene. Skipene går for det meste i spotmarkedet og på korte kontrakter, så inntektene følger tankratene tett.</p><p>Utbyttet kommer hvert kvartal og fastsettes i kroner. Politikken er å dele ut tre til fire tideler av den frie kontantstrømmen til egenkapitalen så lenge nybyggene skal betales, og sju til åtte tideler når hele flåten er levert. Fram til da går mye av kontantstrømmen til verftene og til avdrag på nye lån. Utbyttet for andre kvartal 2026 ble gitt som tilbakebetaling av innbetalt kapital. For en norsk personlig aksjonær regnes slik tilbakebetaling normalt ikke som utbytte når den kommer, men trekkes fra inngangsverdien på aksjene.</p></div>
 
-  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 30. nov 2026</p><p>Capital Tankers hadde et resultat på 110,7 millioner dollar i tredje kvartal, med inntekter på 188,8 millioner dollar. Justert EBITDA, resultat før renter, skatt og avskrivninger, var 122,2 millioner dollar. TCE per dag, fraktinntekt etter reisekostnader per skip og dag, var 104 463 dollar. Selskapet ble stiftet i januar 2026, så rapporten har ingen tall for samme kvartal i fjor. Flåten økte med tre nybygg i kvartalet til 16 tankskip. Selskapet sier at 72 % av flåtens dager i fjerde kvartal så langt er booket til 294 371 dollar per dag.</p><div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th></tr></thead><tbody><tr><td>Inntekter</td><td data-p="3. kv. 2026">188,8 mill. USD</td></tr><tr><td>Periodens resultat</td><td data-p="3. kv. 2026">110,7 mill. USD</td></tr><tr><td>Justert EBITDA</td><td data-p="3. kv. 2026">122,2 mill. USD</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/CAPT/rapporter/#2026-q3">Hele oppsummeringen og én tidligere rapport</a></p></div>
+  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 30. nov 2026</p><p>Capital Tankers hadde et resultat på 110,7 millioner dollar i tredje kvartal, med inntekter på 188,8 millioner dollar. Justert EBITDA, resultat før renter, skatt og avskrivninger, var 122,2 millioner dollar. TCE per dag, fraktinntekt etter reisekostnader per skip og dag, var 104 463 dollar. Selskapet ble stiftet i januar 2026, så rapporten har ingen tall for samme kvartal i fjor. Flåten økte med tre nybygg i kvartalet til 16 tankskip. Selskapet sier at 72 % av flåtens dager i fjerde kvartal så langt er booket til 294 371 dollar per dag.</p><div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th></tr></thead><tbody><tr><td>Inntekter</td><td data-p="3. kv. 2026">188,8 mill. USD</td></tr><tr><td>Periodens resultat</td><td data-p="3. kv. 2026">110,7 mill. USD</td></tr><tr><td>Justert EBITDA</td><td data-p="3. kv. 2026">122,2 mill. USD</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/CAPT/rapporter/#2026-q3">Hele oppsummeringen og én tidligere rapport</a></p></div>
 
   <div class="investor-profil-seksjon"><div class="investor-badges-rad"><span class="investor-badge investor-risiko-hoy">Høy risiko</span><span class="investor-badge investor-mal">Kvartalsvis</span></div><div class="investor-forklaring risiko-hoy"><div class="investor-forklaring-tittel"><span class="investor-badge investor-risiko-hoy">Høy risiko</span></div><ul class="investor-forklaring-liste"><li>Syklisk sektor (Shipping) — utbytte svinger med konjunkturer</li><li>Kort utbyttehistorikk (1 år) — begrenset dokumentasjon</li></ul></div><div class="investor-mal-seksjon"><p class="investor-mal-header">Passer for</p><div class="investor-mal-rad"><span class="investor-badge investor-mal">Kvartalsvis</span><span class="investor-mal-tekst">Passer investorer som trenger jevn kontantstrøm — utbyttet kommer fire ganger i året.</span></div></div></div>
 
@@ -593,12 +564,12 @@
 
   <div class="analyse"><h2>Utbyttedatoer</h2><p>Neste ex-dato er 9. des 2026 — kjøp innen 8. des for å motta utbyttet på 3,50 NOK. Utbetalingsdato er satt til 17. des 2026. Yielden på 1,9 % er 7,8 prosentpoeng under snittet for Shipping-sektoren (9,7 %).</p></div><p class="kalender-lenke">Alle ex-datoene på Oslo Børs står samlet i <a href="/utbyttekalender/">utbyttekalender 2026 og 2027</a>.</p>
 
-  <h2>Historiske utbytter</h2><table><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
+  <h2>Historiske utbytter</h2><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>3,50 NOK</td>
           <td>1,90 %</td>
-        </tr></tbody></table>
+        </tr></tbody></table></div>
 
   
 
@@ -620,7 +591,7 @@
   <!-- ── NØKKELTALL ── -->
   <section id="nokkeltall">
 
-  <h2>Nøkkeltall</h2><table><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Shipping</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>3,50 NOK</td></tr><tr><td>Direkteavkastning</td><td>1,90 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>1</td></tr><tr><td>P/E</td><td>33,6</td></tr><tr><td>Markedsverdi</td><td>24,6 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>113,00 – 215,95 NOK</td></tr></tbody></table>
+  <h2>Nøkkeltall</h2><div class="tett-ramme"><table class="data-tabell"><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Shipping</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>3,50 NOK</td></tr><tr><td>Direkteavkastning</td><td>1,90 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>1</td></tr><tr><td>P/E</td><td>33,6</td></tr><tr><td>Markedsverdi</td><td>24,6 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>113,00 – 215,95 NOK</td></tr></tbody></table></div>
 
   </section>
 

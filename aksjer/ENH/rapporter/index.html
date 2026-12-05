@@ -69,21 +69,8 @@
     .rapport-kilde a { display:inline-flex; align-items:center; min-height:44px; }
     .tallruter-kilde { font-size:0.8rem; color:#6b7280; margin:0.6rem 0 1.25rem; }
     .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0.75rem 0 0.25rem; }
-    table.rapport-tall { width:100%; border-collapse:collapse; font-size:0.88rem; }
-    .rapport-tall th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-tall td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align:left; white-space:normal; }
+    /* Tabellene er .data-tabell i style.css, samme stil som aksjetabellene (06.12.2026). */
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-    @media (max-width: 30rem) {
-      table.rapport-tall, .rapport-tall tbody { display:block; }
-      .rapport-tall thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-      .rapport-tall tr { display:grid; grid-template-columns:1fr 1fr; column-gap:0.75rem; padding:0.5rem 0; border-bottom:1px solid #f3f4f6; }
-      .rapport-tall td { display:block; border:0; padding:0; text-align:left !important; white-space:normal; }
-      .rapport-tall td:first-child { grid-column:1 / -1; font-weight:600; font-size:0.85rem; margin-bottom:0.15rem; }
-      .rapport-tall td[data-p]::before { content:attr(data-p); display:block; font-size:0.68rem; color:#6b7280; text-transform:uppercase; letter-spacing:0.03em; }
-      .dark .rapport-tall tr { border-color:#1f2937; }
-      .dark .rapport-tall td[data-p]::before { color:#9ca3af; }
-    }
     .om-oppsummeringene { border-left:3px solid #d1d5db; background:#f3f4f6; border-radius:0.4rem; padding:0.8rem 1rem; font-size:0.85rem; color:#4b5563; margin:1.5rem 0; }
     .om-oppsummeringene p { margin:0 0 0.4rem; }
     .cta { margin-top:1.5rem; border-radius:0.75rem; padding:1.1rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
@@ -100,8 +87,6 @@
     .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
     .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
     .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
-    .dark .rapport-tall th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-tall td { border-color:#1f2937; }
     .dark .om-oppsummeringene { background:#111827; border-color:#374151; color:#9ca3af; }
     .dark .cta { background:#0f251b; border-color:#214d39; }
     .dark a { color:#6fa98a; }
@@ -115,36 +100,8 @@
     .endring { display:block; position:relative; font-size:0.75rem; color:#4b5563; }
     .rapport-flere .endring { font-size:inherit; }
     .endring abbr { text-decoration:none; }
-    .rapport-flere th { white-space:normal; }
-    table.rapport-flere { border-collapse:separate; border-spacing:0; }
-    table.rapport-serie { width:100%; font-size:0.88rem; }
-    .rapport-serie th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-serie td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
-    .rapport-serie td:first-child, .rapport-serie th:first-child { text-align:left; white-space:normal; min-width:8.5rem; max-width:9.5rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-    .rapport-flere.tabell-fast, .rapport-serie.tabell-fast { --fast-bg:#fff; --fast-bg-hode:#fff; --fast-bg-hover:#fff; }
-    /* Under 30rem stables `.rapport-tall` til rader med to tall på linjen. Det ga 982 px for seks
-       rader ved 390 px, og «Endring» sto ved siden av «Samme periode i fjor» selv om den er regnet
-       mot «Forrige rapport». Her er det en vanlig tabell som ruller sideveis med fast første kolonne,
-       som «Utvikling over tid», og kolonneoverskriftene sier hva hver kolonne er. */
-    .rapport-flere td[data-p]::before { display:none; }
-    @media (max-width: 30rem) {
-      table.rapport-flere { display:table; width:100%; }
-      .rapport-flere tbody { display:table-row-group; }
-      .rapport-flere thead { position:static; width:auto; height:auto; overflow:visible; clip:auto; display:table-header-group; }
-      .rapport-flere tr { display:table-row; padding:0; border:0; }
-      .rapport-flere th, .rapport-flere td { display:table-cell; padding:0.45rem 0.4rem; border:0; border-bottom:1px solid #f3f4f6; text-align:right !important; white-space:nowrap; vertical-align:top; }
-      .rapport-flere th { border-bottom-color:#e5e7eb; white-space:normal; }
-      .rapport-flere td:first-child, .rapport-flere th:first-child { text-align:left !important; white-space:normal; min-width:6.5rem; max-width:8rem; font-weight:600; font-size:0.85rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-      .rapport-flere th:first-child { font-weight:600; }
-    }
     .dark .endring { color:#9ca3af; }
     .dark .tabell-forklaring { color:#9ca3af; }
-    @media (max-width: 30rem) {
-      .dark .rapport-flere th, .dark .rapport-flere td { border-bottom-color:#1f2937; }
-    }
-    .dark .rapport-serie th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-serie td { border-color:#1f2937; }
-    .dark .rapport-flere.tabell-fast, .dark .rapport-serie.tabell-fast { --fast-bg:#111827; --fast-bg-hode:#111827; --fast-bg-hover:#111827; --fast-kant:#374151; --fast-skygge:rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
@@ -229,7 +186,7 @@
 <p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/687604" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>
 <h3>Resultatet</h3>
 <p>Energy Holdings hadde en omsetning på 66,4 millioner dollar i tredje kvartal, mot 50,7 millioner i samme kvartal i fjor. EBITDA, resultat før renter, skatt og avskrivninger, var 37,0 millioner dollar, mot 23,4 millioner, og resultat for perioden 20,5 millioner dollar, mot 7,8 millioner. Selskapet kaller kvartalet solid og viser til full utnyttelse av riggflåten i Energy Drilling, delvis motvirket av lavere aktivitet i SeaBird Exploration. Netto rentebærende gjeld var 22,7 millioner dollar.</p>
-<div class="tabell-ramme"><table class="rapport-tall rapport-flere tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th><span class="kol-rolle">Nå</span><span class="kol-periode">3. kv. 2026</span></th><th><span class="kol-rolle">Endring</span><span class="kol-periode">fra forrige rapport</span></th><th><span class="kol-rolle">Forrige rapport</span><span class="kol-periode">2. kv. 2026</span></th><th><span class="kol-rolle">Samme periode i fjor</span><span class="kol-periode">3. kv. 2025</span></th></tr></thead><tbody><tr><td>Omsetning</td><td data-p="Nå&#10;3. kv. 2026">66 370 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−7,2 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">71 511 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">50 687 tusen USD</td></tr><tr><td>EBITDA</td><td data-p="Nå&#10;3. kv. 2026">37 010 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−13,0 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">42 557 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">23 398 tusen USD</td></tr><tr><td>Resultat for perioden</td><td data-p="Nå&#10;3. kv. 2026">20 530 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−19,8 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">25 591 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">7 760 tusen USD</td></tr><tr><td>Netto gjeld</td><td data-p="Nå&#10;3. kv. 2026">22 724 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+29,1 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">17 602 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">23 431 tusen USD</td></tr><tr><td>Ordrereserve</td><td data-p="Nå&#10;3. kv. 2026">367 mill. USD</td><td data-p="Endring&#10;fra forrige rapport">—</td><td data-p="Forrige rapport&#10;2. kv. 2026">—</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">521 mill. USD</td></tr></tbody></table></div>
+<div class="tabell-ramme tett-ramme"><table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th><span class="kol-rolle">Nå</span><span class="kol-periode">3. kv. 2026</span></th><th><span class="kol-rolle">Endring</span><span class="kol-periode">fra forrige rapport</span></th><th><span class="kol-rolle">Forrige rapport</span><span class="kol-periode">2. kv. 2026</span></th><th><span class="kol-rolle">Samme periode i fjor</span><span class="kol-periode">3. kv. 2025</span></th></tr></thead><tbody><tr><td>Omsetning</td><td data-p="Nå&#10;3. kv. 2026">66 370 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−7,2 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">71 511 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">50 687 tusen USD</td></tr><tr><td>EBITDA</td><td data-p="Nå&#10;3. kv. 2026">37 010 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−13,0 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">42 557 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">23 398 tusen USD</td></tr><tr><td>Resultat for perioden</td><td data-p="Nå&#10;3. kv. 2026">20 530 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>−19,8 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">25 591 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">7 760 tusen USD</td></tr><tr><td>Netto gjeld</td><td data-p="Nå&#10;3. kv. 2026">22 724 tusen USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+29,1 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">17 602 tusen USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">23 431 tusen USD</td></tr><tr><td>Ordrereserve</td><td data-p="Nå&#10;3. kv. 2026">367 mill. USD</td><td data-p="Endring&#10;fra forrige rapport">—</td><td data-p="Forrige rapport&#10;2. kv. 2026">—</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">521 mill. USD</td></tr></tbody></table></div>
 <p class="tabell-forklaring">«Forrige rapport» er rapporten for perioden rett før. Endringen er regnet ut av oss, i prosentpoeng (pp) for prosent, og tar ikke hensyn til engangsposter. En strek i en celle betyr at tallet ikke står i oppsummeringen.</p>
 <h3>Utbyttet</h3>
 <p>Det er ikke annonsert noen utdeling for tredje kvartal. Utdelingene for andre halvår 2026 er utsatt til etter sammenslåingen med Ventura Offshore, fordi avtalene ikke tillater utdelinger før den er gjennomført. Selskapet sier at det ikke er en endring i politikken. Utdelingen for andre kvartal står fast: 0,0342 dollar per aksje (25,0 millioner dollar), anslått til 0,32 kroner. Ex-dato er 7. desember, og utbetalingen kommer rundt 11. desember som tilbakebetaling av innbetalt kapital.</p>
@@ -244,7 +201,7 @@
 <p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/680768" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>
 <h3>Resultatet</h3>
 <p>Energy Holdings hadde en omsetning på 71,5 millioner dollar i andre kvartal, mot 47,6 millioner i samme kvartal i fjor. Resultatet for perioden var 25,6 millioner dollar, mot et underskudd på 5,8 millioner. EBITDA (driftsresultat før avskrivninger) var 42,6 millioner dollar mot 17,4 millioner. Selskapet kaller kvartalet solid og peker på en flåte i full aktivitet. Tallene for fjoråret har med SeaBird bare fra 26. mai 2025, og inneholder fusjonskostnader.</p>
-<div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>2. kv. 2026</th><th>2. kv. 2025</th></tr></thead><tbody><tr><td>Omsetning</td><td data-p="2. kv. 2026">71 511 tusen USD</td><td data-p="2. kv. 2025">47 625 tusen USD</td></tr><tr><td>EBITDA</td><td data-p="2. kv. 2026">42 557 tusen USD</td><td data-p="2. kv. 2025">17 404 tusen USD</td></tr><tr><td>Resultat for perioden</td><td data-p="2. kv. 2026">25 591 tusen USD</td><td data-p="2. kv. 2025">−5 765 tusen USD</td></tr><tr><td>Netto gjeld</td><td data-p="2. kv. 2026">17 602 tusen USD</td><td data-p="2. kv. 2025">25 633 tusen USD</td></tr></tbody></table></div>
+<div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>2. kv. 2026</th><th>2. kv. 2025</th></tr></thead><tbody><tr><td>Omsetning</td><td data-p="2. kv. 2026">71 511 tusen USD</td><td data-p="2. kv. 2025">47 625 tusen USD</td></tr><tr><td>EBITDA</td><td data-p="2. kv. 2026">42 557 tusen USD</td><td data-p="2. kv. 2025">17 404 tusen USD</td></tr><tr><td>Resultat for perioden</td><td data-p="2. kv. 2026">25 591 tusen USD</td><td data-p="2. kv. 2025">−5 765 tusen USD</td></tr><tr><td>Netto gjeld</td><td data-p="2. kv. 2026">17 602 tusen USD</td><td data-p="2. kv. 2025">25 633 tusen USD</td></tr></tbody></table></div>
 <h3>Utbyttet</h3>
 <p>Styret foreslo en utdeling for andre kvartal på 0,0342 dollar per aksje (25,0 millioner dollar i alt), likt med første kvartal. Beløpet i kroner er anslått til 0,32 kroner og kunngjøres 7. desember, samme dag som aksjen handles uten utdeling. Siste dag med rett er 4. desember, utbetaling rundt 11. desember. Utdelingen betales som tilbakebetaling av innbetalt kapital. Den ble lagt fram for en ekstraordinær generalforsamling 22. september, som vedtok alle sakene på dagsorden.</p>
 <h3>Utbytteplanen</h3>

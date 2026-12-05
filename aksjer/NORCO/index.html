@@ -164,9 +164,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -204,22 +204,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -228,15 +213,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -317,10 +296,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -360,10 +335,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -576,11 +547,11 @@
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><table class="betalt-tabell"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>1,80 kr</td><td>4,90 %</td></tr><tr><td>2025</td><td>1,70 kr</td><td>4,63 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>1,45 kr</td><td>3,95 %</td></tr></tbody></table><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2024.</p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>1,80 kr</td><td>4,90 %</td></tr><tr><td>2025</td><td>1,70 kr</td><td>4,63 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>1,45 kr</td><td>3,95 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2024.</p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Ingen aksjonær kan stemme for mer enn en fjerdedel av aksjene på generalforsamlingen i Norconsult. Regelen står i vedtektene og skal hindre at én eier tar kontroll over selskapet, som har lang tradisjon for at de ansatte eier aksjer. Norconsult ble tatt opp på Oslo Børs i november 2023, og de ansatte kjøper fortsatt aksjer gjennom egne programmer.</p><p>Norconsult selger rådgivning fra ingeniører og arkitekter, fra tidlig planlegging til ferdig prosjektering. Hovedkontoret ligger i Sandvika, og virksomheten strekker seg til Sverige, Danmark, Island, Polen og Finland. I Norge er arbeidet delt mellom en enhet for de største og mest komplekse prosjektene, der også arkitektkontoret Nordic Office of Architecture hører hjemme, og regionkontorer over hele landet. Egne enheter arbeider med fornybar energi, der erfaringen fra vannkraft og kraftoverføring nå brukes på sol og vind, og med digitale tjenester og prosjektledelse.</p><p>I 2025 kjøpte Norconsult tre selskaper. Aas-Jakobsen, som arbeider med komplekse infrastruktur- og byggeprosjekter, ble det største oppkjøpet i selskapets historie, og samme år kom prosjektlederselskapet Metier og svenske Sigma Civil. Kjøpene ble delvis finansiert med lån fra DNB. Målet er å bli et av de tre største tverrfaglige rådgivningsselskapene i Norden. Utbyttepolitikken er å dele ut mer enn halvparten av årsresultatet over tid, normalt etter generalforsamlingen om våren. Styret vurderer hvert år forventet kontantstrøm og behovet for kapital, og med en strategi som også skal vokse gjennom oppkjøp, konkurrerer utbyttet om de samme pengene.</p></div>
 
-  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 3. nov 2026</p><p>Norconsult hadde inntekter etter eksterne prosjektkostnader på 2 314 millioner kroner i tredje kvartal, mot 2 191 millioner i samme kvartal i fjor. Selskapet forklarer veksten på 6 % mest med oppkjøp. Justert driftsresultat før avskrivninger på oppkjøp (justert EBITA) økte fra 204 til 242 millioner kroner. Resultatet etter skatt falt likevel fra 132 til 118 millioner. Finanspostene trakk ned, blant annet på grunn av valutatap og høyere rentekostnader. Resultat per aksje var 0,38 kroner, mot 0,43.</p><div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Inntekter etter prosjektkostnader</td><td data-p="3. kv. 2026">2 314 mill. kr</td><td data-p="3. kv. 2025">2 191 mill. kr</td></tr><tr><td>Justert EBITA</td><td data-p="3. kv. 2026">242 mill. kr</td><td data-p="3. kv. 2025">204 mill. kr</td></tr><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">118 mill. kr</td><td data-p="3. kv. 2025">132 mill. kr</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/NORCO/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
+  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 3. nov 2026</p><p>Norconsult hadde inntekter etter eksterne prosjektkostnader på 2 314 millioner kroner i tredje kvartal, mot 2 191 millioner i samme kvartal i fjor. Selskapet forklarer veksten på 6 % mest med oppkjøp. Justert driftsresultat før avskrivninger på oppkjøp (justert EBITA) økte fra 204 til 242 millioner kroner. Resultatet etter skatt falt likevel fra 132 til 118 millioner. Finanspostene trakk ned, blant annet på grunn av valutatap og høyere rentekostnader. Resultat per aksje var 0,38 kroner, mot 0,43.</p><div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Inntekter etter prosjektkostnader</td><td data-p="3. kv. 2026">2 314 mill. kr</td><td data-p="3. kv. 2025">2 191 mill. kr</td></tr><tr><td>Justert EBITA</td><td data-p="3. kv. 2026">242 mill. kr</td><td data-p="3. kv. 2025">204 mill. kr</td></tr><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">118 mill. kr</td><td data-p="3. kv. 2025">132 mill. kr</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/NORCO/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
 
   <div class="investor-profil-seksjon"><div class="investor-badges-rad"><span class="investor-badge investor-risiko-hoy">Høy risiko</span></div><div class="investor-forklaring risiko-hoy"><div class="investor-forklaring-tittel"><span class="investor-badge investor-risiko-hoy">Høy risiko</span></div><ul class="investor-forklaring-liste"><li>Syklisk sektor (Industri) — utbytte svinger med konjunkturer</li><li>Moderat utbyttehistorikk (3 år)</li><li>Svært høy payout ratio (95 %) — lite buffer ved inntjeningsfall</li></ul></div></div>
 
@@ -596,7 +567,7 @@
   <h2>Historiske utbytter</h2><svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;display:block;margin-bottom:0.5rem;" aria-label="Historiske utbytter per aksje i NOK"><line x1="52" y1="148.0" x2="408" y2="148.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="152.0" text-anchor="end" font-size="10" fill="#9ca3af">0,0</text><line x1="52" y1="115.0" x2="408" y2="115.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="119.0" text-anchor="end" font-size="10" fill="#9ca3af">0,5</text><line x1="52" y1="82.0" x2="408" y2="82.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="86.0" text-anchor="end" font-size="10" fill="#9ca3af">1,0</text><line x1="52" y1="49.0" x2="408" y2="49.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="53.0" text-anchor="end" font-size="10" fill="#9ca3af">1,5</text><line x1="52" y1="16.0" x2="408" y2="16.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="20.0" text-anchor="end" font-size="10" fill="#9ca3af">2,0</text><rect class="hbar" x="93.3" y="68.8" width="36" height="79.2" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="212.0" y="35.8" width="36" height="112.2" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="330.7" y="29.2" width="36" height="118.8" rx="3" fill="#2f7352" opacity="0.85"/><text x="111.3" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2024</text><text x="230.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2025</text><text x="348.7" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2026</text><rect class="htip-bg" x="59.3" y="40.8" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="111.3" y="55.8" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">1,20 NOK · 3,3 % yield</text><rect class="htrig" x="52.0" y="16" width="118.7" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="0"/><rect class="htip-bg" x="178.0" y="7.8" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="230.0" y="22.8" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">1,70 NOK · 4,6 % yield</text><rect class="htrig" x="170.7" y="16" width="118.7" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="1"/><rect class="htip-bg" x="296.7" y="2.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="348.7" y="16.2" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">1,80 NOK · 4,9 % yield</text><rect class="htrig" x="289.3" y="16" width="118.7" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="2"/><text x="16" y="82.0" text-anchor="middle" font-size="10" fill="#9ca3af" transform="rotate(-90,16,82.0)">NOK per aksje</text></svg><script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}
 function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0');tx.setAttribute('opacity','0');}
-</script><table><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
+</script><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>1,80 NOK</td>
@@ -611,7 +582,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
           <td>2024</td>
           <td>1,20 NOK</td>
           <td>3,27 %</td>
-        </tr></tbody></table>
+        </tr></tbody></table></div>
 
   
 
@@ -633,7 +604,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
   <!-- ── NØKKELTALL ── -->
   <section id="nokkeltall">
 
-  <h2>Nøkkeltall</h2><table><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Industri</td></tr><tr><td>Frekvens</td><td>Årlig</td></tr><tr><td>Utbytte per aksje</td><td>1,80 NOK</td></tr><tr><td>Direkteavkastning</td><td>4,90 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>3</td></tr><tr><td>P/E</td><td>19,3</td></tr><tr><td>Payout ratio</td><td>95 %</td></tr><tr><td>Markedsverdi</td><td>11,5 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>33,70 – 46,55 NOK</td></tr></tbody></table>
+  <h2>Nøkkeltall</h2><div class="tett-ramme"><table class="data-tabell"><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Industri</td></tr><tr><td>Frekvens</td><td>Årlig</td></tr><tr><td>Utbytte per aksje</td><td>1,80 NOK</td></tr><tr><td>Direkteavkastning</td><td>4,90 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>3</td></tr><tr><td>P/E</td><td>19,3</td></tr><tr><td>Payout ratio</td><td>95 %</td></tr><tr><td>Markedsverdi</td><td>11,5 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>33,70 – 46,55 NOK</td></tr></tbody></table></div>
 
   </section>
 

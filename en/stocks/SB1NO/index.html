@@ -99,9 +99,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -139,22 +139,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -163,15 +148,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -252,10 +231,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -295,10 +270,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -325,14 +296,17 @@
     section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table.en-tabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
+    /* Tabellene på aksjesidene er .data-tabell i style.css (06.12.2026). Reglene
+       under gjelder bare oversikten på /en/stocks/. */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    table.en-oversikt { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
       border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }
-    .dark table.en-tabell { background: #111827; border-color: #1f2937; }
-    .en-tabell th, .en-tabell td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .dark .en-tabell th, .dark .en-tabell td { border-color: #1f2937; }
-    .en-tabell tr:last-child td { border-bottom: 0; }
-    .en-tabell th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
-    .en-tabell .tall { text-align: right; white-space: nowrap; }
+    .dark table.en-oversikt { background: #111827; border-color: #1f2937; }
+    .en-oversikt th, .en-oversikt td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    .dark .en-oversikt th, .dark .en-oversikt td { border-color: #1f2937; }
+    .en-oversikt tr:last-child td { border-bottom: 0; }
+    .en-oversikt th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
+    .en-oversikt .tall { text-align: right; white-space: nowrap; }
     .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
     .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
     .dark .varsel { background: rgba(87,61,27,0.25); }
@@ -484,17 +458,17 @@
 </div>
   <dl class="korttall"><div><dt>Next quarterly report</dt><dd>11 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Apr</dd></div><div><dt>5-year average yield</dt><dd>3.23%</dd></div><div><dt>Years with dividend</dt><dd>15</dd></div><div><dt>P/E</dt><dd>13.7</dd></div><div><dt>Payout ratio</dt><dd>71%</dd></div><div><dt>Market cap</dt><dd>NOK 85.6 bn</dd></div></dl>
   <p class="note">Figures fetched 5 Dec 2026.</p>
-  <h2 id="paid">Dividends paid</h2><div class="tabell-ramme"><table class="en-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 12.00</td><td class="tall">5.16%</td></tr><tr><td>2025</td><td class="tall">NOK 8.50</td><td class="tall">3.66%</td></tr><tr><td>Average 2024–25</td><td class="tall">NOK 8.00</td><td class="tall">3.44%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 7.67</td><td class="tall">3.30%</td></tr><tr><td>Average 2022–25</td><td class="tall">NOK 7.25</td><td class="tall">3.12%</td></tr><tr><td>Average 2021–25</td><td class="tall">NOK 7.52</td><td class="tall">3.23%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
+  <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 12.00</td><td class="tall">5.16%</td></tr><tr><td>2025</td><td class="tall">NOK 8.50</td><td class="tall">3.66%</td></tr><tr><td>Average 2024–25</td><td class="tall">NOK 8.00</td><td class="tall">3.44%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 7.67</td><td class="tall">3.30%</td></tr><tr><td>Average 2022–25</td><td class="tall">NOK 7.25</td><td class="tall">3.12%</td></tr><tr><td>Average 2021–25</td><td class="tall">NOK 7.52</td><td class="tall">3.23%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
   <h2 id="about">About the company</h2><div class="om les"><p>SpareBank 1 Sør-Norge is the result of two rounds of mergers three years apart. In 2021 SpareBank 1 BV in Sandefjord and Sparebanken Telemark merged to form SpareBank 1 Sørøst-Norge. On 1 October 2024 that bank was merged with SpareBank 1 SR-Bank, which changed its name to SpareBank 1 Sør-Norge and took the ticker SB1NO. The head office is in Stavanger, and the bank has offices in Rogaland, Vestland, Agder, Telemark, Vestfold, Buskerud, Akershus and Oslo.</p><p>The largest part of the bank is SR-Bank, which was established in 1976 as Sparebanken Rogaland when 22 local savings banks in the county merged. The oldest of them was founded in Egersund in 1839. Sparebanken Rogaland was one of the founders of the SpareBank 1 alliance in 1996, and in 2012 the bank converted from an equity certificate bank into a public limited company. That is why SB1NO trades as ordinary shares and not as equity certificates, the ownership instruments savings banks issue instead of ordinary shares. Savings bank foundations are nonetheless the largest owners, and the dividends they receive are passed on as donations to clubs, associations and voluntary work in the region.</p><p>Besides the bank, the group owns EiendomsMegler 1 Sør-Norge and SR-Boligkreditt, which buys mortgages from the bank and funds them with covered bonds. In 2026 the bank agreed to sell the majority of the accounting firm SpareBank 1 Sør-Norge Forretningspartner to ECIT. The bank is also a major owner in SpareBank 1 Gruppen, which holds stakes in Fremtind Forsikring and Kredinor, and in BN Bank. The dividend policy is to pay out around half of annual profit in cash, with buybacks of its own shares as a supplement. How much is paid out is weighed against capital requirements and the bank&#x27;s own growth plans.</p></div>
   </section>
 
   <section id="utbytte" class="les">
-  <h2 id="history">Dividend history</h2><p class="les">SpareBank 1 Sør-Norge has paid a dividend 6 years in a row.</p><div class="tabell-ramme"><table class="en-tabell"><thead><tr><th>Year</th><th class="tall">Per share</th></tr></thead><tbody><tr><td>2026 <span class="note">so far</span></td><td class="tall">NOK 12.00</td></tr><tr><td>2025</td><td class="tall">NOK 8.50</td></tr><tr><td>2024</td><td class="tall">NOK 7.50</td></tr><tr><td>2023</td><td class="tall">NOK 7.00</td></tr><tr><td>2022</td><td class="tall">NOK 6.00</td></tr><tr><td>2021</td><td class="tall">NOK 8.60</td></tr></tbody></table></div>
+  <h2 id="history">Dividend history</h2><p class="les">SpareBank 1 Sør-Norge has paid a dividend 6 years in a row.</p><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Year</th><th class="tall">Per share</th></tr></thead><tbody><tr><td>2026 <span class="note">so far</span></td><td class="tall">NOK 12.00</td></tr><tr><td>2025</td><td class="tall">NOK 8.50</td></tr><tr><td>2024</td><td class="tall">NOK 7.50</td></tr><tr><td>2023</td><td class="tall">NOK 7.00</td></tr><tr><td>2022</td><td class="tall">NOK 6.00</td></tr><tr><td>2021</td><td class="tall">NOK 8.60</td></tr></tbody></table></div>
   <h2 id="tax">Tax for investors outside Norway</h2><p class="les">SpareBank 1 Sør-Norge is a Norwegian company, and Norwegian companies deduct 25% withholding tax on dividends to shareholders resident abroad. If a tax treaty between Norway and your country gives a lower rate, you can get it when the dividend is paid by giving your custodian or account operator the documentation, or apply to <a href="https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/reduced-withholding-tax-on-dividends/" rel="noopener">the Norwegian Tax Administration</a> for a refund afterwards, within five years. Shareholders resident in the EEA may instead use the risk-free return allowance where that gives less tax, and companies resident in the EEA may be exempt. Your own country may also tax the dividend.</p>
   </section>
 
   <section id="nokkeltall">
-  <h2>Key figures</h2><div class="tabell-ramme"><table class="en-tabell"><tbody><tr><td>Company</td><td class="tall">SpareBank 1 Sør-Norge ASA</td></tr><tr><td>Ticker</td><td class="tall">SB1NO</td></tr><tr><td>Sector</td><td class="tall">Financials</td></tr><tr><td>Marketplace</td><td class="tall">Oslo Børs</td></tr><tr><td>Registered in</td><td class="tall">Norway</td></tr><tr><td>Dividend frequency</td><td class="tall">Annual</td></tr><tr><td>52-week range</td><td class="tall">183.00 – 241.00</td></tr></tbody></table></div>
+  <h2>Key figures</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><tbody><tr><td>Company</td><td class="tall">SpareBank 1 Sør-Norge ASA</td></tr><tr><td>Ticker</td><td class="tall">SB1NO</td></tr><tr><td>Sector</td><td class="tall">Financials</td></tr><tr><td>Marketplace</td><td class="tall">Oslo Børs</td></tr><tr><td>Registered in</td><td class="tall">Norway</td></tr><tr><td>Dividend frequency</td><td class="tall">Annual</td></tr><tr><td>52-week range</td><td class="tall">183.00 – 241.00</td></tr></tbody></table></div>
   </section>
 
   <div class="norsk-boks les">

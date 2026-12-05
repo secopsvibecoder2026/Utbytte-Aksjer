@@ -164,9 +164,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -204,22 +204,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -228,15 +213,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -317,10 +296,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -360,10 +335,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -572,15 +543,15 @@
   </script>
 </div>
 
-  <dl class="korttall"><div><dt>5-årssnitt yield</dt><dd>6,49 %</dd></div><div><dt>År med utbytte</dt><dd>6</dd></div><div><dt>P/E</dt><dd>21,5</dd></div><div><dt>Payout ratio</dt><dd>104 %</dd></div><div><dt>Markedsverdi</dt><dd>0,6 mrd NOK</dd></div></dl>
+  <dl class="korttall"><div><dt>5-årssnitt yield</dt><dd>6,49 %</dd></div><div><dt>År med utbytte</dt><dd>6</dd></div><div><dt>P/E</dt><dd>22,0</dd></div><div><dt>Payout ratio</dt><dd>104 %</dd></div><div><dt>Markedsverdi</dt><dd>0,6 mrd NOK</dd></div></dl>
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><table class="betalt-tabell"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>4,90 kr</td><td>4,41 %</td></tr><tr><td>2025</td><td>9,00 kr</td><td>8,11 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>8,31 kr</td><td>7,49 %</td></tr><tr><td>Snitt <span class="nowrap">2023–25</span></td><td>8,33 kr</td><td>7,51 %</td></tr><tr><td>Snitt <span class="nowrap">2022–25</span></td><td>8,19 kr</td><td>7,38 %</td></tr><tr><td>Snitt <span class="nowrap">2021–25</span></td><td>7,20 kr</td><td>6,49 %</td></tr></tbody></table><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>4,90 kr</td><td>4,41 %</td></tr><tr><td>2025</td><td>9,00 kr</td><td>8,11 %</td></tr><tr><td>Snitt <span class="nowrap">2024–25</span></td><td>8,31 kr</td><td>7,49 %</td></tr><tr><td>Snitt <span class="nowrap">2023–25</span></td><td>8,33 kr</td><td>7,51 %</td></tr><tr><td>Snitt <span class="nowrap">2022–25</span></td><td>8,19 kr</td><td>7,38 %</td></tr><tr><td>Snitt <span class="nowrap">2021–25</span></td><td>7,20 kr</td><td>6,49 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. </p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Navnet Tinde er fra 2025, men bankene bak det er gamle. Nesset Sparebank ble stiftet i 1878 og Sunndal Sparebank i 1892. I 1972 ble tre banker i daværende Fræna kommune til Bud, Fræna og Hustad Sparebank, som i 2018 gikk sammen med Nesset og tok navnet Romsdal Sparebank. Den 2. juni 2025 fusjonerte Romsdal Sparebank med Sunndal Sparebank. Romsdal var overtakende bank, beviseierne i Sunndal fikk nye egenkapitalbevis som oppgjør, og den sammenslåtte banken tok navnet Tinde etter fjelltindene i fylket.</p><p>Forretningsadressen er Elnesvågen i Hustadvika. Kontorene ligger i Elnesvågen, Eidsvåg, Molde, Vestnes, Åndalsnes, Ålesund, Kristiansund, Surnadal og Sunndal, altså fra Surnadal i nord til Ålesund i sør. Dermed dekker banken både Nordmøre, Romsdal og Sunnmøre og har kontor i alle fylkets tre byer. Tinde er med i Eika-alliansen. Fond, pensjon, forsikring og kredittkort kommer gjennom alliansen, eiendomsmegling går gjennom Aktiv Eiendomsmegling, og en betydelig del av privatkundenes boliglån er overført til Eika Boligkreditt.</p><p>Fusjonsåret satte spor i regnskapet. Kostnadene ved sammenslåingen og høyere tap gjorde at egenkapitalavkastningen i 2025 falt klart fra året før, og den lå godt under det langsiktige målet banken har satt seg. Banken har som mål at kontantutbyttet skal ligge mellom sju tideler og hele egenkapitalbeviseiernes andel av nettoresultatet, og styret vurderer politikken løpende mot kapitalmål, risikoprofil og vekstambisjon. Beviseierne eier en mindre del av egenkapitalen enn grunnfondet, så det meste av overskuddet blir værende i banken. Eierskapet er svært spredt. Fusjonen omtrent doblet antallet beviseiere, og det største enkeltnavnet, fondet Eika Egenkapitalbevis, har bare en liten post.</p></div>
 
-  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 12. nov 2026</p><p>Tinde Sparebank hadde et resultat etter skatt på 66 130 tusen kroner for årets ni første måneder, mot 65 719 tusen kroner i fjor. Driftsresultatet før skatt var 82,1 millioner kroner mot 83,7 millioner. Banken forklarer nedgangen med høyere kredittap, som kom til 66,4 millioner kroner og er knyttet til noen få bedriftskonkurser. Egenkapitalavkastningen ble 4,4 %, mot 6,0 %. Tallene fra 2025 er ikke direkte sammenlignbare, siden Sunndal Sparebank og Romsdal Sparebank slo seg sammen i juni 2025.</p><div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">66 130 tusen kr</td><td data-p="3. kv. 2025">65 719 tusen kr</td></tr><tr><td>Driftsresultat før skatt</td><td data-p="3. kv. 2026">82,1 mill. kr</td><td data-p="3. kv. 2025">83,7 mill. kr</td></tr><tr><td>Egenkapitalavkastning</td><td data-p="3. kv. 2026">4,4 %</td><td data-p="3. kv. 2025">6,0 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/TINDE/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
+  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 12. nov 2026</p><p>Tinde Sparebank hadde et resultat etter skatt på 66 130 tusen kroner for årets ni første måneder, mot 65 719 tusen kroner i fjor. Driftsresultatet før skatt var 82,1 millioner kroner mot 83,7 millioner. Banken forklarer nedgangen med høyere kredittap, som kom til 66,4 millioner kroner og er knyttet til noen få bedriftskonkurser. Egenkapitalavkastningen ble 4,4 %, mot 6,0 %. Tallene fra 2025 er ikke direkte sammenlignbare, siden Sunndal Sparebank og Romsdal Sparebank slo seg sammen i juni 2025.</p><div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="3. kv. 2026">66 130 tusen kr</td><td data-p="3. kv. 2025">65 719 tusen kr</td></tr><tr><td>Driftsresultat før skatt</td><td data-p="3. kv. 2026">82,1 mill. kr</td><td data-p="3. kv. 2025">83,7 mill. kr</td></tr><tr><td>Egenkapitalavkastning</td><td data-p="3. kv. 2026">4,4 %</td><td data-p="3. kv. 2025">6,0 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/TINDE/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
 
   <div class="investor-profil-seksjon"><div class="investor-badges-rad"><span class="investor-badge investor-risiko-moderat">Moderat risiko</span></div><div class="investor-forklaring risiko-moderat"><div class="investor-forklaring-tittel"><span class="investor-badge investor-risiko-moderat">Moderat risiko</span></div><ul class="investor-forklaring-liste"><li>Defensiv sektor (Finans) — relativt stabile inntekter</li><li>Moderat utbyttehistorikk (6 år)</li><li>Svært høy payout ratio (104 %) — lite buffer ved inntjeningsfall</li><li>Handles på Euronext Growth, som ikke er et regulert marked — kan ikke holdes i ASK i dag</li></ul></div></div>
 
@@ -596,7 +567,7 @@
   <h2>Historiske utbytter</h2><svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;display:block;margin-bottom:0.5rem;" aria-label="Historiske utbytter per aksje i NOK"><line x1="52" y1="148.0" x2="408" y2="148.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="152.0" text-anchor="end" font-size="10" fill="#9ca3af">0,0</text><line x1="52" y1="115.0" x2="408" y2="115.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="119.0" text-anchor="end" font-size="10" fill="#9ca3af">2,5</text><line x1="52" y1="82.0" x2="408" y2="82.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="86.0" text-anchor="end" font-size="10" fill="#9ca3af">5,0</text><line x1="52" y1="49.0" x2="408" y2="49.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="53.0" text-anchor="end" font-size="10" fill="#9ca3af">7,5</text><line x1="52" y1="16.0" x2="408" y2="16.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="20.0" text-anchor="end" font-size="10" fill="#9ca3af">10,0</text><rect class="hbar" x="69.6" y="45.8" width="36" height="102.2" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="140.8" y="37.5" width="36" height="110.5" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="212.0" y="47.3" width="36" height="100.7" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="283.2" y="29.2" width="36" height="118.8" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="354.4" y="83.3" width="36" height="64.7" rx="3" fill="#2f7352" opacity="0.85"/><text x="87.6" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2022</text><text x="158.8" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2023</text><text x="230.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2024</text><text x="301.2" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2025</text><text x="372.4" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2026</text><rect class="htip-bg" x="35.6" y="17.8" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="87.6" y="32.8" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">7,74 NOK · 7,0 % yield</text><rect class="htrig" x="52.0" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="0"/><rect class="htip-bg" x="106.8" y="9.5" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="158.8" y="24.5" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">8,37 NOK · 7,5 % yield</text><rect class="htrig" x="123.2" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="1"/><rect class="htip-bg" x="178.0" y="19.3" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="230.0" y="34.3" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">7,63 NOK · 6,9 % yield</text><rect class="htrig" x="194.4" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="2"/><rect class="htip-bg" x="249.2" y="2.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="301.2" y="16.2" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">9,00 NOK · 8,1 % yield</text><rect class="htrig" x="265.6" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="3"/><rect class="htip-bg" x="302.0" y="55.3" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="372.4" y="70.3" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">4,90 NOK · 4,4 % yield</text><rect class="htrig" x="336.8" y="16" width="71.2" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="4"/><text x="16" y="82.0" text-anchor="middle" font-size="10" fill="#9ca3af" transform="rotate(-90,16,82.0)">NOK per aksje</text></svg><script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}
 function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0');tx.setAttribute('opacity','0');}
-</script><table><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
+</script><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>4,90 NOK</td>
@@ -621,7 +592,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
           <td>2022</td>
           <td>7,74 NOK</td>
           <td>6,98 %</td>
-        </tr></tbody></table>
+        </tr></tbody></table></div>
 
   
 
@@ -643,7 +614,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
   <!-- ── NØKKELTALL ── -->
   <section id="nokkeltall">
 
-  <h2>Nøkkeltall</h2><table><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Finans</td></tr><tr><td>Frekvens</td><td>Årlig</td></tr><tr><td>Utbytte per aksje</td><td>4,90 NOK</td></tr><tr><td>Direkteavkastning</td><td>4,41 %</td></tr><tr><td>5-årssnitt yield</td><td>6,49 %</td></tr><tr><td>År med utbytte</td><td>6</td></tr><tr><td>P/E</td><td>21,5</td></tr><tr><td>Payout ratio</td><td>104 %</td></tr><tr><td>Utbyttevekst 5 år</td><td>+29,0 % p.a.</td></tr><tr><td>Markedsverdi</td><td>0,6 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>101,12 – 122,12 NOK</td></tr></tbody></table>
+  <h2>Nøkkeltall</h2><div class="tett-ramme"><table class="data-tabell"><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Finans</td></tr><tr><td>Frekvens</td><td>Årlig</td></tr><tr><td>Utbytte per aksje</td><td>4,90 NOK</td></tr><tr><td>Direkteavkastning</td><td>4,41 %</td></tr><tr><td>5-årssnitt yield</td><td>6,49 %</td></tr><tr><td>År med utbytte</td><td>6</td></tr><tr><td>P/E</td><td>22,0</td></tr><tr><td>Payout ratio</td><td>104 %</td></tr><tr><td>Utbyttevekst 5 år</td><td>+29,0 % p.a.</td></tr><tr><td>Markedsverdi</td><td>0,6 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>101,12 – 122,12 NOK</td></tr></tbody></table></div>
 
   </section>
 

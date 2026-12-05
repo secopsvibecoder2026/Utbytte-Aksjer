@@ -69,21 +69,8 @@
     .rapport-kilde a { display:inline-flex; align-items:center; min-height:44px; }
     .tallruter-kilde { font-size:0.8rem; color:#6b7280; margin:0.6rem 0 1.25rem; }
     .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0.75rem 0 0.25rem; }
-    table.rapport-tall { width:100%; border-collapse:collapse; font-size:0.88rem; }
-    .rapport-tall th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-tall td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align:left; white-space:normal; }
+    /* Tabellene er .data-tabell i style.css, samme stil som aksjetabellene (06.12.2026). */
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-    @media (max-width: 30rem) {
-      table.rapport-tall, .rapport-tall tbody { display:block; }
-      .rapport-tall thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-      .rapport-tall tr { display:grid; grid-template-columns:1fr 1fr; column-gap:0.75rem; padding:0.5rem 0; border-bottom:1px solid #f3f4f6; }
-      .rapport-tall td { display:block; border:0; padding:0; text-align:left !important; white-space:normal; }
-      .rapport-tall td:first-child { grid-column:1 / -1; font-weight:600; font-size:0.85rem; margin-bottom:0.15rem; }
-      .rapport-tall td[data-p]::before { content:attr(data-p); display:block; font-size:0.68rem; color:#6b7280; text-transform:uppercase; letter-spacing:0.03em; }
-      .dark .rapport-tall tr { border-color:#1f2937; }
-      .dark .rapport-tall td[data-p]::before { color:#9ca3af; }
-    }
     .om-oppsummeringene { border-left:3px solid #d1d5db; background:#f3f4f6; border-radius:0.4rem; padding:0.8rem 1rem; font-size:0.85rem; color:#4b5563; margin:1.5rem 0; }
     .om-oppsummeringene p { margin:0 0 0.4rem; }
     .cta { margin-top:1.5rem; border-radius:0.75rem; padding:1.1rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
@@ -100,8 +87,6 @@
     .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
     .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
     .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
-    .dark .rapport-tall th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-tall td { border-color:#1f2937; }
     .dark .om-oppsummeringene { background:#111827; border-color:#374151; color:#9ca3af; }
     .dark .cta { background:#0f251b; border-color:#214d39; }
     .dark a { color:#6fa98a; }
@@ -115,36 +100,8 @@
     .endring { display:block; position:relative; font-size:0.75rem; color:#4b5563; }
     .rapport-flere .endring { font-size:inherit; }
     .endring abbr { text-decoration:none; }
-    .rapport-flere th { white-space:normal; }
-    table.rapport-flere { border-collapse:separate; border-spacing:0; }
-    table.rapport-serie { width:100%; font-size:0.88rem; }
-    .rapport-serie th { text-align:right; font-size:0.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.6rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
-    .rapport-serie td { padding:0.45rem 0.6rem; border-bottom:1px solid #f3f4f6; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
-    .rapport-serie td:first-child, .rapport-serie th:first-child { text-align:left; white-space:normal; min-width:8.5rem; max-width:9.5rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-    .rapport-flere.tabell-fast, .rapport-serie.tabell-fast { --fast-bg:#fff; --fast-bg-hode:#fff; --fast-bg-hover:#fff; }
-    /* Under 30rem stables `.rapport-tall` til rader med to tall på linjen. Det ga 982 px for seks
-       rader ved 390 px, og «Endring» sto ved siden av «Samme periode i fjor» selv om den er regnet
-       mot «Forrige rapport». Her er det en vanlig tabell som ruller sideveis med fast første kolonne,
-       som «Utvikling over tid», og kolonneoverskriftene sier hva hver kolonne er. */
-    .rapport-flere td[data-p]::before { display:none; }
-    @media (max-width: 30rem) {
-      table.rapport-flere { display:table; width:100%; }
-      .rapport-flere tbody { display:table-row-group; }
-      .rapport-flere thead { position:static; width:auto; height:auto; overflow:visible; clip:auto; display:table-header-group; }
-      .rapport-flere tr { display:table-row; padding:0; border:0; }
-      .rapport-flere th, .rapport-flere td { display:table-cell; padding:0.45rem 0.4rem; border:0; border-bottom:1px solid #f3f4f6; text-align:right !important; white-space:nowrap; vertical-align:top; }
-      .rapport-flere th { border-bottom-color:#e5e7eb; white-space:normal; }
-      .rapport-flere td:first-child, .rapport-flere th:first-child { text-align:left !important; white-space:normal; min-width:6.5rem; max-width:8rem; font-weight:600; font-size:0.85rem; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; }
-      .rapport-flere th:first-child { font-weight:600; }
-    }
     .dark .endring { color:#9ca3af; }
     .dark .tabell-forklaring { color:#9ca3af; }
-    @media (max-width: 30rem) {
-      .dark .rapport-flere th, .dark .rapport-flere td { border-bottom-color:#1f2937; }
-    }
-    .dark .rapport-serie th { color:#9ca3af; border-color:#1f2937; }
-    .dark .rapport-serie td { border-color:#1f2937; }
-    .dark .rapport-flere.tabell-fast, .dark .rapport-serie.tabell-fast { --fast-bg:#111827; --fast-bg-hode:#111827; --fast-bg-hover:#111827; --fast-kant:#374151; --fast-skygge:rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
@@ -229,7 +186,7 @@
 <p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/687251" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>
 <h3>Resultatet</h3>
 <p>BW LPG fikk et resultat etter skatt på 358,9 millioner dollar i tredje kvartal, mot 56,8 millioner i samme kvartal i fjor. Av det tilhørte 311,5 millioner aksjonærene (57,1 i fjor), og resultatet per aksje ble 2,05 dollar mot 0,38. Selskapet forklarer økningen med høyere inntekter fra skipsfarten, et bedre resultat i handelsdelen Product Services og en engangsgevinst fra salg av skip. Skipene tjente 84 100 dollar per tilgjengelige dag etter reisekostnader, og i spotmarkedet 115 300 dollar per dag mot 51 400 i fjor. Product Services hadde 117,8 millioner dollar i resultat etter skatt, mot et underskudd på 29,5 millioner i fjor. Egenkapitalavkastningen var 66 % på årsbasis.</p>
-<div class="tabell-ramme"><table class="rapport-tall rapport-flere tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th><span class="kol-rolle">Nå</span><span class="kol-periode">3. kv. 2026</span></th><th><span class="kol-rolle">Endring</span><span class="kol-periode">fra forrige rapport</span></th><th><span class="kol-rolle">Forrige rapport</span><span class="kol-periode">2. kv. 2026</span></th><th><span class="kol-rolle">Samme periode i fjor</span><span class="kol-periode">3. kv. 2025</span></th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="Nå&#10;3. kv. 2026">358,9 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+160,3 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">137,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">56,8 mill. USD</td></tr><tr><td>Resultat per aksje</td><td data-p="Nå&#10;3. kv. 2026">2,05 USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+159,5 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">0,79 USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">0,38 USD</td></tr><tr><td>Inntekter skipsfart (TCE)</td><td data-p="Nå&#10;3. kv. 2026">312,0 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+13,5 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">274,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">201,8 mill. USD</td></tr><tr><td>Kontantstrøm fra driften</td><td data-p="Nå&#10;3. kv. 2026">327,8 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+59,2 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">205,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">128,8 mill. USD</td></tr><tr><td>Utbytte per aksje</td><td data-p="Nå&#10;3. kv. 2026">1,30 USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+36,8 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">0,95 USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">0,40 USD</td></tr></tbody></table></div>
+<div class="tabell-ramme tett-ramme"><table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th><span class="kol-rolle">Nå</span><span class="kol-periode">3. kv. 2026</span></th><th><span class="kol-rolle">Endring</span><span class="kol-periode">fra forrige rapport</span></th><th><span class="kol-rolle">Forrige rapport</span><span class="kol-periode">2. kv. 2026</span></th><th><span class="kol-rolle">Samme periode i fjor</span><span class="kol-periode">3. kv. 2025</span></th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="Nå&#10;3. kv. 2026">358,9 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+160,3 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">137,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">56,8 mill. USD</td></tr><tr><td>Resultat per aksje</td><td data-p="Nå&#10;3. kv. 2026">2,05 USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+159,5 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">0,79 USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">0,38 USD</td></tr><tr><td>Inntekter skipsfart (TCE)</td><td data-p="Nå&#10;3. kv. 2026">312,0 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+13,5 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">274,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">201,8 mill. USD</td></tr><tr><td>Kontantstrøm fra driften</td><td data-p="Nå&#10;3. kv. 2026">327,8 mill. USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+59,2 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">205,9 mill. USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">128,8 mill. USD</td></tr><tr><td>Utbytte per aksje</td><td data-p="Nå&#10;3. kv. 2026">1,30 USD</td><td data-p="Endring&#10;fra forrige rapport"><span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>+36,8 %</span></td><td data-p="Forrige rapport&#10;2. kv. 2026">0,95 USD</td><td data-p="Samme periode i fjor&#10;3. kv. 2025">0,40 USD</td></tr></tbody></table></div>
 <p class="tabell-forklaring">«Forrige rapport» er rapporten for perioden rett før. Endringen er regnet ut av oss, i prosentpoeng (pp) for prosent, og tar ikke hensyn til engangsposter. En strek i en celle betyr at tallet ikke står i oppsummeringen.</p>
 <h3>Utbyttet</h3>
 <p>Styret vedtok 23. november et utbytte på 1,30 dollar per aksje for tredje kvartal, mot 0,95 dollar for andre kvartal og 0,40 dollar i samme kvartal i fjor. For aksjer i Euronext VPS er det 12,7189 kroner per aksje, mot 8,8914 kroner for andre kvartal. Aksjen handles uten utbytte på Oslo Børs fra 3. desember, og utbetalingen skjer rundt 14. desember. Utbyttet tilsvarer 92 % av resultatet etter skatt i skipsfartsdelen og 63 % av resultatet til aksjonærene.</p>
@@ -242,7 +199,7 @@
 <p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/681096" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>
 <h3>Resultatet</h3>
 <p>BW LPG fikk et resultat etter skatt på 137,9 millioner dollar i andre kvartal, mot 43,4 millioner i samme kvartal i fjor. Resultatet per aksje ble 0,79 dollar, mot 0,23. Selskapet forklarer økningen med høyere inntekter fra skipsfarten, der skipene tjente 74 000 dollar per tilgjengelige dag etter reisekostnader. Handelsdelen Product Services hadde en realisert handelsgevinst på 127 millioner dollar, men et underskudd etter skatt på 31 millioner. Selskapet forklarer det med en urealisert verdiendring på minus 145 millioner dollar på åpne posisjoner. Egenkapitalavkastningen var 27 % på årsbasis.</p>
-<div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>2. kv. 2026</th><th>2. kv. 2025</th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="2. kv. 2026">137,9 mill. USD</td><td data-p="2. kv. 2025">43,4 mill. USD</td></tr><tr><td>Resultat per aksje</td><td data-p="2. kv. 2026">0,79 USD</td><td data-p="2. kv. 2025">0,23 USD</td></tr><tr><td>Inntekter skipsfart (TCE)</td><td data-p="2. kv. 2026">274,9 mill. USD</td><td data-p="2. kv. 2025">152,7 mill. USD</td></tr><tr><td>Kontantstrøm fra driften</td><td data-p="2. kv. 2026">205,9 mill. USD</td><td data-p="2. kv. 2025">94,7 mill. USD</td></tr><tr><td>Utbytte per aksje</td><td data-p="2. kv. 2026">0,95 USD</td><td data-p="2. kv. 2025">0,22 USD</td></tr></tbody></table></div>
+<div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>2. kv. 2026</th><th>2. kv. 2025</th></tr></thead><tbody><tr><td>Resultat etter skatt</td><td data-p="2. kv. 2026">137,9 mill. USD</td><td data-p="2. kv. 2025">43,4 mill. USD</td></tr><tr><td>Resultat per aksje</td><td data-p="2. kv. 2026">0,79 USD</td><td data-p="2. kv. 2025">0,23 USD</td></tr><tr><td>Inntekter skipsfart (TCE)</td><td data-p="2. kv. 2026">274,9 mill. USD</td><td data-p="2. kv. 2025">152,7 mill. USD</td></tr><tr><td>Kontantstrøm fra driften</td><td data-p="2. kv. 2026">205,9 mill. USD</td><td data-p="2. kv. 2025">94,7 mill. USD</td></tr><tr><td>Utbytte per aksje</td><td data-p="2. kv. 2026">0,95 USD</td><td data-p="2. kv. 2025">0,22 USD</td></tr></tbody></table></div>
 <h3>Utbyttet</h3>
 <p>Styret vedtok 27. august et utbytte på 0,95 dollar per aksje for andre kvartal, mot 0,67 dollar for første kvartal og 0,22 dollar i samme kvartal i fjor. For aksjer i Euronext VPS ble det 8,8914 kroner per aksje. Aksjen ble handlet uten utbytte på Oslo Børs fra 7. september, og utbetalingen var rundt 16. september. Utbyttet tilsvarer 100 % av resultatet etter skatt i skipsfartsdelen og 120 % av resultatet til aksjonærene.</p>
 <h3>Ellers i rapporten</h3>

@@ -164,9 +164,9 @@
     .ai-oppsummering { border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; border: 1px solid; line-height: 1.75; }
     .ai-oppsummering h2 { margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
-    table { width: 100%; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    td { padding: 0.6rem 1rem; border-top: 1px solid; }
+    /* Tabellene er .data-tabell i .tett-ramme (style.css), samme stil som aksjetabellene
+       (06.12.2026). Rammen ruller sideveis selv; `.tabell-ramme` trengs ikke her. */
+    .tett-ramme { margin-bottom: 1.5rem; }
     .cta { text-align: center; margin-top: 2rem; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid; }
     .cta a { display: inline-block; background: #275f45; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #214d39; }
@@ -204,22 +204,7 @@
     .dark .rekke-seksjon, .dark .nedtur-seksjon, .dark .utbetalingsaar-seksjon, .dark .delaar-seksjon, .dark .betalt-seksjon, .dark .rapport-seksjon { background: #0f172a; border-color: #1e293b; }
     .dark .rekke-seksjon p, .dark .nedtur-seksjon p, .dark .utbetalingsaar-seksjon p, .dark .delaar-seksjon p, .dark .betalt-seksjon p, .dark .rapport-seksjon p { color: #cbd5e1; }
     .rapport-seksjon .rapport-meta { font-size: 0.78rem; color: #6b7280; margin-top: -0.4rem; }
-    .rapport-seksjon .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.25rem 0 0.75rem; }
-    .rapport-seksjon table.rapport-tall { display: table; margin: 0; font-size: 0.85rem; border: 0; background: transparent; }
-    .rapport-tall th { background: transparent !important; text-align: right; padding: 0.35rem 0.6rem; white-space: nowrap; }
-    .rapport-tall td { text-align: right; padding: 0.4rem 0.6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rapport-tall td:first-child, .rapport-tall th:first-child { text-align: left; white-space: normal; padding-left: 0; }
-    .rapport-seksjon .rapport-lenke { margin-bottom: 0; font-weight: 600; }
-    @media (max-width: 30rem) {
-      .rapport-seksjon table.rapport-tall, .rapport-seksjon .rapport-tall tbody { display: block; }
-      .rapport-seksjon .rapport-tall thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-      .rapport-seksjon .rapport-tall tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid #e2e8f0; }
-      .rapport-seksjon .rapport-tall td { display: block; border: 0; padding: 0; text-align: left; white-space: normal; background: transparent; }
-      .rapport-seksjon .rapport-tall td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.82rem; }
-      .rapport-seksjon .rapport-tall td[data-p]::before { content: attr(data-p); display: block; font-size: 0.66rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.03em; }
-      .dark .rapport-seksjon .rapport-tall tr { border-color: #1e293b; }
-      .dark .rapport-seksjon .rapport-tall td[data-p]::before { color: #94a3b8; }
-    }
+    .rapport-seksjon .tett-ramme, .betalt-seksjon .tett-ramme { margin: 0.25rem 0 0.75rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
     .dark .rapport-seksjon .rapport-meta { color: #94a3b8; }
     .rekke-seksjon { border-left: 3px solid #3f8a63; }
@@ -228,15 +213,9 @@
     /* Den mørke regelen over setter border-color på alle sider og tok med seg
        den gule kanten; varselet så ut som en vanlig boks (2026-10-19). */
     .dark .delaar-seksjon { border-left-color: #b98a3a; }
-    .betalt-seksjon .betalt-tabell { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.875rem; margin: 0.25rem 0 0.5rem; }
-    .betalt-seksjon .betalt-tabell th, .betalt-seksjon .betalt-tabell td { text-align: left; padding: 0.45rem 0.75rem; }
-    .betalt-seksjon .betalt-tabell td:not(:first-child), .betalt-seksjon .betalt-tabell th:not(:first-child) { white-space: nowrap; text-align: right; }
-    .betalt-tabell th { font-weight: 600; color: #6b7280; font-size: 0.75rem; }
-    .betalt-tabell td:not(:first-child) { font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .betalt-seksjon .betalt-tabell { display: table; } }
     .betalt-seksjon p.betalt-fotnote { font-size: 0.75rem; color: #6b7280; }
     .betalt-seksjon .nowrap { white-space: nowrap; }
-    .dark .betalt-tabell th, .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
+    .dark .betalt-seksjon p.betalt-fotnote { color: #94a3b8; }
     /* Nøytral variant: forklarer en observasjon, advarer ikke om en feil. */
     .delaar-seksjon.delaar-noytral { border-left-color: #94a3b8; }
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
@@ -317,10 +296,6 @@
     .desc { background: #fff; border-color: #e5e7eb; color: #374151; }
     .analyse, .ai-oppsummering { background: #fff; border-color: #e5e7eb; color: #374151; }
     h2 { color: #374151; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #fff; border-color: #e5e7eb; }
     .cta p { color: #374151; }
     .updated { color: #6b7280; }
@@ -360,10 +335,6 @@
     .dark .desc { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark .analyse, .dark .ai-oppsummering { background: #111827; border-color: #1f2937; color: #d1d5db; }
     .dark h2 { color: #d1d5db; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #111827; border-color: #1f2937; }
     .dark .cta p { color: #d1d5db; }
     .dark .updated { color: #9ca3af; }
@@ -572,15 +543,15 @@
   </script>
 </div>
 
-  <dl class="korttall"><div><dt>Neste kvartalsrapport</dt><dd>11. feb 2027</dd></div><div><dt>År med utbytte</dt><dd>2</dd></div><div><dt>P/E</dt><dd>18,9</dd></div><div><dt>Payout ratio</dt><dd>115 %</dd></div><div><dt>Markedsverdi</dt><dd>5,2 mrd NOK</dd></div></dl>
+  <dl class="korttall"><div><dt>Neste kvartalsrapport</dt><dd>11. feb 2027</dd></div><div><dt>År med utbytte</dt><dd>2</dd></div><div><dt>P/E</dt><dd>18,4</dd></div><div><dt>Payout ratio</dt><dd>115 %</dd></div><div><dt>Markedsverdi</dt><dd>5,2 mrd NOK</dd></div></dl>
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><table class="betalt-tabell"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>1,92 kr</td><td>6,51 %</td></tr><tr><td>2025</td><td>1,26 kr</td><td>4,27 %</td></tr></tbody></table><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2025.</p></div><div class="delaar-seksjon delaar-noytral"><h2>Utbetalingen er tilbakebetaling av kapital</h2><p>Ifølge selskapets siste utbyttemelding til Oslo Børs (5. nov 2026) betaler selskapet ut <strong>tilbakebetaling av innbetalt kapital</strong>, ikke utbytte i skattemessig forstand.</p><p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke skattepliktig når den utbetales. Den trekkes i stedet fra inngangsverdien din, slik at gevinsten blir tilsvarende større — og skatten kommer når du selger. Det gjelder også når tilbakebetalingen overstiger det du betalte for aksjen: inngangsverdien blir da negativ, og alt kommer med i gevinsten ved salg.</p><p>Klassifiseringen gjelder hver utbetaling for seg, og et selskap kan veksle mellom utbytte og tilbakebetaling. Den står i hver utbyttemelding.</p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>1,92 kr</td><td>6,51 %</td></tr><tr><td>2025</td><td>1,26 kr</td><td>4,27 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2025.</p></div><div class="delaar-seksjon delaar-noytral"><h2>Utbetalingen er tilbakebetaling av kapital</h2><p>Ifølge selskapets siste utbyttemelding til Oslo Børs (5. nov 2026) betaler selskapet ut <strong>tilbakebetaling av innbetalt kapital</strong>, ikke utbytte i skattemessig forstand.</p><p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke skattepliktig når den utbetales. Den trekkes i stedet fra inngangsverdien din, slik at gevinsten blir tilsvarende større — og skatten kommer når du selger. Det gjelder også når tilbakebetalingen overstiger det du betalte for aksjen: inngangsverdien blir da negativ, og alt kommer med i gevinsten ved salg.</p><p>Klassifiseringen gjelder hver utbetaling for seg, og et selskap kan veksle mellom utbytte og tilbakebetaling. Den står i hver utbyttemelding.</p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Moreld har hovedkontor i Stavanger og samler tre offshoreselskaper under ett tak. Moreld Apply gjør vedlikehold og modifikasjoner på plattformer på norsk sokkel. Ocean Installer legger rør, kabler og stigerør og gjør annet arbeid under vann, ofte som hele prosjekter fra prosjektering til installasjon. Global Maritime er et rådgivningsfirma innen marin teknikk. Aksjen kom på Euronext Growth i desember 2024 og ble flyttet til hovedlisten på Oslo Børs i juni 2025.</p><p>Kundene er oljeselskapene, og mye av arbeidet gjelder felt som allerede produserer. I desember 2025 fikk Ocean Installer et oppdrag fra Equinor på Mikkel-feltet i Norskehavet, der målet er å forlenge levetiden til feltet, og måneden før kom en stor kontrakt fra Vår Energi. Slikt arbeid henger mer på at feltene skal holdes i drift enn på nye utbyggingsbeslutninger. Ocean Installer leier konstruksjonsskipet Normand Vision fra Solstad, og i 2025 ble avtalen forlenget med opsjoner fram mot 2031. Leie binder mindre kapital enn eie, men leien løper også når det er lite å gjøre.</p><p>Moreld deler ut penger hvert kvartal. Styret vedtar utdelingen sammen med kvartalsrapportene i februar, mai, august og november, og målet er å dele ut mellom to og tre femdeler av justert resultat over tid. Utdelingene fra november 2025 og utover er ikke utbytte i skattemessig forstand, men tilbakebetaling av innbetalt kapital. For en personlig aksjonær i Norge betyr det at pengene ikke skattlegges når de kommer inn på kontoen. De trekkes i stedet fra inngangsverdien på aksjene, og skatten kommer som en større gevinst den dagen aksjene selges. Har aksjonæren dokumentert lavere innbetalt kapital enn utdelingen, regnes den som vanlig utbytte.</p></div>
 
-  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 5. nov 2026</p><p>Moreld fikk inntekter på 2 213 millioner kroner i tredje kvartal, mot 2 070 millioner i samme kvartal i fjor. Justert driftsresultat før avskrivninger (justert EBITDA uten IFRS 16) ble 376 millioner kroner, mot 178 millioner. Selskapet forklarer det med høy utnyttelse av fartøyene og god prosjektgjennomføring i Ocean Installer. Ordrereserven var 8,1 milliarder kroner ved utgangen av kvartalet, mot 5,7 milliarder ett år tidligere.</p><div class="tabell-ramme"><table class="rapport-tall"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Inntekter</td><td data-p="3. kv. 2026">2 213 mill. kr</td><td data-p="3. kv. 2025">2 070 mill. kr</td></tr><tr><td>Justert EBITDA</td><td data-p="3. kv. 2026">376 mill. kr</td><td data-p="3. kv. 2025">178 mill. kr</td></tr><tr><td>EBITDA-margin</td><td data-p="3. kv. 2026">16,7 %</td><td data-p="3. kv. 2025">8,4 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/MORLD/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
+  <div class="rapport-seksjon" id="kvartalsrapport"><h2>Siste kvartalsrapport: 3. kvartal 2026</h2><p class="rapport-meta">Lagt fram 5. nov 2026</p><p>Moreld fikk inntekter på 2 213 millioner kroner i tredje kvartal, mot 2 070 millioner i samme kvartal i fjor. Justert driftsresultat før avskrivninger (justert EBITDA uten IFRS 16) ble 376 millioner kroner, mot 178 millioner. Selskapet forklarer det med høy utnyttelse av fartøyene og god prosjektgjennomføring i Ocean Installer. Ordrereserven var 8,1 milliarder kroner ved utgangen av kvartalet, mot 5,7 milliarder ett år tidligere.</p><div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast"><thead><tr><th><span class="sr-only">Nøkkeltall</span></th><th>3. kv. 2026</th><th>3. kv. 2025</th></tr></thead><tbody><tr><td>Inntekter</td><td data-p="3. kv. 2026">2 213 mill. kr</td><td data-p="3. kv. 2025">2 070 mill. kr</td></tr><tr><td>Justert EBITDA</td><td data-p="3. kv. 2026">376 mill. kr</td><td data-p="3. kv. 2025">178 mill. kr</td></tr><tr><td>EBITDA-margin</td><td data-p="3. kv. 2026">16,7 %</td><td data-p="3. kv. 2025">8,4 %</td></tr></tbody></table></div><p class="rapport-lenke"><a href="/aksjer/MORLD/rapporter/#2026-q3">Hele oppsummeringen</a></p></div>
 
   <div class="investor-profil-seksjon"><div class="investor-badges-rad"><span class="investor-badge investor-risiko-hoy">Høy risiko</span><span class="investor-badge investor-mal">Høy yield</span><span class="investor-badge investor-mal">Kvartalsvis</span></div><div class="investor-forklaring risiko-hoy"><div class="investor-forklaring-tittel"><span class="investor-badge investor-risiko-hoy">Høy risiko</span></div><ul class="investor-forklaring-liste"><li>Syklisk sektor (Industri) — utbytte svinger med konjunkturer</li><li>Kort utbyttehistorikk (2 år) — begrenset dokumentasjon</li><li>Svært høy payout ratio (115 %) — lite buffer ved inntjeningsfall</li></ul></div><div class="investor-mal-seksjon"><p class="investor-mal-header">Passer for</p><div class="investor-mal-rad"><span class="investor-badge investor-mal">Høy yield</span><span class="investor-mal-tekst">Passer investorer som prioriterer løpende inntekt fremfor kursvekst. 6,8 % direkteavkastning er vesentlig over markedssnittet — vurder om utbyttet er bærekraftig på sikt.</span></div><div class="investor-mal-rad"><span class="investor-badge investor-mal">Kvartalsvis</span><span class="investor-mal-tekst">Passer investorer som trenger jevn kontantstrøm — utbyttet kommer fire ganger i året.</span></div></div></div>
 
@@ -596,7 +567,7 @@
   <h2>Historiske utbytter</h2><svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;display:block;margin-bottom:0.5rem;" aria-label="Historiske utbytter per aksje i NOK"><line x1="52" y1="148.0" x2="408" y2="148.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="152.0" text-anchor="end" font-size="10" fill="#9ca3af">0,0</text><line x1="52" y1="115.0" x2="408" y2="115.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="119.0" text-anchor="end" font-size="10" fill="#9ca3af">0,5</text><line x1="52" y1="82.0" x2="408" y2="82.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="86.0" text-anchor="end" font-size="10" fill="#9ca3af">1,0</text><line x1="52" y1="49.0" x2="408" y2="49.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="53.0" text-anchor="end" font-size="10" fill="#9ca3af">1,5</text><line x1="52" y1="16.0" x2="408" y2="16.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="20.0" text-anchor="end" font-size="10" fill="#9ca3af">2,0</text><rect class="hbar" x="123.0" y="64.8" width="36" height="83.2" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="301.0" y="21.3" width="36" height="126.7" rx="3" fill="#2f7352" opacity="0.85"/><text x="141.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2025</text><text x="319.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2026</text><rect class="htip-bg" x="89.0" y="36.8" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="141.0" y="51.8" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">1,26 NOK · 4,3 % yield</text><rect class="htrig" x="52.0" y="16" width="178.0" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="0"/><rect class="htip-bg" x="267.0" y="2.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="319.0" y="14.0" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">1,92 NOK · 6,5 % yield</text><rect class="htrig" x="230.0" y="16" width="178.0" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="1"/><text x="16" y="82.0" text-anchor="middle" font-size="10" fill="#9ca3af" transform="rotate(-90,16,82.0)">NOK per aksje</text></svg><script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}
 function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0');tx.setAttribute('opacity','0');}
-</script><table><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
+</script><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead><tbody>
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>1,92 NOK</td>
@@ -606,7 +577,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
           <td>2025</td>
           <td>1,26 NOK</td>
           <td>4,27 %</td>
-        </tr></tbody></table>
+        </tr></tbody></table></div>
 
   
 
@@ -628,7 +599,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
   <!-- ── NØKKELTALL ── -->
   <section id="nokkeltall">
 
-  <h2>Nøkkeltall</h2><table><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Industri</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>2,00 NOK</td></tr><tr><td>Direkteavkastning</td><td>6,78 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>2</td></tr><tr><td>P/E</td><td>18,9</td></tr><tr><td>Payout ratio</td><td>115 %</td></tr><tr><td>Markedsverdi</td><td>5,2 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>15,48 – 29,50 NOK</td></tr></tbody></table>
+  <h2>Nøkkeltall</h2><div class="tett-ramme"><table class="data-tabell"><thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead><tbody><tr><td>Sektor</td><td>Industri</td></tr><tr><td>Frekvens</td><td>Kvartalsvis</td></tr><tr><td>Utbytte per aksje</td><td>2,00 NOK</td></tr><tr><td>Direkteavkastning</td><td>6,78 %</td></tr><tr><td>5-årssnitt yield</td><td>—</td></tr><tr><td>År med utbytte</td><td>2</td></tr><tr><td>P/E</td><td>18,4</td></tr><tr><td>Payout ratio</td><td>115 %</td></tr><tr><td>Markedsverdi</td><td>5,2 mrd NOK</td></tr><tr><td>52-ukers kurs</td><td>15,48 – 29,50 NOK</td></tr></tbody></table></div>
 
   </section>
 
