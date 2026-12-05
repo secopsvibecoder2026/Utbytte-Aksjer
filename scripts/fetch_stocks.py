@@ -11271,21 +11271,24 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
             a = h["_aksje"]
             d = datetime.date.fromisoformat(h["dato"])
             y_ield = a.get("utbytte_yield") or 0
+            t = html.escape(a['ticker'])
+            sektor = a.get('sektor') or ''
+            sektor_celle = (f'<td class="tett-sektor"><a href="/aksjer/sektor/{_sektor_slug(sektor)}/">'
+                            f'{html.escape(sektor)}</a></td>' if sektor else '<td>—</td>')
             rader += f"""
         <tr>
+          <td><a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">{html.escape(_kort_selskapsnavn(a['navn']))}</span></a></td>
           <td class="dag">{d.day}. {MAANEDSNAVN[d.month][:3]}</td>
-          <td class="ticker"><a href="/aksjer/{html.escape(a['ticker'])}/">{html.escape(a['ticker'])}</a></td>
-          <td class="selskap">{html.escape(a['navn'])}</td>
-          <td class="skjul-smal">{html.escape(a.get('sektor') or '—')}</td>
-          <td class="metric">{_pst(y_ield, 2) if y_ield > 0 else '—'}</td>
-          <td class="skjul-smal">{_fmt_dato(a.get('ex_dato'))}</td>
+          <td class="tall tett-yield">{_pst(y_ield, 2) if y_ield > 0 else '—'}</td>
+          <td>{_fmt_dato(a.get('ex_dato'))}</td>
+          {sektor_celle}
         </tr>"""
         seksjoner += f"""
   <section id="mnd-{y}-{m:02d}">
     <h2>{MAANEDSNAVN[m].capitalize()} {y} <span class="antall">{len(rader_h)} rapporter</span></h2>
-    <div class="tabell-ramme">
-    <table>
-      <thead><tr><th>Dato</th><th>Ticker</th><th class="selskap">Selskap</th><th class="skjul-smal">Sektor</th><th>Yield</th><th class="skjul-smal">Ex-dato</th></tr></thead>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Rapporter i {MAANEDSNAVN[m]} {y}">
+      <thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Rapport</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dato</th><th scope="col" class="k-sektor">Sektor</th></tr></thead>
       <tbody>{rader}
       </tbody>
     </table>
@@ -11346,14 +11349,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     .liste-analyse p { margin:0 0 0.9rem; line-height:1.75; font-size:0.95rem; }
     section h2 { font-size:1.15rem; margin:2rem 0 0.6rem; }
     .antall { font-size:0.78rem; font-weight:500; color:#6b7280; margin-left:0.4rem; }
-    .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:0.6rem; }
-    table { width:100%; min-width:22rem; border-collapse:collapse; font-size:0.88rem; background:#fff; border:1px solid #e5e7eb; border-radius:0.6rem; }
-    th { background:#f3f4f6; color:#6b7280; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.03em; text-align:left; padding:0.5rem 0.75rem; white-space:nowrap; }
-    td { padding:0.55rem 0.75rem; border-top:1px solid #f3f4f6; white-space:nowrap; }
-    tr:hover td { background:#f9fafb; }
-    .dag { font-weight:600; }
-    .ticker a { color:#111827; font-weight:600; }
-    .metric { color:#111827; font-weight:600; }
+    /* Tabellene er tette aksjetabeller (.tett-tabell i style.css, 06.12.2026). */
     details { border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; padding:0.85rem 1rem; margin-bottom:0.6rem; }
     summary { font-weight:600; cursor:pointer; }
     details p { margin:0.6rem 0 0; font-size:0.92rem; color:#4b5563; }
@@ -11369,17 +11365,9 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     .alle-liste li { break-inside:avoid; }
     .alle-liste a { display:inline-flex; align-items:center; min-height:44px; }
     a { color:#2f7352; }
-    /* På smal skjerm må yield-kolonnen få plass uten at leseren må dra
-       tabellen sidelengs — selskapsnavnet kappes i stedet. */
-    @media (max-width: 34rem) {
-      .skjul-smal { display:none; }
-      td.selskap { max-width:8rem; overflow:hidden; text-overflow:ellipsis; }
-      td, th { padding-left:0.55rem; padding-right:0.55rem; }
-    }
 
     .dark body { background:#030712; color:#f3f4f6; }
     .dark .sub { color:#9ca3af; }
-    .dark .metric, .dark .ticker a { color:#f3f4f6; }
     .dark a { color:#6fa98a; }
     .dark .hopp a { background:#111827; border-color:#1f2937; color:#d1d5db; }
     .dark .hopp a:hover { border-color:#6fa98a; color:#6fa98a; }
@@ -11388,10 +11376,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
     .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
     details > summary { margin:-0.85rem -1rem; padding:0.85rem 1rem; }
-    .dark table { background:#111827; border-color:#1f2937; }
-    .dark th { background:#1f2937; color:#9ca3af; }
-    .dark td { border-color:#1f2937; }
-    .dark tr:hover td { background:#1f2937; }
     .dark .antall, .dark .updated { color:#9ca3af; }
     .dark details { background:#111827; border-color:#1f2937; }
     .dark details p { color:#9ca3af; }

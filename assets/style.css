@@ -1378,6 +1378,7 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
   .tett-tabell th.k-rate { width: 10.5rem; }
   .tett-tabell th.k-ex { width: 12.75rem; }
   .tett-tabell th.k-sektor { width: 10rem; }
+  .tett-tabell th.k-dato { width: 6.5rem; }
   .tett-sektor a { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; font-size: 0.8125rem; }
   .tett-tabell td { overflow: hidden; text-overflow: ellipsis; }
   .tett-tabell td:first-child { overflow: visible; }

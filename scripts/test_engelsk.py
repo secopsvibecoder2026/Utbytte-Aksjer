@@ -148,6 +148,18 @@ class TestSammeUtseende(unittest.TestCase):
         # Ett sett med temaskript: to ville slått mørk modus av og på igjen.
         self.assertEqual(side.count("getElementById('dark-toggle')"), 1)
 
+    def test_tabellene_har_samme_stil_som_de_norske(self):
+        """Tabellene på aksjesiden er .data-tabell og oversikten er en tett aksjetabell med
+        fast aksjekolonne, som på /aksjer/ (06.12.2026). Ingen egne tabellregler i sidens CSS."""
+        data = _data()
+        a = next(x for x in data if x["ticker"] == "EQNR")
+        side = en.aksje_side_en(a, DAG)
+        self.assertEqual(side.count('<table class="en-tabell data-tabell">'), side.count("<table"))
+        oversikt = en.oversikt_side_en([x for x in data if x["ticker"] in fs.EN_TICKERE], DAG)
+        self.assertIn('<table class="tett-tabell tabell-fast tett-stablet en-oversikt"', oversikt)
+        self.assertIn('<span class="tett-ticker">EQNR</span>', oversikt)
+        self.assertNotRegex(en.CSS, r"(?:en-tabell|en-oversikt)[^{}]*\{")
+
     def test_kursgrafen_er_lik_bortsett_fra_ordene(self):
         hist = [{"d": "2026-01-02", "k": 100.0}, {"d": "2026-06-01", "k": 110.0}]
         nb, en_ = fs.kursgraf_html("X", hist, "NOK"), fs.kursgraf_html("X", hist, "NOK", "en")

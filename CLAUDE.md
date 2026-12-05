@@ -6836,3 +6836,21 @@ pair `.tett-tabell …, .data-tabell …`, so the two cannot drift apart.
 
 Tests: `TestRapportUtvikling` (two rewritten, one replaced by
 `test_smal_skjerm_stabler_ingen_rapporttabell`).
+
+### The same table on `/rapportkalender/` and `/en/stocks/` (2026-12-06)
+
+- **`/rapportkalender/`**: each month is a `tett-tabell tabell-fast
+  tett-stablet` with the stock fixed (ticker and short name), then report
+  date, yield, ex-date and sector. Sector stands last so that the stock, the
+  date and the yield show at 390 px without scrolling; the old page hid sector
+  and ex-date under 34rem for the same reason. The page's own `table`, `th`,
+  `td`, `.ticker`, `.metric` and `.skjul-smal` rules are gone. `k-dato`
+  (6.5rem) is a new width class.
+- **`/en/stocks/`**: the overview is a dense table with the ticker and name
+  fixed. The phone cards (`.en-oversikt tr { display: grid }`) and every
+  `en-tabell`/`en-oversikt` rule in `engelsk.CSS` are gone.
+- Measured at 320, 390, 768 and 1280 px in both themes: no page overflow, rows
+  44 px, the stock fixed and hittable at full sideways scroll.
+
+Tests: `TestRapportkalender` (+1, one rewritten for the short names),
+`TestSammeUtseende` (+1).
