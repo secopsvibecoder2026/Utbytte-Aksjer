@@ -351,6 +351,25 @@ class TestUtbyttekalenderTabell(unittest.TestCase):
         self.assertIn("kjøp senest tor. 19. nov", html)
         self.assertIn("Foreslått", html)
 
+    def test_tett_tabell_som_de_andre_aksjetabellene(self):
+        """Samme tette rader og faste aksjekolonne som /aksjer/ (06.12.2026). Aksjen
+        er én celle med tickeren og navnet under; ingen egen Ticker-kolonne."""
+        rader = fs.kalender_rader(self._aksjer(), self.I_DAG)
+        html = fs.lag_kalender_kropp(rader, self.I_DAG)
+        self.assertIn('class="kal-tabell tett-tabell tabell-fast tett-stablet"', html)
+        self.assertIn('class="kal-ramme tabell-ramme tett-ramme"', html)
+        self.assertIn('<a href="/aksjer/DOF/"><span class="tett-ticker">DOF</span>'
+                      '<span class="tett-navn">', html)
+        self.assertNotIn('data-kol="ticker"', html)
+        self.assertNotIn("kal-ticker", html)
+        hode = re.findall(r'data-kol="(\w+)"', html)
+        self.assertEqual(hode[0], "selskap")
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        css = open(os.path.join(rot, "assets", "style.css"), encoding="utf-8").read()
+        self.assertNotIn("td:nth-child", css[css.index("Utbyttekalenderen"):css.index("TRYKKFLATER")])
+        js = open(os.path.join(rot, "assets", "utbyttekalender.js"), encoding="utf-8").read()
+        self.assertNotRegex(js, r"cells\[\d+\]")
+
     def test_tittel_og_meta(self):
         self.assertEqual(fs.kalender_tittel(self.I_DAG),
                          "Utbyttekalender 2026: ex-datoer, beløp og siste kjøpsdag")

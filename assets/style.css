@@ -1003,26 +1003,21 @@ section[id] { scroll-margin-top: 100px; }
 /* ── Utbyttekalenderen (/utbyttekalender/), 16.11.2026 ──────────────────────
    Tabellen skrives ferdig av datajobben. Stilene ligger her og ikke som
    Tailwind-klasser på hver celle, så de 250–400 radene holder HTML-en liten. */
-.kal-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; }
-.dark .kal-ramme { border-color: #1f2937; background: #111827; }
-.kal-tabell { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-.kal-tabell th { text-align: left; font-weight: 600; color: #4b5563; background: #f9fafb; padding: 0.55rem 0.6rem; white-space: nowrap; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; }
-.dark .kal-tabell th { color: #9ca3af; background: #1f2937; border-color: #374151; }
-.kal-tabell td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #f3f4f6; color: #111827; white-space: nowrap; vertical-align: top; }
-.dark .kal-tabell td { border-color: #1f2937; color: #f3f4f6; }
-.kal-tabell tbody tr:last-child td { border-bottom: 0; }
-.kal-tabell .kal-selskap { white-space: normal; min-width: 9rem; }
-.kal-tabell .kal-selskap a { color: #275f45; font-weight: 600; text-decoration: none; }
-.kal-tabell .kal-selskap a:hover { text-decoration: underline; }
-.dark .kal-tabell .kal-selskap a { color: #6fa98a; }
-.kal-tabell .kal-ticker { font-weight: 600; }
-.kal-tabell .kal-sektor { white-space: normal; color: #4b5563; }
+/* Siden 06.12.2026 er tabellen en tett tabell som de andre aksjetabellene
+   (.tett-tabell, .tabell-fast): aksjen står fast til venstre med navnet under
+   tickeren, og tabellen ruller sideveis i rammen på telefon. Reglene her er
+   bare det kalenderen har i tillegg. */
+.kal-tabell.tett-tabell th { padding-top: 0; padding-bottom: 0; height: 2.25rem; }
+.kal-tabell .kal-sektor { color: #4b5563; }
 .dark .kal-tabell .kal-sektor { color: #9ca3af; }
-.kal-tabell .kal-tall { text-align: right; }
-.kal-tabell th[data-kol="utbytte"], .kal-tabell th[data-kol="yield"] { text-align: right; }
 .kal-tabell .kal-status-foreslatt { color: #805a22; font-weight: 600; }
 .dark .kal-tabell .kal-status-foreslatt { color: #cfa65a; }
 .kal-tabell .kal-status-betalt { color: #6b7280; }
+.dark .kal-tabell .kal-status-betalt { color: #9ca3af; }
+.kal-tabell td.kal-handling { padding: 0; }
+@media (min-width: 64rem) {
+  .kal-tabell.tett-tabell { table-layout: auto; }
+}
 .kalender-lenke { margin-top: 0.75rem; }
 
 /* Kontrollene finnes bare med JavaScript (assets/utbyttekalender.js). */
@@ -1058,7 +1053,7 @@ section[id] { scroll-margin-top: 100px; }
 .dark .kal-lenkeknapp { color: #6fa98a; }
 .kal-sortknapp { all: unset; cursor: pointer; display: inline-flex; gap: 0.25rem; align-items: center; }
 .kal-pil { font-size: 0.65rem; color: #2f7352; min-width: 0.6rem; }
-.kal-radknapper { display: inline-flex; gap: 0.1rem; margin-right: 0.35rem; vertical-align: middle; }
+.kal-radknapper { display: inline-flex; gap: 0.1rem; vertical-align: middle; }
 .kal-ikon { background: none; border: 0; padding: 0.15rem; color: #9ca3af; cursor: pointer; line-height: 0; border-radius: 0.25rem; }
 .kal-ikon:hover { color: #275f45; }
 .kal-stjerne svg path { fill: none; }
@@ -1089,24 +1084,8 @@ button.kal-dag:hover, .kal-dag-valgt { background: #f3f7f5; }
 .kal-dagliste a { color: #275f45; font-weight: 600; }
 .dark .kal-dagliste a { color: #6fa98a; }
 
-/* Mobil: hver rad blir et kort. Samme tabell, bare CSS, så det virker også uten JavaScript. */
+/* Mobil: månedsvisningen blir tettere. Tabellen ruller sideveis (se over). */
 @media (max-width: 639px) {
-  .kal-ramme { border: 0; background: none; overflow: visible; }
-  .kal-tabell, .kal-tabell tbody, .kal-tabell tr, .kal-tabell td { display: block; }
-  .kal-tabell thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .kal-tabell tr { border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; padding: 0.6rem 0.75rem; margin-bottom: 0.6rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; }
-  .dark .kal-tabell tr { border-color: #1f2937; background: #111827; }
-  .kal-tabell td { border: 0; padding: 0.15rem 0; white-space: normal; text-align: left !important; }
-  .kal-tabell td::before { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.03em; color: #6b7280; }
-  .kal-tabell td:nth-child(1) { grid-column: 1 / -1; font-size: 0.9375rem; }
-  .kal-tabell td:nth-child(2), .kal-tabell td:nth-child(3), .kal-tabell td:nth-child(9) { display: none; }
-  .kal-tabell td:nth-child(4)::before { content: "Utbytte"; }
-  .kal-tabell td:nth-child(5)::before { content: "Yield"; }
-  .kal-tabell td:nth-child(6)::before { content: "Ex-dato"; }
-  .kal-tabell td:nth-child(7)::before { content: "Kjøp senest"; }
-  .kal-tabell td:nth-child(8)::before { content: "Betaling"; }
-  .kal-tabell td:nth-child(10)::before { content: "Status"; }
-  .kal-tabell td:nth-child(6), .kal-tabell td:nth-child(7) { font-weight: 600; }
   .kal-dag { min-height: 3rem; }
   .kal-merke:nth-of-type(n+2) { display: none; }
 }
