@@ -6656,3 +6656,22 @@ rest of the prototype is in `ROADMAP.md` under «Design: resten av prototypen».
   at 390 px.
 
 Tests: `TestForsideTopp` (7) and `tests/forside-sok.test.js` (4).
+
+## The menu in the prototype's style (2026-12-05)
+
+The owner liked the menu in the design prototype. Only its look was taken
+over, and only in `assets/style.css`, so every page gets it at once, the
+generated ones included, and the markup `TestSidemeny` guards is unchanged.
+
+- **Look:** a 52 px bar in the page's own background (white, and gray-950
+  instead of the old slate `#0f172a` in dark mode), no shadow, grey links
+  without a background, and the current page in full text colour with a green
+  line under it. In the hamburger menu the line stands to the left.
+  «Åpne app» has a border instead of the green fill.
+- **Kept on purpose:** the submenus, the hamburger menu on phones (a sideways
+  scrolling row would hide the submenus, the fault fixed on 17 October) and the
+  logo with its own colours.
+- **Measured** at 390 and 1280 px in both themes on four pages: no horizontal
+  scroll. At 1280 px links under 44 px went from 9 to 2 (the logo and «Åpne
+  app»), since the links now fill the bar. On phones «Åpne app» keeps its
+  44 px tap area with the border drawn inside it.
