@@ -1016,10 +1016,21 @@ class TestRapportkalender(unittest.TestCase):
 
     def test_bare_kommende_datoer(self):
         h = self._generer()
-        self.assertIn("Alfa ASA", h)        # 15. okt, framover
-        self.assertIn("Beta ASA", h)        # 3. nov, framover
-        self.assertNotIn("Gamma ASA", h)    # passert
-        self.assertNotIn("Delta ASA", h)    # ingen rapport_dato
+        rad = '<span class="tett-ticker">{}</span>'
+        self.assertIn(rad.format("AAA"), h)       # 15. okt, framover
+        self.assertIn(rad.format("BBB"), h)       # 3. nov, framover
+        self.assertNotIn(rad.format("CCC"), h)    # passert
+        self.assertNotIn(rad.format("DDD"), h)    # ingen rapport_dato
+
+    def test_tett_tabell_som_aksjetabellene(self):
+        """Samme tette rader og faste aksjekolonne som /aksjer/ (06.12.2026), og ingen egne
+        tabellregler eller skjulte kolonner på smal skjerm i sidens CSS."""
+        h = self._generer()
+        self.assertIn('<table class="tett-tabell tabell-fast tett-stablet" aria-label="Rapporter i oktober 2026">', h)
+        self.assertIn('<td><a href="/aksjer/AAA/"><span class="tett-ticker">AAA</span>', h)
+        css = h.split("<style>")[1].split("</style>")[0]
+        self.assertNotRegex(css, r"(?m)^\s*(?:\.dark )?(?:table|th|td|tr:hover td)\s*\{")
+        self.assertNotIn("skjul-smal", h)
 
     def test_ett_selskap_en_rad(self):
         # Selv om hendelser.json skulle inneholde et titalls datoer for samme

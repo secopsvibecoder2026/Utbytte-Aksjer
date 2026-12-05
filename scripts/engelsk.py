@@ -494,21 +494,12 @@ CSS_BASIS = """
 """
 
 CSS = """
-    .en-tabell td, .norsk-boks p { color: inherit; }
+    .norsk-boks p { color: inherit; }
     section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Tabellene på aksjesidene er .data-tabell i style.css (06.12.2026). Reglene
-       under gjelder bare oversikten på /en/stocks/. */
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
     .tett-ramme { margin-bottom: 0.5rem; }
-    table.en-oversikt { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff;
-      border: 1px solid #e5e7eb; border-radius: 0.75rem; overflow: hidden; }
-    .dark table.en-oversikt { background: #111827; border-color: #1f2937; }
-    .en-oversikt th, .en-oversikt td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .dark .en-oversikt th, .dark .en-oversikt td { border-color: #1f2937; }
-    .en-oversikt tr:last-child td { border-bottom: 0; }
-    .en-oversikt th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; }
-    .en-oversikt .tall { text-align: right; white-space: nowrap; }
     .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
     .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
     .dark .varsel { background: rgba(87,61,27,0.25); }
@@ -516,20 +507,6 @@ CSS = """
     .om p { margin: 0 0 1rem; }
     .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
     .dark .en-nav-lenke { color: #d1d5db; }
-    .en-oversikt td { vertical-align: top; }
-    .en-ex { white-space: nowrap; }
-    /* Telefon: selskap, utbytte og yield på én linje, ex-datoen under. */
-    @media (max-width: 40rem) {
-      .en-sektor { display: none; }
-      .en-oversikt thead .en-ex { display: none; }
-      .en-oversikt tr { display: grid; grid-template-columns: 1fr auto auto; border-bottom: 1px solid #e5e7eb; }
-      .dark .en-oversikt tr { border-color: #1f2937; }
-      .en-oversikt td { border-bottom: 0; }
-      .en-oversikt td.en-ex { grid-column: 1 / -1; padding-top: 0; font-size: 0.85rem; color: #4b5563; }
-      .dark .en-oversikt td.en-ex { color: #9ca3af; }
-      .en-oversikt td.en-ex::before { content: "Ex-dividend: "; }
-      .en-oversikt thead tr { border-bottom: 1px solid #e5e7eb; }
-    }
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
@@ -749,11 +726,11 @@ def oversikt_side_en(aksjer, today):
     for a in sorted(aksjer, key=lambda x: -(x.get("markedsverdi_mrd") or 0)):
         upa = a.get("utbytte_per_aksje") or 0
         rader.append(
-            f'<tr><td><a href="{url_en(a["ticker"])}">{html.escape(kort_navn(a))}</a>'
-            f' <span class="note">{a["ticker"]}</span></td>'
+            f'<tr><td><a href="{url_en(a["ticker"])}"><span class="tett-ticker">{a["ticker"]}</span>'
+            f'<span class="tett-navn">{html.escape(kort_navn(a))}</span></a></td>'
             f'<td class="en-sektor">{SEKTOR_EN.get(a.get("sektor"), "")}</td>'
             f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}</td>'
-            f'<td class="tall">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
+            f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
             f'<td class="en-ex">{_ex_celle(a, today)}</td></tr>')
     smule, ld = _smule([("Stocks", "/en/stocks/")])
     innhold = f"""  {smule}
@@ -762,9 +739,10 @@ def oversikt_side_en(aksjer, today):
   dividend per share, the yield at today's price and when the shares usually go ex-dividend. The
   figures come from the same data as the Norwegian pages and are updated every trading day. Each
   company page explains the withholding tax that applies if you live outside Norway.</p>
-  <div class="tabell-ramme"><table class="en-tabell en-oversikt"><thead><tr><th>Company</th>
-  <th class="en-sektor">Sector</th><th class="tall">Dividend a year</th><th class="tall">Yield</th>
-  <th class="en-ex">Ex-dividend</th></tr></thead><tbody>
+  <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
+  aria-label="Dividend stocks"><thead><tr><th scope="col">Stock</th>
+  <th scope="col" class="en-sektor k-sektor">Sector</th><th scope="col" class="tall k-rate">Dividend a year</th>
+  <th scope="col" class="tall k-yield">Yield</th><th scope="col" class="en-ex k-ex">Ex-dividend</th></tr></thead><tbody>
   {"".join(rader)}
   </tbody></table></div>
   <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
