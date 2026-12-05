@@ -8580,5 +8580,86 @@ class TestTallkontroll3011(unittest.TestCase):
         self.assertEqual(fs.maaneder_kilde(bwo, mnd, dagen_foer), ("aar", 2026, 11))
 
 
+class TestForsideTopp(unittest.TestCase):
+    """Toppen på forsiden (05.12.2026): søk og tre tall, skrevet av datajobben."""
+
+    I_DAG = datetime.date(2026, 12, 5)
+
+    @staticmethod
+    def _a(t, mv, y, ex=None, **kw):
+        a = {"ticker": t, "navn": f"{t} ASA", "sektor": "Finans", "markedsverdi_mrd": mv,
+             "utbytte_yield": y, "ex_dato": ex}
+        a.update(kw)
+        return a
+
+    def _katalog(self):
+        return [
+            self._a("AAA", 100, 4.0, "2026-12-05"),              # ex i dag: for sent, teller ikke
+            self._a("BBB", 300, 6.0, "2026-12-06"),              # i morgen: teller
+            self._a("CCC", 50, 8.0, "2027-01-04"),               # dag 30: teller
+            self._a("DDD", 20, 2.0, "2027-01-05"),               # dag 31: teller ikke
+            self._a("EEE", 10, 0),                               # betaler ikke
+            self._a("FFF", 5, 40.0, hendelse={"type": "fusjon", "dato": "2026-11-01", "melding": "1", "tekst": "Fusjon."}),  # på vei ut
+        ]
+
+    def test_tallene(self):
+        t = fs.forside_tall(self._katalog(), self.I_DAG)
+        self.assertEqual(t["aksjer"], 6)
+        self.assertEqual(t["betalere"], 4)
+        self.assertEqual(t["median_yield"], 5.0)
+        self.assertEqual(t["ex_dager"], 2)
+
+    def test_uten_betalere_gir_strek(self):
+        blokk = fs.lag_forside_topp([self._a("EEE", 1, 0)], self.I_DAG)
+        self.assertIn("<dd>—</dd>", blokk)
+
+    def test_sokedata_er_gyldig_json_storst_forst(self):
+        k = self._katalog() + [self._a("ZZZ", 1, 3.0, navn="Ond </script> ASA")]
+        blokk = fs.lag_forside_topp(k, self.I_DAG)
+        self.assertEqual(blokk.count("</script>"), 1)
+        m = re.search(r'<script type="application/json" id="sok-data">(.*?)</script>', blokk, re.S)
+        data = json.loads(m.group(1))
+        self.assertEqual([r[0] for r in data][:3], ["BBB", "AAA", "CCC"])
+        self.assertEqual(data[0], ["BBB", "BBB", "Finans", 6.0])
+        self.assertIn("Ond </script>", [r[1] for r in data][-1])
+
+    def test_osebx_linje(self):
+        self.assertEqual(fs._osebx_linje({}), "")
+        self.assertEqual(fs._osebx_linje({"2026-12-04": 2127.27}), "")
+        opp = fs._osebx_linje({"2026-12-03": 2125.46, "2026-12-04": 2127.27})
+        self.assertIn("2\u00a0127,27", opp)
+        self.assertIn('class="topp-opp">+0,09\u00a0%', opp)
+        self.assertIn("Sluttkurs fre. 4. des", opp)
+        ned = fs._osebx_linje({"2026-12-03": 2000, "2026-12-04": 1980})
+        self.assertIn('class="topp-ned">\u22121,00\u00a0%', ned)
+
+    def test_oppdater_er_idempotent_og_krever_markor(self):
+        with tempfile.TemporaryDirectory() as d:
+            sti = os.path.join(d, "index.html")
+            with open(sti, "w", encoding="utf-8") as f:
+                f.write("<main>\n  <!--TOPP:START-->\n  <!--TOPP:SLUTT-->\n</main>")
+            self.assertTrue(fs.oppdater_forside_topp(self._katalog(), d, self.I_DAG))
+            self.assertFalse(fs.oppdater_forside_topp(self._katalog(), d, self.I_DAG))
+            with open(sti, "w", encoding="utf-8") as f:
+                f.write("<main></main>")
+            self.assertFalse(fs.oppdater_forside_topp(self._katalog(), d, self.I_DAG))
+
+    def test_forsiden_i_repoet(self):
+        with open(os.path.join(_REPO, "index.html"), encoding="utf-8") as f:
+            side = f.read()
+        self.assertIn("Norske utbytteaksjer — yield, ex-dato og historikk", side)
+        self.assertIn('id="sok-felt"', side)
+        self.assertIn('src="/assets/forside-sok.js"', side)
+        self.assertLess(side.index("<!--TOPP:START-->"), side.index("<!--LISTE:START-->"))
+        blokk = side[side.index("<!--TOPP:START-->"):side.index("<!--TOPP:SLUTT-->")]
+        self.assertIn('id="sok-data"', blokk)
+        self.assertIn("topp-tall", blokk)
+
+    def test_kalles_fra_begge_skriptene(self):
+        for navn in ("fetch_stocks.py", "regenerer_sider.py"):
+            with open(os.path.join(_REPO, "scripts", navn), encoding="utf-8") as f:
+                self.assertIn("oppdater_forside_topp(", f.read(), navn)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

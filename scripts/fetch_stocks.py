@@ -13283,6 +13283,7 @@ def main():
     oppdater_aarstall_i_sider(root_dir)
     oppdater_forside_uka(resultater, root_dir)
     oppdater_forside_liste(resultater, root_dir)
+    oppdater_forside_topp(resultater, root_dir, osebx=output.get("osebx_historikk"))
     oppdater_forside_artikler(root_dir)
     oppdater_kalender_maaneder(resultater, root_dir)
     oppdater_utbyttekalender(resultater, root_dir)
@@ -14486,6 +14487,111 @@ def oppdater_forside_liste(aksjer, root_dir: str, i_dag=None):
     if not blokk:
         return False
     nytt = _LISTE_MONSTER.sub(lambda m: "<!--LISTE:START-->\n" + blokk + "\n  <!--LISTE:SLUTT-->", innhold, count=1)
+    if nytt == innhold:
+        return False
+    with open(sti, "w", encoding="utf-8") as f:
+        f.write(nytt)
+    return True
+
+
+# ── Toppen på forsiden: søk og tre tall (05.12.2026) ─────────────────────────
+# Eieren valgte forslag A fra prototypen: et søkefelt midt på og tre tall under.
+# Tallene og søkedataene står mellom <!--TOPP:START--> og <!--TOPP:SLUTT--> og
+# skrives av datajobben, så Google leser tallene og de kan ikke vise noe annet
+# enn dataene. Selve søket gjøres av assets/forside-sok.js i nettleseren.
+
+FORSIDE_EX_DAGER = 30
+_TOPP_MONSTER = re.compile(r"<!--TOPP:START-->.*?<!--TOPP:SLUTT-->", re.S)
+
+
+def forside_tall(aksjer, i_dag):
+    """Tallene under søket. Ren funksjon.
+
+    - `aksjer`: katalogstørrelsen, fra `antall_i_katalog()`;
+    - `median_yield` og `betalere`: blant aksjene som betaler og står i
+      rangeringene (`i_rangering()`), så BlueNord og andre som er på vei ut
+      ikke drar medianen;
+    - `ex_dager`: kunngjorte ex-datoer etter i dag og innen `FORSIDE_EX_DAGER`.
+      Ex-dagen selv er ikke med: da er det for sent å kjøpe.
+    """
+    import statistics
+    yields = [a["utbytte_yield"] for a in aksjer
+              if (a.get("utbytte_yield") or 0) > 0 and i_rangering(a)]
+    slutt = i_dag + datetime.timedelta(days=FORSIDE_EX_DAGER)
+    ex = sum(1 for a in aksjer
+             if (d := _iso_dato(a.get("ex_dato"))) and i_dag < d <= slutt)
+    return {
+        "aksjer": antall_i_katalog(aksjer),
+        "median_yield": statistics.median(yields) if yields else None,
+        "betalere": len(yields),
+        "ex_dager": ex,
+    }
+
+
+def _osebx_linje(osebx):
+    """«OSEBX 2 127,27 +0,09 % · sluttkurs fre. 4. des», eller "" uten to punkter."""
+    try:
+        punkter = sorted((k, float(v)) for k, v in (osebx or {}).items() if v)
+    except (TypeError, ValueError):
+        return ""
+    if len(punkter) < 2 or punkter[-2][1] <= 0:
+        return ""
+    d = _iso_dato(punkter[-1][0])
+    if not d:
+        return ""
+    naa, for_ = punkter[-1][1], punkter[-2][1]
+    pst = (naa / for_ - 1) * 100
+    retning = "opp" if pst > 0 else ("ned" if pst < 0 else "flat")
+    fortegn = "+" if pst > 0 else ("−" if pst < 0 else "")
+    return (f'<p class="topp-marked"><span>OSEBX <b>{_nf_tusen(naa, 2)}</b> '
+            f'<span class="topp-{retning}">{fortegn}{_pst(abs(pst), 2)}</span></span>'
+            f'<span>Sluttkurs {_kort_dato(d)}</span></p>')
+
+
+def lag_forside_topp(aksjer, i_dag, osebx=None):
+    """HTML-en mellom TOPP-markørene: tallene, OSEBX-linjen og søkedataene."""
+    import html as _html
+    t = forside_tall(aksjer, i_dag)
+    median = _pst(t["median_yield"], 1) if t["median_yield"] is not None else "—"
+    tall = (
+        '  <dl class="topp-tall">\n'
+        f'    <div><dt>Aksjer</dt><dd>{t["aksjer"]}</dd><small>{markedsplass_tekst(aksjer)}</small></div>\n'
+        f'    <div><dt>Median yield</dt><dd>{median}</dd><small>{t["betalere"]} betaler utbytte</small></div>\n'
+        f'    <div><dt>Ex-datoer</dt><dd>{t["ex_dager"]}</dd><small>kunngjort, neste {FORSIDE_EX_DAGER} dager</small></div>\n'
+        '  </dl>'
+    )
+    rader = [[a["ticker"], _kort_selskapsnavn(a.get("navn") or "") or a["ticker"],
+              a.get("sektor") or "", round(a.get("utbytte_yield") or 0, 2)]
+             for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0))
+             if _TICKER_RE.match(a.get("ticker") or "")]
+    # «</» i JSON-en kunne avsluttet script-blokken; escapes som JSON-strengen «<\/».
+    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    marked = _osebx_linje(osebx)
+    return (tall + ("\n  " + marked if marked else "")
+            + f'\n  <script type="application/json" id="sok-data">{data}</script>')
+
+
+def oppdater_forside_topp(aksjer, root_dir: str, i_dag=None, osebx=None):
+    """Fyller tallene og søkedataene øverst på forsiden. True når filen ble endret."""
+    if i_dag is None:
+        try:
+            from zoneinfo import ZoneInfo
+            i_dag = datetime.datetime.now(ZoneInfo("Europe/Oslo")).date()
+        except ImportError:
+            i_dag = datetime.date.today()
+    sti = os.path.join(root_dir, "index.html")
+    try:
+        with open(sti, encoding="utf-8") as f:
+            innhold = f.read()
+    except OSError:
+        return False
+    if not _TOPP_MONSTER.search(innhold):
+        print("  Forsiden mangler <!--TOPP:START-->-markøren; toppen er ikke oppdatert.")
+        return False
+    if not aksjer:
+        return False
+    blokk = lag_forside_topp(aksjer, i_dag, osebx)
+    nytt = _TOPP_MONSTER.sub(lambda m: "<!--TOPP:START-->\n" + blokk + "\n  <!--TOPP:SLUTT-->", innhold, count=1)
     if nytt == innhold:
         return False
     with open(sti, "w", encoding="utf-8") as f:
