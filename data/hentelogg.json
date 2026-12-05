@@ -1,6 +1,6 @@
 {
-  "sist_oppdatert": "2026-12-05T11:29:45Z",
-  "antall_ok": 155,
+  "sist_oppdatert": "2026-12-05T11:59:31Z",
+  "antall_ok": 156,
   "antall_feil": 0,
   "tickere": {
     "EQNR": {
@@ -175,7 +175,7 @@
       "ok": true,
       "vart_navn": "AF Gruppen ASA",
       "yahoo_navn": "AF Gruppen ASA",
-      "markedsverdi": 24129257472.0,
+      "markedsverdi": 24112842752.0,
       "siste_handelsdato": "2026-12-04"
     },
     "ODL": {
@@ -357,7 +357,7 @@
       "ok": true,
       "vart_navn": "Selvaag Bolig ASA",
       "yahoo_navn": "Selvaag Bolig ASA",
-      "markedsverdi": 2820195072.0,
+      "markedsverdi": 2797619968.0,
       "siste_handelsdato": "2026-12-04"
     },
     "PARB": {
@@ -525,7 +525,7 @@
       "ok": true,
       "vart_navn": "NRC Group ASA",
       "yahoo_navn": "NRC Group ASA",
-      "markedsverdi": 1591346688.0,
+      "markedsverdi": 1594599680.0,
       "siste_handelsdato": "2026-12-04"
     },
     "JAREN": {
@@ -756,7 +756,7 @@
       "ok": true,
       "vart_navn": "Aqualis ASA",
       "yahoo_navn": "Aqualis ASA",
-      "markedsverdi": 1086460416.0,
+      "markedsverdi": 1085999360.0,
       "siste_handelsdato": "2026-12-04"
     },
     "CDLR": {
@@ -854,7 +854,7 @@
       "ok": true,
       "vart_navn": "Tinde Sparebank",
       "yahoo_navn": "Tinde Sparebank",
-      "markedsverdi": 604952320.0,
+      "markedsverdi": 603608704.0,
       "siste_handelsdato": "2026-12-04"
     },
     "ROMER": {
@@ -1086,6 +1086,13 @@
       "vart_navn": "Odfjell Technology Ltd",
       "yahoo_navn": "Odfjell Technology Ltd.",
       "markedsverdi": 2450706176.0,
+      "siste_handelsdato": "2026-12-04"
+    },
+    "CAMBI": {
+      "ok": true,
+      "vart_navn": "Cambi ASA",
+      "yahoo_navn": "Cambi ASA",
+      "markedsverdi": 3968637184.0,
       "siste_handelsdato": "2026-12-04"
     }
   }
