@@ -10855,12 +10855,7 @@ def generer_topplistesider(aksjer, root_dir):
             "filter":   lambda a: a.get("utbytte_yield", 0) > 0,
             "sort_key": lambda a: a.get("utbytte_yield", 0),
             "reverse":  True,
-            "kolonner": [
-                ("Yield",        lambda a: f'<td class="metric">{_pst(a["utbytte_yield"], 2)}</td>'),
-                ("Pris",         lambda a: f'<td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>'),
-                ("Payout",       lambda a: f'<td>{_pst(a["payout_ratio"], 0)} </td>' if a.get("payout_ratio") else '<td>—</td>'),
-                ("Ex-dato",      lambda a: f'<td>{_fmt_dato(a.get("ex_dato"))}</td>'),
-            ],
+            "maal":     None,
             "stat_lbl": "Snitt yield",
             "stat_fn":  lambda topp: f'{_pst(sum(a["utbytte_yield"] for a in topp)/len(topp), 1)}',
             "stat2_lbl":"Høyeste yield",
@@ -10875,12 +10870,7 @@ def generer_topplistesider(aksjer, root_dir):
             "filter":   lambda a: a.get("utbytte_vekst_5ar", 0) > 0,
             "sort_key": lambda a: a.get("utbytte_vekst_5ar", 0),
             "reverse":  True,
-            "kolonner": [
-                ("Vekst 5år",    lambda a: f'<td class="metric">+{_pst(a["utbytte_vekst_5ar"], 1)}/år</td>'),
-                ("Yield nå",     lambda a: f'<td>{_pst(a.get("utbytte_yield",0), 2)}</td>'),
-                ("Pris",         lambda a: f'<td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>'),
-                ("Ex-dato",      lambda a: f'<td>{_fmt_dato(a.get("ex_dato"))}</td>'),
-            ],
+            "maal":     ("Vekst 5 år", lambda a: f'+{_pst(a["utbytte_vekst_5ar"], 1)}/år'),
             "stat_lbl": "Snitt vekst",
             "stat_fn":  lambda topp: f'+{_pst(sum(a["utbytte_vekst_5ar"] for a in topp)/len(topp), 1)}/år',
             "stat2_lbl":"Høyeste vekst",
@@ -10895,12 +10885,7 @@ def generer_topplistesider(aksjer, root_dir):
             "filter":   lambda a: _stabile_ar(a) > 0,
             "sort_key": lambda a: (_stabile_ar(a), a.get("utbytte_yield") or 0),
             "reverse":  True,
-            "kolonner": [
-                ("År på rad", lambda a: f'<td class="metric">{_stabile_ar(a)} år</td>'),
-                ("Yield",        lambda a: f'<td>{_pst(a.get("utbytte_yield",0), 2)}</td>'),
-                ("Pris",         lambda a: f'<td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>'),
-                ("Ex-dato",      lambda a: f'<td>{_fmt_dato(a.get("ex_dato"))}</td>'),
-            ],
+            "maal":     ("År på rad", lambda a: f'{_stabile_ar(a)} år'),
             "stat_lbl": "Snitt år",
             "stat_fn":  lambda topp: f'{_nf(sum(_stabile_ar(a) for a in topp)/len(topp), 0)} år',
             "stat2_lbl":"Lengst rekke",
@@ -10915,12 +10900,7 @@ def generer_topplistesider(aksjer, root_dir):
             "filter":   lambda a: 0 < a.get("payout_ratio", 0) < 100,
             "sort_key": lambda a: a.get("payout_ratio", 0),
             "reverse":  False,
-            "kolonner": [
-                ("Payout ratio", lambda a: f'<td class="metric">{_pst(a["payout_ratio"], 0)}</td>'),
-                ("Yield",        lambda a: f'<td>{_pst(a.get("utbytte_yield",0), 2)}</td>'),
-                ("Pris",         lambda a: f'<td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>'),
-                ("Ex-dato",      lambda a: f'<td>{_fmt_dato(a.get("ex_dato"))}</td>'),
-            ],
+            "maal":     ("Payout", lambda a: _pst(a["payout_ratio"], 0)),
             "stat_lbl": "Snitt payout",
             "stat_fn":  lambda topp: f'{_pst(sum(a["payout_ratio"] for a in topp)/len(topp), 0)}',
             "stat2_lbl":"Laveste payout",
@@ -10933,19 +10913,15 @@ def generer_topplistesider(aksjer, root_dir):
     body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
     a { color: #2f7352; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    /* 1100 px som /aksjer/: den tette tabellen har en kolonne mer enn på
+       sektorsidene. Teksten holdes til lesebredden av .les. */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .tett-kilde { margin-bottom: 0.5rem; }
     h1 { margin-bottom: 0.5rem; }
     .sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; min-width: 34rem; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; font-size: 0.9rem; border: 1px solid; }
-    th { padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-    td { padding: 0.65rem 1rem; border-top: 1px solid; white-space: nowrap; }
     .liste-analyse { margin: 0 0 1.75rem; }
     .liste-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
     .liste-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
-    .rang { font-size: 0.8rem; font-weight: 700; width: 2rem; }
-    .ticker a { color: #111827; font-weight: 600; font-size: 0.95rem; }
-    .metric { color: #111827; font-weight: 700; }
     .cta { margin-top: 2rem; border-radius: 0.75rem; padding: 1.25rem; text-align: center; border: 1px solid; }
     .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; margin-top: 0.5rem; text-decoration: none; }
     .cta a:hover { background: #275f45; }
@@ -10957,11 +10933,6 @@ def generer_topplistesider(aksjer, root_dir):
 
     body { background: #f9fafb; color: #111827; }
     .sub { color: #6b7280; }
-    .rang { color: #9ca3af; }
-    table { background: #fff; border-color: #e5e7eb; }
-    th { background: #f3f4f6; color: #6b7280; }
-    td { border-color: #f3f4f6; }
-    tr:hover td { background: #f9fafb; }
     .cta { background: #f3f7f5; border-color: #c6dccf; }
     .relatert h2 { color: #374151; }
     .relatert li a { background: #fff; border-color: #e5e7eb; color: #374151; }
@@ -10970,14 +10941,7 @@ def generer_topplistesider(aksjer, root_dir):
 
     .dark body { background: #030712; color: #f3f4f6; }
     .dark .sub { color: #9ca3af; }
-    .dark .rang { color: #6b7280; }
     .dark a { color: #6fa98a; }
-    .dark .ticker a { color: #f3f4f6; }
-    .dark .metric { color: #f3f4f6; }
-    .dark table { background: #111827; border-color: #1f2937; }
-    .dark th { background: #1f2937; color: #9ca3af; }
-    .dark td { border-color: #1f2937; }
-    .dark tr:hover td { background: #1f2937; }
     .dark .cta { background: #0f251b; border-color: #214d39; }
     .dark .cta a { background: #2f7352; }
     .dark .relatert h2 { color: #d1d5db; }
@@ -10986,6 +10950,12 @@ def generer_topplistesider(aksjer, root_dir):
     .dark .updated { color: #9ca3af; }
 """
 
+    try:
+        from zoneinfo import ZoneInfo
+        i_dag = datetime.datetime.now(ZoneInfo("Europe/Oslo")).date()
+    except ImportError:
+        i_dag = datetime.date.today()
+    kurs, priser = tett_kursdata(aksjer, root_dir)
     alle_slugs = [(l["slug"], l["h1"]) for l in LISTER]
 
     for cfg in LISTER:
@@ -11001,18 +10971,14 @@ def generer_topplistesider(aksjer, root_dir):
         n = len(topp)
         desc = cfg["desc_tpl"].format(n=n)
         analyse_html = _toppliste_analyse(cfg["slug"], topp, aksjer)
-        col_headers = "".join(f"<th>{lbl}</th>" for lbl, _ in cfg["kolonner"])
-        rader = ""
-        for i, a in enumerate(topp, 1):
-            kols = "".join(fn(a) for _, fn in cfg["kolonner"])
-            rader += f"""
-        <tr>
-          <td class="rang">{i}</td>
-          <td class="ticker"><a href="/aksjer/{a['ticker']}/">{a['ticker']}</a></td>
-          <td>{a['navn']}</td>
-          {kols}
-        </tr>"""
-
+        # Den tette tabellen fra forsiden, /aksjer/ og sektorsidene (06.12.2026),
+        # med plassering og listens egen målekolonne.
+        maal = cfg["maal"]
+        liste_tabell = tett_tabell(
+            [tett_rad(a, i_dag, kurs.get(a["ticker"]), priser, rang=i,
+                      maal=(maal[1](a) if maal else None))
+             for i, a in enumerate(topp, 1)],
+            cfg["h1"], maal=(maal[0] if maal else None))
         relatert_lenker = "".join(
             f'<li><a href="/aksjer/{s}/">{h}</a></li>'
             for s, h in alle_slugs if s != cfg["slug"]
@@ -11098,13 +11064,8 @@ def generer_topplistesider(aksjer, root_dir):
       (cfg["stat2_lbl"], cfg["stat2_fn"](topp)),
   ], "Listen i tall")}
 {analyse_html}
-  <div class="tabell-ramme">
-  <table>
-    <thead><tr><th>#</th><th>Ticker</th><th>Selskap</th>{col_headers}</tr></thead>
-    <tbody>{rader}
-    </tbody>
-  </table>
-  </div>
+{liste_tabell}
+  <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
   <div class="cta">
     <p>Se yield, ex-dato, score og porteføljekalkulator for alle aksjer</p>
     <a href="https://exday.no/">Åpne exday.no →</a>
@@ -11136,6 +11097,7 @@ def generer_topplistesider(aksjer, root_dir):
     }});
   }})();
 </script>
+<script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
 
@@ -14408,7 +14370,7 @@ def tett_endring_celle(e):
     return f'<span class="tett-flat">{_pst(0, 2)}</span>'
 
 
-def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke=""):
+def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke="", rang=None, maal=None):
     """Én rad: Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato (og Sektor).
 
     Brukes av listen på forsiden og oversikten på /aksjer/. `data-*` holder det
@@ -14417,6 +14379,10 @@ def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke=""):
     gjelder, kursen og årsraten. Punktum i verdiene, de er for skriptet og
     leses aldri. En aksje uten årsrate som kan vises (`_arsrate_til_liste()`)
     får strek i Årsrate og Yield, og skriptet regner ingen yield for den.
+
+    Topplistene gir `rang` (plasseringen, inne i aksjecellen så det fortsatt
+    er én fast kolonne) og `maal` (HTML for listens egen målekolonne, som står
+    rett etter aksjen).
     """
     import html as _html
     t = a["ticker"]
@@ -14439,9 +14405,15 @@ def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke=""):
         s = a.get("sektor") or ""
         sektor_html = (f'<td class="tett-sektor"><a href="/aksjer/sektor/{_sektor_slug(s)}/">{_html.escape(s)}</a></td>'
                        if s else "<td>—</td>")
+    navn = _html.escape(_kort_selskapsnavn(a.get('navn') or t))
+    if rang is not None:
+        aksje = (f'<a href="/aksjer/{t}/" class="tett-med-rang"><span class="tett-rang">{rang}</span>'
+                 f'<span class="tett-id"><span class="tett-ticker">{t}</span><span class="tett-navn">{navn}</span></span></a>')
+    else:
+        aksje = f'<a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">{navn}</span></a>'
+    maal_html = f'<td class="tall tett-maal">{maal}</td>' if maal is not None else ""
     return (f"        <tr{data}>"
-            f'<td><a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">'
-            f"{_html.escape(_kort_selskapsnavn(a.get('navn') or t))}</span></a></td>"
+            f"<td>{aksje}</td>{maal_html}"
             f'<td class="tall tett-yield">{_pst(yld, 2) if yld > 0 and rate else "–"}</td>'
             f'<td class="tall tett-idag">{tett_endring_celle(endring)}</td>'
             f'<td class="tall tett-kurs">{_nf(pris, 2) if pris > 0 else "–"}</td>'
@@ -14450,14 +14422,24 @@ def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke=""):
             f"<td>{tett_ex_celle(a, i_dag)}</td>{sektor_html}</tr>")
 
 
-def tett_tabell(rader, etikett, sektor=False, klasse=""):
-    """Tabellen rundt `tett_rad()`, i en ramme som ruller sideveis på mobil."""
+def tett_tabell(rader, etikett, sektor=False, klasse="", maal=None):
+    """Tabellen rundt `tett_rad()`, i en ramme som ruller sideveis på mobil.
+
+    Kolonnebreddene fra 64rem står på klassene `k-*` i style.css, så en
+    ekstra målekolonne (`maal`, overskriften) ikke flytter de andre.
+    """
+    klasser = " ".join(k for k in ("tett-tabell tabell-fast", klasse, "tett-med-maal" if maal else "") if k)
+    hode = ['<th scope="col" class="k-aksje">Aksje</th>']
+    if maal:
+        hode.append(f'<th scope="col" class="tall k-maal">{maal}</th>')
+    hode += ['<th scope="col" class="tall k-yield">Yield</th>', '<th scope="col" class="tall k-idag">I dag</th>',
+             '<th scope="col" class="tall k-kurs">Kurs</th>', '<th scope="col" class="k-linje">1 år</th>',
+             '<th scope="col" class="tall k-rate">Årsrate</th>', '<th scope="col" class="k-ex">Ex-dato</th>']
+    if sektor:
+        hode.append('<th scope="col" class="k-sektor">Sektor</th>')
     return "\n".join([
-        f'      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast{(" " + klasse) if klasse else ""}" aria-label="{etikett}">',
-        '        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Yield</th>'
-        '<th scope="col" class="tall">I dag</th><th scope="col" class="tall">Kurs</th>'
-        '<th scope="col">1 år</th><th scope="col" class="tall">Årsrate</th><th scope="col">Ex-dato</th>'
-        + ('<th scope="col">Sektor</th>' if sektor else "") + "</tr></thead>",
+        f'      <div class="tabell-ramme tett-ramme"><table class="{klasser}" aria-label="{etikett}">',
+        "        <thead><tr>" + "".join(hode) + "</tr></thead>",
         "        <tbody>", *rader, "        </tbody>",
         "      </table></div>"])
 

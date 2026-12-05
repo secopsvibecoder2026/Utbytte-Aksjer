@@ -7263,12 +7263,27 @@ class TestTabellForst(unittest.TestCase):
             tw = f.read()
         self.assertIn("table{font-variant-numeric:tabular-nums}", tw)
 
-    def test_topplistene_er_ikke_rort(self):
-        """Toppliste-tabellen har en rangkolonne foran tickeren, så den trenger to festede
-        kolonner med egen forskyvning. Den er utenfor runden, og skal ikke få klassen halvveis."""
+    def test_topplistene_har_den_tette_tabellen(self):
+        """Topplistene (06.12.2026): plasseringen står inne i aksjecellen, så det er én
+        fast kolonne, og listens egen måling står rett etter aksjen."""
         sider = self._lag_malene()
-        self.assertNotIn("tabell-fast", sider["toppliste"])
+        side = sider["toppliste"]
+        self.assertIn('table class="tett-tabell tabell-fast"', side)
+        self.assertRegex(side, r'<td><a href="/aksjer/[A-Z0-9]+/" class="tett-med-rang"><span class="tett-rang">1</span>')
+        self.assertIn('src="/assets/kurstabell.js"', side)
+        self.assertNotRegex(self._stil(side), r"(^|[\s}])(\.dark\s+)?(table|th|td|tr:hover td)\s*\{")
         self.assertNotIn("tabell-fast", sider["sektorindeks"])
+
+    def test_topplistenes_maalekolonne(self):
+        a = {"ticker": "DNB", "navn": "DNB Bank ASA", "pris": 300.0, "utbytte_per_aksje": 18.0,
+             "utbytte_yield": 6.0, "frekvens": "Årlig"}
+        rad = fs.tett_rad(a, datetime.date(2026, 12, 6), rang=3, maal="+19,8\xa0%/år")
+        self.assertIn('<span class="tett-rang">3</span>', rad)
+        self.assertIn('</a></td><td class="tall tett-maal">+19,8\xa0%/år</td><td class="tall tett-yield">', rad)
+        tab = fs.tett_tabell([rad], "Test", maal="Vekst 5 år")
+        hode = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', tab)
+        self.assertEqual(hode, ["Aksje", "Vekst 5 år", "Yield", "I dag", "Kurs", "1 år", "Årsrate", "Ex-dato"])
+        self.assertIn("tett-med-maal", tab)
 
 
 class TestRapportUtvikling(unittest.TestCase):
