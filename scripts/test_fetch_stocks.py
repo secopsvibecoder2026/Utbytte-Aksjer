@@ -7020,6 +7020,37 @@ class TestLinjelengde(unittest.TestCase):
                     self.assertFalse({"mx-auto", "text-center", "text-right"} & alle, f"{navn}: {sorted(alle)}")
 
 
+class TestTabellerHaandskrevneSider(unittest.TestCase):
+    """/avnoteringer/, /bevegelser/ og /uke/ har samme tabellstil som resten av nettstedet
+    (06.12.2026): `.data-tabell` eller `.tett-tabell` i style.css, ingen egne tabellregler,
+    og tickere i halvfet tekst, ikke grønn monospace (STYLE.md)."""
+
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def _les(self, rel):
+        with open(os.path.join(self.ROT, rel), encoding="utf-8") as f:
+            return f.read()
+
+    def test_avnoteringer(self):
+        side = self._les("avnoteringer/index.html")
+        self.assertEqual(side.count('<table class="avn-tabell data-tabell">'), 2)
+        self.assertEqual(side.count('<div class="tabell-ramme tett-ramme mb-8">'), 2)
+        css = side.split("<style>")[1].split("</style>")[0]
+        self.assertNotRegex(css, r"\.avn-tabell th")
+        self.assertNotIn("monospace", css)
+
+    def test_bevegelser_og_uke_bygger_tette_rader(self):
+        for rel, antall in (("bevegelser/index.html", 3), ("uke/index.html", 3)):
+            side = self._les(rel)
+            self.assertEqual(side.count('<table class="tett-tabell tabell-fast tett-stablet'), antall, rel)
+            self.assertIn('<span class="tett-ticker">${t}</span>', side, rel)
+            for gammelt in ("font-mono", "uke-rad", "uke-badge", "yieldKlasse", "yieldCls"):
+                self.assertNotIn(gammelt, side, f"{rel}: {gammelt}")
+            # Radene bygges inn i <tbody>, ikke i en <div>-liste.
+            for idn in re.findall(r'<tbody id="([a-z-]+)"', side):
+                self.assertIn(f"getElementById('{idn}')", side, rel)
+
+
 class TestTabellForst(unittest.TestCase):
     """Tabellen først og fast tickerkolonne (designrunde 4, 24.11.2026).
 

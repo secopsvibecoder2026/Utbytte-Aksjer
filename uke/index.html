@@ -42,24 +42,12 @@
   <link rel="stylesheet" href="/assets/tailwind.css" />
   <link rel="stylesheet" href="/assets/style.css" />
   <style>
-    .uke-seksjon { border-radius: 1rem; border: 1px solid #e5e7eb; background: #fff; overflow: hidden; }
-    .dark .uke-seksjon { background: #111827; border-color: #1f2937; }
+    /* Listene er tette aksjetabeller (.tett-tabell i style.css, 06.12.2026). */
     .uke-seksjon-header { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid #f3f4f6; background: #f9fafb; }
     .dark .uke-seksjon-header { background: #1f2937; border-color: #374151; }
     .uke-seksjon-ikon { font-size: 1.1rem; }
     .uke-seksjon-tittel { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
     .dark .uke-seksjon-tittel { color: #9ca3af; }
-    .uke-rad { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; border-top: 1px solid #f3f4f6; text-decoration: none; transition: background 0.1s; }
-    .dark .uke-rad { border-color: #1f2937; }
-    .uke-rad:hover { background: #f9fafb; }
-    .dark .uke-rad:hover { background: #1f2937; }
-    .uke-rad-ticker { font-family: monospace; font-weight: 700; font-size: 0.9rem; color: #275f45; width: 4rem; flex-shrink: 0; }
-    .dark .uke-rad-ticker { color: #6fa98a; }
-    .uke-rad-info { flex: 1; min-width: 0; }
-    .uke-rad-navn { font-size: 0.85rem; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dark .uke-rad-navn { color: #d1d5db; }
-    .uke-rad-dato { font-size: 0.75rem; color: #9ca3af; margin-top: 0.1rem; }
-    .uke-badge { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 9999px; flex-shrink: 0; }
     .tom-rad { padding: 1.25rem 1rem; font-size: 0.85rem; color: #9ca3af; text-align: center; }
     .uke-uke-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; padding: 0.35rem 1rem; background: #f3f4f6; border-top: 1px solid #e5e7eb; }
     .dark .uke-uke-label { background: #1f2937; border-color: #374151; color: #6b7280; }
@@ -174,7 +162,7 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ex-datoer
         <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— kjøp senest børsdagen før for å få utbyttet</span>
       </h3>
-      <div id="liste-ex" class="uke-seksjon"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Ex-datoer"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-ex"></tbody></table></div>
     </section>
 
     <!-- UTBETALINGER -->
@@ -183,7 +171,7 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg> Utbyttebetalinger
         <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— pengene settes inn på kontoen din</span>
       </h3>
-      <div id="liste-bet" class="uke-seksjon"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Utbyttebetalinger"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-bet"></tbody></table></div>
     </section>
 
     <!-- RAPPORTER -->
@@ -192,7 +180,7 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Kvartalsrapporter
         <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— kan påvirke neste utbytte</span>
       </h3>
-      <div id="liste-rap" class="uke-seksjon"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Kvartalsrapporter"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-rap"></tbody></table></div>
     </section>
 
     <!-- TOM TILSTAND -->
@@ -303,12 +291,6 @@
     function fmtDato(str) {
       return new Date(str).toLocaleDateString('nb-NO', { weekday: 'short', day: 'numeric', month: 'short' });
     }
-    function yieldCls(y) {
-      if (y >= 8) return 'bg-slate-100 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300';
-      if (y >= 5) return 'bg-slate-100 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300';
-      if (y >= 3) return 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
-      return 'bg-gray-100 dark:bg-gray-800 text-gray-400';
-    }
     function inRange(dateStr, fra, til) {
       if (!dateStr) return false;
       const d = new Date(dateStr);
@@ -316,18 +298,14 @@
     }
 
     // ── Bygg rad ─────────────────────────────────────────────────────────────
-    function byggRad(a, datoStr, visYield = true) {
-      const badge = visYield && a.utbytte_yield > 0
-        ? `<span class="uke-badge ${yieldCls(a.utbytte_yield)}">${a.utbytte_yield.toFixed(1).replace('.', ',')}\u00a0%</span>`
-        : '';
-      return `<a href="/aksjer/${a.ticker}/" class="uke-rad">
-        <span class="uke-rad-ticker">${a.ticker}</span>
-        <div class="uke-rad-info">
-          <div class="uke-rad-navn">${esc(a.navn)}</div>
-          <div class="uke-rad-dato">${fmtDato(datoStr)}</div>
-        </div>
-        ${badge}
-      </a>`;
+    // Samme rad som de andre aksjetabellene: aksjen fast til venstre med tickeren og
+    // navnet under, så datoen og yielden.
+    function byggRad(a, datoStr) {
+      const t = esc(a.ticker);
+      const y = a.utbytte_yield > 0 ? a.utbytte_yield.toFixed(2).replace('.', ',') + '\u00a0%' : '–';
+      return `<tr><td><a href="/aksjer/${t}/"><span class="tett-ticker">${t}</span><span class="tett-navn">${esc(a.navn)}</span></a></td>` +
+        `<td><time datetime="${esc(datoStr)}">${fmtDato(datoStr)}</time></td>` +
+        `<td class="tall tett-yield">${y}</td></tr>`;
     }
 
     function byggSeksjon(containerEl, denneUke) {

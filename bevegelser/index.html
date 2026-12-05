@@ -177,7 +177,7 @@
       <h3 class="font-semibold text-base flex items-center gap-2">
         <span class="text-green-600 dark:text-green-400">▲</span> <span id="tittel-vinnere">Dagens vinnere</span>
       </h3>
-      <div id="vinnere-liste" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Dagens vinnere"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="vinnere-liste"></tbody></table></div>
     </section>
 
     <!-- TAPERE -->
@@ -185,13 +185,13 @@
       <h3 class="font-semibold text-base flex items-center gap-2">
         <span class="text-red-500 dark:text-red-400">▼</span> <span id="tittel-tapere">Dagens tapere</span>
       </h3>
-      <div id="tapere-liste" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Dagens tapere"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="tapere-liste"></tbody></table></div>
     </section>
 
     <!-- ALLE BEVEGELSER -->
     <section id="seksjon-alle" class="hidden space-y-3">
       <h3 class="font-semibold text-base">Alle bevegelser</h3>
-      <div id="alle-liste" class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800"></div>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Alle bevegelser"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="alle-liste"></tbody></table></div>
     </section>
 
     <!-- TOM TILSTAND -->
@@ -293,37 +293,22 @@
     function fmtKrs(v) {
       return v.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    function yieldKlasse(y) {
-      if (y >= 8) return 'bg-slate-100 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300';
-      if (y >= 5) return 'bg-slate-100 dark:bg-slate-900/40 text-slate-700 dark:text-slate-300';
-      if (y >= 3) return 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
-      return 'bg-gray-100 dark:bg-gray-800 text-gray-400';
+    // Samme rad som de andre aksjetabellene (.tett-tabell i style.css, 06.12.2026):
+    // aksjen fast til venstre med tickeren og navnet under, så dagens endring, kurs og yield.
+    function endringCelle(v) {
+      if (v == null || !isFinite(v)) return '<span class="tett-ukjent">–</span>';
+      const cls = v > 0 ? 'tett-opp' : v < 0 ? 'tett-ned' : 'tett-flat';
+      return `<span class="${cls}">${fmtPct(v)}</span>`;
     }
 
     function byggRad(b) {
-      const pos = b.endring_pct > 0;
-      const neg = b.endring_pct < 0;
-      const pctCls = pos ? 'text-green-600 dark:text-green-400 font-semibold'
-                   : neg ? 'text-red-500 dark:text-red-400 font-semibold'
-                   : 'text-gray-400';
-      const ikon = pos ? '▲' : neg ? '▼' : '—';
-      const yieldBadge = b.aksje && b.aksje.utbytte_yield > 0
-        ? `<span class="text-xs px-1.5 py-0.5 rounded ${yieldKlasse(b.aksje.utbytte_yield)}">${pst(b.aksje.utbytte_yield, 1)}</span>`
-        : '';
-      return `
-        <a href="/app/?aksje=${b.ticker}" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-          <div class="w-14 shrink-0">
-            <div class="font-mono font-bold text-sm text-brand-700 dark:text-brand-400">${b.ticker}</div>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-sm font-medium truncate">${esc(b.aksje ? b.aksje.navn : b.ticker)}</div>
-            <div class="flex items-center gap-1.5 mt-0.5">${yieldBadge}</div>
-          </div>
-          <div class="text-right shrink-0 space-y-0.5">
-            <div class="text-sm font-medium">${fmtKrs(b.pris)} kr</div>
-            <div class="text-xs ${pctCls}">${ikon} ${fmtPct(b.endring_pct)}</div>
-          </div>
-        </a>`;
+      const y = b.aksje && b.aksje.utbytte_yield > 0 ? pst(b.aksje.utbytte_yield, 2) : '–';
+      const navn = esc(b.aksje ? (b.aksje.navn || b.ticker) : b.ticker);
+      const t = esc(b.ticker);
+      return `<tr><td><a href="/aksjer/${t}/"><span class="tett-ticker">${t}</span><span class="tett-navn">${navn}</span></a></td>` +
+        `<td class="tall tett-idag">${endringCelle(b.endring_pct)}</td>` +
+        `<td class="tall">${fmtKrs(b.pris)}</td>` +
+        `<td class="tall tett-yield">${y}</td></tr>`;
     }
 
     async function lastBevegelser() {
