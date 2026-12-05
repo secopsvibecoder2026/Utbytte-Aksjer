@@ -7146,7 +7146,7 @@ class TestTabellForst(unittest.TestCase):
 
     def test_tabellene_har_klassen_og_en_ramme_som_ruller(self):
         sider = self._lag_malene()
-        self.assertRegex(sider["sektor"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast"')
+        self.assertRegex(sider["sektor"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet"')
         self.assertRegex(sider["oversikt"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast"')
         self.assertRegex(self._css(), r"\.tett-ramme\s*\{[^}]*overflow-x:\s*auto")
 
