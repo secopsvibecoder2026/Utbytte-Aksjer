@@ -6807,3 +6807,32 @@ calendar's own, and every `data-*` attribute the script reads is unchanged.
   search and sort work, no script errors.
 
 Tests: `TestUtbyttekalenderTabell` (+1).
+
+### The same look for every data table (2026-12-06)
+
+Tables that are not stock lists now share the dense tables' look:
+`.data-tabell` in a `.tett-ramme`. The rules for headers, lines, 44 px rows,
+numbers and dark mode are written once in `assets/style.css` with the selector
+pair `.tett-tabell …, .data-tabell …`, so the two cannot drift apart.
+`.tall-kolonner` right-aligns every column after the first.
+
+- **Stock pages:** «Nøkkeltall», «Historiske utbytter», «Faktisk betalt» and
+  the report box. The template's element rules for `table`, `th` and `td`,
+  and the `betalt-tabell` rules, are gone from `AKSJE_SIDE_CSS`. The three
+  tables sit in `.les` sections, so they use `tett-ramme` alone, which scrolls
+  by itself (`TestLinjelengde` keeps `.tabell-ramme` out of `.les`).
+- **Report tables** (`rapport-tall`, `rapport-flere`, `rapport-serie`) are all
+  `data-tabell tall-kolonner tabell-fast`. None stacks into cards on a phone any
+  more: all scroll sideways with the key figure fixed. The first column's width
+  limits sit in style.css. `RAPPORT_SAMMENLIGNING_CSS` holds only the column
+  labels, the change line and the footnote.
+- **English stock pages:** the three `en-tabell` tables get `data-tabell`. The
+  old `en-tabell` rules now apply only to the overview on `/en/stocks/`
+  (`.en-oversikt`).
+- Measured on EQNR, BWLPG and two report pages and `/en/stocks/EQNR/` at 320,
+  390, 768 and 1280 px in both themes: no page overflow, rows 44 px (56 px where
+  a key-figure name wraps), the fixed column hittable at full sideways scroll.
+  At 320 px «Faktisk betalt» and the history table scroll 9 to 18 px.
+
+Tests: `TestRapportUtvikling` (two rewritten, one replaced by
+`test_smal_skjerm_stabler_ingen_rapporttabell`).

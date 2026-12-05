@@ -1318,13 +1318,13 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
    grønt og rødt er bare retning (I dag og kurslinjen). */
 .tett-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; }
 .dark .tett-ramme { border-color: #1f2937; background: #111827; }
-.tett-tabell { width: 100%; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-.tett-tabell.tabell-fast { --fast-bg-hode: #f9fafb; }
-.dark .tett-tabell.tabell-fast { --fast-bg-hode: #111827; }
-.tett-tabell th { background: #f9fafb; color: #6b7280; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 0.55rem 0.6rem; white-space: nowrap; border-bottom: 1px solid #e5e7eb; }
-.tett-tabell td { height: 44px; padding: 0 0.6rem; border-top: 1px solid #f3f4f6; color: #111827; vertical-align: middle; white-space: nowrap; }
-.tett-tabell tbody tr:first-child td { border-top: 0; }
-.tett-tabell .tall { text-align: right; }
+.tett-tabell, .data-tabell { width: 100%; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.tett-tabell.tabell-fast, .data-tabell.tabell-fast { --fast-bg-hode: #f9fafb; }
+.dark .tett-tabell.tabell-fast, .dark .data-tabell.tabell-fast { --fast-bg-hode: #111827; }
+.tett-tabell th, .data-tabell th { background: #f9fafb; color: #6b7280; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 0.55rem 0.6rem; white-space: nowrap; border-bottom: 1px solid #e5e7eb; }
+.tett-tabell td, .data-tabell td { height: 44px; padding: 0 0.6rem; border-top: 1px solid #f3f4f6; color: #111827; vertical-align: middle; white-space: nowrap; }
+.tett-tabell tbody tr:first-child td, .data-tabell tbody tr:first-child td { border-top: 0; }
+.tett-tabell .tall, .data-tabell .tall { text-align: right; }
 .tett-tabell td:first-child { padding-right: 0.75rem; }
 .tett-tabell td:first-child a { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; color: inherit; text-decoration: none; }
 .tett-tabell td:first-child a:hover .tett-ticker { text-decoration: underline; }
@@ -1361,8 +1361,8 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
 .dark .forside-liste-kilde a { color: #6fa98a; }
 .forside-liste-videre { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.5rem; }
 .forside-liste-videre a { display: inline-flex; align-items: center; min-height: 44px; }
-.dark .tett-tabell th { background: #111827; color: #9ca3af; border-color: #1f2937; }
-.dark .tett-tabell td { border-color: #1f2937; color: #f3f4f6; }
+.dark .tett-tabell th, .dark .data-tabell th { background: #111827; color: #9ca3af; border-color: #1f2937; }
+.dark .tett-tabell td, .dark .data-tabell td { border-color: #1f2937; color: #f3f4f6; }
 .dark .tett-ticker { color: #f3f4f6; }
 .dark .tett-navn, .dark .tett-merk { color: #9ca3af; }
 .dark .kurslinje-opp, .dark .tett-opp { color: #6fa98a; }
@@ -1407,9 +1407,23 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
 }
 /* Hover bare med mus. På en telefon blir et trykk liggende som hover. */
 @media (hover: hover) {
-  .tett-tabell tbody tr:hover td { background: #f9fafb; }
-  .dark .tett-tabell tbody tr:hover td { background: #1f2937; }
+  .tett-tabell tbody tr:hover td, .data-tabell tbody tr:hover td { background: #f9fafb; }
+  .dark .tett-tabell tbody tr:hover td, .dark .data-tabell tbody tr:hover td { background: #1f2937; }
 }
+/* ── DATATABELLER (06.12.2026) ─────────────────────────────────────────────
+   Tabeller som ikke er aksjelister (nøkkeltall, historikk, faktisk betalt,
+   rapporttallene, rapportkalenderen …) har samme utseende som de tette
+   aksjetabellene: samme overskrifter, linjer, radhøyde og ramme
+   (`.tabell-ramme.tett-ramme`). Reglene over deles med `.tett-tabell`, så de
+   to kan ikke gli fra hverandre. Første kolonne kan brytes; `.tall-kolonner`
+   høyrestiller alle kolonner etter den første. */
+.data-tabell td:first-child { white-space: normal; }
+.data-tabell.tall-kolonner td:not(:first-child), .data-tabell.tall-kolonner th:not(:first-child) { text-align: right; }
+.rapport-tall td:first-child, .rapport-tall th:first-child, .rapport-serie td:first-child, .rapport-serie th:first-child {
+  min-width: 6.5rem; max-width: 9.5rem; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;
+}
+.rapport-tall td, .rapport-serie td { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.rapport-tall th, .rapport-serie th { white-space: normal; vertical-align: bottom; }
 @media (max-width: 47.9375rem) {
   .tett-navn { max-width: 6.5rem; }
   .tett-tabell td:first-child a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.25; }
