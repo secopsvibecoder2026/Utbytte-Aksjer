@@ -1393,16 +1393,30 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
    tabellene på forsiden står kolonne over kolonne; aksjen får resten. */
 @media (min-width: 64rem) {
   .tett-tabell { table-layout: fixed; }
-  .tett-tabell th:nth-child(2), .tett-tabell th:nth-child(3), .tett-tabell th:nth-child(4) { width: 5.25rem; }
-  .tett-tabell th:nth-child(5) { width: 6.5rem; }
-  .tett-tabell th:nth-child(6) { width: 10.5rem; }
-  .tett-tabell th:nth-child(7) { width: 12.75rem; }
-  .tett-tabell th:nth-child(8) { width: 10rem; }
+  .tett-tabell th.k-yield, .tett-tabell th.k-idag, .tett-tabell th.k-kurs { width: 5.25rem; }
+  .tett-tabell th.k-maal { width: 7.75rem; }
+  .tett-tabell th.k-linje { width: 6.5rem; }
+  .tett-tabell th.k-rate { width: 10.5rem; }
+  .tett-tabell th.k-ex { width: 12.75rem; }
+  .tett-tabell th.k-sektor { width: 10rem; }
   .tett-sektor a { display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; font-size: 0.8125rem; }
   .tett-tabell td { overflow: hidden; text-overflow: ellipsis; }
   .tett-tabell td:first-child { overflow: visible; }
   .tett-tabell td:first-child a { min-width: 0; }
   .tett-navn { max-width: none; min-width: 0; white-space: nowrap; }
+}
+/* Topplistene: plasseringen står inne i aksjecellen, foran tickeren og navnet,
+   så det fortsatt er én fast kolonne. Listens egen måling står rett etter
+   aksjen og er den uthevede kolonnen; yielden er da vanlig vekt. */
+.tett-tabell td:first-child a.tett-med-rang { flex-direction: row; align-items: center; justify-content: flex-start; gap: 0.6rem; }
+.tett-rang { min-width: 1.4rem; font-size: 0.75rem; font-weight: 600; color: #6b7280; text-align: right; }
+.tett-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.tett-id .tett-navn { font-size: 0.75rem; }
+.tett-maal { font-weight: 600; }
+.tett-med-maal .tett-yield { font-weight: 400; }
+.dark .tett-rang { color: #9ca3af; }
+@media (min-width: 64rem) {
+  .tett-id .tett-navn { max-width: 100%; white-space: nowrap; }
 }
 /* Sektorsidene er 900 px brede, og der står navnet under tickeren i alle
    bredder, som på mobil. På én linje ble navnet kuttet til «Pareto…». */

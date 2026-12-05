@@ -6758,3 +6758,28 @@ and `tr:hover` rules are gone, so `style.css` alone styles the table, and
   errors.
 
 Tests: `TestTabellForst` (+1, two rewritten).
+
+### The same table on the toplists (2026-12-06)
+
+The four toplists (`/aksjer/hoyest-utbytte/`, `utbyttevekst/`,
+`konsistente-utbytteaksjer/`, `lavest-payout/`) use `tett_tabell()` as well.
+
+- **Rank inside the stock cell.** `tett_rad(rang=n)` puts the place in front of
+  the ticker and the stacked name, in the same link, so there is still one
+  fixed column. Design round 4 left the toplists out because a separate rank
+  column would have needed two sticky columns.
+- **The list's own metric** stands right after the stock: `maal` in the list
+  config («Vekst 5 år», «År på rad», «Payout»; none on «høyest utbytte», where
+  yield is the metric). It is the bold column, and yield is normal weight there
+  (`.tett-med-maal`). The old Payout column on «høyest utbytte» is gone.
+- **Column widths are classes** (`k-yield`, `k-maal`, `k-ex` …), not
+  `nth-child`, so an extra column does not shift the others.
+- **The toplist wrap is 1100 px**, as on `/aksjer/`, since the table has one
+  column more than on the sector pages. The text keeps its reading width
+  through `.les`.
+- Measured on a regenerated copy at 320, 390, 768 and 1280 px in both themes:
+  no page overflow, rows 44 px, the ticker fixed at full sideways scroll, no
+  script errors. At 1280 px only 2020 Bulkers has a cut cell (on «lavest
+  payout»), as on `/aksjer/`.
+
+Tests: `TestTabellForst` (+2, one replaced).
