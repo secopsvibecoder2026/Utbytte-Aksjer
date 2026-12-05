@@ -1404,6 +1404,14 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
   .tett-tabell td:first-child a { min-width: 0; }
   .tett-navn { max-width: none; min-width: 0; white-space: nowrap; }
 }
+/* Sektorsidene er 900 px brede, og der står navnet under tickeren i alle
+   bredder, som på mobil. På én linje ble navnet kuttet til «Pareto…». */
+.tett-stablet td:first-child a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.25; }
+.tett-stablet .tett-ticker { min-width: 0; }
+.tett-stablet .tett-navn { font-size: 0.75rem; }
+@media (min-width: 64rem) {
+  .tett-stablet .tett-navn { max-width: 100%; white-space: nowrap; }
+}
 /* Hover bare med mus. På en telefon blir et trykk liggende som hover. */
 @media (hover: hover) {
   .tett-tabell tbody tr:hover td { background: #f9fafb; }

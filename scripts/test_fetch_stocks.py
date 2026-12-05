@@ -7063,7 +7063,7 @@ class TestTabellForst(unittest.TestCase):
     @staticmethod
     def _tbody_rader(side):
         tbody = re.search(r"<tbody>(.*?)</tbody>", side, re.S).group(1)
-        return re.findall(r"<tr>", tbody)
+        return re.findall(r"<tr[ >]", tbody)
 
     # ── rekkefølgen på sektorsiden ────────────────────────────────────────
 
@@ -7146,9 +7146,9 @@ class TestTabellForst(unittest.TestCase):
 
     def test_tabellene_har_klassen_og_en_ramme_som_ruller(self):
         sider = self._lag_malene()
-        self.assertRegex(sider["sektor"], r'<div class="tabell-ramme">\s*<table class="tabell-fast">')
+        self.assertRegex(sider["sektor"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast"')
         self.assertRegex(sider["oversikt"], r'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast"')
-        self.assertRegex(self._stil(sider["sektor"]), r"\.tabell-ramme\s*\{[^}]*overflow-x:\s*auto")
+        self.assertRegex(self._css(), r"\.tett-ramme\s*\{[^}]*overflow-x:\s*auto")
 
     def test_ingen_overflow_paa_selve_tabellen(self):
         """`overflow` på `<table>` gjør tabellen til forelderen sticky festes mot."""
@@ -7198,17 +7198,12 @@ class TestTabellForst(unittest.TestCase):
                "--fast-bg-hode": self._verdi(css, ".tabell-fast", "--fast-bg-hode"),
                "--fast-bg-hover": self._verdi(css, ".tabell-fast", "--fast-bg-hover")}
         mork = {k: self._verdi(css, ".dark .tabell-fast", k) for k in lys}
-        # Sektormalen: tabellen, hodet og hover.
-        st = self._stil(sider["sektor"])
-        self.assertEqual(lys["--fast-bg"], self._verdi(st, "table", "background"))
-        self.assertEqual(lys["--fast-bg-hode"], self._verdi(st, "th", "background"))
-        self.assertEqual(lys["--fast-bg-hover"], self._verdi(st, "tr:hover td", "background"))
-        self.assertEqual(mork["--fast-bg"], self._verdi(st, ".dark table", "background"))
-        self.assertEqual(mork["--fast-bg-hode"], self._verdi(st, ".dark th", "background"))
-        self.assertEqual(mork["--fast-bg-hover"], self._verdi(st, ".dark tr:hover td", "background"))
-        # Oversikten bruker den tette tabellen fra forsiden (06.12.2026): rammen
-        # er bakgrunnen, og fargene står i style.css.
-        self.assertIn("tett-tabell", sider["oversikt"])
+        # Sektormalen og oversikten bruker den tette tabellen (06.12.2026), og
+        # malene har ingen egne tabellfarger som kan overstyre den.
+        for navn in ("sektor", "oversikt"):
+            self.assertIn("tett-tabell", sider[navn])
+            self.assertNotRegex(self._stil(sider[navn]), r"(^|[\s}])(\.dark\s+)?(table|th|td|tr:hover td)\s*\{")
+        # Rammen er bakgrunnen, og fargene står i style.css.
         self.assertEqual(lys["--fast-bg"], self._verdi(css, ".tett-ramme", "background"))
         self.assertEqual(self._verdi(css, ".tett-tabell.tabell-fast", "--fast-bg-hode"),
                          self._verdi(css, ".tett-tabell th", "background"))
@@ -7227,6 +7222,15 @@ class TestTabellForst(unittest.TestCase):
         self.assertIn('src="/assets/kurstabell.js"', ov)
         self.assertIn("data-kurstid", ov)
         self.assertNotIn("alle-aksjer", ov)
+
+    def test_sektorsiden_har_den_tette_tabellen(self):
+        """Sektorsidene (06.12.2026): samme rader som forsiden, uten sektorkolonne."""
+        side = self._sektorside()
+        hode = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', side)
+        self.assertEqual(hode, ["Aksje", "Yield", "I dag", "Kurs", "1 år", "Årsrate", "Ex-dato"])
+        self.assertIn('src="/assets/kurstabell.js"', side)
+        self.assertLess(side.index('src="/assets/kurstabell.js"'), side.index("</body>"))
+        self.assertIn("data-kurstid", side)
 
     def test_merket_staar_der_frekvensen_staar(self):
         a = {"ticker": "STST", "navn": "Stainless Tankers ASA", "sektor": "Shipping", "pris": 40.0,

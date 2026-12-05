@@ -6738,3 +6738,23 @@ serves both pages, so the two cannot drift apart.
   scroll, no script errors.
 
 Tests: `TestTabellForst` (+2, two rewritten).
+
+### The same table on the sector pages (2026-12-06)
+
+The 14 sector pages use `tett_tabell()` too, without the Sektor column, with
+`rangering_merke()` in the Årsrate cell. The template's own `table`, `th`, `td`
+and `tr:hover` rules are gone, so `style.css` alone styles the table, and
+`TestTabellForst` fails if a template brings such a rule back.
+
+- **Names under the ticker** (`.tett-stablet`). The sector page is 900 px
+  wide, and with the fixed column widths the name on one line was cut to
+  «Pareto…». On this table the name stands under the ticker in every width,
+  as on phones.
+- A source line under the table carries `data-kurstid`, and the page loads
+  `assets/kurstabell.js`.
+- Measured on a regenerated copy (Finans, Eiendom, Energi, Shipping, Industri)
+  at 320, 390, 768 and 1280 px in both themes: no page overflow, rows 44 px,
+  the ticker fixed at full sideways scroll, no cell cut at 1280 px, no script
+  errors.
+
+Tests: `TestTabellForst` (+1, two rewritten).

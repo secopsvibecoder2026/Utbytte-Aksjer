@@ -10313,6 +10313,13 @@ def generer_sektorsider(aksjer, root_dir):
         if a.get("sektor"):
             sektorer[a["sektor"]].append(a)
 
+    try:
+        from zoneinfo import ZoneInfo
+        i_dag = datetime.datetime.now(ZoneInfo("Europe/Oslo")).date()
+    except ImportError:
+        i_dag = datetime.date.today()
+    kurs, priser = tett_kursdata(aksjer, root_dir)
+
     generert = []
     for sektor, aksjer_i_sektor in sorted(sektorer.items()):
         slug = _sektor_slug(sektor)
@@ -10320,23 +10327,13 @@ def generer_sektorsider(aksjer, root_dir):
         snitt_yield = sektor_snitt_yield(aksjer_sortert)
         analyse_html = _sektor_analyse(sektor, aksjer_sortert, aksjer)
 
-        rader = ""
-        for a in aksjer_sortert:
-            t  = a["ticker"]
-            ex = _fmt_dato(a.get("ex_dato"))
-            # Merket forklarer hvorfor aksjen ikke teller i «Høyeste yield»
-            # og spennet over (i_rangering()).
-            kort = rangering_merke(a)
-            merke = (f' <span class="text-xs text-amber-700 dark:text-amber-400 whitespace-nowrap">'
-                     f'{kort}</span>' if kort else "")
-            rader += f"""
-        <tr>
-          <td><a href="/aksjer/{t}/">{t}</a></td>
-          <td>{a["navn"]}{merke}</td>
-          <td>{_nf(a["pris"], 2) if a.get("pris") else "—"} {a.get("valuta","NOK")}</td>
-          <td class="yield">{_pst(a.get("utbytte_yield", 0), 2)}</td>
-          <td>{ex}</td>
-        </tr>"""
+        # Den tette tabellen fra forsiden og /aksjer/ (06.12.2026). Merket
+        # (rangering_merke()) forklarer hvorfor aksjen ikke teller i «Høyeste
+        # yield» og spennet over (i_rangering()), og står der frekvensen står.
+        sektor_tabell = tett_tabell(
+            [tett_rad(a, i_dag, kurs.get(a["ticker"]), priser, merke=rangering_merke(a))
+             for a in aksjer_sortert if _TICKER_RE.match(a.get("ticker") or "")],
+            f"{sektor}-aksjer", klasse="tett-stablet")
 
         meta_desc = (f"{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. "
                      f"Snittyielden blant dem som betaler utbytte er {_pst(snitt_yield, 1)}. "
@@ -10435,38 +10432,22 @@ def generer_sektorsider(aksjer, root_dir):
     .sektor-analyse {{ margin: 0 0 2rem; }}
     .sektor-analyse h2 {{ font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }}
     .sektor-analyse p {{ margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }}
-    /* Tabellen er bredere enn en mobilskjerm (473 px mot 390 px), så den må
-       scrolle i sin egen ramme. Uten wrapperen dyttet den hele siden ut i
-       horisontal scroll på alle 16 sektorsidene. Ingen overflow på selve
-       tabellen: da blir den, ikke rammen, forelderen den faste tickerkolonnen
-       (.tabell-fast i style.css) fester seg mot. */
-    .tabell-ramme {{ overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; }}
-    table {{ width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.9rem; border: 1px solid; }}
-    th {{ padding: 0.6rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }}
-    td {{ padding: 0.65rem 1rem; border-top: 1px solid; white-space: nowrap; }}
-    .yield {{ font-weight: 600; color: #111827; }}
+    /* Tabellen er den tette tabellen (tett_tabell(), .tett-* i style.css).
+       Rammen ruller sideveis på mobil, og aksjen står fast til venstre. */
+    .tett-kilde {{ margin-bottom: 1.5rem; }}
     .cta {{ margin-top: 1.5rem; text-align: center; }}
     .cta a {{ display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }}
     .cta a:hover {{ background: #275f45; }}
     .updated {{ font-size: 0.78rem; text-align: right; margin-top: 1rem; }}
 
     body {{ background: #f9fafb; color: #111827; }}
-    table {{ background: #fff; border-color: #e5e7eb; }}
-    th {{ background: #f3f4f6; color: #6b7280; }}
-    td {{ border-color: #f3f4f6; }}
-    tr:hover td {{ background: #f9fafb; }}
     .sub {{ color: #6b7280; }}
     .updated {{ color: #6b7280; }}
 
     .dark body {{ background: #030712; color: #f3f4f6; }}
-    .dark table {{ background: #111827; border-color: #1f2937; }}
-    .dark th {{ background: #1f2937; color: #9ca3af; }}
-    .dark td {{ border-color: #1f2937; }}
-    .dark tr:hover td {{ background: #1f2937; }}
     .dark .sub {{ color: #9ca3af; }}
     .dark .updated {{ color: #9ca3af; }}
     .dark a {{ color: #6fa98a; }}
-    .dark .yield {{ color: #f3f4f6; }}
     .dark .cta a {{ background: #2f7352; color: #fff !important; }}
   </style>
 </head>
@@ -10482,12 +10463,8 @@ def generer_sektorsider(aksjer, root_dir):
       ("Høyeste yield", _pst(max([a.get("utbytte_yield", 0) for a in aksjer_sortert if i_rangering(a)] or [0]), 1)),
   ], "Sektoren i tall")}
   {sektor_hopp_lenke(sektor, analyse_html)}
-  <div class="tabell-ramme">
-  <table class="tabell-fast">
-    <thead><tr><th>Ticker</th><th>Navn</th><th>Kurs</th><th>Yield</th><th>Ex-dato</th></tr></thead>
-    <tbody>{rader}</tbody>
-  </table>
-  </div>
+{sektor_tabell}
+  <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
 {analyse_html}
   <div class="cta"><a href="/app/">Åpne full app med filtrering og porteføljekalkulator →</a></div>
 {sist_oppdatert_html()}
@@ -10513,6 +10490,7 @@ def generer_sektorsider(aksjer, root_dir):
     }});
   }})();
 </script>
+<script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
 
