@@ -73,6 +73,55 @@ Search Console-eksport vil kunne rangere resten etter faktisk etterspørsel.
 
 ---
 
+## Design: resten av prototypen fra 5. desember 2026
+
+Eieren ba om en side som ser mer ut som en aksje- og tradingside og mindre
+generert ut. Prototypen ligger som en privat side på claude.ai:
+https://claude.ai/artifact/HXPQNZcjWcJxubHxpCzJup (versjon 5). Kildefilene lå i
+øktens kladdemappe og er borte; HTML-en kan leses fra siden med Artifact `read`.
+
+**Gjort:** toppen på forsiden, forslag A: søkefelt og tre tall (aksjer, median
+yield, kunngjorte ex-datoer neste 30 dager) og en linje med OSEBX. Se «Front
+page top» i CLAUDE.md.
+
+**Igjen, hver som egen PR etter at eieren har godkjent den:**
+
+1. **Søk på `/aksjer/` og i appen.** Samme felt og samme regel
+   (`sokTreff()` i `assets/forside-sok.js`), så søket virker likt overalt.
+   `/aksjer/` er generert, så feltet og søkedataene må inn i malen i
+   `fetch_stocks.py`. Appen har dataene i `window.alleAksjer` og trenger bare
+   skriptet. Lite arbeid.
+2. **Tette tabeller** i aksjeoversikten, sektorsidene, topplistene og listen på
+   forsiden:
+   - kurslinje for siste år (53 ukepunkter fra `data/kurs/{TICKER}.json`),
+     grønn når kursen er opp, rød når den er ned;
+   - årsbånd med tolv celler for ex-månedene (`utbetalingsmaaneder`), med neste
+     kunngjorte ex-dato markert;
+   - «Neste ex» med «om N d» når det er 30 dager eller mindre, og strek med
+     `title="Ikke kunngjort"` ellers;
+   - fast første kolonne når tabellen ruller sideveis (`.tabell-fast`).
+   Kurslinjen er rundt 600 byte SVG per rad; mål sidestørrelsen før og etter.
+3. **Ny aksjeside:** kurshode med 52-ukers spenn og kursen markert i spennet,
+   nøkkeltall på én rad (to kolonner på mobil), kursgraf med ex-datoene
+   markert og «neste ex-dato» som etikett, en søyle per år for utbyttet (opp,
+   ned og «hittil i år» skravert) og et stort årsbånd. Endrer malen for alle
+   aksjesidene, så vent til etter Search Console-målingen av titlene
+   16. desember. Ingen tekst skal kuttes eller skjules bak klikk; det var
+   grunnen til de to AdSense-avslagene.
+
+**Vurdert og lagt bort:**
+
+- **«Utbyttesesongen» som topp** (tolv søyler med hvor mange aksjer som
+  vanligvis går ex hver måned, fra `ex_maaneder()`, og en liste per måned).
+  Eieren valgte søket. Den passer kanskje på `/utbyttekalender/`, over
+  månedsoversikten.
+- **Rullende børsstripe og markedslinje** øverst på siden. Eieren syntes det
+  ble for mye (5.12.2026). Ikke ta dem inn igjen.
+- **Prototypens farger** (mørk bakgrunn med grønt i, `#0c110f`). Nettstedet
+  beholder gråskalaen fra designrunde 2.
+
+---
+
 ## Høy prioritet
 
 ### Døgnklokke: pris- og datajobbene i gang om morgenen (lagt til 20.10.2026)

@@ -1379,3 +1379,61 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
   .dark .forside-tabell tr { border-color: #1f2937; }
   .dark .forside-tabell td:nth-child(n+2)::before { color: #9ca3af; }
 }
+
+/* ══ FORSIDETOPPEN: SØK OG TRE TALL (05.12.2026) ═══════════════════════════
+   Forslag A fra prototypen. Overskriften har samme størrelse som på de andre
+   sidene (.side-h1), men står midtstilt: forsiden er landingssiden. Tallene og
+   søkedataene skrives av oppdater_forside_topp() i fetch_stocks.py. */
+.forside-topp { text-align: center; }
+.topp-ingress { margin-left: auto; margin-right: auto; }
+.topp-sok { position: relative; max-width: 620px; margin: 1.5rem auto 0; text-align: left; }
+.topp-sok svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: #6b7280; pointer-events: none; }
+.topp-sok input {
+  width: 100%; font: inherit; font-size: 1.0625rem; color: #111827; background: #ffffff;
+  border: 1px solid #d1d5db; border-radius: 0.5rem; padding: 0.9rem 1rem 0.9rem 2.9rem; min-height: 54px;
+  -webkit-appearance: none; appearance: none;
+}
+.topp-sok input::placeholder { color: #6b7280; }
+.topp-sok input:focus { outline: none; border-color: #2f7352; box-shadow: 0 0 0 3px rgba(47, 115, 82, 0.18); }
+.dark .topp-sok svg { color: #9ca3af; }
+.dark .topp-sok input { color: #f3f4f6; background: #111827; border-color: #374151; }
+.dark .topp-sok input::placeholder { color: #9ca3af; }
+.dark .topp-sok input:focus { border-color: #6fa98a; box-shadow: 0 0 0 3px rgba(111, 169, 138, 0.2); }
+.topp-treff {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 4px;
+  background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+}
+.topp-treff a {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  padding: 10px 12px; border-radius: 0.375rem; color: #111827; text-decoration: none; min-height: 44px;
+}
+.topp-treff a:hover, .topp-treff a[aria-selected="true"] { background: #f3f4f6; }
+.topp-treff b { font-weight: 600; }
+.topp-treff-navn { color: #4b5563; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topp-treff-yield { font-weight: 600; font-variant-numeric: tabular-nums; }
+.topp-treff-tom { padding: 12px; color: #6b7280; }
+.dark .topp-treff { background: #111827; border-color: #374151; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+.dark .topp-treff a { color: #f3f4f6; }
+.dark .topp-treff a:hover, .dark .topp-treff a[aria-selected="true"] { background: #1f2937; }
+.dark .topp-treff-navn, .dark .topp-treff-tom { color: #9ca3af; }
+.topp-tall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; margin: 1.5rem auto 0; }
+.topp-tall div { padding: 4px 12px; border-left: 1px solid #e5e7eb; min-width: 0; }
+.topp-tall div:first-child { border-left: 0; }
+.topp-tall dt { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+.topp-tall dd { margin: 4px 0 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #111827; font-variant-numeric: tabular-nums; }
+.topp-tall small { display: block; font-size: 0.75rem; line-height: 1.4; color: #6b7280; }
+.dark .topp-tall div { border-color: #1f2937; }
+.dark .topp-tall dt, .dark .topp-tall small { color: #9ca3af; }
+.dark .topp-tall dd { color: #f3f4f6; }
+.topp-marked { margin: 1rem 0 0; font-size: 0.8125rem; color: #6b7280; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+.topp-marked b { color: #111827; font-weight: 600; font-variant-numeric: tabular-nums; }
+.topp-opp { color: #2f7352; } .topp-ned { color: #a8433b; } .topp-flat { color: #6b7280; }
+.dark .topp-marked { color: #9ca3af; }
+.dark .topp-marked b { color: #f3f4f6; }
+.dark .topp-opp { color: #6fa98a; } .dark .topp-ned { color: #cf7a72; } .dark .topp-flat { color: #9ca3af; }
+@media (max-width: 560px) {
+  .topp-sok input { font-size: 1rem; }
+  .topp-tall dd { font-size: 1.375rem; }
+  .topp-tall div { padding: 2px 6px; }
+  .topp-tall dt { font-size: 0.625rem; letter-spacing: 0.03em; }
+}

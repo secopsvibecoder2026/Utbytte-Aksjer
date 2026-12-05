@@ -6625,3 +6625,34 @@ eight pages from 4 December.
 
 Tests: `TestUtenforRangeringITittel` (9, seven fail on the old code; the other
 two guard that other stocks and the event rule are unchanged).
+
+## Front page top: search and three numbers (2026-12-05)
+
+The owner chose proposal A from the design prototype
+(https://claude.ai/artifact/HXPQNZcjWcJxubHxpCzJup): a search field in the
+middle of the front page, three numbers under it and one line with OSEBX. The
+rest of the prototype is in `ROADMAP.md` under «Design: resten av prototypen».
+
+- **Unchanged for SEO:** `<title>`, meta description and the H1 («Norske
+  utbytteaksjer — yield, ex-dato og historikk»), and every section below the
+  top. The H1 keeps `.side-h1` and is only centred (`.forside-topp`): the front
+  page is the one exception to the left-aligned page top of design round 2.
+  The eyebrow line with the stock count is gone, since the first tile says it.
+- **Generated:** `oppdater_forside_topp()` fills `<!--TOPP:START-->` /
+  `<!--TOPP:SLUTT-->` in `index.html` from both `fetch_stocks.py` and
+  `regenerer_sider.py`. `forside_tall()` gives the catalog size, the median
+  yield among payers in `i_rangering()`, and the announced ex-dates after today
+  and within `FORSIDE_EX_DAGER` (30). `_osebx_linje()` reads the last two
+  points of `osebx_historikk`. The block also holds the search data as JSON
+  (`[ticker, short name, sector, yield]`, largest first, about 9 kB), with
+  `</` escaped so a name cannot end the script block.
+- **Search:** `assets/forside-sok.js`. `sokTreff()` ranks tickers that start
+  with the query, then names that start with it or have a word that does,
+  then names that contain it. `sokNorm()` makes «var energi» find Vår Energi.
+  Enter opens the selected or first hit at `/aksjer/{TICKER}/`. Without
+  JavaScript the form goes to `/aksjer/`.
+- **Measured** at 320, 390 and 1280 px in both themes: no horizontal scroll,
+  CLS 0, input font 16 px on phones (no iPhone zoom). The top is 470 px high
+  at 390 px.
+
+Tests: `TestForsideTopp` (7) and `tests/forside-sok.test.js` (4).
