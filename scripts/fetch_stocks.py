@@ -13280,10 +13280,12 @@ def oppdater_kalender_maaneder(aksjer, root_dir: str, i_dag=None):
 KAL_BETALT_ETTER_DAGER = 31   # uten kjent betalingsdato: betalt når ex-datoen er så gammel
 KAL_NESTE_DAGER = 7
 _KAL_STATUS_TEKST = {"foreslatt": "Foreslått", "vedtatt": "Vedtatt", "betalt": "Betalt"}
-_KAL_KOLONNER = [("selskap", "Aksje"), ("sektor", "Sektor"),
-                 ("utbytte", "Utbytte per aksje"), ("yield", "Yield"), ("ex", "Ex-dato"),
-                 ("kjop", "Kjøp senest"), ("betaling", "Betaling"), ("frekvens", "Frekvens"),
-                 ("status", "Status")]
+# Rekkefølgen er det leseren trenger først: ex-datoen og kjøpsfristen synes ved
+# 390 px uten å rulle (designrapporten 6.12.2026). Sektor står sist, som på /aksjer/.
+_KAL_KOLONNER = [("selskap", "Aksje"), ("ex", "Ex-dato"), ("kjop", "Kjøp senest"),
+                 ("utbytte", "Utbytte per aksje"), ("yield", "Yield"), ("betaling", "Betaling"),
+                 ("status", "Status"), ("frekvens", "Frekvens"), ("sektor", "Sektor")]
+_KAL_TALLKOLONNER = {"utbytte", "yield"}
 
 
 def kalender_rader(aksjer, i_dag):
@@ -13432,14 +13434,14 @@ def _kal_rad_html(r):
     return (f"<tr {attr}>"
             f'<td class="kal-selskap"><a href="/aksjer/{r["ticker"]}/"><span class="tett-ticker">{r["ticker"]}</span>'
             f'<span class="tett-navn">{navn}</span></a></td>'
-            f'<td class="kal-sektor">{_html.escape(r["sektor"]) or "—"}</td>'
-            f'<td class="tall">{_kal_belop(r["belop"], r["valuta"])}</td>'
-            f'<td class="tall">{yield_}</td>'
             f'<td><time datetime="{r["ex"].isoformat()}">{_kal_dato(r["ex"])}</time></td>'
             f'<td><time datetime="{r["kjop"].isoformat()}">{_kal_dato(r["kjop"])}</time></td>'
+            f'<td class="tall">{_kal_belop(r["belop"], r["valuta"])}</td>'
+            f'<td class="tall tett-yield">{yield_}</td>'
             f"<td>{bet}</td>"
-            f'<td>{_html.escape(r["frekvens"]) or "—"}</td>'
             f'<td class="kal-status kal-status-{status}">{_KAL_STATUS_TEKST[status]}</td>'
+            f'<td>{_html.escape(r["frekvens"]) or "—"}</td>'
+            f'<td class="kal-sektor">{_html.escape(r["sektor"]) or "—"}</td>'
             "</tr>")
 
 
@@ -13488,6 +13490,7 @@ def lag_kalender_kropp(rader, i_dag, hentet=None):
 
     hode = "".join(
         f'<th scope="col" data-kol="{k}"'
+        + (' class="tall"' if k in _KAL_TALLKOLONNER else "")
         + (' aria-sort="ascending"' if k == "ex" else "") + f">{tekst}</th>"
         for k, tekst in _KAL_KOLONNER)
     rader_html = "\n".join("        " + _kal_rad_html(r) for r in rader)

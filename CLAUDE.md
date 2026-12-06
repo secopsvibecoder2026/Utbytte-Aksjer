@@ -6875,3 +6875,32 @@ The last hand-written pages with their own table or list styles.
   64rem. `/bevegelser/` uses it: a fixed 5.25rem «I dag» cut «−27,31 %».
 
 Tests: `TestTabellerHaandskrevneSider` (2).
+
+### From the design review of the tables (2026-12-06)
+
+The design agent measured 32 tables on 13 pages after #224–#231. The pages now
+share one look; three findings were built, the rest are proposals.
+
+- **The calendar shows what the reader needs first.** At 390 px only «Aksje»
+  and «Sektor» showed without scrolling, and «Ex-dato» was the fifth column.
+  `_KAL_KOLONNER` is now Aksje, Ex-dato, Kjøp senest, Utbytte per aksje,
+  Yield, Betaling, Status, Frekvens, Sektor. The number headers carry `tall`
+  (`_KAL_TALLKOLONNER`) and the yield cell `tett-yield`, as in the other
+  lists. `/en/stocks/` has Sector last too. The script sorts on `data-kol` and
+  finds the status by class, so the order is free.
+- **Phones.** `.data-tabell th` wraps, and so does every cell of a data table
+  without `tall-kolonner` (Nøkkeltall), so nothing scrolls at 320 px. The
+  sector links in the dense tables are at least 44 px wide.
+- Measured on a regenerated copy at 320, 390, 768 and 1280 px in both themes:
+  no page overflow, no table without a fixed column that scrolls, no sector
+  link under 44 px, the calendar shows Aksje, Ex-dato and Kjøp senest at
+  390 px.
+
+Not built (proposals from the same report): one dash for an empty cell, one
+date and currency format in every table, fixed widths and an edge only when
+scrolling on `/uke/` and `/bevegelser/`, the text row on `/avnoteringer/`,
+the nearly empty Ex-dato column on `/rapportkalender/`, and layout shift on
+`/bevegelser/` and `/uke/` (CLS 0,15–0,67, as before the tables).
+
+Tests: `TestUtbyttekalenderTabell` (assertions added) and
+`TestTabellerHaandskrevneSider` (+1).

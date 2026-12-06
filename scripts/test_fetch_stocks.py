@@ -364,6 +364,17 @@ class TestUtbyttekalenderTabell(unittest.TestCase):
         self.assertNotIn("kal-ticker", html)
         hode = re.findall(r'data-kol="(\w+)"', html)
         self.assertEqual(hode[0], "selskap")
+        # Det leseren trenger først, står først: ex-dato og kjøpsfrist synes ved 390 px uten
+        # å rulle, og sektor står sist (designrapporten 6.12.2026).
+        self.assertEqual(hode[1:3], ["ex", "kjop"])
+        self.assertEqual(hode[-1], "sektor")
+        self.assertIn('data-kol="utbytte" class="tall"', html)
+        self.assertIn('data-kol="yield" class="tall"', html)
+        self.assertIn('<td class="tall tett-yield">', html)
+        # Cellene står i samme rekkefølge som hodet.
+        rad = re.search(r'<tr data-ticker="DOF"[^>]*>(.*?)</tr>', html).group(1)
+        self.assertRegex(rad, r'^<td class="kal-selskap">.*?</td><td><time datetime="2026-11-20"')
+        self.assertRegex(rad, r'<td class="kal-sektor">[^<]*</td>$')
         rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         css = open(os.path.join(rot, "assets", "style.css"), encoding="utf-8").read()
         self.assertNotIn("td:nth-child", css[css.index("Utbyttekalenderen"):css.index("TRYKKFLATER")])
@@ -7030,6 +7041,14 @@ class TestTabellerHaandskrevneSider(unittest.TestCase):
     def _les(self, rel):
         with open(os.path.join(self.ROT, rel), encoding="utf-8") as f:
             return f.read()
+
+    def test_smale_skjermer_6_12(self):
+        """Ved 320 px rullet Nøkkeltall og «Faktisk betalt» sideveis, og sektorlenkene var
+        under 44 px brede (designrapporten 6.12.2026)."""
+        css = self._les("assets/style.css")
+        self.assertIn(".data-tabell th { white-space: normal; }", css)
+        self.assertIn(".data-tabell:not(.tall-kolonner) td { white-space: normal; }", css)
+        self.assertRegex(css, r"\.tett-sektor a \{[^}]*min-width: 44px")
 
     def test_avnoteringer(self):
         side = self._les("avnoteringer/index.html")
