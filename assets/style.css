@@ -1337,7 +1337,7 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
 .tett-merk.tett-for { margin-left: 0; margin-right: 0.25rem; }
 .tett-linje { width: 84px; padding-top: 0; padding-bottom: 0; }
 .tett-linje svg { display: block; }
-.tett-sektor a { display: inline-flex; align-items: center; min-height: 44px; color: #4b5563; text-decoration: none; }
+.tett-sektor a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: #4b5563; text-decoration: none; }
 .tett-sektor a:hover { text-decoration: underline; }
 .dark .tett-sektor a { color: #d1d5db; }
 .tett-merk.tett-varsel { color: #805a22; }
@@ -1421,6 +1421,11 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
    to kan ikke gli fra hverandre. Første kolonne kan brytes; `.tall-kolonner`
    høyrestiller alle kolonner etter den første. */
 .data-tabell td:first-child { white-space: normal; }
+/* Ved 320 px rullet Nøkkeltall og «Faktisk betalt» sideveis, og «NOK» sto bak
+   kanten (designrapporten 6.12.2026). Overskriftene i en datatabell kan brytes,
+   og i en tabell uten tallkolonner (Nøkkeltall) kan verdien brytes også. */
+.data-tabell th { white-space: normal; }
+.data-tabell:not(.tall-kolonner) td { white-space: normal; }
 .data-tabell.tall-kolonner td:not(:first-child), .data-tabell.tall-kolonner th:not(:first-child) { text-align: right; }
 .rapport-tall td:first-child, .rapport-tall th:first-child, .rapport-serie td:first-child, .rapport-serie th:first-child {
   min-width: 6.5rem; max-width: 9.5rem; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;

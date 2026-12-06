@@ -728,10 +728,10 @@ def oversikt_side_en(aksjer, today):
         rader.append(
             f'<tr><td><a href="{url_en(a["ticker"])}"><span class="tett-ticker">{a["ticker"]}</span>'
             f'<span class="tett-navn">{html.escape(kort_navn(a))}</span></a></td>'
-            f'<td class="en-sektor">{SEKTOR_EN.get(a.get("sektor"), "")}</td>'
             f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}</td>'
             f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
-            f'<td class="en-ex">{_ex_celle(a, today)}</td></tr>')
+            f'<td class="en-ex">{_ex_celle(a, today)}</td>'
+            f'<td class="en-sektor">{SEKTOR_EN.get(a.get("sektor"), "")}</td></tr>')
     smule, ld = _smule([("Stocks", "/en/stocks/")])
     innhold = f"""  {smule}
   <h1 class="side-h1">Norwegian dividend stocks on Oslo Børs</h1>
@@ -741,8 +741,8 @@ def oversikt_side_en(aksjer, today):
   company page explains the withholding tax that applies if you live outside Norway.</p>
   <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
   aria-label="Dividend stocks"><thead><tr><th scope="col">Stock</th>
-  <th scope="col" class="en-sektor k-sektor">Sector</th><th scope="col" class="tall k-rate">Dividend a year</th>
-  <th scope="col" class="tall k-yield">Yield</th><th scope="col" class="en-ex k-ex">Ex-dividend</th></tr></thead><tbody>
+  <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
+  <th scope="col" class="en-ex k-ex">Ex-dividend</th><th scope="col" class="en-sektor k-sektor">Sector</th></tr></thead><tbody>
   {"".join(rader)}
   </tbody></table></div>
   <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
