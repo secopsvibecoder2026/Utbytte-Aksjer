@@ -974,21 +974,47 @@ def hendelse_ider(hendelser, ticker):
     return ut
 
 
-def rapportmeldinger(meldinger, ider=(), ticker="", navn=""):
+def hendelse_datoer(hendelser, ticker):
+    """Rapportdatoene (ISO) oppdater_hendelser.py har for tickeren, med eller uten lenke."""
+    return {h["dato"] for h in hendelser or []
+            if h.get("ticker") == ticker and h.get("type") == "rapport" and h.get("dato")}
+
+
+# På en rapportdag står rapporten ofte under en tittel uten periode eller
+# resultatord («Kitron: Sterk og bred vekst», «SNOR: God vekst i SpareBank 1
+# Nordmøre»). Da er det datoen som peker på den, og alt som bare er en annen
+# melding samme dag må holdes ute.
+_IKKE_RAPPORT_DAG = re.compile(
+    r"insider|primary|mandatory|meldepliktig|rente|interest|rentefast|program|"
+    r"obligasjon|bond|dividend|utbytte|distribution|utdeling|generalforsamling|"
+    r"general meeting|invitation|invitasjon|reminder|påminnelse|presentation|"
+    r"presentasjon|webcast|financial calendar|finansiell kalender|correction|"
+    r"korrigering|trading update|key information|nøkkelinformasjon|"
+    r"resignation|appoint|nominat|chair|styre|valgkomit", re.I)
+
+
+def rapportmeldinger(meldinger, ider=(), ticker="", navn="", datoer=()):
     """[{dato, ider, titler}] for rapportene i meldingslista, nyeste først.
 
     En rapport kommer ofte i to meldinger samme dag (norsk og engelsk, som
     Equinor), så de grupperes per dato.
+
+    `datoer` er selskapets kjente rapportdatoer. En melding den dagen regnes som
+    rapporten selv om tittelen ikke sier det, bortsett fra det som tydelig er
+    noe annet. Køen på 7.12.2026 fant bare Cambi av elleve rapporter, fordi
+    «Kitron: Strong and broad-based growth» og ti andre titler ikke har et
+    perioderord, og rapportdatoen hadde ingen lenke til meldingen.
     """
     per_dato = {}
     for m in meldinger or []:
         mid = str(m.get("messageId") or m.get("id") or "")
         tittel = (m.get("title") or "").strip()
-        if not mid or not (er_rapporttittel(tittel) or mid in ider):
+        dato = (m.get("publishedTime") or "")[:10]
+        paa_dagen = dato in datoer and not _IKKE_RAPPORT_DAG.search(tittel)
+        if not mid or not (er_rapporttittel(tittel) or mid in ider or paa_dagen):
             continue
         if aldri_rapport(tittel) or annet_selskaps_rapport(tittel, ticker, navn):
             continue
-        dato = (m.get("publishedTime") or "")[:10]
         g = per_dato.setdefault(dato, {"dato": dato, "ider": [], "titler": []})
         g["ider"].append(mid)
         g["titler"].append(tittel)
@@ -1064,7 +1090,8 @@ def ko(tickere=None, dager=KO_DAGER):
             feilet.append((t, str(e)))
             continue
         r = venter(lagret.get(t), rapportmeldinger(meldinger, hendelse_ider(hendelser, t),
-                                                   t, navn.get(t, "")),
+                                                   t, navn.get(t, ""),
+                                                   hendelse_datoer(hendelser, t)),
                    dager=dager)
         if r:
             ut.append((t, r))
@@ -1183,7 +1210,8 @@ def hent_kilde(ticker, melding_ider=None, sider=KILDE_SIDER, med_utbytte=True):
                 hendelser = json.load(f).get("hendelser", [])
         except (OSError, ValueError):
             hendelser = []
-        rapporter = rapportmeldinger(fs._newsweb_meldinger(ticker), hendelse_ider(hendelser, ticker))
+        rapporter = rapportmeldinger(fs._newsweb_meldinger(ticker), hendelse_ider(hendelser, ticker),
+                                     ticker, "", hendelse_datoer(hendelser, ticker))
         if not rapporter:
             raise SystemExit(f"Fant ingen rapportmelding for {ticker}. Oppgi --melding ID.")
         melding_ider = rapporter[0]["ider"]

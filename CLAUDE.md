@@ -6943,3 +6943,28 @@ against the new. Every rule has a copy in `ui.js`. Tests:
 **Left to the owner:** ENH's sector (Energi against Energitjenester), ELO's
 `bransje`, ENTR's frequency («Årlig» against the company's «semi-annual»), and
 ELK's «Utbyttevekst 5 år» beside «stoppet».
+
+## The report queue also reads the report date (2026-12-07)
+
+`kvartalsrapport.py --ko` said «1 rapport venter» when 11 third-quarter reports
+had no summary (ENTR, KIT, KOA, DNO, EPR, SBNOR, SRHA, CAMBI, BOUV, SPOL, SNOR).
+The queue recognised a report by a period word and a result word in the title,
+or by a link from `hendelser.json`, and these 11 had neither: «Kitron: Sterk og
+bred vekst», «SNOR: God vekst i SpareBank 1 Nordmøre», and Entra's title, which
+carries «share buy-back» and was dropped by `_IKKE_RAPPORT`. The link in
+`hendelser.json` is missing for most companies.
+
+- `hendelse_datoer()` gives a company's report dates, with or without a link.
+  `rapportmeldinger(..., datoer=…)` accepts a message published on such a date
+  even when the title says nothing about a report.
+- **What is kept out on that day** (`_IKKE_RAPPORT_DAG`): insider and mandatory
+  notices, interest and bond notices, buy-back programmes for employees,
+  dividend notices, trading updates, invitations, reminders, presentations,
+  board changes. Entra's own buy-back notice on the report day is grouped with
+  the report, which does no harm: the group is one date.
+- **Measured 7.12.2026:** the queue goes from 1 to 12 (the 11, and WEST's Q2
+  report of 14 August, which also had no summary). Same-day noise such as Grieg
+  Seafood's «Director resignation» is filtered out.
+- `vedlikehold.py` has its own list and is not changed here.
+
+Tests: `TestRapportdagen` (5, all fail on the old code).
