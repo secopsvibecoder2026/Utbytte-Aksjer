@@ -6904,3 +6904,42 @@ the nearly empty Ex-dato column on `/rapportkalender/`, and layout shift on
 
 Tests: `TestUtbyttekalenderTabell` (assertions added) and
 `TestTabellerHaandskrevneSider` (+1).
+
+## From the tallkontroll of 2026-12-07 (fixed the same day)
+
+The week's check found no wrong figure against Yahoo or NewsWeb, only text that
+contradicted the page's own data. Six findings, each reproduced in
+`data/aksjer.json` first and simulated over all 155 rows with the old rule
+against the new. Every rule has a copy in `ui.js`. Tests:
+`TestTallkontroll0712` (10, six fail on the old code) and `ui.test.js` (+4).
+
+- **A cut is between two years that follow each other** (`utbyttekutt()`,
+  `utbytteKutt()`). ENTR, ELK, HUNT, GYL and JIN had 0 in 2024, so the old rule
+  compared 2023 with 2025 and put the cut on 2025, the year the dividend came
+  back. A year without a recorded dividend may be a hole in Yahoo's series,
+  so a comparison across it says nothing about the company. The pause is still
+  named by `_pauser_etter()` and the downturn test («for 2024 har vi ikke
+  registrert noe utbytte»). Moved: ENTR 2 → 1 cuts, HUNT 1 → 0, ELK 1 → 0, GYL and JIN
+  2 → 1.
+- **Payout of 100 % or more says «deler ut mer enn det tjener»** in
+  `_lag_investor_vurdering()`, as the risk point and the downturn test
+  already did. 24 pages had «de fleste av overskuddskronene deles ut».
+- **«Andre aksjer i sektoren» uses `i_rangering()`** through
+  `velg_relaterte()`. Akastor stood first with 45,1 % on 19 pages.
+- **A stock with `utenfor_rangering` gets no «Høy yield» goal, badge or
+  «Svært høy yield» risk point** (`_beregn_mal_py()`, `_lag_investor_badges()`,
+  `_selskapsrisikoer()`; `beregnMal()` and `forklarRisiko()` in `ui.js`).
+  Title and meta already said the payments are sale proceeds.
+- **`vekst_fra_topp()` also looks at the last whole year.** Until now the
+  year's payment (EPR 3,75 kr) replaced it and rescued the rule, although the
+  last whole year (3,50) was 12,5 % under the top (4,00) and the page said
+  «satt ned». Moved: EPR, BRG, SBMO and KIT lose the «Utbyttevekst» goal;
+  BEWI, GSF and POL now get the peak sentence.
+- **A decline this year counts for the risk rating.** `_beregn_risiko_py()` /
+  `beregnRisiko()` give at least «moderat» when `aarets_nedgang()` fires, and
+  «rom for utbytteøkninger fremover» is left out of the payout sentence after a
+  cut or decline. EIOF, HGSB, SOAG and ORK go from «lav» to «moderat».
+
+**Left to the owner:** ENH's sector (Energi against Energitjenester), ELO's
+`bransje`, ENTR's frequency («Årlig» against the company's «semi-annual»), and
+ELK's «Utbyttevekst 5 år» beside «stoppet».

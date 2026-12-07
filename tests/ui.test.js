@@ -971,6 +971,39 @@ test('utbytteKutt: delårsraden for i år er ikke et kutt (TGS)', () => {
   assert.equal(utbytteKutt({ historiske_utbytter: histMed([5.0, 3.25, 3.75, 4.25], 4.75) }).length, 1);
 });
 
+test('utbytteKutt: et hull er ikke et kutt det året utbyttet kom tilbake (ENTR)', () => {
+  const i = new Date().getFullYear();
+  const a = { historiske_utbytter: [
+    { ar: i - 4, utbytte: 5.0 }, { ar: i - 3, utbytte: 2.5 }, { ar: i - 1, utbytte: 1.1 }] };
+  const kutt = utbytteKutt(a);
+  assert.equal(kutt.length, 1);
+  assert.equal(kutt[0][1].ar, i - 3);
+});
+
+test('vekstFraTopp: siste hele år under toppen bryter veksten selv om årets er høyere (EPR)', () => {
+  const i = new Date().getFullYear();
+  const per = {};
+  [2.7, 4.0, 3.8, 3.6, 3.5].forEach((v, n) => { per[String(i - 5 + n)] = v; });
+  const a = { frekvens: 'Årlig', utbytte_per_ar: per,
+    historiske_utbytter: [...Object.entries(per).map(([y, v]) => ({ ar: Number(y), utbytte: v })), { ar: i, utbytte: 3.75 }] };
+  assert.ok(vekstFraTopp(a));
+});
+
+test('beregnRisiko: nedgang i år er ikke lav risiko (EIOF)', () => {
+  const i = new Date().getFullYear();
+  const per = { [i - 2]: 0.25, [i - 1]: 0.30 };
+  const a = { sektor: 'Finans', frekvens: 'Årlig', ar_med_utbytte: 12, payout_ratio: 30, markedsverdi: 20e9,
+    utbytte_per_ar: per,
+    historiske_utbytter: [{ ar: i - 2, utbytte: 0.25 }, { ar: i - 1, utbytte: 0.30 }, { ar: i, utbytte: 0.20 }] };
+  assert.notEqual(beregnRisiko(a), 'lav');
+});
+
+test('utenfor rangering får ikke høy-yield-mål eller «Svært høy yield» (AKAST)', () => {
+  const a = { utbytte_yield: 45.1, utenfor_rangering: { grunn: 'salgsproveny' }, frekvens: 'Uregelmessig' };
+  assert.ok(!beregnMal(a).includes('hoy_yield'));
+  assert.ok(beregnMal({ utbytte_yield: 45.1, frekvens: 'Uregelmessig' }).includes('hoy_yield'));
+});
+
 test('kutt gir verken «Stabil inntekt» eller «Lav risiko» (SRHA)', () => {
   const iAar = new Date().getFullYear();
   const aar = [];

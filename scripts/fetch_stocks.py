@@ -5655,7 +5655,7 @@ def _lag_utbytte_profil(a, sektor_snitt):
     DEFENSIVE = {"Finans", "Eiendom", "Telekommunikasjon", "Forsyning", "Helsevern"}
 
     badges = []
-    if yield_ >= 5:
+    if yield_ >= 5 and not a.get("utenfor_rangering"):
         badges.append(("Høy yield",      "badge-green"))
     if _stabile_ar(a) >= 10:
         badges.append(("Stabil betaler",  "badge-blue"))
@@ -5968,10 +5968,17 @@ def utbyttekutt(a, i_dag_ar=None):
          if h.get("ar") and h["ar"] < iaar and h.get("utbytte")],
         key=lambda h: h["ar"],
     )
+    # Bare to år som står rett etter hverandre kan være et kutt. Et år uten
+    # registrert utbytte imellom kan være et hull i Yahoos serie, og da sier
+    # sammenligningen over hullet ingenting om selskapet. ENTR, ELK, HUNT, GYL
+    # og JIN fikk «satt ned før, sist i 2025» etter 0 i 2024, året utbyttet
+    # kom tilbake (tallkontrollen 2026-12-07). Pausen nevnes av _pauser_etter()
+    # og nedtur-testen, uten påstand om hvorfor.
     return [
         (komplette[i - 1], komplette[i])
         for i in range(1, len(komplette))
-        if komplette[i]["utbytte"] < komplette[i - 1]["utbytte"] * KUTT_ANDEL
+        if komplette[i]["ar"] - komplette[i - 1]["ar"] == 1
+        and komplette[i]["utbytte"] < komplette[i - 1]["utbytte"] * KUTT_ANDEL
     ]
 
 
@@ -6854,7 +6861,17 @@ def _lag_investor_vurdering(a, sektor_snitt):
         if payout < 45:
             vurdering_deler.append(
                 f"Utbetalingsgraden på {_pst(payout, 0)} er lav, "
-                f"noe som gir solid buffer og rom for utbytteøkninger fremover."
+                f"noe som gir solid buffer"
+                + ("." if utbyttekutt(a) or aarets_nedgang(a, grense=KUTT_ANDEL)
+                   else " og rom for utbytteøkninger fremover.")
+            )
+        elif payout >= 100:
+            # «De fleste av overskuddskronene deles ut» sto ved 441 % (AKAST),
+            # 311 % (PUBLI) og 22 andre (tallkontrollen 2026-12-07).
+            vurdering_deler.append(
+                f"Utbetalingsgraden på {_pst(payout, 0)} betyr at selskapet "
+                f"deler ut mer enn det tjener, og utbyttet er dermed "
+                f"sensitivt for inntjeningsfall."
             )
         elif payout > 90:
             vurdering_deler.append(
@@ -6983,7 +7000,10 @@ def _beregn_risiko_py(a):
     # En aksje som har satt ned utbyttet mellom to hele år, er ikke lav
     # utbytterisiko: «Lav risiko» sto ved «Utbyttet er kuttet før» på 18 sider
     # (tallkontrollen 2026-10-19). Kuttet løfter den til minst moderat.
-    if poeng <= 1 and not utbyttekutt(a):
+    # Årets utbetaling teller også for årlige betalere: EIOF sto med «Lav
+    # risiko» og «rom for utbytteøkninger» etter å ha gått fra 0,30 til 0,20 kr
+    # (tallkontrollen 2026-12-07).
+    if poeng <= 1 and not utbyttekutt(a) and not aarets_nedgang(a, grense=KUTT_ANDEL):
         return 'lav'
     if poeng <= 3:
         return 'moderat'
@@ -7020,13 +7040,24 @@ def vekst_fra_topp(a, i_dag=None):
     except (TypeError, ValueError):
         return None
     aarets = aarets_arsutbytte(a, i_dag)
+    hele = list(ar)
     if aarets and ar and aarets[0] > ar[-1][0]:
         ar.append(aarets)
     if len(ar) < 3:
         return None
     siste_ar, siste = ar[-1]
     topp_ar, topp = max(ar[1:], key=lambda x: x[1])
-    if topp <= 0 or siste >= VEKST_TOPP_ANDEL * topp:
+    if topp <= 0:
+        return None
+    # Femårsveksten er målt på hele år. EPR sto med «Utbyttevekst» og «vokst
+    # 6,7 % per år» mens siste hele år (3,50) lå 12,5 % under toppen (4,00) og
+    # siden sa «satt ned to ganger». Årets utbetaling (3,75) berget den fra
+    # regelen, så det siste hele året teller også (tallkontrollen 2026-12-07).
+    if len(hele) >= 3 and hele[-1][1] < VEKST_TOPP_ANDEL * max(v for _, v in hele[1:]):
+        siste_ar, siste = hele[-1]
+        topp_ar, topp = max(hele[1:], key=lambda x: x[1])
+        return topp_ar, topp, siste_ar, siste
+    if siste >= VEKST_TOPP_ANDEL * topp:
         return None
     return topp_ar, topp, siste_ar, siste
 
@@ -7048,7 +7079,10 @@ def _beregn_mal_py(a):
         mal.append('stabil')
     if (a.get('utbytte_vekst_5ar') or 0) > 3 and not vekst_fra_topp(a):
         mal.append('vekst')
-    if (a.get('utbytte_yield') or 0) >= 6:
+    # Ikke for utdeling fra salg: AKAST fikk «Passer investorer som prioriterer
+    # løpende inntekt» med 45,1 % mens meta sa «ikke løpende utbytte»
+    # (tallkontrollen 2026-12-07).
+    if (a.get('utbytte_yield') or 0) >= 6 and not a.get('utenfor_rangering'):
         mal.append('hoy_yield')
     if a.get('frekvens') in ('Kvartalsvis', 'Månedlig'):
         mal.append('kvartalsvis')
@@ -7122,7 +7156,7 @@ def _lag_investor_badges(a):
     elif mv > 10e9:
         risiko_punkter.append(f'Stor markedsverdi ({_nf_tusen(mv/1e9, 0)} mrd NOK) — likvid og stabil')
 
-    if yield_ > 12:
+    if yield_ > 12 and not a.get('utenfor_rangering'):
         risiko_punkter.append(f'Svært høy yield ({_pst(yield_, 1)}) — kan indikere markedsskepsis til bærekraft')
 
     status = ask_tekst(a)[0]
@@ -9346,6 +9380,21 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
 </html>"""
 
 
+def velg_relaterte(a, sektor_aksjer, maks=4):
+    """Inntil `maks` aksjer fra samme sektor, høyest yield først, uten aksjen selv."""
+    return [
+        r for r in sorted(sektor_aksjer, key=lambda x: x.get("utbytte_yield", 0), reverse=True)
+        if r["ticker"] != a["ticker"] and (r.get("utbytte_yield") or 0) > 0
+        # BlueNord sto med 28,5 % under «Andre energi-aksjer» på Vår Energi-siden,
+        # etter at det var vedtatt at den fusjoneres inn i Vår Energi og ikke
+        # betaler mer utbytte (tallkontroll 2026-10-26).
+        and not hendelse_uten_mal(r)
+        # Akastor sto øverst med 45,1 % på 19 sider selv om den er tatt ut av
+        # rangeringene (salgsproveny, 686167; tallkontroll 2026-12-07).
+        and i_rangering(r)
+    ][:maks]
+
+
 def generer_aksjesider(aksjer, root_dir):
     """Genererer én HTML-side per aksje under aksjer/TICKER/index.html."""
     today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
@@ -9367,15 +9416,7 @@ def generer_aksjesider(aksjer, root_dir):
         os.makedirs(ticker_dir, exist_ok=True)
         # Finn inntil 4 relaterte aksjer fra samme sektor (ekskl. seg selv), sortert på yield
         sektor = a.get("sektor") or "Annet"
-        relaterte = [
-            r for r in sorted(sektor_map.get(sektor, []),
-                               key=lambda x: x.get("utbytte_yield", 0), reverse=True)
-            if r["ticker"] != ticker and (r.get("utbytte_yield") or 0) > 0
-            # BlueNord sto med 28,5 % under «Andre energi-aksjer» på Vår
-            # Energi-siden, etter at det var vedtatt at den fusjoneres inn i
-            # Vår Energi og ikke betaler mer utbytte (tallkontroll 2026-10-26).
-            and not hendelse_uten_mal(r)
-        ][:4]
+        relaterte = velg_relaterte(a, sektor_map.get(sektor, []))
         html = _aksje_side_html(a, today, relaterte=relaterte, sektor_snitt=sektor_snitt,
                                 rapporter=rapporter)
         with open(os.path.join(ticker_dir, "index.html"), "w", encoding="utf-8") as f:
