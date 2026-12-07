@@ -798,5 +798,51 @@ class TestLagrede(unittest.TestCase):
                 self.assertEqual(feil, [], f"{ticker} {r.get('periode')}")
 
 
+class TestRapportdagen(unittest.TestCase):
+    """Køen sa «1 rapport venter» 7.12.2026, mens elleve manglet (Kitron, SNOR, DNO …)."""
+
+    @staticmethod
+    def m(mid, tittel, dato="2026-10-22"):
+        return {"messageId": mid, "publishedTime": dato + "T07:00", "title": tittel}
+
+    def test_tittel_uten_periode_regnes_paa_rapportdagen(self):
+        meldinger = [self.m(684563, "Kitron: Sterk og bred vekst"),
+                     self.m(684562, "Kitron: Strong and broad-based growth"),
+                     self.m(684663, "KITRON ASA: PRIMARY INSIDER NOTIFICATION")]
+        # Uten datoen finner ingenting dem.
+        self.assertEqual(kr.rapportmeldinger(meldinger, set(), "KIT", "Kitron ASA"), [])
+        r = kr.rapportmeldinger(meldinger, set(), "KIT", "Kitron ASA", {"2026-10-22"})
+        self.assertEqual([sorted(g["ider"]) for g in r], [["684562", "684563"]])
+
+    def test_andre_meldinger_samme_dag_holdes_ute(self):
+        titler = ["KITRON ASA: PRIMARY INSIDER NOTIFICATION", "Ny rente",
+                  "Program for kjøp av egenkapitalbevis for ansatte i Sparebanken Norge",
+                  "Grieg Seafood ASA: Director resignation",
+                  "Q3 2026 extended trading update",
+                  "Key Information Relating to Cash Dividend",
+                  "Rentefastsettelse"]
+        for i, t in enumerate(titler):
+            self.assertEqual(kr.rapportmeldinger([self.m(i + 1, t)], set(), "X", "X ASA",
+                                                 {"2026-10-22"}), [], t)
+
+    def test_annen_dato_gir_ingen_treff(self):
+        self.assertEqual(kr.rapportmeldinger([self.m(1, "Kitron: Sterk og bred vekst", "2026-10-23")],
+                                             set(), "KIT", "Kitron ASA", {"2026-10-22"}), [])
+
+    def test_entra_med_tilbakekjop_i_tittelen(self):
+        t = ("Entra ASA: Q3-26 - Stable operations, result affected by negative value "
+             "changes, share buy-back of up to NOK 200 million")
+        r = kr.rapportmeldinger([self.m(684109, t, "2026-10-15")], set(), "ENTR", "Entra ASA",
+                                {"2026-10-15"})
+        self.assertEqual([g["ider"] for g in r], [["684109"]])
+
+    def test_hendelse_datoer_tar_med_datoer_uten_lenke(self):
+        h = [{"ticker": "KIT", "type": "rapport", "dato": "2026-10-22"},
+             {"ticker": "KIT", "type": "rapport", "dato": "2027-02-11", "url": "x"},
+             {"ticker": "KIT", "type": "generalforsamling", "dato": "2026-05-01"},
+             {"ticker": "DNO", "type": "rapport", "dato": "2026-10-29"}]
+        self.assertEqual(kr.hendelse_datoer(h, "KIT"), {"2026-10-22", "2027-02-11"})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
