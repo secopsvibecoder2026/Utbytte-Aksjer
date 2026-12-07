@@ -1037,7 +1037,8 @@ function utbytteKutt(a, iDag) {
     .sort((x, y) => x.ar - y.ar);
   const kutt = [];
   for (let i = 1; i < hele.length; i++) {
-    if (hele[i].utbytte < hele[i - 1].utbytte * KUTT_ANDEL) kutt.push([hele[i - 1], hele[i]]);
+    // Bare år rett etter hverandre; et hull kan være Yahoos (ENTR, ELK, tallkontrollen 2026-12-07).
+    if (hele[i].ar - hele[i - 1].ar === 1 && hele[i].utbytte < hele[i - 1].utbytte * KUTT_ANDEL) kutt.push([hele[i - 1], hele[i]]);
   }
   return kutt;
 }
@@ -1059,7 +1060,7 @@ function beregnRisiko(a) {
   else if (mv > 10e9) poeng -= 1;
   if ((a.utbytte_yield || 0) > 12) poeng += 1;
   // Et kutt mellom to hele år løfter aksjen til minst moderat (2026-10-19).
-  if (poeng <= 1 && !utbytteKutt(a).length) return 'lav';
+  if (poeng <= 1 && !utbytteKutt(a).length && !aaretsNedgang(a, null, KUTT_ANDEL)) return 'lav';
   if (poeng <= 3) return 'moderat';
   return 'hoy';
 }
@@ -1077,12 +1078,20 @@ function vekstFraTopp(a, iDag) {
     .map(([k, v]) => [Number(k), Number(v) || 0])
     .filter(([k]) => Number.isFinite(k))
     .sort((x, y) => x[0] - y[0]);
+  const hele = ar.slice();
   const aarets = aaretsArsutbytte(a, iDag);
   if (aarets && ar.length && aarets[0] > ar[ar.length - 1][0]) ar.push(aarets);
   if (ar.length < 3) return null;
   const [sisteAr, siste] = ar[ar.length - 1];
   const [toppAr, topp] = ar.slice(1).reduce((m, x) => (x[1] > m[1] ? x : m));
-  if (topp <= 0 || siste >= VEKST_TOPP_ANDEL * topp) return null;
+  if (topp <= 0) return null;
+  // Siste hele år teller også: EPR (tallkontrollen 2026-12-07).
+  if (hele.length >= 3) {
+    const [hToppAr, hTopp] = hele.slice(1).reduce((m, x) => (x[1] > m[1] ? x : m));
+    const [hSisteAr, hSiste] = hele[hele.length - 1];
+    if (hSiste < VEKST_TOPP_ANDEL * hTopp) return { toppAr: hToppAr, topp: hTopp, sisteAr: hSisteAr, siste: hSiste };
+  }
+  if (siste >= VEKST_TOPP_ANDEL * topp) return null;
   return { toppAr, topp, sisteAr, siste };
 }
 
@@ -1222,7 +1231,7 @@ function beregnMal(a) {
     mål.push('stabil');
   }
   if ((a.utbytte_vekst_5ar || 0) > 3 && !vekstFraTopp(a)) mål.push('vekst');
-  if ((a.utbytte_yield || 0) >= 6) mål.push('hoy_yield');
+  if ((a.utbytte_yield || 0) >= 6 && !a.utenfor_rangering) mål.push('hoy_yield');
   if (a.frekvens === 'Kvartalsvis' || a.frekvens === 'Månedlig') mål.push('kvartalsvis');
   return mål;
 }
@@ -1284,7 +1293,7 @@ function forklarRisiko(a) {
   if (mv > 0 && mv < 1e9)  punkter.push(`Lav markedsverdi (${(mv/1e9).toFixed(1).replace('.', ',')} mrd NOK) — økt kursvolatilitet`);
   else if (mv > 10e9)       punkter.push(`Stor markedsverdi (${(mv/1e9).toFixed(0).replace('.', ',')} mrd NOK) — likvid og stabil`);
 
-  if (yield_ > 12) punkter.push(`Svært høy yield (${fmtPst(yield_, 1)}) — kan indikere markedsskepsis til bærekraft`);
+  if (yield_ > 12 && !a.utenfor_rangering) punkter.push(`Svært høy yield (${fmtPst(yield_, 1)}) — kan indikere markedsskepsis til bærekraft`);
 
   const askSt = askStatus(a);
   if (askSt === 'utenfor_eos') punkter.push(`Registrert utenfor EØS (${escHtml(a.inkorporeringsland || '')}) — kan ikke holdes i ASK`);

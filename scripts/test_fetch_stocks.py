@@ -8819,5 +8819,105 @@ class TestForsideTopp(unittest.TestCase):
                 self.assertIn("oppdater_forside_topp(", f.read(), navn)
 
 
+class TestTallkontroll0712(unittest.TestCase):
+    """Seks malfeil fra tallkontrollen 7.12.2026, rettet samme dag."""
+
+    def basis(self, **kw):
+        a = {"ticker": "TST", "navn": "Test ASA", "sektor": "Industri", "frekvens": "Årlig",
+             "pris": 100.0, "valuta": "NOK", "utbytte_per_aksje": 3.5, "utbytte_yield": 3.5,
+             "ar_med_utbytte": 6, "payout_ratio": 40, "markedsverdi": 5e9,
+             "historiske_utbytter": [], "utbytte_per_ar": {}, "bors": "Oslo Børs"}
+        a.update(kw)
+        return a
+
+    def hist(self, per_ar, aarets=None):
+        i = datetime.date.today().year
+        rader = [{"ar": int(y), "utbytte": v} for y, v in per_ar.items() if v]
+        if aarets is not None:
+            rader.append({"ar": i, "utbytte": aarets})
+        return rader
+
+    # 1. Et hull er ikke et kutt det året utbyttet kom tilbake.
+    def test_kutt_over_hull_regnes_ikke(self):
+        i = datetime.date.today().year
+        per = {str(i - 4): 5.0, str(i - 3): 2.5, str(i - 2): 0.0, str(i - 1): 1.1}
+        a = self.basis(utbytte_per_ar=per, historiske_utbytter=self.hist(per))
+        kutt = [(x["ar"], y["ar"]) for x, y in fs.utbyttekutt(a)]
+        self.assertEqual(kutt, [(i - 4, i - 3)])
+        self.assertNotIn((i - 3, i - 1), kutt)
+
+    def test_kutt_mellom_naboar_finnes_fortsatt(self):
+        i = datetime.date.today().year
+        per = {str(i - 3): 5.0, str(i - 2): 3.0, str(i - 1): 3.0}
+        a = self.basis(utbytte_per_ar=per, historiske_utbytter=self.hist(per))
+        self.assertEqual([(x["ar"], y["ar"]) for x, y in fs.utbyttekutt(a)], [(i - 3, i - 2)])
+
+    # 2. Over 100 % deles det ut mer enn det tjenes.
+    def test_payout_over_100_sier_mer_enn_det_tjener(self):
+        a = self.basis(payout_ratio=441)
+        tekst = fs._lag_investor_vurdering(a, {})[0] if isinstance(
+            fs._lag_investor_vurdering(a, {}), tuple) else fs._lag_investor_vurdering(a, {})
+        self.assertIn("deler ut mer enn det tjener", tekst)
+        self.assertNotIn("overskuddskronene", tekst)
+
+    def test_payout_95_sier_fortsatt_de_fleste(self):
+        a = self.basis(payout_ratio=95)
+        tekst = str(fs._lag_investor_vurdering(a, {}))
+        self.assertIn("overskuddskronene", tekst)
+
+    # 3. Aksjer utenfor rangeringene står ikke i «Andre aksjer i sektoren».
+    def test_relaterte_utelater_aksjer_utenfor_rangering(self):
+        a = self.basis(ticker="DOF")
+        akast = self.basis(ticker="AKAST", utbytte_yield=45.1,
+                           utenfor_rangering={"grunn": "salgsproveny", "melding": "686167"})
+        eiof = self.basis(ticker="EIOF", utbytte_yield=5.0)
+        res = fs.velg_relaterte(a, [a, akast, eiof])
+        self.assertEqual([r["ticker"] for r in res], ["EIOF"])
+
+    # 4. Utdeling fra salg er ikke «løpende inntekt».
+    def test_utenfor_rangering_far_ikke_hoy_yield_mal(self):
+        a = self.basis(ticker="AKAST", utbytte_yield=45.1, frekvens="Uregelmessig",
+                       utenfor_rangering={"grunn": "salgsproveny", "melding": "686167"})
+        self.assertNotIn("hoy_yield", fs._beregn_mal_py(a))
+        self.assertNotIn("Høy yield", fs._lag_investor_badges(a)[0] if isinstance(
+            fs._lag_investor_badges(a), tuple) else str(fs._lag_investor_badges(a)))
+        self.assertFalse([r for r in fs._selskapsrisikoer(a) if "Svært høy yield" in r])
+        vanlig = dict(a); vanlig.pop("utenfor_rangering")
+        self.assertIn("hoy_yield", fs._beregn_mal_py(vanlig))
+
+    # 5. Veksten måles på hele år; siste hele år under toppen bryter den.
+    def test_vekst_brytes_av_siste_hele_aar_selv_om_aaret_er_hoyere(self):
+        i = datetime.date.today().year
+        per = {str(i - 5): 2.7, str(i - 4): 4.0, str(i - 3): 3.8, str(i - 2): 3.6, str(i - 1): 3.5}
+        a = self.basis(utbytte_per_ar=per, utbytte_vekst_5ar=6.7,
+                       historiske_utbytter=self.hist(per, aarets=3.75))
+        self.assertTrue(fs.vekst_fra_topp(a))
+        self.assertNotIn("vekst", fs._beregn_mal_py(a))
+
+    def test_vekst_beholdes_uten_fall_fra_toppen(self):
+        i = datetime.date.today().year
+        per = {str(i - 5): 2.0, str(i - 4): 2.4, str(i - 3): 2.8, str(i - 2): 3.2, str(i - 1): 3.6}
+        a = self.basis(utbytte_per_ar=per, utbytte_vekst_5ar=12.0,
+                       historiske_utbytter=self.hist(per, aarets=3.75))
+        self.assertIsNone(fs.vekst_fra_topp(a))
+
+    # 6. Årets nedgang teller i risikovurderingen.
+    def test_nedgang_i_aar_er_ikke_lav_risiko(self):
+        i = datetime.date.today().year
+        per = {str(i - 2): 0.25, str(i - 1): 0.30}
+        a = self.basis(sektor="Finans", utbytte_per_ar=per, payout_ratio=30,
+                       historiske_utbytter=self.hist(per, aarets=0.20))
+        self.assertNotEqual(fs._beregn_risiko_py(a), "lav")
+        tekst = str(fs._lag_investor_vurdering(a, {}))
+        self.assertNotIn("rom for utbytteøkninger", tekst)
+
+    def test_uten_nedgang_gir_lav_payout_fortsatt_rom(self):
+        i = datetime.date.today().year
+        per = {str(i - 2): 0.25, str(i - 1): 0.30}
+        a = self.basis(utbytte_per_ar=per, payout_ratio=30,
+                       historiske_utbytter=self.hist(per, aarets=0.32))
+        self.assertIn("rom for utbytteøkninger", str(fs._lag_investor_vurdering(a, {})))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
