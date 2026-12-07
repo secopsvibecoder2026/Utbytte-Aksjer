@@ -1,14 +1,14 @@
 {
  "https://exday.no/": {
-  "sha": "1612e75a28a76099",
+  "sha": "1994c25be90688a6",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/": {
-  "sha": "14768539f737b626",
+  "sha": "931e6b0a02005a50",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/2020/": {
-  "sha": "8645f8e7304eacaa",
+  "sha": "9d12a983b5c2f03f",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/AASB/": {
@@ -52,7 +52,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/AKAST/": {
-  "sha": "6a8ae4bedaab0f09",
+  "sha": "79c249f4d93b23ae",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/AKAST/rapporter/": {
@@ -196,7 +196,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/BONHR/": {
-  "sha": "7a8d8d19dcf8ae00",
+  "sha": "adbeeb7a1066b9c8",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BONHR/rapporter/": {
@@ -212,7 +212,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/BORR/": {
-  "sha": "a0fb14f4238654c9",
+  "sha": "0f16fcc59d2bb3dc",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BORR/rapporter/": {
@@ -220,7 +220,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/BOUV/": {
-  "sha": "109c57d40814a496",
+  "sha": "dabc53a5474f06b0",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/BOUV/rapporter/": {
+  "sha": "248f39c6da7f4d8c",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BRG/": {
@@ -236,27 +240,31 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/BWLPG/": {
-  "sha": "83ab762e73fe7515",
+  "sha": "b3608fae47f7ad21",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BWLPG/rapporter/": {
-  "sha": "c78447f099668f84",
+  "sha": "a95ae32ecad73aff",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BWO/": {
-  "sha": "1f459ef9ebfd6c66",
+  "sha": "cbde8fcef5f519a0",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/BWO/rapporter/": {
-  "sha": "27c729d952bd0710",
+  "sha": "2241aef6a0b88107",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/CAMBI/": {
-  "sha": "ee684409f3c5c96d",
+  "sha": "c0cebc64c7a9214f",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/CAMBI/rapporter/": {
+  "sha": "c76c4fd44eb47a54",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/CAPT/": {
-  "sha": "0eb3d06c97a173ed",
+  "sha": "8706a075375171b6",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/CAPT/rapporter/": {
@@ -268,7 +276,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/CMBTO/": {
-  "sha": "f0eea150bcbcfd88",
+  "sha": "c631342004716b30",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/CMBTO/rapporter/": {
@@ -292,7 +300,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/DNO/": {
-  "sha": "ce693f617d2c0a79",
+  "sha": "3c28bfad16af761b",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/DNO/rapporter/": {
+  "sha": "eb0aa9fd3c5cf12b",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/DOF/": {
@@ -304,7 +316,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/EIOF/": {
-  "sha": "2b7251d6557b5089",
+  "sha": "76aa79206c63e435",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/EIOF/rapporter/": {
@@ -344,11 +356,19 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/ENTR/": {
-  "sha": "19f8cde8b7c5d9bf",
+  "sha": "aca0340b5824abb1",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/ENTR/rapporter/": {
+  "sha": "4b74adf339459889",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/EPR/": {
-  "sha": "0fd95ce455fa8af0",
+  "sha": "b3633a41380958e8",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/EPR/rapporter/": {
+  "sha": "0c23550b3d135cc7",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/EQNR/": {
@@ -376,11 +396,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/FRO/": {
-  "sha": "9b7416eabb02efda",
+  "sha": "7eb819569e432adf",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/FRO/rapporter/": {
-  "sha": "38e48cddc31501f1",
+  "sha": "9796057dc188baad",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/GENT/": {
@@ -432,15 +452,15 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/HAFNI/": {
-  "sha": "68eb3009822351e1",
+  "sha": "7edddd7bfada0969",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HAFNI/rapporter/": {
-  "sha": "3ee373bdc48881a2",
+  "sha": "4c75c280be82a4aa",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HAUTO/": {
-  "sha": "7d0c2b3eb771cdda",
+  "sha": "d4038119adb91c5b",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HAUTO/rapporter/": {
@@ -456,7 +476,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/HEX/": {
-  "sha": "26bfd9ec0911c7bc",
+  "sha": "66a4d2f891078868",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HEX/rapporter/": {
@@ -472,11 +492,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/HSHP/": {
-  "sha": "740ff0568004be7d",
+  "sha": "130487898606faf1",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HSHP/rapporter/": {
-  "sha": "6237ee633f6a2384",
+  "sha": "13944fdf84bb0902",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HSPG/": {
@@ -488,7 +508,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/HUNT/": {
-  "sha": "f47ab772959613a0",
+  "sha": "4ac9c228c699dc89",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/HUNT/rapporter/": {
@@ -508,7 +528,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/IWS/": {
-  "sha": "2809e2d54c8648f8",
+  "sha": "3c60d5dcd799bd75",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/JAREN/": {
@@ -520,7 +540,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/JIN/": {
-  "sha": "6aaf60063db78b65",
+  "sha": "837f11aeaa74b2ef",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/JIN/rapporter/": {
@@ -528,15 +548,15 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/KCC/": {
-  "sha": "9978cf68724d3971",
+  "sha": "d299574d691321ac",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/KCC/rapporter/": {
-  "sha": "3d19dad8d4a0fbb2",
+  "sha": "b31b74882345c629",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/KID/": {
-  "sha": "fce694d196eec8ac",
+  "sha": "5e02f1e0a8745d1c",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/KID/rapporter/": {
@@ -544,7 +564,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/KIT/": {
-  "sha": "2adc2378f487b165",
+  "sha": "c32e44aea5a9627d",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/KIT/rapporter/": {
+  "sha": "5797ccbc5409c8ff",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/KMAR/rapporter/": {
@@ -552,7 +576,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/KOA/": {
-  "sha": "a553488bef032677",
+  "sha": "b423d8a53323de45",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/KOA/rapporter/": {
+  "sha": "776e16e8a62edeb8",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/KOG/": {
@@ -612,7 +640,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/MORLD/": {
-  "sha": "2933b53e9796b8ef",
+  "sha": "b47ed9a8eef82579",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/MORLD/rapporter/": {
@@ -628,7 +656,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/MPCC/": {
-  "sha": "efcf722b8dd49911",
+  "sha": "c0cb2bc4821ec8b0",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/MPCC/rapporter/": {
@@ -636,7 +664,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/MULTI/": {
-  "sha": "49bea1d98789e177",
+  "sha": "547e6a4e6d11a54c",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/MULTI/rapporter/": {
@@ -672,7 +700,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/NONG/": {
-  "sha": "e37a447fa149c542",
+  "sha": "4f9d02bb60063df8",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/NONG/rapporter/": {
@@ -680,7 +708,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/NORAM/": {
-  "sha": "a4949e47c1ac4421",
+  "sha": "21397cf061d75e68",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/NORAM/rapporter/": {
@@ -688,7 +716,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/NORBT/": {
-  "sha": "4cd58abb0464b489",
+  "sha": "4873057f59194996",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/NORBT/rapporter/": {
@@ -728,11 +756,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/ODFB/": {
-  "sha": "1ceff30f0634e81d",
+  "sha": "6b352b97b7078704",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/ODL/": {
-  "sha": "3e9ef7c3484a43f2",
+  "sha": "d45960a1142d35b1",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/ODL/rapporter/": {
@@ -740,11 +768,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/OET/": {
-  "sha": "0adc95e9f7f309d6",
+  "sha": "264d315b165e48f1",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/OET/rapporter/": {
-  "sha": "0655b71100478ed3",
+  "sha": "4f5e17b946c07a21",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/OKEA/": {
@@ -756,7 +784,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/ORK/": {
-  "sha": "76955a7d5cd5ea07",
+  "sha": "fc5c497b59cc4520",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/ORK/rapporter/": {
@@ -804,7 +832,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/PLSV/": {
-  "sha": "1b669210b458c15c",
+  "sha": "6fed03fe5e0e73f3",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/PLSV/rapporter/": {
@@ -900,11 +928,15 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SBNOR/": {
-  "sha": "9b4b6aa645c1838f",
+  "sha": "5eca6cc4e9f91a73",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/SBNOR/rapporter/": {
+  "sha": "403c7c6712452195",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SBO/": {
-  "sha": "bb286c30c943a2be",
+  "sha": "c8223cbebf9b87ca",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SBO/rapporter/": {
@@ -928,7 +960,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SMOP/": {
-  "sha": "bd797107a0f505a1",
+  "sha": "ef7d8ee135b29d67",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SMOP/rapporter/": {
@@ -936,7 +968,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SNI/": {
-  "sha": "f4016a93aa27e3b6",
+  "sha": "a3c294becf2147fc",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SNI/rapporter/": {
@@ -944,7 +976,11 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SNOR/": {
-  "sha": "227e10dd33a7e244",
+  "sha": "260f7b57343e6d22",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/SNOR/rapporter/": {
+  "sha": "1e6000ba20587ed0",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SNTIA/": {
@@ -972,7 +1008,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SOGN/": {
-  "sha": "1d1f62cb02207a73",
+  "sha": "75dc3eecb70d7cea",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SOGN/rapporter/": {
@@ -996,15 +1032,23 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/SPOL/": {
-  "sha": "481b35e3588e9ba1",
+  "sha": "8b6ec8c11840bebc",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/SPOL/rapporter/": {
+  "sha": "147aea5b43cf12af",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/SRHA/": {
-  "sha": "ed3dbf7600331a22",
+  "sha": "1bed670b7e00b119",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/SRHA/rapporter/": {
+  "sha": "4a53a8dd9f5583da",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/STB/": {
-  "sha": "0681d698daf3a2e0",
+  "sha": "9176b67c19f00a20",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/STB/rapporter/": {
@@ -1016,7 +1060,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/STST/": {
-  "sha": "f241bd55c03a891a",
+  "sha": "445c776d647244c0",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/STST/rapporter/": {
@@ -1056,7 +1100,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/TINDE/": {
-  "sha": "b164f60528d462f0",
+  "sha": "8587dc5b34d933ef",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/TINDE/rapporter/": {
@@ -1080,7 +1124,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/VAR/": {
-  "sha": "91416cb3158a6bd4",
+  "sha": "1736be5f7b766151",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/VAR/rapporter/": {
@@ -1096,7 +1140,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/VEND/": {
-  "sha": "496f8c7ccd061ea4",
+  "sha": "14605c368a1a3d2e",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/VEND/rapporter/": {
@@ -1104,7 +1148,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/VISTIN/": {
-  "sha": "1aa45b2ec5ef370b",
+  "sha": "025c57f3c1447ae9",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/VISTIN/rapporter/": {
@@ -1112,7 +1156,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/VVL/": {
-  "sha": "3b77b4be456b01f9",
+  "sha": "38dafc95ee7582dd",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/VVL/rapporter/": {
@@ -1120,15 +1164,19 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/WAWI/": {
-  "sha": "600b153b6b09f404",
+  "sha": "9b196057c6afcec9",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/WAWI/rapporter/": {
-  "sha": "a08ec25cfe4a4c62",
+  "sha": "f0c23d2c8540c148",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/WEST/": {
-  "sha": "69b0d6e5e1dcc71b",
+  "sha": "2af58cd03d202d0d",
+  "dato": "2026-12-07"
+ },
+ "https://exday.no/aksjer/WEST/rapporter/": {
+  "sha": "0eef9defdc9c1bfe",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/WSTEP/": {
@@ -1160,7 +1208,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/aksjer/hoyest-utbytte/": {
-  "sha": "2e14dc84c2d14674",
+  "sha": "41f6c644a70583cd",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/konsistente-utbytteaksjer/": {
@@ -1184,7 +1232,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/sektor/energitjenester/": {
-  "sha": "53e4243babb39d5e",
+  "sha": "03068001c384a73a",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/sektor/finans/": {
@@ -1224,7 +1272,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/sektor/shipping/": {
-  "sha": "44a554f5772317c6",
+  "sha": "7b5b2d321e3b4ed5",
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/sektor/telekommunikasjon/": {
@@ -1232,7 +1280,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/aksjer/utbyttevekst/": {
-  "sha": "62da4134a370b26a",
+  "sha": "650007449209304e",
   "dato": "2026-12-07"
  },
  "https://exday.no/artikler/": {
@@ -1272,7 +1320,7 @@
   "dato": "2026-12-05"
  },
  "https://exday.no/artikler/slik-leser-du-utbyttekalenderen/": {
-  "sha": "4044e6989cb6c889",
+  "sha": "022883173fe9bcad",
   "dato": "2026-12-07"
  },
  "https://exday.no/artikler/slik-vedtas-utbytte/": {
@@ -1300,7 +1348,7 @@
   "dato": "2026-12-06"
  },
  "https://exday.no/en/stocks/": {
-  "sha": "2aa2cab45ad98d7e",
+  "sha": "24c08be1796a5488",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/AKER/": {
@@ -1312,11 +1360,11 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/BWLPG/": {
-  "sha": "1c740a9172fcd0e4",
+  "sha": "53383e18acb32288",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/CMBTO/": {
-  "sha": "518e7f6a360a93c7",
+  "sha": "fc805ec8dded9fc5",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/DNB/": {
@@ -1332,7 +1380,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/FRO/": {
-  "sha": "0a329b6a3fd97be6",
+  "sha": "eed30022035fd54b",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/GJF/": {
@@ -1340,11 +1388,11 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/HAFNI/": {
-  "sha": "e133f3dbec3a9ab7",
+  "sha": "d709db425b9adeda",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/HAUTO/": {
-  "sha": "4f63b44a8ef8e45a",
+  "sha": "21fe8af232cab185",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/KOG/": {
@@ -1364,11 +1412,11 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/OET/": {
-  "sha": "eaee15b92fd33833",
+  "sha": "186bb16a6eedf041",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/ORK/": {
-  "sha": "2761809a8dffcdc3",
+  "sha": "18191440f73d2c9c",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/PROT/": {
@@ -1392,7 +1440,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/STB/": {
-  "sha": "1fe643fb1a956de5",
+  "sha": "b7fe88e1420a3701",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/TEL/": {
@@ -1400,7 +1448,7 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/VAR/": {
-  "sha": "18054e6b50a8b906",
+  "sha": "ef6a37d0b9d8c212",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/VEI/": {
@@ -1408,11 +1456,11 @@
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/VEND/": {
-  "sha": "c207879bc535f6df",
+  "sha": "3bd67395e5a032c6",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/WAWI/": {
-  "sha": "6ea306f84cd8634c",
+  "sha": "9954909ae8062ed0",
   "dato": "2026-12-07"
  },
  "https://exday.no/en/stocks/WWI/": {
@@ -1440,7 +1488,7 @@
   "dato": "2026-11-28"
  },
  "https://exday.no/rapportkalender/": {
-  "sha": "ac11b8f3a49870f6",
+  "sha": "35c60ec042ebbeec",
   "dato": "2026-12-07"
  },
  "https://exday.no/uke/": {
@@ -1448,7 +1496,7 @@
   "dato": "2026-12-06"
  },
  "https://exday.no/utbyttekalender/": {
-  "sha": "298f968ccc85b20a",
+  "sha": "3e47287bfa1ed959",
   "dato": "2026-12-07"
  },
  "https://exday.no/utbyttekalkulator/": {
