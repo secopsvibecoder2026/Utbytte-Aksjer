@@ -3935,6 +3935,21 @@ def gjenopptatt_etter_pause(a, i_dag=None):
     return (a.get("utbytte_12m") or 0) > 0
 
 
+def flere_enn_frekvensen(a):
+    """Har runden flere utbetalinger enn frekvensen sier? Ren funksjon.
+
+    Eieren 08.12.2026: frekvensen følger det selskapet selv sier, og det som
+    kommer i tillegg, regnes som ekstra. Cambi og Bouvet betaler et ordinært
+    utbytte om våren og et tilleggsutbytte om høsten for samme regnskapsår
+    (685509, 685523), og ingen av dem kaller det halvårlig. Som «Årlig» har
+    runden to utbetalinger, regelen for betalt årsrate krever like mange som
+    frekvensen, og NewsWeb ble aldri spurt om tillegget. `a` er raden med
+    runden (med_runde()). Uregelmessig har ingen forventet telling.
+    """
+    forventet = {"Årlig": 1, **UTBETALINGER_PR_AAR}.get(a.get("frekvens"))
+    return bool(forventet) and (a.get("utbytte_12m_antall") or 0) > forventet
+
+
 def sporre_om_engangsutbytte(aksje, kandidat, saer=None, i_dag=None):
     """Skal NewsWeb spørres om engangsutbytte i vinduet? Ren funksjon.
 
@@ -3948,11 +3963,15 @@ def sporre_om_engangsutbytte(aksje, kandidat, saer=None, i_dag=None):
     * et særutbytte fra tickers.json ligger i vinduet (SOFF);
     * en uregelmessig betaler har utbetalinger i vinduet (WEST, HUNT);
     * utbetalingene kom etter et helt år uten utbytte (BEWI,
-      gjenopptatt_etter_pause()).
+      gjenopptatt_etter_pause());
+    * runden har flere utbetalinger enn frekvensen (CAMBI, BOUV,
+      flere_enn_frekvensen()).
     """
     if betalt_kan_bli_arsrate(kandidat, i_dag):
         return True
     if (aksje.get("utbytte_yield") or 0) >= HOY_YIELD_FOR_SPLITT:
+        return True
+    if flere_enn_frekvensen(kandidat):
         return True
     if not betalt_kan_bli_arsrate(kandidat, i_dag, min_avvik=0):
         return False

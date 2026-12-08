@@ -7019,3 +7019,37 @@ the content.
   `EN_TICKERE`, so no English translation goes stale.
 
 Tests: `TestKoaTekst` (1, fails on the old text).
+
+## Frequency follows what the company says (owner, 2026-12-08)
+
+The owner's rule: if the company calls its dividend semi-annual, it is
+«Halvårlig»; anything paid on top is extra. Checked against the notices:
+
+- **ENTR is «Halvårlig».** Entra's notice reads «semi-annual dividend for H2
+  2025» (665342), and the policy is semi-annual distributions, as cash or as
+  buy-backs (the first half of 2026 was a buy-back worth about 1,10 kr a share).
+  The rate stays 1,10 kr and is labelled «siste 12 mnd».
+- **CAMBI and BOUV are «Årlig».** Each pays an ordinary dividend in spring and
+  an «additional» / «supplementary» dividend in autumn for the same financial
+  year, under an AGM authorisation (685509, 685523). Neither calls it
+  semi-annual, so the autumn payment is extra. Not `tillegg_er_ordinaert`:
+  that is for Wilhelmsen-type policies that describe two payments.
+- **The gate had to change too.** As «Årlig» the round holds two payments,
+  `betalt_kan_bli_arsrate()` needs one, and `sporre_om_engangsutbytte()`
+  stopped before NewsWeb was asked. `flere_enn_frekvensen()` now opens it when
+  the round has more payments than the frequency.
+- **Simulated** with live NewsWeb over all 155 rows: the gate opens for six
+  more stocks (SUBC, BOUV, NORBT, GOD, SOAG, CAMBI), one NewsWeb lookup each.
+  Only CAMBI moves: 0,75 → 0,30 kr «siste 12 mnd, uten engangsutbytte» (the
+  0,45 kr additional dividend is taken out). BOUV stays at 3,00 kr, which is
+  already the ordinary dividend. Regenerating the pages changes the three
+  stock pages (frequency label, title, meta), the sector pages for Eiendom,
+  Industri and Informasjonsteknologi, `/aksjer/`, the payout toplist, the
+  calendar and the counts in two articles.
+- **Keep ENTR, CAMBI and BOUV out of the title measurement of 16 December.**
+- Not changed: `_lag_utbetalingsaar()` divides the rate by the number of
+  months. ENTR has only April as a recurring month today, so the section is
+  not shown; if October comes back while the window holds one payment, the
+  per-payment figure would be half the real one.
+
+Tests: `TestFrekvensEtterSelskapet` (3, all fail on the old code).

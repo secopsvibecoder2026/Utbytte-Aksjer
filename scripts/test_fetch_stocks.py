@@ -8960,5 +8960,42 @@ class TestKoaTekst(unittest.TestCase):
         self.assertIn("kom i 2007", tekst)
 
 
+class TestFrekvensEtterSelskapet(unittest.TestCase):
+    """Eieren 08.12.2026: frekvensen følger det selskapet sier, og det som
+    kommer i tillegg, regnes som ekstra. Entra kaller utbyttet halvårlig
+    (665342), Cambi og Bouvet betaler et tilleggsutbytte om høsten for samme
+    regnskapsår (685509, 685523)."""
+
+    def test_frekvens_i_tickers(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "data", "tickers.json"),
+                  encoding="utf-8") as f:
+            frek = {t["ticker"]: t.get("frekvens") for t in json.load(f)}
+        self.assertEqual(frek["ENTR"], "Halvårlig")
+        self.assertEqual(frek["CAMBI"], "Årlig")
+        self.assertEqual(frek["BOUV"], "Årlig")
+
+    def _cambi(self, **kw):
+        i = datetime.date.today()
+        a = {"ticker": "CAMBI", "frekvens": "Årlig", "pris": 24.7,
+             "utbytte_per_aksje": 0.75, "utbytte_yield": 3.04,
+             "utbytte_12m": 0.75, "utbytte_12m_antall": 2,
+             "utbytte_12m_liste": [
+                 {"ex_dato": (i - datetime.timedelta(days=200)).isoformat(), "belop": 0.30},
+                 {"ex_dato": (i - datetime.timedelta(days=30)).isoformat(), "belop": 0.45}],
+             "utbytte_per_ar": {str(i.year - 1): 0.75}}
+        a.update(kw)
+        return a
+
+    def test_flere_enn_frekvensen(self):
+        self.assertTrue(fs.flere_enn_frekvensen(self._cambi()))
+        self.assertFalse(fs.flere_enn_frekvensen(self._cambi(frekvens="Halvårlig")))
+        self.assertFalse(fs.flere_enn_frekvensen(self._cambi(frekvens="Uregelmessig")))
+        self.assertFalse(fs.flere_enn_frekvensen(self._cambi(utbytte_12m_antall=1)))
+
+    def test_porten_spor_om_tillegget(self):
+        a = self._cambi()
+        self.assertTrue(fs.sporre_om_engangsutbytte(a, a))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
