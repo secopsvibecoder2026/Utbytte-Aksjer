@@ -7001,3 +7001,21 @@ risk points (board, plastic and energy prices; new factories; currency).
 
 Tests: `TestEloEmballasje` (1, fails on the old code); `TestBransje` covers the
 new texts.
+
+## KOA's new dividend policy (2026-12-08)
+
+Kongsberg Automotive's Q3 release (NewsWeb 684565) says the board approved a
+new dividend policy on 21 October 2026, «aimed at providing shareholders with
+competitive and sustainable returns over time», and that the policy is on the
+company's website. The company text said only that the last dividend came in
+2007. One sentence now states the decision and that the notice does not give
+the content.
+
+- **The policy itself was not found.** It is not in the release or the report
+  PDF, and the investor pages on kongsbergautomotive.com did not show it on
+  8 December. When it can be read, the text can say what it is.
+- No claim that no dividend is proposed: that would go stale the day one is.
+- Passed `valider_innledning.py --skriv` (275 words). KOA is not in
+  `EN_TICKERE`, so no English translation goes stale.
+
+Tests: `TestKoaTekst` (1, fails on the old text).
