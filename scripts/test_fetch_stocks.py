@@ -8947,5 +8947,18 @@ class TestEloEmballasje(unittest.TestCase):
         self.assertNotIn("ordrevolum", fs._lag_risikofaktorer(a))
 
 
+class TestKoaTekst(unittest.TestCase):
+    """Kongsberg Automotive: styret vedtok en ny utbyttepolitikk 21.10.2026
+    (NewsWeb 684565). Selskapsteksten sa bare at siste utbytte kom i 2007."""
+
+    def test_teksten_nevner_ny_utbyttepolitikk(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "data", "tickers.json"),
+                  encoding="utf-8") as f:
+            tekst = {t["ticker"]: t["beskrivelse"] for t in json.load(f)}["KOA"]
+        self.assertIn("21. oktober 2026", tekst)
+        self.assertIn("ny utbyttepolitikk", tekst)
+        self.assertIn("kom i 2007", tekst)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
