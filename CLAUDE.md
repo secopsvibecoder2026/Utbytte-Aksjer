@@ -6968,3 +6968,20 @@ carries «share buy-back» and was dropped by `_IKKE_RAPPORT`. The link in
 - `vedlikehold.py` has its own list and is not changed here.
 
 Tests: `TestRapportdagen` (5, all fail on the old code).
+
+## ENH is an energy service company (2026-12-08)
+
+SED Energy Holdings (ENH) stood in `Energi`, so its page said «Syklisk sektor
+(Energi)» and «Olje- og gasspris påvirker inntjeningen direkte». The company
+sells marine seismic and tender-assisted drilling rigs to oil and gas
+companies, as TGS and Subsea 7 do, and is now in `Energitjenester`.
+
+- **Simulated** by regenerating every page from the old and the new
+  `tickers.json`: ENH's page and report page, the Energi and Energitjenester
+  sector pages, the sector index, `/aksjer/`, the front page, the calendar,
+  the report calendar and the frequency article (11 and 7 instead of 10 and 8).
+  No other stock page moves.
+- No `bransje` is set: the Energitjenester texts name seismic and drilling,
+  and the `seismikk` text is only about seismic.
+
+Tests: `TestEnhSektor` (1, fails on the old data).
