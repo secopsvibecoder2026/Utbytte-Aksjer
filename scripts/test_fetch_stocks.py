@@ -8933,5 +8933,19 @@ class TestEnhSektor(unittest.TestCase):
         self.assertEqual(sektor["TGS"], "Energitjenester")
 
 
+class TestEloEmballasje(unittest.TestCase):
+    """Elopak (ELO) fikk Industri-teksten om ordreinngang og backlog, mens
+    selskapet selger kartonger kundene kjøper løpende (status 2026-12-08)."""
+
+    def test_elopak_far_emballasjetekst(self):
+        self.assertEqual(fs.BRANSJE.get("ELO"), "emballasje")
+        a = {"ticker": "ELO", "navn": "Elopak ASA", "sektor": "Industri", "utbytte_yield": 3.5}
+        side = fs._lag_investor_vurdering(a, {})
+        self.assertIn("kjøper løpende", side)
+        self.assertNotIn("Ordreinngangen", side)
+        self.assertIn("kartong, plast og energi", fs._lag_risikofaktorer(a))
+        self.assertNotIn("ordrevolum", fs._lag_risikofaktorer(a))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

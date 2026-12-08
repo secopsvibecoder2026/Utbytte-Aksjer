@@ -6576,6 +6576,19 @@ _BRANSJE_DRIVER_UTDYPET = {
         "sikt på inntektene. Følg nye kontrakter, ordrereserven og "
         "investeringsbeslutningene for nye parker."
     ),
+    # Status 2026-12-08: Elopak (ELO) fikk Industri-teksten om ordreinngang og
+    # backlog, mens selskapet selger kartonger kundene kjøper hver dag. Det er
+    # selskapsteksten som sier det, og de fleste av pengene kommer derfra.
+    "emballasje": (
+        "Inntektene kommer i hovedsak fra emballasje som kundene kjøper løpende, "
+        "ikke fra store enkeltordrer. Etterspørselen følger forbruket av mat og "
+        "drikke, og svinger mindre med konjunkturene enn hos industriselskaper "
+        "som lever av ordrer. Marginen avhenger av prisene på kartong, plast og "
+        "energi, og av hvor raskt høyere kostnader kan sendes videre til kundene "
+        "gjennom prisavtalene. Regler for plast og gjenvinning kan flytte "
+        "etterspørsel mellom materialer. Følg volumene, råvareprisene og "
+        "investeringene i nye fabrikker."
+    ),
     "holding": (
         "Selskapet eier store poster i andre selskaper, børsnoterte og unoterte, "
         "og mye av pengene det deler ut, kommer fra utbyttene det selv mottar fra "
@@ -6628,6 +6641,11 @@ BRANSJE_RISIKOER = {
         "Utsatte eller avlyste vindparker gir færre oppdrag og kan gi ledige skip",
         "Strømpriser, renter og statlig støtte avgjør hvor mange nye parker som bygges",
         "Nye skip krever store investeringer som binder kontanter",
+    ],
+    "emballasje": [
+        "Høyere priser på kartong, plast og energi presser marginene til prisene er justert",
+        "Nye fabrikker binder kontanter før de gir inntekter",
+        "Valutakurser påvirker resultatet og utbyttet målt i kroner",
     ],
     "holding": [
         "Utbyttet avhenger av hva de største eierpostene deler ut",
