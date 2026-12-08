@@ -8919,5 +8919,19 @@ class TestTallkontroll0712(unittest.TestCase):
         self.assertIn("rom for utbytteøkninger", str(fs._lag_investor_vurdering(a, {})))
 
 
+class TestEnhSektor(unittest.TestCase):
+    """SED Energy Holdings (ENH) selger seismikk og borerigger til olje- og
+    gasselskaper, som TGS og Subsea 7. Den sto i Energi, og fikk dermed
+    «Olje- og gasspris påvirker inntjeningen direkte» og «Syklisk sektor (Energi)»
+    om en tjenesteleverandør (status 2026-12-08)."""
+
+    def test_enh_ligger_i_energitjenester(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "data", "tickers.json"),
+                  encoding="utf-8") as f:
+            sektor = {t["ticker"]: t["sektor"] for t in json.load(f)}
+        self.assertEqual(sektor["ENH"], "Energitjenester")
+        self.assertEqual(sektor["TGS"], "Energitjenester")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
