@@ -6985,3 +6985,19 @@ companies, as TGS and Subsea 7 do, and is now in `Energitjenester`.
   and the `seismikk` text is only about seismic.
 
 Tests: `TestEnhSektor` (1, fails on the old data).
+
+## Elopak gets packaging text, not order intake (2026-12-08)
+
+ELO's page said «Ordreinngangen gir 6–18 måneders forutsikt», «book-to-bill»
+and «Konjunkturfølsomhet påvirker ordrevolum», the Industri texts. Elopak sells
+cartons that dairies and juice makers buy every day, which its own company text
+says. `bransje: "emballasje"` in `tickers.json`, with a driver text and three
+risk points (board, plastic and energy prices; new factories; currency).
+
+- **Simulated** by regenerating every page from the old and the new code: only
+  `/aksjer/ELO/` changes (driver text and risk list).
+- BEWI was left alone: much of its business is insulation for buildings, which
+  follows construction, not food and drink.
+
+Tests: `TestEloEmballasje` (1, fails on the old code); `TestBransje` covers the
+new texts.
