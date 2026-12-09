@@ -4477,6 +4477,11 @@
       "type": "rapport"
     },
     {
+      "ticker": "DNO",
+      "dato": "2027-02-04",
+      "type": "rapport"
+    },
+    {
       "ticker": "SNI",
       "dato": "2027-02-04",
       "type": "rapport"
@@ -4912,11 +4917,6 @@
       "type": "rapport"
     },
     {
-      "ticker": "MPCC",
-      "dato": "2027-02-23",
-      "type": "rapport"
-    },
-    {
       "ticker": "BOR",
       "dato": "2027-02-24",
       "type": "rapport"
@@ -4928,6 +4928,11 @@
     },
     {
       "ticker": "EIOF",
+      "dato": "2027-02-24",
+      "type": "rapport"
+    },
+    {
+      "ticker": "MPCC",
       "dato": "2027-02-24",
       "type": "rapport"
     },
