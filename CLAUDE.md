@@ -7053,3 +7053,34 @@ The owner's rule: if the company calls its dividend semi-annual, it is
   per-payment figure would be half the real one.
 
 Tests: `TestFrekvensEtterSelskapet` (3, all fail on the old code).
+
+## No five-year growth without a running dividend (owner, 2026-12-09)
+
+ELK showed «Utbyttevekst 5 år +18,9 % p.a.» beside a 0,00 kr annual rate (last
+paid 2 May 2025), and REACH got the «Utbyttevekst» goal and place 13 on
+`/aksjer/utbyttevekst/` with 29,5 %. The figure is measured correctly from
+the first to the last whole year, but reads as a dividend that is growing.
+
+- `vekst_5ar_vist()` in `fetch_stocks.py` and `vekst5arVist()` /
+  `vekstTekst()` in `ui.js` give no growth when `arsrate_kilde` is `stoppet`,
+  `pause` or `kun_engangs` (`UTEN_LOPENDE_UTBYTTE`). The paused and one-off
+  stocks already had 0; only ELK and REACH carried a figure.
+- **Stock page:** no «Utbyttevekst 5 år» row in the key figures (the row is
+  left out when there is no figure, as on the paused pages), no «Utbyttevekst»
+  badge or goal, no growth sentence in the driver text, and no place on the
+  growth toplist.
+- **App:** «—» in the list column, the card, the modal, the key-figure table
+  and the comparison; no goal, and out of «Best utbyttevekst».
+- `utbytte_vekst_5ar` in `aksjer.json` is unchanged, so the figure returns by
+  itself when the company pays again.
+- **Not changed:** the score (`beregnScore()`, `scoreForklaring()`) and the
+  sustainability rating (`beregnBaerekraft()`) still count the growth. They
+  are their own rules and were not part of the owner's choice.
+- **Simulated** by regenerating every page with old and new code: ELK, REACH
+  and the growth toplist change (REACH out, «Snitt vekst» 44,0 → 43,7 %), and
+  nothing else.
+- Keep ELK and REACH out of the title measurement of 16 December; their titles
+  did not change, but the pages did.
+
+Tests: `TestVekstNaarUtbyttetErStoppet` (4, three fail and one errors on the
+old code) and `ui.test.js` (+1).

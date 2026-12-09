@@ -2230,6 +2230,29 @@ def utdelinger_paa_pause(a):
     return (a or {}).get("arsrate_kilde") == "pause"
 
 
+# Årsratekilder der selskapet ikke har et løpende utbytte nå: stoppet
+# (siste utbetaling over 15 måneder gammel), pause og bare engangsutbytte.
+UTEN_LOPENDE_UTBYTTE = ("stoppet", "pause", "kun_engangs")
+
+
+def vekst_5ar_vist(a):
+    """Femårsveksten slik siden skal vise den, eller None.
+
+    Eierens valg 08.12.2026: ELK viste «Utbyttevekst 5 år +18,9 % p.a.» og
+    REACH fikk målet «Utbyttevekst» med 29,5 %, mens begge sto med utbyttet
+    stoppet og 0,00 kr i årsrate. Tallet er regnet riktig fra første til
+    siste hele år, men leses som at utbyttet vokser. Når årsraten er
+    `stoppet`, `pause` eller `kun_engangs`, vises det ikke, og det gir ingen
+    mål, merke eller plass i topplisten. Feltet i aksjer.json står, så tallet
+    kommer tilbake av seg selv når selskapet betaler igjen.
+    Speiles av `vekst5arVist()` i ui.js.
+    """
+    a = a or {}
+    if a.get("arsrate_kilde") in UTEN_LOPENDE_UTBYTTE:
+        return None
+    return a.get("utbytte_vekst_5ar")
+
+
 def i_rangering(a):
     """Om aksjen kan stå i en rangering (topplister, «Høyeste yield»).
 
@@ -5667,7 +5690,7 @@ def _lag_utbytte_profil(a, sektor_snitt):
     yield_ = a.get("utbytte_yield") or 0
     snitt5 = a.get("snitt_yield_5ar") or 0
     ar_med = a.get("ar_med_utbytte") or 0
-    vekst  = a.get("utbytte_vekst_5ar")
+    vekst  = vekst_5ar_vist(a)
     payout = a.get("payout_ratio") or 0
 
     SYKLISKE  = {"Shipping", "Energi", "Havbruk", "Materialer", "Energitjenester"}
@@ -6385,7 +6408,7 @@ def _driver_selskapsledd(a, sektor):
     samtidig sider som ellers ville stått med ordrett samme tekst.
     """
     navn = a.get("navn") or a.get("ticker") or ""
-    vekst = a.get("utbytte_vekst_5ar")
+    vekst = vekst_5ar_vist(a)
     payout = a.get("payout_ratio") or 0
     ar = a.get("ar_med_utbytte") or 0
     rekke = utbytterekke(a)
@@ -6826,7 +6849,7 @@ def _lag_investor_vurdering(a, sektor_snitt):
     snitt5  = a.get("snitt_yield_5ar") or 0
     ar_med  = a.get("ar_med_utbytte") or 0
     payout  = a.get("payout_ratio") or 0
-    vekst   = a.get("utbytte_vekst_5ar")
+    vekst   = vekst_5ar_vist(a)
     sn      = (sektor_snitt or {}).get(sektor, 0)
 
     SYKLISKE  = {"Shipping", "Energi", "Havbruk", "Materialer", "Energitjenester", "Sjømat"}
@@ -7114,7 +7137,7 @@ def _beregn_mal_py(a):
             and not utbyttekutt(a)
             and not aarets_nedgang(a, grense=KUTT_ANDEL)):
         mal.append('stabil')
-    if (a.get('utbytte_vekst_5ar') or 0) > 3 and not vekst_fra_topp(a):
+    if (vekst_5ar_vist(a) or 0) > 3 and not vekst_fra_topp(a):
         mal.append('vekst')
     # Ikke for utdeling fra salg: AKAST fikk «Passer investorer som prioriterer
     # løpende inntekt» med 45,1 % mens meta sa «ikke løpende utbytte»
@@ -7136,7 +7159,7 @@ def _lag_investor_badges(a):
     payout  = a.get('payout_ratio') or 0
     mv      = a.get('markedsverdi') or 0
     yield_  = a.get('utbytte_yield') or 0
-    vekst   = a.get('utbytte_vekst_5ar') or 0
+    vekst   = vekst_5ar_vist(a) or 0
     land    = a.get('inkorporeringsland', 'Norge')
     ask     = a.get('ask_egnet', True)
     frekvens = a.get('frekvens', '')
@@ -9057,7 +9080,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     snitt5  = a.get("snitt_yield_5ar") or 0
     valuta  = a.get("valuta") or "NOK"
     payout  = a.get("payout_ratio") or 0
-    vekst   = a.get("utbytte_vekst_5ar")
+    vekst   = vekst_5ar_vist(a)
     mrd     = a.get("markedsverdi_mrd") or 0
     hoy52   = a.get("52u_hoy") or 0
     lav52   = a.get("52u_lav") or 0
@@ -10916,7 +10939,7 @@ def generer_topplistesider(aksjer, root_dir):
             "h1":       "Aksjer med best utbyttevekst",
             "desc_tpl": "De {n} norske aksjene med sterkest utbyttevekst siste 5 år på Oslo Børs. CAGR beregnet fra historiske utbyttedata.",
             "sub":      "Sortert etter gjennomsnittlig årlig utbyttevekst siste 5 år (CAGR).",
-            "filter":   lambda a: a.get("utbytte_vekst_5ar", 0) > 0,
+            "filter":   lambda a: (vekst_5ar_vist(a) or 0) > 0,
             "sort_key": lambda a: a.get("utbytte_vekst_5ar", 0),
             "reverse":  True,
             "maal":     ("Vekst 5 år", lambda a: f'+{_pst(a["utbytte_vekst_5ar"], 1)}/år'),
