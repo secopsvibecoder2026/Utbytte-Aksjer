@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { utdelingerPaaPause, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1432,4 +1432,21 @@ test('frekvens: ingen etikett på en aksje som aldri har betalt (KMAR)', () => {
   } finally {
     delete global.escHtml;
   }
+});
+
+// ── Femårsvekst uten løpende utbytte (eierens valg 08.12.2026) ─────────────
+// Samme regel som TestVekstNaarUtbyttetErStoppet. REACH fikk målet
+// «Utbyttevekst» med 29,5 % og ELK viste +18,9 % med utbyttet stoppet.
+test('vekst: vises ikke når utbyttet er stoppet, på pause eller engangs (ELK, REACH)', () => {
+  const reach = { sektor: 'Energitjenester', frekvens: 'Uregelmessig', utbytte_yield: 0,
+    utbytte_vekst_5ar: 29.5, arsrate_kilde: 'stoppet', payout_ratio: 40, ar_med_utbytte: 4 };
+  for (const kilde of ['stoppet', 'pause', 'kun_engangs']) {
+    assert.equal(vekst5arVist({ ...reach, arsrate_kilde: kilde }), 0, kilde);
+    assert.equal(vekstTekst({ ...reach, arsrate_kilde: kilde }), '—', kilde);
+  }
+  assert.ok(!beregnMal(reach).includes('vekst'));
+  const aktiv = { ...reach, arsrate_kilde: 'betalt_12m', utbytte_yield: 9.2 };
+  assert.equal(vekst5arVist(aktiv), 29.5);
+  assert.equal(vekstTekst(aktiv, ' p.a.'), '+29,5\u00a0% p.a.');
+  assert.ok(beregnMal(aktiv).includes('vekst'));
 });

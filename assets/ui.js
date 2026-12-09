@@ -1127,6 +1127,22 @@ function utdelingerPaaPause(a) {
   return !!(a && a.arsrate_kilde === 'pause');
 }
 
+// Speiler vekst_5ar_vist() i fetch_stocks.py (eierens valg 08.12.2026): når
+// utbyttet er stoppet, på pause eller bare var engangsutbytte, vises ikke
+// femårsveksten, og den gir ikke målet «Utbyttevekst» eller plass i
+// topplisten. ELK viste +18,9 % og REACH +29,5 % med 0,00 kr i årsrate.
+const UTEN_LOPENDE_UTBYTTE = ['stoppet', 'pause', 'kun_engangs'];
+function vekst5arVist(a) {
+  if (!a || UTEN_LOPENDE_UTBYTTE.includes(a.arsrate_kilde)) return 0;
+  return a.utbytte_vekst_5ar || 0;
+}
+
+// «+18,9 %» eller «—». Null eller manglende vekst gir også «—».
+function vekstTekst(a, etter) {
+  const v = vekst5arVist(a);
+  return v ? (v > 0 ? '+' : '') + fmtPst(v, 1) + (etter || '') : '—';
+}
+
 // Speiler uten_utbyttebevis() i fetch_stocks.py: ingen historikk, ingen år med
 // utbytte, ingen yield og ingen årsrate. «Uregelmessig» er bare
 // standardverdien når utbytteserien er tom, og sto som etikett på seks aksjer
@@ -1230,7 +1246,7 @@ function beregnMal(a) {
       && !utbytteKutt(a).length && !aaretsNedgang(a, null, KUTT_ANDEL)) {
     mål.push('stabil');
   }
-  if ((a.utbytte_vekst_5ar || 0) > 3 && !vekstFraTopp(a)) mål.push('vekst');
+  if (vekst5arVist(a) > 3 && !vekstFraTopp(a)) mål.push('vekst');
   if ((a.utbytte_yield || 0) >= 6 && !a.utenfor_rangering) mål.push('hoy_yield');
   if (a.frekvens === 'Kvartalsvis' || a.frekvens === 'Månedlig') mål.push('kvartalsvis');
   return mål;
@@ -1306,7 +1322,7 @@ function forklarMal(a) {
   const forklaringer = [];
   const ar     = a.ar_med_utbytte || 0;
   const payout = a.payout_ratio   || 0;
-  const vekst  = a.utbytte_vekst_5ar || 0;
+  const vekst  = vekst5arVist(a);
   const yield_ = a.utbytte_yield  || 0;
   const mal    = beregnMal(a);
 
@@ -1760,8 +1776,8 @@ function visOversikt(bevarSide = false) {
       <td class="px-4 py-3 text-right whitespace-nowrap">
         <span class="${payoutKlasse(a.payout_ratio)}">${a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—'}</span>
       </td>
-      <td class="col-lg px-4 py-3 text-right whitespace-nowrap ${vekstKlasse(a.utbytte_vekst_5ar)}">
-        ${a.utbytte_vekst_5ar ? (a.utbytte_vekst_5ar > 0 ? '+' : '') + fmtPst(a.utbytte_vekst_5ar, 1) : '—'}
+      <td class="col-lg px-4 py-3 text-right whitespace-nowrap ${vekstKlasse(vekst5arVist(a))}">
+        ${vekstTekst(a)}
       </td>
       <td class="col-detalj col-xl px-4 py-3 text-right text-gray-600 dark:text-gray-400">${a.ar_med_utbytte > 0 ? a.ar_med_utbytte : '—'}</td>
       <td class="col-detalj col-bred px-4 py-3 text-right text-gray-600 dark:text-gray-400">${a.pe_ratio > 0 ? a.pe_ratio.toFixed(1).replace('.', ',') : '—'}</td>
@@ -1885,7 +1901,7 @@ function visOversikt(bevarSide = false) {
         ${nokkel('Kurs', fmt(a.pris) + endring)}
         ${nokkel('Utbytte/aksje', a.utbytte_per_aksje > 0 ? fmt(a.utbytte_per_aksje) + ' <span class="text-xs font-normal text-gray-400">' + escHtml(a.valuta) + '</span>' : '—')}
         ${nokkel('Payout', a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—', payoutKlasse(a.payout_ratio))}
-        ${nokkel('Vekst 5 år', a.utbytte_vekst_5ar ? (a.utbytte_vekst_5ar > 0 ? '+' : '') + fmtPst(a.utbytte_vekst_5ar, 1) : '—', vekstKlasse(a.utbytte_vekst_5ar))}
+        ${nokkel('Vekst 5 år', vekstTekst(a), vekstKlasse(vekst5arVist(a)))}
         ${nokkel('P/E', a.pe_ratio > 0 ? a.pe_ratio.toFixed(1).replace('.', ',') : '—')}
         ${nokkel('År m/utbytte', a.ar_med_utbytte > 0 ? a.ar_med_utbytte : '—')}
       </div>
@@ -2023,7 +2039,7 @@ function visTopplistor(liste = 'yield') {
                   filter: a => a.utbytte_yield > 0,
                   label:  a => fmtPst(a.utbytte_yield, 2) + ' yield' },
     vekst:      { felt: 'utbytte_vekst_5ar', retning: 'desc',
-                  filter: a => a.utbytte_vekst_5ar > 0,
+                  filter: a => vekst5arVist(a) > 0,
                   label:  a => '+' + fmtPst(a.utbytte_vekst_5ar, 1) + ' vekst/år' },
     konsistent: { felt: 'ar_med_utbytte',   retning: 'desc',
                   filter: a => a.ar_med_utbytte > 0,
@@ -3625,7 +3641,7 @@ function visModal(a) {
           a.utbytte_per_aksje > 0 ? fmt(a.utbytte_per_aksje) + ' ' + escHtml(a.valuta) : '—')}
         ${modalKort('Siste utbytte', escHtml(sisteUtbytteTekst(a)))}
         ${modalKort('Payout ratio', '<span class="' + payoutKlasse(a.payout_ratio) + '">' + (a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—') + '</span>')}
-        ${modalKort('Utbyttevekst 5 år', '<span class="' + vekstKlasse(a.utbytte_vekst_5ar) + '">' + (a.utbytte_vekst_5ar !== 0 ? (a.utbytte_vekst_5ar > 0 ? '+' : '') + fmtPst(a.utbytte_vekst_5ar, 1) : '—') + '</span>')}
+        ${modalKort('Utbyttevekst 5 år', '<span class="' + vekstKlasse(vekst5arVist(a)) + '">' + vekstTekst(a) + '</span>')}
         ${modalKort('År m/utbytte', a.ar_med_utbytte > 0 ? a.ar_med_utbytte + ' år' : '—')}
       </div>
       ${modalDelaarVarsel(a)}${modalEkstraordinaerNote(a)}
@@ -3677,7 +3693,7 @@ function visModal(a) {
           ['Utbytte/aksje',    a.utbytte_per_aksje > 0 ? fmt(a.utbytte_per_aksje) + ' ' + a.valuta : '—'],
           ['Siste utbytte',    sisteUtbytteTekst(a)],   // escapes under, ikke to ganger
           ['Payout ratio',     a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—'],
-          ['Utbyttevekst 5 år', a.utbytte_vekst_5ar !== 0 ? (a.utbytte_vekst_5ar > 0 ? '+' : '') + fmtPst(a.utbytte_vekst_5ar, 1) + ' p.a.' : '—'],
+          ['Utbyttevekst 5 år', vekstTekst(a, ' p.a.')],
           ['År m/utbytte',     a.ar_med_utbytte > 0 ? a.ar_med_utbytte + ' år' : '—'],
           ['Frekvens',             frekvensTekst(a)],
           ['Neste kvartalsrapport', a.rapport_dato ? formaterDato(a.rapport_dato) : '—'],
@@ -6027,7 +6043,7 @@ function visKomparasjonsModal() {
     { label: 'Yield',           fn: a => `<span class="${yieldKlasse(a.utbytte_yield)}">${fmtPst(a.utbytte_yield, 2)}</span>` },
     { label: 'Utbytte/aksje',   fn: a => a.utbytte_per_aksje > 0 ? fmt(a.utbytte_per_aksje) + ' ' + escHtml(a.valuta) : '—' },
     { label: 'Payout ratio',    fn: a => a.payout_ratio > 0 ? `<span class="${payoutKlasse(a.payout_ratio)}">${fmtPst(a.payout_ratio, 0)}</span>` : '—' },
-    { label: 'Vekst 5 år',       fn: a => a.utbytte_vekst_5ar !== 0 ? `<span class="${vekstKlasse(a.utbytte_vekst_5ar)}">${a.utbytte_vekst_5ar > 0 ? '+' : ''}${fmtPst(a.utbytte_vekst_5ar, 1)}</span>` : '—' },
+    { label: 'Vekst 5 år',       fn: a => vekst5arVist(a) ? `<span class="${vekstKlasse(vekst5arVist(a))}">${vekstTekst(a)}</span>` : '—' },
     { label: 'Snitt yield', fn: a => a.snitt_yield_5ar > 0 ? `<span class="${yieldKlasse(a.snitt_yield_5ar)}">${fmtPst(a.snitt_yield_5ar, 1)}</span>` : '—' },
     { label: 'P/E',             fn: a => a.pe_ratio > 0 ? a.pe_ratio.toFixed(1).replace('.', ',') : '—' },
     { label: 'P/B',             fn: a => a.pb_ratio > 0 ? a.pb_ratio.toFixed(1).replace('.', ',') : '—' },
@@ -6316,4 +6332,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { utdelingerPaaPause, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

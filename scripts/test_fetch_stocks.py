@@ -8960,6 +8960,49 @@ class TestKoaTekst(unittest.TestCase):
         self.assertIn("kom i 2007", tekst)
 
 
+class TestVekstNaarUtbyttetErStoppet(unittest.TestCase):
+    """Eieren 08.12.2026: femårsveksten vises ikke når utbyttet er stoppet,
+    på pause eller bare var engangsutbytte. ELK viste «Utbyttevekst 5 år
+    +18,9 % p.a.» med 0,00 kr i årsrate (siste utbetaling 2. mai 2025), og
+    REACH fikk målet «Utbyttevekst» og plass 13 i topplisten med 29,5 %."""
+
+    def rad(self, **kw):
+        a = {"ticker": "REACH", "navn": "Reach Subsea ASA", "sektor": "Energitjenester",
+             "frekvens": "Uregelmessig", "pris": 5.45, "valuta": "NOK",
+             "utbytte_per_aksje": 0.0, "utbytte_yield": 0.0, "arsrate_kilde": "stoppet",
+             "siste_utbytte_dato": "2025-05-30", "payout_ratio": 40.0,
+             "utbytte_vekst_5ar": 29.5, "ar_med_utbytte": 4,
+             "utbytteaar": [2022, 2023, 2024, 2025], "utbytte_forste_ar": 2022,
+             "utbytte_per_ar": {"2022": 0.15, "2023": 0.25, "2024": 0.4, "2025": 0.5},
+             "historiske_utbytter": [{"ar": 2024, "utbytte": 0.4, "yield": 7.3},
+                                     {"ar": 2025, "utbytte": 0.5, "yield": 9.2}],
+             "markedsverdi": 1.7e9, "inkorporeringsland": "Norge", "ask_egnet": True,
+             "ask_status": "ja", "bors": "Oslo Børs", "kurs_historikk": []}
+        a.update(kw)
+        return a
+
+    def test_ingen_vekst_uten_lopende_utbytte(self):
+        for kilde in ("stoppet", "pause", "kun_engangs"):
+            self.assertIsNone(fs.vekst_5ar_vist(self.rad(arsrate_kilde=kilde)), kilde)
+        self.assertEqual(fs.vekst_5ar_vist(self.rad(arsrate_kilde="betalt_12m")), 29.5)
+
+    def test_ingen_rad_i_nokkeltall(self):
+        side = fs._aksje_side_html(self.rad(), "2026-12-09")
+        self.assertNotIn("Utbyttevekst 5 år", side)
+        aktiv = fs._aksje_side_html(self.rad(arsrate_kilde="betalt_12m", utbytte_per_aksje=0.5,
+                                             utbytte_yield=9.2), "2026-12-09")
+        self.assertIn("Utbyttevekst 5 år", aktiv)
+
+    def test_ikke_maal_eller_merke(self):
+        self.assertNotIn("vekst", fs._beregn_mal_py(self.rad()))
+        self.assertNotIn("Utbyttevekst", str(fs._lag_investor_badges(self.rad())))
+        self.assertIn("vekst", fs._beregn_mal_py(self.rad(arsrate_kilde="betalt_12m",
+                                                          utbytte_per_aksje=0.5, utbytte_yield=9.2)))
+
+    def test_ikke_i_topplisten(self):
+        self.assertIn("vekst_5ar_vist(a) or 0) > 0", inspect.getsource(fs.generer_topplistesider))
+
+
 class TestFrekvensEtterSelskapet(unittest.TestCase):
     """Eieren 08.12.2026: frekvensen følger det selskapet sier, og det som
     kommer i tillegg, regnes som ekstra. Entra kaller utbyttet halvårlig
