@@ -7231,8 +7231,12 @@ the company texts: 109 were left on 12 December.
 - **The overview** says «Dividend figures for N companies on Oslo Børs (and
   Euronext Growth)», counted at build time, instead of «some of the largest».
 - **How it rolls out:** the `oversetter` agent takes 20 to 25 texts a round,
-  largest market cap first, one PR per round, and each merged round gives new
-  pages on the next data run.
+  largest market cap first, one PR per round. `kodeendring.yml` watches
+  `data/tekster_en.json`, `data/ordliste_en.json`, `scripts/engelsk.py` and
+  `scripts/oversett.py`, so a merged round starts the data job and its pages
+  go live within the hour. A PR that only touches `data/` runs no tests in
+  `tester.yml`; run `oversett.py --sjekk --streng` and `test_engelsk.py`
+  locally before merging. Round 1 (25 texts, #251) gave 56 pages.
 - **Simulated** by regenerating every page with the old and the new code:
   only NOD gets a new English page, and the overview, the sitemap and NOD's
   Norwegian page change with it.
