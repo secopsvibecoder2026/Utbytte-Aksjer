@@ -1,14 +1,14 @@
 {
-  "generert": "2026-12-11T16:50:34Z",
+  "generert": "2026-12-11T18:07:58Z",
   "antall": 2,
-  "antall_kritiske": 1,
+  "antall_kritiske": 0,
   "varsler": [
     {
-      "ticker": "2020",
-      "type": "ikke_pa_bors",
-      "alvorlighet": "kritisk",
-      "melding": "«2020 Bulkers Ltd» finnes ikke blant de 290 instrumentene på Euronext Oslo. Selskapet er avnotert, fusjonert eller har byttet ticker.",
-      "forslag": "Kontroller mot Euronext eller selskapets egne børsmeldinger. Er det en omdøping, rett ticker og navn i data/tickers.json; er det en avnotering, fjern oppføringen."
+      "ticker": "AHTS",
+      "type": "navneendring",
+      "alvorlighet": "advarsel",
+      "melding": "Nytt navnavvik: Yahoo sier «2020 Bulkers Ltd.», vi har «AHTS Group Ltd» (likhet 12%).",
+      "forslag": "Bekreftes som navneendring hvis avviket vedvarer i 2 dager."
     },
     {
       "ticker": "BAKKA",
