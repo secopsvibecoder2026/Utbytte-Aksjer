@@ -7084,3 +7084,38 @@ the first to the last whole year, but reads as a dividend that is growing.
 
 Tests: `TestVekstNaarUtbyttetErStoppet` (4, three fail and one errors on the
 old code) and `ui.test.js` (+1).
+
+## 2020 Bulkers is AHTS Group, ticker AHTS (2026-12-11)
+
+A special general meeting on 8 December renamed 2020 Bulkers Ltd to AHTS
+Group Ltd, and the shares have traded as `AHTS` since 10 December (NewsWeb
+688427, 688442). The ISIN is unchanged (BMG9156K1018). `sjekk_utdaterte.py`
+raised `ikke_pa_bors` for `2020` the same day (issue #243), and the page stood
+at 8,07 kr while Euronext had 16,33 on 11 December.
+
+- **Yahoo split the history.** `AHTS.OL` has the right price but only data from
+  29 November and no dividends; the history since 2021 stays under `2020.OL`,
+  whose price stopped at 8,07. With only the new symbol the page would lose the
+  chart and the history and fall under `uten_utbyttebevis()` (noindex).
+- **`ticker_yf_historikk`** in `tickers.json` names the old symbol.
+  `skjot_yahoo_serie()` in `fetch_stocks.py` takes the old series up to the first
+  date of the new one, then the new, for both the dividends and the price
+  history. AHTS carries `"ticker_yf_historikk": "2020.OL"`. When Yahoo has moved
+  the history to `AHTS.OL`, the field can go; until then the new series wins
+  from its first date in any case.
+- **Pages.** `/aksjer/2020/` is a hand-written redirect to `/aksjer/AHTS/`, as
+  `/aksjer/CADLR/` is. `data/kurs/2020.json` is now `data/kurs/AHTS.json`. The
+  change is on `/avnoteringer/`, and the shipping article links to AHTS.
+- **NewsWeb answers under AHTS.** The issuer sign was never `2020`, so the
+  ex-date, report and paid-in-capital lookups now reach the company's notices.
+  `lopende_utbytte_fra` (2026-05-01) still holds the rate at 0 until a new
+  payment.
+- **Until the data job has run**, `aksjer.json` holds a `2020` row and no
+  `AHTS` row. `regenerer_sider.py` would then write a full page over the
+  redirect; no workflow runs it, and `kodeendring.yml` starts the data job on
+  merge. If the first `AHTS` fetch fails, there is no fallback row for one run.
+- **Simulated** with the row renamed: `/aksjer/AHTS/` renders with chart and
+  history, is in the sitemap, and `/aksjer/2020/` stays a redirect.
+
+Tests: `TestAhtsTickerbytte` (3; the splice test needs pandas and runs in CI),
+`TestLopendeUtbytteFra` and the frequency test now read `AHTS`.

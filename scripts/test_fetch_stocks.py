@@ -10,6 +10,7 @@ suiten fortsatt kan kjøres uten tredjepartspakker.
 import datetime
 import html
 from html.parser import HTMLParser
+import importlib.util
 import inspect
 import json
 import os
@@ -944,7 +945,7 @@ class TestFrekvensLabel(unittest.TestCase):
         # 2020 Bulkers og SATS er begge overstyrt manuelt. 2020 betalte
         # månedlig til skipene var solgt i april 2026; den nye virksomheten
         # har ikke betalt noe ennå (se TestLopendeUtbytteFra).
-        self.assertEqual(fs.FREKVENS_OVERSTYRT.get("2020"), "Uregelmessig")
+        self.assertEqual(fs.FREKVENS_OVERSTYRT.get("AHTS"), "Uregelmessig")
         self.assertEqual(fs.FREKVENS_OVERSTYRT.get("SATS"), "Halvårlig")
 
 
@@ -3486,7 +3487,7 @@ class TestLopendeUtbytteFra(unittest.TestCase):
         self.assertEqual(a["utbytte_yield"], 8.0)
 
     def test_katalogen(self):
-        self.assertEqual(fs.LOPENDE_UTBYTTE_FRA.get("2020"), "2026-05-01")
+        self.assertEqual(fs.LOPENDE_UTBYTTE_FRA.get("AHTS"), "2026-05-01")
         # Grieg Seafood: 35,64 kr i april 2026 var salgssummen fra Cermaq, på en
         # aksje til 23 kr. Siden og appens toppkort viste 35,64 % yield.
         self.assertEqual(fs.LOPENDE_UTBYTTE_FRA.get("GSF"), "2026-04-21")
@@ -3499,7 +3500,7 @@ class TestLopendeUtbytteFra(unittest.TestCase):
                          (0.0, 0.0, "ingen_lopende"))
 
     def test_faq_lover_ikke_rekke_eller_buffer(self):
-        a = {"ticker": "2020", "navn": "2020 Bulkers Ltd", "frekvens": "Uregelmessig",
+        a = {"ticker": "AHTS", "navn": "AHTS Group Ltd", "frekvens": "Uregelmessig",
              "ar_med_utbytte": 8, "utbytteaar": list(range(2019, 2027)), "payout_ratio": 18,
              "utbytte_yield": 0.0, "utbytte_per_aksje": 0.0, "pris": 6.3,
              "arsrate_kilde": "ingen_lopende"}
@@ -8958,6 +8959,48 @@ class TestKoaTekst(unittest.TestCase):
         self.assertIn("21. oktober 2026", tekst)
         self.assertIn("ny utbyttepolitikk", tekst)
         self.assertIn("kom i 2007", tekst)
+
+
+class TestAhtsTickerbytte(unittest.TestCase):
+    """2020 Bulkers ble AHTS Group, ticker AHTS fra 10.12.2026 (NewsWeb 688442,
+    samme ISIN). Yahoo la AHTS.OL opp som en ny serie uten historikk, og
+    2020.OL sto fast på 8,07 kr mens Euronext hadde 16,33 (11.12)."""
+
+    ROT = os.path.join(os.path.dirname(__file__), "..")
+
+    def test_katalogen(self):
+        with open(os.path.join(self.ROT, "data", "tickers.json"), encoding="utf-8") as f:
+            t = {x["ticker"]: x for x in json.load(f)}
+        self.assertNotIn("2020", t)
+        self.assertEqual(t["AHTS"]["ticker_yf"], "AHTS.OL")
+        self.assertEqual(t["AHTS"]["ticker_yf_historikk"], "2020.OL")
+        self.assertEqual(t["AHTS"]["navn"], "AHTS Group Ltd")
+        self.assertIn("tickeren AHTS", t["AHTS"]["beskrivelse"])
+        meta = [m for m in fs.AKSJER if m["ticker"] == "AHTS"][0]
+        self.assertEqual(meta["ticker_yf_historikk"], "2020.OL")
+
+    def test_gammel_side_videresender(self):
+        with open(os.path.join(self.ROT, "aksjer", "2020", "index.html"), encoding="utf-8") as f:
+            side = f.read()
+        self.assertIn('url=https://exday.no/aksjer/AHTS/', side)
+        self.assertIn('noindex,follow', side)
+        with open(os.path.join(self.ROT, "avnoteringer", "index.html"), encoding="utf-8") as f:
+            avn = f.read()
+        self.assertIn('<td class="avn-tick">2020</td>', avn)
+        self.assertTrue(os.path.isfile(os.path.join(self.ROT, "data", "kurs", "AHTS.json")))
+        self.assertFalse(os.path.isfile(os.path.join(self.ROT, "data", "kurs", "2020.json")))
+
+    @unittest.skipUnless(importlib.util.find_spec("pandas"), "pandas mangler")
+    def test_skjot_yahoo_serie(self):
+        import pandas as pd
+        gammel = pd.Series([1.0, 2.0, 8.07, 8.07],
+                           index=pd.to_datetime(["2025-05-01", "2026-04-29", "2026-12-01", "2026-12-09"]))
+        ny = pd.Series([24.5, 15.88], index=pd.to_datetime(["2026-12-01", "2026-12-10"]))
+        s = fs.skjot_yahoo_serie(gammel, ny)
+        self.assertEqual(list(s.values), [1.0, 2.0, 24.5, 15.88])
+        tom = pd.Series(dtype="float64", index=pd.DatetimeIndex([]))
+        self.assertEqual(list(fs.skjot_yahoo_serie(gammel, tom).values), list(gammel.values))
+        self.assertEqual(list(fs.skjot_yahoo_serie(tom, ny).values), list(ny.values))
 
 
 class TestVekstNaarUtbyttetErStoppet(unittest.TestCase):
