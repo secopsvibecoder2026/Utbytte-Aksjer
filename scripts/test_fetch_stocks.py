@@ -9004,6 +9004,23 @@ class TestAhtsTickerbytte(unittest.TestCase):
         self.assertEqual(list(fs.skjot_yahoo_serie(tom, ny).values), list(ny.values))
 
 
+class TestSkueRomerVedtatt(unittest.TestCase):
+    """Generalforsamlingen og representantskapet i Skue og Romerike vedtok
+    sammenslåingen 8.12.2026 (688423, 688424). Teksten sa at planen «skal
+    behandles» den dagen."""
+
+    def test_teksten_folger_vedtaket(self):
+        for t, melding, typ in (("SKUE", "688423", "fusjon_overtar"),
+                                ("ROMER", "688424", "fusjon")):
+            h = fs.HENDELSE[t]
+            self.assertEqual((h["type"], h["melding"], h["dato"]),
+                             (typ, melding, "2026-12-08"))
+            self.assertIn("vedtok sammenslåingen 8. desember 2026", h["tekst"])
+            self.assertIn("1. september 2027", h["tekst"])
+            self.assertNotIn("skal behandles", h["tekst"])
+            self.assertTrue(fs.gyldig_hendelse(h))
+
+
 class TestVekstNaarUtbyttetErStoppet(unittest.TestCase):
     """Eieren 08.12.2026: femårsveksten vises ikke når utbyttet er stoppet,
     på pause eller bare var engangsutbytte. ELK viste «Utbyttevekst 5 år

@@ -7131,3 +7131,15 @@ text said the dates were not announced; it now gives them, with notice 688790.
 `/avnoteringer/`**, with a redirect or a removed page as for ZAL.
 
 Tests: `TestAkvaHendelse` (rewritten, fails on the old text).
+
+## Skue and Romerike approved the merger (2026-12-11)
+
+The general meeting and the board of trustees in both banks approved the
+merger on 8 December (NewsWeb 688423, 688424). Completion is planned for
+1 September 2027, subject to the Financial Supervisory Authority and the
+Competition Authority. The two event texts said the plan «skal behandles»
+that day; they now state the decision, with date 8 December and the new
+notice ids. Types are unchanged (`fusjon_overtar` for SKUE, `fusjon` for
+ROMER).
+
+Tests: `TestSkueRomerVedtatt` (1, fails on the old text).
