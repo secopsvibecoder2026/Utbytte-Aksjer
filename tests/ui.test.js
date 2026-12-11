@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1461,4 +1461,18 @@ test('annonsertTopp: AKAST og STST står ikke i lista', () => {
     { ticker: 'NULL', utbytte_yield: 0 },
   ];
   assert.deepEqual(annonsertTopp(alle).map(a => a.ticker), ['OET', 'DNB']);
+});
+
+// ── Årstallet i «Siste utbytte» står på egen linje (vedlikeholdet 2026-12-08) ─
+test('sisteUtbytteKort: året kuttes ikke av truncate', () => {
+  global.escHtml = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const elk = { siste_utbytte: 0.2991, valuta: 'NOK', utbytteaar: [2023, 2025], utbytte_12m: 0 };
+  const html = sisteUtbytteKort(elk);
+  const avkuttet = html.match(/<p class="[^"]*truncate[^"]*">([^<]*)<\/p>/)[1];
+  assert.equal(avkuttet, '0,2991 NOK');
+  assert.ok(html.includes('sist betalt i 2025'), html);
+  const fersk = sisteUtbytteKort({ ...elk, utbytte_12m: 0.3 });
+  assert.ok(!fersk.includes('sist betalt'), fersk);
+  assert.ok(sisteUtbytteKort({}).includes('—'));
+  delete global.escHtml;
 });
