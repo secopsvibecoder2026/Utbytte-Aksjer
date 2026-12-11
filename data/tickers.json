@@ -317,7 +317,14 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Singapore"
+    "inkorporeringsland": "Singapore",
+    "hendelse": {
+      "type": "utdeling_i_aksjer",
+      "dato": "2026-12-09",
+      "melding": "688436",
+      "aksjeutdeling_ex": "2026-12-17",
+      "tekst": "Styret har vedtatt å betale utbyttet for tredje kvartal 2026 i TORM-aksjer, ikke i kontanter: om lag 0,0380 TORM-aksjer per Hafnia-aksje, eller én TORM-aksje for hver 26,3 Hafnia-aksjer. Selskapet sier at utdelingen dekker det vanlige utbyttet for både tredje og fjerde kvartal. Ex-datoen på Oslo Børs er 17. desember 2026, og aksjene leveres rundt 5. januar 2027 gjennom den amerikanske verdipapirsentralen DTC. Brøkdeler av en aksje betales i kontanter, og den som ikke kan ta imot aksjer der, bør lese selskapets informasjonsdokument. Årsraten på siden er kontantutbyttet som er betalt de siste tolv månedene, og den synker etter hvert som de gamle utbetalingene faller ut, til selskapet betaler i kontanter igjen."
+    }
   },
   {
     "ticker": "MING",

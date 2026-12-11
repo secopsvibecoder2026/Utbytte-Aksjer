@@ -79,6 +79,7 @@ HENDELSE_EN = {
     "bytte_av_marked": "Change of marketplace",
     "bytte_av_hjemland": "Change of domicile",
     "utbytte_pause": "Distributions paused",
+    "utdeling_i_aksjer": "Dividend paid in shares of another company",
 }
 
 MND_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
