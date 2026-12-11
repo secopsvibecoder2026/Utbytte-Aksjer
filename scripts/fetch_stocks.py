@@ -2119,6 +2119,10 @@ HENDELSE_TITTEL = {
     # Archer (21.10.2026): utdelingene settes midlertidig på pause. Typen setter
     # også årsraten til 0 til en ny utdeling er kunngjort, se bruk_utbytte_pause().
     "utbytte_pause": "Selskapet har satt utdelingene på pause",
+    # Hafnia (9.12.2026): utbyttet for tredje og fjerde kvartal betales som
+    # TORM-aksjer. Årsraten er da kontantene betalt siste 12 mnd, se
+    # bruk_aksjeutdeling().
+    "utdeling_i_aksjer": "Utbyttet betales i aksjer i et annet selskap",
 }
 # Ved disse sier ikke historikken noe om utbyttet framover, så sidene gir
 # ingen «Passer for deg»-mål.
@@ -2133,6 +2137,7 @@ HENDELSE_KORT = {
     "bytte_av_hjemland": "bytter hjemland",
     "fusjon_overtar": "overtar ved fusjon",
     "utbytte_pause": "utdeling på pause",
+    "utdeling_i_aksjer": "utbytte i aksjer",
 }
 
 
@@ -2149,7 +2154,8 @@ def sett_hendelse(a, h, i_dag=None):
     ville siden sagt «på pause» om et selskap som har tatt opp igjen.
     """
     if gyldig_hendelse(h) and not (h.get("type") == "utbytte_pause"
-                                   and pause_opphevet(a, h, i_dag)):
+                                   and pause_opphevet(a, h, i_dag)) \
+            and not aksjeutdeling_over(a, h, i_dag):
         a["hendelse"] = {k: h[k] for k in ("type", "dato", "melding", "tekst") if h.get(k)}
     else:
         a.pop("hendelse", None)
@@ -2183,6 +2189,49 @@ def pause_opphevet(a, h, i_dag=None):
         return True
     return any((u[0] or "") > fra for u in a.get("utbetalinger") or []
                if isinstance(u, (list, tuple)) and u)
+
+
+def aksjeutdeling_over(a, h, i_dag=None):
+    """Er utdelingen i aksjer avløst av et nytt kontantutbytte?
+
+    Gjelder bare hendelsestypen `utdeling_i_aksjer`. `aksjeutdeling_ex` er
+    ex-datoen for aksjeutdelingen, og en utbetaling eller kunngjort ex-dato
+    etter den betyr at selskapet betaler igjen på vanlig måte. Da faller boksen
+    og regelen i bruk_aksjeutdeling() bort av seg selv.
+    """
+    if not isinstance(h, dict) or h.get("type") != "utdeling_i_aksjer":
+        return False
+    return pause_opphevet(a, {"pause_etter": h.get("aksjeutdeling_ex") or h.get("dato")}, i_dag)
+
+
+def bruk_aksjeutdeling(a, h, i_dag=None):
+    """Årsraten er kontantene betalt siste 12 mnd mens utbyttet kommer i aksjer.
+
+    Hafnia betaler utbyttet for tredje kvartal 2026 som TORM-aksjer (688436,
+    ex 17. desember), og selskapet sier at det dekker det vanlige utbyttet for
+    både tredje og fjerde kvartal. Meldingen kaller det et «Special Dividend»
+    uten beløp i kroner, så regelen om betalt siste 12 mnd sto ned, og siden
+    viste fjorårets 3,98 kr, mindre enn én vanlig utbetaling. Eierens valg
+    11.12.2026: vis kontantene som er betalt de siste 12 månedene, med en boks
+    om aksjeutdelingen. Tallet synker av seg selv etter hvert som de gamle
+    utbetalingene faller ut av vinduet.
+
+    En utbetaling med samme ex-dato som aksjeutdelingen telles ikke, i tilfelle
+    Yahoo fører aksjene som utbytte i serien. Returnerer True når raten ble satt.
+    """
+    if not isinstance(h, dict) or h.get("type") != "utdeling_i_aksjer":
+        return False
+    if aksjeutdeling_over(a, h, i_dag) or not a.get("pris"):
+        return False
+    aksjer_ex = h.get("aksjeutdeling_ex") or ""
+    belop = sum(float(b.get("belop") or 0) for b in a.get("utbytte_12m_liste") or []
+                if (b.get("ex_dato") or "") != aksjer_ex)
+    a["utbytte_per_aksje"] = round(belop, 2)
+    a["utbytte_yield"] = round(belop / a["pris"] * 100, 2)
+    a["arsrate_kilde"] = "betalt_12m"
+    a.pop("arsrate_antall", None)
+    a.pop("arsrate_ekstra_trukket", None)
+    return True
 
 
 def bruk_utbytte_pause(a, h, i_dag=None):
@@ -13051,6 +13100,13 @@ def main():
     for aksje in resultater:
         if bruk_utbytte_pause(aksje, HENDELSE.get(aksje["ticker"])):
             print(f"    {aksje['ticker']}: utdelingene er satt på pause — årsrate 0")
+
+    # Utbyttet betales i aksjer i et annet selskap: årsraten er kontantene
+    # betalt siste 12 mnd. Se bruk_aksjeutdeling().
+    for aksje in resultater:
+        if bruk_aksjeutdeling(aksje, HENDELSE.get(aksje["ticker"])):
+            print(f"    {aksje['ticker']}: utbytte i aksjer — årsrate {aksje['utbytte_per_aksje']} "
+                  f"({aksje['utbytte_yield']} %, kontanter siste 12 mnd)")
 
     # Et utbytte som har stoppet, er ikke en årsrate. Se utbytte_stoppet().
     for aksje in resultater:

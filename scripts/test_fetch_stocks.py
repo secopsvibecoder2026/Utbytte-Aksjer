@@ -9101,5 +9101,61 @@ class TestFrekvensEtterSelskapet(unittest.TestCase):
         self.assertTrue(fs.sporre_om_engangsutbytte(a, a))
 
 
+class TestHafniAksjeutdeling(unittest.TestCase):
+    """Hafnia betaler utbyttet for Q3 og Q4 2026 i TORM-aksjer (688436).
+
+    Eierens valg 11.12.2026: årsraten er kontantene betalt siste 12 mnd, ikke
+    fjorårets 3,98 kr, med en boks om aksjeutdelingen.
+    """
+    H = {"type": "utdeling_i_aksjer", "dato": "2026-12-09", "melding": "688436",
+         "aksjeutdeling_ex": "2026-12-17", "tekst": "Utbyttet betales i TORM-aksjer."}
+    RAD = {"ticker": "HAFNI", "pris": 91.35, "frekvens": "Kvartalsvis",
+           "utbytte_per_aksje": 3.98, "utbytte_yield": 4.36, "ex_dato": "2026-12-17",
+           "utbytte_12m_liste": [{"ex_dato": "2026-03-05", "belop": 1.7577},
+                                 {"ex_dato": "2026-06-03", "belop": 2.8699},
+                                 {"ex_dato": "2026-09-07", "belop": 4.9907}]}
+    DAG = datetime.date(2026, 12, 11)
+
+    def test_arsraten_er_kontantene_siste_12_mnd(self):
+        a = dict(self.RAD)
+        self.assertTrue(fs.bruk_aksjeutdeling(a, self.H, self.DAG))
+        self.assertEqual(a["utbytte_per_aksje"], 9.62)
+        self.assertEqual(a["utbytte_yield"], 10.53)
+        self.assertEqual(fs.arsrate_merke(a), "siste 12 mnd")
+
+    def test_aksjene_telles_ikke_om_yahoo_forer_dem_som_utbytte(self):
+        a = dict(self.RAD, utbytte_12m_liste=self.RAD["utbytte_12m_liste"]
+                 + [{"ex_dato": "2026-12-17", "belop": 7.5}])
+        fs.bruk_aksjeutdeling(a, self.H, datetime.date(2026, 12, 18))
+        self.assertEqual(a["utbytte_per_aksje"], 9.62)
+
+    def test_nytt_kontantutbytte_avslutter_hendelsen(self):
+        a = dict(self.RAD, ex_dato="2027-03-04")
+        self.assertFalse(fs.bruk_aksjeutdeling(a, self.H, datetime.date(2027, 2, 20)))
+        self.assertEqual(a["utbytte_per_aksje"], 3.98)
+        fs.sett_hendelse(a, self.H, datetime.date(2027, 2, 20))
+        self.assertNotIn("hendelse", a)
+
+    def test_hendelsen_staar_til_da(self):
+        a = dict(self.RAD)
+        fs.sett_hendelse(a, self.H, self.DAG)
+        self.assertEqual(a["hendelse"]["type"], "utdeling_i_aksjer")
+        self.assertIn("aksjer i et annet selskap", fs.lag_hendelse_boks(a))
+        # Ikke i HENDELSE_UTEN_MAL: aksjen blir i rangeringene og på de engelske sidene.
+        self.assertTrue(fs.i_rangering(dict(a, utbytte_yield=10.53)))
+
+    def test_andre_hendelser_roeres_ikke(self):
+        for typ in ("fusjon", "utbytte_pause", "mulig_fusjon"):
+            a = dict(self.RAD)
+            self.assertFalse(fs.bruk_aksjeutdeling(a, dict(self.H, type=typ), self.DAG))
+            self.assertEqual(a["utbytte_per_aksje"], 3.98)
+
+    def test_tickers_json_har_hendelsen(self):
+        h = fs.HENDELSE.get("HAFNI") or {}
+        self.assertEqual(h.get("type"), "utdeling_i_aksjer")
+        self.assertEqual(h.get("melding"), "688436")
+        self.assertEqual(h.get("aksjeutdeling_ex"), "2026-12-17")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

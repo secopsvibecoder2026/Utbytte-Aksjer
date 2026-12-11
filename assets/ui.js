@@ -1107,6 +1107,7 @@ const HENDELSE_TITTEL = {
   bytte_av_hjemland: 'Selskapet flytter til et annet land',
   fusjon_overtar: 'Selskapet skal overta et annet ved fusjon',
   utbytte_pause: 'Selskapet har satt utdelingene på pause',
+  utdeling_i_aksjer: 'Utbyttet betales i aksjer i et annet selskap',
 };
 const HENDELSE_UTEN_MAL = new Set(['oppkjop', 'fusjon', 'avvikling', 'utbytte_pause']);
 
@@ -1193,6 +1194,7 @@ const HENDELSE_KORT = {
   bytte_av_hjemland: 'bytter hjemland',
   fusjon_overtar: 'overtar ved fusjon',
   utbytte_pause: 'utdeling på pause',
+  utdeling_i_aksjer: 'utbytte i aksjer',
 };
 function hendelseMerke(a) {
   const h = a && a.hendelse;

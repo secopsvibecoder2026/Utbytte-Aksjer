@@ -7167,3 +7167,40 @@ optional third argument that stands on its own line and is never cut, and
 and the calendar description keep the one-line text.
 
 Tests: `ui.test.js` (+1, fails on the old code).
+
+## Hafnia pays its dividend in TORM shares (owner, 2026-12-11)
+
+Hafnia's board decided on 8 December to pay the third-quarter 2026 dividend
+as TORM shares, about 0,0380 TORM shares per Hafnia share (NewsWeb 688436, ex
+17 December, delivery around 5 January 2027). The company says this covers the
+regular dividend for both the third and fourth quarter. The notice calls it a
+«Special Dividend» with an ex-date and no kroner amount. That stopped the
+paid-12m rule, and the page fell back to last year's 3,98 kr (4,36 %), less
+than one ordinary payment. Sjekk 7 warned about it.
+
+The owner chose to show the cash paid in the last 12 months, with a box about
+the share distribution, rather than a pause. A pause would have taken HAFNI out
+of the rankings and off the English list.
+
+- **A new event type, `utdeling_i_aksjer`**, with `aksjeutdeling_ex` (the
+  ex-date of the share distribution). It is not in `HENDELSE_UTEN_MAL`, so the
+  goals, the rankings and the English page stay. It is mirrored in
+  `HENDELSE_TITTEL` / `HENDELSE_KORT` in `ui.js` and `HENDELSE_EN` in
+  `engelsk.py`.
+- **`bruk_aksjeutdeling()`** sets the annual rate to the strict 12-month window
+  (`utbytte_12m_liste`), and the card reads «siste 12 mnd». A payment on the
+  share distribution's own ex-date is left out, in case Yahoo records the TORM
+  shares as a dividend. The rule runs after the pause step.
+- **It ends by itself.** `aksjeutdeling_over()` uses `pause_opphevet()` with
+  `aksjeutdeling_ex` as the limit: a payment or an announced ex-date after
+  17 December removes the event and the rule, and the normal rules take over.
+  Until then the figure falls as old payments leave the window. It goes from
+  9,62 kr to about 7,86 kr when March 2026 leaves it.
+- **Simulated** over all rows: only HAFNI moves (3,98 → 9,62 kr, 10,53 %). The
+  regenerated pages change for HAFNI (box, rate) and wherever HAFNI's yield
+  counts: the Shipping average on the other shipping pages (9,8 → 10,1 %), the
+  market median on the sector pages, the toplists and `/aksjer/`. The title is
+  unchanged («ex-dato 17. des 2026», no amount). Keep HAFNI out of the title
+  measurement of 16 December anyway, since the page changed.
+
+Tests: `TestHafniAksjeutdeling` (6, all fail or error on the old code).
