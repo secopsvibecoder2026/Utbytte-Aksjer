@@ -235,7 +235,8 @@ with open(_tickers_path, "r", encoding="utf-8") as _f:
     _ticker_data = json.load(_f)
 
 AKSJER = [{"ticker_yf": t["ticker_yf"], "ticker": _valider_ticker(t["ticker"]),
-            "navn": t["navn"], "sektor": t["sektor"], "bors": t["bors"]}
+            "navn": t["navn"], "sektor": t["sektor"], "bors": t["bors"],
+            "ticker_yf_historikk": t.get("ticker_yf_historikk")}
           for t in _ticker_data]
 
 BESKRIVELSER         = {t["ticker"]: t.get("beskrivelse", "") for t in _ticker_data}
@@ -4506,6 +4507,34 @@ def _datoindeksert(serie):
     return serie
 
 
+def skjot_yahoo_serie(gammel, ny):
+    """Yahoos serie under den gamle tickeren fram til den nye begynner, så den nye.
+
+    2020 Bulkers ble AHTS Group og fikk tickeren AHTS 10.12.2026 (NewsWeb
+    688442, samme ISIN). Yahoo la `AHTS.OL` opp som en ny serie fra 29.11.2026,
+    uten ett eneste utbytte, mens historikken fra 2021 ble liggende under
+    `2020.OL`, der kursen sto fast på 8,07 etter byttet. Med bare den nye
+    tickeren mister siden kursgrafen og utbyttehistorikken og faller inn under
+    uten_utbyttebevis(); med bare den gamle står kursen fast.
+
+    `ticker_yf_historikk` i tickers.json sier hvor den eldre historikken ligger.
+    Den nye serien vinner fra sin første dato, så kurs og nye utbytter kommer
+    fra tickeren som handles. Virker for både Series og DataFrame.
+    """
+    import pandas as pd
+    if gammel is None or len(gammel) == 0:
+        return ny
+    if ny is None or len(ny) == 0:
+        return gammel
+    if not (isinstance(gammel.index, pd.DatetimeIndex)
+            and isinstance(ny.index, pd.DatetimeIndex)):
+        return ny
+    eldre = gammel[gammel.index < ny.index.min()]
+    if len(eldre) == 0:
+        return ny
+    return pd.concat([eldre, ny]).sort_index()
+
+
 def hent_aksje(meta):
     ticker_yf = meta["ticker_yf"]
     ticker = meta["ticker"]
@@ -4515,6 +4544,17 @@ def hent_aksje(meta):
         stk = yf.Ticker(ticker_yf)
         info = stk.info
         dividends = _datoindeksert(stk.dividends)
+        # Historikk under en tidligere ticker (se skjot_yahoo_serie()).
+        stk_gammel = None
+        if meta.get("ticker_yf_historikk"):
+            try:
+                stk_gammel = yf.Ticker(meta["ticker_yf_historikk"])
+                dividends = skjot_yahoo_serie(
+                    _datoindeksert(stk_gammel.dividends), dividends)
+            except Exception as gml_err:
+                stk_gammel = None
+                print(f"    Advarsel: fikk ikke historikk fra "
+                      f"{meta['ticker_yf_historikk']} for {ticker}: {gml_err}")
         calendar = stk.calendar
         # Ujustert kurs til grafen (fikset 2026-09-26). history() justerer
         # som standard bakover for utbytte, og grafen viste dermed DNB til
@@ -4525,6 +4565,13 @@ def hent_aksje(meta):
         raa_kurs = None
         try:
             hist_prices = stk.history(period="5y", auto_adjust=False)
+            if stk_gammel is not None:
+                try:
+                    hist_prices = skjot_yahoo_serie(
+                        stk_gammel.history(period="5y", auto_adjust=False), hist_prices)
+                except Exception as gml_err:
+                    print(f"    Advarsel: fikk ikke kurshistorikk fra "
+                          f"{meta['ticker_yf_historikk']} for {ticker}: {gml_err}")
             if "Close" in hist_prices.columns and "Adj Close" in hist_prices.columns:
                 raa_kurs = hist_prices["Close"].copy()
                 hist_prices["Close"] = hist_prices["Adj Close"]
