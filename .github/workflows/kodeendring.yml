@@ -31,6 +31,12 @@ on:
       # En flettet oppsummering av en kvartalsrapport skal ut med en gang,
       # mens rapporten er ny og folk søker etter den.
       - "data/rapporter/**"
+      # Engelske sider (2026-12-12): en flettet bunke oversettelser gir nye
+      # sider under /en/stocks/, og de bygges bare av datajobben.
+      - "scripts/engelsk.py"
+      - "scripts/oversett.py"
+      - "data/tekster_en.json"
+      - "data/ordliste_en.json"
 
 permissions:
   actions: write   # for å starte update-og-deploy.yml
