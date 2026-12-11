@@ -95,19 +95,55 @@ class TestSide(unittest.TestCase):
 
 
 
-class TestLansering(unittest.TestCase):
-    def test_tickerne_finnes_og_er_unike(self):
-        katalog = {a["ticker"] for a in _data()}
-        self.assertEqual(len(fs.EN_TICKERE), len(set(fs.EN_TICKERE)))
-        self.assertEqual([t for t in fs.EN_TICKERE if t not in katalog], [])
+# De 30 sidene fra den begrensede lanseringen 2026-11-28. Regelen som kom
+# 2026-12-12 skal ikke ta bort noen av dem.
+LANSERT = ("EQNR", "DNB", "KOG", "AKRBP", "TEL", "GJF", "NHY", "MOWI", "VAR", "FRO",
+           "ORK", "YAR", "SB1NO", "STB", "SALM", "AKER", "WAWI", "CMBTO", "HAFNI", "VEND",
+           "PROT", "WWI", "SBNOR", "BWLPG", "DOF", "MING", "VEI", "HAUTO", "OET", "SPOL")
 
-    def test_bare_utbyttebetalere_som_blir_paa_bors(self):
-        # Feiler når et selskap på listen slutter å betale eller får en hendelse
-        # som oppkjøp eller fusjon: da skal det byttes ut med den neste.
-        rader = {a["ticker"]: a for a in _data()}
-        feil = [t for t in fs.EN_TICKERE
-                if not (rader[t].get("utbytte_per_aksje") or 0) > 0 or not fs.i_rangering(rader[t])]
+
+class TestLansering(unittest.TestCase):
+    """Hvilke aksjer som får engelsk side (fetch_stocks.har_engelsk_side())."""
+
+    def _rad(self, t):
+        return next(a for a in _data() if a["ticker"] == t)
+
+    def test_de_lanserte_sidene_staar(self):
+        med = {a["ticker"] for a in _data() if fs.har_engelsk_side(a)}
+        self.assertEqual([t for t in LANSERT if t not in med], [])
+
+    def test_ingen_side_uten_oversatt_selskapstekst(self):
+        # En side med bare tall og maltekst er mønsteret AdSense avviste.
+        oversatt = fs.engelsk_oversatte()
+        feil = [a["ticker"] for a in _data() if fs.har_engelsk_side(a) and a["ticker"] not in oversatt]
         self.assertEqual(feil, [])
+        a = dict(self._rad("EQNR"), ticker="UOVERSATT")
+        self.assertTrue(fs.kan_faa_engelsk_side(a))
+        self.assertFalse(fs.har_engelsk_side(a))
+
+    def test_b_aksjer_uten_bevis_og_selskaper_paa_vei_ut_faar_ingen_side(self):
+        wwi = self._rad("WWI")
+        self.assertFalse(fs.kan_faa_engelsk_side(dict(wwi, ticker="WWIB")))
+        self.assertFalse(fs.kan_faa_engelsk_side(dict(wwi, ticker="ODFB")))
+        tom = {"ticker": "EQNR", "utbytte_yield": 0, "ar_med_utbytte": 0, "historiske_utbytter": []}
+        self.assertTrue(fs.uten_utbyttebevis(tom))
+        self.assertFalse(fs.har_engelsk_side(tom))
+        h = {"type": "fusjon", "dato": "2026-12-01", "tekst": "Skal slås sammen."}
+        self.assertFalse(fs.har_engelsk_side(dict(self._rad("EQNR"), hendelse=h)))
+        # SUBC er oversatt, men skal fusjonere med Saipem.
+        self.assertIn("SUBC", fs.engelsk_oversatte())
+        self.assertFalse(fs.har_engelsk_side(self._rad("SUBC")))
+
+    def test_utdatert_oversettelse_beholder_siden(self):
+        # Rettes den norske teksten, står siden; bare «About the company» faller bort.
+        a = dict(self._rad("EQNR"), beskrivelse="En helt ny norsk tekst om selskapet.")
+        self.assertTrue(fs.har_engelsk_side(a))
+
+    def test_koen_tar_bare_med_selskaper_som_kan_faa_side(self):
+        import oversett
+        koen = {n for art, n, _ in oversett.ko(500) if art == "selskap"}
+        rader = {a["ticker"]: a for a in _data()}
+        self.assertEqual([t for t in koen if not fs.kan_faa_engelsk_side(rader[t])], [])
 
     def test_generering_rydder_og_lager_oversikt(self):
         import tempfile
@@ -130,7 +166,7 @@ class TestLansering(unittest.TestCase):
         side = fs._aksje_side_html(a, DAG.isoformat())
         self.assertIn('hreflang="en" href="https://exday.no/en/stocks/EQNR/"', side)
         self.assertIn('href="/en/stocks/EQNR/" hreflang="en" lang="en">In English</a></p>', side)
-        b = next(x for x in _data() if x["ticker"] not in fs.EN_TICKERE)
+        b = next(x for x in _data() if not fs.har_engelsk_side(x))
         self.assertNotIn("/en/stocks/", fs._aksje_side_html(b, DAG.isoformat()))
 
 
@@ -155,7 +191,7 @@ class TestSammeUtseende(unittest.TestCase):
         a = next(x for x in data if x["ticker"] == "EQNR")
         side = en.aksje_side_en(a, DAG)
         self.assertEqual(side.count('<table class="en-tabell data-tabell">'), side.count("<table"))
-        oversikt = en.oversikt_side_en([x for x in data if x["ticker"] in fs.EN_TICKERE], DAG)
+        oversikt = en.oversikt_side_en([x for x in data if fs.har_engelsk_side(x)], DAG)
         self.assertIn('<table class="tett-tabell tabell-fast tett-stablet en-oversikt"', oversikt)
         self.assertIn('<span class="tett-ticker">EQNR</span>', oversikt)
         self.assertNotRegex(en.CSS, r"(?:en-tabell|en-oversikt)[^{}]*\{")

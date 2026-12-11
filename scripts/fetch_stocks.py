@@ -8662,17 +8662,53 @@ def _lag_korttall(a, valuta):
     return f'<dl class="korttall">{celler}</dl>'
 
 
-# Aksjene som har en engelsk side under /en/stocks/ (begrenset lansering
-# 2026-11-28): de største utbyttebetalerne etter markedsverdi. Utelatt: B-aksjer,
-# selskaper som ikke betaler utbytte (NOD), selskaper på vei ut av børsen
-# (SUBC, fusjon med Saipem) og 2020 Bulkers, hvis historikk er fra en
-# virksomhet som er solgt. Bygges av scripts/engelsk.py. En ticker som
-# forsvinner fra katalogen, mister siden.
-EN_TICKERE = (
-    "EQNR", "DNB", "KOG", "AKRBP", "TEL", "GJF", "NHY", "MOWI", "VAR", "FRO",
-    "ORK", "YAR", "SB1NO", "STB", "SALM", "AKER", "WAWI", "CMBTO", "HAFNI", "VEND",
-    "PROT", "WWI", "SBNOR", "BWLPG", "DOF", "MING", "VEI", "HAUTO", "OET", "SPOL",
-)
+# Aksjene som har en engelsk side under /en/stocks/. Begrenset lansering
+# 2026-11-28 med en fast liste over de 30 største utbyttebetalerne; utvidet
+# 2026-12-12 til en regel, så hele katalogen kommer med etter hvert som
+# selskapstekstene oversettes. Bygges av scripts/engelsk.py.
+EN_TEKSTER_FIL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "data", "tekster_en.json")
+_EN_OVERSATT = None
+
+
+def engelsk_oversatte():
+    """Tickerne som har en engelsk selskapstekst i data/tekster_en.json.
+
+    En utdatert oversettelse teller også: siden står, og «About the company»
+    vises først når teksten er oversatt på nytt (oversett.gjeldende()). Ellers
+    ville en engelsk side forsvunnet hver gang den norske teksten ble rettet.
+    """
+    global _EN_OVERSATT
+    if _EN_OVERSATT is None:
+        try:
+            with open(EN_TEKSTER_FIL, encoding="utf-8") as f:
+                _EN_OVERSATT = frozenset((json.load(f).get("selskap") or {}).keys())
+        except (OSError, ValueError):
+            _EN_OVERSATT = frozenset()
+    return _EN_OVERSATT
+
+
+def kan_faa_engelsk_side(a):
+    """Om aksjen skal ha en engelsk side når selskapsteksten er oversatt.
+
+    Ikke en B-aksje (WWIB og ODFB har samme selskap som A-aksjen), ikke en side
+    uten utbyttebevis (de er noindex på norsk også), og ikke et selskap på vei ut
+    av børsen (hendelse i HENDELSE_UTEN_MAL). Brukes også av oversettelseskøen,
+    så det ikke oversettes tekster som aldri får en side.
+    """
+    if not isinstance(a, dict) or not a.get("ticker"):
+        return False
+    return (a["ticker"] not in _NEWSWEB_UTSTEDER_EKSTRA
+            and not uten_utbyttebevis(a) and not hendelse_uten_mal(a))
+
+
+def har_engelsk_side(a):
+    """Om aksjen har en side under /en/stocks/: regelen over og en oversatt
+    selskapstekst. Ingen engelsk side kommer ut med bare tall og maltekst, det
+    er mønsteret AdSense avviste nettstedet for. Brukes av den norske malen
+    (hreflang og «In English») og av engelsk.generer_engelske_sider(), så de
+    to ikke kan peke på hverandre uten at begge sidene finnes."""
+    return kan_faa_engelsk_side(a) and a["ticker"] in engelsk_oversatte()
 
 
 def engelsk_hreflang(norsk_sti, engelsk_sti):
@@ -9395,7 +9431,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   <script src="/assets/consent.js" defer></script>
   <title>{sidetittel}</title>
   <meta name="description" content="{meta_desc}"/>{robots_meta}
-  <link rel="canonical" href="https://exday.no/aksjer/{ticker}/"/>{engelsk_hreflang(f"/aksjer/{ticker}/", f"/en/stocks/{ticker}/") if ticker in EN_TICKERE else ""}
+  <link rel="canonical" href="https://exday.no/aksjer/{ticker}/"/>{engelsk_hreflang(f"/aksjer/{ticker}/", f"/en/stocks/{ticker}/") if har_engelsk_side(a) else ""}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>
@@ -9441,7 +9477,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   {brod_html}
 
   <h1 class="side-h1">{h1_tekst}</h1>
-  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if ticker in EN_TICKERE else ""}
+  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if har_engelsk_side(a) else ""}
   {ingress_html}
 
   {kurshode_html}
@@ -12711,7 +12747,7 @@ def generer_sitemap(aksjer, root_dir, today, alle_tickers=None):
   </url>""")
 
     # Engelske sider: bare de som finnes på disk (engelsk.py fjerner de som
-    # har gått ut av EN_TICKERE).
+    # ikke lenger har en engelsk side, se har_engelsk_side()).
     en_dir = os.path.join(root_dir, "en", "stocks")
     if os.path.isfile(os.path.join(en_dir, "index.html")):
         en_sider = ["/en/stocks/"] + [f"/en/stocks/{t}/" for t in sorted(os.listdir(en_dir))

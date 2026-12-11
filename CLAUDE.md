@@ -4729,12 +4729,9 @@ pages and an overview, indexed, with hreflang both ways. Decide after six to
 eight weeks of Search Console data whether to extend to the whole catalogue
 and the sector pages.
 
-- **Which stocks:** `EN_TICKERE` in `fetch_stocks.py`, the largest dividend
-  payers by market cap. No B-shares, no company that pays nothing (NOD) or is
-  leaving the exchange (SUBC), and not 2020 Bulkers.
-  `TestLansering.test_bare_utbyttebetalere_som_blir_paa_bors` fails when one
-  stops paying or gets an event in `HENDELSE_UTEN_MAL`. Replace it with the
-  next payer by market cap and translate its text.
+- **Which stocks:** since 2026-12-12 a rule, not a list (see «The English
+  version for the whole catalog» below). The launch list of 30 is kept as
+  `LANSERT` in `test_engelsk.py`, and none of them may lose its page.
 - **How they are built:** `scripts/engelsk.py` reuses the Norwegian rule
   functions (`utbytte_i_tittel()`, `utbytte_perioder()`, `forrige_borsdag()`,
   `arsrate_merke()` in English as `arsrate_merke_en()`). Only words are new,
@@ -7204,3 +7201,41 @@ of the rankings and off the English list.
   measurement of 16 December anyway, since the page changed.
 
 Tests: `TestHafniAksjeutdeling` (6, all fail or error on the old code).
+
+## The English version for the whole catalog (owner, 2026-12-12)
+
+The owner decided to extend the English pages from the 30 of the launch to the
+whole catalog. The pages are built from the data, so the work is translating
+the company texts: 109 were left on 12 December.
+
+- **A rule replaces `EN_TICKERE`.** `kan_faa_engelsk_side()` in
+  `fetch_stocks.py` says no to B-shares (the tickers in
+  `_NEWSWEB_UTSTEDER_EKSTRA`, WWIB and ODFB), to pages without dividend
+  evidence (`uten_utbyttebevis()`, noindex in Norwegian too) and to companies
+  leaving the exchange (`hendelse_uten_mal()`). `har_engelsk_side()` also
+  needs a company text in `data/tekster_en.json`. No English page goes out
+  with numbers and template text only, which is the pattern AdSense rejected.
+- **One rule for both languages.** The Norwegian template (hreflang and «In
+  English») and `engelsk.generer_engelske_sider()` both call
+  `har_engelsk_side()`, so one never points at a page the other has not built.
+- **A stale translation keeps the page.** When a Norwegian company text is
+  corrected, the page stays and only «About the company» drops out until the
+  text is translated again (`oversett.gjeldende()`). Without that, a page
+  would vanish every time a company text was fixed.
+- **The translation queue** (`oversett.py --ko`) skips companies that can
+  never get a page, so no tokens go on them. 140 of 156 can get one.
+- **Stocks without a running dividend get a page too**, as in Norwegian:
+  ELK, REACH, BEWI, ENH, AHTS and NOD read «… dividend and yield», with no
+  amount and no yield in the title. NOD was left out of the launch for that
+  reason and comes in now, since its text was already translated.
+- **The overview** says «Dividend figures for N companies on Oslo Børs (and
+  Euronext Growth)», counted at build time, instead of «some of the largest».
+- **How it rolls out:** the `oversetter` agent takes 20 to 25 texts a round,
+  largest market cap first, one PR per round, and each merged round gives new
+  pages on the next data run.
+- **Simulated** by regenerating every page with the old and the new code:
+  only NOD gets a new English page, and the overview, the sitemap and NOD's
+  Norwegian page change with it.
+
+Tests: `TestLansering` in `test_engelsk.py` (5, rewritten; they error on the
+old code).
