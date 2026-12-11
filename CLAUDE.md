@@ -7155,3 +7155,15 @@ rate, not on an announced amount, so the heading is «Høyest yield», not
 «Høyest annonsert yield». No Python copy.
 
 Tests: `ui.test.js` (+1, fails on the old code).
+
+## The year under «Siste utbytte» in the app modal (2026-12-11)
+
+The card showed «0,2991 NOK (2025)» in one line with `truncate`, and at 390 px
+the year was cut to «(20…» for ELK, ALNG, NRC, BINT, BORR, HEX and KOA. The
+year is what tells the reader the payment is old. `modalKort()` takes an
+optional third argument that stands on its own line and is never cut, and
+`sisteUtbytteKort()` puts «sist betalt i 2025» there under the same rule as
+`sisteUtbytteTekst()` (nothing paid in the last 12 months). The compare table
+and the calendar description keep the one-line text.
+
+Tests: `ui.test.js` (+1, fails on the old code).

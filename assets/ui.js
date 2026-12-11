@@ -3639,7 +3639,7 @@ function visModal(a) {
             : ['Kvartalsvis','Halvårlig','Månedlig'].includes(a.frekvens)
             ? ' <span class="font-normal normal-case opacity-70">annualisert</span>' : ''),
           a.utbytte_per_aksje > 0 ? fmt(a.utbytte_per_aksje) + ' ' + escHtml(a.valuta) : '—')}
-        ${modalKort('Siste utbytte', escHtml(sisteUtbytteTekst(a)))}
+        ${sisteUtbytteKort(a)}
         ${modalKort('Payout ratio', '<span class="' + payoutKlasse(a.payout_ratio) + '">' + (a.payout_ratio > 0 ? fmtPst(a.payout_ratio, 0) : '—') + '</span>')}
         ${modalKort('Utbyttevekst 5 år', '<span class="' + vekstKlasse(vekst5arVist(a)) + '">' + vekstTekst(a) + '</span>')}
         ${modalKort('År m/utbytte', a.ar_med_utbytte > 0 ? a.ar_med_utbytte + ' år' : '—')}
@@ -3968,11 +3968,26 @@ function initModal() {
   });
 }
 
-function modalKort(label, value) {
+// `note` står på egen linje under tallet og kuttes ikke. Årstallet i «Siste
+// utbytte» sto i parentes bak beløpet, og på 390 px kuttet `truncate` det til
+// «0,2991 NOK (20…» for ELK, ALNG, NRC, BINT, BORR, HEX og KOA. Det er nettopp
+// året som viser at utbetalingen er gammel (vedlikeholdet 2026-12-08).
+function modalKort(label, value, note) {
   return `<div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-3 min-w-0">
     <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">${label}</p>
-    <p class="font-semibold text-gray-900 dark:text-gray-100 tabular-nums truncate">${value}</p>
+    <p class="font-semibold text-gray-900 dark:text-gray-100 tabular-nums truncate">${value}</p>${note
+      ? `\n    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${note}</p>` : ''}
   </div>`;
+}
+
+// Kortet «Siste utbytte» i aksjemodalen: beløpet, og året på egen linje når
+// det ikke er betalt noe siste 12 måneder (samme regel som sisteUtbytteTekst).
+function sisteUtbytteKort(a) {
+  if (!a || !(a.siste_utbytte > 0)) return modalKort('Siste utbytte', '—');
+  const tekst = fmtUtbytte(a.siste_utbytte) + ' ' + (a.valuta || 'NOK');
+  const aar = Array.isArray(a.utbytteaar) && a.utbytteaar.length ? Math.max(...a.utbytteaar) : null;
+  return modalKort('Siste utbytte', escHtml(tekst),
+    aar && a.utbytte_12m === 0 ? 'sist betalt i ' + aar : '');
 }
 
 
@@ -6340,4 +6355,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
