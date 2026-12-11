@@ -7143,3 +7143,15 @@ notice ids. Types are unchanged (`fusjon_overtar` for SKUE, `fusjon` for
 ROMER).
 
 Tests: `TestSkueRomerVedtatt` (1, fails on the old text).
+
+## The app's «Høyest yield» list in Verktøy → Annonsert (2026-12-11)
+
+`_annBygTopp()` sorted every stock with a yield and ignored the ranking rule,
+so AKAST (sale proceeds, 45,1 %) and STST (wind-down) stood as number 1 and 9
+while the «Høyeste yield» card on the same screen showed OET. Found by the
+maintenance agent on 8 December. `annonsertTopp()` in `ui.js` now filters with
+`iRangering()`, as the toplists and the card do. The list sorts on the annual
+rate, not on an announced amount, so the heading is «Høyest yield», not
+«Høyest annonsert yield». No Python copy.
+
+Tests: `ui.test.js` (+1, fails on the old code).

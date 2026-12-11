@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1449,4 +1449,16 @@ test('vekst: vises ikke når utbyttet er stoppet, på pause eller engangs (ELK, 
   assert.equal(vekst5arVist(aktiv), 29.5);
   assert.equal(vekstTekst(aktiv, ' p.a.'), '+29,5\u00a0% p.a.');
   assert.ok(beregnMal(aktiv).includes('vekst'));
+});
+
+// ── Verktøy → Annonsert følger rangeringsregelen (vedlikeholdet 2026-12-08) ─
+test('annonsertTopp: AKAST og STST står ikke i lista', () => {
+  const alle = [
+    { ticker: 'AKAST', utbytte_yield: 45.1, utenfor_rangering: { grunn: 'salgsproveny' } },
+    { ticker: 'STST', utbytte_yield: 12.1, hendelse: { type: 'avvikling', tekst: 'x' } },
+    { ticker: 'OET', utbytte_yield: 19.34 },
+    { ticker: 'DNB', utbytte_yield: 6.2 },
+    { ticker: 'NULL', utbytte_yield: 0 },
+  ];
+  assert.deepEqual(annonsertTopp(alle).map(a => a.ticker), ['OET', 'DNB']);
 });
