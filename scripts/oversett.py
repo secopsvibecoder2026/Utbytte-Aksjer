@@ -166,7 +166,11 @@ def ko(antall):
     i_bruk = {a.get("sektor") for a in aksjer.values()}
     # Forsyning har tekst men ingen aksjer siden ELMRA gikk ut; den har ingen side.
     kandidater = [("sektor", k, 1e9) for k in sektortekster.SEKTOR_REDAKSJONELL if k in i_bruk]
-    kandidater += [("selskap", t, a.get("markedsverdi_mrd") or 0) for t, a in aksjer.items()]
+    # Bare selskaper som kan få en engelsk side (fetch_stocks.kan_faa_engelsk_side()):
+    # B-aksjer, sider uten utbyttebevis og selskaper på vei ut av børsen får ingen.
+    import fetch_stocks as fs
+    kandidater += [("selskap", t, a.get("markedsverdi_mrd") or 0) for t, a in aksjer.items()
+                   if fs.kan_faa_engelsk_side(a)]
     ut = []
     for art, nokkel, vekt in kandidater:
         norsk = kilde(art, nokkel, aksjer)

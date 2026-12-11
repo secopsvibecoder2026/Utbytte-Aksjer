@@ -6,8 +6,9 @@ og hendelse_uten_mal() fra fetch_stocks.py. Bare ordene er nye. Det som er
 oversatt, står i ordlistene øverst, så en sektor eller en merkelapp som
 mangler gir en feil i testene, ikke norsk tekst på en engelsk side.
 
-Begrenset lansering (2026-11-28): bare tickerne i EN_TICKERE i fetch_stocks.py
-får side, og /en/stocks/ lister dem. fetch_stocks og regenerer_sider kaller
+Begrenset lansering 2026-11-28 med 30 aksjer, utvidet 2026-12-12: en aksje får
+side når fetch_stocks.har_engelsk_side() sier ja, det vil si når selskapsteksten
+er oversatt, og /en/stocks/ lister dem. fetch_stocks og regenerer_sider kaller
 generer_engelske_sider() før sitemapen. FAQ og rapportoppsummeringene er ikke
 oversatt; siden lenker til den norske siden for dem.
 
@@ -704,7 +705,7 @@ def aksje_side_en(a, today):
 
 
 OVERSIKT_TITTEL = "Norwegian dividend stocks: yields and ex-dates | exday.no"
-OVERSIKT_BESKR = ("Dividend per share, yield and ex-dividend dates for the largest dividend-paying "
+OVERSIKT_BESKR = ("Dividend per share, yield and ex-dividend dates for dividend-paying "
                   "companies on Oslo Børs, with notes on tax for investors outside Norway.")
 
 
@@ -718,6 +719,12 @@ def _ex_celle(a, today):
     if mnd:
         return '<span class="note">usually</span> ' + ", ".join(MND_EN[m - 1] for m in mnd)
     return "—"
+
+
+def _markedsplass_en(aksjer):
+    """«Oslo Børs and Euronext Growth» når listen har aksjer på begge."""
+    growth = any("growth" in (a.get("bors") or "").lower() for a in aksjer)
+    return "Oslo Børs and Euronext Growth" if growth else "Oslo Børs"
 
 
 def oversikt_side_en(aksjer, today):
@@ -736,7 +743,7 @@ def oversikt_side_en(aksjer, today):
     smule, ld = _smule([("Stocks", "/en/stocks/")])
     innhold = f"""  {smule}
   <h1 class="side-h1">Norwegian dividend stocks on Oslo Børs</h1>
-  <p class="ingress les">Dividend figures for some of the largest companies on Oslo Børs: the annual
+  <p class="ingress les">Dividend figures for {len(aksjer)} companies on {_markedsplass_en(aksjer)}: the annual
   dividend per share, the yield at today's price and when the shares usually go ex-dividend. The
   figures come from the same data as the Norwegian pages and are updated every trading day. Each
   company page explains the withholding tax that applies if you live outside Norway.</p>
@@ -753,11 +760,11 @@ def oversikt_side_en(aksjer, today):
 
 
 def generer_engelske_sider(aksjer, root_dir, today):
-    """Skriver /en/stocks/ og én side per ticker i EN_TICKERE som finnes i
-    dataene, og fjerner sider for tickere som ikke lenger er med."""
+    """Skriver /en/stocks/ og én side per aksje med har_engelsk_side(),
+    største først, og fjerner sider for tickere som ikke lenger er med."""
     import shutil
-    rader = {a["ticker"]: a for a in aksjer}
-    med = [rader[t] for t in fs.EN_TICKERE if t in rader]
+    med = sorted((a for a in aksjer if fs.har_engelsk_side(a)),
+                 key=lambda x: -(x.get("markedsverdi_mrd") or 0))
     ut = os.path.join(root_dir, "en", "stocks")
     os.makedirs(ut, exist_ok=True)
     for a in med:
