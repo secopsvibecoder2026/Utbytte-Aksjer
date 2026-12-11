@@ -1808,18 +1808,19 @@ class TestNoramMaanedsmelding(unittest.TestCase):
 
 
 class TestAkvaHendelse(unittest.TestCase):
-    """AKVA-teksten sto på «oppgjøret skjer innen ti virkedager» etter at tilbudet var
-    gjennomført. Meldingen 687980 (02.12.2026) sier at oppgjøret er gjort og at
-    kjøperen eier om lag 98,83 prosent; tvangsinnløsning og avnotering er ikke datert."""
+    """AKVA-teksten sa «Datoene for tvangsinnløsningen og avnoteringen er ikke
+    kunngjort» etter at kjøperen tvangsinnløste resten 7.12.2026 (688318) og Oslo
+    Børs vedtok å stryke aksjen fra 15.12.2026, siste noteringsdag 14.12 (688790)."""
 
     def test_teksten_folger_meldingen(self):
         h = fs.HENDELSE["AKVA"]
-        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "687980"))
-        for ledd in ("gjennomført", "2. desember 2026", "98,83 prosent",
-                     "ikke kunngjort"):
+        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "688790"))
+        for ledd in ("gjennomførte", "2. desember 2026", "98,83 prosent",
+                     "7. desember", "24. februar 2027", "14. desember 2026",
+                     "15. desember"):
             self.assertIn(ledd, h["tekst"])
         for gammelt in ("92 prosent", "løper til", "innen ti virkedager",
-                        "britiske myndigheter"):
+                        "britiske myndigheter", "ikke kunngjort"):
             self.assertNotIn(gammelt, h["tekst"])
         self.assertTrue(fs.gyldig_hendelse(h))
 

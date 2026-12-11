@@ -7119,3 +7119,15 @@ at 8,07 kr while Euronext had 16,33 on 11 December.
 
 Tests: `TestAhtsTickerbytte` (3; the splice test needs pandas and runs in CI),
 `TestLopendeUtbytteFra` and the frequency test now read `AHTS`.
+
+## AKVA is struck from Oslo Børs on 15 December (2026-12-11)
+
+Yanmar's bidder carried out the compulsory acquisition after close on
+7 December (NewsWeb 688318, payment of NOK 161 per share no later than
+24 February 2027), and Oslo Børs decided on 11 December to strike the shares
+from 15 December, with 14 December as the last listing day (688790). The event
+text said the dates were not announced; it now gives them, with notice 688790.
+**On 15 December remove AKVA from `tickers.json` and add it to
+`/avnoteringer/`**, with a redirect or a removed page as for ZAL.
+
+Tests: `TestAkvaHendelse` (rewritten, fails on the old text).
