@@ -7266,3 +7266,37 @@ data run.
   Aker founded». It now names Akers mekaniske Verksted.
 
 Not changed: «femdeler» against «femtedeler» across texts; both are correct.
+
+## Six company texts from translation round 2 (2026-12-12)
+
+The translator flagged six texts. Each was checked against the notices, fixed
+in Norwegian through `valider_innledning.py --skriv` and in English through
+`oversett.py --skriv` in the same commit.
+
+- **MEDI:** said the policy «er et årlig utbytte» and that the board «ba» for a
+  quarterly authorisation. The EGM gave it in October 2026, and the first
+  quarterly dividend went ex the same month (684699).
+- **MORLD:** the sentence on shareholders with documented lower paid-in capital
+  is now attributed to the company's notice (685676), in its own terms.
+- **HSHP:** «skulle bli majoritetseier fra april 2026» is now a fact: Himalaya
+  has held the majority in 2020 Bulkers Management since 1 April 2026 (Q1
+  report 674084).
+- **PLSV:** «Selskapet har sagt at det har tro på å holde dagens utbyttenivå»
+  had no source in any report. It now says the Q3 2026 distribution was at the
+  same level as the quarters before (687610).
+- **SNTIA:** «datasentre: datasentre for Nscale» reworded.
+- **MAS:** the sentence about approval is dated (November 2026, SalMar's Q3
+  report 685406), and MAS has a `hendelse` of type `oppkjop` (677853): Heimstø
+  has agreed to sell about 70 % to SalMar at 39,50 kr, and minority holders
+  are to be offered the same price after completion. The maintenance agent
+  never flagged it, since the July notices fell before its first window. The
+  event takes MAS out of the rankings and off the English list
+  (`kan_faa_engelsk_side()`), so `/en/stocks/MAS/` is removed by the next data
+  run. **When SalMar completes, update the event; when Oslo Børs strikes the
+  shares, move MAS to `/avnoteringer/`.**
+
+Simulated by regenerating every page from old and new data: the six stock
+pages, `/aksjer/`, the Havbruk sector page, five English pages and the English
+overview change (81 → 80 companies), and nothing else.
+
+Tests: `TestMasHendelse` (2).

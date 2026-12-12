@@ -1825,6 +1825,27 @@ class TestAkvaHendelse(unittest.TestCase):
         self.assertTrue(fs.gyldig_hendelse(h))
 
 
+class TestMasHendelse(unittest.TestCase):
+    """Måsøval hadde ingen hendelse, selv om hovedaksjonæren Heimstø 8.7.2026
+    avtalte å selge om lag 70 prosent til SalMar (677853, 677856), og SalMar
+    3.11.2026 skrev at godkjenningene fra myndighetene fortsatt gjensto (685406).
+    Etter gjennomføringen skal minoriteten få selge til samme pris."""
+
+    def test_oppkjop_med_salmar(self):
+        h = fs.HENDELSE["MAS"]
+        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "677853"))
+        for ledd in ("SalMar", "39,50", "godkjenning", "minoritetsaksjonærene"):
+            self.assertIn(ledd, h["tekst"])
+        self.assertTrue(fs.gyldig_hendelse(h))
+
+    def test_ingen_engelsk_side(self):
+        """Et selskap som er på vei ut, får ingen engelsk side."""
+        self.assertIn("oppkjop", fs.HENDELSE_UTEN_MAL)
+        self.assertFalse(fs.kan_faa_engelsk_side(
+            {"ticker": "MAS", "hendelse": fs.HENDELSE["MAS"],
+             "utbytte_yield": 1.0, "ar_med_utbytte": 3}))
+
+
 class TestAquaHendelse(unittest.TestCase):
     """AQUA-teksten sa «har søkt om å flytte» etter at overføringen var vedtatt.
     Meldingen 687473 (26.11.2026): Euronext Oslo Børs har besluttet opptak på
