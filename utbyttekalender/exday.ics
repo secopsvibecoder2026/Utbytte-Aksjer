@@ -2305,9 +2305,9 @@ UID:SWON-20260527@exday.no
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20260527
 DTEND;VALUE=DATE:20260528
-SUMMARY:Ex-dato SoftwareOne (SWON) 1\,7304 NOK
+SUMMARY:Ex-dato SoftwareOne (SWON) 1\,7288 NOK
 DESCRIPTION:Siste dag å kjøpe med rett på utbyttet: 26.05.2026.\nUtbytte
- : 1\,7304 NOK per aksje.\nhttps://exday.no/aksjer/SWON/
+ : 1\,7288 NOK per aksje.\nhttps://exday.no/aksjer/SWON/
 URL:https://exday.no/aksjer/SWON/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -4105,9 +4105,9 @@ UID:MPCC-20261210@exday.no
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
-SUMMARY:Ex-dato MPC Container Ships (MPCC) 0\,3978 NOK
+SUMMARY:Ex-dato MPC Container Ships (MPCC) 0\,3935 NOK
 DESCRIPTION:Siste dag å kjøpe med rett på utbyttet: 09.12.2026.\nUtbytte
- : 0\,3978 NOK per aksje.\nhttps://exday.no/aksjer/MPCC/
+ : 0\,3935 NOK per aksje.\nhttps://exday.no/aksjer/MPCC/
 URL:https://exday.no/aksjer/MPCC/
 BEGIN:VALARM
 ACTION:DISPLAY
