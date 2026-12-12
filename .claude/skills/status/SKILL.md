@@ -32,7 +32,20 @@ python scripts/valider_data.py                 # datavarsler (Sjekk 1–10)
 python scripts/sjekk_utdaterte.py --tort       # tickervarsler, skriver ingenting
 gh api "repos/secopsvibecoder2026/Utbytte-Aksjer/pulls?state=open" --jq '.[]|"#\(.number) \(.title)"'
 gh api "repos/secopsvibecoder2026/Utbytte-Aksjer/issues?state=open" --jq '.[]|select(.pull_request|not)|"#\(.number) \(.title)"'
+# Rapportrundenes funn i selskapstekstene (avsnittet «Selskapsteksten mot rapporten»)
+gh api "repos/secopsvibecoder2026/Utbytte-Aksjer/pulls?state=all&per_page=50" --jq '.[]|select((.body // "")|contains("## Selskapsteksten mot rapporten"))|"#\(.number) \(.state) \(.created_at[:10]) \(.title)"'
 ```
+
+**Selskapstekstene.** Rapportagenten leser selskapsteksten mot hver rapport
+og skriver avvikene i PR-beskrivelsen under `## Selskapsteksten mot rapporten`,
+med setningen ordrett. Les avsnittet i hver slik PR fra de siste 60 dagene
+(`gh api repos/secopsvibecoder2026/Utbytte-Aksjer/pulls/N --jq .body`). Et funn
+er åpent så lenge setningen det siterer, fortsatt står i `data/tickers.json`
+(`grep -F`). Åpne funn går under «Klar for agent» med `selskapstekst`, og med
+`oversetter` i samme runde når teksten har en engelsk oversettelse
+(`data/tekster_en.json`). Det er den eneste sjekken som merker at en
+selskapstekst har gått ut på dato: Medistim sto med «årlig utbytte» i tre uker
+etter at rapportrunden hadde funnet kvartalsutbyttet.
 
 Les også, med Artifact `action: "read"`:
 
