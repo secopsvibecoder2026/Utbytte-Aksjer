@@ -543,6 +543,13 @@ CSS = """
     @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
     .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
     .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
     .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
     .en-andre a:hover { border-color: #2f7352; color: #275f45; }
@@ -837,7 +844,8 @@ def oversikt_side_en(aksjer, today):
   figures come from the same data as the Norwegian pages and are updated every trading day. Each
   company page explains the withholding tax that applies if you live outside Norway.</p>
   <p class="les"><a href="{SEKTORER_URL}">See the stocks by sector</a> or the
-  <a href="{KALENDER_URL}">dividend calendar</a>. Top lists:
+  <a href="{KALENDER_URL}">dividend calendar</a> and <a href="{RAPPORTKALENDER_URL}">report
+  calendar</a>. Top lists:
   {", ".join(f'<a href="{url_toppliste_en(sl)}">{c["smule"].lower()}</a>' for sl, c in TOPPLISTER_EN.items())}.</p>
   {_tabell_en(rader, "Dividend stocks")}
   <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
@@ -1185,6 +1193,185 @@ def generer_topplister_en(aksjer, root_dir, today):
     return skrevet
 
 
+# ── Rapportkalenderen (trinn 4, 2026-12-12) ─────────────────────────────────
+#
+# /en/report-calendar/: de samme datoene som /rapportkalender/
+# (fs.rapport_kommende()), som ferdig HTML. Teksten bygges her fra kjøringens
+# tall. Oppsummeringene av rapportene er på norsk og lenkes fra siden (trinn 5).
+
+RAPPORTKALENDER_URL = fs.RAPPORTKALENDER_EN
+RAPPORTKALENDER_NB = "/rapportkalender/"
+
+
+def _maaneder_og(navn):
+    return navn[0] if len(navn) == 1 else ", ".join(navn[:-1]) + " and " + navn[-1]
+
+
+def rapport_faq_en():
+    """(spørsmål, svar), brukt både synlig og i FAQPage, ordrett likt."""
+    return [
+        ("What is a report calendar?",
+         "A report calendar shows when the companies on Oslo Børs publish their quarterly and "
+         "annual results. The dates come from the companies' own financial calendars, which "
+         "they announce to the exchange in advance."),
+        ("When do companies on Oslo Børs report?",
+         "The reporting season is short and busy. Fourth-quarter and annual results come in "
+         "February, the first quarter in April and May, the second quarter in July and August, "
+         "and the third quarter in October and November. Outside these periods there are very "
+         "few reports."),
+        ("Why does the report date matter for dividends?",
+         "Because the dividend is usually announced in the same release as the results. The "
+         "amount, the ex-dividend date and the payment date become known there. The report date "
+         "tells you when the next dividend is likely to be decided, while the ex-dividend date "
+         "only confirms something already approved."),
+        ("Are the dates confirmed?",
+         "The dates are taken from the companies' announced financial calendars and are the "
+         "same as those reported to Oslo Børs. Companies can still move a date, and sometimes "
+         "do. If the date matters to you, check it on the company's investor page."),
+        ("Does a weak quarterly report mean the dividend will be cut?",
+         "Not necessarily. Many Norwegian companies pay a dividend through weak years, and a "
+         "single quarter says little on its own. What matters is whether the company pays out "
+         "more than it earns over time, and what it says about its dividend policy."),
+        ("How often is the report calendar updated?",
+         "The page is rebuilt every time the data is updated, several times each trading day. "
+         "New report dates appear as soon as the company has announced them."),
+    ]
+
+
+def _rapport_tekst_en(kommende, per_maaned, aksjer):
+    ant = len(kommende)
+    selskaper = len({h["ticker"] for h in kommende})
+    tickere = {h["ticker"] for h in kommende}
+    plass = _markedsplass_en([a for a in aksjer if a.get("ticker") in tickere])
+    travleste = max(per_maaned, key=lambda k: len(per_maaned[k]))
+    topp_to = sorted(per_maaned.items(), key=lambda kv: len(kv[1]), reverse=True)[:2]
+    i_topp_to = sum(len(v) for _, v in topp_to)
+    navn = [MND_LANG_EN[m - 1] for _, m in sorted(k for k, _ in topp_to)]
+    from collections import Counter
+    sekt = Counter((h["_aksje"].get("sektor") or "") for h in per_maaned[travleste])
+    sekt.pop("", None)
+    sektor = ""
+    if sekt:
+        s_navn, s_ant = sekt.most_common(1)[0]
+        if s_ant >= 3 and s_navn in SEKTOR_EN:
+            sektor = f" The largest group that month is {SEKTOR_EN[s_navn].lower()}, with {s_ant} reports."
+    if len(per_maaned) > 1:
+        spredning = (f"{i_topp_to} of them ({round(i_topp_to / ant * 100)}%) fall in "
+                     f"{_maaneder_og(navn)}, and {MND_LANG_EN[travleste[1] - 1]} alone has "
+                     f"{len(per_maaned[travleste])}.")
+    else:
+        spredning = f"All of them fall in {MND_LANG_EN[travleste[1] - 1]}."
+    med_ex = sum(1 for a in aksjer if a.get("ex_dato"))
+    med_utbytte = sum(1 for a in aksjer if (a.get("utbytte_yield") or 0) > 0)
+    return [
+        ("The reporting season right now", [
+            f"We know {ant} report dates for {selskaper} companies on {plass}. {spredning}{sektor} "
+            f"The reporting season on Oslo Børs is short and busy: the exchange goes from almost no "
+            f"releases to over a hundred within a few weeks, and then quiet again."]),
+        ("Why the report date matters more than the ex-dividend date", [
+            "A company rarely announces its dividend on its own. The amount, the ex-dividend date "
+            "and the payment date usually come in the same release as the quarterly or annual "
+            "results. That makes the report date the one that tells you something about the "
+            "future, while the ex-dividend date only confirms what has already been decided.",
+            f"The coverage shows it: {med_utbytte} companies we follow pay a dividend, but only "
+            f"{med_ex} have a confirmed ex-dividend date right now. The rest are waiting for the "
+            f"report below. To know when the next dividend is likely to be announced, follow this "
+            f"page rather than the dividend calendar."]),
+        ("What to look for", [
+            "For a dividend investor, three things in a quarterly report decide whether the "
+            "dividend holds: cash flow from operations, debt, and what the company itself says "
+            "about its dividend policy. Falling earnings are not a warning in themselves, since "
+            "many Norwegian companies pay through weak years. But a company that pays out more "
+            "than it earns over time has to borrow or cut. The payout ratio is the quickest "
+            "measure of how close a company is to that line."]),
+    ]
+
+
+def rapportkalender_side_en(aksjer, today):
+    """Hele /en/report-calendar/ som HTML, eller None uten kommende datoer."""
+    today = datetime.date.fromisoformat(str(today)[:10])
+    kommende, per_maaned = fs.rapport_kommende(aksjer, today)
+    if not kommende:
+        return None
+    seksjoner = []
+    for (y, m), hs in sorted(per_maaned.items()):
+        rader = []
+        for h in hs:
+            a = h["_aksje"]
+            href, hl, merke = _aksjelenke_en(a["ticker"], a)
+            y_ = a.get("utbytte_yield") or 0
+            s = a.get("sektor") or ""
+            sektor = (f'<td class="tett-sektor"><a href="{url_sektor_en(s)}">{SEKTOR_EN[s]}</a></td>'
+                      if s in SEKTOR_EN and fs.engelsk_sektorside(s)
+                      else f'<td>{SEKTOR_EN.get(s, "—")}</td>')
+            ex = a.get("ex_dato") or ""
+            rader.append(
+                f'<tr><td><a href="{href}"{hl}><span class="tett-ticker">{a["ticker"]}</span>'
+                f'<span class="tett-navn">{html.escape(kort_navn(a))}{merke}</span></a></td>'
+                f'<td>{_kort_dato_en(datetime.date.fromisoformat(h["dato"]))}</td>'
+                f'<td class="tall tett-yield">{pst(y_) if y_ > 0 else "—"}</td>'
+                f'<td>{dato(ex) if ex >= today.isoformat() else "—"}</td>{sektor}</tr>')
+        mnd = f"{MND_LANG_EN[m - 1]} {y}"
+        seksjoner.append(
+            f'<section id="month-{y}-{m:02d}"><h2>{mnd} <span class="note">'
+            f'{len(hs)} {"report" if len(hs) == 1 else "reports"}</span></h2>'
+            f'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" '
+            f'aria-label="Reports in {mnd}"><thead><tr><th scope="col">Stock</th>'
+            f'<th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th>'
+            f'<th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th>'
+            f'</tr></thead><tbody>{"".join(rader)}</tbody></table></div></section>')
+    tekst = "".join(
+        f'<h2>{html.escape(o)}</h2>' + "".join(f"<p>{html.escape(t)}</p>" for t in avsnitt)
+        for o, avsnitt in _rapport_tekst_en(kommende, per_maaned, aksjer))
+    faq = rapport_faq_en()
+    faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(sv)}</p></details>"
+                       for q, sv in faq)
+    faq_ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": sv}}
+        for q, sv in faq]}
+    selskaper = len({h["ticker"] for h in kommende})
+    ruter = fs.tallruter_html([("Upcoming reports", str(len(kommende))),
+                               ("Companies", str(selskaper)),
+                               ("Months", str(len(per_maaned)))], "The report calendar in figures")
+    hopp = "".join(f'<a href="#month-{y}-{m:02d}">{MND_EN[m - 1]} {y}</a>' for y, m in sorted(per_maaned))
+    smule, ld = _smule([("Report calendar", RAPPORTKALENDER_URL)])
+    innhold = f"""  {smule}
+  <h1 class="side-h1">Oslo Børs report calendar {today.year}</h1>
+  <p class="ingress les">When do the companies publish their results? Every known report date for
+  the Norwegian dividend stocks we follow, month by month, with the dividend yield and ex-dividend
+  date alongside. Updated every trading day.</p>
+  {ruter}
+  <nav class="en-hopp" aria-label="Jump to month">{hopp}</nav>
+  <div class="les liste-tekst">{tekst}</div>
+  {"".join(seksjoner)}
+  <p class="note les">The yield is the annual dividend measured against today's share price. A dash
+  under Ex-dividend means no upcoming ex-dividend date is announced. Summaries of the latest quarterly
+  reports, in Norwegian, are on the <a href="{RAPPORTKALENDER_NB}" hreflang="nb">Norwegian report
+  calendar</a>. Announced dividends are in the <a href="{KALENDER_URL}">dividend calendar</a>.</p>
+  <div class="les en-faq"><h2>Frequently asked questions</h2>{faq_html}</div>"""
+    tittel = f"Oslo Børs report calendar {today.year}: quarterly results | exday.no"
+    if len(tittel) > fs.TITTEL_MAKS:
+        tittel = f"Oslo Børs report calendar {today.year} | exday.no"
+    beskr = ("When the companies on Oslo Børs publish their quarterly results, month by month, "
+             "with dividend yield and ex-dividend dates for each stock.")
+    return _dokument(tittel, beskr, RAPPORTKALENDER_URL, RAPPORTKALENDER_NB, ld, innhold,
+                     ekstra_ld=[faq_ld])
+
+
+def generer_rapportkalender_en(aksjer, root_dir, today):
+    import shutil
+    mappe = os.path.join(root_dir, "en", "report-calendar")
+    side = rapportkalender_side_en(aksjer, today)
+    if side is None:
+        if os.path.isdir(mappe):
+            shutil.rmtree(mappe)
+        return False
+    os.makedirs(mappe, exist_ok=True)
+    with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+        f.write(side)
+    return True
+
+
 # ── Faste sider (trinn 2, 2026-12-12) ──────────────────────────────────────
 #
 # Om, metode, personvern, vilkår og FAQ på engelsk. Teksten er håndskrevet og
@@ -1433,7 +1620,9 @@ def kalender_side_en(aksjer, today, hentet=None):
   ex-dividend date is more than {fs.KAL_BETALT_ETTER_DAGER} days old. Investors outside Norway pay
   withholding tax on the dividend; each company page explains it.</p>
   <p class="les"><a href="{KALENDER_URL}exday.ics">Subscribe in your calendar app (exday.ics)</a>. The
-  feed reminds you the day before the last day to buy.</p>"""
+  feed reminds you the day before the last day to buy.</p>
+  <p class="les">Most dividends are announced with the quarterly results. See when each company
+  reports in the <a href="{RAPPORTKALENDER_URL}">report calendar</a>.</p>"""
     return _dokument(kalender_tittel_en(today), kalender_meta_en(today), KALENDER_URL,
                      KALENDER_NB, ld, innhold)
 
@@ -1500,6 +1689,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
     faste = generer_faste_sider_en(aksjer, root_dir)
     generer_kalender_en(aksjer, root_dir, today, fs.DATA_SIST_OPPDATERT)
     lister = generer_topplister_en(aksjer, root_dir, today)
+    generer_rapportkalender_en(aksjer, root_dir, today)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)

@@ -11487,6 +11487,25 @@ def _rapport_faq():
     ]
 
 
+def rapport_kommende(aksjer, i_dag):
+    """(kommende, per_maaned) for rapportkalenderen, felles for den norske og
+    den engelske (engelsk.py). Én gjeldende rapport_dato per selskap, i dag
+    eller senere, sortert på dato og navn; per_maaned er {(år, mnd): [...]}."""
+    i_dag_iso = i_dag.isoformat()
+    kommende = sorted(
+        ({"ticker": a["ticker"], "dato": a["rapport_dato"], "_aksje": a}
+         for a in aksjer if a.get("rapport_dato") and a["rapport_dato"] >= i_dag_iso),
+        key=lambda h: (h["dato"], h["_aksje"]["navn"]))
+    per_maaned = {}
+    for h in kommende:
+        d = datetime.date.fromisoformat(h["dato"])
+        per_maaned.setdefault((d.year, d.month), []).append(h)
+    return kommende, per_maaned
+
+
+RAPPORTKALENDER_EN = "/en/report-calendar/"
+
+
 def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     """Genererer /rapportkalender/ — statisk, ikke JS-bygget.
 
@@ -11514,22 +11533,11 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     # datoene, så de tjue nyeste radene besto av ti tickere fra nettopp den
     # forurensede gruppen — Entra tre ganger. Den kan komme tilbake når
     # oppdater_hendelser.py slutter å samle opp utdaterte datoer.
-    kommende = [
-        {"ticker": a["ticker"], "dato": a["rapport_dato"], "_aksje": a}
-        for a in aksjer
-        if a.get("rapport_dato") and a["rapport_dato"] >= i_dag_iso
-    ]
+    kommende, per_maaned = rapport_kommende(aksjer, i_dag)
 
     if not kommende:
         print("  Rapportkalender: ingen kommende datoer, hopper over")
         return
-
-    kommende.sort(key=lambda h: (h["dato"], h["_aksje"]["navn"]))
-
-    per_maaned = {}
-    for h in kommende:
-        d = datetime.date.fromisoformat(h["dato"])
-        per_maaned.setdefault((d.year, d.month), []).append(h)
 
     analyse = _rapportkalender_analyse(kommende, per_maaned, aksjer, i_dag)
     import kvartalsrapport as kr
@@ -11687,7 +11695,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
   <script src="/assets/consent.js" defer></script>
   <title>{tittel} | exday.no</title>
   <meta name="description" content="{html.escape(desc, quote=True)}"/>
-  <link rel="canonical" href="https://exday.no/rapportkalender/"/>
+  <link rel="canonical" href="https://exday.no/rapportkalender/"/>{engelsk_hreflang("/rapportkalender/", RAPPORTKALENDER_EN)}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>
@@ -11732,6 +11740,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     aksjer, måned for måned, med direkteavkastning og ex-dato ved siden av.
     Oppdateres daglig på børsdager.
   </p>
+  <p style="margin:-0.5rem 0 1rem;font-size:0.85rem;"><a href="{RAPPORTKALENDER_EN}" hreflang="en" lang="en">In English</a></p>
   {tallruter_html([
       ("Kommende rapporter", str(len(kommende))),
       ("Selskaper", str(selskaper)),
