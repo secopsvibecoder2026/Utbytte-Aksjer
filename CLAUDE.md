@@ -7583,3 +7583,22 @@ Tests: `TestTopplisterEn` (4) in `test_engelsk.py`.
 - Measured at 320, 390 and 1280 px in both themes: no overflow.
 
 Tests: `TestRapportkalenderEn` (3) in `test_engelsk.py`.
+
+### Step 7 in three parts, and 7a: the front page under `/en/`
+
+Step 7 is split (owner, 2026-12-12): **7a** the front page (and later
+`/utforsk/`, `/uke/`, `/bevegelser/`), **7b** the tools and calculators (the
+mortgage and FIRE calculators assume Norwegian tax; decide first whether to
+rewrite or leave them out), **7c** the app, only if Search Console in January
+shows English traffic.
+
+- **`/en/`** (`forside_side_en()`, `generer_forside_en()`): the three numbers
+  from `fs.forside_tall()`, links to every English page, and the two lists
+  from `fs.forside_grupper()`, so the selection is the Norwegian one. The text
+  is written in English in `engelsk.py` and holds no stored number. No search
+  and no «This week» yet.
+- The English logo links to `/en/`. `index.html` carries hreflang (outside the
+  generated blocks) and «In English» under the intro.
+- Measured at 320, 390 and 1280 px in both themes: no overflow.
+
+Tests: `TestForsideEn` (2) in `test_engelsk.py`.
