@@ -7408,4 +7408,23 @@ and re-saved in English in the same commit.
 
 The gate rejects any figure followed by «kr», so no amounts per share were
 added. Six texts with unclear wording (MGN, SPOG, NRC, SB68, MELG, FFSB) follow
-in a separate change.
+below.
+
+**Six more, the same day.** Wording that could be misread, and NRC's text,
+which the agent found out of date while fixing it:
+
+- **MGN:** the three 2025 payments are named by ex-month (March, April, July;
+  640297, 644647, 651599).
+- **SPOG:** says Egers Sparebank became Eiker Sparebank (annual report 669508),
+  and that the gifts come from the primary capital's share of the profit.
+- **NRC:** the cap is half of last year's group result (a bond term, Q3 report
+  685675). NRC is suing Bane NOR over its final claim (688144). The November
+  capital markets update states an intention to distribute all available cash,
+  an ambition of a dividend from financial year 2027, and refinancing of the
+  bond with bank debt by the end of Q1 2027 (685675).
+- **SB68:** three foundations, one each for Harstad, Ofoten and Lofoten
+  (686439); the number of banks in the alliance is gone, since it drifts.
+- **MELG:** two offices in Melhus municipality, two in Trondheim (Heimdal and
+  Bassengbakken).
+- **FFSB:** outside Eika and SpareBank 1, a member of De Samarbeidende
+  Sparebanker, which joined LOKALBANK in 2024 (642689).
