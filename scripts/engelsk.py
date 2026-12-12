@@ -680,7 +680,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
 <body>
   <nav class="site-nav" aria-label="Main menu">
     <div class="site-nav-inner">
-      <a href="/" class="site-logo" aria-label="exday.no home">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
         <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
         <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
       </a>
@@ -1372,6 +1372,60 @@ def generer_rapportkalender_en(aksjer, root_dir, today):
     return True
 
 
+# ── Forsiden (trinn 7a, 2026-12-12) ─────────────────────────────────────────
+#
+# /en/: tallene og de to listene fra den norske forsiden (fs.forside_tall(),
+# fs.forside_grupper()), og lenker til de engelske sidene. Teksten skrives her
+# på engelsk; den har ingen tall som lagres.
+
+FORSIDE_URL = "/en/"
+FORSIDE_TITTEL = "Norwegian dividend stocks: yield and ex-dates | exday.no"
+FORSIDE_BESKR = ("Free overview of dividend stocks on Oslo Børs: yield, dividend per share, "
+                 "ex-dividend dates and payment history, with tax notes for investors abroad.")
+
+
+def forside_side_en(aksjer, today):
+    today = datetime.date.fromisoformat(str(today)[:10])
+    tall = fs.forside_tall(aksjer, today)
+    ruter = fs.tallruter_html([
+        ("Stocks", str(tall["aksjer"])),
+        ("Median yield", pst(tall["median_yield"], 1) if tall["median_yield"] else "—"),
+        ("Ex-dates next 30 days", str(tall["ex_dager"])),
+    ], "The site in figures")
+    grupper = fs.forside_grupper(aksjer)
+    lister = ""
+    for nokkel, overskrift in (("storst", "Largest companies"),
+                               ("hoyest", "Highest yield among the rest")):
+        rader = [_rad_en(a, today, sektor_kol=False) for a in grupper.get(nokkel) or []]
+        if rader:
+            lister += f"<h2>{overskrift}</h2>\n  {_tabell_en(rader, overskrift, sektor_kol=False)}\n  "
+    lenker = "".join(
+        f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in (
+            ("All stocks", "/en/stocks/"), ("Sectors", SEKTORER_URL),
+            ("Dividend calendar", KALENDER_URL), ("Report calendar", RAPPORTKALENDER_URL))
+        + tuple((c["smule"], url_toppliste_en(s)) for s, c in TOPPLISTER_EN.items()))
+    smule, ld = _smule([("English", FORSIDE_URL)])
+    innhold = f"""  {smule}
+  <h1 class="side-h1">Norwegian dividend stocks: yield, ex-dates and history</h1>
+  <p class="ingress les">A free overview of dividend-paying companies on {_markedsplass_en(aksjer)}:
+  the annual dividend per share, the yield at today's price, when the shares go ex-dividend and
+  what each company has actually paid. The figures are updated every trading day, and each company
+  page explains the withholding tax for investors outside Norway.</p>
+  {ruter}
+  <ul class="en-andre">{lenker}</ul>
+  {lister}<p class="note les">Dividend a year is per share in Norwegian kroner, and the yield is
+  measured against today's share price. Companies on their way off the exchange are left out of
+  these lists. The <a href="/" hreflang="nb">Norwegian site</a> also has a portfolio app and
+  calculators.</p>"""
+    return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold)
+
+
+def generer_forside_en(aksjer, root_dir, today):
+    os.makedirs(os.path.join(root_dir, "en"), exist_ok=True)
+    with open(os.path.join(root_dir, "en", "index.html"), "w", encoding="utf-8") as f:
+        f.write(forside_side_en(aksjer, today))
+
+
 # ── Faste sider (trinn 2, 2026-12-12) ──────────────────────────────────────
 #
 # Om, metode, personvern, vilkår og FAQ på engelsk. Teksten er håndskrevet og
@@ -1690,6 +1744,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
     generer_kalender_en(aksjer, root_dir, today, fs.DATA_SIST_OPPDATERT)
     lister = generer_topplister_en(aksjer, root_dir, today)
     generer_rapportkalender_en(aksjer, root_dir, today)
+    generer_forside_en(aksjer, root_dir, today)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)

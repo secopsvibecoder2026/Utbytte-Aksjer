@@ -313,6 +313,28 @@ class TestRapportkalenderEn(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(rot, "en", "report-calendar", "index.html")))
 
 
+class TestForsideEn(unittest.TestCase):
+    """/en/ (trinn 7a, 2026-12-12)."""
+
+    def test_samme_utvalg_og_lenker(self):
+        data = _data()
+        side = en.forside_side_en(data, DAG)
+        g = fs.forside_grupper(data)
+        self.assertEqual(re.findall(r'tett-ticker">([^<]+)<', side),
+                         [a["ticker"] for a in g["storst"] + g["hoyest"]])
+        for u in ("/en/stocks/", "/en/dividend-calendar/", "/en/report-calendar/",
+                  "/en/stocks/highest-yield/"):
+            self.assertIn(f'href="{u}"', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/"', side)
+        self.assertLessEqual(len(html.unescape(re.search(r"<title>(.*?)</title>", side).group(1))),
+                             fs.TITTEL_MAKS)
+
+    def test_norsk_forside_peker_til_engelsk(self):
+        nb = open(os.path.join(ROT, "index.html"), encoding="utf-8").read()
+        self.assertIn('hreflang="en" href="https://exday.no/en/"', nb)
+        self.assertIn('<a href="/en/" hreflang="en" lang="en"', nb)
+
+
 class TestFasteSiderEn(unittest.TestCase):
     """/en/about/, /en/method/, /en/privacy/, /en/terms/ og /en/faq/ (trinn 2)."""
 
