@@ -7243,3 +7243,26 @@ the company texts: 109 were left on 12 December.
 
 Tests: `TestLansering` in `test_engelsk.py` (5, rewritten; they error on the
 old code).
+
+## Five company texts the translator flagged (2026-12-12)
+
+Translating round 1 found five places where the Norwegian company text was out
+of date or could be misread. Each was fixed in Norwegian through
+`valider_innledning.py --skriv` and in English through `oversett.py --skriv` in
+the same commit, so no English page lost «About the company» for more than one
+data run.
+
+- **CAPT:** the Q3 dividend is paid-in capital too (687730), so the text now
+  says the dividends for the second and third quarters of 2026 were.
+- **BAKKA:** «et nytt anlegg i Skálavík og Applecross i Skottland» read as if
+  Skálavík were in Scotland. It is in the Faroe Islands, and the text says so.
+- **BONHR:** «delt i fire» was followed by five names. Bonheur reports four
+  segments, Renewable Energy, Wind Service, Cruise and Other Investments
+  (Q3 report 685187), and Fred. Olsen Seawind sits in Renewable Energy. The
+  text now groups Renewables and Seawind as renewable energy.
+- **ELK:** the list of years skipped 2024. The dividend for 2024 (ex 2 May
+  2025) was small, and the text now says so without an amount.
+- **AKSO:** «verkstedet Aker etablerte» could be read as «the workshop that
+  Aker founded». It now names Akers mekaniske Verksted.
+
+Not changed: «femdeler» against «femtedeler» across texts; both are correct.
