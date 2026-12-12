@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>Norwegian dividend stocks by sector | exday.no</title>
+  <meta name="description" content="Dividend stocks on Oslo Børs by sector, from energy and shipping to banks and seafood, with how dividends work in each sector."/>
+  <link rel="canonical" href="https://exday.no/en/stocks/sectors/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/aksjer/sektor/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/stocks/sectors/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/aksjer/sektor/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Norwegian dividend stocks by sector | exday.no"/>
+  <meta property="og:description" content="Dividend stocks on Oslo Børs by sector, from energy and shipping to banks and seafood, with how dividends work in each sector."/>
+  <meta property="og:url" content="https://exday.no/en/stocks/sectors/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/stocks/sectors/", "url": "https://exday.no/en/stocks/sectors/", "name": "Norwegian dividend stocks by sector | exday.no", "description": "Dividend stocks on Oslo Børs by sector, from energy and shipping to banks and seafood, with how dividends work in each sector.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Stocks", "item": "https://exday.no/en/stocks/"}, {"@type": "ListItem", "position": 3, "name": "Sectors", "item": "https://exday.no/en/stocks/sectors/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
+    .dark .en-nav-lenke { color: #d1d5db; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Menyen har to lenker mer enn den norske uten hamburger; på de minste
+       skjermene står logoen uten ordmerket, så menyen får plass (320 px). */
+    @media (max-width: 24rem) { .site-nav .site-logo > span { display: none; } .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <div class="site-nav-actions">
+        <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke">Sectors</a>
+        <a href="/aksjer/sektor/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Sectors</span></nav>
+  <h1 class="side-h1">Norwegian dividend stocks by sector</h1>
+  <p class="ingress les">Dividends behave differently from one sector to the next. Banks pay out a share
+  of a fairly steady profit, while shipping and oil service companies follow freight and day rates
+  that can halve or double within a year. Each sector page lists the companies with their yield and
+  explains what drives the dividend in that sector on Oslo Børs.</p>
+  <div class="en-sektorer"><a href="/en/stocks/sectors/financials/" class="en-sektorkort"><span class="en-sk-navn">Financials</span><span class="en-sk-tall">37 companies · average yield 6.2%</span><span class="en-sk-topp">Highest yield: PARB, SPOG, ABG</span></a><a href="/en/stocks/sectors/industrials/" class="en-sektorkort"><span class="en-sk-navn">Industrials</span><span class="en-sk-tall">25 companies · average yield 3.5%</span><span class="en-sk-topp">Highest yield: MORLD, AKER, SNTIA</span></a><a href="/en/stocks/sectors/energy-services/" class="en-sektorkort"><span class="en-sk-navn">Energy services</span><span class="en-sk-tall">21 companies · average yield 9.1%</span><span class="en-sk-topp">Highest yield: PLSV, AQUA, SOMA</span></a><a href="/en/stocks/sectors/shipping/" class="en-sektorkort"><span class="en-sk-navn">Shipping</span><span class="en-sk-tall">19 companies · average yield 10.1%</span><span class="en-sk-topp">Highest yield: OET, HUNT, FRO</span></a><a href="/en/stocks/sectors/information-technology/" class="en-sektorkort"><span class="en-sk-navn">Information technology</span><span class="en-sk-tall">10 companies · average yield 4.8%</span><span class="en-sk-topp">Highest yield: WSTEP, BOUV, PEXIP</span></a><a href="/en/stocks/sectors/seafood/" class="en-sektorkort"><span class="en-sk-navn">Seafood</span><span class="en-sk-tall">10 companies · average yield 3.9%</span><span class="en-sk-topp">Highest yield: AUSS, LSG, MOWI</span></a><a href="/en/stocks/sectors/energy/" class="en-sektorkort"><span class="en-sk-navn">Energy</span><span class="en-sk-tall">9 companies · average yield 7.2%</span><span class="en-sk-topp">Highest yield: VAR, AKRBP, DNO</span></a><a href="/en/stocks/sectors/materials/" class="en-sektorkort"><span class="en-sk-navn">Materials</span><span class="en-sk-tall">6 companies · average yield 4.5%</span><span class="en-sk-topp">Highest yield: YAR, NHY, BRG</span></a><a href="/en/stocks/sectors/consumer-goods/" class="en-sektorkort"><span class="en-sk-navn">Consumer goods</span><span class="en-sk-tall">5 companies · average yield 4.0%</span><span class="en-sk-topp">Highest yield: ORK, EPR, DELIA</span></a><a href="/en/stocks/sectors/communication-services/" class="en-sektorkort"><span class="en-sk-navn">Communication services</span><span class="en-sk-tall">4 companies · average yield 2.8%</span><span class="en-sk-topp">Highest yield: POL, GYL, VEND</span></a><a href="/en/stocks/sectors/health-care/" class="en-sektorkort"><span class="en-sk-navn">Health care</span><span class="en-sk-tall">3 companies · average yield 4.2%</span><span class="en-sk-topp">Highest yield: VISTIN, MEDI, GENT</span></a><a href="/en/stocks/sectors/real-estate/" class="en-sektorkort"><span class="en-sk-navn">Real estate</span><span class="en-sk-tall">3 companies · average yield 2.8%</span><span class="en-sk-topp">Highest yield: PUBLI, SBO, ENTR</span></a><a href="/en/stocks/sectors/renewable-energy/" class="en-sektorkort"><span class="en-sk-navn">Renewable energy</span><span class="en-sk-tall">3 companies · average yield 2.0%</span><span class="en-sk-topp">Highest yield: BONHR, AFK</span></a><a href="/en/stocks/sectors/telecommunications/" class="en-sektorkort"><span class="en-sk-navn">Telecommunications</span><span class="en-sk-tall">1 company · average yield 7.2%</span><span class="en-sk-topp">Highest yield: TEL</span></a></div>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/om/" lang="nb" style="color:#6b7280;text-decoration:underline;">About exday.no (Norwegian)</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/metode/" lang="nb" style="color:#6b7280;text-decoration:underline;">Method and data sources (Norwegian)</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/personvern/" lang="nb" style="color:#6b7280;text-decoration:underline;">Privacy (Norwegian)</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/vilkaar/" lang="nb" style="color:#6b7280;text-decoration:underline;">Terms of use (Norwegian)</a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

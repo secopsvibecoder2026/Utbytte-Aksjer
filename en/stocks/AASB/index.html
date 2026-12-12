@@ -40,7 +40,7 @@
   <meta property="og:locale" content="en_GB"/>
   <meta property="og:locale:alternate" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/stocks/AASB/", "url": "https://exday.no/en/stocks/AASB/", "name": "Aasen Sparebank dividend 2026: NOK 10.00 per share | AASB", "description": "Aasen Sparebank (AASB) dividend per share, yield, ex-dividend months and payment history.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Stocks", "item": "https://exday.no/en/stocks/"}, {"@type": "ListItem", "position": 3, "name": "AASB", "item": "https://exday.no/en/stocks/AASB/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/stocks/AASB/", "url": "https://exday.no/en/stocks/AASB/", "name": "Aasen Sparebank dividend 2026: NOK 10.00 per share | AASB", "description": "Aasen Sparebank (AASB) dividend per share, yield, ex-dividend months and payment history.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Stocks", "item": "https://exday.no/en/stocks/"}, {"@type": "ListItem", "position": 3, "name": "Sectors", "item": "https://exday.no/en/stocks/sectors/"}, {"@type": "ListItem", "position": 4, "name": "Financials", "item": "https://exday.no/en/stocks/sectors/financials/"}, {"@type": "ListItem", "position": 5, "name": "AASB", "item": "https://exday.no/en/stocks/AASB/"}]}]}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -308,6 +308,15 @@
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Menyen har to lenker mer enn den norske uten hamburger; på de minste
+       skjermene står logoen uten ordmerket, så menyen får plass (320 px). */
+    @media (max-width: 24rem) { .site-nav .site-logo > span { display: none; } .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
   </style>
 </head>
 <body>
@@ -319,13 +328,14 @@
       </a>
       <div class="site-nav-actions">
         <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke">Sectors</a>
         <a href="/aksjer/AASB/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
       </div>
     </div>
   </nav>
 <div class="wrap">
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">AASB</span></nav>
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/">Sectors</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/financials/">Financials</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">AASB</span></nav>
   <h1 class="side-h1">Aasen Sparebank dividend 2026: NOK 10.00 per share</h1>
   <p class="sub">Aasen Sparebank (AASB) · Financials · Annual dividend · Euronext Growth Oslo</p>
   
