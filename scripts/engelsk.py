@@ -12,6 +12,9 @@ er oversatt, og /en/stocks/ lister dem. fetch_stocks og regenerer_sider kaller
 generer_engelske_sider() før sitemapen. FAQ og rapportoppsummeringene er ikke
 oversatt; siden lenker til den norske siden for dem.
 
+Sektorsidene (/en/stocks/sectors/, 2026-12-12) er trinn 1 i utvidelsen til
+hele nettstedet; se «The whole site in English, step by step» i CLAUDE.md.
+
     python scripts/engelsk.py --ut KATALOG
 """
 
@@ -82,6 +85,20 @@ HENDELSE_EN = {
     "utbytte_pause": "Distributions paused",
     "utdeling_i_aksjer": "Dividend paid in shares of another company",
 }
+
+# Merket i sektortabellen (fs.rangering_merke() på norsk).
+HENDELSE_KORT_EN = {
+    "oppkjop": "takeover",
+    "fusjon": "merger",
+    "mulig_fusjon": "possible merger",
+    "avvikling": "wind-down",
+    "bytte_av_marked": "moving to Growth",
+    "bytte_av_hjemland": "changing domicile",
+    "fusjon_overtar": "taking over in merger",
+    "utbytte_pause": "distributions paused",
+    "utdeling_i_aksjer": "dividend in shares",
+}
+RANGERING_KORT_EN = {"salgsproveny": "paid from asset sales"}
 
 MND_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -512,6 +529,15 @@ CSS = """
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Menyen har to lenker mer enn den norske uten hamburger; på de minste
+       skjermene står logoen uten ordmerket, så menyen får plass (320 px). */
+    @media (max-width: 24rem) { .site-nav .site-logo > span { display: none; } .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
 """
 
 TEMA_SKRIPT = """<script>
@@ -635,6 +661,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False)
       </a>
       <div class="site-nav-actions">
         <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="{SEKTORER_URL}" class="en-nav-lenke">Sectors</a>
         <a href="{sti_nb}" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">{SOL}{MAANE}</button>
       </div>
@@ -663,7 +690,7 @@ def aksje_side_en(a, today):
         if a.get("frekvens") in FREKVENS_EN else "",
         html.escape(a.get("bors") or "Oslo Børs"),
     ] if x)
-    smule, ld = _smule([("Stocks", "/en/stocks/"), (ticker, url_en(ticker))])
+    smule, ld = _smule(sti_sektor_en(a.get("sektor")) + [(ticker, url_en(ticker))])
     hentet = hentet_dato(a.get("hentet"))
     hentet_linje = f'<p class="note">Figures fetched {hentet}.</p>' if hentet else ""
     om = om_selskapet(a)
@@ -727,19 +754,52 @@ def _markedsplass_en(aksjer):
     return "Oslo Børs and Euronext Growth" if growth else "Oslo Børs"
 
 
+def _merke_en(a):
+    """Hvorfor aksjen ikke rangeres, på engelsk, som fs.rangering_merke()."""
+    if fs.hendelse_uten_mal(a):
+        return HENDELSE_KORT_EN.get(a["hendelse"]["type"], "")
+    return RANGERING_KORT_EN.get(a.get("utenfor_rangering") or "", "")
+
+
+def _rad_en(a, today, sektor_kol=True):
+    """Én rad i de engelske aksjetabellene. En aksje uten engelsk side lenker
+    til den norske siden, og navnet sier det."""
+    upa = a.get("utbytte_per_aksje") or 0
+    if fs.har_engelsk_side(a):
+        lenke = f'<a href="{url_en(a["ticker"])}">'
+        navn = html.escape(kort_navn(a))
+    else:
+        lenke = f'<a href="{url_nb(a["ticker"])}" hreflang="nb">'
+        navn = html.escape(kort_navn(a)) + " (Norwegian page)"
+    merke = _merke_en(a)
+    merke_html = f' <span class="tett-merk tett-varsel">{html.escape(merke)}</span>' if merke else ""
+    sektor = ""
+    if sektor_kol:
+        s = a.get("sektor")
+        navn_s = SEKTOR_EN.get(s, "")
+        sektor = (f'<td class="en-sektor tett-sektor"><a href="{url_sektor_en(s)}">{navn_s}</a></td>'
+                  if navn_s and fs.engelsk_sektorside(s) else f'<td class="en-sektor tett-sektor">{navn_s}</td>')
+    return (f'<tr><td>{lenke}<span class="tett-ticker">{a["ticker"]}</span>'
+            f'<span class="tett-navn">{navn}</span></a></td>'
+            f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}{merke_html}</td>'
+            f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
+            f'<td class="en-ex">{_ex_celle(a, today)}</td>{sektor}</tr>')
+
+
+def _tabell_en(rader, etikett, sektor_kol=True):
+    sektor_th = '<th scope="col" class="en-sektor k-sektor">Sector</th>' if sektor_kol else ""
+    return f"""<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
+  aria-label="{html.escape(etikett)}"><thead><tr><th scope="col">Stock</th>
+  <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
+  <th scope="col" class="en-ex k-ex">Ex-dividend</th>{sektor_th}</tr></thead><tbody>
+  {"".join(rader)}
+  </tbody></table></div>"""
+
+
 def oversikt_side_en(aksjer, today):
     """/en/stocks/: tabell over aksjene med engelsk side, største først."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    rader = []
-    for a in sorted(aksjer, key=lambda x: -(x.get("markedsverdi_mrd") or 0)):
-        upa = a.get("utbytte_per_aksje") or 0
-        rader.append(
-            f'<tr><td><a href="{url_en(a["ticker"])}"><span class="tett-ticker">{a["ticker"]}</span>'
-            f'<span class="tett-navn">{html.escape(kort_navn(a))}</span></a></td>'
-            f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}</td>'
-            f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
-            f'<td class="en-ex">{_ex_celle(a, today)}</td>'
-            f'<td class="en-sektor">{SEKTOR_EN.get(a.get("sektor"), "")}</td></tr>')
+    rader = [_rad_en(a, today) for a in sorted(aksjer, key=lambda x: -(x.get("markedsverdi_mrd") or 0))]
     smule, ld = _smule([("Stocks", "/en/stocks/")])
     innhold = f"""  {smule}
   <h1 class="side-h1">Norwegian dividend stocks on Oslo Børs</h1>
@@ -747,21 +807,151 @@ def oversikt_side_en(aksjer, today):
   dividend per share, the yield at today's price and when the shares usually go ex-dividend. The
   figures come from the same data as the Norwegian pages and are updated every trading day. Each
   company page explains the withholding tax that applies if you live outside Norway.</p>
-  <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
-  aria-label="Dividend stocks"><thead><tr><th scope="col">Stock</th>
-  <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
-  <th scope="col" class="en-ex k-ex">Ex-dividend</th><th scope="col" class="en-sektor k-sektor">Sector</th></tr></thead><tbody>
-  {"".join(rader)}
-  </tbody></table></div>
+  <p class="les"><a href="{SEKTORER_URL}">See the stocks by sector</a></p>
+  {_tabell_en(rader, "Dividend stocks")}
   <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
   today's share price. The <a href="/aksjer/" hreflang="nb">Norwegian site</a> covers every dividend
   stock on Oslo Børs and Euronext Growth.</p>"""
     return _dokument(OVERSIKT_TITTEL, OVERSIKT_BESKR, "/en/stocks/", "/aksjer/", ld, innhold)
 
 
+# ── Sektorsidene (2026-12-12) ───────────────────────────────────────────────
+#
+# /en/stocks/sectors/{slug}/ for hver sektor med en oversatt sektortekst
+# (fs.engelsk_sektorside()), og /en/stocks/sectors/ over dem. Tabellen tar med
+# alle aksjene i sektoren, som den norske; en aksje uten engelsk side lenker
+# til den norske siden. Den genererte norske analyseteksten er ikke oversatt.
+
+SEKTORER_URL = "/en/stocks/sectors/"
+SEKTORER_TITTEL = "Norwegian dividend stocks by sector | exday.no"
+SEKTORER_BESKR = ("Dividend stocks on Oslo Børs by sector, from energy and shipping to banks "
+                  "and seafood, with how dividends work in each sector.")
+
+
+def sektor_slug_en(sektor):
+    return SEKTOR_EN[sektor].lower().replace(" ", "-")
+
+
+def url_sektor_en(sektor):
+    return f"{SEKTORER_URL}{sektor_slug_en(sektor)}/"
+
+
+def url_sektor_nb(sektor):
+    return f"/aksjer/sektor/{fs._sektor_slug(sektor)}/"
+
+
+def sti_sektor_en(sektor):
+    """Brødsmulen ned til sektoren, eller bare «Stocks» når sektoren ikke har engelsk side."""
+    if sektor in SEKTOR_EN and fs.engelsk_sektorside(sektor):
+        return [("Stocks", "/en/stocks/"), ("Sectors", SEKTORER_URL),
+                (SEKTOR_EN[sektor], url_sektor_en(sektor))]
+    return [("Stocks", "/en/stocks/")]
+
+
+def _sektor_smaa(sektor):
+    """Sektornavnet midt i en setning: «energy services», men «Oslo» o.l. beholdes."""
+    return SEKTOR_EN[sektor].lower()
+
+
+def sektortekst_en(sektor):
+    """Den oversatte sektorteksten, bare når den hører til dagens norske tekst."""
+    import oversett
+    import sektortekster
+    norsk = (sektortekster.SEKTOR_REDAKSJONELL.get(sektor) or "").strip()
+    return oversett.gjeldende("sektor", sektor, norsk)
+
+
+def sektor_side_en(sektor, i_sektor, today):
+    """Hele den engelske sektorsiden som HTML."""
+    today = datetime.date.fromisoformat(str(today)[:10])
+    navn = SEKTOR_EN[sektor]
+    aksjer = sorted(i_sektor, key=lambda x: -(x.get("utbytte_yield") or 0))
+    snitt = fs.sektor_snitt_yield(aksjer)
+    hoyest = max([a.get("utbytte_yield") or 0 for a in aksjer if fs.i_rangering(a)] or [0])
+    antall = f"{len(aksjer)} {'company' if len(aksjer) == 1 else 'companies'}"
+    ruter = fs.tallruter_html([
+        ("Companies", str(len(aksjer))),
+        ("Average yield", pst(snitt, 1) if snitt else "—"),
+        ("Highest yield", pst(hoyest, 1) if hoyest else "—"),
+    ], "The sector in figures")
+    tekst = sektortekst_en(sektor)
+    om = (f'<div class="les" id="about-sector"><h2>How dividends work in {_sektor_smaa(sektor)}</h2>\n'
+          f'{tekst}\n</div>') if tekst else ""
+    smule, ld = _smule(sti_sektor_en(sektor))
+    innhold = f"""  {smule}
+  <h1 class="side-h1">{html.escape(navn)} dividend stocks on Oslo Børs</h1>
+  <p class="sub">{antall}, sorted by dividend yield</p>
+  {ruter}
+  {_tabell_en([_rad_en(a, today, sektor_kol=False) for a in aksjer], f"{navn} stocks", sektor_kol=False)}
+  <p class="note les">The average yield counts the companies that pay a dividend and leaves out those
+  on their way off the exchange. The yield is the annual dividend measured against today's share price.</p>
+  {om}
+  <p class="les"><a href="{SEKTORER_URL}">All sectors</a></p>"""
+    tittel = f"{navn} dividend stocks on Oslo Børs | exday.no"
+    if len(tittel) > fs.TITTEL_MAKS:
+        tittel = f"{navn} dividend stocks | exday.no"
+    beskr = (f"Dividend per share, yield and ex-dividend dates for {_sektor_smaa(sektor)} companies "
+             "on Oslo Børs, and how dividends work in the sector.")[:155]
+    return _dokument(tittel, beskr, url_sektor_en(sektor), url_sektor_nb(sektor), ld, innhold)
+
+
+def sektorer_side_en(sektorer, today):
+    """/en/stocks/sectors/: ett kort per sektor, flest aksjer først.
+    `sektorer` er {norsk sektornavn: [aksjer]}."""
+    kort = []
+    for sektor, aksjer in sorted(sektorer.items(), key=lambda x: (-len(x[1]), SEKTOR_EN[x[0]])):
+        snitt = fs.sektor_snitt_yield(aksjer)
+        topp = ", ".join(a["ticker"] for a in fs.sektor_topp(aksjer))
+        antall = f"{len(aksjer)} {'company' if len(aksjer) == 1 else 'companies'}"
+        snitt_tekst = f" · average yield {pst(snitt, 1)}" if snitt else ""
+        kort.append(
+            f'<a href="{url_sektor_en(sektor)}" class="en-sektorkort">'
+            f'<span class="en-sk-navn">{html.escape(SEKTOR_EN[sektor])}</span>'
+            f'<span class="en-sk-tall">{antall}{snitt_tekst}</span>'
+            + (f'<span class="en-sk-topp">Highest yield: {topp}</span>' if topp else "")
+            + '</a>')
+    smule, ld = _smule([("Stocks", "/en/stocks/"), ("Sectors", SEKTORER_URL)])
+    innhold = f"""  {smule}
+  <h1 class="side-h1">Norwegian dividend stocks by sector</h1>
+  <p class="ingress les">Dividends behave differently from one sector to the next. Banks pay out a share
+  of a fairly steady profit, while shipping and oil service companies follow freight and day rates
+  that can halve or double within a year. Each sector page lists the companies with their yield and
+  explains what drives the dividend in that sector on Oslo Børs.</p>
+  <div class="en-sektorer">{"".join(kort)}</div>"""
+    return _dokument(SEKTORER_TITTEL, SEKTORER_BESKR, SEKTORER_URL, "/aksjer/sektor/", ld, innhold)
+
+
+def generer_sektorsider_en(aksjer, root_dir, today):
+    """Skriver /en/stocks/sectors/ og én side per sektor med oversatt tekst,
+    og fjerner sider for sektorer som ikke lenger er med."""
+    import shutil
+    from collections import defaultdict
+    sektorer = defaultdict(list)
+    for a in aksjer:
+        s = a.get("sektor")
+        if s in SEKTOR_EN and fs.engelsk_sektorside(s):
+            sektorer[s].append(a)
+    ut = os.path.join(root_dir, "en", "stocks", "sectors")
+    os.makedirs(ut, exist_ok=True)
+    for sektor, i_sektor in sektorer.items():
+        mappe = os.path.join(ut, sektor_slug_en(sektor))
+        os.makedirs(mappe, exist_ok=True)
+        with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+            f.write(sektor_side_en(sektor, i_sektor, today))
+    with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
+        f.write(sektorer_side_en(sektorer, today))
+    beholdes = {sektor_slug_en(s) for s in sektorer}
+    for navn in os.listdir(ut):
+        sti = os.path.join(ut, navn)
+        if os.path.isdir(sti) and navn not in beholdes:
+            shutil.rmtree(sti)
+    return sorted(sektorer)
+
+
 def generer_engelske_sider(aksjer, root_dir, today):
     """Skriver /en/stocks/ og én side per aksje med har_engelsk_side(),
-    største først, og fjerner sider for tickere som ikke lenger er med."""
+    største først, sektorsidene under /en/stocks/sectors/, og fjerner sider
+    for tickere som ikke lenger er med."""
     import shutil
     med = sorted((a for a in aksjer if fs.har_engelsk_side(a)),
                  key=lambda x: -(x.get("markedsverdi_mrd") or 0))
@@ -774,12 +964,13 @@ def generer_engelske_sider(aksjer, root_dir, today):
             f.write(aksje_side_en(a, today))
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
         f.write(oversikt_side_en(med, today))
-    beholdes = {a["ticker"] for a in med}
+    sektorer = generer_sektorsider_en(aksjer, root_dir, today)
+    beholdes = {a["ticker"] for a in med} | {"sectors"}
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)
         if os.path.isdir(sti) and navn not in beholdes:
             shutil.rmtree(sti)
-    print(f"Engelske sider: {len(med)} aksjer + oversikt")
+    print(f"Engelske sider: {len(med)} aksjer, {len(sektorer)} sektorer + oversikter")
     return [a["ticker"] for a in med]
 
 

@@ -8711,6 +8711,31 @@ def har_engelsk_side(a):
     return kan_faa_engelsk_side(a) and a["ticker"] in engelsk_oversatte()
 
 
+_EN_SEKTORER = None
+
+
+def engelsk_sektorside(sektor):
+    """Om sektoren har en side under /en/stocks/sectors/: en oversatt
+    sektortekst i data/tekster_en.json. Som for aksjene teller en utdatert
+    oversettelse også; teksten vises bare når den hører til dagens norske."""
+    global _EN_SEKTORER
+    if _EN_SEKTORER is None:
+        try:
+            with open(EN_TEKSTER_FIL, encoding="utf-8") as f:
+                _EN_SEKTORER = frozenset((json.load(f).get("sektor") or {}).keys())
+        except (OSError, ValueError):
+            _EN_SEKTORER = frozenset()
+    return sektor in _EN_SEKTORER
+
+
+def engelsk_sektor_sti(sektor):
+    """/en/stocks/sectors/{slug}/ for sektoren, eller None uten engelsk side."""
+    if not engelsk_sektorside(sektor):
+        return None
+    import engelsk
+    return engelsk.url_sektor_en(sektor) if sektor in engelsk.SEKTOR_EN else None
+
+
 def engelsk_hreflang(norsk_sti, engelsk_sti):
     """hreflang nb/en/x-default for en side som finnes på begge språk."""
     return (f'\n  <link rel="alternate" hreflang="nb" href="https://exday.no{norsk_sti}"/>'
@@ -10530,6 +10555,7 @@ def generer_sektorsider(aksjer, root_dir):
         aksjer_sortert = sorted(aksjer_i_sektor, key=lambda x: x.get("utbytte_yield", 0), reverse=True)
         snitt_yield = sektor_snitt_yield(aksjer_sortert)
         analyse_html = _sektor_analyse(sektor, aksjer_sortert, aksjer)
+        en_sti = engelsk_sektor_sti(sektor)
 
         # Den tette tabellen fra forsiden og /aksjer/ (06.12.2026). Merket
         # (rangering_merke()) forklarer hvorfor aksjen ikke teller i «Høyeste
@@ -10589,7 +10615,7 @@ def generer_sektorsider(aksjer, root_dir):
   <script src="/assets/consent.js" defer></script>
   <title>{sektor}-aksjer med utbytte | Oslo Børs | exday.no</title>
   <meta name="description" content="{meta_desc}"/>
-  <link rel="canonical" href="https://exday.no/aksjer/sektor/{slug}/"/>
+  <link rel="canonical" href="https://exday.no/aksjer/sektor/{slug}/"/>{engelsk_hreflang(f"/aksjer/sektor/{slug}/", en_sti) if en_sti else ""}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>
@@ -10660,7 +10686,7 @@ def generer_sektorsider(aksjer, root_dir):
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{sektor}-aksjer med utbytte</h1>
-  <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>
+  <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>{f'<p style="margin:-1rem 0 1rem;font-size:0.85rem;"><a href="{en_sti}" hreflang="en" lang="en">In English</a></p>' if en_sti else ""}
   {tallruter_html([
       ("Aksjer", str(len(aksjer_sortert))),
       ("Snitt yield", _pst(snitt_yield, 1) if snitt_yield else "—"),
@@ -10752,7 +10778,7 @@ def generer_sektorsider(aksjer, root_dir):
   <script src="/assets/consent.js" defer></script>
   <title>Norske utbytteaksjer etter sektor | exday.no</title>
   <meta name="description" content="Finn norske utbytteaksjer på Oslo Børs sortert etter sektor — energi, finans, shipping, havbruk og mer."/>
-  <link rel="canonical" href="https://exday.no/aksjer/sektor/"/>
+  <link rel="canonical" href="https://exday.no/aksjer/sektor/"/>{engelsk_hreflang("/aksjer/sektor/", "/en/stocks/sectors/") if any(engelsk_sektorside(s) for s in sektorer) else ""}
   {brodsmule_ld_script(brod_ld)}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
@@ -10854,7 +10880,8 @@ def generer_sektorsider(aksjer, root_dir):
 
   <section class="hero">
     <h1 class="side-h1">Utforsk etter sektor</h1>
-    <p>Norske utbytteaksjer på Oslo Børs delt inn i {len(generert_sortert)} sektorer. Sammenlign yield, finn favorittene og bygg en diversifisert portefølje.</p>
+    <p>Norske utbytteaksjer på Oslo Børs delt inn i {len(generert_sortert)} sektorer. Sammenlign yield, finn favorittene og bygg en diversifisert portefølje.</p>{'''
+    <p style="margin-top:0.5rem;font-size:0.85rem;"><a href="/en/stocks/sectors/" hreflang="en" lang="en" style="color:#fff;text-decoration:underline;">In English</a></p>''' if any(engelsk_sektorside(s) for s in sektorer) else ""}
   </section>
 
   <div class="info-bar">
@@ -12748,11 +12775,15 @@ def generer_sitemap(aksjer, root_dir, today, alle_tickers=None):
 
     # Engelske sider: bare de som finnes på disk (engelsk.py fjerner de som
     # ikke lenger har en engelsk side, se har_engelsk_side()).
-    en_dir = os.path.join(root_dir, "en", "stocks")
-    if os.path.isfile(os.path.join(en_dir, "index.html")):
-        en_sider = ["/en/stocks/"] + [f"/en/stocks/{t}/" for t in sorted(os.listdir(en_dir))
-                                      if os.path.isfile(os.path.join(en_dir, t, "index.html"))]
-        for sti in en_sider:
+    # Alle index.html under en/ (aksjesidene, oversikten og sektorsidene).
+    en_dir = os.path.join(root_dir, "en")
+    if os.path.isdir(en_dir):
+        en_sider = []
+        for mappe, _, filer in os.walk(en_dir):
+            if "index.html" in filer:
+                rel = os.path.relpath(mappe, root_dir).replace(os.sep, "/")
+                en_sider.append(f"/{rel}/")
+        for sti in sorted(en_sider):
             urls.append(f"""  <url>
     <loc>https://exday.no{sti}</loc>
     <lastmod>{today}</lastmod>
