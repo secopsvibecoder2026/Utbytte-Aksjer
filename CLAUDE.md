@@ -7428,3 +7428,47 @@ which the agent found out of date while fixing it:
   Bassengbakken).
 - **FFSB:** outside Eika and SpareBank 1, a member of De Samarbeidende
   Sparebanker, which joined LOKALBANK in 2024 (642689).
+
+## The whole site in English, step by step (owner, 2026-12-12)
+
+The owner wants the whole site in English, one part at a time, each part
+live and checked before the next starts. The planned order is cheapest and
+most useful first:
+
+1. **Sector pages** (done, below). The 14 sector texts were already translated.
+2. **About, method, privacy, terms and FAQ.** Trust pages; the English footer
+   links to the Norwegian ones today.
+3. **The dividend calendar** (`/en/dividend-calendar/`): generated table, the
+   script's labels and the `.ics` feed.
+4. **Toplists and the report calendar.**
+5. **Report summaries** (150): needs an English gate like the Norwegian one.
+6. **Articles** (14, about 30 600 words): one per PR; some are about Norwegian
+   tax and may be better rewritten for readers abroad than translated.
+7. **Front page, tools and the app.** The app's strings live in `ui.js`, so
+   this is the largest piece and comes last, if at all.
+
+### Step 1: sector pages under `/en/stocks/sectors/`
+
+- **One page per sector with a translated sector text**
+  (`fs.engelsk_sektorside()`, the same rule as the stock pages: a stale
+  translation keeps the page and hides only the text). URL slugs come from
+  `SEKTOR_EN` (`energy`, `energy-services` …). `/en/stocks/sectors/` lists them
+  as cards with count, average yield and the three highest yields.
+- **Same numbers as the Norwegian page:** `fs.sektor_snitt_yield()`,
+  `fs.sektor_topp()` and `fs.i_rangering()`. The table holds every stock in
+  the sector; a stock without an English page links to the Norwegian one and
+  says so. Markers for stocks that are leaving are in `HENDELSE_KORT_EN` /
+  `RANGERING_KORT_EN`. The generated Norwegian analysis text is not translated.
+- **Links both ways.** The English menu has «Sectors», stock-page breadcrumbs
+  read Stocks › Sectors › Energy › EQNR, and the Sector column on
+  `/en/stocks/` links to the sector page. The Norwegian sector pages and
+  `/aksjer/sektor/` carry hreflang and «In English».
+- **The sitemap walks `en/`** for every `index.html`, so a new English page
+  type needs no change there.
+- **Below 24rem** the English menu hides the word mark beside the logo; with
+  «Sectors» it was 63 px too wide at 320 px.
+- Measured on a regenerated copy at 320, 390 and 1280 px in both themes: no
+  overflow, no tap target under 44 px except the logo link, no script errors.
+  Titles over 60 characters drop «on Oslo Børs».
+
+Tests: `TestSektorsiderEn` (4) in `test_engelsk.py`.

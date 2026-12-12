@@ -170,6 +170,63 @@ class TestLansering(unittest.TestCase):
         self.assertNotIn("/en/stocks/", fs._aksje_side_html(b, DAG.isoformat()))
 
 
+class TestSektorsiderEn(unittest.TestCase):
+    """/en/stocks/sectors/ (trinn 1 av den engelske utvidelsen, 2026-12-12)."""
+
+    def test_alle_sektorer_med_oversatt_tekst_faar_side(self):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        gammel = os.path.join(rot, "en", "stocks", "sectors", "utgaatt")
+        os.makedirs(gammel)
+        data = _data()
+        en.generer_engelske_sider(data, rot, DAG)
+        self.assertFalse(os.path.exists(gammel))
+        i_bruk = {a["sektor"] for a in data if a.get("sektor")}
+        for s in i_bruk:
+            self.assertTrue(fs.engelsk_sektorside(s), s)
+            sti = os.path.join(rot, "en", "stocks", "sectors", en.sektor_slug_en(s), "index.html")
+            self.assertTrue(os.path.isfile(sti), s)
+        # Aksjeryddingen tar ikke sektormappen.
+        self.assertTrue(os.path.isfile(os.path.join(rot, "en", "stocks", "sectors", "index.html")))
+
+    def test_ingen_norsk_tekst(self):
+        data = _data()
+        import oversett
+        egennavn = oversett.ordliste().get("egennavn", [])
+        norsk = re.compile(r"\b(utbytte\w*|aksje\w*|og|siste|årlig|kvartalsvis|selskapet|ingen)\b", re.I)
+        sider = [en.sektorer_side_en({s: [a for a in data if a.get("sektor") == s]
+                                      for s in {a["sektor"] for a in data}}, DAG)]
+        for s in {a["sektor"] for a in data}:
+            sider.append(en.sektor_side_en(s, [a for a in data if a.get("sektor") == s], DAG))
+        navn = sorted({en.kort_navn(a) for a in data} | set(egennavn), key=len, reverse=True)
+        for side in sider:
+            tekst = _synlig_tekst(side).replace("Oslo Børs", "")
+            for n in navn:
+                tekst = tekst.replace(n, "")
+            self.assertEqual(norsk.findall(tekst), [])
+
+    def test_tabellen_har_hele_sektoren_og_lenker_riktig(self):
+        data = _data()
+        energi = [a for a in data if a.get("sektor") == "Energi"]
+        side = en.sektor_side_en("Energi", energi, DAG)
+        for a in energi:
+            if fs.har_engelsk_side(a):
+                self.assertIn(f'href="/en/stocks/{a["ticker"]}/"', side)
+            else:
+                self.assertIn(f'href="/aksjer/{a["ticker"]}/" hreflang="nb"', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/aksjer/sektor/energi/"', side)
+        self.assertIn("How dividends work in energy", side)
+
+    def test_norsk_og_engelsk_peker_paa_hverandre(self):
+        data = _data()
+        a = next(x for x in data if x["ticker"] == "EQNR")
+        self.assertIn('href="/en/stocks/sectors/energy/"', en.aksje_side_en(a, DAG))
+        self.assertEqual(fs.engelsk_sektor_sti("Energi"), "/en/stocks/sectors/energy/")
+        self.assertIsNone(fs.engelsk_sektor_sti("Ukjent sektor"))
+        oversikt = en.oversikt_side_en([x for x in data if fs.har_engelsk_side(x)], DAG)
+        self.assertIn('<a href="/en/stocks/sectors/energy/">Energy</a>', oversikt)
+
+
 class TestSammeUtseende(unittest.TestCase):
     """Den engelske aksjesiden bruker de samme delene som den norske."""
 
