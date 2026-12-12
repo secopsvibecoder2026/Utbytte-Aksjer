@@ -73,6 +73,32 @@ UT_MULIG = re.compile(
     r"|\bcombined company\b|sammenslåing",
     re.I)
 
+# Noen kjøper eller selger en aksjepost i et selskap i katalogen (12.12.2026).
+# Heimstø avtalte 8.7.2026 å selge om lag 70 % av Måsøval til SalMar (677856,
+# 677853), og ingen tittel traff UT_MULIG, som bare kjenner bud og fusjon. Måsøval
+# sto uten hendelse i fem måneder. Tittelen må nevne en handel og «aksjene i»,
+# «shares in» eller «stake in» fulgt av navnet på et selskap i katalogen
+# (`aksjepost_i()`). Målt mot alle 13 826 meldinger fra hele børsen 1.6–12.12.2026
+# og 10 971 titler i utstederlistene til katalogen (16 måneder): nye treff er de
+# fire Måsøval-meldingene og Cadeler A/S' uttalelse om bytteboden fra Cadeler plc
+# (683075, under den gamle danske utstederen). Emisjoner, blokksalg, flaggemeldinger,
+# innsidehandel og tilbakekjøp holdes ute med AKSJEPOST_STOY; de traff alle det
+# første utkastet.
+AKSJEPOST = re.compile(
+    r"\b(?:shares?|stake|aksjene|aksjer|aksjeposten|eierandel\w*)\s+(?:in|i)\s+(?P<rest>.+)",
+    re.I)
+AKSJEPOST_HANDEL = re.compile(
+    r"acquir\w*|purchase of (?:the|all|\d)|agreement|avtale|\boffer\b|tilbud|oppkjøp"
+    r"|overtak\w*|takeover|\bsell (?:its|all|the)\b|sale of (?:its|all|the) shares"
+    r"|(?:salg|kjøp) av (?:aksjene|alle|hele|\d)",
+    re.I)
+AKSJEPOST_STOY = re.compile(
+    r"meldepliktig|mandatory notification|notification of trade|insider|innsider"
+    r"|buy[- ]?back|tilbakekjøp|own shares|egne aksjer|employee|ansatt|incentive"
+    r"|programme|program\b|close associate|nærstående|placement|plassering"
+    r"|block sale|blokksalg|flagg|major shareholding|disclosure of",
+    re.I)
+
 # En fusjon innad i konsernet flytter ingen aksje. AKVA meldte «Completion of
 # intragroup merger with Submerged AS» 23.9.
 KONSERNINTERN = re.compile(
@@ -176,28 +202,73 @@ def utsteder_til_ticker(tickere):
     return kart
 
 
-def klassifiser(meldinger, katalog, euronext_symboler=None):
+def navneliste(katalog, navn):
+    """[(normalisert navn, utsteder)], lengste navn først, for `aksjepost_i()`.
+
+    katalog  {utsteder: [våre tickere]}
+    navn     {ticker: selskapsnavn fra tickers.json}
+    """
+    from sjekk_utdaterte import normaliser_navn
+    par = set()
+    for utsteder, tickere in katalog.items():
+        for t in tickere:
+            n = normaliser_navn((navn or {}).get(t, ""))
+            if n:
+                par.add((n, utsteder))
+    return sorted(par, key=lambda p: (-len(p[0]), p[1]))
+
+
+def aksjepost_i(tittel, navnepar):
+    """Utstederen i katalogen hvis aksjer tittelen sier blir kjøpt eller solgt.
+
+    «SalMar enters into agreement to acquire 70% of the shares in Måsøval» gir
+    Måsøvals utsteder, også når meldingen ligger under kjøperen. Navnet må stå
+    rett etter «shares in» / «aksjene i», som et helt ord eller flere. Emisjoner,
+    blokksalg, flagging, innsidehandel og tilbakekjøp gir None.
+    """
+    if (not navnepar or AKSJEPOST_STOY.search(tittel) or IKKE_AKSJE.search(tittel)
+            or KONSERNINTERN.search(tittel) or not AKSJEPOST_HANDEL.search(tittel)):
+        return None
+    m = AKSJEPOST.search(tittel)
+    if not m:
+        return None
+    from sjekk_utdaterte import normaliser_navn
+    rest = f" {normaliser_navn(m['rest'])} "
+    for n, utsteder in navnepar:
+        if rest.startswith(f" {n} "):
+            return utsteder
+    return None
+
+
+def klassifiser(meldinger, katalog, euronext_symboler=None, navn=None):
     """Sorterer meldinger i det agenten skal se på. Ren funksjon, ingen nett.
 
     katalog            {utsteder: [våre tickere]}
     euronext_symboler  utstedere Euronext lister som aksjer, eller None når
                        lista ikke kunne hentes
+    navn               {ticker: selskapsnavn}. Uten den fanges ikke kjøp av en
+                       aksjepost (`aksjepost_i()`).
     """
     from kvartalsrapport import er_rapporttittel
     ut = {"ut_vedtatt": [], "ut_mulig": [], "marked": [], "hjemland": [], "navn": [],
           "handelsstans": [], "nye_noteringer": [], "utbytte_utenfor_katalogen": [],
           "rapporter": []}
+    navnepar = navneliste(katalog, navn) if navn else []
     kandidater = {}
     for m in meldinger:
         f = _forenklet(m)
         tittel, utsteder = f["tittel"], f["utsteder"]
         kat = _kategorier(m)
+        maal = aksjepost_i(tittel, navnepar)
         if utsteder in katalog:
             f["tickere"] = katalog[utsteder]
+            # Ut-gruppene viser selskapet aksjene gjelder, også når meldingen
+            # ligger under kjøperen (SalMar om Måsøval).
+            uf = dict(f, tickere=katalog[maal]) if maal else f
             if UT_VEDTATT.search(tittel):
-                ut["ut_vedtatt"].append(f)
-            elif UT_MULIG.search(tittel) and not KONSERNINTERN.search(tittel):
-                ut["ut_mulig"].append(f)
+                ut["ut_vedtatt"].append(uf)
+            elif (UT_MULIG.search(tittel) and not KONSERNINTERN.search(tittel)) or maal:
+                ut["ut_mulig"].append(uf)
             if ((MARKED.search(tittel) or EURONEXT_OPPTAK.search(tittel))
                     and not IKKE_AKSJE.search(tittel)):
                 ut["marked"].append(f)
@@ -209,6 +280,10 @@ def klassifiser(meldinger, katalog, euronext_symboler=None):
                 ut["handelsstans"].append(f)
             if er_rapporttittel(tittel):
                 ut["rapporter"].append(f)
+            continue
+        if maal:
+            # En kjøper eller selger utenfor katalogen, om et selskap i den.
+            ut["ut_mulig"].append(dict(f, tickere=katalog[maal]))
             continue
         if RENTE_KATEGORI in kat or IKKE_AKSJE.search(tittel):
             continue
@@ -617,7 +692,9 @@ def kjor(dager, uten_nett=False, naa=None):
             euronext_symboler = {bakover.get(t, t).upper() for t in instrumenter}
         rapport["newsweb"] = {"meldinger": len(meldinger),
                               **klassifiser(meldinger, utsteder_til_ticker(tickere),
-                                            euronext_symboler)}
+                                            euronext_symboler,
+                                            {t["ticker"]: t.get("navn", "")
+                                             for t in katalograder})}
         try:
             from kvartalsrapport import les_rapporter, _b_aksjer
             hendelser = _les_json(os.path.join(ROT, "data", "hendelser.json"), {}).get("hendelser", [])
@@ -700,7 +777,7 @@ def som_tekst(r):
             ut.append(f"  {nw['meldinger']} meldinger lest")
             for nokkel, overskrift in (
                     ("ut_vedtatt", "Avgjort ut (avnotering, fusjon gjennomført)"),
-                    ("ut_mulig", "Mulig ut (bud, fusjonsplan)"),
+                    ("ut_mulig", "Mulig ut (bud, fusjonsplan, salg av en aksjepost)"),
                     ("marked", "Bytter markedsplass eller får nytt opptak til handel (påvirker ASK)"),
                     ("hjemland", "Bytter hjemland, ISIN eller aksjestruktur (påvirker ASK og kurshistorikk)"),
                     ("navn", "Navn eller ticker endres"),

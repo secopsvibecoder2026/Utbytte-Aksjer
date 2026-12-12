@@ -70,7 +70,12 @@ svarte. Det betyr at vi ikke vet, ikke at alt er i orden.
 - **Åpne issues** med alder.
 - **NewsWeb:** meldinger fra hele børsen, sortert i avgjort ut, mulig ut, bytter
   markedsplass, bytter hjemland eller ISIN, nytt navn, handelsstans, nye
-  noteringer og utbyttemeldinger fra selskaper utenfor katalogen.
+  noteringer og utbyttemeldinger fra selskaper utenfor katalogen. «Mulig ut»
+  tar også med salg av en aksjepost i et av selskapene våre, med tickeren til
+  selskapet aksjene gjelder, også når meldingen ligger under kjøperen («SalMar
+  enters into agreement to acquire 70% of the shares in Måsøval» står som MAS).
+  Sjekk at selskapet har en `hendelse` i `tickers.json`; Måsøval sto uten i fem
+  måneder.
 - **Euronext:** hvor mange som er notert og hvilke av våre som ikke er det.
 - **Kvartalsrapporter uten oppsummering:** rapportene selskapene i katalogen
   har lagt fram i perioden, og som rapport-agenten ennå ikke har skrevet om.
