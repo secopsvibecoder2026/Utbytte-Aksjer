@@ -1,15 +1,8 @@
 {
-  "generert": "2026-12-12T09:05:34Z",
-  "antall": 2,
+  "generert": "2026-12-12T16:19:30Z",
+  "antall": 1,
   "antall_kritiske": 0,
   "varsler": [
-    {
-      "ticker": "AHTS",
-      "type": "navneendring",
-      "alvorlighet": "advarsel",
-      "melding": "Nytt navnavvik: Yahoo sier «2020 Bulkers Ltd.», vi har «AHTS Group Ltd» (likhet 12%).",
-      "forslag": "Bekreftes som navneendring hvis avviket vedvarer i 2 dager."
-    },
     {
       "ticker": "BAKKA",
       "type": "navnavvik",
