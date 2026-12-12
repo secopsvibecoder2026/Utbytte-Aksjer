@@ -9082,7 +9082,10 @@ class TestVekstNaarUtbyttetErStoppet(unittest.TestCase):
                                                           utbytte_per_aksje=0.5, utbytte_yield=9.2)))
 
     def test_ikke_i_topplisten(self):
-        self.assertIn("vekst_5ar_vist(a) or 0) > 0", inspect.getsource(fs.generer_topplistesider))
+        filt = fs.TOPPLISTE_REGLER["utbyttevekst"][0]
+        self.assertFalse(filt(self.rad()))
+        self.assertTrue(filt(self.rad(arsrate_kilde="betalt_12m",
+                                      utbytte_per_aksje=0.5, utbytte_yield=9.2)))
 
 
 class TestFrekvensEtterSelskapet(unittest.TestCase):
