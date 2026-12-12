@@ -227,6 +227,54 @@ class TestSektorsiderEn(unittest.TestCase):
         self.assertIn('<a href="/en/stocks/sectors/energy/">Energy</a>', oversikt)
 
 
+class TestTopplisterEn(unittest.TestCase):
+    """De fire topplistene på engelsk (trinn 4, 2026-12-12)."""
+
+    def test_samme_aksjer_som_de_norske_listene(self):
+        data = _data()
+        for slug in en.TOPPLISTER_EN:
+            side = en.toppliste_side_en(slug, data, DAG)
+            tickere = re.findall(r'tett-ticker">([^<]+)<', side)
+            self.assertEqual(tickere, [a["ticker"] for a in fs.toppliste_utvalg(data, slug)], slug)
+            self.assertTrue(all(fs.i_rangering(a) for a in fs.toppliste_utvalg(data, slug)))
+
+    def test_sidene_skrives_og_ryddes_ikke_bort(self):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        en.generer_engelske_sider(_data(), rot, DAG)
+        for cfg in en.TOPPLISTER_EN.values():
+            self.assertTrue(os.path.isfile(os.path.join(rot, "en", "stocks", cfg["slug"], "index.html")))
+            self.assertEqual(cfg["slug"], cfg["slug"].lower())
+
+    def test_tittel_og_tekst(self):
+        data = _data()
+        import oversett
+        norsk = re.compile(r"\b(utbytte\w*|aksje\w*|og|siste|årlig|selskapet|ingen)\b", re.I)
+        navn = sorted({en.kort_navn(a) for a in data} | set(oversett.ordliste().get("egennavn", [])),
+                      key=len, reverse=True)
+        for slug in en.TOPPLISTER_EN:
+            side = en.toppliste_side_en(slug, data, DAG)
+            tittel = re.search(r"<title>(.*?)</title>", side).group(1)
+            self.assertLessEqual(len(html.unescape(tittel)), fs.TITTEL_MAKS, tittel)
+            prosa = re.search(r'liste-tekst">(.*?)</div>', side, re.S).group(1)
+            self.assertNotIn("—", prosa)
+            self.assertNotIn("–", prosa)
+            tekst = _synlig_tekst(side).replace("Oslo Børs", "")
+            for n in navn:
+                tekst = tekst.replace(n, "")
+            self.assertEqual(norsk.findall(tekst), [], slug)
+
+    def test_norsk_liste_peker_til_engelsk(self):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        fs.generer_topplistesider(_data(), rot)
+        side = open(os.path.join(rot, "aksjer", "hoyest-utbytte", "index.html"), encoding="utf-8").read()
+        self.assertIn('hreflang="en" href="https://exday.no/en/stocks/highest-yield/"', side)
+        self.assertIn('<a href="/en/stocks/highest-yield/" hreflang="en" lang="en">In English</a>', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/aksjer/hoyest-utbytte/"',
+                      en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
+
+
 class TestFasteSiderEn(unittest.TestCase):
     """/en/about/, /en/method/, /en/privacy/, /en/terms/ og /en/faq/ (trinn 2)."""
 

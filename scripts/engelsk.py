@@ -542,6 +542,11 @@ CSS = """
     .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
     @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
     .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
 """
 
 TEMA_SKRIPT = """<script>
@@ -775,16 +780,25 @@ def _merke_en(a):
     return RANGERING_KORT_EN.get(a.get("utenfor_rangering") or "", "")
 
 
-def _rad_en(a, today, sektor_kol=True):
+def _rad_en(a, today, sektor_kol=True, rang=None, maal=None):
     """Én rad i de engelske aksjetabellene. En aksje uten engelsk side lenker
-    til den norske siden, og navnet sier det."""
+    til den norske siden, og navnet sier det. `rang` og `maal` er for
+    topplistene: plassen foran tickeren og listens egen målekolonne."""
     upa = a.get("utbytte_per_aksje") or 0
     if fs.har_engelsk_side(a):
-        lenke = f'<a href="{url_en(a["ticker"])}">'
+        href, sprak = url_en(a["ticker"]), ""
         navn = html.escape(kort_navn(a))
     else:
-        lenke = f'<a href="{url_nb(a["ticker"])}" hreflang="nb">'
+        href, sprak = url_nb(a["ticker"]), ' hreflang="nb"'
         navn = html.escape(kort_navn(a)) + " (Norwegian page)"
+    if rang is not None:
+        aksje = (f'<a href="{href}"{sprak} class="tett-med-rang"><span class="tett-rang">{rang}</span>'
+                 f'<span class="tett-id"><span class="tett-ticker">{a["ticker"]}</span>'
+                 f'<span class="tett-navn">{navn}</span></span></a>')
+    else:
+        aksje = (f'<a href="{href}"{sprak}><span class="tett-ticker">{a["ticker"]}</span>'
+                 f'<span class="tett-navn">{navn}</span></a>')
+    maal_html = f'<td class="tall tett-maal">{maal}</td>' if maal is not None else ""
     merke = _merke_en(a)
     merke_html = f' <span class="tett-merk tett-varsel">{html.escape(merke)}</span>' if merke else ""
     sektor = ""
@@ -793,17 +807,18 @@ def _rad_en(a, today, sektor_kol=True):
         navn_s = SEKTOR_EN.get(s, "")
         sektor = (f'<td class="en-sektor tett-sektor"><a href="{url_sektor_en(s)}">{navn_s}</a></td>'
                   if navn_s and fs.engelsk_sektorside(s) else f'<td class="en-sektor tett-sektor">{navn_s}</td>')
-    return (f'<tr><td>{lenke}<span class="tett-ticker">{a["ticker"]}</span>'
-            f'<span class="tett-navn">{navn}</span></a></td>'
+    return (f'<tr><td>{aksje}</td>{maal_html}'
             f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}{merke_html}</td>'
             f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
             f'<td class="en-ex">{_ex_celle(a, today)}</td>{sektor}</tr>')
 
 
-def _tabell_en(rader, etikett, sektor_kol=True):
+def _tabell_en(rader, etikett, sektor_kol=True, maal=None):
     sektor_th = '<th scope="col" class="en-sektor k-sektor">Sector</th>' if sektor_kol else ""
-    return f"""<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
-  aria-label="{html.escape(etikett)}"><thead><tr><th scope="col">Stock</th>
+    maal_th = f'<th scope="col" class="tall k-maal">{html.escape(maal)}</th>' if maal else ""
+    med_maal = " tett-med-maal" if maal else ""
+    return f"""<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt{med_maal}"
+  aria-label="{html.escape(etikett)}"><thead><tr><th scope="col">Stock</th>{maal_th}
   <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
   <th scope="col" class="en-ex k-ex">Ex-dividend</th>{sektor_th}</tr></thead><tbody>
   {"".join(rader)}
@@ -822,7 +837,8 @@ def oversikt_side_en(aksjer, today):
   figures come from the same data as the Norwegian pages and are updated every trading day. Each
   company page explains the withholding tax that applies if you live outside Norway.</p>
   <p class="les"><a href="{SEKTORER_URL}">See the stocks by sector</a> or the
-  <a href="{KALENDER_URL}">dividend calendar</a></p>
+  <a href="{KALENDER_URL}">dividend calendar</a>. Top lists:
+  {", ".join(f'<a href="{url_toppliste_en(sl)}">{c["smule"].lower()}</a>' for sl, c in TOPPLISTER_EN.items())}.</p>
   {_tabell_en(rader, "Dividend stocks")}
   <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
   today's share price. The <a href="/aksjer/" hreflang="nb">Norwegian site</a> covers every dividend
@@ -961,6 +977,212 @@ def generer_sektorsider_en(aksjer, root_dir, today):
         if os.path.isdir(sti) and navn not in beholdes:
             shutil.rmtree(sti)
     return sorted(sektorer)
+
+
+# ── Topplistene (trinn 4, 2026-12-12) ───────────────────────────────────────
+#
+# /en/stocks/{slug}/ for de fire topplistene. Utvalget er fs.toppliste_utvalg(),
+# det samme som de norske listene bruker. Analyseteksten bygges her fra denne
+# kjøringens tall, som den norske i fs._toppliste_analyse(); ingenting lagres.
+# Slugene er små bokstaver og kan derfor ikke kollidere med en ticker.
+
+def _vekst(a):
+    return f'+{pst(a["utbytte_vekst_5ar"], 1)}/yr'
+
+
+TOPPLISTER_EN = {
+    "hoyest-utbytte": {
+        "slug": "highest-yield", "smule": "Highest yield",
+        "h1": "Highest dividend yield on Oslo Børs",
+        "tittel": "Highest dividend yield stocks on Oslo Børs | exday.no",
+        "beskr": ("The {n} Norwegian stocks with the highest dividend yield right now, "
+                  "with dividend per share, ex-dividend dates and what a high yield means."),
+        "sub": "Sorted by dividend yield, highest first.",
+        "maal": None,
+        "ruter": [("Average yield", lambda t: pst(sum(a["utbytte_yield"] for a in t) / len(t), 1)),
+                  ("Highest yield", lambda t: pst(t[0]["utbytte_yield"], 2))],
+    },
+    "utbyttevekst": {
+        "slug": "dividend-growth", "smule": "Dividend growth",
+        "h1": "Best dividend growth on Oslo Børs",
+        "tittel": "Norwegian stocks with the best dividend growth | exday.no",
+        "beskr": ("The {n} Norwegian stocks whose dividend has grown fastest over five years, "
+                  "measured as compound annual growth from whole years."),
+        "sub": "Sorted by average annual dividend growth over five years (CAGR).",
+        "maal": ("Growth 5 yrs", _vekst),
+        "ruter": [("Average growth",
+                   lambda t: f'+{pst(sum(a["utbytte_vekst_5ar"] for a in t) / len(t), 1)}/yr'),
+                  ("Highest growth", lambda t: _vekst(t[0]))],
+    },
+    "konsistente-utbytteaksjer": {
+        "slug": "consistent-dividends", "smule": "Consistent dividends",
+        "h1": "Most consistent dividend stocks on Oslo Børs",
+        "tittel": "Most consistent dividend stocks on Oslo Børs | exday.no",
+        "beskr": ("The {n} Norwegian stocks that have paid a dividend the most years in a row. "
+                  "One year without a dividend breaks the streak."),
+        "sub": "Sorted by years in a row with a dividend, longest first. A year without a dividend breaks the streak.",
+        "maal": ("Years in a row", lambda a: f"{fs._stabile_ar(a)} yrs"),
+        "ruter": [("Average streak",
+                   lambda t: f"{nf(sum(fs._stabile_ar(a) for a in t) / len(t), 0)} yrs"),
+                  ("Longest streak", lambda t: f"{fs._stabile_ar(t[0])} yrs")],
+    },
+    "lavest-payout": {
+        "slug": "lowest-payout", "smule": "Lowest payout",
+        "h1": "Lowest payout ratio on Oslo Børs",
+        "tittel": "Lowest payout ratio dividend stocks on Oslo Børs | exday.no",
+        "beskr": ("The {n} Norwegian dividend stocks that pay out the smallest share of their "
+                  "earnings, and why a low payout ratio leaves room for bad years."),
+        "sub": "Sorted by payout ratio (the share of earnings paid as dividend), lowest first.",
+        "maal": ("Payout", lambda a: pst(a["payout_ratio"], 0)),
+        "ruter": [("Average payout", lambda t: pst(sum(a["payout_ratio"] for a in t) / len(t), 0)),
+                  ("Lowest payout", lambda t: pst(t[0]["payout_ratio"], 0))],
+    },
+}
+
+
+def url_toppliste_en(slug_nb):
+    return f'/en/stocks/{TOPPLISTER_EN[slug_nb]["slug"]}/'
+
+
+def _toppliste_tekst_en(slug, topp, alle):
+    """(overskrift, avsnitt) for listen, regnet ut fra denne kjøringens tall."""
+    import statistics
+    y = [a.get("utbytte_yield") or 0 for a in alle if (a.get("utbytte_yield") or 0) > 0]
+    median_bors = statistics.median(y) if y else 0
+    n = len(topp)
+    if slug == "hoyest-utbytte":
+        ukjent = sum(1 for a in topp if not a.get("payout_ratio"))
+        over100 = sum(1 for a in topp if (a.get("payout_ratio") or 0) > 100)
+        lange = sum(1 for a in topp if (a.get("ar_med_utbytte") or 0) >= 10)
+        if ukjent + over100:
+            utbetaling = (f"Of the {n} stocks on this list, {over100} pay out more than they earn, and "
+                          f"for {ukjent} we have no earnings figure. A blank payout ratio means unknown, "
+                          f"not low. That leaves {ukjent + over100} of {n} where the payout ratio does "
+                          f"not confirm that the dividend is covered.")
+        else:
+            utbetaling = (f"All {n} stocks on the list have a known payout ratio below 100%, which is "
+                          f"unusual for a high-yield list.")
+        return "What a high yield actually means", [
+            f"The dividend yield is the dividend divided by the share price, so it rises when the "
+            f"price falls just as it does when the dividend grows. A stock far above the median on "
+            f"Oslo Børs ({pst(median_bors, 2)}) is first of all a question: what is the market "
+            f"pricing in that you have not seen yet?",
+            utbetaling,
+            f"{lange} of them have paid a dividend for ten years or more. A short history is not a "
+            f"warning in itself, but it means the company has not been seen through a downturn.",
+            "Watch for one-off payments. A company that sells a business and pays out the proceeds "
+            "shows a spectacular yield for twelve months, and then it is gone. The sign is a single "
+            "year that stands far above the others in the dividend history.",
+        ]
+    if slug == "utbyttevekst":
+        ty = [a.get("utbytte_yield") or 0 for a in topp if (a.get("utbytte_yield") or 0) > 0]
+        median_liste = statistics.median(ty) if ty else 0
+        return "How to read dividend growth", [
+            "The figure is the compound annual growth rate (CAGR) of the dividend paid over five "
+            "whole years. It measures how fast the payout has grown, not how much you get today, "
+            "and not whether the growth can continue.",
+            "The main trap is the starting point. A company that cut its dividend hard five years "
+            "ago and has since recovered gets a large growth rate for getting back to where it was. "
+            "Look at the whole dividend history, not only the percentage: a steady rise is very "
+            "different from a V-shaped recovery.",
+            f"High growth and a high yield rarely come together. A company that already pays out "
+            f"most of its profit has little left to raise. The median yield on this list is "
+            f"{pst(median_liste, 2)}, against {pst(median_bors, 2)} for the whole exchange.",
+            "For a long-term portfolio the growth list often matters most. A stock yielding 3% "
+            "today that raises its dividend by 10% a year will pass a stock yielding 7% that stands "
+            "still. It only takes time.",
+        ]
+    if slug == "konsistente-utbytteaksjer":
+        from collections import Counter
+        storst, antall = Counter(a.get("sektor") or "" for a in topp).most_common(1)[0]
+        under = sum(1 for a in topp if 0 < (a.get("utbytte_yield") or 0) < median_bors)
+        return "Why consistency is worth measuring", [
+            "This list counts how many years in a row the company has paid a dividend. One year "
+            "without a dividend resets the streak, even for a company with a long history "
+            "otherwise. It is the simplest test of whether a company protects its dividend in good "
+            "years and bad, and for a dividend investor it often says more than today's yield.",
+            "A company that has paid a dividend twenty years in a row has done it through the "
+            "financial crisis, the oil price fall of 2014 to 2016 and the pandemic. That is why some "
+            "well-known dividend names rank lower than you might expect: several held back the "
+            "dividend in 2009 or 2020.",
+            f"Note the concentration: {antall} of the {n} stocks here are in "
+            f"{SEKTOR_EN.get(storst, storst).lower()}. Businesses with steady, predictable earnings "
+            f"can carry a fixed dividend, while cyclical companies have to adjust. A portfolio built "
+            f"from this list alone is poorly spread.",
+            f"Consistency and a high yield are different things. {under} of the {n} stocks here "
+            f"yield less than the exchange median of {pst(median_bors, 2)}.",
+        ]
+    return "What a low payout ratio tells you", [
+        "The payout ratio is the dividend divided by earnings per share. A low ratio means the "
+        "company keeps most of its profit and has room to hold the dividend even if earnings fall.",
+        "A company that pays out 30% of its profit can see earnings halve and still pay the same. "
+        "One that pays out 95% has no such buffer.",
+        "The list only includes companies with a known payout ratio between 0 and 100%. Companies "
+        "without an earnings figure are left out on purpose: a missing figure is unknown, not low.",
+        f"The other side is that a low payout and a high yield rarely go together. Read the list "
+        f"with today's yield: a stock with a low payout ratio and a yield near the exchange median "
+        f"of {pst(median_bors, 2)} is usually a sounder starting point than the top of the "
+        f"high-yield list.",
+    ]
+
+
+def toppliste_side_en(slug, aksjer, today):
+    """Hele den engelske topplisten som HTML, eller None når listen er tom."""
+    today = datetime.date.fromisoformat(str(today)[:10])
+    cfg = TOPPLISTER_EN[slug]
+    topp = fs.toppliste_utvalg(aksjer, slug)
+    if not topp:
+        return None
+    n = len(topp)
+    maal = cfg["maal"]
+    rader = [_rad_en(a, today, rang=i, maal=(maal[1](a) if maal else None))
+             for i, a in enumerate(topp, 1)]
+    ruter = fs.tallruter_html([("Companies", str(n))] + [(e, f(topp)) for e, f in cfg["ruter"]],
+                              "The list in figures")
+    overskrift, avsnitt = _toppliste_tekst_en(slug, topp, aksjer)
+    tekst = "\n  ".join(f"<p>{html.escape(t)}</p>" for t in avsnitt)
+    andre = "".join(f'<li><a href="{url_toppliste_en(s)}">{html.escape(c["smule"])}</a></li>'
+                    for s, c in TOPPLISTER_EN.items() if s != slug)
+    smule, ld = _smule([("Stocks", "/en/stocks/"), (cfg["smule"], url_toppliste_en(slug))])
+    liste_ld = {"@type": "ItemList", "name": cfg["h1"], "numberOfItems": n,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i,
+                     "url": "https://exday.no" + (url_en(a["ticker"]) if fs.har_engelsk_side(a)
+                                                   else url_nb(a["ticker"])),
+                     "name": kort_navn(a)}
+                    for i, a in enumerate(topp, 1)]}
+    innhold = f"""  {smule}
+  <h1 class="side-h1">{html.escape(cfg["h1"])}</h1>
+  <p class="sub">{html.escape(cfg["sub"])}</p>
+  {ruter}
+  {_tabell_en(rader, cfg["h1"], maal=(maal[0] if maal else None))}
+  <p class="note les">Dividend a year is per share in Norwegian kroner, and the yield is measured
+  against today's share price. Companies on their way off the exchange, or paying out the proceeds
+  of asset sales, are left out of the list.</p>
+  <div class="les liste-tekst"><h2>{html.escape(overskrift)}</h2>
+  {tekst}
+  </div>
+  <div class="les"><h2>Other lists</h2><ul class="en-andre">{andre}</ul></div>"""
+    return _dokument(cfg["tittel"], cfg["beskr"].format(n=n)[:155], url_toppliste_en(slug),
+                     f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld])
+
+
+def generer_topplister_en(aksjer, root_dir, today):
+    """Skriver de fire topplistene under /en/stocks/. Gir slugene som ble skrevet."""
+    import shutil
+    skrevet = []
+    for slug, cfg in TOPPLISTER_EN.items():
+        mappe = os.path.join(root_dir, "en", "stocks", cfg["slug"])
+        side = toppliste_side_en(slug, aksjer, today)
+        if side is None:
+            if os.path.isdir(mappe):
+                shutil.rmtree(mappe)
+            continue
+        os.makedirs(mappe, exist_ok=True)
+        with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+            f.write(side)
+        skrevet.append(cfg["slug"])
+    return skrevet
 
 
 # ── Faste sider (trinn 2, 2026-12-12) ──────────────────────────────────────
@@ -1277,13 +1499,14 @@ def generer_engelske_sider(aksjer, root_dir, today):
     sektorer = generer_sektorsider_en(aksjer, root_dir, today)
     faste = generer_faste_sider_en(aksjer, root_dir)
     generer_kalender_en(aksjer, root_dir, today, fs.DATA_SIST_OPPDATERT)
-    beholdes = {a["ticker"] for a in med} | {"sectors"}
+    lister = generer_topplister_en(aksjer, root_dir, today)
+    beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)
         if os.path.isdir(sti) and navn not in beholdes:
             shutil.rmtree(sti)
     print(f"Engelske sider: {len(med)} aksjer, {len(sektorer)} sektorer, "
-          f"{len(faste)} faste sider + kalender og oversikter")
+          f"{len(faste)} faste sider, {len(lister)} topplister + kalender og oversikter")
     return [a["ticker"] for a in med]
 
 

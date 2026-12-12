@@ -7540,3 +7540,27 @@ Tests: `TestFasteSiderEn` (6) in `test_engelsk.py`.
 - Measured at 320, 390 and 1280 px in both themes: no overflow.
 
 Tests: `TestKalenderEn` (6) in `test_engelsk.py`.
+
+### Step 4, first part: the top lists under `/en/stocks/`
+
+- **Four pages:** `/en/stocks/highest-yield/`, `dividend-growth/`,
+  `consistent-dividends/` and `lowest-payout/` (`TOPPLISTER_EN` in
+  `engelsk.py`, written by `generer_topplister_en()`). The slugs are
+  lower-case, so they cannot collide with a ticker, and the clean-up in
+  `generer_engelske_sider()` keeps them.
+- **One selection for both languages.** `toppliste_utvalg()` and
+  `TOPPLISTE_REGLER` in `fetch_stocks.py` hold the filter and the sort order,
+  and the Norwegian `generer_topplistesider()` uses them too. The two can no
+  longer list different stocks. Regenerated in a copy, the four Norwegian
+  pages differed only by hreflang and «In English».
+- **The analysis text is built in English** from this run's numbers
+  (`_toppliste_tekst_en()`), the same points as `_toppliste_analyse()` but
+  without dashes. It is not a translation and has no entry in
+  `data/tekster_en.json`, so it needs no gate.
+- **The table** is `_rad_en()` with a rank and the list's own figure. A stock
+  without an English page links to the Norwegian page and says so. No price
+  column, as on `/en/stocks/`.
+- `/en/stocks/` links to the four lists.
+- Measured at 320, 390 and 1280 px in both themes: no overflow.
+
+Tests: `TestTopplisterEn` (4) in `test_engelsk.py`.

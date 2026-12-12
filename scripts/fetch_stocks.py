@@ -11072,6 +11072,35 @@ def _toppliste_analyse(slug, topp, alle):
 """
 
 
+# Hvilke aksjer som står på hver toppliste, felles for de norske og de
+# engelske topplistene (engelsk.py), så de to aldri viser forskjellige aksjer.
+# (filter, sorteringsnøkkel, synkende)
+TOPPLISTE_REGLER = {
+    "hoyest-utbytte": (lambda a: a.get("utbytte_yield", 0) > 0,
+                       lambda a: a.get("utbytte_yield", 0), True),
+    "utbyttevekst": (lambda a: (vekst_5ar_vist(a) or 0) > 0,
+                     lambda a: a.get("utbytte_vekst_5ar", 0), True),
+    "konsistente-utbytteaksjer": (lambda a: _stabile_ar(a) > 0,
+                                  lambda a: (_stabile_ar(a), a.get("utbytte_yield") or 0), True),
+    "lavest-payout": (lambda a: 0 < a.get("payout_ratio", 0) < 100,
+                      lambda a: a.get("payout_ratio", 0), False),
+}
+TOPPLISTE_ANTALL = 20
+
+
+def toppliste_utvalg(aksjer, slug, n=TOPPLISTE_ANTALL):
+    """De n første aksjene på topplisten `slug`, bare aksjer i_rangering()."""
+    filt, nokkel, synkende = TOPPLISTE_REGLER[slug]
+    return sorted([a for a in aksjer if filt(a) and i_rangering(a)],
+                  key=nokkel, reverse=synkende)[:n]
+
+
+def engelsk_toppliste_sti(slug):
+    """/en/stocks/{engelsk slug}/ for topplisten."""
+    import engelsk
+    return engelsk.url_toppliste_en(slug)
+
+
 def generer_topplistesider(aksjer, root_dir):
     """Genererer 4 statiske SEO-sider for kuraterte topplistor."""
     today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
@@ -11083,9 +11112,6 @@ def generer_topplistesider(aksjer, root_dir):
             "h1":       "Aksjer med høyest utbytte",
             "desc_tpl": "De {n} norske aksjene med høyest utbytteyield på Oslo Børs akkurat nå. Oppdatert daglig.",
             "sub":      "Sortert etter direkteavkastning (utbytteyield) — høyest først.",
-            "filter":   lambda a: a.get("utbytte_yield", 0) > 0,
-            "sort_key": lambda a: a.get("utbytte_yield", 0),
-            "reverse":  True,
             "maal":     None,
             "stat_lbl": "Snitt yield",
             "stat_fn":  lambda topp: f'{_pst(sum(a["utbytte_yield"] for a in topp)/len(topp), 1)}',
@@ -11098,9 +11124,6 @@ def generer_topplistesider(aksjer, root_dir):
             "h1":       "Aksjer med best utbyttevekst",
             "desc_tpl": "De {n} norske aksjene med sterkest utbyttevekst siste 5 år på Oslo Børs. CAGR beregnet fra historiske utbyttedata.",
             "sub":      "Sortert etter gjennomsnittlig årlig utbyttevekst siste 5 år (CAGR).",
-            "filter":   lambda a: (vekst_5ar_vist(a) or 0) > 0,
-            "sort_key": lambda a: a.get("utbytte_vekst_5ar", 0),
-            "reverse":  True,
             "maal":     ("Vekst 5 år", lambda a: f'+{_pst(a["utbytte_vekst_5ar"], 1)}/år'),
             "stat_lbl": "Snitt vekst",
             "stat_fn":  lambda topp: f'+{_pst(sum(a["utbytte_vekst_5ar"] for a in topp)/len(topp), 1)}/år',
@@ -11113,9 +11136,6 @@ def generer_topplistesider(aksjer, root_dir):
             "h1":       "Mest konsistente utbytteaksjer",
             "desc_tpl": "De {n} norske aksjene som har betalt utbytte flest år på rad. Konsistens er et sentralt kriterium for utbytteinvestorer.",
             "sub":      "Sortert etter antall år på rad med utbytte — lengst rekke først. Et år uten utbytte bryter rekken.",
-            "filter":   lambda a: _stabile_ar(a) > 0,
-            "sort_key": lambda a: (_stabile_ar(a), a.get("utbytte_yield") or 0),
-            "reverse":  True,
             "maal":     ("År på rad", lambda a: f'{_stabile_ar(a)} år'),
             "stat_lbl": "Snitt år",
             "stat_fn":  lambda topp: f'{_nf(sum(_stabile_ar(a) for a in topp)/len(topp), 0)} år',
@@ -11128,9 +11148,6 @@ def generer_topplistesider(aksjer, root_dir):
             "h1":       "Aksjer med lavest payout ratio",
             "desc_tpl": "De {n} norske aksjene med lavest payout ratio på Oslo Børs. Lav payout betyr at selskapet beholder mer av overskuddet og utbyttet er mer bærekraftig.",
             "sub":      "Sortert etter payout ratio (andel av overskudd utbetalt som utbytte) — lavest først.",
-            "filter":   lambda a: 0 < a.get("payout_ratio", 0) < 100,
-            "sort_key": lambda a: a.get("payout_ratio", 0),
-            "reverse":  False,
             "maal":     ("Payout", lambda a: _pst(a["payout_ratio"], 0)),
             "stat_lbl": "Snitt payout",
             "stat_fn":  lambda topp: f'{_pst(sum(a["payout_ratio"] for a in topp)/len(topp), 0)}',
@@ -11190,16 +11207,13 @@ def generer_topplistesider(aksjer, root_dir):
     alle_slugs = [(l["slug"], l["h1"]) for l in LISTER]
 
     for cfg in LISTER:
-        topp = sorted(
-            [a for a in aksjer if cfg["filter"](a) and i_rangering(a)],
-            key=cfg["sort_key"],
-            reverse=cfg["reverse"]
-        )[:20]
+        topp = toppliste_utvalg(aksjer, cfg["slug"])
 
         if not topp:
             continue
 
         n = len(topp)
+        en_sti = engelsk_toppliste_sti(cfg["slug"])
         desc = cfg["desc_tpl"].format(n=n)
         analyse_html = _toppliste_analyse(cfg["slug"], topp, aksjer)
         # Den tette tabellen fra forsiden, /aksjer/ og sektorsidene (06.12.2026),
@@ -11249,7 +11263,7 @@ def generer_topplistesider(aksjer, root_dir):
   <script src="/assets/consent.js" defer></script>
   <title>{cfg['tittel']} | exday.no</title>
   <meta name="description" content="{desc}"/>
-  <link rel="canonical" href="https://exday.no/aksjer/{cfg['slug']}/"/>
+  <link rel="canonical" href="https://exday.no/aksjer/{cfg['slug']}/"/>{engelsk_hreflang(f"/aksjer/{cfg['slug']}/", en_sti)}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>
@@ -11289,6 +11303,7 @@ def generer_topplistesider(aksjer, root_dir):
   {brod_html}
   <h1 class="side-h1">{cfg['h1']}</h1>
   <p class="sub">{cfg['sub']}</p>
+  <p style="margin:-1rem 0 1rem;font-size:0.85rem;"><a href="{en_sti}" hreflang="en" lang="en">In English</a></p>
   {tallruter_html([
       ("Aksjer", str(n)),
       (cfg["stat_lbl"], cfg["stat_fn"](topp)),
