@@ -7503,3 +7503,29 @@ Tests: `TestSektorsiderEn` (4) in `test_engelsk.py`.
   while `skatt()` in `engelsk.py` writes «risk-free return allowance».
 
 Tests: `TestFasteSiderEn` (6) in `test_engelsk.py`.
+
+### Step 3: the dividend calendar under `/en/dividend-calendar/`
+
+- **The same rows as `/utbyttekalender/`** (`fs.kalender_rader()`), written as a
+  finished table by `kalender_side_en()` in `engelsk.py`: Stock, Ex-dividend
+  date, Last day to buy, Dividend per share, Yield, Payment, Status
+  (Proposed, Approved, Paid), Frequency, Sector. Nothing is translated, so the
+  page always exists. It is rebuilt with the other English pages on every run.
+- **No script.** The search, filters and sorting in `assets/utbyttekalender.js`
+  are Norwegian and are not loaded. The table has the classes of the Norwegian
+  one (`kal-tabell tett-tabell tabell-fast tett-stablet`), so it looks the same.
+- **Links.** A stock with an English page links there, others to the Norwegian
+  page with «(Norwegian page)». The sector links to the English sector page.
+- **Year and meta** follow the Norwegian rules: «2026 and 2027» from
+  `KALENDER_NESTE_AAR_FRA_MND`, and no number in the meta except the years.
+- **`/en/dividend-calendar/exday.ics`** (`kalender_ics_en()`) is the English
+  feed, with UIDs ending `-en@exday.no` so it does not collide with the
+  Norwegian one.
+- **The Norwegian calendar** has hreflang in the hand-written head, outside the
+  `KAL-HODE` markers, and «In English» under the H1 from `lag_kalender_kropp()`.
+- **Menu.** «Calendar» is in the English menu. With four links it was 79 px too
+  wide at 390 px, so under 30rem the logo stands without the word mark and
+  «Sectors» is left out (reached from `/en/stocks/` and the breadcrumbs).
+- Measured at 320, 390 and 1280 px in both themes: no overflow.
+
+Tests: `TestKalenderEn` (6) in `test_engelsk.py`.

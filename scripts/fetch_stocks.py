@@ -13769,6 +13769,8 @@ def lag_kalender_kropp(rader, i_dag, hentet=None):
         '    <div class="space-y-3 max-w-3xl">',
         '      ' + brodsmule(KALENDER_STI)[0],
         f'      <h1 class="side-h1">Utbyttekalender {aar}</h1>',
+        '      <p class="til-engelsk" style="margin:0;font-size:0.85rem;"><a href="/en/dividend-calendar/" '
+        'hreflang="en" lang="en" class="inline-flex items-center min-h-11 underline">In English</a></p>',
         '      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les">'
         'Du må eie aksjen før ex-datoen for å få utbyttet, så siste dag å kjøpe er børsdagen før. '
         'Her er alle ex-datoene på Oslo Børs og Euronext Growth i år, med beløp, kjøpsfrist og '
