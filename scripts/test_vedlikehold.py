@@ -93,6 +93,81 @@ class TestFusjon(unittest.TestCase):
         self.assertEqual(r["ut_vedtatt"], [])
 
 
+class TestAksjepost(unittest.TestCase):
+    """Salg av en aksjepost i et selskap i katalogen (12.12.2026). Måsøval sto
+    uten hendelse i fem måneder fordi ingen av titlene traff UT_MULIG.
+    Titlene er ekte."""
+
+    KAT = {"MAS": ["MAS"], "SALM": ["SALM"], "ITERA": ["ITERA"], "KCC": ["KCC"],
+           "ENH": ["ENH"], "POL": ["POL"], "VEND": ["VEND"], "LSG": ["LSG"],
+           "AKRBP": ["AKRBP"], "AKER": ["AKER"], "WWI": ["WWI", "WWIB"]}
+    NAVN = {"MAS": "Måsøval AS", "SALM": "SalMar ASA", "ITERA": "Itera ASA",
+            "KCC": "Klaveness Combination Carriers ASA", "ENH": "SED Energy Holdings Plc",
+            "POL": "Polaris Media ASA", "VEND": "Vend Marketplaces ASA",
+            "LSG": "Lerøy Seafood Group ASA", "AKRBP": "Aker BP ASA", "AKER": "Aker ASA",
+            "WWI": "Wilh. Wilhelmsen Holding ASA", "WWIB": "Wilh. Wilhelmsen Holding ASA"}
+
+    def kl(self, meldinger):
+        return v.klassifiser(meldinger, self.KAT, navn=self.NAVN)
+
+    def test_maasoval_og_salmar(self):
+        r = self.kl([
+            melding("MAS", "Heimstø har inngått avtale om salg av aksjene i Måsøval til SalMar"),
+            melding("MAS", "Heimstø has entered into an agreement to sell its shares in "
+                    "Måsøval to SalMar", mid=2),
+            melding("SALM", "SalMar enters into agreement to acquire 70% of the shares in "
+                    "Måsøval", mid=3),
+            melding("SALM", "SalMar har inngått avtale om kjøp av 70% av aksjene i Måsøval",
+                    mid=4)])
+        self.assertEqual(len(r["ut_mulig"]), 4)
+        # Meldingene under kjøperen gjelder Måsøval, ikke SalMar.
+        self.assertEqual({tuple(f["tickere"]) for f in r["ut_mulig"]}, {("MAS",)})
+
+    def test_kjoper_utenfor_katalogen(self):
+        r = self.kl([melding("HEIM", "Heimstø har inngått avtale om salg av aksjene i "
+                             "Måsøval til SalMar")])
+        self.assertEqual([f["tickere"] for f in r["ut_mulig"]], [["MAS"]])
+
+    def test_b_aksjen_folger_med(self):
+        r = self.kl([melding("XYZ", "XYZ enters into agreement to acquire 60% of the "
+                             "shares in Wilh. Wilhelmsen Holding")])
+        self.assertEqual(r["ut_mulig"][0]["tickere"], ["WWI", "WWIB"])
+
+    def test_salg_og_kjop_som_ikke_er_oppkjop(self):
+        r = self.kl([
+            melding("ITERA", "Itera ASA: Offer to buy back shares in Itera ASA"),
+            melding("KCC", "Block Sale of Existing Shares in Klaveness Combination "
+                    "Carriers ASA completed", mid=2),
+            melding("ENH", "Contemplated secondary placement of existing shares in SED "
+                    "Energy Holdings Plc", mid=3),
+            melding("POL", "Polaris Media ASA (POL): Salg av aksjer i Vend Marketplaces ASA",
+                    mid=4),
+            melding("POL", "Polaris Media ASA (POL): Polaris Media kjøper seg opp til 100 % "
+                    "eierandel i Polaris Media Sør", mid=5),
+            melding("AKRBP", "Successful sale of existing shares in Aker BP ASA", mid=6),
+            melding("AKBM", "Flaggemelding – DNB Bank ASA passerer 10 % eierandel i Aker "
+                    "BioMarine ASA", mid=7),
+            melding("AKER", "Aker ASA: Internal transfer of shares in Aker BioMarine in "
+                    "preparation for completion of merger", mid=8)])
+        self.assertEqual(r["ut_mulig"], [])
+
+    def test_kjop_av_selskap_utenfor_katalogen(self):
+        r = self.kl([melding("LSG", "Lerøy Seafood Group ASA: Lerøy enters into an agreement "
+                             "to acquire 47.7% of the shares in Sjøtroll Havbruk")])
+        self.assertEqual(r["ut_mulig"], [])
+
+    def test_lengste_navn_vinner(self):
+        # «Aker» er et prefiks av «Aker BP»; tittelen gjelder Aker BP.
+        self.assertEqual(v.aksjepost_i(
+            "XYZ agrees to acquire all shares in Aker BP ASA",
+            v.navneliste(self.KAT, self.NAVN)), "AKRBP")
+
+    def test_uten_navn_som_for(self):
+        r = v.klassifiser([melding("MAS", "Heimstø has entered into an agreement to sell its "
+                                   "shares in Måsøval to SalMar")], self.KAT)
+        self.assertEqual(r["ut_mulig"], [])
+
+
 class TestHjemland(unittest.TestCase):
     KAT = {**KATALOG, "CADLR": ["CADLR"]}
 

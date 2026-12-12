@@ -7300,3 +7300,27 @@ pages, `/aksjer/`, the Havbruk sector page, five English pages and the English
 overview change (81 → 80 companies), and nothing else.
 
 Tests: `TestMasHendelse` (2).
+
+## The maintenance agent sees the sale of a stake (2026-12-12)
+
+Måsøval went five months without an event. Heimstø agreed on 8 July to sell
+about 70 % to SalMar (677856, 677853), and `UT_MULIG` in `vedlikehold.py` knows
+only offers and mergers, so no title matched. The notices also fell before the
+agent's first run, and nothing had looked further back. A scan of every catalog
+issuer's notices (16 months) found MAS the only company on its way out without
+an event.
+
+- `aksjepost_i()` finds a title that names a trade and «aksjene i», «shares in»
+  or «stake in» followed by the name of a company in the catalog. The longest
+  name wins (Aker BP before Aker). `klassifiser()` takes `navn` ({ticker:
+  name}) and puts the notice under «Mulig ut» with the tickers of the company
+  the shares are in, also when the notice sits under the buyer (SalMar) or an
+  issuer outside the catalog. B-shares follow the issuer.
+- `AKSJEPOST_STOY` keeps out placements, block sales, flagging, insider trades,
+  buy-backs and employee programmes. Each of them hit the first draft.
+- **Measured** on all 13 826 exchange-wide notices from 1 June to 12 December
+  and 10 971 titles in the catalog issuers' lists: the new hits are the four
+  Måsøval notices and Cadeler A/S' statement on Cadeler plc's share exchange
+  offer (683075). Every other group is unchanged.
+
+Tests: `TestAksjepost` (7, six fail on the old code).
