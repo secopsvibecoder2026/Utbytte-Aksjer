@@ -7499,8 +7499,17 @@ Tests: `TestSektorsiderEn` (4) in `test_engelsk.py`.
   FAQPage built from its own `<details>`.
 - The Norwegian pages carry hreflang and «In English» under the H1.
 - Measured at 320, 390 and 1280 px in both themes: no overflow.
-- **Open from the translation:** the glossary says «shielding deduction»,
-  while `skatt()` in `engelsk.py` writes «risk-free return allowance».
+- **Fixed from the translation (2026-12-12):** `skatt()` now says «shielding
+  deduction», as the glossary does (`TestOrdlisteISkatt`). The Norwegian pages
+  were corrected and the English ones re-saved in the same commit:
+  - `/faq/`: the 5-year average is whole years, up to five, without registered
+    special dividends, as on `/metode/`; ASK needs an EEA company on a
+    regulated market; the front page shows a selection; «markedssykluser»;
+    no dashes.
+  - `/vilkaar/`: NewsWeb as a source, and Euronext Growth.
+  - `/personvern/`: Euronext Growth, and no dashes.
+  - `/metode/`: the rule for a dividend paid in another company's shares
+    (Hafnia).
 
 Tests: `TestFasteSiderEn` (6) in `test_engelsk.py`.
 
