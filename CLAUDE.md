@@ -3003,7 +3003,9 @@ and nothing explained the method. Six changes:
   and the advice disclaimer. Keep it in step when a rule changes.
 - **`/om/`** says the site is made by one private person. The owner chose
   not to publish a name or an e-mail address yet. Contact goes through
-  Facebook and GitHub. To add a name later, put it in «Hvem står bak» and add
+  Facebook only: the links to the GitHub repository were removed from `/om/`,
+  `/en/about/`, `/avnoteringer/` and `robots.txt` on 2026-12-12, at the owner's
+  request. Do not add the repository address to a published page. To add a name later, put it in «Hvem står bak» and add
   a `Person` as `founder` of the `Organization` in the page's JSON-LD.
   `sjekk_plassholdere.py --streng` runs in CI and fails while any
   `[STORE-BOKSTAVER]` placeholder remains in a published page. AI is

@@ -9,6 +9,6 @@ Disallow: /*?sammenlign=
 # /promo/ er grafikk og maler til sosiale medier, ikke innhold for lesere.
 # ?aksje= er SPA-parametre – de individuelle aksjesidene finnes under /aksjer/<ticker>/
 # Automatisert scraping og massenedlasting av innhold er ikke tillatt.
-# Kontakt: github.com/secopsvibecoder2026/utbytte-aksjer
+# Kontakt: https://exday.no/om/#kontakt
 
 Sitemap: https://exday.no/sitemap.xml
