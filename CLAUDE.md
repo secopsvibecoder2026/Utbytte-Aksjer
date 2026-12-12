@@ -5226,8 +5226,10 @@ split and ISIN change in February 2026 had left Yahoo's history unusable:
 emptied-out property company.
 
 **The company is `Bevest ASA`, not `BEWI Invest ASA`.** It was entered under the
-latter on the day of the correction, from the merger announcement — but the name
-was changed at listing. The first successful fetch settled it: Yahoo returns
+latter on the day of the correction, from the merger announcement. The name was
+changed later: the general meeting of June 2026 adopted «Bevest», registered on
+8 June (NewsWeb 675615). (This file said until 2026-12-12 that the name changed
+at listing; the company text had it right.) The first successful fetch settled it: Yahoo returns
 «Bevest ASA» and Euronext lists it as «BEVEST», and two independent sources
 agreeing beats an inference from the merger documents. Fixed in `tickers.json`
 the next day.
@@ -7349,3 +7351,30 @@ text kept saying «årlig utbytte» for three more weeks.
 - **`/status` keeps the finding open** while the quoted sentence still stands
   in `data/tickers.json`, and lists it under «Klar for agent» for
   `selskapstekst`, with `oversetter` when the text has an English translation.
+
+## Nine company texts from translation round 3 (2026-12-12)
+
+Checked against the notices, fixed in Norwegian through
+`valider_innledning.py --skriv` and in English through `oversett.py --skriv` in
+the same commit.
+
+- **BEWI, BINT:** both said BEWI has paid nothing since 2022. BEWI paid an
+  extraordinary dividend with ex-date 2 December 2026, approved by an EGM on
+  1 December (685533, 685546). The texts now say so and speak of a way back to
+  an *ordinary* dividend.
+- **SKUE:** the owner bodies of both banks approved the merger with Romerike on
+  8 December (688423); completion is planned for 1 September 2027, subject to
+  the authorities. A sentence that mixed a main clause with an at-clause was
+  split.
+- **PEN:** the fourth distribution of 2026 (ex 1 December, 686765) is also
+  paid-in capital, so the text says «alle fire i 2026».
+- **AKAST:** the text said the May 2026 payment was «et eget utbytte» from the
+  HMH listing and that money from NES Fircroft was expected. The May notice
+  (673290) bases it on the 2025 accounts and classifies it as paid-in capital,
+  and NES Fircroft paid its distribution in October (683754). «Hvert kvartal»
+  now says the amounts followed the sales.
+- **REACH:** «Da denne teksten ble skrevet i oktober 2026» is now «Per desember
+  2026»; no payment has been announced since.
+- **GSF, HUNT, CAMBI:** word order, a missing «det», and «frem» → «fram».
+- **BINT's name** was right in the company text and wrong in this file (see
+  «KMCP → BINT»).
