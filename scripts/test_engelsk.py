@@ -275,6 +275,44 @@ class TestTopplisterEn(unittest.TestCase):
                       en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
 
 
+class TestRapportkalenderEn(unittest.TestCase):
+    """/en/report-calendar/ (trinn 4, 2026-12-12)."""
+
+    def test_samme_datoer_som_den_norske(self):
+        data = _data()
+        side = en.rapportkalender_side_en(data, DAG)
+        kommende, _ = fs.rapport_kommende(data, DAG)
+        self.assertEqual(re.findall(r'tett-ticker">([^<]+)<', side), [h["ticker"] for h in kommende])
+
+    def test_faq_ordrett_og_ingen_norsk(self):
+        data = _data()
+        side = en.rapportkalender_side_en(data, DAG)
+        tittel = re.search(r"<title>(.*?)</title>", side).group(1)
+        self.assertLessEqual(len(html.unescape(tittel)), fs.TITTEL_MAKS)
+        for q, sv in en.rapport_faq_en():
+            self.assertIn(html.escape(sv), side)
+            self.assertIn(json.dumps(sv, ensure_ascii=False), side)
+        import oversett
+        norsk = re.compile(r"\b(utbytte\w*|aksje\w*|og|siste|selskapet|rapport\w*kalender)\b", re.I)
+        navn = sorted({en.kort_navn(a) for a in data} | set(oversett.ordliste().get("egennavn", [])),
+                      key=len, reverse=True)
+        tekst = _synlig_tekst(side).replace("Oslo Børs", "")
+        for n in navn:
+            tekst = tekst.replace(n, "")
+        self.assertEqual(norsk.findall(tekst), [])
+        self.assertNotIn("—", re.search(r'liste-tekst">(.*?)</div>', side, re.S).group(1))
+
+    def test_norsk_side_peker_til_engelsk(self):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        fs.generer_rapportkalender(_data(), rot, DAG)
+        side = open(os.path.join(rot, "rapportkalender", "index.html"), encoding="utf-8").read()
+        self.assertIn('hreflang="en" href="https://exday.no/en/report-calendar/"', side)
+        self.assertIn('<a href="/en/report-calendar/" hreflang="en" lang="en">In English</a>', side)
+        en.generer_engelske_sider(_data(), rot, DAG)
+        self.assertTrue(os.path.isfile(os.path.join(rot, "en", "report-calendar", "index.html")))
+
+
 class TestFasteSiderEn(unittest.TestCase):
     """/en/about/, /en/method/, /en/privacy/, /en/terms/ og /en/faq/ (trinn 2)."""
 

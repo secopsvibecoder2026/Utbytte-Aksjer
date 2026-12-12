@@ -7564,3 +7564,22 @@ Tests: `TestKalenderEn` (6) in `test_engelsk.py`.
 - Measured at 320, 390 and 1280 px in both themes: no overflow.
 
 Tests: `TestTopplisterEn` (4) in `test_engelsk.py`.
+
+### Step 4, second part: the report calendar under `/en/report-calendar/`
+
+- **The same dates as `/rapportkalender/`.** `rapport_kommende()` in
+  `fetch_stocks.py` gives the upcoming report dates and the months, and both
+  languages use it. Regenerated in a copy, the Norwegian page differed only
+  by hreflang and «In English».
+- **Written by `rapportkalender_side_en()`** as finished HTML: tiles, month
+  jumps, the analysis (`_rapport_tekst_en()`, built from this run's numbers),
+  one table per month (Stock, Report, Yield, Ex-dividend, Sector) and a FAQ
+  whose FAQPage matches the visible text word for word (`rapport_faq_en()`).
+  The page is removed when there are no upcoming dates.
+- **No «Recently published».** The report summaries are Norwegian (step 5),
+  so the page links to the Norwegian report calendar for them.
+- Linked from `/en/stocks/` and `/en/dividend-calendar/`, not the menu (the
+  menu is full at 390 px).
+- Measured at 320, 390 and 1280 px in both themes: no overflow.
+
+Tests: `TestRapportkalenderEn` (3) in `test_engelsk.py`.
