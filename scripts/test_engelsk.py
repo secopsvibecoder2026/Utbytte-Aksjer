@@ -286,6 +286,75 @@ class TestFasteSiderEn(unittest.TestCase):
         self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
 
 
+class TestKalenderEn(unittest.TestCase):
+    """/en/dividend-calendar/ (trinn 3 av den engelske utvidelsen, 2026-12-12)."""
+
+    def test_alle_rader_og_riktige_lenker(self):
+        data = _data()
+        dag = datetime.date(2026, 12, 12)
+        side = en.kalender_side_en(data, dag, "2026-12-12T17:00:00Z")
+        rader = fs.kalender_rader(data, dag)
+        tbody = side.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+        self.assertEqual(tbody.count("<tr>"), len(rader))
+        self.assertEqual(side.count("<h1"), 1)
+        self.assertIn('<link rel="canonical" href="https://exday.no/en/dividend-calendar/"/>', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/utbyttekalender/"', side)
+        per_ticker = {a["ticker"]: a for a in data}
+        for r in rader:
+            if fs.har_engelsk_side(per_ticker[r["ticker"]]):
+                self.assertIn(f'href="/en/stocks/{r["ticker"]}/"', tbody)
+            else:
+                self.assertIn(f'href="/aksjer/{r["ticker"]}/" hreflang="nb"', tbody)
+        self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", side).group(1)), fs.TITTEL_MAKS)
+
+    def test_ingen_norsk_tekst(self):
+        data = _data()
+        import oversett
+        egennavn = oversett.ordliste().get("egennavn", [])
+        norsk = re.compile(r"\b(utbytte\w*|aksje\w*|og|siste|årlig|kvartalsvis|vedtatt|foreslått|"
+                           r"betalt|kjøp|ingen)\b", re.I)
+        tekst = _synlig_tekst(en.kalender_side_en(data, datetime.date(2026, 12, 12))).replace("Oslo Børs", "")
+        for n in sorted({en.kort_navn(a) for a in data} | {fs._kort_selskapsnavn(a["navn"]) for a in data}
+                        | set(egennavn), key=len, reverse=True):
+            tekst = tekst.replace(n, "")
+        self.assertEqual(norsk.findall(tekst), [])
+
+    def test_aaret_folger_den_norske_siden(self):
+        self.assertEqual(en.kalenderaar_en(datetime.date(2026, 11, 30)), "2026")
+        self.assertEqual(en.kalenderaar_en(datetime.date(2026, 12, 1)), "2026 and 2027")
+        self.assertEqual(en.kalenderaar_en(datetime.date(2027, 1, 2)), "2027")
+        # Ingen tall som flytter seg i beskrivelsen, bare årstallene.
+        self.assertEqual(set(re.findall(r"\d+", en.kalender_meta_en(datetime.date(2026, 12, 12)))),
+                         {"2026", "2027"})
+
+    def test_ics(self):
+        data = _data()
+        ics = en.kalender_ics_en(data, datetime.date(2026, 12, 12))
+        antall = len(fs.kalender_rader(data, datetime.date(2026, 12, 12)))
+        self.assertEqual(ics.count("BEGIN:VEVENT"), antall)
+        self.assertTrue(ics.endswith("END:VCALENDAR\r\n"))
+        for linje in ics.split("\r\n"):
+            self.assertLessEqual(len(linje.encode("utf-8")), 75)
+        self.assertNotIn("Siste dag", ics)
+        self.assertIn("-en@exday.no", ics)
+
+    def test_norsk_kalender_peker_hit(self):
+        kropp = fs.lag_kalender_kropp([], datetime.date(2026, 12, 12))
+        self.assertIn('href="/en/dividend-calendar/" hreflang="en"', kropp)
+        with open(os.path.join(ROT, "utbyttekalender", "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        self.assertIn('hreflang="en" href="https://exday.no/en/dividend-calendar/"', nb)
+        # Hreflang står utenfor markørene, så datakjøringen ikke tar den.
+        self.assertLess(nb.index("<!--KAL-HODE:SLUTT-->"), nb.index('hreflang="en"'))
+
+    def test_skrives_med_de_andre_sidene(self):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        en.generer_engelske_sider(_data(), rot, DAG)
+        for fil in ("index.html", "exday.ics"):
+            self.assertTrue(os.path.isfile(os.path.join(rot, "en", "dividend-calendar", fil)))
+
+
 class TestSammeUtseende(unittest.TestCase):
     """Den engelske aksjesiden bruker de samme delene som den norske."""
 
