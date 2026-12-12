@@ -125,6 +125,19 @@ det virker bare når samme tall har samme navn og samme enhet hver gang:
   resultat» etter «Resultat»), og nevn engangsposten i `resultat` med
   selskapets egne ord og beløp.
 
+### 2b. Les selskapsteksten
+
+Les selskapsteksten («Om selskapet») før du skriver, og hold den opp mot
+kildefila mens du leser rapporten:
+
+```bash
+python -c "import sys,json; sys.path.insert(0,'scripts'); from utvid_beskrivelser import _manuell_del; print(_manuell_del(next(t['beskrivelse'] for t in json.load(open('data/tickers.json')) if t['ticker']=='DNB')))"
+```
+
+Teksten skrives én gang og leses ikke på nytt av noen andre sjekk. Rapporten
+er derfor stedet der det merkes at den har gått ut på dato. Funnene går i
+punkt 5 under «Commit, PR og rapport». Du retter ikke teksten selv.
+
 ### 3. Skriv oppsummeringen
 
 Skriv den som JSON til en fil i scratchpad-katalogen. Eksempelet er laget
@@ -295,11 +308,17 @@ git status --short          # bare data/rapporter/ skal stå igjen
 
 **Kjører flere rapportagenter samtidig**, får hver sin worktree. Da committer
 du bare `data/rapporter/` på worktree-grenen og pusher ikke. Økten som startet
-deg samler bunkene i én PR.
+deg samler bunkene i én PR, og tar med punkt 5 og 6 fra hver agent i
+PR-beskrivelsen.
 
 Branch `claude/github-jobs-failing-mqrzng`. Commit bare `data/rapporter/` med
 en melding som navngir selskapene og periodene. Push og åpne en PR. **Ikke
 flett den selv.** Brukeren leser oppsummeringene og gir beskjed.
+
+**PR-beskrivelsen har to faste avsnitt**, med nøyaktig disse overskriftene:
+`## Selskapsteksten mot rapporten` (punkt 5) og `## Funn underveis` (punkt 6).
+Statussjekken (`.claude/skills/status/SKILL.md`) leser dem derfra og holder
+funnene åpne til de er rettet, så de ikke forsvinner med samtalen.
 
 Avslutt med:
 
@@ -308,9 +327,37 @@ Avslutt med:
 2. **Delingstekstene**, ferdige til å lime inn, med lenken under hver.
 3. **Én hel oppsummering** gjengitt, så brukeren kan lese stilen.
 4. **Tall du er usikker på**, med linjen i kilden de kom fra.
-5. **Funn underveis:** noe i rapporten som motsier aksjesiden vår (et annet
+5. **Selskapsteksten mot rapporten**, for hvert selskap, også når alt stemmer
+   (skriv da «MEDI: ingen avvik»). Les teksten setning for setning mot
+   rapporten og utbyttemeldingene i kildefila. Et funn er:
+   - en påstand som rapporten eller meldingene har gjort utdatert: en ny
+     utbyttepolitikk eller frekvens, et salg eller kjøp som er gjennomført, en
+     ny eier, et utbytte som nå er tilbakebetaling av innbetalt kapital;
+   - noe som står i framtid om en dato som har passert («skulle bli
+     majoritetseier fra april 2026»), eller en søknad, innkalling eller plan
+     som nå er vedtatt («ba generalforsamlingen om fullmakt»);
+   - en påstand om selskapets planer eller tro som du ikke finner i noen
+     melding («har sagt at det har tro på å holde dagens nivå»);
+   - ordene som avgrenser utbyttepolitikken: «minst», «rundt», «inntil» og
+     «approximately» er ulike påstander. SpareBank 1 Sør-Norges tekst sa
+     «minst halvparten», rapporten sier «approximately 50%»;
+   - et oppkjøp, en fusjon, en avvikling eller en pause i utbyttet som
+     rapporten nevner, men som teksten ikke sier noe om. Si også om selskapet
+     har en `hendelse` i `data/tickers.json`.
+
+   For hvert funn: **setningen ordrett** slik den står i teksten (statussjekken
+   søker etter den), hva kilden sier, meldingens id og et forslag til ny
+   setning. Ikke rett teksten selv. Den lagres bare gjennom
+   `valider_innledning.py --skriv` av selskapstekstagenten, og en engelsk
+   oversettelse oversettes på nytt i samme commit.
+
+   Medistim viser hvorfor punktet finnes: rapportrunden 22.11.2026 fant at
+   utbyttet var blitt kvartalsvis, og utbytteraten ble rettet. Teksten sa
+   fortsatt at politikken var et årlig utbytte, til oversetteren fant det tre
+   uker senere.
+6. **Funn underveis:** noe i rapporten som motsier aksjesiden vår (et annet
    utbytte, en ny ex-dato, en endret utbyttepolitikk). Oppgi meldingens id.
-   Ikke rett det selv. Sammenlign særlig disse tre med aksjesiden, for her
+   Ikke rett det selv. Sammenlign særlig disse med aksjesiden, for her
    har rapportrunden funnet feil før:
    - **Frekvensen.** Står siden på «Halvårlig» eller «Kvartalsvis», men
      selskapet betaler ett ordinært utbytte i året og et tillegg innimellom,
@@ -321,11 +368,7 @@ Avslutt med:
      deles i to utbetalinger i året, er «Halvårlig» riktig selv om den andre
      kalles «additional» og vedtas etter fullmakt (AFG, WWI, AKER). Da er det
      ikke et funn.
-   - **Utbyttepolitikken i selskapsteksten.** Ordene som avgrenser betyr noe:
-     «minst», «rundt», «inntil» og «approximately» er ulike påstander.
-     SpareBank 1 Sør-Norges tekst sa «minst halvparten», rapporten sier
-     «approximately 50%».
    - **Beløpet per aksje** mot det siden viser som annonsert utbytte, og
      valutaen. Et beløp i dollar er aldri kroner.
-6. PR-lenken, og hvor mange rapporter som fortsatt venter
+7. PR-lenken, og hvor mange rapporter som fortsatt venter
    (`python scripts/kvartalsrapport.py --ko`).

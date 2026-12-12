@@ -7324,3 +7324,28 @@ an event.
   offer (683075). Every other group is unchanged.
 
 Tests: `TestAksjepost` (7, six fail on the old code).
+
+## The rapport agent reads the company text against the report (2026-12-12)
+
+Translation round 2 found company texts that the notices had overtaken weeks
+earlier (MEDI, HSHP, PLSV, CAPT, ELK). No check reads a company text again
+after it is written: the gate in `valider_innledning.py` checks form, and the
+company-text agent checks facts once. The rapport round of 22 November found
+that Medistim's dividend had become quarterly and the rate was fixed, but the
+text kept saying «årlig utbytte» for three more weeks.
+
+- **`.claude/agents/rapport.md`** has a new step 2b: print the company text
+  and hold it against the source file. Point 5 of the agent's report,
+  «Selskapsteksten mot rapporten», is required for every company, also when
+  nothing is wrong. A finding is a claim the report or notices have
+  overtaken, future tense about a date that has passed, a plan or belief no
+  notice states, the qualifiers in the dividend policy, or a takeover, merger,
+  wind-down or pause the text does not mention. Each finding quotes the
+  sentence word for word, with the source, the notice id and a proposed
+  sentence. The agent does not edit the text.
+- **The PR description carries it** under `## Selskapsteksten mot rapporten`
+  and `## Funn underveis`, also when the main session collects several agents'
+  batches into one PR.
+- **`/status` keeps the finding open** while the quoted sentence still stands
+  in `data/tickers.json`, and lists it under «Klar for agent» for
+  `selskapstekst`, with `oversetter` when the text has an English translation.
