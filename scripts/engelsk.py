@@ -556,7 +556,21 @@ TEMA_SKRIPT = """<script>
   })();
 </script>"""
 
-FOOTER = """  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+def _footer():
+    """Bunnteksten. Lenkene går til de engelske faste sidene der de finnes,
+    ellers til de norske, merket «(Norwegian)»."""
+    lenker = []
+    for slug, nb, navn in (("about", "/om/", "About exday.no"),
+                           ("method", "/metode/", "Method and data sources"),
+                           ("privacy", "/personvern/", "Privacy"),
+                           ("terms", "/vilkaar/", "Terms of use"),
+                           ("faq", "/faq/", "Frequently asked questions")):
+        if har_fast_side_en(slug):
+            lenker.append(f'<a href="/en/{slug}/" style="color:#6b7280;text-decoration:underline;">{navn}</a>')
+        elif slug != "faq":
+            lenker.append(f'<a href="{nb}" lang="nb" style="color:#6b7280;text-decoration:underline;">{navn} (Norwegian)</a>')
+    skille = '\n      <span style="margin:0 0.4rem;">&#183;</span>\n      '
+    return f"""  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
       exday.no is not an investment firm and does not give financial advice.
@@ -564,16 +578,10 @@ FOOTER = """  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5r
       Past dividends are no guarantee of future dividends.
     </p>
     <p style="margin-top:0.5rem;">
-      <a href="/om/" lang="nb" style="color:#6b7280;text-decoration:underline;">About exday.no (Norwegian)</a>
-      <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/metode/" lang="nb" style="color:#6b7280;text-decoration:underline;">Method and data sources (Norwegian)</a>
-      <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/personvern/" lang="nb" style="color:#6b7280;text-decoration:underline;">Privacy (Norwegian)</a>
-      <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/vilkaar/" lang="nb" style="color:#6b7280;text-decoration:underline;">Terms of use (Norwegian)</a>
+      {skille.join(lenker)}
     </p>
   </footer>
-  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>"""
+  <style>.dark .std-footer {{ color:#9ca3af !important; border-color:#1f2937 !important; }} .dark .std-footer a {{ color:#9ca3af !important; }}</style>"""
 
 SOL = ('<svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">'
        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>')
@@ -618,20 +626,21 @@ def _smule(ledd):
     return '<nav class="brodsmule" aria-label="Breadcrumb">' + skille.join(deler) + '</nav>', ld
 
 
-def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False):
+def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
+              adsense=True, ekstra_head="", ekstra_ld=None):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen)."""
     kanonisk = f"https://exday.no{sti_en}"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": kanonisk, "url": kanonisk, "name": tittel,
-         "description": beskr, "inLanguage": "en"}, ld_smule]}
+         "description": beskr, "inLanguage": "en"}, ld_smule] + list(ekstra_ld or [])}
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <script>(function(){{if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');}})()</script>
-{fs.ADSENSE_HEAD}
-{GA_HEAD}
+{fs.ADSENSE_HEAD if adsense else ""}
+{GA_HEAD}{ekstra_head}
   <title>{html.escape(tittel)}</title>
   <meta name="description" content="{html.escape(beskr)}"/>
   <link rel="canonical" href="{kanonisk}"/>{fs.engelsk_hreflang(sti_nb, sti_en)}
@@ -669,7 +678,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False)
   </nav>
 <div class="wrap">
 {innhold}
-{FOOTER}
+{_footer()}
 </div>
 {TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else TEMA_SKRIPT}
 </body>
@@ -948,6 +957,124 @@ def generer_sektorsider_en(aksjer, root_dir, today):
     return sorted(sektorer)
 
 
+# ── Faste sider (trinn 2, 2026-12-12) ──────────────────────────────────────
+#
+# Om, metode, personvern, vilkår og FAQ på engelsk. Teksten er håndskrevet og
+# lagres som HTML i data/tekster_en.json under «side», gjennom porten i
+# oversett.py, med kontrollsum mot den norske siden (norsk_side_kilde()). En
+# utdatert oversettelse vises fortsatt, siden siden ellers ville forsvinne, men
+# oversett.py --ko setter den først i køen. Tellemarkørene (<!--N:aksjer-->)
+# fylles her, siden oppdater_antall_i_sider() går før denne genereringen.
+
+FASTE_SIDER = {
+    "about": {"nb": "/om/", "smule": "About",
+              "tittel": "About exday.no: Norwegian dividend stocks | exday.no",
+              "beskr": "Who runs exday.no, where the dividend figures come from and how the site is checked."},
+    "method": {"nb": "/metode/", "smule": "Method and data sources",
+               "tittel": "Method and data sources | exday.no",
+               "beskr": "How exday.no chooses the dividend yield, which sources each figure comes from, "
+                        "when the data is updated and how it is checked."},
+    "privacy": {"nb": "/personvern/", "smule": "Privacy",
+                "tittel": "Privacy and cookies | exday.no",
+                "beskr": "What exday.no stores, which cookies Google Analytics and AdSense use, "
+                         "and how to change your consent.",
+                "adsense": False,
+                "head": '\n  <script async src="https://fundingchoicesmessages.google.com/i/'
+                        'pub-3981936786393038?ers=1"></script>'},
+    "terms": {"nb": "/vilkaar/", "smule": "Terms of use",
+              "tittel": "Terms of use | exday.no",
+              "beskr": "The terms for using exday.no: no financial advice, no guarantee for the data, "
+                       "and what you may reuse."},
+    "faq": {"nb": "/faq/", "smule": "FAQ",
+            "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
+            "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
+                     "yield and how exday.no works."},
+}
+
+_MARKOR = re.compile(r"(<!--N:(\w+)-->)(.*?)(<!--/N-->)", re.S)
+
+
+def norsk_side_kilde(slug):
+    """Innholdet i den norske siden som oversettes: <body> uten menyen,
+    brødsmulen, skript, stil og bunnteksten, og med tellemarkørene tømt, så et
+    nytt antall aksjer ikke gjør oversettelsen utdatert."""
+    nb = FASTE_SIDER[slug]["nb"]
+    sti = os.path.join(ROT, nb.strip("/"), "index.html")
+    try:
+        with open(sti, encoding="utf-8") as f:
+            t = f.read()
+    except OSError:
+        return ""
+    t = t.split("<body", 1)[-1].split(">", 1)[-1]
+    t = re.split(r"<footer\b", t, 1)[0]
+    t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", t, flags=re.S)
+    t = re.sub(r'<nav class="site-nav".*?</nav>\s*(?:</div>\s*)?', "", t, flags=re.S)
+    t = re.sub(r'<nav class="brodsmule".*?</nav>', "", t, flags=re.S)
+    # Lenken «In English» på den norske siden hører ikke til teksten som oversettes.
+    t = re.sub(r'\s*<p class="til-engelsk".*?</p>', "", t, flags=re.S)
+    t = re.sub(r'<nav\b[^>]*aria-label="(?:Main menu|Hovedmeny)".*?</nav>', "", t, flags=re.S)
+    t = _MARKOR.sub(lambda m: m.group(1) + m.group(4), t)
+    t = re.sub(r"<!--(?!N:|/N).*?-->", "", t, flags=re.S)
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
+
+
+def har_fast_side_en(slug):
+    import oversett
+    return bool((oversett.tekster().get("side") or {}).get(slug, {}).get("tekst"))
+
+
+def _fyll_markorer(tekst, verdier):
+    return _MARKOR.sub(lambda m: m.group(1) + str(verdier.get(m.group(2), m.group(3))) + m.group(4), tekst)
+
+
+def _faq_ld(innhold):
+    """FAQPage fra <details><summary>spørsmål</summary>svar</details>, ordrett."""
+    par = []
+    for d in re.findall(r"<details\b.*?</details>", innhold, flags=re.S):
+        m = re.search(r"<summary\b[^>]*>(.*?)</summary>(.*)</details>", d, flags=re.S)
+        if not m:
+            continue
+        sp, sv = (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in m.groups())
+        if sp and sv:
+            par.append({"@type": "Question", "name": sp,
+                        "acceptedAnswer": {"@type": "Answer", "text": sv}})
+    return [{"@type": "FAQPage", "mainEntity": par}] if par else []
+
+
+def fast_side_en(slug, aksjer):
+    """Den engelske faste siden som HTML, eller "" uten oversettelse."""
+    import oversett
+    rad = (oversett.tekster().get("side") or {}).get(slug) or {}
+    if not rad.get("tekst"):
+        return ""
+    cfg = FASTE_SIDER[slug]
+    innhold = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
+    smule, ld = _smule([(cfg["smule"], f"/en/{slug}/")])
+    return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
+                     f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
+                     ekstra_head=cfg.get("head", ""),
+                     ekstra_ld=_faq_ld(innhold) if slug == "faq" else None)
+
+
+def generer_faste_sider_en(aksjer, root_dir):
+    """Skriver /en/{slug}/ for hver fast side med oversettelse, og fjerner en
+    side som har mistet oversettelsen."""
+    import shutil
+    laget = []
+    for slug in FASTE_SIDER:
+        mappe = os.path.join(root_dir, "en", slug)
+        side = fast_side_en(slug, aksjer)
+        if not side:
+            if os.path.isdir(mappe):
+                shutil.rmtree(mappe)
+            continue
+        os.makedirs(mappe, exist_ok=True)
+        with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+            f.write(side)
+        laget.append(slug)
+    return laget
+
+
 def generer_engelske_sider(aksjer, root_dir, today):
     """Skriver /en/stocks/ og én side per aksje med har_engelsk_side(),
     største først, sektorsidene under /en/stocks/sectors/, og fjerner sider
@@ -965,12 +1092,14 @@ def generer_engelske_sider(aksjer, root_dir, today):
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
         f.write(oversikt_side_en(med, today))
     sektorer = generer_sektorsider_en(aksjer, root_dir, today)
+    faste = generer_faste_sider_en(aksjer, root_dir)
     beholdes = {a["ticker"] for a in med} | {"sectors"}
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)
         if os.path.isdir(sti) and navn not in beholdes:
             shutil.rmtree(sti)
-    print(f"Engelske sider: {len(med)} aksjer, {len(sektorer)} sektorer + oversikter")
+    print(f"Engelske sider: {len(med)} aksjer, {len(sektorer)} sektorer, "
+          f"{len(faste)} faste sider + oversikter")
     return [a["ticker"] for a in med]
 
 

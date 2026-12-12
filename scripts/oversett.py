@@ -26,10 +26,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEKSTER = os.path.join(ROT, "data", "tekster_en.json")
 ORDLISTE = os.path.join(ROT, "data", "ordliste_en.json")
-ARTER = ("sektor", "selskap")
+ARTER = ("sektor", "selskap", "side")
 
 # Engelsk er lengre enn norsk i ord (sammensatte ord deles), men ikke mye.
 ORD_FORHOLD = (0.85, 1.6)
+# De faste sidene kan tilpasses lesere utenfor Norge (FAQ om norsk skatt), så
+# de får mer rom nedover.
+SIDE_FORHOLD = (0.6, 1.6)
 
 # Norske småord som ikke finnes på engelsk. «for» og «i» er utelatt.
 NORSK_RE = re.compile(r"\b(og|ikke|det|som|av|med|også|eller|har|blir|ble|selskapet|"
@@ -49,7 +52,7 @@ def ordliste():
 
 
 def tekster():
-    return _les(TEKSTER, {"sektor": {}, "selskap": {}})
+    return _les(TEKSTER, {"sektor": {}, "selskap": {}, "side": {}})
 
 
 def kontrollsum(tekst):
@@ -63,6 +66,9 @@ def _aksjer():
 
 def kilde(art, nokkel, aksjer=None):
     """Den norske kildeteksten, eller "" når den ikke finnes."""
+    if art == "side":
+        import engelsk
+        return engelsk.norsk_side_kilde(nokkel) if nokkel in engelsk.FASTE_SIDER else ""
     if art == "sektor":
         import sektortekster
         return (sektortekster.SEKTOR_REDAKSJONELL.get(nokkel) or "").strip()
@@ -104,7 +110,8 @@ def valider(art, nokkel, engelsk, norsk, navn=""):
         return ["teksten er tom"]
     liste = ordliste()
     n_no, n_en = len(_ord(norsk)), len(_ord(engelsk))
-    if n_no and not (ORD_FORHOLD[0] <= n_en / n_no <= ORD_FORHOLD[1]):
+    lav_g, hoy_g = SIDE_FORHOLD if art == "side" else ORD_FORHOLD
+    if n_no and not (lav_g <= n_en / n_no <= hoy_g):
         feil.append(f"lengde: {n_en} ord mot {n_no} i kilden (forhold {n_en / n_no:.2f})")
     uten_unntak = engelsk
     for unntak in liste.get("tall_unntak", []):
@@ -165,7 +172,9 @@ def ko(antall):
     data, aksjer = tekster(), _aksjer()
     i_bruk = {a.get("sektor") for a in aksjer.values()}
     # Forsyning har tekst men ingen aksjer siden ELMRA gikk ut; den har ingen side.
-    kandidater = [("sektor", k, 1e9) for k in sektortekster.SEKTOR_REDAKSJONELL if k in i_bruk]
+    import engelsk
+    kandidater = [("side", k, 2e9) for k in engelsk.FASTE_SIDER]
+    kandidater += [("sektor", k, 1e9) for k in sektortekster.SEKTOR_REDAKSJONELL if k in i_bruk]
     # Bare selskaper som kan få en engelsk side (fetch_stocks.kan_faa_engelsk_side()):
     # B-aksjer, sider uten utbyttebevis og selskaper på vei ut av børsen får ingen.
     import fetch_stocks as fs
