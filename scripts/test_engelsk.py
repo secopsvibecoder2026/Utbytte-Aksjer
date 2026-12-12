@@ -355,6 +355,16 @@ class TestKalenderEn(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(rot, "en", "dividend-calendar", fil)))
 
 
+class TestOrdlisteISkatt(unittest.TestCase):
+    """skatt() bruker ordlistens ord for skjermingsfradrag (2026-12-12)."""
+
+    def test_skjermingsfradrag(self):
+        a = next(x for x in _data() if (x.get("inkorporeringsland") or "Norge") == "Norge")
+        tekst = en.skatt(a)
+        self.assertIn("shielding deduction", tekst)
+        self.assertNotIn("risk-free return allowance", tekst)
+
+
 class TestSammeUtseende(unittest.TestCase):
     """Den engelske aksjesiden bruker de samme delene som den norske."""
 

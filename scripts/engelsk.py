@@ -466,7 +466,7 @@ def skatt(a):
                  "your country gives a lower rate, you can get it when the dividend is paid by giving "
                  "your custodian or account operator the documentation, or apply to "
                  f"{lenke} for a refund afterwards, within five years. Shareholders resident in the EEA "
-                 "may instead use the risk-free return allowance where that gives less tax, and "
+                 "may instead claim the shielding deduction where that gives less tax, and "
                  "companies resident in the EEA may be exempt. Your own country may also tax the dividend.")
     else:
         land_en = LAND_EN.get(land, land)
