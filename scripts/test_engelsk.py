@@ -227,6 +227,65 @@ class TestSektorsiderEn(unittest.TestCase):
         self.assertIn('<a href="/en/stocks/sectors/energy/">Energy</a>', oversikt)
 
 
+class TestFasteSiderEn(unittest.TestCase):
+    """/en/about/, /en/method/, /en/privacy/, /en/terms/ og /en/faq/ (trinn 2)."""
+
+    def _sider(self):
+        data = _data()
+        return {s: en.fast_side_en(s, data) for s in en.FASTE_SIDER}
+
+    def test_alle_fem_er_oversatt_og_bygges(self):
+        for slug, side in self._sider().items():
+            self.assertTrue(side, slug)
+            self.assertIn('<html lang="en">', side)
+            self.assertIn(f'<link rel="canonical" href="https://exday.no/en/{slug}/"/>', side)
+            nb = en.FASTE_SIDER[slug]["nb"]
+            self.assertIn(f'hreflang="nb" href="https://exday.no{nb}"', side)
+            self.assertEqual(side.count("<h1"), 1, slug)
+
+    def test_ingen_norsk_tekst_og_ingen_tomme_markorer(self):
+        import oversett
+        egennavn = sorted(oversett.ordliste().get("egennavn", []), key=len, reverse=True)
+        norsk = re.compile(r"\b(utbytte\w*|aksje\w*|og|siste|årlig|selskapet|ingen|ikke|på|av|til)\b", re.I)
+        for slug, side in self._sider().items():
+            tekst = _synlig_tekst(side).replace("Oslo Børs", "")
+            for n in egennavn:
+                tekst = tekst.replace(n, "")
+            self.assertEqual(norsk.findall(tekst)[:5], [], slug)
+            self.assertNotRegex(side, r"<!--N:\w+--><!--/N-->", slug)
+
+    def test_personvern_uten_adsense_med_samtykkeknapp(self):
+        side = self._sider()["privacy"]
+        self.assertNotIn("adsbygoogle", side)
+        self.assertIn("fundingchoicesmessages.google.com", side)
+        self.assertIn("data-samtykke-endre", side)
+        self.assertIn("adsbygoogle", self._sider()["about"])
+
+    def test_faq_har_faqpage_som_staar_paa_siden(self):
+        side = self._sider()["faq"]
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', side, re.S).group(1))
+        faq = next(g for g in ld["@graph"] if g["@type"] == "FAQPage")
+        self.assertGreaterEqual(len(faq["mainEntity"]), 5)
+        tekst = re.sub(r"\s+", " ", _synlig_tekst(side))
+        for q in faq["mainEntity"]:
+            self.assertIn(q["name"], tekst)
+
+    def test_norsk_side_peker_til_engelsk_uten_aa_endre_kilden(self):
+        for slug, cfg in en.FASTE_SIDER.items():
+            with open(os.path.join(ROT, cfg["nb"].strip("/"), "index.html"), encoding="utf-8") as f:
+                nb = f.read()
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', nb)
+            self.assertIn(f'<a href="/en/{slug}/" hreflang="en" lang="en"', nb)
+            # Lenken «In English» er ikke en del av teksten som oversettes.
+            self.assertNotIn("In English", en.norsk_side_kilde(slug))
+
+    def test_bunnteksten_lenker_til_de_engelske_sidene(self):
+        side = en.aksje_side_en(next(x for x in _data() if x["ticker"] == "EQNR"), DAG)
+        for slug in en.FASTE_SIDER:
+            self.assertIn(f'href="/en/{slug}/"', side)
+        self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
+
+
 class TestSammeUtseende(unittest.TestCase):
     """Den engelske aksjesiden bruker de samme delene som den norske."""
 

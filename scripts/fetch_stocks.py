@@ -14987,6 +14987,33 @@ def oppdater_rundet_antall_i_sider(aksjer, root_dir: str):
     return endret
 
 
+def antall_verdier(aksjer):
+    """Tallene bak markørene <!--N:nøkkel-->. Brukes av oppdater_antall_i_sider()
+    og av de engelske faste sidene (engelsk.py), så begge språk har samme tall."""
+    def _tall(a, felt):
+        v = a.get(felt)
+        return v if isinstance(v, (int, float)) else 0
+
+    def _frekvens(etikett):
+        return sum(1 for a in aksjer if a.get("frekvens") == etikett)
+
+    return {
+        "aksjer":    antall_i_katalog(aksjer),
+        "utbytte":   sum(1 for a in aksjer if _tall(a, "utbytte_yield") > 0),
+        "historikk": sum(1 for a in aksjer if _tall(a, "ar_med_utbytte") > 0),
+        "exdato":    sum(1 for a in aksjer if a.get("ex_dato")),
+        "sektorer":  len({a.get("sektor") for a in aksjer if a.get("sektor")}),
+        # Utbyttekalenderen forklarer når på året pengene kommer, og det
+        # svaret er en fordeling av betalingsfrekvens. Skrives tallene som
+        # tekst, drifter de akkurat som aksjetellingen gjorde.
+        "arlig":       _frekvens("Årlig"),
+        "halvarlig":   _frekvens("Halvårlig"),
+        "kvartalsvis": _frekvens("Kvartalsvis"),
+        "manedlig":    _frekvens("Månedlig"),
+        "rapportdato": sum(1 for a in aksjer if a.get("rapport_dato")),
+    }
+
+
 def oppdater_antall_i_sider(aksjer, root_dir: str):
     """Oppdaterer aksjetellingene som står i de håndskrevne sidene.
 
@@ -15009,28 +15036,7 @@ def oppdater_antall_i_sider(aksjer, root_dir: str):
     derfor et rundet tall («over 150») som ikke drifter av at én aksje går
     ut. Se de aktuelle filene.
     """
-    def _tall(a, felt):
-        v = a.get(felt)
-        return v if isinstance(v, (int, float)) else 0
-
-    def _frekvens(etikett):
-        return sum(1 for a in aksjer if a.get("frekvens") == etikett)
-
-    verdier = {
-        "aksjer":    antall_i_katalog(aksjer),
-        "utbytte":   sum(1 for a in aksjer if _tall(a, "utbytte_yield") > 0),
-        "historikk": sum(1 for a in aksjer if _tall(a, "ar_med_utbytte") > 0),
-        "exdato":    sum(1 for a in aksjer if a.get("ex_dato")),
-        "sektorer":  len({a.get("sektor") for a in aksjer if a.get("sektor")}),
-        # Utbyttekalenderen forklarer når på året pengene kommer, og det
-        # svaret er en fordeling av betalingsfrekvens. Skrives tallene som
-        # tekst, drifter de akkurat som aksjetellingen gjorde.
-        "arlig":       _frekvens("Årlig"),
-        "halvarlig":   _frekvens("Halvårlig"),
-        "kvartalsvis": _frekvens("Kvartalsvis"),
-        "manedlig":    _frekvens("Månedlig"),
-        "rapportdato": sum(1 for a in aksjer if a.get("rapport_dato")),
-    }
+    verdier = antall_verdier(aksjer)
 
     monster = re.compile(r"(<!--N:(\w+)-->)(.*?)(<!--/N-->)", re.S)
     ukjente = set()

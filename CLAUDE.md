@@ -7472,3 +7472,34 @@ most useful first:
   Titles over 60 characters drop «on Oslo Børs».
 
 Tests: `TestSektorsiderEn` (4) in `test_engelsk.py`.
+
+### Step 2: about, method, privacy, terms and FAQ under `/en/`
+
+- **Five fixed pages** (`FASTE_SIDER` in `engelsk.py`): `/en/about/`,
+  `/en/method/`, `/en/privacy/`, `/en/terms/` and `/en/faq/`, written by
+  `generer_faste_sider_en()`. A page exists only when its translation is in
+  `data/tekster_en.json`; otherwise it is removed and the footer links to the
+  Norwegian page with «(Norwegian)» (`_footer()`, `har_fast_side_en()`).
+- **The gate has a third kind, `side`.** `oversett.py --kilde side SLUG` gives
+  the Norwegian page as `norsk_side_kilde()` reads it: the body up to the
+  footer, without scripts, styles, menu, breadcrumb and the «In English» line,
+  with the count markers emptied. The checksum is taken of that, so adding the
+  link did not make the translations stale. Pages allow a length ratio of
+  0,6 to 1,6 (`SIDE_FORHOLD`), since tax answers are adapted for readers
+  abroad.
+- **A Norwegian edit does not hide the page.** A stale page translation stays
+  up, and `--ko` lists it first. Translate it again when the Norwegian page
+  changes; `TestFasteSiderEn` does not fail on staleness, or every edit to
+  `/faq/` would break CI.
+- **Markers.** The English pages fill `<!--N:…-->` themselves from
+  `antall_verdier()` in `fetch_stocks.py`, the same values
+  `oppdater_antall_i_sider()` writes.
+- **Privacy carries no AdSense script**, like `/personvern/`, and loads
+  Google's consent tag for the «Change consent» button. `/en/faq/` has a
+  FAQPage built from its own `<details>`.
+- The Norwegian pages carry hreflang and «In English» under the H1.
+- Measured at 320, 390 and 1280 px in both themes: no overflow.
+- **Open from the translation:** the glossary says «shielding deduction»,
+  while `skatt()` in `engelsk.py` writes «risk-free return allowance».
+
+Tests: `TestFasteSiderEn` (6) in `test_engelsk.py`.
