@@ -7378,3 +7378,34 @@ the same commit.
 - **GSF, HUNT, CAMBI:** word order, a missing «det», and «frem» → «fram».
 - **BINT's name** was right in the company text and wrong in this file (see
   «KMCP → BINT»).
+
+## Eleven company texts from translation rounds 4 and 5 (2026-12-12)
+
+The translator flagged sentences the notices had overtaken. Each was checked
+against NewsWeb, fixed in Norwegian through `valider_innledning.py --skriv`
+and re-saved in English in the same commit.
+
+- **VISTIN:** the 2025 dividend was higher than 2024's, not lower, paid in May
+  and November 2026 (665600, 685078).
+- **EIOF:** two dividends in 2026, not one a year (671233, 688334); Viking
+  Reach was sold and delivered in October 2026 (684796).
+- **WEST:** the dividend came back for the third quarter, ex 15 October 2026
+  (684030).
+- **AQUA:** the move to Euronext Growth was decided on 26 November (687473),
+  and existing ASK holders may keep their shares (683894).
+- **NISB:** a merger plan, to be voted on 15 December, completion planned
+  2 August 2027 (686188, 687851). Not written as approved.
+- **BOR:** the extraordinary dividend of November 2026 (685169).
+- **GOD:** the additional dividend was approved on 15 October (684130).
+- **AHTS:** the acquisition was largely completed on 1 October 2026; the
+  sellers became large owners (683400, 683401). «Styreleder» is gone, since the
+  EGM of 8 December elected a new board (688427).
+- **TRSB:** nine-month result instead of the first quarter (686428), and
+  completion around 4 May 2027 after clearance (685232).
+- **BMA:** the liquidity reserve is dated to 30 September 2026 (685857).
+- **AASB:** Selbu and Hegra approved their merger in August 2026 and are to
+  join Eika (679541, 671752).
+
+The gate rejects any figure followed by «kr», so no amounts per share were
+added. Six texts with unclear wording (MGN, SPOG, NRC, SB68, MELG, FFSB) follow
+in a separate change.
