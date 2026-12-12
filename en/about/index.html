@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>About exday.no: Norwegian dividend stocks | exday.no</title>
+  <meta name="description" content="Who runs exday.no, where the dividend figures come from and how the site is checked."/>
+  <link rel="canonical" href="https://exday.no/en/about/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/om/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/about/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/om/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="About exday.no: Norwegian dividend stocks | exday.no"/>
+  <meta property="og:description" content="Who runs exday.no, where the dividend figures come from and how the site is checked."/>
+  <meta property="og:url" content="https://exday.no/en/about/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/about/", "url": "https://exday.no/en/about/", "name": "About exday.no: Norwegian dividend stocks | exday.no", "description": "Who runs exday.no, where the dividend figures come from and how the site is checked.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://exday.no/en/about/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
+    .dark .en-nav-lenke { color: #d1d5db; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Under 30rem står logoen uten ordmerket, og «Sectors» er ute av menyen;
+       sektorene nås fra /en/stocks/ og brødsmulen. Med fire lenker var menyen
+       79 px for bred ved 390 px (12.12.2026). */
+    @media (max-width: 30rem) { .site-nav .site-logo > span { display: none; } .en-nav-valgfri { display: none; } }
+    @media (max-width: 24rem) { .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <div class="site-nav-actions">
+        <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke en-nav-valgfri">Sectors</a>
+        <a href="/en/dividend-calendar/" class="en-nav-lenke">Calendar</a>
+        <a href="/om/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">About</span></nav>
+<header class="mb-8">
+    <h1 class="side-h1 mb-3">About exday.no</h1>
+    <p class="text-gray-500 dark:text-gray-400 text-sm">A free overview of dividend stocks on Oslo Børs, built and run by one private individual.</p>
+  </header>
+
+  <dl class="tallruter tallruter-n4" aria-label="exday.no at a glance"><div class="tallrute"><dt>Stocks covered</dt><dd><!--N:aksjer-->156<!--/N--></dd></div><div class="tallrute"><dt>New figures each trading day</dt><dd>4 times</dd></div><div class="tallrute"><dt>No login needed</dt><dd>Free</dd></div><div class="tallrute"><dt>Checked against the sources</dt><dd>Weekly</dd></div></dl>
+
+  <div class="prose text-gray-700 dark:text-gray-300">
+
+    <h2 id="hvem">Who is behind it</h2>
+
+    <p>exday.no is built and run by one private individual in their spare time, a dividend investor who first made the tool for personal use. The site has no other owners or partners, and no company pays to be covered or to be placed in the lists. The person behind the site may own shares in companies mentioned here. That does not affect the figures, which are fetched and calculated in the same way for every stock.</p>
+
+    <h2 id="bakgrunn">Why exday.no exists</h2>
+
+    <p>exday.no began as a private tool for keeping track of ex-dates and dividends from Norwegian stocks. For a dividend investor on Oslo Børs it takes time to keep track of which companies pay, when the ex-date is, and what the dividend yield really is. There were good tools for foreign stocks, but little made for Oslo Børs.</p>
+
+    <p>Over time came portfolio tracking, a dividend calendar, calculators and a page for every stock. Everything is free and needs no login.</p>
+
+    <h2 id="tallene">How the figures are made</h2>
+
+    <p>The figures are fetched automatically from Yahoo Finance, Euronext and the companies' own notices to Oslo Børs, four times each trading day. Prices in the app are updated about every quarter of an hour while the exchange is open. After each fetch the data is checked automatically, and every week the figures are compared with the primary sources. Each stock page says when the figures for that stock were last fetched.</p>
+
+    <p>How the dividend yield is calculated, which sources are used for what, and where the figures fall short is set out on the page on <a href="/en/method/" class="text-green-700 dark:text-green-400 underline hover:no-underline">method and data sources</a>.</p>
+
+    <h2 id="ai">How AI is used</h2>
+
+    <p>Artificial intelligence (AI) is a tool in the work, not a source of figures. It is used to write and fix code, to draft company descriptions and articles, and to look for errors in the data. That is what makes it possible for one person to run a site covering more than a hundred stocks.</p>
+
+    <ul>
+      <li><strong>The figures</strong> come from the sources above and are calculated by the code. AI does not make up figures.</li>
+      <li><strong>The sentences on the stock pages</strong> that contain figures are built by the code at every fetch, so they always match the figures.</li>
+      <li><strong>Articles and company descriptions</strong> are checked against the primary sources before they are published: calculations are run again, tax rules are checked against Skatteetaten, the Norwegian Tax Administration, and company facts against the companies' own notices.</li>
+      <li><strong>The weekly check</strong> is done by AI agents that compare the figures with the sources and report discrepancies. Each finding is confirmed against the source before anything is changed.</li>
+    </ul>
+
+    <h2 id="funksjoner">What you can use exday.no for</h2>
+
+    <ul>
+      <li><strong>Dividend calendar:</strong> every ex-date on Oslo Børs with the last day to buy, the amount and the status.</li>
+      <li><strong>Stock search and filters:</strong> find stocks by sector, dividend yield, frequency and dividend history.</li>
+      <li><strong>Portfolio tracking:</strong> record purchases and sales and see cost price (FIFO), gains, internal rate of return and dividends received.</li>
+      <li><strong>Tax:</strong> an estimate of dividend tax after the shielding deduction, as a check against the Norwegian tax return.</li>
+      <li><strong>Calculators:</strong> dividends over time with reinvestment, FIRE, and a share savings account against an ordinary account.</li>
+    </ul>
+
+    <p>Your portfolio is stored only in the browser on your device. You can export it as a file and import it on another device.</p>
+
+    <h2 id="inntekter">Income and independence</h2>
+
+    <p>The site is funded by Google AdSense advertising. The ads are chosen by Google, and advertisers have no influence on the content. No company pays for coverage or placement.</p>
+
+    <h2 id="personvern">Privacy</h2>
+
+    <p>Google Analytics and ads are used only with consent, which you give or refuse in Google's consent message. Portfolio data, favourites and settings are stored only in your browser and are never sent to a server. Read more in the <a href="/en/privacy/" class="text-green-700 dark:text-green-400 underline hover:no-underline">privacy policy</a>.</p>
+
+    <h2 id="kontakt">Contact</h2>
+
+    <p>Errors, suggestions and questions are welcome:</p>
+
+    <ul>
+      <li><strong>GitHub:</strong> report errors or suggest features through <a href="https://github.com/secopsvibecoder2026/utbytte-aksjer/issues" target="_blank" rel="noopener noreferrer" class="text-green-700 dark:text-green-400 underline hover:no-underline">GitHub Issues</a></li>
+      <li><strong>Facebook:</strong> write to us on the <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-green-700 dark:text-green-400 underline hover:no-underline">Facebook page</a></li>
+    </ul>
+
+    <p>If you report an error in a figure, it helps a great deal if you name the stock and where you saw the correct figure.</p>
+
+    <h2 id="ansvarsfraskrivelse">Disclaimer</h2>
+
+    <p>exday.no is not an investment firm and does not give investment advice. The content is general information and should not be read as advice to buy or sell securities.</p>
+
+    <p>Past dividends are no guarantee of future dividends, and companies can cut or stop their dividend without warning. The figures may contain errors or be delayed. Check them against Oslo Børs, the company's own reports or your broker before you make a decision.</p>
+
+  </div>
+
+  <div class="mt-10 pt-8 border-t border-gray-200 dark:border-gray-800">
+    <h2 class="text-base font-bold mb-4 text-gray-700 dark:text-gray-300">Read also</h2>
+    <div class="flex flex-col gap-3">
+      <a href="/en/method/" class="les-ogsa-lenke text-sm text-green-700 dark:text-green-400 hover:underline">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span>Method and data sources</span>
+      </a>
+      <a href="/en/faq/" class="les-ogsa-lenke text-sm text-green-700 dark:text-green-400 hover:underline">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Frequently asked questions (FAQ)</span>
+      </a>
+      <a href="/artikler/hva-er-direkteavkastning/" hreflang="nb" class="les-ogsa-lenke text-sm text-green-700 dark:text-green-400 hover:underline">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>What is dividend yield? (in Norwegian)</span>
+      </a>
+    </div>
+  </div>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

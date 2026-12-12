@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <script async src="https://fundingchoicesmessages.google.com/i/pub-3981936786393038?ers=1"></script>
+  <title>Privacy and cookies | exday.no</title>
+  <meta name="description" content="What exday.no stores, which cookies Google Analytics and AdSense use, and how to change your consent."/>
+  <link rel="canonical" href="https://exday.no/en/privacy/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/personvern/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/privacy/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/personvern/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Privacy and cookies | exday.no"/>
+  <meta property="og:description" content="What exday.no stores, which cookies Google Analytics and AdSense use, and how to change your consent."/>
+  <meta property="og:url" content="https://exday.no/en/privacy/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/privacy/", "url": "https://exday.no/en/privacy/", "name": "Privacy and cookies | exday.no", "description": "What exday.no stores, which cookies Google Analytics and AdSense use, and how to change your consent.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://exday.no/en/privacy/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
+    .dark .en-nav-lenke { color: #d1d5db; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Under 30rem står logoen uten ordmerket, og «Sectors» er ute av menyen;
+       sektorene nås fra /en/stocks/ og brødsmulen. Med fire lenker var menyen
+       79 px for bred ved 390 px (12.12.2026). */
+    @media (max-width: 30rem) { .site-nav .site-logo > span { display: none; } .en-nav-valgfri { display: none; } }
+    @media (max-width: 24rem) { .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <div class="site-nav-actions">
+        <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke en-nav-valgfri">Sectors</a>
+        <a href="/en/dividend-calendar/" class="en-nav-lenke">Calendar</a>
+        <a href="/personvern/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Privacy</span></nav>
+<h1 class="side-h1 mb-2">Privacy</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-500 mb-12">Last updated: November 2026 · v4</p>
+
+    <section class="mb-10">
+      <h2 class="section-heading">1. About this site</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        exday.no is an information service that gives an overview of Norwegian dividend stocks listed on Oslo Børs. The site does not collect personal data on its own servers, but uses third-party services from Google that may place cookies on your device, if you consent to it.
+      </p>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        This site complies with the GDPR (General Data Protection Regulation) and Norwegian data protection law, which is overseen by the Norwegian Data Protection Authority, <a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 underline">Datatilsynet</a>.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">2. Cookies</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+        We use cookies for statistics and advertising only if you actively consent to it. Consent is collected by Google's consent tool, which is shown the first time you visit the site from Norway, the EU, the United Kingdom or Switzerland. The tool is certified under IAB Europe's Transparency and Consent Framework (TCF). You can change or withdraw your consent at any time in section 6 below.
+      </p>
+
+      <div class="space-y-5">
+        <div>
+          <p class="font-medium mb-1">Necessary (always active)</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">FCCDCF</code>, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">FCNEC</code>: set by Google's consent tool and store your consent choice.
+            <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">tema</code>: dark or light appearance, stored in the browser and never sent anywhere.
+          </p>
+        </div>
+        <div>
+          <p class="font-medium mb-1">Analytics (requires consent)</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">_ga</code>, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">_gid</code>: Google Analytics 4. Used for anonymised statistics on site traffic (page views, device type, approximate geographic location). IP addresses are anonymised. Duration: 2 years / 24 hours.
+          </p>
+        </div>
+        <div>
+          <p class="font-medium mb-1">Advertising (requires consent)</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Google AdSense: delivers ads through Google's advertising network. Google may use cookies to show relevant ads based on your interests. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 underline">Google's advertising policy</a> for details.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">3. Google Analytics</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        We use Google Analytics 4 to understand how visitors use the site. The data is aggregated and anonymised. We do not see who you are, only patterns such as which pages are popular and which devices are used.
+      </p>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        The data is processed by Google LLC (USA) under the EU's standard data processing terms. Read more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 underline">Google's privacy policy</a>.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">4. Local data storage</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        exday.no stores user preferences and app data directly in your browser through <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">localStorage</code> and the Cache API. None of this data is sent to exday.no's servers or shared with third parties. It exists only on your device.
+      </p>
+      <div class="space-y-3 text-sm">
+        <div class="rounded-lg border border-gray-100 dark:border-gray-800 overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="bg-gray-50 dark:bg-gray-900 text-xs uppercase tracking-wide text-gray-400">
+                <th class="px-4 py-2.5 font-medium">Key</th>
+                <th class="px-4 py-2.5 font-medium">Content</th>
+                <th class="px-4 py-2.5 font-medium hidden sm:table-cell">Purpose</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-gray-600 dark:text-gray-400">
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">fav_aksjer</code></td>
+                <td class="px-4 py-2.5">Tickers you have starred</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Favourites</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">pf_portefoljer</code></td>
+                <td class="px-4 py-2.5">Portfolio names and holdings (tickers + number of shares)</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Portfolio calculations</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">pf_transaksjoner</code></td>
+                <td class="px-4 py-2.5">Purchase and sale history you have entered</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Cost basis and gain/loss</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">pf_historikk</code></td>
+                <td class="px-4 py-2.5">Daily portfolio values (time series)</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Return chart</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">pf_watchlister</code></td>
+                <td class="px-4 py-2.5">Custom stock lists</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Watchlists</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">pf_rebalansering</code></td>
+                <td class="px-4 py-2.5">Target sector weights (percentages)</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Sector rebalancing</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">profil_navn · profil_sparemaal · profil_mal_mnd</code></td>
+                <td class="px-4 py-2.5">Name, savings goal (NOK) and monthly income goal</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Personal dashboard and FIRE calculator</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">notif_aksjer</code></td>
+                <td class="px-4 py-2.5">Tickers you have turned on ex-date alerts for</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Push notifications</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">sist_sett</code></td>
+                <td class="px-4 py-2.5">Annual rate, ex-date and latest payment for each stock as they stood when you last marked them as seen</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">The "New since last time" card</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">notif_vist_*</code></td>
+                <td class="px-4 py-2.5">Which notifications have already been shown</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Preventing duplicate notifications</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">sortering · paginering-per-side · tema</code></td>
+                <td class="px-4 py-2.5">Sort order, number per page, dark/light theme</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Interface settings</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-xs">Cache API</code></td>
+                <td class="px-4 py-2.5">Static files and the latest stock data</td>
+                <td class="px-4 py-2.5 hidden sm:table-cell">Offline support (PWA)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-gray-500 dark:text-gray-500">
+          You can delete all local data through your browser's settings: Settings → Privacy → Browsing data → Site data → exday.no.
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">4b. Sharing a portfolio by QR code</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        The app has an optional feature for sharing the portfolio as a QR code. The sharing link contains a Base64-encoded version of your holdings (tickers and number of shares) and expires automatically after 5 minutes. No data is sent to exday.no's servers. The sharing takes place only between your own devices.
+      </p>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-sm">
+        The link is not encrypted and can be read by anyone who receives it. Share it only with devices you own yourself.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">5. Your rights</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">Under the GDPR you have the right to:</p>
+      <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
+        <li class="flex gap-2"><span class="text-gray-400 shrink-0">•</span> Access the information processed about you</li>
+        <li class="flex gap-2"><span class="text-gray-400 shrink-0">•</span> Demand correction or deletion of information</li>
+        <li class="flex gap-2"><span class="text-gray-400 shrink-0">•</span> Object to processing and ask for it to be restricted</li>
+        <li class="flex gap-2"><span class="text-gray-400 shrink-0">•</span> Withdraw consent at any time, without affecting the lawfulness of earlier processing</li>
+        <li class="flex gap-2"><span class="text-gray-400 shrink-0">•</span> Complain to the Norwegian Data Protection Authority, <a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 underline">Datatilsynet</a>, if you believe your privacy has been infringed</li>
+      </ul>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4 text-sm">
+        The site stores no personal data on its own servers. For requests about data held by Google, use <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 underline">Google's privacy dashboard</a>.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="section-heading">6. Manage consent</h2>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-5">
+        You can change or withdraw your consent at any time. The button opens Google's consent tool, where you can choose each purpose separately.
+      </p>
+      <button type="button" data-samtykke-endre class="px-5 py-2.5 text-sm rounded-lg bg-green-700 text-white hover:bg-green-800 font-medium transition-colors">Change consent</button>
+      <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-4">
+        The tool is shown only to visitors from Norway, the EU, the United Kingdom and Switzerland. If nothing happens when you press it, an ad blocker may have stopped it. You can also delete the cookies for exday.no in your browser, and you will be asked again on your next visit.
+      </p>
+    </section>
+
+    <div class="pt-8 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-400 dark:text-gray-600">
+      <a href="/en/stocks/" class="hover:text-gray-600 dark:hover:text-gray-400 transition-colors">← exday.no</a>
+    </div>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -308,14 +308,18 @@
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    /* Menyen har to lenker mer enn den norske uten hamburger; på de minste
-       skjermene står logoen uten ordmerket, så menyen får plass (320 px). */
-    @media (max-width: 24rem) { .site-nav .site-logo > span { display: none; } .en-nav-lenke { padding: 0 0.4rem; } }
+    /* Under 30rem står logoen uten ordmerket, og «Sectors» er ute av menyen;
+       sektorene nås fra /en/stocks/ og brødsmulen. Med fire lenker var menyen
+       79 px for bred ved 390 px (12.12.2026). */
+    @media (max-width: 30rem) { .site-nav .site-logo > span { display: none; } .en-nav-valgfri { display: none; } }
+    @media (max-width: 24rem) { .en-nav-lenke { padding: 0 0.4rem; } }
     .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
     .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
     .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
     .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
     .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
     .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
   </style>
 </head>
@@ -328,7 +332,8 @@
       </a>
       <div class="site-nav-actions">
         <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
-        <a href="/en/stocks/sectors/" class="en-nav-lenke">Sectors</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke en-nav-valgfri">Sectors</a>
+        <a href="/en/dividend-calendar/" class="en-nav-lenke">Calendar</a>
         <a href="/aksjer/AURG/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
       </div>
@@ -470,13 +475,15 @@
       Past dividends are no guarantee of future dividends.
     </p>
     <p style="margin-top:0.5rem;">
-      <a href="/om/" lang="nb" style="color:#6b7280;text-decoration:underline;">About exday.no (Norwegian)</a>
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
       <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/metode/" lang="nb" style="color:#6b7280;text-decoration:underline;">Method and data sources (Norwegian)</a>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
       <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/personvern/" lang="nb" style="color:#6b7280;text-decoration:underline;">Privacy (Norwegian)</a>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
       <span style="margin:0 0.4rem;">&#183;</span>
-      <a href="/vilkaar/" lang="nb" style="color:#6b7280;text-decoration:underline;">Terms of use (Norwegian)</a>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
     </p>
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>

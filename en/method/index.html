@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>Method and data sources | exday.no</title>
+  <meta name="description" content="How exday.no chooses the dividend yield, which sources each figure comes from, when the data is updated and how it is checked."/>
+  <link rel="canonical" href="https://exday.no/en/method/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/metode/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/method/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/metode/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Method and data sources | exday.no"/>
+  <meta property="og:description" content="How exday.no chooses the dividend yield, which sources each figure comes from, when the data is updated and how it is checked."/>
+  <meta property="og:url" content="https://exday.no/en/method/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/method/", "url": "https://exday.no/en/method/", "name": "Method and data sources | exday.no", "description": "How exday.no chooses the dividend yield, which sources each figure comes from, when the data is updated and how it is checked.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Method and data sources", "item": "https://exday.no/en/method/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
+    .dark .en-nav-lenke { color: #d1d5db; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    /* Under 30rem står logoen uten ordmerket, og «Sectors» er ute av menyen;
+       sektorene nås fra /en/stocks/ og brødsmulen. Med fire lenker var menyen
+       79 px for bred ved 390 px (12.12.2026). */
+    @media (max-width: 30rem) { .site-nav .site-logo > span { display: none; } .en-nav-valgfri { display: none; } }
+    @media (max-width: 24rem) { .en-nav-lenke { padding: 0 0.4rem; } }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <div class="site-nav-actions">
+        <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
+        <a href="/en/stocks/sectors/" class="en-nav-lenke en-nav-valgfri">Sectors</a>
+        <a href="/en/dividend-calendar/" class="en-nav-lenke">Calendar</a>
+        <a href="/metode/" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode"><svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Method and data sources</span></nav>
+<header class="mb-8">
+    <h1 class="side-h1 mb-3">Method and data sources</h1>
+
+    <p class="text-gray-500 dark:text-gray-400 text-sm">Where the figures come from, how they are calculated and checked, and what they cannot be used for.</p>
+    <p class="text-xs text-gray-400 dark:text-gray-600 mt-3">Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+  </header>
+
+  <nav class="toc mb-8 text-sm" aria-label="Contents">
+    <p class="font-semibold mb-2">Contents</p>
+    <ol class="list-decimal ml-5 space-y-1 text-green-700 dark:text-green-400">
+      <li><a href="#aksjene" class="hover:underline">Which stocks we cover</a></li>
+      <li><a href="#direkteavkastning" class="hover:underline">How the dividend yield is calculated</a></li>
+      <li><a href="#kilder" class="hover:underline">The data sources and what they are used for</a></li>
+      <li><a href="#oppdatering" class="hover:underline">How often the figures are updated</a></li>
+      <li><a href="#kontroll" class="hover:underline">How the figures are checked</a></li>
+      <li><a href="#tekst" class="hover:underline">How the texts are made</a></li>
+      <li><a href="#begrensninger" class="hover:underline">Known limitations</a></li>
+      <li><a href="#ikke-rad" class="hover:underline">Not investment advice</a></li>
+    </ol>
+  </nav>
+
+  <div class="prose text-gray-700 dark:text-gray-300">
+
+    <h2 id="aksjene">Which stocks we cover</h2>
+
+    <p>exday.no covers <!--N:aksjer-->156<!--/N--> stocks on Oslo Børs and Euronext Growth. The list is kept by hand. Before a stock is added, its ticker, name, country of incorporation and market are checked against Euronext and the company's own notices. <!--N:utbytte-->124<!--/N--> of the stocks have a dividend yield above zero today. The rest have stopped their dividend or have not paid one yet.</p>
+
+    <p>At every data fetch the list is checked against Euronext's own list of listed shares. If a stock disappears from it, we get an alert. When a company is taken over, merged or delisted, it is removed, and what happened is described on the page on <a href="/avnoteringer/" hreflang="nb">delisted stocks</a> (in Norwegian).</p>
+
+    <h2 id="direkteavkastning">How the dividend yield is calculated</h2>
+
+    <p>Dividend yield is the annual dividend per share divided by today's share price, multiplied by 100. The price is the latest one we have fetched. The hard part is the numerator: which annual dividend should we use? We do not use one fixed figure, but choose by these rules, in this order:</p>
+
+    <ol>
+      <li><strong>The starting point is Yahoo Finance's annual rate.</strong> As a rule it is the latest payment multiplied by the number of payments in a year. For a stock that pays every quarter, it is marked ‘annualised’.</li>
+      <li><strong>The annual rate is compared with last year's dividend.</strong> If it differs by 50 per cent or more from what the company paid in the last full calendar year, we use last year's total. If the company has cut its dividend, we use what was paid in the last twelve months, so that a cut is not hidden.</li>
+      <li><strong>The amount paid in the last twelve months takes over when the gap is large.</strong> If the annual rate differs by at least 30 per cent from what was actually paid in the last twelve months, and the period holds as many payments as the company usually makes, we use the amount paid. The figure is then marked ‘last 12 months’. Dividends the company itself calls extraordinary are deducted when the amount is stated in the notice or in the company's own presentation, and the label then says ‘excluding one-off dividends’. If everything paid in the period is a one-off dividend, the rate is 0, marked ‘only one-off dividends in the last 12 months’. If a company uses the word extraordinary for its regular dividend because it is approved by an extraordinary general meeting every quarter, and says itself that the dividend is its running distribution, we count it as ordinary.</li>
+      <li><strong>An approved, announced dividend can change the rate.</strong> When the company has announced a new dividend in Norwegian kroner to Oslo Børs, and it has been approved, the amount is multiplied by the number of payments in a year. A dividend the company calls extraordinary is not multiplied up, and a dividend that is only proposed and awaits the general meeting is not used. If the company has paid nothing in the last twelve months, the amount is not multiplied up either, and the figure is marked ‘announced payment’. If an annual payer splits its dividend in two, with one payment earlier in the year and one announced now, the rate is the sum of the two, marked ‘paid and announced’.</li>
+      <li><strong>A company that switches to paying more often is measured by the new rhythm.</strong> The payments after the switch are scaled up to a full year, marked ‘annualised’, until the old payments have left the last twelve months. We take the date of the switch from the company's own notice.</li>
+      <li><strong>A dividend that has stopped is set to zero.</strong> If the company has not paid for 15 months and has announced no new ex-date, we show 0. The same applies when the company has itself announced that distributions are paused, and the label says ‘distributions paused’. The rate stays at 0 until a new distribution is announced.</li>
+    </ol>
+
+    <p>Which rule has been used is shown next to the figure on each stock page. Below the key figures there is also a table of what the company has actually paid: the last twelve months and the average per year over the last one to five full years. That table is the answer to check against when you are in doubt about the annual rate.</p>
+
+    <p>Four things are worth knowing:</p>
+    <ul>
+      <li><strong>Everything is measured against today's price.</strong> The dividend yield for earlier years is also calculated against today's price, so the figures can be compared. It is therefore not what an investor received that year.</li>
+      <li><strong>The average is built from full years.</strong> A ‘3-year average’ or ‘5-year average’ uses only completed calendar years. With fewer than three full years we show no average, nor when one of the years is more than twice today's share price. In that case the amount usually dates from before a reverse split or the sale of a business.</li>
+      <li><strong>Some stocks are left out of the top lists.</strong> This applies to stocks where the company is on its way off the exchange, has paused its distributions, or is paying out money from the sale of assets. The figure still appears on the stock page and in the full lists, but it does not say what the stock yields in a normal year.</li>
+      <li><strong>Special dividends are kept out of the average and the growth figure</strong> when the company's own notice calls them special dividends. The table of dividends paid still shows everything that was paid out.</li>
+    </ul>
+
+    <h2 id="kilder">The data sources and what they are used for</h2>
+
+    <table class="kildetabell">
+      <thead><tr><th>Source</th><th>What we fetch</th></tr></thead>
+      <tbody>
+        <tr><td>Yahoo Finance</td><td>Price, price history, dividend history (amount and ex-date for each payment), annual rate, market value, P/E and payout ratio.</td></tr>
+        <tr><td>Euronext</td><td>The list of listed shares with ISIN and market. Used to detect delistings, to check country of incorporation and exchange, and as a backup for the price when Yahoo does not respond.</td></tr>
+        <tr><td>NewsWeb (Oslo Børs)</td><td>The companies' own notices: ex-date, payment date, amount and currency, whether the dividend is proposed or approved, whether it is extraordinary or a return of paid-in capital, and the date of the next quarterly report. Payments Yahoo is missing are filled in from here when the amount is stated in Norwegian kroner.</td></tr>
+        <tr><td>DNB Markets</td><td>Their dividend calendar is an extra source of upcoming ex-dates. The amount is used only when the notice to Oslo Børs confirms it in Norwegian kroner.</td></tr>
+        <tr><td>Skatteetaten (the Norwegian Tax Administration)</td><td>The tax rate on dividends, the shielding rate for each year and the rules for the share savings account and returned capital. These are entered by hand when Skatteetaten publishes them, and are used in the tax calculation in the app.</td></tr>
+      </tbody>
+    </table>
+
+    <p>When the sources disagree, the company's own notice to Oslo Børs wins. An example: Yahoo and DNB do not distinguish between exchanges for companies that are also listed abroad, and for a period Equinor was shown with the ex-date from New York. The ex-date for Oslo Børs is now read from Equinor's own notice.</p>
+
+    <h2 id="oppdatering">How often the figures are updated</h2>
+
+    <ul>
+      <li><strong>Dividend data and the stock pages</strong> are fetched and rebuilt four times each trading day, at 08.41, 11.41, 14.41 and 17.41 Oslo time. The date at the bottom of each stock page says when the figures for that stock were last fetched.</li>
+      <li><strong>Prices in the app</strong> are updated about every quarter of an hour while the exchange is open, from 09.07 to 17.37. Prices may be delayed by up to 15 minutes.</li>
+      <li><strong>The price on a stock page</strong> is from the latest data fetch. If it is more than one trading day old, the page shows a warning, and you should then check the price with your broker.</li>
+    </ul>
+
+    <p>The jobs are run by GitHub Actions. GitHub sometimes starts them later than planned. That is why each stock page and the app show how old the figures are, rather than assuming they are fresh.</p>
+
+    <h2 id="kontroll">How the figures are checked</h2>
+
+    <p>After every data fetch these checks run automatically:</p>
+    <ul>
+      <li><strong>Data quality.</strong> Does the dividend yield match the amount and the price? Is it unreasonably high? Is the annual rate lower than a single payment? Is a payment larger than the whole share price? Is the dividend yield more than 30 per cent above what was actually paid?</li>
+      <li><strong>The catalogue.</strong> Is each stock still listed with Euronext? Does the name match Yahoo, and the country of incorporation and market match Euronext? Has a stock failed to fetch for several days?</li>
+      <li><strong>The pages.</strong> Internal links, dark mode, and that the number of stocks is not typed by hand anywhere.</li>
+      <li><strong>The prices.</strong> If the prices have not been updated, the data job is marked as failed, so we see it.</li>
+    </ul>
+
+    <p>Findings that suggest a company has left the exchange go into a separate issue for us. The warnings do not stop publishing, because a renamed company should not prevent prices from being updated.</p>
+
+    <p>In addition, two AI agents go through the figures against the primary sources every week and report what they find: prices and dividends against Yahoo's unadjusted raw data, ex-dates and amounts against the companies' notices, and ten whole stock pages are read from start to finish to find sentences that contradict the figures. One of them also sorts all the week's notices on NewsWeb to catch takeovers, mergers and changes of market. A finding is confirmed against the source before anything is changed. The error is then fixed in the code, and a test is written to stop the same error from coming back.</p>
+
+    <h2 id="tekst">How the texts are made</h2>
+
+    <p>exday.no is made by one person, with artificial intelligence (AI) as a tool for the code, the texts and the checks. This is how it is used:</p>
+    <ul>
+      <li><strong>The figures and the sentences on the stock pages</strong> are built by the code at every run, from the figures in that run. They are not written by AI and are not stored, so a sentence cannot be left standing with an old figure.</li>
+      <li><strong>The company descriptions</strong> are written with the help of AI from the company's own website and notices. The claims are checked against the same sources, and before a text is saved it is checked by a script that stops figures that can go out of date.</li>
+      <li><strong>The articles</strong> are written with the help of AI. Every calculation is run again, tax rules are checked against Skatteetaten, and figures about companies are checked against our data or the company's own notice. The sources are listed at the bottom. Articles that have been through this are marked "Fakta sist kontrollert" (facts last checked) with a date at the top, and the older articles are being rewritten by the same method in turn. The articles are in Norwegian.</li>
+      <li><strong>The summaries of quarterly reports</strong> are written with the help of AI from the company's own stock exchange notice and report on NewsWeb. Before a summary is saved, a script checks that every figure in the text and the table appears in the source, that the figures in each table row come from the same row in the report, and that the text gives no advice. The summary states which report and which date it covers, and it is not changed afterwards. Figures that change, such as the yield and the next ex-date, are not in it.</li>
+    </ul>
+
+    <h2 id="begrensninger">Known limitations</h2>
+    <ul>
+      <li><strong>Yahoo Finance has errors.</strong> The annual rate can be made up of payments from different periods, and kroner amounts for dividends declared in dollars can be provisional. The rules above catch a lot, but not everything.</li>
+      <li><strong>One-off dividends are not always labelled.</strong> If the company does not itself call a dividend extraordinary in its notice, it may be counted in the annual rate.</li>
+      <li><strong>Currency.</strong> Many companies declare their dividend in dollars. The kroner amount is set only after the record date, and the calendar shows the amount in the currency the company has announced.</li>
+      <li><strong>The history is short for new companies,</strong> and the NewsWeb archive goes back only a little over a year for most notices.</li>
+      <li><strong>The figures may be delayed</strong> when a source does not respond. The site says so when the figures for a stock are old.</li>
+    </ul>
+
+    <p>If you see an error, we would like to know. Contact details are on the <a href="/en/about/">about page</a>.</p>
+
+    <h2 id="ikke-rad">Not investment advice</h2>
+
+    <p>exday.no is not an investment firm and does not give investment advice. The content is general information about shares and dividends, not a recommendation to buy or sell. Past dividends are no guarantee of future dividends, and companies can cut or stop their dividend. Always check the figures against Oslo Børs, the company's own reports or your broker before you make a decision.</p>
+
+  </div>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
