@@ -7669,3 +7669,31 @@ articles exist only in Norwegian and are left out.
 
 `test_engelsk.py` had `unittest.main()` above `TestFellesRamme`, so those
 tests never ran; it now stands at the end. Tests: `TestForsideSomNorsk` (1).
+
+### The English stock page gets dates, FAQ, related stocks and the report box (2026-12-13)
+
+Step 3, group A of the shared look. The English stock page now has the parts
+of the Norwegian one that are built from the data alone:
+
+- **Dividend dates** (`datoer_en()`): the next ex-date, the last day to buy and
+  the payment date, or «Yield against the sector» (above, below or in line
+  with the average, the same ±20 % band) when no date is announced. A line
+  links to the English dividend calendar.
+- **FAQ** (`faq_par_en()`, `faq_en()`): next ex-date, the annual rate, how often
+  and the streak, in English from this run's numbers, with a FAQPage in the
+  page's JSON-LD. A paused stock is told so. The tabs now read Overview,
+  Dividends, Key figures, FAQ, as in Norwegian.
+- **Other … stocks with a dividend** (`relaterte_en()`): `fs.velg_relaterte()`,
+  the same selection as the Norwegian page.
+- **Latest quarterly report** (`rapport_boks_en()`): the summaries are
+  Norwegian, so the box names the period and date and links to the Norwegian
+  report page, and a «Reports» tab does the same.
+
+Groups B (streak and year strip) and C (assessment, drivers, risk, yield
+against the sector in prose) are left until Search Console shows English
+readers. The ASK section stays Norwegian only.
+
+`_kropp()` used `pb-8`, which the stylesheet does not have (`sjekk_klasser.py`
+caught it on `en/index.html`); it is `py-8` now.
+
+Tests: `TestAksjesideDelerEn` (4) in `test_engelsk.py`.

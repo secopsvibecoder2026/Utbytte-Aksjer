@@ -611,5 +611,58 @@ class TestForsideSomNorsk(unittest.TestCase):
         self.assertIn('href="/en/stocks/EQNR/"', side)
 
 
+class TestAksjesideDelerEn(unittest.TestCase):
+    """Datoer, FAQ med FAQPage, andre aksjer i sektoren og rapportboksen på
+    den engelske aksjesiden, som på den norske (2026-12-13)."""
+
+    def _side(self, ticker):
+        import kvartalsrapport as kr
+        data = _data()
+        a = next(x for x in data if x["ticker"] == ticker)
+        sektor = [x for x in data if x.get("sektor") == a.get("sektor")]
+        return a, en.aksje_side_en(a, DAG, kr.les_rapporter(ROT), sektor)
+
+    def test_faq_og_faqpage_stemmer(self):
+        a, side = self._side("EQNR")
+        qas = en.faq_par_en(a, DAG)
+        self.assertTrue(qas)
+        self.assertIn('<section id="faq">', side)
+        self.assertIn('"@type": "FAQPage"', side)
+        for sp, _ in qas:
+            self.assertIn(html.escape(sp), side)
+        self.assertIn('href="#faq"', side)
+
+    def test_andre_aksjer_i_sektoren_i_rangering(self):
+        a, side = self._side("EQNR")
+        self.assertIn("Other energy stocks with a dividend", side)
+        for t in re.findall(r'class="rel-ticker">(\w+)', side):
+            r = next(x for x in _data() if x["ticker"] == t)
+            self.assertTrue(fs.i_rangering(r))
+
+    def test_datoer_eller_sektor(self):
+        a = {"ticker": "X", "navn": "X ASA", "ex_dato": "2026-12-20", "betaling_dato": "2026-12-30",
+             "annonsert_utbytte": 2.0, "annonsert_ex": "2026-12-20", "sektor": "Energi"}
+        tekst = en.datoer_en(a, datetime.date(2026, 12, 13))
+        self.assertIn("Dividend dates", tekst)
+        self.assertIn("18 Dec 2026", tekst)  # børsdagen før
+        self.assertIn("NOK 2.00", tekst)
+        uten = en.datoer_en({"ticker": "Y", "sektor": "Energi", "utbytte_yield": 9.0},
+                            datetime.date(2026, 12, 13), [{"sektor": "Energi", "utbytte_yield": 4.0}])
+        self.assertIn("Yield against the sector", uten)
+        self.assertIn("above", uten)
+
+    def test_rapportboks_lenker_til_norsk_oppsummering(self):
+        import kvartalsrapport as kr
+        alle = kr.les_rapporter(ROT)
+        t = next(iter(alle))
+        a = next((x for x in _data() if x["ticker"] == t), None)
+        if a is None or not fs.har_engelsk_side(a):
+            self.skipTest("ingen rapport for en aksje med engelsk side")
+        _, side = self._side(t)
+        self.assertIn('id="kvartalsrapport"', side)
+        self.assertIn(f'href="/aksjer/{t}/rapporter/', side)
+        self.assertIn(">Reports</a>", side)
+
+
 if __name__ == "__main__":
     unittest.main()
