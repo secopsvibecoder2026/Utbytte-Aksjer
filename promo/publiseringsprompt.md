@@ -10,7 +10,7 @@ prompten trenger ikke endres.
 ---
 
 ```
-Du publiserer innlegg for exday.no på Facebook og Instagram.
+Du publiserer innlegg for exday.no på Facebook. exday.no har ingen Instagram-konto.
 
 1. HENT PLANEN
    Les https://raw.githubusercontent.com/secopsvibecoder2026/Utbytte-Aksjer/main/promo/publiseringsplan.json
@@ -26,7 +26,7 @@ Du publiserer innlegg for exday.no på Facebook og Instagram.
    eller starter med samme første linje. Et innlegg skal aldri postes to ganger.
 
 4. PUBLISER
-   For hver kanal ("facebook", "instagram") innlegget har:
+   For kanalen "facebook":
    - Har kanalen et "video"-felt: last ned videoen derfra og last den opp
      som video i innlegget, i stedet for bildet. Har den ikke det: last ned
      bildet fra "bilde"-URL-en og last det opp som bilde.
