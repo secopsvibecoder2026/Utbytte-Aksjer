@@ -7697,3 +7697,21 @@ readers. The ASK section stays Norwegian only.
 caught it on `en/index.html`); it is `py-8` now.
 
 Tests: `TestAksjesideDelerEn` (4) in `test_engelsk.py`.
+
+### The English stock page gets the streak and the year strip (2026-12-13)
+
+Group B of the stock page. `utbytterekke_en()` and `utbetalingsaar_en()` in
+`engelsk.py` give «{TICKER}'s dividend streak» (12 years or more in a row) and
+«The dividend through the year» (the twelve-month strip, for stocks that pay
+more than once a year), in `#utbytte` after the history, as on the Norwegian
+page. The classes and CSS are the Norwegian ones.
+
+- **One rule for both languages.** The crisis list and the count of cuts
+  moved out of `_lag_utbytterekken()` into `REKKE_KRISER`, `rekke_kriser()`
+  and `rekke_nedganger()` in `fetch_stocks.py`. The strip reads
+  `maaneder_kilde()` and `UTBETALINGER_PR_AAR`, as the Norwegian one does.
+  The Norwegian output is byte for byte the same for all 156 rows.
+- On 13 December the streak shows on 40 pages and the strip on 60, in both
+  languages. Group C (assessment, drivers, risk) still waits for January.
+
+Tests: `TestRekkeOgAarEn` (4) in `test_engelsk.py`.

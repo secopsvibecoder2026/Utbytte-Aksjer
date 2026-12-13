@@ -865,6 +865,114 @@ def rapport_boks_en(a, alle):
     return boks, url
 
 
+# ── Utbytterekken og året (gruppe B) ────────────────────────────────────────
+# Samme regler som fs._lag_utbytterekken() og fs._lag_utbetalingsaar(), med
+# tekst skrevet på engelsk. Seksjonene vises på de samme sidene som de norske.
+
+REKKE_KRISER_EN = {
+    2008: "the financial crisis of 2008",
+    2014: "the oil price fall of 2014",
+    2020: "the pandemic in 2020",
+    2022: "the rate rises from 2022",
+}
+
+
+def _ganger_en(n):
+    """«once», «twice», «three times» … «12 times»."""
+    if n == 1:
+        return "once"
+    if n == 2:
+        return "twice"
+    return f"{TALLORD_EN.get(n, n)} times"
+
+
+def _og_liste_en(deler):
+    deler = list(deler)
+    if len(deler) <= 1:
+        return "".join(deler)
+    return ", ".join(deler[:-1]) + " and " + deler[-1]
+
+
+def utbytterekke_en(a, today=None):
+    """«{TICKER}'s dividend streak», bare med 12 år eller mer på rad."""
+    rekke = fs.utbytterekke(a)
+    if not rekke or rekke["rad"] < 12:
+        return ""
+    iaar = (today or datetime.date.today()).year
+    navn = html.escape(navn_en(a))
+    start = rekke["fra"]
+    kriser = [REKKE_KRISER_EN[k] for k in fs.rekke_kriser(start)]
+    if len(kriser) >= 2:
+        gjennom = (f"The streak goes back at least to {start}, and has come through "
+                   f"{_og_liste_en(kriser)}.")
+    elif kriser:
+        gjennom = f"The streak goes back at least to {start} and has come through {kriser[0]}."
+    else:
+        gjennom = f"The streak goes back at least to {start}."
+    jevnhet = ""
+    ned = fs.rekke_nedganger(a, iaar)
+    if ned:
+        nedganger, noen_ned = ned
+        if nedganger == 0 and not noen_ned:
+            jevnhet = (" In the years we have figures for, the dividend has never fallen "
+                       "from one year to the next.")
+        elif nedganger == 0:
+            jevnhet = (" In the years we have figures for, the dividend has never fallen "
+                       "by more than 5% from one year to the next.")
+        elif nedganger == 1:
+            jevnhet = (" The dividend fell in a single year in the period we have figures "
+                       "for, and rose or held the rest of the time.")
+        else:
+            jevnhet = (f" A long streak does not mean a steady level: the dividend has been "
+                       f"cut {_ganger_en(nedganger)} in the period we have figures for.")
+    return (f'<div class="rekke-seksjon">'
+            f'<h2>{a["ticker"]}\'s dividend streak</h2>'
+            f'<p>{navn} has paid a dividend {rekke["rad"]} years in a row. {gjennom}{jevnhet}</p>'
+            f'<p>A long streak is no guarantee, but it shows something a single yield does '
+            f'not: that the dividend has been a priority also in years when it cost something '
+            f'to keep it up.</p></div>')
+
+
+def utbetalingsaar_en(a, today=None):
+    """«The dividend through the year», bare for aksjer som betaler flere ganger."""
+    mnd = a.get("utbetalingsmaaneder") or []
+    if len(mnd) < 2 or fs.utdelinger_paa_pause(a):
+        return ""
+    navn = html.escape(navn_en(a))
+    upa = a.get("utbytte_per_aksje") or 0
+    celler = "".join(
+        f'<div class="{"mnd-celle mnd-ja" if m in mnd else "mnd-celle"}"><span>{MND_EN[m - 1]}</span></div>'
+        for m in range(1, 13))
+    strip = f'<div class="mnd-strip">{celler}</div>'
+    maaneder = _og_liste_en(MND_LANG_EN[m - 1] for m in mnd)
+    forventet = fs.UTBETALINGER_PR_AAR.get(a.get("frekvens"))
+    kilde, kilde_ar, meldt = fs.maaneder_kilde(a, mnd, today)
+    if forventet == len(mnd):
+        per_gang = (f" Roughly, that is {belop(upa / len(mnd))} per share each time."
+                    if upa else "")
+        innledning = (f"{navn} pays a dividend {_ganger_en(len(mnd))} a year, with "
+                      f"ex-dividend dates in {maaneder}.{per_gang}")
+    else:
+        blant = "among others, " if forventet and len(mnd) < forventet else ""
+        if kilde == "aar":
+            innledning = f"In {kilde_ar}, the ex-dividend dates of {navn} fell in {blant}{maaneder}."
+        else:
+            innledning = (f"In recent years, the ex-dividend dates of {navn} have fallen in "
+                          f"{blant}{maaneder}.")
+    if kilde == "aar":
+        hvor = f"The months are the ex-dividend dates in {kilde_ar}"
+        if meldt:
+            hvor += f", where {MND_LANG_EN[meldt - 1]} is announced but has not passed yet"
+        hvor += "."
+    else:
+        hvor = ("The months are ex-dividend dates derived from the months that recur over "
+                "several years, not from a single payment.")
+    tekst = (f"{innledning} {hvor} The money itself usually arrives one to two weeks after "
+             f"the ex-dividend date, so an ex-dividend date late in the month is paid in the next.")
+    return (f'<div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2>'
+            f'{strip}<p>{tekst}</p></div>')
+
+
 def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
     """Hele den engelske aksjesiden som HTML."""
     today = datetime.date.fromisoformat(str(today)[:10])
@@ -910,6 +1018,8 @@ def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
   <section id="utbytte" class="les">
   {datoer_en(a, today, sektor_aksjer)}
   {historikk(a, today)}
+  {utbytterekke_en(a, today)}
+  {utbetalingsaar_en(a, today)}
   {skatt(a)}
   </section>
 
