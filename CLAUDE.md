@@ -7620,3 +7620,28 @@ Tests: `TestForsideEn` (2) in `test_engelsk.py`.
   the button 44 × 44 px, and the right target on each.
 
 Tests: `TestSprakknapp` (2) in `test_fetch_stocks.py`.
+
+### One frame for both languages (owner, 2026-12-13)
+
+The owner found the English pages a different experience from the Norwegian
+ones. The frame is now shared, so the two can only differ in language:
+
+- **One menu.** `MENY` in `fetch_stocks.py` holds every item with its Norwegian
+  and English name and URL, and `_site_nav_html(active, sprak)` builds both.
+  The English pages call it from `_dokument()` (`_aktiv_meny()` picks the
+  active item from the path). An item without an English page links to the
+  Norwegian one with `hreflang="nb"`, and in a submenu «(Norwegian)» follows
+  the name. **Change the menu in `MENY`, and the hand-written Norwegian pages
+  in the same commit** (`TestSidemeny`).
+- **The language button stands in the same place:** «EN» on Norwegian pages,
+  «NO» on English ones, each pointing at the same page in the other language
+  through its hreflang link. The English menu has no app button (owner: the
+  app waits).
+- **«In English» under the H1 is gone** from the templates and the seven
+  hand-written pages; the button replaces it.
+- **Footer and breadcrumb:** the English footer has the Norwegian layout
+  including the Facebook link, and the English breadcrumb starts at `/en/`.
+- Next steps, each on the owner's «go»: the front page, the stock page
+  section by section, then sector, toplist and calendar pages.
+
+Tests: `TestFellesRamme` (3) in `test_engelsk.py`.
