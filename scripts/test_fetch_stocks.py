@@ -9181,5 +9181,28 @@ class TestHafniAksjeutdeling(unittest.TestCase):
         self.assertEqual(h.get("aksjeutdeling_ex"), "2026-12-17")
 
 
+
+class TestSprakknapp(unittest.TestCase):
+    """«EN» i menyen på alle norske sider (2026-12-13)."""
+
+    def test_malen_og_alle_haandskrevne_sider_har_knappen(self):
+        import subprocess
+        ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.assertIn('class="site-sprak-btn"', fs._site_nav_html())
+        filer = subprocess.check_output(["git", "ls-files", "*.html"], cwd=ROT, text=True).split()
+        mangler = []
+        for f in filer:
+            if f.startswith(("en/", "aksjer/", "rapportkalender/")):
+                continue
+            tekst = open(os.path.join(ROT, f), encoding="utf-8").read()
+            if 'class="site-nav"' in tekst and 'class="site-sprak-btn"' not in tekst:
+                mangler.append(f)
+        self.assertEqual(mangler, [])
+
+    def test_lenken_folger_hreflang(self):
+        nav = fs._site_nav_html()
+        self.assertIn('href="/en/" class="site-sprak-btn"', nav)
+        self.assertIn('link[rel="alternate"][hreflang="en"]', nav)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
