@@ -9502,7 +9502,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   {brod_html}
 
   <h1 class="side-h1">{h1_tekst}</h1>
-  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>{f'<p style="margin:-0.5rem 0 0.75rem;font-size:0.85rem;"><a href="/en/stocks/{ticker}/" hreflang="en" lang="en">In English</a></p>' if har_engelsk_side(a) else ""}
+  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>
   {ingress_html}
 
   {kurshode_html}
@@ -10024,54 +10024,98 @@ def generer_aksjesider(aksjer, root_dir):
     print(f"Genererte {len(aksjer)} aksjesider + oversiktsside under aksjer/")
 
 
-def _site_nav_html(active=""):
-    """Genererer den sitewide navbaren med aktiv-markering for gjeldende seksjon."""
-    def cls(name):
-        return "active" if active == name else ""
-    return f"""  <nav class="site-nav" aria-label="Hovedmeny">
+# Menyen på begge språk, fra én liste, så den norske og den engelske siden
+# har samme punkter i samme rekkefølge (2026-12-13). Hvert punkt er
+# (nøkkel, norsk navn, norsk url, engelsk navn, engelsk url, undermeny), og
+# undermenyen har samme form uten nøkkel. Engelsk url None betyr at siden bare
+# finnes på norsk: lenken går dit, merket lang="nb", og i undermenyene står
+# «(Norwegian)» bak navnet.
+MENY = (
+    ("aksjer", "Aksjer", "/aksjer/", "Stocks", "/en/stocks/", (
+        ("Alle aksjer", "/aksjer/", "All stocks", "/en/stocks/"),
+        ("Avnoterte aksjer", "/avnoteringer/", "Delisted stocks", None),
+    )),
+    ("sektor", "Sektorer", "/aksjer/sektor/", "Sectors", "/en/stocks/sectors/", ()),
+    ("kalender", "Kalender", "/utbyttekalender/", "Calendar", "/en/dividend-calendar/", (
+        ("Utbyttekalender", "/utbyttekalender/", "Dividend calendar", "/en/dividend-calendar/"),
+        ("Rapportkalender", "/rapportkalender/", "Report calendar", "/en/report-calendar/"),
+    )),
+    ("verktoy", "Verktøy", "/verktoy/", "Tools", None, (
+        ("Kalkulator", "/verktoy/kalkulator/", "Calculator", None),
+        ("Huslån vs. Investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
+        ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
+        ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", None),
+    )),
+    ("artikler", "Artikler", "/artikler/", "Articles", None, ()),
+    ("faq", "FAQ", "/faq/", "FAQ", "/en/faq/", ()),
+    ("om", "Om", "/om/", "About", "/en/about/", ()),
+)
+
+_SOL_MAANE = """          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>"""
+
+# Språkknappen peker på samme side på det andre språket når siden har en
+# hreflang-lenke til det, ellers på det andre språkets forside.
+_SPRAK_SKRIPT = ('<script>(function(){var l=document.querySelector(\'link[rel="alternate"][hreflang="%s"]\'),'
+                 'a=document.currentScript&&document.currentScript.previousElementSibling;'
+                 'if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>')
+
+
+def _meny_lenke(sprak, nb_navn, nb_url, en_navn, en_url, klasse="", under=False):
+    if sprak != "en":
+        k = f' class="{klasse}"' if klasse else ""
+        return f'<a href="{nb_url}"{k}>{nb_navn}</a>'
+    k = f' class="{klasse}"' if klasse else ""
+    if en_url:
+        return f'<a href="{en_url}"{k}>{en_navn}</a>'
+    merke = " (Norwegian)" if under else ""
+    return f'<a href="{nb_url}"{k} hreflang="nb">{en_navn}{merke}</a>'
+
+
+def _site_nav_html(active="", sprak="nb"):
+    """Den sitewide menyen med aktiv-markering. `sprak="en"` gir samme meny
+    med engelske navn og lenker (MENY), uten app-knapp og med «NO» der den
+    norske har «EN»."""
+    en = sprak == "en"
+    punkter = []
+    for nokkel, nb_navn, nb_url, en_navn, en_url, under in MENY:
+        klasse = "active" if active == nokkel else ""
+        topp = _meny_lenke(sprak, nb_navn, nb_url, en_navn, en_url, klasse)
+        if under:
+            rader = "\n".join(
+                f"            <li>{_meny_lenke(sprak, *u, under=True)}</li>" for u in under)
+            punkter.append(f"""        <li class="has-dropdown">
+          {topp}
+          <ul class="nav-dropdown">
+{rader}
+          </ul>
+        </li>""")
+        else:
+            punkter.append(f"        <li>{topp}</li>")
+    meny = "\n".join(punkter)
+    if en:
+        handlinger = ('        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>'
+                      + _SPRAK_SKRIPT % "nb")
+    else:
+        handlinger = ('        <a href="/app/" class="site-app-btn">Åpne app</a>\n'
+                      '        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a>'
+                      + _SPRAK_SKRIPT % "en")
+    return f"""  <nav class="site-nav" aria-label="{'Main menu' if en else 'Hovedmeny'}">
     <div class="site-nav-inner">
-      <a href="/" class="site-logo" aria-label="exday.no - hjem">
+      <a href="{'/en/' if en else '/'}" class="site-logo" aria-label="{'exday.no home' if en else 'exday.no - hjem'}">
         <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
         <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
       </a>
       <ul class="site-nav-menu">
-        <li class="has-dropdown">
-          <a href="/aksjer/" class="{cls('aksjer')}">Aksjer</a>
-          <ul class="nav-dropdown">
-            <li><a href="/aksjer/">Alle aksjer</a></li>
-            <li><a href="/avnoteringer/">Avnoterte aksjer</a></li>
-          </ul>
-        </li>
-        <li><a href="/aksjer/sektor/" class="{cls('sektor')}">Sektorer</a></li>
-        <li class="has-dropdown">
-          <a href="/utbyttekalender/" class="{cls('kalender')}">Kalender</a>
-          <ul class="nav-dropdown">
-            <li><a href="/utbyttekalender/">Utbyttekalender</a></li>
-            <li><a href="/rapportkalender/">Rapportkalender</a></li>
-          </ul>
-        </li>
-        <li class="has-dropdown">
-          <a href="/verktoy/" class="{cls('verktoy')}">Verktøy</a>
-          <ul class="nav-dropdown">
-            <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
-            <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
-            <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
-            <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
-          </ul>
-        </li>
-        <li><a href="/artikler/" class="{cls('artikler')}">Artikler</a></li>
-        <li><a href="/faq/" class="{cls('faq')}">FAQ</a></li>
-        <li><a href="/om/" class="{cls('om')}">Om</a></li>
+{meny}
       </ul>
       <div class="site-nav-actions">
-        <a href="/app/" class="site-app-btn">Åpne app</a>
-        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a><script>(function(){{var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);}})()</script>
-        <button id="dark-toggle" class="site-dark-btn" aria-label="Bytt fargemodus">
-          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+{handlinger}
+        <button id="dark-toggle" class="site-dark-btn" aria-label="{'Switch colour mode' if en else 'Bytt fargemodus'}">
+{_SOL_MAANE}
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Vis meny" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="{'Show menu' if en else 'Vis meny'}" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -10687,7 +10731,7 @@ def generer_sektorsider(aksjer, root_dir):
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{sektor}-aksjer med utbytte</h1>
-  <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>{f'<p style="margin:-1rem 0 1rem;font-size:0.85rem;"><a href="{en_sti}" hreflang="en" lang="en">In English</a></p>' if en_sti else ""}
+  <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>
   {tallruter_html([
       ("Aksjer", str(len(aksjer_sortert))),
       ("Snitt yield", _pst(snitt_yield, 1) if snitt_yield else "—"),
@@ -10881,8 +10925,7 @@ def generer_sektorsider(aksjer, root_dir):
 
   <section class="hero">
     <h1 class="side-h1">Utforsk etter sektor</h1>
-    <p>Norske utbytteaksjer på Oslo Børs delt inn i {len(generert_sortert)} sektorer. Sammenlign yield, finn favorittene og bygg en diversifisert portefølje.</p>{'''
-    <p style="margin-top:0.5rem;font-size:0.85rem;"><a href="/en/stocks/sectors/" hreflang="en" lang="en" style="color:#fff;text-decoration:underline;">In English</a></p>''' if any(engelsk_sektorside(s) for s in sektorer) else ""}
+    <p>Norske utbytteaksjer på Oslo Børs delt inn i {len(generert_sortert)} sektorer. Sammenlign yield, finn favorittene og bygg en diversifisert portefølje.</p>
   </section>
 
   <div class="info-bar">
@@ -11304,7 +11347,6 @@ def generer_topplistesider(aksjer, root_dir):
   {brod_html}
   <h1 class="side-h1">{cfg['h1']}</h1>
   <p class="sub">{cfg['sub']}</p>
-  <p style="margin:-1rem 0 1rem;font-size:0.85rem;"><a href="{en_sti}" hreflang="en" lang="en">In English</a></p>
   {tallruter_html([
       ("Aksjer", str(n)),
       (cfg["stat_lbl"], cfg["stat_fn"](topp)),
@@ -11741,7 +11783,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     aksjer, måned for måned, med direkteavkastning og ex-dato ved siden av.
     Oppdateres daglig på børsdager.
   </p>
-  <p style="margin:-0.5rem 0 1rem;font-size:0.85rem;"><a href="{RAPPORTKALENDER_EN}" hreflang="en" lang="en">In English</a></p>
   {tallruter_html([
       ("Kommende rapporter", str(len(kommende))),
       ("Selskaper", str(selskaper)),
@@ -13794,8 +13835,6 @@ def lag_kalender_kropp(rader, i_dag, hentet=None):
         '    <div class="space-y-3 max-w-3xl">',
         '      ' + brodsmule(KALENDER_STI)[0],
         f'      <h1 class="side-h1">Utbyttekalender {aar}</h1>',
-        '      <p class="til-engelsk" style="margin:0;font-size:0.85rem;"><a href="/en/dividend-calendar/" '
-        'hreflang="en" lang="en" class="inline-flex items-center min-h-11 underline">In English</a></p>',
         '      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les">'
         'Du må eie aksjen før ex-datoen for å få utbyttet, så siste dag å kjøpe er børsdagen før. '
         'Her er alle ex-datoene på Oslo Børs og Euronext Growth i år, med beløp, kjøpsfrist og '

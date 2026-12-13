@@ -524,16 +524,9 @@ CSS = """
     .dark .varsel { background: rgba(87,61,27,0.25); }
     .varsel p { margin: 0; }
     .om p { margin: 0 0 1rem; }
-    .en-nav-lenke { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-weight: 600; font-size: 0.9rem; color: #374151; text-decoration: none; }
-    .dark .en-nav-lenke { color: #d1d5db; }
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    /* Under 30rem står logoen uten ordmerket, og «Sectors» er ute av menyen;
-       sektorene nås fra /en/stocks/ og brødsmulen. Med fire lenker var menyen
-       79 px for bred ved 390 px (12.12.2026). */
-    @media (max-width: 30rem) { .site-nav .site-logo > span { display: none; } .en-nav-valgfri { display: none; } }
-    @media (max-width: 24rem) { .en-nav-lenke { padding: 0 0.4rem; } }
     .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
     .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
     .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
@@ -596,6 +589,12 @@ def _footer():
     <p style="margin-top:0.5rem;">
       {skille.join(lenker)}
     </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
   </footer>
   <style>.dark .std-footer {{ color:#9ca3af !important; border-color:#1f2937 !important; }} .dark .std-footer a {{ color:#9ca3af !important; }}</style>"""
 
@@ -632,7 +631,7 @@ def meta_beskrivelse(a, today):
 
 def _smule(ledd):
     """(html, ld) for en engelsk brødsmule. `ledd` er (navn, url), siste uten lenke."""
-    alle = [(fs.BRODSMULE_ROT, "/")] + list(ledd)
+    alle = [(fs.BRODSMULE_ROT, "/en/")] + list(ledd)
     skille = f' <span class="brodsmule-skille" aria-hidden="true">{fs.BRODSMULE_SKILLETEGN}</span> '
     deler = [f'<a href="{u}">{html.escape(n)}</a>' for n, u in alle[:-1]]
     deler.append(f'<span aria-current="page">{html.escape(alle[-1][0])}</span>')
@@ -640,6 +639,16 @@ def _smule(ledd):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f"https://exday.no{u}"}
         for i, (n, u) in enumerate(alle)]}
     return '<nav class="brodsmule" aria-label="Breadcrumb">' + skille.join(deler) + '</nav>', ld
+
+
+def _aktiv_meny(sti):
+    """Menypunktet som markeres som aktivt, ut fra den engelske stien."""
+    for prefiks, nokkel in (("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"),
+                            ("/en/dividend-calendar/", "kalender"), ("/en/report-calendar/", "kalender"),
+                            ("/en/faq/", "faq"), ("/en/about/", "om")):
+        if sti.startswith(prefiks):
+            return nokkel
+    return ""
 
 
 def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
@@ -678,21 +687,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}  </style>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main menu">
-    <div class="site-nav-inner">
-      <a href="/en/" class="site-logo" aria-label="exday.no home">
-        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28">
-        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
-      </a>
-      <div class="site-nav-actions">
-        <a href="/en/stocks/" class="en-nav-lenke">Stocks</a>
-        <a href="{SEKTORER_URL}" class="en-nav-lenke en-nav-valgfri">Sectors</a>
-        <a href="{KALENDER_URL}" class="en-nav-lenke">Calendar</a>
-        <a href="{sti_nb}" class="site-app-btn" hreflang="nb" lang="nb">Norsk</a>
-        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">{SOL}{MAANE}</button>
-      </div>
-    </div>
-  </nav>
+{fs._site_nav_html(_aktiv_meny(sti_en), "en")}
 <div class="wrap">
 {innhold}
 {_footer()}

@@ -165,7 +165,8 @@ class TestLansering(unittest.TestCase):
         a = next(x for x in _data() if x["ticker"] == "EQNR")
         side = fs._aksje_side_html(a, DAG.isoformat())
         self.assertIn('hreflang="en" href="https://exday.no/en/stocks/EQNR/"', side)
-        self.assertIn('href="/en/stocks/EQNR/" hreflang="en" lang="en">In English</a></p>', side)
+        # Språkknappen i menyen tar over for lenken «In English» (2026-12-13).
+        self.assertNotIn("In English", side)
         b = next(x for x in _data() if not fs.har_engelsk_side(x))
         self.assertNotIn("/en/stocks/", fs._aksje_side_html(b, DAG.isoformat()))
 
@@ -270,7 +271,8 @@ class TestTopplisterEn(unittest.TestCase):
         fs.generer_topplistesider(_data(), rot)
         side = open(os.path.join(rot, "aksjer", "hoyest-utbytte", "index.html"), encoding="utf-8").read()
         self.assertIn('hreflang="en" href="https://exday.no/en/stocks/highest-yield/"', side)
-        self.assertIn('<a href="/en/stocks/highest-yield/" hreflang="en" lang="en">In English</a>', side)
+        # Språkknappen i menyen tar over for lenken «In English» (2026-12-13).
+        self.assertNotIn("In English", side)
         self.assertIn('hreflang="nb" href="https://exday.no/aksjer/hoyest-utbytte/"',
                       en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
 
@@ -308,7 +310,8 @@ class TestRapportkalenderEn(unittest.TestCase):
         fs.generer_rapportkalender(_data(), rot, DAG)
         side = open(os.path.join(rot, "rapportkalender", "index.html"), encoding="utf-8").read()
         self.assertIn('hreflang="en" href="https://exday.no/en/report-calendar/"', side)
-        self.assertIn('<a href="/en/report-calendar/" hreflang="en" lang="en">In English</a>', side)
+        # Språkknappen i menyen tar over for lenken «In English» (2026-12-13).
+        self.assertNotIn("In English", side)
         en.generer_engelske_sider(_data(), rot, DAG)
         self.assertTrue(os.path.isfile(os.path.join(rot, "en", "report-calendar", "index.html")))
 
@@ -332,7 +335,7 @@ class TestForsideEn(unittest.TestCase):
     def test_norsk_forside_peker_til_engelsk(self):
         nb = open(os.path.join(ROT, "index.html"), encoding="utf-8").read()
         self.assertIn('hreflang="en" href="https://exday.no/en/"', nb)
-        self.assertIn('<a href="/en/" hreflang="en" lang="en"', nb)
+        self.assertNotIn("In English", nb)
 
 
 class TestFasteSiderEn(unittest.TestCase):
@@ -383,7 +386,7 @@ class TestFasteSiderEn(unittest.TestCase):
             with open(os.path.join(ROT, cfg["nb"].strip("/"), "index.html"), encoding="utf-8") as f:
                 nb = f.read()
             self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', nb)
-            self.assertIn(f'<a href="/en/{slug}/" hreflang="en" lang="en"', nb)
+            self.assertNotIn("In English", nb)  # språkknappen i menyen tar over
             # Lenken «In English» er ikke en del av teksten som oversettes.
             self.assertNotIn("In English", en.norsk_side_kilde(slug))
 
@@ -448,7 +451,7 @@ class TestKalenderEn(unittest.TestCase):
 
     def test_norsk_kalender_peker_hit(self):
         kropp = fs.lag_kalender_kropp([], datetime.date(2026, 12, 12))
-        self.assertIn('href="/en/dividend-calendar/" hreflang="en"', kropp)
+        self.assertNotIn("In English", kropp)
         with open(os.path.join(ROT, "utbyttekalender", "index.html"), encoding="utf-8") as f:
             nb = f.read()
         self.assertIn('hreflang="en" href="https://exday.no/en/dividend-calendar/"', nb)
@@ -562,3 +565,32 @@ class TestOversettPort(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFellesRamme(unittest.TestCase):
+    """Norsk og engelsk har samme meny og bunntekst, bare på hvert sitt språk
+    (2026-12-13)."""
+
+    def _lenker(self, nav):
+        import re
+        return re.findall(r'<li[^>]*>\s*<a href="([^"]+)"', nav)
+
+    def test_samme_menypunkter_i_samme_rekkefolge(self):
+        nb, en_ = fs._site_nav_html(), fs._site_nav_html(sprak="en")
+        self.assertEqual(len(self._lenker(nb)), len(self._lenker(en_)))
+        self.assertEqual(nb.count("has-dropdown"), en_.count("has-dropdown"))
+        for punkt in fs.MENY:
+            self.assertIn(f'>{punkt[3]}</a>', en_)
+
+    def test_sprakknapp_og_ingen_app_paa_engelsk(self):
+        en_ = fs._site_nav_html(sprak="en")
+        self.assertIn('class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>', en_)
+        self.assertNotIn("site-app-btn", en_)
+        self.assertIn('class="site-app-btn"', fs._site_nav_html())
+
+    def test_engelske_sider_bruker_felles_meny_og_bunntekst(self):
+        a = next(x for x in _data() if x["ticker"] == "EQNR")
+        side = en.aksje_side_en(a, DAG)
+        self.assertIn(fs._site_nav_html("aksjer", "en"), side)
+        self.assertIn("Follow exday.no on Facebook", side)
+        self.assertIn('<a href="/en/">exday.no</a>', side)
