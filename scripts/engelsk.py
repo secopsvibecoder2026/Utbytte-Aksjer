@@ -341,11 +341,15 @@ def korttall_en(a, today):
 EN_FANER = (("oversikt", "Overview"), ("utbytte", "Dividends"), ("nokkeltall", "Key figures"))
 
 
-def faner_en():
+def faner_en(faq=False, rapporter=None):
     """Fanemenyen som på den norske siden. Ankrene har samme id, så sideskriptet
-    (AKSJE_SIDE_SKRIPT) markerer aktiv fane på samme måte."""
+    (AKSJE_SIDE_SKRIPT) markerer aktiv fane på samme måte. «Reports» lenker til
+    den norske rapportsiden, som på norsk."""
+    faner = EN_FANER + ((("faq", "FAQ"),) if faq else ())
     lenker = "".join(f'<a href="#{sid}" class="ak-tab{" aktiv" if i == 0 else ""}">{navn}</a>'
-                     for i, (sid, navn) in enumerate(EN_FANER))
+                     for i, (sid, navn) in enumerate(faner))
+    if rapporter:
+        lenker += f'<a href="{rapporter}" class="ak-side" hreflang="nb">Reports</a>'
     return f'<nav class="ak-tabnav" id="ak-tabnav" aria-label="Page sections">{lenker}</nav>'
 
 
@@ -658,7 +662,7 @@ def _kropp(sti_en, innhold, ramme=True):
     if ramme:
         return "<body>\n" + meny + '\n<div class="wrap">\n' + innhold + "\n" + _footer() + "\n</div>"
     return ('<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">\n'
-            + meny + "\n" + innhold + '\n<div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8">\n'
+            + meny + "\n" + innhold + '\n<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">\n'
             + _footer() + "\n</div>")
 
 
@@ -704,7 +708,164 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
 """
 
 
-def aksje_side_en(a, today):
+# ── Delene den norske aksjesiden har, på engelsk (trinn 3 A, 2026-12-13) ────
+#
+# Utbyttedatoer (eller yield mot sektoren), andre aksjer i sektoren, FAQ med
+# FAQPage, og en boks om siste kvartalsrapport som lenker til den norske
+# oppsummeringen. Alt bygges fra dataene ved hver kjøring; ingen lagret tekst.
+
+def _neste_ex(a, today):
+    ex = a.get("ex_dato") or ""
+    try:
+        return datetime.date.fromisoformat(ex) if ex else None
+    except ValueError:
+        return None
+
+
+def datoer_en(a, today, sektor_aksjer=()):
+    """«Dividend dates» når selskapet har kunngjort datoer, ellers «Yield
+    against the sector». Som overskriften på den norske siden følger innholdet."""
+    deler = []
+    ex_d = _neste_ex(a, today)
+    if ex_d:
+        kjop = dato(fs.forrige_borsdag(ex_d).isoformat())
+        if ex_d > today:
+            belop_tekst = (f"the dividend of {belop(a['annonsert_utbytte'])}"
+                           if a.get("annonsert_utbytte") and a.get("annonsert_ex") == a["ex_dato"]
+                           else "the dividend")
+            deler.append(f"The next ex-dividend date is {dato(a['ex_dato'])}. Buy by the close on "
+                         f"{kjop} to receive {belop_tekst}.")
+            if fs.ex_forbehold_gjelder(a, today):
+                deler.append("The dividend is proposed and has not yet been approved by the general meeting.")
+        elif ex_d == today:
+            deler.append(f"The ex-dividend date is {dato(a['ex_dato'])}. The shares trade without the "
+                         f"dividend from today, and it goes to those who owned them at the close on {kjop}.")
+        else:
+            deler.append(f"The last recorded ex-dividend date was {dato(a['ex_dato'])}.")
+    if a.get("betaling_dato"):
+        deler.append(f"The payment date is set to {dato(a['betaling_dato'])}.")
+    if deler:
+        tittel = "Dividend dates"
+    else:
+        yld = a.get("utbytte_yield") or 0
+        snitt = fs.sektor_snitt_yield(list(sektor_aksjer)) if sektor_aksjer else 0
+        sektor = SEKTOR_EN.get(a.get("sektor"), "")
+        if not (yld > 0 and snitt and sektor):
+            return _kalender_lenke()
+        if yld > snitt * 1.2:
+            forhold = "above"
+        elif yld < snitt * 0.8:
+            forhold = "below"
+        else:
+            forhold = "in line with"
+        tittel = "Yield against the sector"
+        deler.append(f"At {pst(yld)} the yield is {forhold} the average for {sektor}, "
+                     f"{pst(snitt)}, counted over the companies that pay a dividend. "
+                     "No ex-dividend date has been announced yet.")
+    return (f'<div class="analyse"><h2>{tittel}</h2><p>{" ".join(deler)}</p></div>'
+            + _kalender_lenke())
+
+
+def _kalender_lenke():
+    return ('<p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the '
+            f'<a href="{KALENDER_URL}">dividend calendar</a>.</p>')
+
+
+def relaterte_en(a, sektor_aksjer):
+    """«Other … stocks with a dividend»: samme utvalg som den norske siden."""
+    rel = fs.velg_relaterte(a, list(sektor_aksjer))
+    sektor = SEKTOR_EN.get(a.get("sektor"), "")
+    if not rel or not sektor:
+        return ""
+    kort = []
+    for r in rel:
+        href, sprak, navn = _lenke_aksje(r)
+        kort.append(f'<a href="{href}"{sprak} class="rel-kort"><span class="rel-ticker">{r["ticker"]}</span>'
+                    f'<span class="rel-navn">{navn}</span>'
+                    f'<span class="rel-yield">{pst(r.get("utbytte_yield") or 0, 1)}</span></a>')
+    return (f'<div class="relaterte"><h2>Other {sektor.lower()} stocks with a dividend</h2>'
+            f'<div class="rel-grid">{"".join(kort)}</div></div>')
+
+
+def faq_par_en(a, today):
+    """Spørsmål og svar som ren tekst, bygget fra tallene i denne kjøringen."""
+    t, navn = a["ticker"], kort_navn(a)
+    qas = []
+    ex_d = _neste_ex(a, today)
+    if ex_d and ex_d > today:
+        kjop = dato(fs.forrige_borsdag(ex_d).isoformat())
+        svar = (f"The next ex-dividend date for {navn} is {dato(a['ex_dato'])}. To receive the dividend "
+                f"you must own the shares at the close on {kjop}, the last trading day before.")
+        if a.get("betaling_dato") and a["betaling_dato"] >= a["ex_dato"]:
+            svar += f" Payment is expected on {dato(a['betaling_dato'])}."
+        if fs.ex_forbehold_gjelder(a, today):
+            svar += " The dividend has not yet been approved by the general meeting."
+        qas.append((f"When is the next ex-dividend date for {t}?", svar))
+    rate = a.get("utbytte_per_aksje") or 0
+    if rate > 0 and (a.get("utbytte_yield") or 0) > 0 and not fs.utdelinger_paa_pause(a):
+        merke = rate_merke_en(a)
+        qas.append((f"How much dividend does {t} pay?",
+                    f"{navn} pays {belop(rate)} per share a year"
+                    + (f" ({merke})" if merke else "")
+                    + f", a yield of {pst(a['utbytte_yield'])} at today's share price."))
+    elif fs.utdelinger_paa_pause(a):
+        qas.append((f"How much dividend does {t} pay?",
+                    f"{navn} has paused its distributions, so the annual rate is shown as zero. "
+                    "The table of past dividends shows what the company has paid."))
+    frek = a.get("frekvens")
+    if frek in FREKVENS_EN and not fs.uten_utbyttebevis(a) and not fs.utdelinger_paa_pause(a):
+        svar = {"Uregelmessig": f"{navn} has paid dividends at irregular intervals, without a fixed rhythm."}.get(
+            frek, f"{navn} pays a {FREKVENS_EN[frek].lower()} dividend.")
+        if a.get("utbetalingsmaaneder") and frek != "Uregelmessig":
+            svar += f" The ex-dividend date has usually been in {maaneder(a['utbetalingsmaaneder'])}."
+        qas.append((f"How often does {t} pay a dividend?", svar))
+    rekke = fs.utbytterekke(a, today) if a.get("utbytteaar") else None
+    if rekke and rekke.get("rad", 0) >= 2:
+        svar = (f"{navn} has paid a dividend {rekke['rad']} years in a row, from {rekke['fra']}, "
+                "counted in calendar years by ex-dividend date.")
+        if rekke.get("brutt"):
+            svar += (f" We have recorded a dividend in {rekke['totalt']} years in all, "
+                     "so the record has been broken before.")
+        qas.append((f"How many years has {t} paid a dividend?", svar))
+    return qas
+
+
+def faq_en(a, today):
+    """(html, FAQPage) for den engelske aksjesiden, eller ("", None)."""
+    qas = faq_par_en(a, today)
+    if not qas:
+        return "", None
+    poster = "".join(
+        f'<div class="faq-item"><details><summary class="faq-q">{html.escape(sp)}</summary>'
+        f'<div class="faq-svar les">{html.escape(sv)}</div></details></div>' for sp, sv in qas)
+    ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": sp, "acceptedAnswer": {"@type": "Answer", "text": sv}}
+        for sp, sv in qas]}
+    return f'<div class="faq"><h2>Frequently asked questions about {a["ticker"]}</h2>{poster}</div>', ld
+
+
+def rapport_boks_en(a, alle):
+    """Siste kvartalsrapport: oppsummeringen finnes på norsk, så boksen sier
+    hvilken periode den gjelder og lenker dit."""
+    import kvartalsrapport as kr
+    rapporter = fs.rapporter_for(a["ticker"], alle or {})
+    side = fs._rapport_side_ticker(a["ticker"], alle or {})
+    if not rapporter or not side:
+        return "", None
+    r = rapporter[0]
+    p = r.get("periode") or ""
+    url = f"/aksjer/{html.escape(side)}/rapporter/"
+    meta = f'<p class="rapport-meta">Presented {dato(r["dato"])}</p>' if r.get("dato") else ""
+    boks = (f'<div class="rapport-seksjon" id="kvartalsrapport">'
+            f'<h2>Latest quarterly report: {html.escape(fs._periode_kode(p))}</h2>{meta}'
+            '<p>We summarise the companies\' quarterly reports in Norwegian, from their own notices '
+            'to Oslo Børs. The summary covers the results, the dividend and the dividend plan.</p>'
+            f'<p class="rapport-lenke"><a href="{url}#{html.escape(kr.anker(p))}" hreflang="nb">'
+            'Read the summary (Norwegian)</a></p></div>')
+    return boks, url
+
+
+def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
     """Hele den engelske aksjesiden som HTML."""
     today = datetime.date.fromisoformat(str(today)[:10])
     ticker = a["ticker"]
@@ -724,6 +885,9 @@ def aksje_side_en(a, today):
     kurs_hist = a.get("kurs_historikk") or fs._last_kurshistorikk_fra_disk(
         ticker, os.path.join(ROT, "data", "kurs")) or []
     graf = fs.kursgraf_html(ticker, kurs_hist, a.get("valuta") or "NOK", "en")
+    sektor_aksjer = sektor_aksjer or []
+    faq_html, faq_ld = faq_en(a, today)
+    rapport_html, rapport_url = rapport_boks_en(a, alle)
     innhold = f"""  {smule}
   <h1 class="side-h1">{html.escape(h1)}</h1>
   <p class="sub">{sub}</p>
@@ -732,7 +896,7 @@ def aksje_side_en(a, today):
 
   {kurshode_en(a, today)}
 
-  {faner_en()}
+  {faner_en(bool(faq_html), rapport_url)}
 
   <section id="oversikt" class="les">
   {graf}
@@ -740,9 +904,11 @@ def aksje_side_en(a, today):
   {hentet_linje}
   {betalt_tabell(a)}
   {om}
+  {rapport_html}
   </section>
 
   <section id="utbytte" class="les">
+  {datoer_en(a, today, sektor_aksjer)}
   {historikk(a, today)}
   {skatt(a)}
   </section>
@@ -750,12 +916,16 @@ def aksje_side_en(a, today):
   <section id="nokkeltall">
   {nokkeltall_tabell(a)}
   </section>
+{f'<section id="faq">{faq_html}</section>' if faq_html else ''}
+
+  {relaterte_en(a, sektor_aksjer)}
 
   <div class="norsk-boks les">
-    <p>{"Frequently asked questions" if om else "The company description, frequently asked questions"}, quarterly report summaries and more analysis
+    <p>{"More" if om else "The company description and more"} analysis of the dividend
     are on the <a href="{url_nb(ticker)}" hreflang="nb">Norwegian page for {ticker}</a>.</p>
   </div>"""
-    return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold, aksjeside=True)
+    return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold, aksjeside=True,
+                     ekstra_ld=[faq_ld] if faq_ld else None)
 
 
 OVERSIKT_TITTEL = "Norwegian dividend stocks: yields and ex-dates | exday.no"
@@ -1983,11 +2153,16 @@ def generer_engelske_sider(aksjer, root_dir, today):
                  key=lambda x: -(x.get("markedsverdi_mrd") or 0))
     ut = os.path.join(root_dir, "en", "stocks")
     os.makedirs(ut, exist_ok=True)
+    import kvartalsrapport as kr
+    alle = kr.les_rapporter(root_dir)
+    sektorer_map = {}
+    for x in aksjer:
+        sektorer_map.setdefault(x.get("sektor"), []).append(x)
     for a in med:
         mappe = os.path.join(ut, a["ticker"])
         os.makedirs(mappe, exist_ok=True)
         with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
-            f.write(aksje_side_en(a, today))
+            f.write(aksje_side_en(a, today, alle, sektorer_map.get(a.get("sektor"), [])))
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
         f.write(oversikt_side_en(med, today))
     sektorer = generer_sektorsider_en(aksjer, root_dir, today)
