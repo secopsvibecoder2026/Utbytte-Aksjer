@@ -29,7 +29,8 @@ function sokTreff(data, sok, maks) {
   return grupper[0].concat(grupper[1], grupper[2]).slice(0, maks || SOK_MAKS_TREFF);
 }
 
-function sokYield(y) {
+function sokYield(y, en) {
+  if (en) return y > 0 ? y.toFixed(1) + '%' : '–';
   return y > 0 ? y.toFixed(1).replace('.', ',') + ' %' : '–';
 }
 
@@ -45,6 +46,7 @@ function startForsideSok() {
   let data;
   try { data = JSON.parse(kilde.textContent); } catch (e) { return; }
   let valgt = -1;
+  const en = document.documentElement.lang === 'en';
 
   function lukk() {
     liste.hidden = true;
@@ -60,10 +62,11 @@ function startForsideSok() {
     if (!felt.value.trim()) { lukk(); return; }
     liste.innerHTML = treff.length
       ? treff.map((r, i) =>
-        `<li role="presentation"><a href="/aksjer/${encodeURIComponent(r[0])}/" role="option" id="sok-t${i}" aria-selected="false">` +
+        `<li role="presentation"><a href="${r[4] || '/aksjer/' + encodeURIComponent(r[0]) + '/'}" role="option" id="sok-t${i}" aria-selected="false">` +
         `<b>${sokEsc(r[0])}</b><span class="topp-treff-navn">${sokEsc(r[1])}${r[2] ? ' · ' + sokEsc(r[2]) : ''}</span>` +
-        `<span class="topp-treff-yield">${sokYield(r[3])}</span></a></li>`).join('')
-      : '<li class="topp-treff-tom" role="presentation">Ingen aksje med det navnet</li>';
+        `<span class="topp-treff-yield">${sokYield(r[3], en)}</span></a></li>`).join('')
+      : (en ? '<li class="topp-treff-tom" role="presentation">No stock by that name</li>'
+         : '<li class="topp-treff-tom" role="presentation">Ingen aksje med det navnet</li>');
     liste.hidden = false;
     felt.setAttribute('aria-expanded', 'true');
   }

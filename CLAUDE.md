@@ -7645,3 +7645,27 @@ ones. The frame is now shared, so the two can only differ in language:
   section by section, then sector, toplist and calendar pages.
 
 Tests: `TestFellesRamme` (3) in `test_engelsk.py`.
+
+### The English front page has the Norwegian layout (2026-12-13)
+
+Step 2 of the shared look. `/en/` (`forside_side_en()`) now has the sections
+of `index.html` in the same order and with the same classes: the top with
+search, three figures and OSEBX, the two dense lists with price, change and
+the one-year line, «This week on Oslo Børs», and sector cards. Tools and
+articles exist only in Norwegian and are left out.
+
+- **Styles are read from `index.html`** (`_forside_stil()`, its first
+  `<style>`), so the two front pages cannot drift apart.
+- `_dokument(..., ramme=False)` gives full-width sections like the Norwegian
+  front page; other English pages keep `.wrap`.
+- **Search:** `assets/forside-sok.js` takes the link from the fifth field of
+  each row in `#sok-data` (the English page links to the English stock page,
+  or the Norwegian one when there is none), and on `<html lang="en">` writes
+  «4.2%» and «No stock by that name».
+- `kurslinje_svg(..., sprak="en")` gives the line an English label.
+- English figures keep English formatting (period decimal, «NOK 15.53»).
+- `assets/kurstabell.js` is not loaded on `/en/`: it writes Norwegian numbers.
+  The prices are the data job's, as on the other English pages.
+
+`test_engelsk.py` had `unittest.main()` above `TestFellesRamme`, so those
+tests never ran; it now stands at the end. Tests: `TestForsideSomNorsk` (1).

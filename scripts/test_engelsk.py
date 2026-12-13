@@ -563,8 +563,6 @@ class TestOversettPort(unittest.TestCase):
             self.assertTrue(former, stamme)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestFellesRamme(unittest.TestCase):
@@ -594,3 +592,24 @@ class TestFellesRamme(unittest.TestCase):
         self.assertIn(fs._site_nav_html("aksjer", "en"), side)
         self.assertIn("Follow exday.no on Facebook", side)
         self.assertIn('<a href="/en/">exday.no</a>', side)
+
+
+class TestForsideSomNorsk(unittest.TestCase):
+    """Den engelske forsiden har samme seksjoner og klasser som index.html
+    (2026-12-13)."""
+
+    def test_samme_seksjoner(self):
+        side = en.forside_side_en(_data(), DAG, ROT, {"2026-12-10": 2000, "2026-12-11": 2010})
+        with open(os.path.join(ROT, "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        for kjenne in ('class="forside-topp', 'class="topp-sok"', 'id="sok-data"', 'class="topp-tall"',
+                       'class="forside-liste', 'class="forside-gruppe"', 'id="uka-tittel"', "sektor-kort"):
+            self.assertIn(kjenne, nb)
+            self.assertIn(kjenne, side)
+        self.assertIn("/assets/forside-sok.js", side)
+        self.assertIn('<p class="topp-marked">', side)
+        self.assertIn('href="/en/stocks/EQNR/"', side)
+
+
+if __name__ == "__main__":
+    unittest.main()

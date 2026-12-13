@@ -14571,7 +14571,7 @@ KURSLINJE_MAKS_ALDER = 21
 KURSLINJE_B, KURSLINJE_H = 84, 24
 
 
-def kurslinje_svg(kurs_hist, i_dag):
+def kurslinje_svg(kurs_hist, i_dag, sprak="nb"):
     """SVG med kursen siste år, eller "" når serien er for kort eller gammel.
 
     Koordinatene skrives med punktum (aldri _nf()), ellers blir attributtet
@@ -14600,7 +14600,11 @@ def kurslinje_svg(kurs_hist, i_dag):
     pct = (v[-1] - v[0]) / v[0] * 100
     klasse = "opp" if pct > 0 else "ned" if pct < 0 else "flat"
     ord_ = {"opp": "opp", "ned": "ned", "flat": "uendret"}[klasse]
-    etikett = f"Kursen siste år: {ord_} {_pst(abs(pct), 1)}" if klasse != "flat" else "Kursen siste år: uendret"
+    if sprak == "en":
+        etikett = (f"Price over the past year: {'up' if klasse == 'opp' else 'down'} {abs(pct):.1f}%"
+                   if klasse != "flat" else "Price over the past year: unchanged")
+    else:
+        etikett = f"Kursen siste år: {ord_} {_pst(abs(pct), 1)}" if klasse != "flat" else "Kursen siste år: uendret"
     ex, ey = xy[-1]
     return (f'<svg class="kurslinje kurslinje-{klasse}" viewBox="0 0 {b} {h}" width="{b}" height="{h}" '
             f'role="img" aria-label="{etikett}"><polyline points="{punkter}" fill="none" stroke="currentColor" '

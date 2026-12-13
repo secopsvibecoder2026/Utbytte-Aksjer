@@ -651,8 +651,19 @@ def _aktiv_meny(sti):
     return ""
 
 
+def _kropp(sti_en, innhold, ramme=True):
+    """<body> med menyen, innholdet og bunnteksten. Uten `ramme` står
+    innholdet som sidebrede seksjoner, slik den norske forsiden er bygget."""
+    meny = fs._site_nav_html(_aktiv_meny(sti_en), "en")
+    if ramme:
+        return "<body>\n" + meny + '\n<div class="wrap">\n' + innhold + "\n" + _footer() + "\n</div>"
+    return ('<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">\n'
+            + meny + "\n" + innhold + '\n<div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8">\n'
+            + _footer() + "\n</div>")
+
+
 def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
-              adsense=True, ekstra_head="", ekstra_ld=None):
+              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript=""):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen)."""
     kanonisk = f"https://exday.no{sti_en}"
     ld = {"@context": "https://schema.org", "@graph": [
@@ -686,13 +697,8 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}  </style>
 </head>
-<body>
-{fs._site_nav_html(_aktiv_meny(sti_en), "en")}
-<div class="wrap">
-{innhold}
-{_footer()}
-</div>
-{TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else TEMA_SKRIPT}
+{_kropp(sti_en, innhold, ramme)}
+{TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else TEMA_SKRIPT}{ekstra_skript}
 </body>
 </html>
 """
@@ -1379,46 +1385,296 @@ FORSIDE_BESKR = ("Free overview of dividend stocks on Oslo Børs: yield, dividen
                  "ex-dividend dates and payment history, with tax notes for investors abroad.")
 
 
-def forside_side_en(aksjer, today):
-    today = datetime.date.fromisoformat(str(today)[:10])
-    tall = fs.forside_tall(aksjer, today)
-    ruter = fs.tallruter_html([
-        ("Stocks", str(tall["aksjer"])),
-        ("Median yield", pst(tall["median_yield"], 1) if tall["median_yield"] else "—"),
-        ("Ex-dates next 30 days", str(tall["ex_dager"])),
-    ], "The site in figures")
-    grupper = fs.forside_grupper(aksjer)
-    lister = ""
-    for nokkel, overskrift in (("storst", "Largest companies"),
-                               ("hoyest", "Highest yield among the rest")):
-        rader = [_rad_en(a, today, sektor_kol=False) for a in grupper.get(nokkel) or []]
+# ── Forsiden (trinn 7a 12.12, samme oppsett som den norske 13.12.2026) ─────
+#
+# Samme seksjoner i samme rekkefølge og med samme klasser som index.html:
+# toppen med søk, tre tall og OSEBX, de to listene, «This week» og sektorene.
+# Stilene leses fra den norske forsidens egen <style>, så de to ikke kan gli
+# fra hverandre. Verktøy og artikler finnes bare på norsk og står ikke her.
+
+def _forside_stil(root_dir):
+    """Den første <style>-blokken i den norske forsiden, eller ""."""
+    try:
+        with open(os.path.join(root_dir, "index.html"), encoding="utf-8") as f:
+            tekst = f.read()
+    except OSError:
+        return ""
+    m = re.search(r"<style>.*?</style>", tekst, re.S)
+    return "\n  " + m.group(0) if m else ""
+
+
+def _lenke_aksje(a):
+    """(href, hreflang-attributt, navn) for en aksje på de engelske sidene."""
+    navn = html.escape(kort_navn(a))
+    if fs.har_engelsk_side(a):
+        return url_en(a["ticker"]), "", navn
+    return url_nb(a["ticker"]), ' hreflang="nb"', navn + " (Norwegian page)"
+
+
+def _osebx_en(osebx):
+    try:
+        punkter = sorted((k, float(v)) for k, v in (osebx or {}).items() if v)
+    except (TypeError, ValueError, AttributeError):
+        return ""
+    if len(punkter) < 2 or punkter[-2][1] <= 0:
+        return ""
+    naa, for_ = punkter[-1][1], punkter[-2][1]
+    p = (naa / for_ - 1) * 100
+    retning = "opp" if p > 0 else ("ned" if p < 0 else "flat")
+    fortegn = "+" if p > 0 else ("−" if p < 0 else "")
+    return (f'<p class="topp-marked"><span>OSEBX <b>{naa:,.2f}</b> '
+            f'<span class="topp-{retning}">{fortegn}{abs(p):.2f}%</span></span>'
+            f'<span>Close {dato(punkter[-1][0])}</span></p>')
+
+
+def _topp_en(aksjer, today, osebx):
+    t = fs.forside_tall(aksjer, today)
+    median = pst(t["median_yield"], 1) if t["median_yield"] is not None else "—"
+    tall = ('  <dl class="topp-tall">\n'
+            f'    <div><dt>Stocks</dt><dd>{t["aksjer"]}</dd><small>{_markedsplass_en(aksjer)}</small></div>\n'
+            f'    <div><dt>Median yield</dt><dd>{median}</dd><small>{t["betalere"]} pay a dividend</small></div>\n'
+            f'    <div><dt>Ex-dates</dt><dd>{t["ex_dager"]}</dd><small>announced, next {fs.FORSIDE_EX_DAGER} days</small></div>\n'
+            '  </dl>')
+    rader = []
+    for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0)):
+        if not fs._TICKER_RE.match(a.get("ticker") or ""):
+            continue
+        href = url_en(a["ticker"]) if fs.har_engelsk_side(a) else url_nb(a["ticker"])
+        rader.append([a["ticker"], kort_navn(a), SEKTOR_EN.get(a.get("sektor"), ""),
+                      round(a.get("utbytte_yield") or 0, 2), href])
+    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    marked = _osebx_en(osebx)
+    return (tall + ("\n  " + marked if marked else "")
+            + f'\n  <script type="application/json" id="sok-data">{data}</script>')
+
+
+def _endring_celle_en(e):
+    if not e:
+        return '<span class="tett-ukjent">–</span>'
+    p = round(e["pct"], 2)
+    if p > 0:
+        return f'<span class="tett-opp">+{p:.2f}%</span>'
+    if p < 0:
+        return f'<span class="tett-ned">−{abs(p):.2f}%</span>'
+    return '<span class="tett-flat">0.00%</span>'
+
+
+def _tett_rad_en(a, today, kurs=None, priser=None):
+    """Samme rad som fs.tett_rad() på forsiden, på engelsk."""
+    t = a["ticker"]
+    rate = fs._arsrate_til_liste(a)
+    pris = a.get("pris") or 0
+    yld = a.get("utbytte_yield") or 0
+    kursdag = fs._kursdag(a.get("hentet") or fs.DATA_SIST_OPPDATERT)
+    endring = fs.dagsendring(pris, kursdag, (priser or {}).get(t))
+    flere = a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
+    frek = (f' <span class="tett-merk">{FREKVENS_EN.get(a["frekvens"], "").lower()}</span>'
+            if flere and rate else "")
+    href, sprak, navn = _lenke_aksje(a)
+    return (f'        <tr><td><a href="{href}"{sprak}><span class="tett-ticker">{t}</span>'
+            f'<span class="tett-navn">{navn}</span></a></td>'
+            f'<td class="tall tett-yield">{pst(yld) if yld > 0 and rate else "–"}</td>'
+            f'<td class="tall tett-idag">{_endring_celle_en(endring)}</td>'
+            f'<td class="tall tett-kurs">{nf(pris) if pris > 0 else "–"}</td>'
+            f'<td class="tett-linje">{fs.kurslinje_svg(kurs, today, "en")}</td>'
+            f'<td class="tall">{"NOK " + nf(rate) if rate else "–"}{frek}</td>'
+            f"<td>{_ex_celle(a, today)}</td></tr>")
+
+
+def _tett_tabell_en(rader, etikett):
+    hode = ('<th scope="col" class="k-aksje">Stock</th><th scope="col" class="tall k-yield">Yield</th>'
+            '<th scope="col" class="tall k-idag">Today</th><th scope="col" class="tall k-kurs">Price</th>'
+            '<th scope="col" class="k-linje">1 year</th><th scope="col" class="tall k-rate">Dividend a year</th>'
+            '<th scope="col" class="k-ex">Ex-dividend</th>')
+    return "\n".join([
+        f'      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast" aria-label="{html.escape(etikett)}">',
+        f"        <thead><tr>{hode}</tr></thead>", "        <tbody>", *rader, "        </tbody>",
+        "      </table></div>"])
+
+
+def _gruppe_en(tittel, aksjer, today, kurs, priser):
+    rader = [_tett_rad_en(a, today, kurs.get(a["ticker"]), priser) for a in aksjer]
+    n = fs.FORSIDE_LISTE_SYNLIG
+    deler = ['    <div class="forside-gruppe">',
+             f'      <h3 class="forside-gruppe-tittel">{tittel}</h3>', _tett_tabell_en(rader[:n], tittel)]
+    if len(rader) > n:
+        flere = TALLORD_EN.get(len(rader) - n, str(len(rader) - n))
+        deler += [f'      <details class="forside-flere"><summary>Show {flere} more</summary>',
+                  _tett_tabell_en(rader[n:], f"{tittel}, the rest"), "      </details>"]
+    deler.append("    </div>")
+    return "\n".join(deler)
+
+
+def _liste_en(aksjer, today, kurs, priser):
+    g = fs.forside_grupper(aksjer)
+    grupper = []
+    if g["storst"]:
+        grupper.append(_gruppe_en("Largest companies", g["storst"], today, kurs, priser))
+    if g["hoyest"]:
+        grupper.append(_gruppe_en("Highest yield among the rest", g["hoyest"], today, kurs, priser))
+    if not grupper:
+        return ""
+    hentet = hentet_dato(fs.DATA_SIST_OPPDATERT)
+    gronn = "text-green-700 dark:text-green-400 hover:underline font-medium"
+    return "\n".join([
+        '  <section class="forside-liste max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="liste-tittel">',
+        '    <h2 id="liste-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Dividend stocks on Oslo Børs</h2>',
+        '    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 les">The largest companies that pay a dividend, '
+        "and those with the highest yield among the rest. The yield is the annual dividend measured against "
+        "today's price, «Today» is the change from the previous close, and the line shows the price over the "
+        "past year. Stocks on their way off the exchange or with a paused dividend are left out.</p>",
+        '    <div class="forside-grupper">', *grupper, "    </div>",
+        f'    <p class="forside-liste-kilde">{("Figures fetched " + hentet + ". ") if hentet else ""}'
+        'How we choose and calculate: <a href="/en/method/">Method and data sources</a>.</p>',
+        f'    <p class="forside-liste-videre text-sm"><a href="/en/stocks/" class="{gronn}">All stocks</a>'
+        f'<a href="{url_toppliste_en("hoyest-utbytte")}" class="{gronn}">Highest yield</a>'
+        f'<a href="{KALENDER_URL}" class="{gronn}">Dividend calendar</a></p>',
+        "  </section>"])
+
+
+def _finn(aksjer, ticker, navn=""):
+    return next((x for x in aksjer if x.get("ticker") == ticker), {"ticker": ticker, "navn": navn or ticker})
+
+
+def _uka_en(aksjer, today):
+    h = fs.uka_hendelser(aksjer, today)
+    gronn = "text-green-700 dark:text-green-400 hover:underline"
+
+    def kort(tittel, forklaring, rader, linje, tom, mer):
+        deler = ['      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5">',
+                 f'        <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{tittel}</h3>',
+                 f'        <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">{forklaring}</p>']
         if rader:
-            lister += f"<h2>{overskrift}</h2>\n  {_tabell_en(rader, overskrift, sektor_kol=False)}\n  "
-    lenker = "".join(
-        f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in (
-            ("All stocks", "/en/stocks/"), ("Sectors", SEKTORER_URL),
-            ("Dividend calendar", KALENDER_URL), ("Report calendar", RAPPORTKALENDER_URL))
-        + tuple((c["smule"], url_toppliste_en(s)) for s, c in TOPPLISTER_EN.items()))
-    smule, ld = _smule([("English", FORSIDE_URL)])
-    innhold = f"""  {smule}
-  <h1 class="side-h1">Norwegian dividend stocks: yield, ex-dates and history</h1>
-  <p class="ingress les">A free overview of dividend-paying companies on {_markedsplass_en(aksjer)}:
-  the annual dividend per share, the yield at today's price, when the shares go ex-dividend and
-  what each company has actually paid. The figures are updated every trading day, and each company
-  page explains the withholding tax for investors outside Norway.</p>
-  {ruter}
-  <ul class="en-andre">{lenker}</ul>
-  {lister}<p class="note les">Dividend a year is per share in Norwegian kroner, and the yield is
-  measured against today's share price. Companies on their way off the exchange are left out of
-  these lists. The <a href="/" hreflang="nb">Norwegian site</a> also has a portfolio app and
-  calculators.</p>"""
-    return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold)
+            deler.append('        <ul class="space-y-2 text-sm">')
+            for r in rader[:fs.UKA_MAKS_RADER]:
+                href, sprak, navn = _lenke_aksje(_finn(aksjer, r["ticker"], r["navn"]))
+                deler.append(f'          <li><a href="{href}"{sprak} class="font-semibold text-gray-900 dark:text-gray-100 hover:underline">{r["ticker"]}</a> '
+                             f'<span class="text-gray-700 dark:text-gray-300">{navn}</span><br>'
+                             f'<span class="text-xs text-gray-500 dark:text-gray-400">{linje(r)}</span></li>')
+            deler.append("        </ul>")
+            if len(rader) > fs.UKA_MAKS_RADER:
+                deler.append(f'        <p class="text-xs mt-3"><a href="{mer}" class="{gronn}">See all {len(rader)}</a></p>')
+        else:
+            deler.append(f'        <p class="text-sm text-gray-600 dark:text-gray-400">{tom}</p>')
+        deler.append("      </div>")
+        return "\n".join(deler)
+
+    def kr(b):
+        return f" · NOK {nf(b)}" if b else ""
+
+    def ex_linje(r):
+        t = f"Ex {dato(str(r['dato']))} · buy by {dato(str(r['kjop_senest']))}{kr(r['belop'])}"
+        return t + (" · proposed, not approved" if r.get("forslag") else "")
+
+    def tom(nokkel, flertall, entall):
+        n = h["neste"].get(nokkel)
+        if not n:
+            return f"No {flertall} in the next seven days."
+        href, sprak, navn = _lenke_aksje(_finn(aksjer, n["ticker"], n["navn"]))
+        return (f"No {flertall} in the next seven days. The next {entall} is on {dato(str(n['dato']))}, for "
+                f'<a href="{href}"{sprak} class="{gronn}">{navn}</a>.')
+
+    kortene = [
+        kort("Ex-dividend", "Own the shares at the close on the last day to buy, and you get the dividend.",
+             h["ex"], ex_linje, tom("ex", "ex-dividend dates", "ex-dividend date"), KALENDER_URL),
+        kort("Payment", "The dividend reaches the account on this day.",
+             h["utbetaling"], lambda r: f"{dato(str(r['dato']))}{kr(r['belop'])}",
+             "No known payments in the next seven days.", KALENDER_URL),
+        kort("Quarterly report", "Dividends are usually announced with the report.",
+             h["rapport"], lambda r: dato(str(r["dato"])), tom("rapport", "reports", "report"),
+             RAPPORTKALENDER_URL),
+    ]
+    return "\n".join([
+        '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="uka-tittel">',
+        '    <div class="flex items-center justify-between mb-2">',
+        '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">This week on Oslo Børs</h2>',
+        "    </div>",
+        f'    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">The next seven days from {dato(today.isoformat())}.</p>',
+        '    <div class="grid gap-4 sm:grid-cols-3">', *kortene, "    </div>", "  </section>"])
+
+
+_IKONFLATE = ("background:var(--ib);color:var(--ib-c);align-self:flex-start;flex-shrink:0;width:2.25rem;"
+              "height:2.25rem;min-width:2.25rem;border-radius:0.5rem;display:flex;align-items:center;"
+              "justify-content:center;")
+
+
+def _sektorkort_en(aksjer):
+    per = {}
+    for a in aksjer:
+        if a.get("sektor"):
+            per.setdefault(a["sektor"], []).append(a)
+    sektorer = sorted((s for s in per if fs.engelsk_sektorside(s) and SEKTOR_EN.get(s)),
+                      key=lambda s: -len(per[s]))
+    kort = []
+    for s in sektorer:
+        snitt = fs.sektor_snitt_yield(per[s])
+        under = f"{len(per[s])} stocks" + (f" · average yield {pst(snitt, 1)}" if snitt else "")
+        kort.append(
+            f'      <a href="{url_sektor_en(s)}" class="sektor-kort bg-white dark:bg-gray-900 rounded-xl p-4 border '
+            'border-gray-200 dark:border-gray-800 flex flex-col gap-2 no-underline" style="min-width:0;">\n'
+            f'        <div style="{_IKONFLATE}">{fs._sektor_ikon(s, klasse="w-5 h-5")}</div>\n'
+            '        <div>\n'
+            f'          <div class="font-semibold text-sm text-gray-900 dark:text-gray-100" style="hyphens:auto;overflow-wrap:break-word;">{SEKTOR_EN[s]}</div>\n'
+            f'          <div class="text-xs text-gray-500 dark:text-gray-400">{under}</div>\n'
+            '        </div>\n'
+            '      </a>')
+    if not kort:
+        return ""
+    return "\n".join([
+        '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">',
+        '    <div class="flex items-center justify-between mb-6">',
+        '      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Explore by sector</h2>',
+        "    </div>",
+        '    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">', *kort, "    </div>", "  </section>"])
+
+
+_SOK_SKJEMA = """      <form class="topp-sok" role="search" action="/en/stocks/">
+        <label for="sok-felt" class="sr-only">Search for a stock or ticker</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="sok-felt" type="search" autocomplete="off" spellcheck="false" placeholder="Search for a stock or ticker" role="combobox" aria-autocomplete="list" aria-controls="sok-treff" aria-expanded="false">
+        <ul id="sok-treff" class="topp-treff" role="listbox" aria-label="Results" hidden></ul>
+      </form>"""
+
+
+def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
+    today = datetime.date.fromisoformat(str(today)[:10])
+    kurs, priser = fs.tett_kursdata(fs.forside_utvalg(aksjer), root_dir)
+    _, ld = _smule([("English", FORSIDE_URL)])
+    innhold = f"""  <section class="forside-topp border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-3">
+        Norwegian dividend stocks: yield, ex-dates and history
+      </h1>
+      <p class="topp-ingress text-gray-600 dark:text-gray-400 leading-relaxed text-sm sm:text-base les">
+        A free overview of dividend-paying companies on {_markedsplass_en(aksjer)}: the annual dividend
+        per share, the yield at today's price, when the shares go ex-dividend and what each company has
+        actually paid. Each company page explains the withholding tax for investors outside Norway.
+      </p>
+{_SOK_SKJEMA}
+{_topp_en(aksjer, today, osebx)}
+    </div>
+  </section>
+
+{_liste_en(aksjer, today, kurs, priser)}
+
+{_uka_en(aksjer, today)}
+
+{_sektorkort_en(aksjer)}"""
+    return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold,
+                     ekstra_head=_forside_stil(root_dir), ramme=False,
+                     ekstra_skript='\n<script src="/assets/forside-sok.js" defer></script>')
 
 
 def generer_forside_en(aksjer, root_dir, today):
+    osebx = None
+    try:
+        with open(os.path.join(root_dir, "data", "aksjer.json"), encoding="utf-8") as f:
+            osebx = (json.load(f) or {}).get("osebx_historikk")
+    except (OSError, ValueError, AttributeError):
+        pass
     os.makedirs(os.path.join(root_dir, "en"), exist_ok=True)
     with open(os.path.join(root_dir, "en", "index.html"), "w", encoding="utf-8") as f:
-        f.write(forside_side_en(aksjer, today))
+        f.write(forside_side_en(aksjer, today, root_dir, osebx))
 
 
 # ── Faste sider (trinn 2, 2026-12-12) ──────────────────────────────────────
