@@ -7602,3 +7602,21 @@ shows English traffic.
 - Measured at 320, 390 and 1280 px in both themes: no overflow.
 
 Tests: `TestForsideEn` (2) in `test_engelsk.py`.
+
+### «EN» in the Norwegian menu (2026-12-13)
+
+- **Every Norwegian page** has «EN» beside «Åpne app» (`site-sprak-btn`): the
+  template in `_site_nav_html()` and the 32 hand-written pages with a menu.
+- **Where it goes.** The link points at `/en/`. A small inline script right
+  after it reads the page's `link[rel="alternate"][hreflang="en"]` and points
+  the link at the English version of the same page when there is one, so no
+  page needs a hand-kept URL. A stock without an English page, an article or a
+  tool goes to the English front page. Without JavaScript it goes to `/en/`.
+- **New page with an English version:** add the hreflang links in `<head>`;
+  the button follows by itself.
+- **Narrow screens.** With «EN» the menu was 18 px too wide at 320 px, so under
+  23rem the logo stands without the word mark, as on the English pages.
+- Measured at 320 to 1280 px in both themes on eight page types: no overflow,
+  the button 44 × 44 px, and the right target on each.
+
+Tests: `TestSprakknapp` (2) in `test_fetch_stocks.py`.

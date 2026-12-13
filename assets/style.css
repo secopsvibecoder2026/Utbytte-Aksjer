@@ -1496,3 +1496,20 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
   .topp-tall div { padding: 2px 6px; }
   .topp-tall dt { font-size: 0.625rem; letter-spacing: 0.03em; }
 }
+
+/* ── SPRÅKKNAPP (2026-12-13) ─────────────────────────────────────────────
+   «EN» i menyen på de norske sidene. Lenken går til den engelske utgaven av
+   siden når siden har hreflang="en", ellers til /en/. Lav vekt: grå tekst
+   uten kant, 44 px å treffe. */
+.site-sprak-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; border-radius: 0.375rem;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em;
+  color: #4b5563 !important; text-decoration: none;
+}
+.site-sprak-btn:hover { color: #111827 !important; background: #f3f4f6; text-decoration: none; }
+.dark .site-sprak-btn { color: #9ca3af !important; }
+.dark .site-sprak-btn:hover { color: #f3f4f6 !important; background: #1f2937; }
+/* Med «EN» var menyen 18 px for bred ved 320 px. Under 23rem står logoen
+   uten ordmerket, som på de engelske sidene. */
+@media (max-width: 23rem) { .site-nav .site-logo > span { display: none; } }
