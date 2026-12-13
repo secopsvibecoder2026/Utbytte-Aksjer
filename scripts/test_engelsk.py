@@ -664,5 +664,46 @@ class TestAksjesideDelerEn(unittest.TestCase):
         self.assertIn(">Reports</a>", side)
 
 
+class TestRekkeOgAarEn(unittest.TestCase):
+    """Utbytterekken og «The dividend through the year» står på de samme
+    sidene som de norske seksjonene, med de samme reglene (gruppe B,
+    2026-12-13)."""
+
+    def test_samme_sider_som_norsk(self):
+        for a in _data():
+            self.assertEqual(bool(en.utbytterekke_en(a, DAG)), bool(fs._lag_utbytterekken(a)),
+                             a["ticker"])
+            self.assertEqual(bool(en.utbetalingsaar_en(a, DAG)), bool(fs._lag_utbetalingsaar(a)),
+                             a["ticker"])
+
+    def test_rekke_og_maaneder(self):
+        a = {"ticker": "XX", "navn": "Test ASA", "utbytteaar": list(range(2005, 2027)),
+             "historiske_utbytter": [{"ar": y, "utbytte": 1.0 + (y - 2005) * 0.1}
+                                     for y in range(2005, 2026)],
+             "utbetalingsmaaneder": [5, 11], "frekvens": "Halvårlig",
+             "utbytte_per_aksje": 4.0}
+        rekke = en.utbytterekke_en(a, DAG)
+        self.assertIn("years in a row", rekke)
+        self.assertIn("the financial crisis of 2008", rekke)
+        self.assertIn("never fallen from one year to the next", rekke)
+        aar = en.utbetalingsaar_en(a, DAG)
+        self.assertIn("pays a dividend twice a year", aar)
+        self.assertIn("May and November", aar)
+        self.assertIn("NOK 2.00 per share each time", aar)
+        self.assertEqual(aar.count("mnd-celle mnd-ja"), 2)
+
+    def test_ingen_norsk_og_ingen_tankestrek(self):
+        for a in _data():
+            tekst = (en.utbytterekke_en(a, DAG) + en.utbetalingsaar_en(a, DAG)).replace(
+                html.escape(en.navn_en(a)), "")
+            for ord_ in (" og ", "utbytte", "ganger", " i året", "—", "–"):
+                self.assertNotIn(ord_, tekst, a["ticker"])
+
+    def test_pa_siden(self):
+        a = next(x for x in _data() if x["ticker"] == "EQNR")
+        side = en.aksje_side_en(a, DAG)
+        self.assertIn("The dividend through the year", side)
+
+
 if __name__ == "__main__":
     unittest.main()

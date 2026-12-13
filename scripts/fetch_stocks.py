@@ -6244,6 +6244,38 @@ def uten_utbyttebevis(a):
     )
 
 
+# Kriser en utbytterekke kan ha stått gjennom, i rekkefølge. En krise telles
+# bare når rekken startet før eller i krisens år. Engelsk i engelsk.py.
+REKKE_KRISER = {
+    2008: "finanskrisen i 2008",
+    2014: "oljeprisfallet i 2014",
+    2020: "pandemien i 2020",
+    2022: "renteoppgangen fra 2022",
+}
+
+
+def rekke_kriser(start):
+    """Krisene (nøklene i REKKE_KRISER) rekken fra `start` har stått gjennom."""
+    return [k for k in REKKE_KRISER if start <= k]
+
+
+def rekke_nedganger(a, iaar=None):
+    """(nedganger over 5 %, noen nedgang i det hele tatt) over hele år, eller
+    None med færre enn fire år. Felles for norsk og engelsk utbytterekke."""
+    iaar = iaar or datetime.date.today().year
+    hist = [h for h in ordinaer_historikk(a)
+            if h.get("ar") and h["ar"] < iaar and h.get("utbytte")]
+    hist.sort(key=lambda h: h["ar"])
+    if len(hist) < 4:
+        return None
+    belop = [h["utbytte"] for h in hist]
+    # Samme terskel som historikkteksten (5 %), ellers sto «satt ned to
+    # ganger» her og «én gang» der på samme side (tallkontrollen 2026-10-26).
+    nedganger = sum(1 for i in range(1, len(belop)) if belop[i] < belop[i - 1] * 0.95)
+    noen_ned = any(belop[i] < belop[i - 1] for i in range(1, len(belop)))
+    return nedganger, noen_ned
+
+
 def _lag_utbytterekken(a):
     """«Utbytterekken» — bare for aksjer med lang, sammenhengende historikk.
 
@@ -6263,15 +6295,7 @@ def _lag_utbytterekken(a):
     # startet før den — da dekker den også året etter, når kuttene kom.
     start = rekke["fra"]
 
-    hendelser = []
-    if start <= 2008:
-        hendelser.append("finanskrisen i 2008")
-    if start <= 2014:
-        hendelser.append("oljeprisfallet i 2014")
-    if start <= 2020:
-        hendelser.append("pandemien i 2020")
-    if start <= 2022:
-        hendelser.append("renteoppgangen fra 2022")
+    hendelser = [REKKE_KRISER[k] for k in rekke_kriser(start)]
 
     if len(hendelser) >= 2:
         liste = ", ".join(hendelser[:-1]) + " og " + hendelser[-1]
@@ -6288,16 +6312,10 @@ def _lag_utbytterekken(a):
         gjennom = f"Rekken går minst tilbake til {start}."
 
     # Har rekken vært jevn, eller har den svingt?
-    hist = [h for h in ordinaer_historikk(a)
-            if h.get("ar") and h["ar"] < iaar and h.get("utbytte")]
-    hist.sort(key=lambda h: h["ar"])
     jevnhet = ""
-    if len(hist) >= 4:
-        belop = [h["utbytte"] for h in hist]
-        # Samme terskel som historikkteksten (5 %), ellers sto «satt ned to
-        # ganger» her og «én gang» der på samme side (tallkontrollen 2026-10-26).
-        nedganger = sum(1 for i in range(1, len(belop)) if belop[i] < belop[i - 1] * 0.95)
-        noen_ned = any(belop[i] < belop[i - 1] for i in range(1, len(belop)))
+    ned = rekke_nedganger(a, iaar)
+    if ned:
+        nedganger, noen_ned = ned
         if nedganger == 0 and not noen_ned:
             jevnhet = (
                 " I de årene vi har tall for har utbyttet aldri gått ned fra "
