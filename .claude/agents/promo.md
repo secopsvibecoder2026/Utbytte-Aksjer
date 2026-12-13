@@ -42,8 +42,10 @@ leserne la merke til.
      ja, hold bildet og teksten uten konkrete tall og navn, og bruk en
      illustrasjon slik `betaltkort()` i `promo/generate_betalt_post.py` gjør.
 
-3. **Skriv teksten først.** To versjoner: Facebook (kan være lengre, med
-   høyst tre 🔹-punkter) og Instagram (kortere og mer direkte).
+3. **Skriv teksten først.** Bare Facebook (høyst tre 🔹-punkter).
+   exday.no har ingen Instagram-konto (eieren, 13.12.2026): lag ingen
+   Instagram-tekst, intet Instagram-bilde og ingen `instagram`-nøkkel i
+   planen, selv om resten av denne filen nevner Instagram.
    - Første linje er et spørsmål eller en påstand leseren kjenner seg igjen i.
    - Ett poeng per innlegg. Trenger du «og i tillegg», er det to innlegg.
    - Ingen overdrivelser og ingen «du MÅ». Høyst ett utropstegn.
