@@ -1,6 +1,6 @@
 {
-  "sist_oppdatert": "2026-12-15T16:47:48Z",
-  "antall_ok": 156,
+  "sist_oppdatert": "2026-12-15T22:07:55Z",
+  "antall_ok": 155,
   "antall_feil": 0,
   "tickere": {
     "EQNR": {
@@ -429,13 +429,6 @@
       "yahoo_navn": "Panoro Energy ASA",
       "markedsverdi": 3694701824.0,
       "siste_handelsdato": "2026-12-15"
-    },
-    "AKVA": {
-      "ok": true,
-      "vart_navn": "AKVA Group ASA",
-      "yahoo_navn": "AKVA group ASA",
-      "markedsverdi": 5855379456.0,
-      "siste_handelsdato": "2026-12-14"
     },
     "SNI": {
       "ok": true,
