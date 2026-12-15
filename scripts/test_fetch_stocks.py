@@ -1807,22 +1807,22 @@ class TestNoramMaanedsmelding(unittest.TestCase):
         self.assertFalse(kr._UTBYTTEMELDING.search("NorAm Drilling AS - Monthly rig update for November 2026"))
 
 
-class TestAkvaHendelse(unittest.TestCase):
-    """AKVA-teksten sa «Datoene for tvangsinnløsningen og avnoteringen er ikke
-    kunngjort» etter at kjøperen tvangsinnløste resten 7.12.2026 (688318) og Oslo
-    Børs vedtok å stryke aksjen fra 15.12.2026, siste noteringsdag 14.12 (688790)."""
+class TestAkvaAvnotert(unittest.TestCase):
+    """AKVA ble strøket fra Oslo Børs 15.12.2026, siste noteringsdag 14.12
+    (688790), etter at Yanmar tvangsinnløste resten 7.12 (688318). Aksjen er ute
+    av katalogen og står på /avnoteringer/."""
 
-    def test_teksten_folger_meldingen(self):
-        h = fs.HENDELSE["AKVA"]
-        self.assertEqual((h["type"], h["melding"]), ("oppkjop", "688790"))
-        for ledd in ("gjennomførte", "2. desember 2026", "98,83 prosent",
-                     "7. desember", "24. februar 2027", "14. desember 2026",
-                     "15. desember"):
-            self.assertIn(ledd, h["tekst"])
-        for gammelt in ("92 prosent", "løper til", "innen ti virkedager",
-                        "britiske myndigheter", "ikke kunngjort"):
-            self.assertNotIn(gammelt, h["tekst"])
-        self.assertTrue(fs.gyldig_hendelse(h))
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def test_ute_av_katalogen_og_paa_avnoteringer(self):
+        with open(os.path.join(self.ROT, "data", "tickers.json"), encoding="utf-8") as f:
+            self.assertNotIn("AKVA", {t["ticker"] for t in json.load(f)})
+        self.assertFalse(os.path.exists(os.path.join(self.ROT, "aksjer", "AKVA")))
+        with open(os.path.join(self.ROT, "avnoteringer", "index.html"), encoding="utf-8") as f:
+            side = f.read()
+        self.assertIn('avn-tick">AKVA<', side)
+        for ledd in ("161 kroner", "24. februar 2027", "14. desember 2026", "15. desember"):
+            self.assertIn(ledd, side)
 
 
 class TestMasHendelse(unittest.TestCase):
