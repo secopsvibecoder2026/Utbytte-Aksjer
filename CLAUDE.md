@@ -7715,3 +7715,16 @@ page. The classes and CSS are the Norwegian ones.
   languages. Group C (assessment, drivers, risk) still waits for January.
 
 Tests: `TestRekkeOgAarEn` (4) in `test_engelsk.py`.
+
+## AKVA is off the exchange (2026-12-15)
+
+Oslo Børs struck AKVA Group from 15 December, last listing day 14 December
+(NewsWeb 688790), after Yanmar completed its offer of 161 kr per share and
+compulsorily acquired the rest on 7 December (688318). `sjekk_utdaterte.py`
+raised `ikke_pa_bors` the same day. AKVA is out of `tickers.json`, and
+`aksjer/AKVA/` (with the report page), `data/kurs/AKVA.json` and
+`data/rapporter/AKVA.json` are deleted, as for ZAL. `/avnoteringer/` has the
+row. The sector page, `/aksjer/`, the front page, the calendar and the English
+pages lose AKVA on the data run that the change to `tickers.json` starts.
+
+Tests: `TestAkvaAvnotert` (1) replaces `TestAkvaHendelse`.
