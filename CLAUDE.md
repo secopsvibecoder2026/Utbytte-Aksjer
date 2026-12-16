@@ -7728,3 +7728,15 @@ row. The sector page, `/aksjer/`, the front page, the calendar and the English
 pages lose AKVA on the data run that the change to `tickers.json` starts.
 
 Tests: `TestAkvaAvnotert` (1) replaces `TestAkvaHendelse`.
+
+## The delisting skill (`.claude/skills/avnotering/`, 2026-12-16)
+
+ZAL, ELMRA and AKVA were taken out by hand with the same steps, and AKVA's PR
+failed CI once because `sitemap.xml` still listed its pages. The skill writes
+the steps down: check the notice, choose the variant (gone from the exchange,
+or a new ticker with a redirect as for CADLR and AHTS), edit `tickers.json`,
+delete or move the files, clean the sitemap, add the row on `/avnoteringer/`,
+replace the stock's own test, run the tests and open one PR. It changes
+nothing before the owner says go, never runs `regenerer_sider.py` in the repo,
+and stops if the last listing day has not passed. Run it with «avnoter X» or
+when `sjekk_utdaterte.py` reports `ikke_pa_bors`.
