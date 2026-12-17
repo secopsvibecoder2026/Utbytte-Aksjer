@@ -1,778 +1,933 @@
 {
-  "sist_oppdatert": "2026-12-17T16:47:44Z",
+  "sist_oppdatert": "2026-12-17T16:58:04Z",
   "tickere": {
     "EQNR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Equinor ASA",
-      "sist_markedsverdi": 869275009024.0
+      "sist_markedsverdi": 869275009024.0,
+      "feil_siden": "2026-12-17"
     },
     "DNB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "DNB Bank ASA",
-      "sist_markedsverdi": 439207460864.0
+      "sist_markedsverdi": 439207460864.0,
+      "feil_siden": "2026-12-17"
     },
     "TEL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Telenor ASA",
-      "sist_markedsverdi": 183975903232.0
+      "sist_markedsverdi": 183975903232.0,
+      "feil_siden": "2026-12-17"
     },
     "ORK": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Orkla ASA",
-      "sist_markedsverdi": 102657810432.0
+      "sist_markedsverdi": 102657810432.0,
+      "feil_siden": "2026-12-17"
     },
     "MOWI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Mowi ASA",
-      "sist_markedsverdi": 115529621504.0
+      "sist_markedsverdi": 115529621504.0,
+      "feil_siden": "2026-12-17"
     },
     "AKRBP": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aker BP ASA",
-      "sist_markedsverdi": 187739979776.0
+      "sist_markedsverdi": 187739979776.0,
+      "feil_siden": "2026-12-17"
     },
     "NHY": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Norsk Hydro ASA",
-      "sist_markedsverdi": 128057540608.0
+      "sist_markedsverdi": 128057540608.0,
+      "feil_siden": "2026-12-17"
     },
     "YAR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Yara International ASA",
-      "sist_markedsverdi": 97893777408.0
+      "sist_markedsverdi": 97893777408.0,
+      "feil_siden": "2026-12-17"
     },
     "SALM": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SalMar ASA",
-      "sist_markedsverdi": 73881518080.0
+      "sist_markedsverdi": 73881518080.0,
+      "feil_siden": "2026-12-17"
     },
     "MPCC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "MPC Container Ships ASA",
-      "sist_markedsverdi": 10766830592.0
+      "sist_markedsverdi": 10766830592.0,
+      "feil_siden": "2026-12-17"
     },
     "BWLPG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "BW LPG Limited",
-      "sist_markedsverdi": 33681928192.0
+      "sist_markedsverdi": 33681928192.0,
+      "feil_siden": "2026-12-17"
     },
     "KOG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Kongsberg Gruppen ASA",
-      "sist_markedsverdi": 334904819712.0
+      "sist_markedsverdi": 334904819712.0,
+      "feil_siden": "2026-12-17"
     },
     "KMAR": {
       "sist_ok": "2026-12-17",
-      "sist_navn_yahoo": "Kongsberg Maritime ASA"
+      "sist_navn_yahoo": "Kongsberg Maritime ASA",
+      "feil_siden": "2026-12-17"
     },
     "FRO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Frontline plc",
-      "sist_markedsverdi": 100046724957.82
+      "sist_markedsverdi": 100046724957.82,
+      "feil_siden": "2026-12-17"
     },
     "NONG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Nord-Norge",
-      "sist_markedsverdi": 18324645888.0
+      "sist_markedsverdi": 18324645888.0,
+      "feil_siden": "2026-12-17"
     },
     "SUBC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Subsea 7 S.A.",
-      "sist_markedsverdi": 113690345472.0
+      "sist_markedsverdi": 113690345472.0,
+      "feil_siden": "2026-12-17"
     },
     "WWI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Wilh. Wilhelmsen Holding ASA",
-      "sist_markedsverdi": 38841094144.0
+      "sist_markedsverdi": 38841094144.0,
+      "feil_siden": "2026-12-17"
     },
     "SCATC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Scatec ASA",
-      "sist_markedsverdi": 14744055808.0
+      "sist_markedsverdi": 14744055808.0,
+      "feil_siden": "2026-12-17"
     },
     "AUSS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Austevoll Seafood ASA",
-      "sist_markedsverdi": 17619243008.0
+      "sist_markedsverdi": 17619243008.0,
+      "feil_siden": "2026-12-17"
     },
     "LSG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Lerøy Seafood Group ASA",
-      "sist_markedsverdi": 26241527808.0
+      "sist_markedsverdi": 26241527808.0,
+      "feil_siden": "2026-12-17"
     },
     "BAKKA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "P/F Bakkafrost",
-      "sist_markedsverdi": 23523270656.0
+      "sist_markedsverdi": 23523270656.0,
+      "feil_siden": "2026-12-17"
     },
     "HAFNI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Hafnia Limited",
-      "sist_markedsverdi": 43870388224.0
+      "sist_markedsverdi": 43870388224.0,
+      "feil_siden": "2026-12-17"
     },
     "MING": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 SMN",
-      "sist_markedsverdi": 31128610816.0
+      "sist_markedsverdi": 31128610816.0,
+      "feil_siden": "2026-12-17"
     },
     "SPOL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Østlandet",
-      "sist_markedsverdi": 27083034624.0
+      "sist_markedsverdi": 27083034624.0,
+      "feil_siden": "2026-12-17"
     },
     "AFG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "AF Gruppen ASA",
-      "sist_markedsverdi": 25059649536.0
+      "sist_markedsverdi": 25059649536.0,
+      "feil_siden": "2026-12-17"
     },
     "ODL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Odfjell Drilling Ltd.",
-      "sist_markedsverdi": 25323628544.0
+      "sist_markedsverdi": 25323628544.0,
+      "feil_siden": "2026-12-17"
     },
     "VEI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Veidekke ASA",
-      "sist_markedsverdi": 32389505024.0
+      "sist_markedsverdi": 32389505024.0,
+      "feil_siden": "2026-12-17"
     },
     "AKER": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aker ASA",
-      "sist_markedsverdi": 73208209408.0
+      "sist_markedsverdi": 73208209408.0,
+      "feil_siden": "2026-12-17"
     },
     "BWO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "BW Offshore Limited",
-      "sist_markedsverdi": 7765093888.0
+      "sist_markedsverdi": 7765093888.0,
+      "feil_siden": "2026-12-17"
     },
     "GJF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Gjensidige Forsikring ASA",
-      "sist_markedsverdi": 142489776765.0
+      "sist_markedsverdi": 142489776765.0,
+      "feil_siden": "2026-12-17"
     },
     "STB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Storebrand ASA",
-      "sist_markedsverdi": 82998542336.0
+      "sist_markedsverdi": 82998542336.0,
+      "feil_siden": "2026-12-17"
     },
     "AKSO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aker Solutions ASA",
-      "sist_markedsverdi": 17542062080.0
+      "sist_markedsverdi": 17542062080.0,
+      "feil_siden": "2026-12-17"
     },
     "OKEA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "OKEA ASA",
-      "sist_markedsverdi": 4961719296.0
+      "sist_markedsverdi": 4961719296.0,
+      "feil_siden": "2026-12-17"
     },
     "BEWI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "BEWI ASA",
-      "sist_markedsverdi": 4328357888.0
+      "sist_markedsverdi": 4328357888.0,
+      "feil_siden": "2026-12-17"
     },
     "BONHR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Bonheur ASA",
-      "sist_markedsverdi": 12227918848.0
+      "sist_markedsverdi": 12227918848.0,
+      "feil_siden": "2026-12-17"
     },
     "WAWI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Wallenius Wilhelmsen ASA",
-      "sist_markedsverdi": 72602664960.0
+      "sist_markedsverdi": 72602664960.0,
+      "feil_siden": "2026-12-17"
     },
     "NORCO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Norconsult ASA",
-      "sist_markedsverdi": 11757562880.0
+      "sist_markedsverdi": 11757562880.0,
+      "feil_siden": "2026-12-17"
     },
     "B2I": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "B2 Impact ASA",
-      "sist_markedsverdi": 8724073472.0
+      "sist_markedsverdi": 8724073472.0,
+      "feil_siden": "2026-12-17"
     },
     "VAR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Vår Energi ASA",
-      "sist_markedsverdi": 116810375168.0
+      "sist_markedsverdi": 116810375168.0,
+      "feil_siden": "2026-12-17"
     },
     "DNO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "DNO ASA",
-      "sist_markedsverdi": 19753500672.0
+      "sist_markedsverdi": 19753500672.0,
+      "feil_siden": "2026-12-17"
     },
     "HAUTO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Höegh Autoliners ASA",
-      "sist_markedsverdi": 32142135296.0
+      "sist_markedsverdi": 32142135296.0,
+      "feil_siden": "2026-12-17"
     },
     "BRG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Borregaard ASA",
-      "sist_markedsverdi": 16002922496.0
+      "sist_markedsverdi": 16002922496.0,
+      "feil_siden": "2026-12-17"
     },
     "EPR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Europris ASA",
-      "sist_markedsverdi": 13600105472.0
+      "sist_markedsverdi": 13600105472.0,
+      "feil_siden": "2026-12-17"
     },
     "GSF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Grieg Seafood ASA",
-      "sist_markedsverdi": 2296480256.0
+      "sist_markedsverdi": 2296480256.0,
+      "feil_siden": "2026-12-17"
     },
     "KCC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Klaveness Combination Carriers ASA",
-      "sist_markedsverdi": 6740804608.0
+      "sist_markedsverdi": 6740804608.0,
+      "feil_siden": "2026-12-17"
     },
     "OET": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Okeanis Eco Tankers Corp.",
-      "sist_markedsverdi": 31118589952.0
+      "sist_markedsverdi": 31118589952.0,
+      "feil_siden": "2026-12-17"
     },
     "SBMO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sparebanken Møre",
-      "sist_markedsverdi": 5425970176.0
+      "sist_markedsverdi": 5425970176.0,
+      "feil_siden": "2026-12-17"
     },
     "SATS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sats ASA",
-      "sist_markedsverdi": 9253902336.0
+      "sist_markedsverdi": 9253902336.0,
+      "feil_siden": "2026-12-17"
     },
     "KIT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Kitron ASA",
-      "sist_markedsverdi": 20429578240.0
+      "sist_markedsverdi": 20429578240.0,
+      "feil_siden": "2026-12-17"
     },
     "ABG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "ABG Sundal Collier Holding ASA",
-      "sist_markedsverdi": 3550667008.0
+      "sist_markedsverdi": 3550667008.0,
+      "feil_siden": "2026-12-17"
     },
     "SBO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Selvaag Bolig ASA",
-      "sist_markedsverdi": 2849293568.0
+      "sist_markedsverdi": 2849293568.0,
+      "feil_siden": "2026-12-17"
     },
     "PARB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Pareto Bank ASA",
-      "sist_markedsverdi": 3647165184.0
+      "sist_markedsverdi": 3647165184.0,
+      "feil_siden": "2026-12-17"
     },
     "ENTR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Entra ASA",
-      "sist_markedsverdi": 18628728832.0
+      "sist_markedsverdi": 18628728832.0,
+      "feil_siden": "2026-12-17"
     },
     "TOM": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Tomra Systems ASA",
-      "sist_markedsverdi": 24117870592.0
+      "sist_markedsverdi": 24117870592.0,
+      "feil_siden": "2026-12-17"
     },
     "MULTI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Multiconsult ASA",
-      "sist_markedsverdi": 3602087680.0
+      "sist_markedsverdi": 3602087680.0,
+      "feil_siden": "2026-12-17"
     },
     "AHTS": {
       "sist_ok": "2026-12-17",
-      "sist_navn_yahoo": "AHTS Group Ltd."
+      "sist_navn_yahoo": "AHTS Group Ltd.",
+      "feil_siden": "2026-12-17"
     },
     "DOF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "DOF Group ASA",
-      "sist_markedsverdi": 34725289984.0
+      "sist_markedsverdi": 34725289984.0,
+      "feil_siden": "2026-12-17"
     },
     "SRHA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Ringerike Hadeland",
-      "sist_markedsverdi": 7136452096.0
+      "sist_markedsverdi": 7136452096.0,
+      "feil_siden": "2026-12-17"
     },
     "HELG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Helgeland",
-      "sist_markedsverdi": 4729171968.0
+      "sist_markedsverdi": 4729171968.0,
+      "feil_siden": "2026-12-17"
     },
     "SPOG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sparebanken Øst",
-      "sist_markedsverdi": 1457194880.0
+      "sist_markedsverdi": 1457194880.0,
+      "feil_siden": "2026-12-17"
     },
     "PEN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Panoro Energy ASA",
-      "sist_markedsverdi": 3848647936.0
+      "sist_markedsverdi": 3848647936.0,
+      "feil_siden": "2026-12-17"
     },
     "SNI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Stolt-Nielsen Limited",
-      "sist_markedsverdi": 22078330837.5
+      "sist_markedsverdi": 22078330837.5,
+      "feil_siden": "2026-12-17"
     },
     "MEDI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Medistim ASA",
-      "sist_markedsverdi": 6234450944.0
+      "sist_markedsverdi": 6234450944.0,
+      "feil_siden": "2026-12-17"
     },
     "ATEA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Atea ASA",
-      "sist_markedsverdi": 20497393664.0
+      "sist_markedsverdi": 20497393664.0,
+      "feil_siden": "2026-12-17"
     },
     "BOUV": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Bouvet ASA",
-      "sist_markedsverdi": 5374060544.0
+      "sist_markedsverdi": 5374060544.0,
+      "feil_siden": "2026-12-17"
     },
     "TGS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "TGS ASA",
-      "sist_markedsverdi": 27998384128.0
+      "sist_markedsverdi": 27998384128.0,
+      "feil_siden": "2026-12-17"
     },
     "NSKOG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Norske Skog ASA",
-      "sist_markedsverdi": 3558963968.0
+      "sist_markedsverdi": 3558963968.0,
+      "feil_siden": "2026-12-17"
     },
     "SOFF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Solstad Offshore ASA",
-      "sist_markedsverdi": 5914560512.0
+      "sist_markedsverdi": 5914560512.0,
+      "feil_siden": "2026-12-17"
     },
     "ITERA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Itera ASA",
-      "sist_markedsverdi": 486225728.0
+      "sist_markedsverdi": 486225728.0,
+      "feil_siden": "2026-12-17"
     },
     "HUNT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Hunter Group ASA",
-      "sist_markedsverdi": 3949810176.0
+      "sist_markedsverdi": 3949810176.0,
+      "feil_siden": "2026-12-17"
     },
     "ALNG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "ALNG ASA",
-      "sist_markedsverdi": 810131904.0
+      "sist_markedsverdi": 810131904.0,
+      "feil_siden": "2026-12-17"
     },
     "VISTIN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Vistin Pharma ASA",
-      "sist_markedsverdi": 822592128.0
+      "sist_markedsverdi": 822592128.0,
+      "feil_siden": "2026-12-17"
     },
     "STRONG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "StrongPoint ASA",
-      "sist_markedsverdi": 503803296.0
+      "sist_markedsverdi": 503803296.0,
+      "feil_siden": "2026-12-17"
     },
     "NRC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "NRC Group ASA",
-      "sist_markedsverdi": 1634378112.0
+      "sist_markedsverdi": 1634378112.0,
+      "feil_siden": "2026-12-17"
     },
     "JAREN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Jæren Sparebank",
-      "sist_markedsverdi": 1926781312.0
+      "sist_markedsverdi": 1926781312.0,
+      "feil_siden": "2026-12-17"
     },
     "NORBT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Norbit ASA",
-      "sist_markedsverdi": 11874902016.0
+      "sist_markedsverdi": 11874902016.0,
+      "feil_siden": "2026-12-17"
     },
     "KID": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Kid ASA",
-      "sist_markedsverdi": 6153676800.0
+      "sist_markedsverdi": 6153676800.0,
+      "feil_siden": "2026-12-17"
     },
     "ODF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Odfjell SE",
-      "sist_markedsverdi": 10152371200.0
+      "sist_markedsverdi": 10152371200.0,
+      "feil_siden": "2026-12-17"
     },
     "ODFB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Odfjell SE",
-      "sist_markedsverdi": 10089018368.0
+      "sist_markedsverdi": 10089018368.0,
+      "feil_siden": "2026-12-17"
     },
     "SKUE": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Skue Sparebank",
-      "sist_markedsverdi": 2061846912.0
+      "sist_markedsverdi": 2061846912.0,
+      "feil_siden": "2026-12-17"
     },
     "HGSB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Haugesund Sparebank",
-      "sist_markedsverdi": 797007680.0
+      "sist_markedsverdi": 797007680.0,
+      "feil_siden": "2026-12-17"
     },
     "PEXIP": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Pexip Holding ASA",
-      "sist_markedsverdi": 8646195200.0
+      "sist_markedsverdi": 8646195200.0,
+      "feil_siden": "2026-12-17"
     },
     "EIOF": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Eidesvik Offshore ASA",
-      "sist_markedsverdi": 1331945856.0
+      "sist_markedsverdi": 1331945856.0,
+      "feil_siden": "2026-12-17"
     },
     "VVL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Voss Veksel- og Landmandsbank ASA",
-      "sist_markedsverdi": 994789376.0
+      "sist_markedsverdi": 994789376.0,
+      "feil_siden": "2026-12-17"
     },
     "BIEN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Bien Sparebank ASA",
-      "sist_markedsverdi": 806588096.0
+      "sist_markedsverdi": 806588096.0,
+      "feil_siden": "2026-12-17"
     },
     "BNOR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "BlueNord ASA",
-      "sist_markedsverdi": 12502362112.0
+      "sist_markedsverdi": 12502362112.0,
+      "feil_siden": "2026-12-17"
     },
     "AURG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aurskog Sparebank",
-      "sist_markedsverdi": 1224989312.0
+      "sist_markedsverdi": 1224989312.0,
+      "feil_siden": "2026-12-17"
     },
     "SBNOR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sparebanken Norge",
-      "sist_markedsverdi": 34976477184.0
+      "sist_markedsverdi": 34976477184.0,
+      "feil_siden": "2026-12-17"
     },
     "SB1NO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Sør-Norge ASA",
-      "sist_markedsverdi": 81294475264.0
+      "sist_markedsverdi": 81294475264.0,
+      "feil_siden": "2026-12-17"
     },
     "SNOR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Nordmøre",
-      "sist_markedsverdi": 1708156288.0
+      "sist_markedsverdi": 1708156288.0,
+      "feil_siden": "2026-12-17"
     },
     "HSHP": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Himalaya Shipping Ltd.",
-      "sist_markedsverdi": 7641540096.0
+      "sist_markedsverdi": 7641540096.0,
+      "feil_siden": "2026-12-17"
     },
     "GOD": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Goodtech ASA",
-      "sist_markedsverdi": 502741344.0
+      "sist_markedsverdi": 502741344.0,
+      "feil_siden": "2026-12-17"
     },
     "AKAST": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Akastor ASA",
-      "sist_markedsverdi": 2766298880.0
+      "sist_markedsverdi": 2766298880.0,
+      "feil_siden": "2026-12-17"
     },
     "GENT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Gentian Diagnostics ASA",
-      "sist_markedsverdi": 691000512.0
+      "sist_markedsverdi": 691000512.0,
+      "feil_siden": "2026-12-17"
     },
     "AFK": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Arendals Fossekompani ASA",
-      "sist_markedsverdi": 10391686144.0
+      "sist_markedsverdi": 10391686144.0,
+      "feil_siden": "2026-12-17"
     },
     "ENH": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SED Energy Holdings Plc",
-      "sist_markedsverdi": 4848207360.0
+      "sist_markedsverdi": 4848207360.0,
+      "feil_siden": "2026-12-17"
     },
     "PROT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Protector Forsikring ASA",
-      "sist_markedsverdi": 41404354560.0
+      "sist_markedsverdi": 41404354560.0,
+      "feil_siden": "2026-12-17"
     },
     "ELK": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Elkem ASA",
-      "sist_markedsverdi": 12507892736.0
+      "sist_markedsverdi": 12507892736.0,
+      "feil_siden": "2026-12-17"
     },
     "ELO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Elopak ASA",
-      "sist_markedsverdi": 10217544704.0
+      "sist_markedsverdi": 10217544704.0,
+      "feil_siden": "2026-12-17"
     },
     "ENDUR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Endúr ASA",
-      "sist_markedsverdi": 8131622400.0
+      "sist_markedsverdi": 8131622400.0,
+      "feil_siden": "2026-12-17"
     },
     "MORLD": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Moreld ASA",
-      "sist_markedsverdi": 5193939968.0
+      "sist_markedsverdi": 5193939968.0,
+      "feil_siden": "2026-12-17"
     },
     "NKR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Nekkar ASA",
-      "sist_markedsverdi": 2224509696.0
+      "sist_markedsverdi": 2224509696.0,
+      "feil_siden": "2026-12-17"
     },
     "WSTEP": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Webstep ASA",
-      "sist_markedsverdi": 312509408.0
+      "sist_markedsverdi": 312509408.0,
+      "feil_siden": "2026-12-17"
     },
     "BWE": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "BW Energy Limited",
-      "sist_markedsverdi": 12843191296.0
+      "sist_markedsverdi": 12843191296.0,
+      "feil_siden": "2026-12-17"
     },
     "MGN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Magnora ASA",
-      "sist_markedsverdi": 1452975360.0
+      "sist_markedsverdi": 1452975360.0,
+      "feil_siden": "2026-12-17"
     },
     "ARCH": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Archer Limited",
-      "sist_markedsverdi": 1665420672.0
+      "sist_markedsverdi": 1665420672.0,
+      "feil_siden": "2026-12-17"
     },
     "AQUA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aqualis ASA",
-      "sist_markedsverdi": 1053238464.0
+      "sist_markedsverdi": 1053238464.0,
+      "feil_siden": "2026-12-17"
     },
     "CDLR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Cadeler plc",
-      "sist_markedsverdi": 19014158336.0
+      "sist_markedsverdi": 19014158336.0,
+      "feil_siden": "2026-12-17"
     },
     "BINT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Bevest ASA",
-      "sist_markedsverdi": 2007435648.0
+      "sist_markedsverdi": 2007435648.0,
+      "feil_siden": "2026-12-17"
     },
     "PUBLI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "PPI Public Property Invest AB (publ)",
-      "sist_markedsverdi": 17446588416.0
+      "sist_markedsverdi": 17446588416.0,
+      "feil_siden": "2026-12-17"
     },
     "WWIB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Wilh. Wilhelmsen Holding ASA",
-      "sist_markedsverdi": 37637685248.0
+      "sist_markedsverdi": 37637685248.0,
+      "feil_siden": "2026-12-17"
     },
     "POL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Polaris Media ASA",
-      "sist_markedsverdi": 3008100096.0
+      "sist_markedsverdi": 3008100096.0,
+      "feil_siden": "2026-12-17"
     },
     "GYL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Gyldendal ASA",
-      "sist_markedsverdi": 945923712.0
+      "sist_markedsverdi": 945923712.0,
+      "feil_siden": "2026-12-17"
     },
     "SOAG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SpareBank 1 Østfold Akershus",
-      "sist_markedsverdi": 5822488064.0
+      "sist_markedsverdi": 5822488064.0,
+      "feil_siden": "2026-12-17"
     },
     "ROGS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Rogaland Sparebank",
-      "sist_markedsverdi": 3461768960.0
+      "sist_markedsverdi": 3461768960.0,
+      "feil_siden": "2026-12-17"
     },
     "MELG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Melhus Sparebank",
-      "sist_markedsverdi": 518316704.0
+      "sist_markedsverdi": 518316704.0,
+      "feil_siden": "2026-12-17"
     },
     "TRSB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Trøndelag Sparebank",
-      "sist_markedsverdi": 501359264.0
+      "sist_markedsverdi": 501359264.0,
+      "feil_siden": "2026-12-17"
     },
     "HSPG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Høland og Setskog Sparebank",
-      "sist_markedsverdi": 77732704.0
+      "sist_markedsverdi": 77732704.0,
+      "feil_siden": "2026-12-17"
     },
     "SOGN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sogn Sparebank",
-      "sist_markedsverdi": 182619744.0
+      "sist_markedsverdi": 182619744.0,
+      "feil_siden": "2026-12-17"
     },
     "GRONG": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Grong Sparebank",
-      "sist_markedsverdi": 695103680.0
+      "sist_markedsverdi": 695103680.0,
+      "feil_siden": "2026-12-17"
     },
     "TINDE": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Tinde Sparebank",
-      "sist_markedsverdi": 615852352.0
+      "sist_markedsverdi": 615852352.0,
+      "feil_siden": "2026-12-17"
     },
     "ROMER": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Romerike Sparebank",
-      "sist_markedsverdi": 1231015296.0
+      "sist_markedsverdi": 1231015296.0,
+      "feil_siden": "2026-12-17"
     },
     "SB68": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sparebank 68° Nord",
-      "sist_markedsverdi": 635845440.0
+      "sist_markedsverdi": 635845440.0,
+      "feil_siden": "2026-12-17"
     },
     "NISB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Nidaros Sparebank",
-      "sist_markedsverdi": 112857104.0
+      "sist_markedsverdi": 112857104.0,
+      "feil_siden": "2026-12-17"
     },
     "AASB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Aasen Sparebank",
-      "sist_markedsverdi": 231788384.0
+      "sist_markedsverdi": 231788384.0,
+      "feil_siden": "2026-12-17"
     },
     "CMBTO": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Cmb.Tech NV",
-      "sist_markedsverdi": 54667980800.0
+      "sist_markedsverdi": 54667980800.0,
+      "feil_siden": "2026-12-17"
     },
     "JIN": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Jinhui Shipping and Transportation Limited",
-      "sist_markedsverdi": 754131124.29
+      "sist_markedsverdi": 754131124.29,
+      "feil_siden": "2026-12-17"
     },
     "SOMA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Solstad Maritime ASA",
-      "sist_markedsverdi": 13576097792.0
+      "sist_markedsverdi": 13576097792.0,
+      "feil_siden": "2026-12-17"
     },
     "BORR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Borr Drilling Limited",
-      "sist_markedsverdi": 15125285888.0
+      "sist_markedsverdi": 15125285888.0,
+      "feil_siden": "2026-12-17"
     },
     "WEST": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Western Bulk Chartering AS",
-      "sist_markedsverdi": 834515648.0
+      "sist_markedsverdi": 834515648.0,
+      "feil_siden": "2026-12-17"
     },
     "CAPT": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Capital Tankers Corp.",
-      "sist_markedsverdi": 24051296256.0
+      "sist_markedsverdi": 24051296256.0,
+      "feil_siden": "2026-12-17"
     },
     "MAS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Måsøval AS",
-      "sist_markedsverdi": 4741077504.0
+      "sist_markedsverdi": 4741077504.0,
+      "feil_siden": "2026-12-17"
     },
     "ISLAX": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Icelandic Salmon AS",
-      "sist_markedsverdi": 1362322176.0
+      "sist_markedsverdi": 1362322176.0,
+      "feil_siden": "2026-12-17"
     },
     "AFISH": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Arctic Fish Holding AS",
-      "sist_markedsverdi": 909100096.0
+      "sist_markedsverdi": 909100096.0,
+      "feil_siden": "2026-12-17"
     },
     "SMOP": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Smartoptics Group ASA",
-      "sist_markedsverdi": 6431785984.0
+      "sist_markedsverdi": 6431785984.0,
+      "feil_siden": "2026-12-17"
     },
     "SNTIA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Sentia ASA",
-      "sist_markedsverdi": 10230254592.0
+      "sist_markedsverdi": 10230254592.0,
+      "feil_siden": "2026-12-17"
     },
     "SWON": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "SoftwareOne Holding AG",
-      "sist_markedsverdi": 20339503104.0
+      "sist_markedsverdi": 20339503104.0,
+      "feil_siden": "2026-12-17"
     },
     "HEX": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Hexagon Composites ASA",
-      "sist_markedsverdi": 4232187213.57
+      "sist_markedsverdi": 4232187213.57,
+      "feil_siden": "2026-12-17"
     },
     "BMA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Byggma ASA",
-      "sist_markedsverdi": 1829265408.0
+      "sist_markedsverdi": 1829265408.0,
+      "feil_siden": "2026-12-17"
     },
     "EQVA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Eqva ASA",
-      "sist_markedsverdi": 168636064.0
+      "sist_markedsverdi": 168636064.0,
+      "feil_siden": "2026-12-17"
     },
     "BOR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Borgestad ASA",
-      "sist_markedsverdi": 554624960.0
+      "sist_markedsverdi": 554624960.0,
+      "feil_siden": "2026-12-17"
     },
     "REACH": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Reach Subsea ASA",
-      "sist_markedsverdi": 1732882816.0
+      "sist_markedsverdi": 1732882816.0,
+      "feil_siden": "2026-12-17"
     },
     "PLSV": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Paratus Energy Services Ltd.",
-      "sist_markedsverdi": 8315761152.0
+      "sist_markedsverdi": 8315761152.0,
+      "feil_siden": "2026-12-17"
     },
     "ACR": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Axactor ASA",
-      "sist_markedsverdi": 3424115712.0
+      "sist_markedsverdi": 3424115712.0,
+      "feil_siden": "2026-12-17"
     },
     "FFSB": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Flekkefjord Sparebank",
-      "sist_markedsverdi": 168403312.0
+      "sist_markedsverdi": 168403312.0,
+      "feil_siden": "2026-12-17"
     },
     "OTEC": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Otello Corporation ASA",
-      "sist_markedsverdi": 1176816640.0
+      "sist_markedsverdi": 1176816640.0,
+      "feil_siden": "2026-12-17"
     },
     "VEND": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Vend Marketplaces ASA",
-      "sist_markedsverdi": 43573612544.0
+      "sist_markedsverdi": 43573612544.0,
+      "feil_siden": "2026-12-17"
     },
     "NOD": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Nordic Semiconductor ASA",
-      "sist_markedsverdi": 37106376704.0
+      "sist_markedsverdi": 37106376704.0,
+      "feil_siden": "2026-12-17"
     },
     "KOA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Kongsberg Automotive ASA",
-      "sist_markedsverdi": 1941051392.0
+      "sist_markedsverdi": 1941051392.0,
+      "feil_siden": "2026-12-17"
     },
     "DELIA": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Dellia Group ASA",
-      "sist_markedsverdi": 697041280.0
+      "sist_markedsverdi": 697041280.0,
+      "feil_siden": "2026-12-17"
     },
     "STST": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Stainless Tankers ASA",
-      "sist_markedsverdi": 594000000.0
+      "sist_markedsverdi": 594000000.0,
+      "feil_siden": "2026-12-17"
     },
     "IWS": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Integrated Wind Solutions ASA",
-      "sist_markedsverdi": 2716943872.0
+      "sist_markedsverdi": 2716943872.0,
+      "feil_siden": "2026-12-17"
     },
     "NORAM": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "NorAm Drilling AS",
-      "sist_markedsverdi": 1847048832.0
+      "sist_markedsverdi": 1847048832.0,
+      "feil_siden": "2026-12-17"
     },
     "OTL": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Odfjell Technology Ltd.",
-      "sist_markedsverdi": 2288904448.0
+      "sist_markedsverdi": 2288904448.0,
+      "feil_siden": "2026-12-17"
     },
     "CAMBI": {
       "sist_ok": "2026-12-17",
       "sist_navn_yahoo": "Cambi ASA",
-      "sist_markedsverdi": 3920629504.0
+      "sist_markedsverdi": 3920629504.0,
+      "feil_siden": "2026-12-17"
     }
   }
 }

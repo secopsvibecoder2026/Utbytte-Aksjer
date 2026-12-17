@@ -1,8 +1,8 @@
 {
-  "sist_oppdatert": "2026-12-17T16:47:40Z",
+  "sist_oppdatert": "2026-12-17T16:57:59Z",
   "kilde": "Yahoo Finance (yfinance)",
-  "antall_ok": 155,
-  "antall_feil": 0,
+  "antall_ok": 0,
+  "antall_feil": 155,
   "aksjer": [
     {
       "ticker": "EQNR",
@@ -1576,7 +1576,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 40,00 kroner per aksje i 2022 til 5,00 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 11,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 22,00 kroner per aksje, mot 5,00 kroner for 2025. Dagens yield på 5,7 % er lavere enn aksjens eget 5-årssnitt på 7,5 %.",
       "hentet": "2026-12-17T16:42:08Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -2189,7 +2188,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 9,43 til 13,24 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 3,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 15,3 % ligger over aksjens eget 5-årssnitt på 8,1 %.",
       "hentet": "2026-12-17T16:42:11Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
     {
@@ -2352,8 +2350,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,06 til 4,40 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,8 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 5,70 kroner per aksje, mot 4,40 kroner for 2025. Dagens yield på 0,6 % er lavere enn aksjens eget 5-årssnitt på 0,8 %.",
       "hentet": "2026-12-17T16:42:13Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 3.5,
       "ask_status": "ja"
     },
     {
@@ -2620,8 +2616,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 1,50 til 9,33 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 19,2 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 16,9 % ligger over aksjens eget 5-årssnitt på 2,6 %.",
       "hentet": "2026-12-17T16:42:17Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 8.02,
       "ask_status": "ja"
     },
     {
@@ -3121,7 +3115,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 4,00 til 20,00 kroner per aksje. Veksten er kraftig: siste år er 5,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 3,0 % ligger over aksjens eget 5-årssnitt på 1,1 %.",
       "hentet": "2026-12-17T16:42:21Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -3877,14 +3870,14 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 4,89 kroner per aksje i 2022 til 4,00 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 11,8 % ligger over aksjens eget 5-årssnitt på 8,2 %.",
       "hentet": "2026-12-17T16:42:28Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos",
       "hendelse": {
         "type": "utdeling_i_aksjer",
         "dato": "2026-12-09",
         "melding": "688436",
         "tekst": "Styret har vedtatt å betale utbyttet for tredje kvartal 2026 i TORM-aksjer, ikke i kontanter: om lag 0,0380 TORM-aksjer per Hafnia-aksje, eller én TORM-aksje for hver 26,3 Hafnia-aksjer. Selskapet sier at utdelingen dekker det vanlige utbyttet for både tredje og fjerde kvartal. Ex-datoen på Oslo Børs er 17. desember 2026, og aksjene leveres rundt 5. januar 2027 gjennom den amerikanske verdipapirsentralen DTC. Brøkdeler av en aksje betales i kontanter, og den som ikke kan ta imot aksjer der, bør lese selskapets informasjonsdokument. Årsraten på siden er kontantutbyttet som er betalt de siste tolv månedene, og den synker etter hvert som de gamle utbetalingene faller ut, til selskapet betaler i kontanter igjen."
-      }
+      },
+      "arsrate_kilde": "betalt_12m"
     },
     {
       "ticker": "MING",
@@ -4360,7 +4353,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 10,50 kroner per aksje i 2022 til 9,00 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 5,0 % ligger over aksjens eget 5-årssnitt på 3,6 %.",
       "hentet": "2026-12-17T16:42:32Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -4542,7 +4534,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2023–2025, fra 1,20 til 6,83 kroner per aksje. Veksten er kraftig: siste år er 5,7 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 8,9 % ligger over aksjens eget 5-årssnitt på 2,0 %.",
       "hentet": "2026-12-17T16:42:34Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
     {
@@ -5116,7 +5107,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 1,40 til 3,28 kroner per aksje. Samlet er utbetalingen 2,3-doblet i perioden. Dagens yield på 8,7 % ligger over aksjens eget 5-årssnitt på 4,8 %.",
       "hentet": "2026-12-17T16:42:38Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
     {
@@ -5670,8 +5660,8 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:42:44Z",
-      "arsrate_kilde": "betalt_12m",
-      "ask_status": "ja"
+      "ask_status": "ja",
+      "arsrate_kilde": "betalt_12m"
     },
     {
       "ticker": "BEWI",
@@ -5765,8 +5755,8 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:42:46Z",
-      "arsrate_kilde": "kun_engangs",
-      "ask_status": "ja"
+      "ask_status": "ja",
+      "arsrate_kilde": "kun_engangs"
     },
     {
       "ticker": "BONHR",
@@ -6090,8 +6080,6 @@
         "melding_dato": "2026-08-11"
       },
       "hentet": "2026-12-17T16:42:49Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 7.12,
       "ask_status": "ja"
     },
     {
@@ -7380,8 +7368,8 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,00 kroner per aksje i 2022 til 1,75 i 2024, og det er satt ned én gang i perioden. Høyeste år er 2,6 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn.",
       "hentet": "2026-12-17T16:43:03Z",
-      "arsrate_kilde": "ingen_lopende",
-      "ask_status": "ja"
+      "ask_status": "ja",
+      "arsrate_kilde": "ingen_lopende"
     },
     {
       "ticker": "KCC",
@@ -7618,7 +7606,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 8,03 kroner per aksje i 2022 til 3,93 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 3,5 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 9,2 % ligger nær aksjens eget 5-årssnitt på 7,7 %.",
       "hentet": "2026-12-17T16:43:04Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -7841,7 +7828,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,10 til 21,26 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 8,8 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 19,9 % ligger over aksjens eget 5-årssnitt på 3,1 %.",
       "hentet": "2026-12-17T16:43:06Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "uavklart"
     },
     {
@@ -8251,7 +8237,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 0,25 til 0,35 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 0,70 kroner per aksje, mot 0,35 kroner for 2025. Dagens yield på 0,8 % ligger over aksjens eget 5-årssnitt på 0,6 %.",
       "hentet": "2026-12-17T16:43:09Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -8695,7 +8680,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 3,50 til 4,15 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 8,00 kroner per aksje, mot 4,15 kroner for 2025. Dagens yield på 16,8 % ligger over aksjens eget 5-årssnitt på 7,8 %.",
       "hentet": "2026-12-17T16:43:14Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -8831,8 +8815,8 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 5,20 til 1,10 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 4,7 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 1,1 % er lavere enn aksjens eget 5-årssnitt på 2,7 %.",
       "hentet": "2026-12-17T16:43:15Z",
-      "arsrate_kilde": "betalt_12m",
-      "ask_status": "ja"
+      "ask_status": "ja",
+      "arsrate_kilde": "betalt_12m"
     },
     {
       "ticker": "TOM",
@@ -9574,8 +9558,8 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 16,25 kroner per aksje i 2022 til 14,64 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 4,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
       "hentet": "2026-12-17T16:43:20Z",
-      "arsrate_kilde": "ingen_lopende",
-      "ask_status": "utenfor_eos"
+      "ask_status": "utenfor_eos",
+      "arsrate_kilde": "ingen_lopende"
     },
     {
       "ticker": "DOF",
@@ -11527,8 +11511,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:43:40Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 1.11,
       "ask_status": "ja",
       "saerutbytte": [
         {
@@ -11893,8 +11875,6 @@
       "annonsert_utbytte": 1.5,
       "annonsert_ex": "2027-01-05",
       "ex_forbehold": "2026-12-31",
-      "arsrate_kilde": "siste_utbetalinger",
-      "arsrate_antall": 5,
       "ask_status": "ja"
     },
     {
@@ -12136,7 +12116,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:43:46Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -13454,7 +13433,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:43:59Z",
-      "arsrate_kilde": "betalt_12m",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-02-12",
@@ -13581,7 +13559,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:01Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -13973,14 +13950,14 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:06Z",
-      "arsrate_kilde": "pause",
       "ask_status": "ja",
       "hendelse": {
         "type": "fusjon",
         "dato": "2026-08-24",
         "melding": "680568",
         "tekst": "BlueNord skal fusjoneres inn i et datterselskap av Vår Energi, og generalforsamlingen godkjente fusjonsplanen 24. august 2026. For hver aksje i BlueNord får aksjonærene 9,7153 aksjer i Vår Energi og 76,83 kroner kontant. Selskapet har sagt at det ikke vil vedta flere utbytter før fusjonen er gjennomført, så utbyttet siste tolv måneder sier ikke noe om hva som kommer. Gjennomføringen avhenger fortsatt av vilkårene i fusjonsplanen."
-      }
+      },
+      "arsrate_kilde": "pause"
     },
     {
       "ticker": "AURG",
@@ -14933,9 +14910,9 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:14Z",
+      "ask_status": "utenfor_eos",
       "arsrate_kilde": "siste_utbetalinger",
-      "arsrate_antall": 12,
-      "ask_status": "utenfor_eos"
+      "arsrate_antall": 12
     },
     {
       "ticker": "GOD",
@@ -15025,8 +15002,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:17Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 2.0,
       "ask_status": "ja"
     },
     {
@@ -15160,8 +15135,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:20Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 0.4,
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-11",
@@ -15471,7 +15444,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,75 kroner per aksje i 2022 til 2,00 i 2025, og det er satt ned én gang i perioden. Høyeste år er 2,0 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 3,00 kroner per aksje, mot 2,00 kroner for 2025. Dagens yield på 1,6 % er lavere enn aksjens eget 5-årssnitt på 4,9 %.",
       "hentet": "2026-12-17T16:44:22Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -15614,7 +15586,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:23Z",
-      "arsrate_kilde": "pause",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-05",
@@ -15626,7 +15597,8 @@
         "dato": "2026-09-11",
         "melding": "682083",
         "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale om å slå seg sammen gjennom et aksjebytte. SED Energy Holdings skal være det børsnoterte morselskapet etterpå. Det er ennå ingen endelig avtale. I rapporten for tredje kvartal skriver selskapet at utdelingene for andre halvår 2026 er utsatt til sammenslåingen er gjennomført, fordi avtalene ikke tillater utdelinger før det. Utdelingen for andre kvartal står fast."
-      }
+      },
+      "arsrate_kilde": "pause"
     },
     {
       "ticker": "PROT",
@@ -15854,7 +15826,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet ligger omtrent på samme nivå som i 2022, men har svingt underveis og er satt ned to ganger. Dagens yield på 4,4 % ligger over aksjens eget 5-årssnitt på 2,0 %.",
       "hentet": "2026-12-17T16:44:24Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -15959,7 +15930,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 2,99 til 0,30 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 19,9 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
       "hentet": "2026-12-17T16:44:26Z",
-      "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
     {
@@ -16683,7 +16653,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 0,37 til 0,56 kroner per aksje i 2023–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 12,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
       "hentet": "2026-12-17T16:44:37Z",
-      "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
     {
@@ -16802,7 +16771,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:44:39Z",
-      "arsrate_kilde": "pause",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-08-13",
@@ -16814,7 +16782,8 @@
         "dato": "2026-10-21",
         "melding": "684465",
         "tekst": "Archer meldte 21. oktober 2026 at selskapet midlertidig setter utdelingene til aksjonærene på pause. Selskapet viser til begrensninger i finansieringsavtalene, gjeldsnivået og usikkerhet om når og med hvor mye det får oppgjort for krav i vindprosjektet Culzean. Styret vil ta saken opp igjen tidlig i 2027. Den siste utdelingen, med ex-dato 18. august 2026, var tilbakebetaling av innbetalt kapital."
-      }
+      },
+      "arsrate_kilde": "pause"
     },
     {
       "ticker": "AQUA",
@@ -17409,7 +17378,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 4,00 til 20,00 kroner per aksje. Veksten er kraftig: siste år er 5,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 3,1 % ligger over aksjens eget 5-årssnitt på 1,1 %.",
       "hentet": "2026-12-17T16:44:45Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -17696,7 +17664,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 10,00 til 3,50 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Høyeste år er 2,9 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 8,00 kroner per aksje, mot 3,50 kroner for 2025. Dagens yield på 1,9 % ligger over aksjens eget 5-årssnitt på 1,5 %.",
       "hentet": "2026-12-17T16:44:48Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
     {
@@ -18413,14 +18380,14 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 5,00 kroner per aksje, mot 9,00 kroner for 2025.",
       "hentet": "2026-12-17T16:44:57Z",
-      "arsrate_kilde": "pause",
       "ask_status": "ja",
       "hendelse": {
         "type": "utbytte_pause",
         "dato": "2026-11-03",
         "melding": "685441",
         "tekst": "Høland og Setskog Sparebank skrev i rapporten for tredje kvartal 2026 at banken venter et svakt resultat for året som helhet og ingen utbetaling av utbytte. Det samme sto i rapporten for andre kvartal. Bakgrunnen er store tap på utlån til boligutvikling. Det siste utbyttet gikk ex i mars 2026."
-      }
+      },
+      "arsrate_kilde": "pause"
     },
     {
       "ticker": "SOGN",
@@ -20036,7 +20003,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:45:16Z",
-      "arsrate_kilde": "betalt_12m",
       "ask_status": "growth"
     },
     {
@@ -20133,13 +20099,13 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:45:17Z",
-      "arsrate_kilde": "betalt_12m",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-30",
         "melding_id": 687730
       },
-      "ask_status": "uavklart"
+      "ask_status": "uavklart",
+      "arsrate_kilde": "betalt_12m"
     },
     {
       "ticker": "MAS",
@@ -20942,13 +20908,13 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
       "hentet": "2026-12-17T16:45:32Z",
-      "arsrate_kilde": "kun_engangs",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-10-30",
         "melding_id": 685182
       },
-      "ask_status": "ja"
+      "ask_status": "ja",
+      "arsrate_kilde": "kun_engangs"
     },
     {
       "ticker": "REACH",
@@ -21065,7 +21031,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,18 til 0,42 kroner per aksje. Samlet er utbetalingen 2,3-doblet i perioden.",
       "hentet": "2026-12-17T16:45:33Z",
-      "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
     {
@@ -22785,8 +22750,6 @@
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet ligger omtrent på samme nivå som i 2023, men har svingt underveis og er satt ned én gang. Dagens yield på 1,2 % er lavere enn aksjens eget 3-årssnitt på 3,4 %.",
       "hentet": "2026-12-17T16:45:53Z",
-      "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 0.45,
       "ask_status": "growth"
     }
   ],
@@ -23291,6 +23254,6 @@
     "2026-12-14": 2091.3,
     "2026-12-15": 2066.8,
     "2026-12-16": 2056.55,
-    "2026-12-17": 2076.25
+    "2026-12-17": 2076.26
   }
 }
