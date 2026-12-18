@@ -1,15 +1,8 @@
 {
-  "generert": "2026-12-18T20:57:38Z",
-  "antall": 2,
-  "antall_kritiske": 1,
+  "generert": "2026-12-18T22:09:35Z",
+  "antall": 1,
+  "antall_kritiske": 0,
   "varsler": [
-    {
-      "ticker": "AQUA",
-      "type": "feil_bors",
-      "alvorlighet": "kritisk",
-      "melding": "tickers.json sier «Oslo Børs», men Euronext oppgir markedet «Euronext Growth Oslo». Aksjesiden sier dermed feil om ASK.",
-      "forslag": "Sett bors til «Euronext Growth Oslo» i data/tickers.json."
-    },
     {
       "ticker": "BAKKA",
       "type": "navnavvik",
