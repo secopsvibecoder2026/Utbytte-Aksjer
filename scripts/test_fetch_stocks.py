@@ -1846,21 +1846,22 @@ class TestMasHendelse(unittest.TestCase):
              "utbytte_yield": 1.0, "ar_med_utbytte": 3}))
 
 
-class TestAquaHendelse(unittest.TestCase):
-    """AQUA-teksten sa «har søkt om å flytte» etter at overføringen var vedtatt.
-    Meldingen 687473 (26.11.2026): Euronext Oslo Børs har besluttet opptak på
-    Euronext Growth Oslo, første handelsdag senest 19. februar 2027. `bors` står til
-    første handelsdag."""
+class TestAquaPaaGrowth(unittest.TestCase):
+    """Aqualis flyttet til Euronext Growth Oslo 18.12.2026 (NewsWeb 689357), siste
+    handelsdag på Oslo Børs var 17.12. `bors` sa «Oslo Børs», så siden sa at
+    aksjen kunne kjøpes på ASK. Hendelsen om flyttingen er tatt bort."""
 
-    def test_teksten_folger_vedtaket(self):
-        h = fs.HENDELSE["AQUA"]
-        self.assertEqual((h["type"], h["melding"], h["dato"]),
-                         ("bytte_av_marked", "687473", "2026-11-26"))
-        for ledd in ("vedtok", "26. november 2026", "19. februar 2027"):
-            self.assertIn(ledd, h["tekst"])
-        for gammelt in ("har søkt", "før nyttår"):
-            self.assertNotIn(gammelt, h["tekst"])
-        self.assertTrue(fs.gyldig_hendelse(h))
+    def test_bors_og_hendelse(self):
+        with open(os.path.join(self.ROT, "data", "tickers.json"), encoding="utf-8") as f:
+            a = next(x for x in json.load(f) if x["ticker"] == "AQUA")
+        self.assertEqual(a["bors"], "Euronext Growth Oslo")
+        self.assertNotIn("hendelse", a)
+        self.assertNotIn("AQUA", fs.HENDELSE)
+        self.assertEqual(fs.ask_status(a["ask_egnet"], a["bors"]), "growth")
+        self.assertIn("18. desember 2026", a["beskrivelse"])
+        self.assertNotIn("19. februar 2027", a["beskrivelse"])
+
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class TestToSifferAar(unittest.TestCase):
