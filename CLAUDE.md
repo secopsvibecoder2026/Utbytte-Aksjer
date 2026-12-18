@@ -7740,3 +7740,17 @@ replace the stock's own test, run the tests and open one PR. It changes
 nothing before the owner says go, never runs `regenerer_sider.py` in the repo,
 and stops if the last listing day has not passed. Run it with «avnoter X» or
 when `sjekk_utdaterte.py` reports `ikke_pa_bors`.
+
+## Aqualis is on Euronext Growth (2026-12-18)
+
+Aqualis' shares moved from Oslo Børs to Euronext Growth Oslo on 18 December,
+with 17 December as the last trading day on the main list (NewsWeb 689357).
+`sjekk_utdaterte.py` raised `feil_bors` the same day. `bors` in `tickers.json`
+is now «Euronext Growth Oslo», so `ask_status()` gives «growth» and the page no
+longer says new purchases can go on ASK. The `bytte_av_marked` event is gone,
+since the move is done. The company text says the shares moved on 18 December
+and keeps the company's statement that existing holders may keep them on ASK;
+the English translation was saved again in the same commit. When
+`ASK_MHF_FRA` is set, AQUA flips with the other Growth stocks.
+
+Tests: `TestAquaPaaGrowth` (1) replaces `TestAquaHendelse`.
