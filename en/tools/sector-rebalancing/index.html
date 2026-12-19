@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>Sector rebalancing calculator for a portfolio | exday.no</title>
+  <meta name="description" content="Enter what you hold in each sector and your target weights, and see how much to buy or sell in each sector to get back on target."/>
+  <link rel="canonical" href="https://exday.no/en/tools/sector-rebalancing/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/verktoy/sektorrebalansering/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/tools/sector-rebalancing/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/verktoy/sektorrebalansering/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Sector rebalancing calculator for a portfolio | exday.no"/>
+  <meta property="og:description" content="Enter what you hold in each sector and your target weights, and see how much to buy or sell in each sector to get back on target."/>
+  <meta property="og:url" content="https://exday.no/en/tools/sector-rebalancing/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/tools/sector-rebalancing/", "url": "https://exday.no/en/tools/sector-rebalancing/", "name": "Sector rebalancing calculator for a portfolio | exday.no", "description": "Enter what you hold in each sector and your target weights, and see how much to buy or sell in each sector to get back on target.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Sector rebalancing", "item": "https://exday.no/en/tools/sector-rebalancing/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/verktoy/" hreflang="nb">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/verktoy/kalkulator/" hreflang="nb">Calculator (Norwegian)</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Sector rebalancing</span></nav>
+  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">Sector rebalancing</h1>
+  <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 les">Enter the current value of each sector in your portfolio and set the target weights. The calculator shows how much to buy or sell in each sector to reach them, without selling the whole portfolio.</p>
+  <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 shadow-sm mb-8">
+    <div class="flex items-center justify-between mb-5 pb-4 border-b border-gray-100 dark:border-gray-800">
+      <div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Total portfolio value</p>
+        <p id="sb-total" class="text-2xl font-bold text-green-600 dark:text-green-400 tabular-nums">NOK 0</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Sum of targets</p>
+        <p id="sb-total-maal" class="text-2xl font-semibold tabular-nums text-amber-500">100.0%</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table class="w-full min-w-[520px]">
+        <thead><tr class="border-b border-gray-200 dark:border-gray-700"><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Sector</th><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Current (NOK)</th><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Now %</th><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Target %</th><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Difference</th><th class="pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Buy / sell</th><th class="pb-2 w-6" aria-label="Remove"></th></tr></thead>
+        <tbody id="sb-tabell"></tbody>
+      </table>
+    </div>
+    <div class="flex items-center gap-3 mt-4 flex-wrap">
+      <label for="sb-legg-til-select" class="sr-only">Add a sector</label>
+      <select id="sb-legg-til-select" class="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-400">
+        <option value="">+ Add a sector...</option>
+      </select>
+      <button id="sb-tilbakestill" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Reset to default</button>
+    </div>
+    <div id="sb-oppsummering" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-4">
+        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1">Most overweight</p>
+        <p id="sb-overvekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
+        <p id="sb-overvekt-kr" class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">–</p>
+      </div>
+      <div class="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4">
+        <p class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide mb-1">Most underweight</p>
+        <p id="sb-undervekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
+        <p id="sb-undervekt-kr" class="text-xs text-green-600 dark:text-green-400 mt-0.5">–</p>
+      </div>
+    </div>
+    <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mt-4">The calculator needs JavaScript.</p></noscript>
+  </div>
+<article class="prose max-w-none space-y-6 les">
+
+      <h2 id="hva-er-sektorrebalansering">What is sector rebalancing?</h2>
+      <p>
+        Sector rebalancing means adjusting the weight of each industry in your portfolio so that it matches the spread you want. Over time some sectors grow faster than others. Energy shares can double while financials stand still, and then the actual sector weights drift away from your original plan.
+      </p>
+      <p>
+        For a dividend investor on Oslo Børs, sector rebalancing matters even more. The sectors have very different dividend profiles: energy and shipping usually pay a high yield that varies a lot from year to year, while real estate and financials tend to pay less but more predictably. If you have ended up heavily exposed to one sector without meaning to, you raise both the risk tied to that industry and the swings in your dividend income.
+      </p>
+      <p>
+        Rebalancing does not have to mean selling what has done well. The most common and most tax-efficient method is to <strong>buy more of the underweight sectors</strong> with new savings, so the spread evens out over time without triggering tax on realised gains.
+      </p>
+
+      <h2 id="slik-bruker-du-kalkulatoren">How to use the calculator</h2>
+      <p>The calculator is simple to use and needs no registration:</p>
+      <ol>
+        <li><strong>Enter the current value</strong> of each sector in the NOK column. The value is the market value of your holdings in that sector, not what you paid.</li>
+        <li><strong>Set a target percentage</strong> for each sector in the Target&nbsp;% column. The targets should add up to exactly 100&nbsp;%.</li>
+        <li>The calculator works out the current weights, the difference from the target, and the amount in NOK to buy or sell in each sector.</li>
+        <li>Use <strong>Add a sector</strong> to add sectors that are not filled in from the start.</li>
+        <li>Press <strong>Reset to default</strong> to go back to the seven sectors most common for Norwegian dividend investors.</li>
+      </ol>
+      <p>
+        The calculator stores nothing, and every figure is gone when you close the page. To keep your portfolio set up over time, the portfolio feature in the exday.no app (in Norwegian) works out rebalancing from your actual holdings.
+      </p>
+
+      <h2 id="sektorer-paa-oslo-bors">Sectors on Oslo Børs</h2>
+      <p>
+        Oslo Børs is a small exchange rich in natural resources, with a clear concentration in a few industries. The <!--N:aksjer-->155<!--/N--> stocks in the exday.no database are spread across <!--N:sektorer-->14<!--/N--> sectors:
+      </p>
+      <ul>
+        <li><strong>Energy</strong>: oil and gas producers such as Equinor, Aker BP, Vår Energi and DNO. The largest sector by market value.</li>
+        <li><strong>Energy services</strong>: suppliers and vessels for oil and gas, among them Subsea 7, Aker Solutions, TGS and Solstad Offshore.</li>
+        <li><strong>Financials</strong>: banks and insurance, including DNB, Gjensidige, Storebrand and a large number of savings banks.</li>
+        <li><strong>Real estate</strong>: property companies such as Entra, Selvaag Bolig and Public Property Invest.</li>
+        <li><strong>Seafood</strong>: salmon farming companies such as Mowi, SalMar, Lerøy and Grieg Seafood.</li>
+        <li><strong>Industrials</strong>: a wide range, from Kongsberg Gruppen and Veidekke to TOMRA.</li>
+        <li><strong>Shipping</strong>: tankers, dry bulk, gas, car carriers and chemicals: Frontline, Hafnia, BW LPG, Wallenius Wilhelmsen and Odfjell.</li>
+        <li><strong>Consumer goods</strong>: groceries, retail and consumer services, including Orkla, Europris and Kid.</li>
+        <li><strong>Renewable energy</strong>: solar, wind and hydropower: Scatec, Bonheur and Arendals Fossekompani.</li>
+        <li><strong>Health care</strong>: medical technology and pharmaceuticals: Medistim, Gentian Diagnostics and Vistin Pharma.</li>
+        <li><strong>Information technology</strong>: IT services, software and semiconductors: Atea, Bouvet, Pexip and Nordic Semiconductor.</li>
+        <li><strong>Communication services</strong>: media and marketplaces: Vend Marketplaces, Polaris Media and Gyldendal.</li>
+        <li><strong>Materials</strong>: production of raw materials, including Norsk Hydro, Yara, Elkem and Borregaard.</li>
+        <li><strong>Telecommunications</strong>: Telenor.</li>
+      </ul>
+
+      <h2 id="anbefalt-sektorfordeling">A suggested sector spread for dividend investors</h2>
+      <p>
+        There is no single right spread. It depends on your time horizon, your tolerance for risk and how much income you need. For a dividend investor who wants a balanced portfolio with steady payments and moderate risk, this rule of thumb is a good place to start:
+      </p>
+      <ul>
+        <li><strong>Energy 15 to 25&nbsp;%</strong>: heavy exposure to the Norwegian continental shelf gives a high yield, but the dividend swings with the oil and gas price. Equinor alone is a large part of the OBX index.</li>
+        <li><strong>Financials 10 to 20&nbsp;%</strong>: banks and insurers such as DNB and Gjensidige, with long dividend histories and a stated dividend policy.</li>
+        <li><strong>Seafood 10 to 20&nbsp;%</strong>: salmon prices swing, but the large players such as Mowi and SalMar have a long record of generous dividends in good years.</li>
+        <li><strong>Real estate 10 to 15&nbsp;%</strong>: fairly steady dividends from rent, but sensitive to interest rates.</li>
+        <li><strong>Industrials 10 to 15&nbsp;%</strong>: good diversification; Kongsberg Gruppen has shown strong dividend growth in recent years.</li>
+        <li><strong>Shipping 5 to 15&nbsp;%</strong>: very cyclical, with extraordinary dividends in good freight markets, but it can cut hard in downturns.</li>
+        <li><strong>Consumer goods 5 to 10&nbsp;%</strong>: defensive exposure, such as Orkla and Europris.</li>
+      </ul>
+      <p>
+        The rest (5 to 15&nbsp;%) can go to renewable energy, materials and telecommunications as you prefer. Note that Norwegian investors will naturally hold more of their home market than an international adviser would recommend. That is acceptable for someone who mainly wants Norwegian dividend income.
+      </p>
+
+      <h2 id="eksempel-rebalansering">Example: rebalancing NOK 500 000</h2>
+      <p>
+        Say you have a portfolio of NOK 500 000 with this actual spread after a year in which energy rose strongly:
+      </p>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table>
+          <thead>
+            <tr><th>Sector</th><th>Value (NOK)</th><th>Actual %</th><th>Target %</th><th>Difference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Energy</td><td>150 000</td><td>30.0 %</td><td>20.0 %</td><td>+10.0 %</td></tr>
+            <tr><td>Financials</td><td>75 000</td><td>15.0 %</td><td>15.0 %</td><td>0.0 %</td></tr>
+            <tr><td>Seafood</td><td>50 000</td><td>10.0 %</td><td>15.0 %</td><td>−5.0 %</td></tr>
+            <tr><td>Real estate</td><td>75 000</td><td>15.0 %</td><td>15.0 %</td><td>0.0 %</td></tr>
+            <tr><td>Industrials</td><td>75 000</td><td>15.0 %</td><td>15.0 %</td><td>0.0 %</td></tr>
+            <tr><td>Shipping</td><td>40 000</td><td>8.0 %</td><td>10.0 %</td><td>−2.0 %</td></tr>
+            <tr><td>Consumer goods</td><td>35 000</td><td>7.0 %</td><td>10.0 %</td><td>−3.0 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Energy is now 30&nbsp;% against a target of 20&nbsp;%. The difference is 10 percentage points, which is NOK 50 000 (10&nbsp;% of 500 000) too much. To rebalance without selling, you can stop reinvesting the dividends from the energy shares and instead put NOK 25 000 into seafood (−5&nbsp;%), NOK 10 000 into shipping and NOK 15 000 into consumer goods. If you add NOK 50 000 of new money, you can rebalance fully without selling a single share.
+      </p>
+
+      <h2 id="naar-bor-du-rebalansere">When should you rebalance?</h2>
+      <p>
+        There are two main approaches to how often to rebalance:
+      </p>
+      <h3>Rebalancing on a schedule</h3>
+      <p>
+        You rebalance at fixed times, usually once a quarter or once a year. This is easy to do and needs little attention. The drawback is that you may rebalance when the portfolio is in fact well balanced, or too rarely when large market moves have created large gaps.
+      </p>
+      <h3>Rebalancing on a threshold</h3>
+      <p>
+        You rebalance only when a sector is further from its target than a set threshold, usually 5 or 10 percentage points. This is more efficient, since you act on real gaps, but you must check the portfolio regularly. Many combine the two: check every quarter, but rebalance only if the gap is more than 5 percentage points.
+      </p>
+      <p>
+        For dividend investors on Oslo Børs it is natural to rebalance during the dividend season (April to June), when money comes in that can be reinvested with a plan, without triggering extra tax.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <h3>Should I sell overweight shares to rebalance?</h3>
+      <p>
+        Not necessarily. For most private investors it is best to avoid selling where possible, since a sale can trigger tax on the gain. Use new savings and reinvested dividends to build up the underweight sectors instead. Only consider selling when the gaps are large or you need the money.
+      </p>
+
+      <h3>How many sectors should I have in my portfolio?</h3>
+      <p>
+        For a dividend investor on Oslo Børs, 4 to 7 sectors is a good place to start. Fewer gives concentration risk. More can make the portfolio hard to follow and can lower the overall dividend yield if you have to buy shares in low-yield sectors just for the sake of diversification.
+      </p>
+
+      <h3>What is the difference between rebalancing and diversification?</h3>
+      <p>
+        Diversification means spreading your investments so that the risk tied to any one company falls, and you do it once when you build the portfolio. Rebalancing is keeping that diversification in place over time, after market moves have changed your weights.
+      </p>
+
+      <h3>Can I use the calculator for my whole portfolio, including global shares?</h3>
+      <p>
+        Yes. The calculator is set up for the sectors on Oslo Børs, but you can add sectors from the list or use the default sectors as a starting point. You can for example add «Global shares» as one line.
+      </p>
+
+      <h3>What is a sensible threshold for rebalancing?</h3>
+      <p>
+        Most professional portfolio managers use a threshold of 5 percentage points. For a private investor with low trading costs through an online broker, even 3 percentage points can be a sensible threshold. The calculator marks gaps under 1 percentage point as «OK», since such small gaps are seldom worth trading on.
+      </p>
+
+    </article>
+
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+<script src="/assets/sektorrebalansering.js" defer></script>
+</body>
+</html>
