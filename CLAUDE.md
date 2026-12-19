@@ -7754,3 +7754,26 @@ the English translation was saved again in the same commit. When
 `ASK_MHF_FRA` is set, AQUA flips with the other Growth stocks.
 
 Tests: `TestAquaPaaGrowth` (1) replaces `TestAquaHendelse`.
+
+### Step 7a, the rest: explore, this week and movers (2026-12-19)
+
+`/en/explore/`, `/en/this-week/` and `/en/movers/` are three new entries in
+`FASTE_SIDER` with a `data` key. Only the hand-written text is translated; the
+rest is built in English from the data by `_DATABLOKKER` in `engelsk.py`.
+
+- **The text to translate is marked.** `/utforsk/`, `/uke/` and `/bevegelser/`
+  carry `<!--EN-KILDE:START-->` / `<!--EN-KILDE:SLUTT-->` around their prose,
+  and `norsk_side_kilde()` reads only what stands between them. Edit inside the
+  markers and the translation goes stale, as for the other fixed pages.
+- **This week:** `fs.uka_hendelser()` over 14 days, as `/uke/`: ex-dates with
+  the last day to buy, payments and reports, as static tables.
+- **Movers:** the newest trading day in `data/priser.json`, the ten biggest
+  gainers and losers and every stock. The page is static and rebuilt with the
+  data job, so it says a stock page can show a newer price.
+- **Explore:** the title and the count, the translated text, the English sector
+  cards (`_sektorkort_en(lenke=False)`) and links to the lists and calendars.
+- **Links in:** the English front page links to `/en/this-week/` and
+  `/en/explore/`; the three Norwegian pages carry hreflang, so the «EN» button
+  finds them. They are not in the menu or the footer.
+
+Tests: `TestUtforskUkeBevegelserEn` (4) in `test_engelsk.py`.

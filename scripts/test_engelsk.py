@@ -392,7 +392,9 @@ class TestFasteSiderEn(unittest.TestCase):
 
     def test_bunnteksten_lenker_til_de_engelske_sidene(self):
         side = en.aksje_side_en(next(x for x in _data() if x["ticker"] == "EQNR"), DAG)
-        for slug in en.FASTE_SIDER:
+        for slug, cfg in en.FASTE_SIDER.items():
+            if cfg.get("data"):
+                continue  # utforsk, uke og bevegelser står ikke i bunnteksten
             self.assertIn(f'href="/en/{slug}/"', side)
         self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
 
@@ -703,6 +705,55 @@ class TestRekkeOgAarEn(unittest.TestCase):
         a = next(x for x in _data() if x["ticker"] == "EQNR")
         side = en.aksje_side_en(a, DAG)
         self.assertIn("The dividend through the year", side)
+
+
+class TestUtforskUkeBevegelserEn(unittest.TestCase):
+    """/en/explore/, /en/this-week/ og /en/movers/ (2026-12-19): den håndskrevne
+    teksten gjennom porten, resten bygd av data."""
+
+    def test_bare_den_merkede_teksten_oversettes(self):
+        for slug, ord_ in (("this-week", "Slik bruker du ukesoversikten"),
+                           ("movers", "Hva kursbevegelser betyr"),
+                           ("explore", "Slik er utbytteaksjene")):
+            kilde = en.norsk_side_kilde(slug)
+            self.assertIn(ord_, kilde, slug)
+            self.assertNotIn("Laster", kilde, slug)
+            self.assertNotIn("<table", kilde, slug)
+
+    def test_sidene_har_data_og_tekst(self):
+        data = _data()
+        for slug in ("explore", "this-week", "movers"):
+            side = en.fast_side_en(slug, data, DAG)
+            self.assertTrue(side, slug)
+            self.assertEqual(side.count("<h1"), 1, slug)
+        self.assertIn('href="/en/stocks/sectors/', en.fast_side_en("explore", data, DAG))
+        self.assertIn("How to use this overview", en.fast_side_en("this-week", data, DAG))
+
+    def test_bevegelser_sorteres_og_tar_nyeste_borsdag(self):
+        data = [{"ticker": "AAA", "navn": "A ASA", "pris": 10, "utbytte_per_aksje": 1, "utbytte_yield": 10},
+                {"ticker": "BBB", "navn": "B ASA", "pris": 20, "utbytte_per_aksje": 1, "utbytte_yield": 5},
+                {"ticker": "CCC", "navn": "C ASA", "pris": 30}]
+        priser = {"AAA": {"pris": 10, "endring_pct": -2.0, "dato": "2026-12-18"},
+                  "BBB": {"pris": 20, "endring_pct": 3.0, "dato": "2026-12-18"},
+                  "CCC": {"pris": 30, "endring_pct": 9.0, "dato": "2026-12-17"}}
+        gml = en.fs._priser_fra_disk
+        en.fs._priser_fra_disk = lambda: priser
+        try:
+            topp, _ = en._bevegelser_blokk(data, datetime.date(2026, 12, 19))
+        finally:
+            en.fs._priser_fra_disk = gml
+        self.assertIn("1 rose, 1 fell and 0 were unchanged", topp)
+        self.assertNotIn("CCC", topp)  # en gammel børsdag
+        self.assertLess(topp.index("Biggest gainers"), topp.index("Biggest losers"))
+        self.assertIn("+3.00%", topp)
+        self.assertIn("−2.00%", topp)
+
+    def test_norske_sider_peker_til_engelsk(self):
+        for nb, slug in (("utforsk", "explore"), ("uke", "this-week"), ("bevegelser", "movers")):
+            with open(os.path.join(en.ROT, nb, "index.html"), encoding="utf-8") as f:
+                t = f.read()
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', t)
+            self.assertEqual(t.count("<!--EN-KILDE:START-->"), 1, nb)
 
 
 if __name__ == "__main__":
