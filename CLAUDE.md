@@ -7777,3 +7777,31 @@ rest is built in English from the data by `_DATABLOKKER` in `engelsk.py`.
   finds them. They are not in the menu or the footer.
 
 Tests: `TestUtforskUkeBevegelserEn` (4) in `test_engelsk.py`.
+
+### Step 7b, first tool: sector rebalancing (2026-12-19)
+
+`/en/tools/sector-rebalancing/` is the English version of
+`/verktoy/sektorrebalansering/`. The owner chose one tool per PR: sector
+rebalancing first, then the dividend calculator with a tax-rate field, the
+explainer `/utbyttekalkulator/` and the tools overview. The FIRE calculator waits
+for the January measurement, and the mortgage calculator stays Norwegian only
+(Norwegian interest deduction and shareholder model).
+
+- **One script for both languages.** The calculator moved out of the page into
+  `assets/sektorrebalansering.js`, which reads `<html lang>`: English sector
+  names, «NOK 50,000» and «10.0%» on the English page, «50 000 kr» and
+  «10,0 %» on the Norwegian one. Rows carry the Norwegian sector name in
+  `data-sektor`, so both pages calculate the same. `sbBeregn()` is pure and
+  tested.
+- **The English page** is a `FASTE_SIDER` entry with `data: "rebalansering"`
+  (`_rebalansering_blokk()` writes the calculator in English with the same ids)
+  and `skript` (loaded through `_dokument(ekstra_skript=…)`). Only the article
+  text is translated, between the `EN-KILDE` markers.
+- **The menu** item «Sector rebalancing» in `MENY` points at the English page.
+- **Trap met again:** a `.sr-only` span in a table header made the whole page
+  155 px too wide at 390 px. The header uses `aria-label` instead.
+- Measured at 320, 390 and 1280 px in both themes, both languages: no overflow,
+  no script errors, and the same result for the example portfolio.
+
+Tests: `TestSektorrebalanseringEn` (3) in `test_engelsk.py` and
+`tests/sektorrebalansering.test.js` (3).
