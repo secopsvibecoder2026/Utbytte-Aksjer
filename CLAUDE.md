@@ -7830,3 +7830,25 @@ built the same way as sector rebalancing.
   and 100 000 kr at 5 % for 20 years gives 265 330 and a DRIP gain of 65 330 on both.
 
 Tests: `TestKalkulatorEn` (3) in `test_engelsk.py` and `tests/kalkulator.test.js` (3).
+
+### Step 7b, third: the explainer `/en/how-to-calculate-dividends/` (2026-12-19)
+
+The English version of `/utbyttekalkulator/`, the page that works through the
+formulas by hand. A `FASTE_SIDER` entry without `data`: the whole page between
+the `EN-KILDE` markers is translated, and the page's own styles (calculation
+boxes, tool link, scrolling table) come in through `head` (`_REGNE_STIL`).
+
+- **Tax for readers abroad.** The Norwegian page got one paragraph: the
+  shareholder model applies to residents of Norway, and Norwegian companies
+  deduct 25 % withholding tax for shareholders abroad, less under a tax treaty.
+  The English page has the same paragraph and points to the tax section on
+  each company page.
+- **Links.** The tool link points to `/en/tools/dividend-calculator/`, the
+  closing links to `/en/stocks/` and the highest-yield list. The English
+  calculator links back to the explainer.
+- **The gate split numbers wrongly in tables.** `_tall()` in `oversett.py`
+  replaced tags with a space, so `<td>5</td><td>129 000 kr</td>` became the
+  number 5129000. A tag now breaks a number. Every saved translation still
+  passes `--sjekk --streng`.
+
+Tests: `TestForklaringEn` (3) in `test_engelsk.py`.

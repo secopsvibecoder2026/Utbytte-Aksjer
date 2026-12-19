@@ -1969,6 +1969,23 @@ def generer_forside_en(aksjer, root_dir, today):
 # oversett.py --ko setter den først i køen. Tellemarkørene (<!--N:aksjer-->)
 # fylles her, siden oppdater_antall_i_sider() går før denne genereringen.
 
+# Stilen fra /utbyttekalkulator/: regnebokser, verktøylenken og tabeller som
+# ruller sidelengs på mobil.
+_REGNE_STIL = """
+  <style>
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; }
+    .dark .prose td { border-color: #374151; }
+    .regne { border-left: 4px solid #2f7352; background: #f3f7f5; padding: 1rem 1.25rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.7; }
+    .dark .regne { background: #0f251b; border-color: #6fa98a; }
+    .tool-cta { display: flex; align-items: center; gap: 1rem; background: #f3f7f5; border: 1px solid #c6dccf; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.75rem 0; text-decoration: none; color: inherit; }
+    .tool-cta:hover { border-color: #3f8a63; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .tool-cta-icon { width: 2.5rem; height: 2.5rem; background: #3f8a63; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  </style>"""
+
 FASTE_SIDER = {
     "about": {"nb": "/om/", "smule": "About",
               "tittel": "About exday.no: Norwegian dividend stocks | exday.no",
@@ -2017,6 +2034,12 @@ FASTE_SIDER = {
                  "reinvesting the dividend, your own tax rate and inflation.",
         "data": "kalkulator",
         "skript": '\n<script src="/assets/kalkulator.js" defer></script>'},
+    "how-to-calculate-dividends": {
+        "nb": "/utbyttekalkulator/", "smule": "How to calculate dividends",
+        "tittel": "How to calculate dividend income yourself | exday.no",
+        "beskr": "The formulas behind dividend income, with worked examples: annual dividend, "
+                 "tax in Norway and abroad, and what reinvesting does over 20 years.",
+        "head": _REGNE_STIL},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2379,7 +2402,9 @@ def _kalkulator_blokk(aksjer, today):
     </div>
   </div>
   <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mb-6">The calculator needs JavaScript.</p></noscript>"""
-    bunn = f"""  <p class="text-sm text-gray-600 dark:text-gray-400 mt-8 les">More tools:
+    bunn = f"""  <p class="text-sm text-gray-600 dark:text-gray-400 mt-8 les">The formulas behind the calculator,
+    with worked examples: <a href="/en/how-to-calculate-dividends/" class="{_LENKE}">how to calculate dividend income yourself</a>.</p>
+  <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 les">More tools:
     <a href="/en/tools/sector-rebalancing/" class="{_LENKE}">sector rebalancing</a>.
     To see real yields, go to the <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a>.</p>"""
     return topp, bunn

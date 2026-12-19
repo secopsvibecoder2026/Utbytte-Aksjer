@@ -393,8 +393,8 @@ class TestFasteSiderEn(unittest.TestCase):
     def test_bunnteksten_lenker_til_de_engelske_sidene(self):
         side = en.aksje_side_en(next(x for x in _data() if x["ticker"] == "EQNR"), DAG)
         for slug, cfg in en.FASTE_SIDER.items():
-            if cfg.get("data"):
-                continue  # utforsk, uke og bevegelser står ikke i bunnteksten
+            if cfg.get("data") or slug == "how-to-calculate-dividends":
+                continue  # verktøy, utforsk, uke og bevegelser står ikke i bunnteksten
             self.assertIn(f'href="/en/{slug}/"', side)
         self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
 
@@ -814,6 +814,30 @@ class TestKalkulatorEn(unittest.TestCase):
 
     def test_menyen_lenker_til_engelsk_side(self):
         self.assertIn('href="/en/tools/dividend-calculator/"', fs._site_nav_html("verktoy", "en"))
+
+
+class TestForklaringEn(unittest.TestCase):
+    """/en/how-to-calculate-dividends/ (2026-12-19): forklaringssiden på engelsk,
+    med skattedelen for lesere i utlandet."""
+
+    def test_siden_finnes_med_kildeskatt_og_lenke_til_kalkulatoren(self):
+        side = en.fast_side_en("how-to-calculate-dividends", _data(), DAG)
+        self.assertTrue(side)
+        self.assertIn("25% withholding tax", side)
+        self.assertIn('href="/en/tools/dividend-calculator/"', side)
+        self.assertIn(".regne {", side)
+        self.assertIn('<link rel="canonical" href="https://exday.no/en/how-to-calculate-dividends/"/>', side)
+
+    def test_norsk_side_peker_til_engelsk_og_nevner_kildeskatten(self):
+        with open(os.path.join(en.ROT, "utbyttekalkulator", "index.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertIn('hreflang="en" href="https://exday.no/en/how-to-calculate-dividends/"', t)
+        self.assertIn("25&nbsp;% kildeskatt", en.norsk_side_kilde("how-to-calculate-dividends"))
+
+    def test_porten_skiller_tall_i_hver_sin_celle(self):
+        import oversett
+        self.assertEqual(oversett._tall("<td>5</td><td>129 000 kr</td>"), {"5", "129000"})
+        self.assertEqual(oversett._tall("NOK 5,300"), {"5300"})
 
 
 if __name__ == "__main__":
