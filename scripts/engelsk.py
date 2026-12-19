@@ -649,6 +649,7 @@ def _aktiv_meny(sti):
     """Menypunktet som markeres som aktivt, ut fra den engelske stien."""
     for prefiks, nokkel in (("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"),
                             ("/en/dividend-calendar/", "kalender"), ("/en/report-calendar/", "kalender"),
+                            ("/en/tools/", "verktoy"), ("/en/how-to-calculate-dividends/", "verktoy"),
                             ("/en/faq/", "faq"), ("/en/about/", "om")):
         if sti.startswith(prefiks):
             return nokkel
@@ -1969,6 +1970,9 @@ def generer_forside_en(aksjer, root_dir, today):
 # oversett.py --ko setter den først i køen. Tellemarkørene (<!--N:aksjer-->)
 # fylles her, siden oppdater_antall_i_sider() går før denne genereringen.
 
+VERKTOY_URL = "/en/tools/"
+VERKTOY_NB = "/verktoy/"
+
 # Stilen fra /utbyttekalkulator/: regnebokser, verktøylenken og tabeller som
 # ruller sidelengs på mobil.
 _REGNE_STIL = """
@@ -2021,6 +2025,7 @@ FASTE_SIDER = {
                         "Oslo Børs, with the price and the yield.",
                "data": "bevegelser"},
     "tools/sector-rebalancing": {
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/sektorrebalansering/", "smule": "Sector rebalancing",
         "tittel": "Sector rebalancing calculator for a portfolio | exday.no",
         "beskr": "Enter what you hold in each sector and your target weights, and see how much to "
@@ -2028,6 +2033,7 @@ FASTE_SIDER = {
         "data": "rebalansering",
         "skript": '\n<script src="/assets/sektorrebalansering.js" defer></script>'},
     "tools/dividend-calculator": {
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/kalkulator/", "smule": "Dividend calculator",
         "tittel": "Dividend calculator with reinvestment (DRIP) | exday.no",
         "beskr": "Project dividend income and portfolio value year by year, with or without "
@@ -2035,6 +2041,7 @@ FASTE_SIDER = {
         "data": "kalkulator",
         "skript": '\n<script src="/assets/kalkulator.js" defer></script>'},
     "how-to-calculate-dividends": {
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/utbyttekalkulator/", "smule": "How to calculate dividends",
         "tittel": "How to calculate dividend income yourself | exday.no",
         "beskr": "The formulas behind dividend income, with worked examples: annual dividend, "
@@ -2113,7 +2120,8 @@ def fast_side_en(slug, aksjer, today=None):
     if cfg.get("data"):
         topp, bunn = _DATABLOKKER[cfg["data"]](aksjer, today or datetime.date.today())
         innhold = f"{topp}\n{innhold}\n{bunn}"
-    smule, ld = _smule([(cfg["smule"], f"/en/{slug}/")])
+    smule, ld = _smule(([cfg["forelder"]] if cfg.get("forelder") else [])
+                       + [(cfg["smule"], f"/en/{slug}/")])
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
                      f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
                      ekstra_head=cfg.get("head", ""),
@@ -2433,6 +2441,101 @@ def generer_faste_sider_en(aksjer, root_dir):
     return laget
 
 
+# ── Verktøyoversikten (trinn 7b, 2026-12-19) ───────────────────────────────
+#
+# /en/tools/ viser bare verktøyene som finnes på engelsk. Den norske
+# /verktoy/ går gjennom alle fire, så teksten oversettes ikke; den skrives her,
+# som analyseteksten på topplistene. FIRE- og huslånkalkulatoren regner med
+# norsk skatt og står bare som lenker til de norske sidene.
+
+_KORT = ("group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 "
+         "p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all")
+_PIL = ('<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">'
+        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>')
+VERKTOY_EN = [
+    ("/en/tools/dividend-calculator/", "Dividend calculator",
+     "Project dividend income and portfolio value year by year, with or without reinvesting the "
+     "dividend, with your own tax rate and adjusted for inflation.",
+     "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"
+     "m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"),
+    ("/en/tools/sector-rebalancing/", "Sector rebalancing",
+     "Compare the sector weights in your portfolio with the weights you want, and see how much to buy "
+     "or sell in each sector.",
+     "M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"),
+    ("/en/how-to-calculate-dividends/", "How to calculate dividends",
+     "The formulas behind the calculator, worked through by hand: annual dividend, tax in Norway and "
+     "abroad, and what reinvesting does over 20 years.",
+     "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18"
+     "s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13"
+     "C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"),
+]
+
+
+# Sidens egen h2-regel ligger utenfor @layer og slår Tailwind-klassene, og
+# kortet er en lenke. Kortene skal se ut som på /verktoy/.
+_VERKTOY_STIL = """
+  <style>
+    a.verktoy-kort { color: inherit; text-decoration: none; }
+    a.verktoy-kort h2 { font-size: 1rem; font-weight: 600; margin: 0; color: #111827; }
+    .dark a.verktoy-kort h2 { color: #f3f4f6; }
+    a.verktoy-kort:hover h2 { color: #275f45; }
+    .dark a.verktoy-kort:hover h2 { color: #6fa98a; }
+  </style>"""
+
+
+def verktoy_side_en():
+    """/en/tools/ som HTML."""
+    kort = []
+    for url, navn, tekst, sti in VERKTOY_EN:
+        kort.append(f"""    <a href="{url}" class="verktoy-kort {_KORT}">
+      <div class="flex items-start gap-4">
+        <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{sti}"/></svg>
+        </div>
+        <div>
+          <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">{navn}</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{tekst}</p>
+          <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-700 dark:text-green-400">Open {_PIL}</span>
+        </div>
+      </div>
+    </a>""")
+    innhold = f"""{_H1.format("Tools for dividend investors")}
+{_INGRESS.format("Free calculators for investors in Norwegian dividend stocks on Oslo Børs. They run in "
+                 "your browser, and nothing you enter is sent anywhere.")}
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+{chr(10).join(kort)}
+  </div>
+  <section class="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400 les mb-8">
+    <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Which tool answers which question?</h2>
+    <p>The <a href="/en/tools/dividend-calculator/" class="{_LENKE}">dividend calculator</a> answers
+    «what will I be paid, and what does it grow into?». It shows the difference between taking the
+    dividend out and reinvesting it, which is small in the first year and large after twenty.</p>
+    <p><a href="/en/tools/sector-rebalancing/" class="{_LENKE}">Sector rebalancing</a> answers «is my
+    portfolio as spread as I think?». Norwegian dividend stocks are heavily weighted towards a few
+    sectors, so the answer is often a surprise.</p>
+    <p>To see which yields the companies actually pay today, go to the
+    <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a> or the
+    <a href="/en/stocks/highest-yield/" class="{_LENKE}">highest-yield list</a>.</p>
+    <p>Two more tools assume Norwegian tax rules and are only in Norwegian: a
+    <a href="/verktoy/fire-kalkulator/" hreflang="nb" class="{_LENKE}">FIRE calculator</a> and a
+    comparison of <a href="/verktoy/huslan-vs-investering/" hreflang="nb" class="{_LENKE}">paying down
+    a mortgage against investing</a>.</p>
+  </section>"""
+    smule, ld = _smule([("Tools", VERKTOY_URL)])
+    return _dokument("Dividend calculators and tools | exday.no",
+                     "Free tools for Norwegian dividend stocks: a dividend calculator with reinvestment "
+                     "and your own tax rate, and a sector rebalancing calculator.",
+                     VERKTOY_URL, VERKTOY_NB, ld, f"  {smule}\n{innhold}",
+                     ekstra_head=_VERKTOY_STIL)
+
+
+def generer_verktoy_en(root_dir):
+    mappe = os.path.join(root_dir, "en", "tools")
+    os.makedirs(mappe, exist_ok=True)
+    with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+        f.write(verktoy_side_en())
+
+
 # ── Utbyttekalenderen (trinn 3, 2026-12-12) ────────────────────────────────
 #
 # /en/dividend-calendar/ med de samme radene som /utbyttekalender/
@@ -2639,6 +2742,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
     lister = generer_topplister_en(aksjer, root_dir, today)
     generer_rapportkalender_en(aksjer, root_dir, today)
     generer_forside_en(aksjer, root_dir, today)
+    generer_verktoy_en(root_dir)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)

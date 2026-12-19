@@ -7852,3 +7852,22 @@ boxes, tool link, scrolling table) come in through `head` (`_REGNE_STIL`).
   passes `--sjekk --streng`.
 
 Tests: `TestForklaringEn` (3) in `test_engelsk.py`.
+
+### Step 7b, last: the tools overview `/en/tools/` (2026-12-19)
+
+- **Written in English in code, not translated** (`verktoy_side_en()`,
+  `generer_verktoy_en()` in `engelsk.py`), like the toplist analysis. The
+  Norwegian `/verktoy/` walks through all four tools; the English page lists the
+  three that exist in English (dividend calculator, sector rebalancing, the
+  explainer) and names the FIRE and mortgage calculators as Norwegian only, with
+  `hreflang="nb"` links. No stored number, so it needs no gate.
+- **Breadcrumbs.** `FASTE_SIDER` takes `forelder`, so the three tool pages read
+  exday.no › Tools › … as the Norwegian ones read Verktøy › ….
+- **Menu.** «Tools» in `MENY` points at `/en/tools/`, and `_aktiv_meny()` marks
+  it on the tool pages. `/verktoy/` carries hreflang, so «EN» goes there.
+- **The page CSS has an unlayered `h2` rule** that beats Tailwind's classes, and
+  the cards are links. `_VERKTOY_STIL` scopes the card heading back to the size
+  and colour of `/verktoy/`.
+- Measured at 320, 390 and 1280 px in both themes: no overflow, no script errors.
+
+Tests: `TestVerktoyEn` (3) in `test_engelsk.py`.

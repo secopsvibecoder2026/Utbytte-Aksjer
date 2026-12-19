@@ -840,5 +840,31 @@ class TestForklaringEn(unittest.TestCase):
         self.assertEqual(oversett._tall("NOK 5,300"), {"5300"})
 
 
+class TestVerktoyEn(unittest.TestCase):
+    """/en/tools/ (2026-12-19): oversikten lenker bare til verktøy som finnes
+    på engelsk, og verktøysidene har «Tools» i brødsmulen."""
+
+    def test_oversikten_lenker_til_de_engelske_verktoyene(self):
+        side = en.verktoy_side_en()
+        for url in ("/en/tools/dividend-calculator/", "/en/tools/sector-rebalancing/",
+                    "/en/how-to-calculate-dividends/"):
+            self.assertIn(f'href="{url}"', side)
+        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/"/>', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/verktoy/"', side)
+        # FIRE og huslån står bare som norske lenker
+        self.assertIn('href="/verktoy/fire-kalkulator/" hreflang="nb"', side)
+        self.assertNotIn("/en/tools/fire", side)
+
+    def test_verktoysidene_har_tools_i_brodsmulen(self):
+        side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
+        smule = side.split('<nav class="brodsmule"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('<a href="/en/tools/">Tools</a>', smule)
+
+    def test_menyen_og_norsk_side_peker_til_oversikten(self):
+        self.assertIn('href="/en/tools/"', fs._site_nav_html("verktoy", "en"))
+        with open(os.path.join(en.ROT, "verktoy", "index.html"), encoding="utf-8") as f:
+            self.assertIn('hreflang="en" href="https://exday.no/en/tools/"', f.read())
+
+
 if __name__ == "__main__":
     unittest.main()
