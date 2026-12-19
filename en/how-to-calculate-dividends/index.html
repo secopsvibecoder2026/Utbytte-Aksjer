@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; }
+    .dark .prose td { border-color: #374151; }
+    .regne { border-left: 4px solid #2f7352; background: #f3f7f5; padding: 1rem 1.25rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.7; }
+    .dark .regne { background: #0f251b; border-color: #6fa98a; }
+    .tool-cta { display: flex; align-items: center; gap: 1rem; background: #f3f7f5; border: 1px solid #c6dccf; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.75rem 0; text-decoration: none; color: inherit; }
+    .tool-cta:hover { border-color: #3f8a63; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .tool-cta-icon { width: 2.5rem; height: 2.5rem; background: #3f8a63; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  </style>
+  <title>How to calculate dividend income yourself | exday.no</title>
+  <meta name="description" content="The formulas behind dividend income, with worked examples: annual dividend, tax in Norway and abroad, and what reinvesting does over 20 years."/>
+  <link rel="canonical" href="https://exday.no/en/how-to-calculate-dividends/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/utbyttekalkulator/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/how-to-calculate-dividends/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/utbyttekalkulator/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="How to calculate dividend income yourself | exday.no"/>
+  <meta property="og:description" content="The formulas behind dividend income, with worked examples: annual dividend, tax in Norway and abroad, and what reinvesting does over 20 years."/>
+  <meta property="og:url" content="https://exday.no/en/how-to-calculate-dividends/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/how-to-calculate-dividends/", "url": "https://exday.no/en/how-to-calculate-dividends/", "name": "How to calculate dividend income yourself | exday.no", "description": "The formulas behind dividend income, with worked examples: annual dividend, tax in Norway and abroad, and what reinvesting does over 20 years.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "How to calculate dividends", "item": "https://exday.no/en/how-to-calculate-dividends/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/verktoy/" hreflang="nb">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">How to calculate dividends</span></nav>
+<header class="mb-8">
+      <h1 class="side-h1 mb-3">
+        How to calculate dividend income yourself
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+        The sums behind dividend investing are simple enough to do by hand, and it is worth doing them
+        at least once. You then see which assumptions actually drive the result, and how easily a
+        calculator can give a figure that looks precise without being realistic.
+      </p>
+    </header>
+
+    <a href="/en/tools/dividend-calculator/" class="tool-cta">
+      <div class="tool-cta-icon">
+        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold text-green-700 dark:text-green-400 text-sm">Just want the answer?</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Use the interactive dividend calculator with DRIP, your own tax rate and inflation</p>
+      </div>
+    </a>
+
+    <article class="prose text-gray-700 dark:text-gray-300">
+
+      <h2>1. Annual dividend</h2>
+      <p>
+        The basic formula comes in two versions, depending on what you know. If you know the dividend
+        yield:
+      </p>
+      <div class="regne">
+        <strong>Annual dividend = amount invested × dividend yield</strong><br>
+        NOK 100,000 × 5.3% = <strong>NOK 5,300</strong> a year, before tax.
+      </div>
+      <p>
+        If you know the dividend per share instead, go by the number of shares:
+      </p>
+      <div class="regne">
+        <strong>Annual dividend = number of shares × dividend per share</strong><br>
+        NOK 100,000 invested in a share that costs NOK 148 buys 675 shares.<br>
+        675 shares × NOK 8.00 = <strong>NOK 5,400</strong> a year.
+      </div>
+      <p>
+        5.3% is not a random figure: it is roughly the median among the dividend stocks on Oslo Børs.
+        If you use it as your starting point, you are calculating an average Norwegian dividend
+        portfolio, not the best case you can imagine.
+      </p>
+
+      <h2>2. Tax</h2>
+      <p>
+        For a person resident in Norway, dividends from Norwegian shares are taxed under the
+        shareholder model. The dividend is grossed up by a factor of 1.72, and you pay 22% tax on the
+        grossed-up amount. The effective rate is therefore <strong>37.84%</strong>.
+      </p>
+      <div class="regne">
+        <strong>Tax = dividend × 1.72 × 22%</strong><br>
+        NOK 5,300 × 1.72 = NOK 9,116, and NOK 9,116 × 22% = <strong>NOK 2,005 in tax</strong><br>
+        Left after tax: <strong>NOK 3,295</strong>
+      </div>
+      <p>
+        The sum above ignores the <strong>shielding deduction</strong>, which gives Norwegian residents
+        a deduction equal to a risk-free rate on the amount invested. At low yields the deduction can
+        remove a large part of the tax; at high yields it matters little. That is also why the
+        <a href="/artikler/aksjesparekonto-ask/">share savings account</a> (in Norwegian) is worth
+        understanding: there the tax is deferred until you take money out, so the whole dividend can be
+        reinvested in the meantime.
+      </p>
+      <p>
+        The shareholder model applies if you are resident in Norway. If you live abroad, Norwegian
+        companies instead deduct 25% withholding tax from the dividend, or a lower rate if your country
+        has a tax treaty with Norway. The country you live in may tax the dividend as well. Each company
+        page on exday.no explains the withholding tax that applies to that company.
+      </p>
+
+      <h2>3. What reinvesting actually does</h2>
+      <p>
+        This is the figure people underestimate most. If you reinvest the dividend, you buy more shares,
+        which pay more dividend next year, which buys more shares again. The formula is ordinary
+        compound interest:
+      </p>
+      <div class="regne">
+        <strong>Final value = starting amount × (1 + annual return)<sup>number of years</sup></strong><br>
+        NOK 100,000 × (1 + 0.053)<sup>20</sup> ≈ <strong>NOK 280,000</strong>
+      </div>
+      <p>
+        For comparison: if you take the dividend out every year and spend it, you are left with the same
+        NOK 100,000 plus 20 × NOK 5,300 = NOK 106,000 in dividends paid out, which makes NOK 206,000, and
+        that is before tax on what was taken out. The difference of about NOK 74,000 is the whole
+        compounding effect, and it comes almost entirely in the last third of the period.
+      </p>
+
+      <table>
+        <thead><tr><th>Year</th><th>With reinvestment</th><th>Without reinvestment</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>NOK 129,000</td><td>NOK 126,500</td></tr>
+          <tr><td>10</td><td>NOK 167,000</td><td>NOK 153,000</td></tr>
+          <tr><td>20</td><td>NOK 280,000</td><td>NOK 206,000</td></tr>
+          <tr><td>30</td><td>NOK 469,000</td><td>NOK 259,000</td></tr>
+        </tbody>
+      </table>
+      <p>
+        After five years the difference is barely visible. That is why many give up before the effect
+        has had time to show.
+      </p>
+
+      <h2>4. The mistakes that make the result useless</h2>
+      <p>
+        The sums above are correct, but they rest on assumptions that do not always hold.
+      </p>
+      <h3>Entering a yield that will not last</h3>
+      <p>
+        If you enter 12% instead of 5%, the final amount is four times as large. But the highest yields
+        on Oslo Børs belong largely to cyclical companies whose dividend varies sharply, or to companies
+        that pay out more than they earn. A calculator that assumes 12% for thirty years assumes
+        something no Norwegian share has delivered.
+      </p>
+      <h3>Counting price growth and yield twice</h3>
+      <p>
+        A company that pays out almost all of its profit has little left to grow on. High yield and high
+        price growth at the same time is an optimistic combination. Oslo Børs has historically given
+        around 6 to 8% a year in total including dividends, and the two figures you enter should normally
+        add up to about that.
+      </p>
+      <h3>Forgetting that dividends get cut</h3>
+      <p>
+        The model assumes a payment every single year. In practice dividends are cut in downturns, often
+        at the same time as the share price falls. That is exactly when reinvesting would have been worth
+        the most.
+      </p>
+      <h3>Not adjusting for inflation</h3>
+      <p>
+        NOK 469,000 in thirty years is not NOK 469,000 in current money. With 2% annual inflation it
+        equals about NOK 259,000 in current purchasing power. That is still a good amount, but it is a
+        different figure from the one it looks like.
+      </p>
+
+      <h2>Run your own figures</h2>
+      <p>
+        <a href="/en/tools/dividend-calculator/">The interactive dividend calculator</a> does all of this
+        for you, including tax, monthly saving and inflation. To see which yields are actually achievable
+        today, the <a href="/en/stocks/">overview of Norwegian dividend stocks</a> lists them all, and the
+        <a href="/en/stocks/highest-yield/">highest-yield list</a> shows the top of the range.
+      </p>
+
+    </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
