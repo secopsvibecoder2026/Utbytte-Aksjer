@@ -783,5 +783,38 @@ class TestSektorrebalanseringEn(unittest.TestCase):
         self.assertIn('href="/en/tools/sector-rebalancing/"', fs._site_nav_html("verktoy", "en"))
 
 
+class TestKalkulatorEn(unittest.TestCase):
+    """/en/tools/dividend-calculator/ (2026-12-19): kalkulatoren deler skript med
+    den norske siden, skattesatsen er et felt leseren fyller ut, og bare
+    artikkelteksten oversettes."""
+
+    def test_siden_har_kalkulator_skript_og_tekst(self):
+        side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
+        self.assertTrue(side)
+        for id_ in ("k-start", "k-yield", "k-ar", "k-vekst", "k-sparing", "k-drip", "k-skatt-aktiv",
+                    "k-skatt", "k-infl-aktiv", "k-infl", "k-beregn", "k-resultat", "k-tbody", "k-chart"):
+            self.assertIn(f'id="{id_}"', side)
+        self.assertIn('id="k-skatt" type="number" value="25"', side)
+        self.assertIn('src="/assets/kalkulator.js"', side)
+        self.assertIn("How the calculation works", side)
+        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/dividend-calculator/"/>', side)
+        # Et .sr-only-element i en tabellcelle gjorde sektorrebalanseringen for bred.
+        tabell = side.split("<table", 1)[1].split("</table>", 1)[0]
+        self.assertNotIn("sr-only", tabell)
+
+    def test_norsk_side_bruker_samme_skript_og_peker_til_engelsk(self):
+        with open(os.path.join(en.ROT, "verktoy", "kalkulator", "index.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertIn('src="/assets/kalkulator.js"', t)
+        self.assertNotIn("function sim(", t)
+        self.assertIn('hreflang="en" href="https://exday.no/en/tools/dividend-calculator/"', t)
+        kilde = en.norsk_side_kilde("tools/dividend-calculator")
+        self.assertIn("Slik fungerer beregningen", kilde)
+        self.assertNotIn("k-beregn", kilde)
+
+    def test_menyen_lenker_til_engelsk_side(self):
+        self.assertIn('href="/en/tools/dividend-calculator/"', fs._site_nav_html("verktoy", "en"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2010,6 +2010,13 @@ FASTE_SIDER = {
                  "buy or sell in each sector to get back on target.",
         "data": "rebalansering",
         "skript": '\n<script src="/assets/sektorrebalansering.js" defer></script>'},
+    "tools/dividend-calculator": {
+        "nb": "/verktoy/kalkulator/", "smule": "Dividend calculator",
+        "tittel": "Dividend calculator with reinvestment (DRIP) | exday.no",
+        "beskr": "Project dividend income and portfolio value year by year, with or without "
+                 "reinvesting the dividend, your own tax rate and inflation.",
+        "data": "kalkulator",
+        "skript": '\n<script src="/assets/kalkulator.js" defer></script>'},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2270,8 +2277,116 @@ def _rebalansering_blokk(aksjer, today):
     return topp, ""
 
 
+def _felt(id_, etikett, verdi, ekstra=""):
+    return (f'<div><label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" '
+            f'for="{id_}">{etikett}</label><input id="{id_}" type="number" value="{verdi}" {ekstra} '
+            'class="filter-input w-full" /></div>')
+
+
+def _kalkulator_blokk(aksjer, today):
+    """/en/tools/dividend-calculator/: kalkulatoren på engelsk, med de samme id-ene
+    som den norske siden, så assets/kalkulator.js regner likt. Skattesatsen
+    står som 25 %, kildeskatten norske selskaper trekker for aksjonærer bosatt
+    i utlandet (samme regel som skatt()); leseren skriver inn sin egen."""
+    kort = "rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900"
+    th = "px-4 py-2.5"
+    felter = "\n        ".join([
+        _felt("k-start", "Starting amount (NOK)", "100000", 'min="0"'),
+        _felt("k-yield", "Dividend yield (%)", "6", 'min="0" max="100" step="0.1"'),
+        _felt("k-ar", "Number of years", "10", 'min="1" max="50"'),
+        _felt("k-vekst", "Share price growth per year (%)", "3", 'min="-20" max="50" step="0.1"'),
+        _felt("k-sparing", "Monthly saving (NOK)", "0", 'min="0"'),
+    ])
+    topp = f"""{_H1.format("Dividend calculator")}
+{_INGRESS.format("Project dividend income and portfolio value year by year, with or without reinvesting "
+                 "the dividend (DRIP), with your own tax rate and adjusted for inflation.")}
+  <div class="{kort} p-5 space-y-4 mb-6">
+    <p class="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">Input</p>
+    <div class="grid grid-cols-2 gap-4">
+        {felter}
+        <div class="flex items-end pb-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none min-h-11">
+            <input id="k-drip" type="checkbox" checked class="w-4 h-4 accent-green-600 rounded" />
+            <span class="text-sm font-medium">DRIP (reinvest the dividend)</span>
+          </label>
+        </div>
+    </div>
+    <div>
+      <button id="avansert-toggle" aria-expanded="false" aria-controls="avansert-panel" class="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors mt-1">
+        <svg id="avansert-chevron" class="w-3.5 h-3.5" style="transition:transform 0.2s ease;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        Tax and inflation
+      </button>
+      <div id="avansert-panel" class="hidden mt-3 space-y-3 pl-1 border-l-2 border-gray-100 dark:border-gray-800">
+        <div class="flex items-center gap-3 flex-wrap">
+          <label class="flex items-center gap-2 cursor-pointer min-h-11">
+            <input id="k-skatt-aktiv" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+            <span class="text-sm font-medium">Tax on the dividend</span>
+          </label>
+          <div class="flex items-center gap-1">
+            <label for="k-skatt" class="sr-only">Tax rate (%)</label>
+            <input id="k-skatt" type="number" value="25" min="0" max="100" step="0.01" class="filter-input w-24 text-sm" />
+            <span class="text-xs text-gray-500">%</span>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Enter the rate that applies to you. Norwegian companies deduct 25% withholding tax on dividends to shareholders resident abroad, less if a tax treaty gives a lower rate, and your own country may tax the dividend as well. For a Norwegian resident the effective rate is 37.84%.</p>
+        <div class="flex items-center gap-3 flex-wrap">
+          <label class="flex items-center gap-2 cursor-pointer min-h-11">
+            <input id="k-infl-aktiv" type="checkbox" class="w-4 h-4 accent-green-700 rounded" />
+            <span class="text-sm font-medium">Adjust for inflation</span>
+          </label>
+          <div class="flex items-center gap-1">
+            <label for="k-infl" class="sr-only">Inflation per year (%)</label>
+            <input id="k-infl" type="number" value="2.5" min="0" max="20" step="0.1" class="filter-input w-24 text-sm" />
+            <span class="text-xs text-gray-500">% a year</span>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Shows the amounts in current purchasing power.</p>
+      </div>
+    </div>
+    <button id="k-beregn" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 rounded-lg transition-colors text-sm min-h-11">Calculate</button>
+  </div>
+  <div id="k-resultat" class="hidden space-y-4 mb-8">
+    <div class="grid grid-cols-2 gap-3">
+      <div class="stat-card"><div class="stat-label">Portfolio value</div><div class="stat-value" id="k-verdi">–</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-verdi-real"></div></div>
+      <div class="stat-card"><div class="stat-label">Annual dividend</div><div class="stat-value" id="k-utbytte">–</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-utbytte-netto"></div></div>
+      <div class="stat-card"><div class="stat-label">Total paid in</div><div class="stat-value" id="k-innbetalt">–</div></div>
+      <div class="stat-card"><div class="stat-label">Gain from DRIP</div><div class="stat-value" id="k-drip-gevinst">–</div></div>
+    </div>
+    <div id="k-skatt-kort" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4">
+      <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">Estimated tax on the dividend</p>
+      <p class="text-xl font-bold text-amber-700 dark:text-amber-400 mt-0.5" id="k-skatt-total">–</p>
+      <p class="text-xs text-amber-700 dark:text-amber-400 mt-1">In total over the period, at the rate you entered.</p>
+    </div>
+    <div class="{kort} p-4">
+      <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <p class="text-sm font-semibold">Portfolio value over time</p>
+        <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+          <span class="flex items-center gap-1"><span class="inline-block w-5 h-0.5 bg-slate-500"></span>With DRIP</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-5" style="border-top:2px dashed #9ca3af;"></span>Without DRIP</span>
+        </div>
+      </div>
+      <svg id="k-chart" viewBox="0 0 560 180" style="width:100%;height:auto;display:block;" preserveAspectRatio="none" role="img" aria-label="Portfolio value with and without reinvested dividends"></svg>
+    </div>
+    <div class="{kort} overflow-hidden">
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 dark:bg-gray-800 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            <tr><th class="text-left {th}">Year</th><th class="text-right {th}">Portfolio value</th><th class="text-right {th}">Annual dividend</th><th class="text-right {th} k-kol-netto hidden">Net dividend</th></tr>
+          </thead>
+          <tbody id="k-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mb-6">The calculator needs JavaScript.</p></noscript>"""
+    bunn = f"""  <p class="text-sm text-gray-600 dark:text-gray-400 mt-8 les">More tools:
+    <a href="/en/tools/sector-rebalancing/" class="{_LENKE}">sector rebalancing</a>.
+    To see real yields, go to the <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a>.</p>"""
+    return topp, bunn
+
+
 _DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk,
-                "rebalansering": _rebalansering_blokk}
+                "rebalansering": _rebalansering_blokk, "kalkulator": _kalkulator_blokk}
 
 
 def generer_faste_sider_en(aksjer, root_dir):
