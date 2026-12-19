@@ -2003,6 +2003,13 @@ FASTE_SIDER = {
                "beskr": "The day's biggest gainers and losers among Norwegian dividend stocks on "
                         "Oslo Børs, with the price and the yield.",
                "data": "bevegelser"},
+    "tools/sector-rebalancing": {
+        "nb": "/verktoy/sektorrebalansering/", "smule": "Sector rebalancing",
+        "tittel": "Sector rebalancing calculator for a portfolio | exday.no",
+        "beskr": "Enter what you hold in each sector and your target weights, and see how much to "
+                 "buy or sell in each sector to get back on target.",
+        "data": "rebalansering",
+        "skript": '\n<script src="/assets/sektorrebalansering.js" defer></script>'},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2080,7 +2087,8 @@ def fast_side_en(slug, aksjer, today=None):
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
                      f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
                      ekstra_head=cfg.get("head", ""),
-                     ekstra_ld=_faq_ld(innhold) if slug == "faq" else None)
+                     ekstra_ld=_faq_ld(innhold) if slug == "faq" else None,
+                     ekstra_skript=cfg.get("skript", ""))
 
 
 _H1 = '  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">{}</h1>'
@@ -2209,7 +2217,61 @@ def _utforsk_blokk(aksjer, today):
     return topp, bunn
 
 
-_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk}
+_SB_TH = "pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400"
+
+
+def _rebalansering_blokk(aksjer, today):
+    """/en/tools/sector-rebalancing/: kalkulatoren på engelsk. Radene fylles av
+    assets/sektorrebalansering.js, som leser språket fra <html lang>."""
+    kolonner = "".join(f'<th class="{_SB_TH}">{t}</th>' for t in
+                       ("Sector", "Current (NOK)", "Now %", "Target %", "Difference", "Buy / sell"))
+    topp = f"""{_H1.format("Sector rebalancing")}
+{_INGRESS.format("Enter the current value of each sector in your portfolio and set the target weights. "
+                 "The calculator shows how much to buy or sell in each sector to reach them, without "
+                 "selling the whole portfolio.")}
+  <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 shadow-sm mb-8">
+    <div class="flex items-center justify-between mb-5 pb-4 border-b border-gray-100 dark:border-gray-800">
+      <div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Total portfolio value</p>
+        <p id="sb-total" class="text-2xl font-bold text-green-600 dark:text-green-400 tabular-nums">NOK 0</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Sum of targets</p>
+        <p id="sb-total-maal" class="text-2xl font-semibold tabular-nums text-amber-500">100.0%</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table class="w-full min-w-[520px]">
+        <thead><tr class="border-b border-gray-200 dark:border-gray-700">{kolonner}<th class="pb-2 w-6" aria-label="Remove"></th></tr></thead>
+        <tbody id="sb-tabell"></tbody>
+      </table>
+    </div>
+    <div class="flex items-center gap-3 mt-4 flex-wrap">
+      <label for="sb-legg-til-select" class="sr-only">Add a sector</label>
+      <select id="sb-legg-til-select" class="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-400">
+        <option value="">+ Add a sector...</option>
+      </select>
+      <button id="sb-tilbakestill" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Reset to default</button>
+    </div>
+    <div id="sb-oppsummering" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-4">
+        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1">Most overweight</p>
+        <p id="sb-overvekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
+        <p id="sb-overvekt-kr" class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">–</p>
+      </div>
+      <div class="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4">
+        <p class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide mb-1">Most underweight</p>
+        <p id="sb-undervekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
+        <p id="sb-undervekt-kr" class="text-xs text-green-600 dark:text-green-400 mt-0.5">–</p>
+      </div>
+    </div>
+    <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mt-4">The calculator needs JavaScript.</p></noscript>
+  </div>"""
+    return topp, ""
+
+
+_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk,
+                "rebalansering": _rebalansering_blokk}
 
 
 def generer_faste_sider_en(aksjer, root_dir):

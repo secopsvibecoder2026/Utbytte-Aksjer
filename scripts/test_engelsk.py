@@ -756,5 +756,32 @@ class TestUtforskUkeBevegelserEn(unittest.TestCase):
             self.assertEqual(t.count("<!--EN-KILDE:START-->"), 1, nb)
 
 
+class TestSektorrebalanseringEn(unittest.TestCase):
+    """/en/tools/sector-rebalancing/ (2026-12-19): kalkulatoren deler skript med
+    den norske siden, og bare artikkelteksten oversettes."""
+
+    def test_siden_har_kalkulator_skript_og_tekst(self):
+        side = en.fast_side_en("tools/sector-rebalancing", _data(), DAG)
+        self.assertTrue(side)
+        for id_ in ("sb-tabell", "sb-legg-til-select", "sb-tilbakestill", "sb-total", "sb-oppsummering"):
+            self.assertIn(f'id="{id_}"', side)
+        self.assertIn('src="/assets/sektorrebalansering.js"', side)
+        self.assertIn("What is sector rebalancing?", side)
+        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/sector-rebalancing/"/>', side)
+
+    def test_norsk_side_bruker_samme_skript_og_peker_til_engelsk(self):
+        with open(os.path.join(en.ROT, "verktoy", "sektorrebalansering", "index.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertIn('src="/assets/sektorrebalansering.js"', t)
+        self.assertNotIn("function lagRadHTML", t)
+        self.assertIn('hreflang="en" href="https://exday.no/en/tools/sector-rebalancing/"', t)
+        kilde = en.norsk_side_kilde("tools/sector-rebalancing")
+        self.assertIn("Hva er sektorrebalansering?", kilde)
+        self.assertNotIn("sb-tabell", kilde)
+
+    def test_menyen_lenker_til_engelsk_side(self):
+        self.assertIn('href="/en/tools/sector-rebalancing/"', fs._site_nav_html("verktoy", "en"))
+
+
 if __name__ == "__main__":
     unittest.main()
