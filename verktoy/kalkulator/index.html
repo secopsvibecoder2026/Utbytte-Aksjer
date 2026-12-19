@@ -22,6 +22,9 @@
   <title>Utbyttekalkulator – Beregn utbytteinntekt og DRIP | exday.no</title>
   <meta name="description" content="Beregn fremtidig utbytteinntekt fra norske aksjer. Inkluderer DRIP-reinvestering, skatteberegning og inflasjonsjustering. Gratis kalkulator på exday.no." />
   <link rel="canonical" href="https://exday.no/verktoy/kalkulator/" />
+  <link rel="alternate" hreflang="nb" href="https://exday.no/verktoy/kalkulator/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/tools/dividend-calculator/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/verktoy/kalkulator/"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg">
   <link rel="manifest" href="/manifest.json" />
@@ -167,7 +170,7 @@
 
       <!-- Avanserte innstillinger -->
       <div>
-        <button id="avansert-toggle" class="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors mt-1">
+        <button id="avansert-toggle" aria-expanded="false" aria-controls="avansert-panel" class="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors mt-1">
           <svg id="avansert-chevron" class="w-3.5 h-3.5" style="transition:transform 0.2s ease;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           Avanserte innstillinger
         </button>
@@ -255,7 +258,6 @@
               <tr>
                 <th class="text-left px-4 py-2.5">År</th>
                 <th class="text-right px-4 py-2.5">Porteføljeverdi</th>
-                <th class="text-right px-4 py-2.5 k-kol-etter-skatt hidden">Etter skatt</th>
                 <th class="text-right px-4 py-2.5">Årsutbytte</th>
                 <th class="text-right px-4 py-2.5 k-kol-netto hidden">Netto utbytte</th>
               </tr>
@@ -313,6 +315,7 @@
 
 
     <!-- ── INNHOLD ── -->
+    <!--EN-KILDE:START-->
     <article class="prose max-w-none space-y-6 mt-10 les">
 
       <h2>Slik fungerer beregningen</h2>
@@ -412,6 +415,7 @@
       </p>
 
     </article>
+    <!--EN-KILDE:SLUTT-->
 
   </main>
 
@@ -447,126 +451,7 @@
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
   </button>
 
-  <script>
-    (function() {
-      // Tilbake til topp
-      var btn = document.getElementById('tilbake-topp');
-      window.addEventListener('scroll', function() { btn.classList.toggle('hidden', window.scrollY < 400); }, {passive:true});
-      btn.addEventListener('click', function() { window.scrollTo({top:0,behavior:'smooth'}); });
-
-      // Avansert toggle
-      document.getElementById('avansert-toggle').addEventListener('click', function() {
-        var p = document.getElementById('avansert-panel');
-        var c = document.getElementById('avansert-chevron');
-        p.classList.toggle('hidden');
-        c.style.transform = p.classList.contains('hidden') ? '' : 'rotate(90deg)';
-      });
-
-      function fmt(v, dec) {
-        dec = dec || 0;
-        return new Intl.NumberFormat('nb-NO', {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(v) + ' kr';
-      }
-
-      function sim(start, yF, vF, sAr, n, drip, skF, inF) {
-        var v = start, totU = 0, totN = 0, totS = 0, totI = start;
-        var rows = [];
-        for (var a = 1; a <= n; a++) {
-          var u = (v + sAr * 0.5) * yF;
-          var s = u * skF;
-          var net = u - s;
-          v += sAr;
-          // Uten DRIP tas utbyttet ut og vokser ikke videre. «else v += u» la
-          // det inn likevel, så begge valgene ga samme sluttverdi og
-          // DRIP-gevinsten ble 0 (eller negativ med skatt). Samme regel som
-          // _simulerKalkulator() i appen.
-          if (drip) v += net;
-          v *= (1 + vF);
-          totU += u; totN += net; totS += s; totI += sAr;
-          rows.push({ a: a, v: v, vR: v / Math.pow(1 + inF, a), u: u, net: net });
-        }
-        return { rows: rows, totU: totU, totN: totN, totS: totS, totI: totI, v: v };
-      }
-
-      function beregn() {
-        var start = parseFloat(document.getElementById('k-start').value) || 0;
-        var yF    = (parseFloat(document.getElementById('k-yield').value) || 0) / 100;
-        var n     = Math.min(Math.max(parseInt(document.getElementById('k-ar').value) || 10, 1), 50);
-        var vF    = (parseFloat(document.getElementById('k-vekst').value) || 0) / 100;
-        var sAr   = (parseFloat(document.getElementById('k-sparing').value) || 0) * 12;
-        var drip  = document.getElementById('k-drip').checked;
-        var skattAktiv = document.getElementById('k-skatt-aktiv').checked;
-        var skF   = skattAktiv ? (parseFloat(document.getElementById('k-skatt').value) || 0) / 100 : 0;
-        var inflAktiv  = document.getElementById('k-infl-aktiv').checked;
-        var inF   = inflAktiv ? (parseFloat(document.getElementById('k-infl').value) || 0) / 100 : 0;
-
-        var r    = sim(start, yF, vF, sAr, n, drip, skF, inF);
-        // Samme skatt som hovedberegningen, så «uten DRIP» er det samme
-        // valget med utbyttet tatt ut.
-        var rRef = sim(start, yF, vF, sAr, n, false, skF, inF);
-
-        document.getElementById('k-verdi').textContent   = fmt(r.v);
-        document.getElementById('k-utbytte').textContent = fmt(r.rows[r.rows.length-1].u);
-        document.getElementById('k-verdi-real').textContent  = inflAktiv ? 'Reell verdi: ' + fmt(r.rows[r.rows.length-1].vR) : '';
-        document.getElementById('k-utbytte-netto').textContent = skattAktiv ? 'Netto: ' + fmt(r.rows[r.rows.length-1].net) : '';
-        document.getElementById('k-innbetalt').textContent  = fmt(r.totI);
-        // Uten DRIP er utbyttet utbetalt, ikke tapt. Gevinsten er det
-        // reinvesteringen ga utover det: 65 330 kr, ikke 165 330 kr, for
-        // 100 000 kr i 20 år med 5 % (samme regel som dripGevinst() i appen).
-        document.getElementById('k-drip-gevinst').textContent = drip ? fmt(r.v - (rRef.v + rRef.totN)) : '–';
-
-        var skKort = document.getElementById('k-skatt-kort');
-        if (skattAktiv) {
-          skKort.classList.remove('hidden');
-          document.getElementById('k-skatt-total').textContent = fmt(r.totS);
-        } else {
-          skKort.classList.add('hidden');
-        }
-
-        document.querySelectorAll('.k-kol-etter-skatt').forEach(function(el) { el.classList.toggle('hidden', !skattAktiv); });
-        document.querySelectorAll('.k-kol-netto').forEach(function(el) { el.classList.toggle('hidden', !skattAktiv); });
-
-        var tbody = document.getElementById('k-tbody');
-        tbody.innerHTML = '';
-        r.rows.forEach(function(row, i) {
-          var tr = document.createElement('tr');
-          tr.className = i % 2 === 1 ? 'bg-gray-50 dark:bg-gray-800/50' : '';
-          tr.innerHTML =
-            '<td class="px-4 py-2 font-medium">' + row.a + '</td>' +
-            '<td class="px-4 py-2 text-right text-green-700 dark:text-green-400">' + fmt(row.v) + (inflAktiv ? '<br><span class="text-xs text-gray-400">' + fmt(row.vR) + '</span>' : '') + '</td>' +
-            '<td class="px-4 py-2 text-right k-kol-etter-skatt' + (skattAktiv?'':' hidden') + '">' + fmt(row.v) + '</td>' +
-            '<td class="px-4 py-2 text-right text-slate-700 dark:text-slate-400">' + fmt(row.u) + '</td>' +
-            '<td class="px-4 py-2 text-right k-kol-netto' + (skattAktiv?'':' hidden') + '">' + fmt(row.net) + '</td>';
-          tbody.appendChild(tr);
-        });
-
-        var allV = r.rows.map(function(x){return x.v;}).concat(rRef.rows.map(function(x){return x.v;}));
-        var maxV = Math.max.apply(null, allV.concat([start]));
-        var W = 560, H = 180, pad = 10;
-        function xS(a) { return pad + (a / n) * (W - 2*pad); }
-        function yS(v) { return H - pad - (v / maxV) * (H - 2*pad); }
-
-        var pathDRIP   = r.rows.map(function(row,i){ return (i===0?'M':'L') + xS(row.a).toFixed(1) + ',' + yS(row.v).toFixed(1); }).join(' ');
-        var pathNoDRIP = rRef.rows.map(function(row,i){ return (i===0?'M':'L') + xS(row.a).toFixed(1) + ',' + yS(row.v).toFixed(1); }).join(' ');
-        var isDark = document.documentElement.classList.contains('dark');
-
-        document.getElementById('k-chart').innerHTML =
-          '<path d="' + pathNoDRIP + '" fill="none" stroke="' + (isDark?'#6b7280':'#9ca3af') + '" stroke-width="2" stroke-dasharray="6,4"/>' +
-          '<path d="' + pathDRIP   + '" fill="none" stroke="' + (isDark?'#94a3b8':'#64748b') + '" stroke-width="2.5"/>';
-
-        document.getElementById('k-resultat').classList.remove('hidden');
-      }
-
-      document.getElementById('k-beregn').addEventListener('click', beregn);
-      ['k-start','k-yield','k-ar','k-vekst','k-sparing'].forEach(function(id) {
-        document.getElementById(id).addEventListener('input', beregn);
-      });
-      document.getElementById('k-drip').addEventListener('change', beregn);
-      document.getElementById('k-skatt-aktiv').addEventListener('change', beregn);
-      document.getElementById('k-infl-aktiv').addEventListener('change', beregn);
-
-      beregn();
-    })();
-  </script>
+  <script src="/assets/kalkulator.js" defer></script>
 
 </body>
 </html>

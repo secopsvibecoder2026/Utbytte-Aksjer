@@ -10059,7 +10059,7 @@ MENY = (
         ("Rapportkalender", "/rapportkalender/", "Report calendar", "/en/report-calendar/"),
     )),
     ("verktoy", "Verktøy", "/verktoy/", "Tools", None, (
-        ("Kalkulator", "/verktoy/kalkulator/", "Calculator", None),
+        ("Kalkulator", "/verktoy/kalkulator/", "Dividend calculator", "/en/tools/dividend-calculator/"),
         ("Huslån vs. Investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
         ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),

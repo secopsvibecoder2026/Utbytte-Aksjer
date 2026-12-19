@@ -7805,3 +7805,28 @@ for the January measurement, and the mortgage calculator stays Norwegian only
 
 Tests: `TestSektorrebalanseringEn` (3) in `test_engelsk.py` and
 `tests/sektorrebalansering.test.js` (3).
+
+### Step 7b, second tool: the dividend calculator (2026-12-19)
+
+`/en/tools/dividend-calculator/` is the English version of `/verktoy/kalkulator/`,
+built the same way as sector rebalancing.
+
+- **One script for both languages.** The calculator moved out of the page into
+  `assets/kalkulator.js` (`kSim()`, `kDripGevinst()`, `kKr()`, pure and tested).
+  It reads `<html lang>`: «NOK 265,330» on the English page, «265 330 kr» on the
+  Norwegian one. Both pages give the same result for the same input.
+- **The tax rate is a field the reader fills in.** It was already a field on the
+  Norwegian page (37,84 %). The English page starts at 25 %, the withholding tax
+  Norwegian companies deduct for shareholders abroad (the same rule as `skatt()`),
+  and says a tax treaty may lower it and the reader's own country may tax too.
+- **The «Etter skatt» column is gone.** It showed the portfolio value again, since
+  the tax is already deducted from the dividend. The net dividend column stays.
+- **What is translated:** only the article under the calculator, between the
+  `EN-KILDE` markers. Its tax section was adapted for readers abroad without a
+  rate the source does not hold. The three info boxes above it repeat the
+  article and are not on the English page.
+- `MENY` points «Kalkulator» at the English page.
+- Measured at 320, 390 and 1280 px in both themes: no overflow, no script errors,
+  and 100 000 kr at 5 % for 20 years gives 265 330 and a DRIP gain of 65 330 on both.
+
+Tests: `TestKalkulatorEn` (3) in `test_engelsk.py` and `tests/kalkulator.test.js` (3).
