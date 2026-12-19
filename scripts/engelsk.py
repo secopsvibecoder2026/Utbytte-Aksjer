@@ -1868,6 +1868,7 @@ def _uka_en(aksjer, today):
         '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="uka-tittel">',
         '    <div class="flex items-center justify-between mb-2">',
         '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">This week on Oslo Børs</h2>',
+        '      <a href="/en/this-week/" class="text-sm text-green-700 dark:text-green-400 hover:underline">Next two weeks</a>',
         "    </div>",
         f'    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">The next seven days from {dato(today.isoformat())}.</p>',
         '    <div class="grid gap-4 sm:grid-cols-3">', *kortene, "    </div>", "  </section>"])
@@ -1878,7 +1879,7 @@ _IKONFLATE = ("background:var(--ib);color:var(--ib-c);align-self:flex-start;flex
               "justify-content:center;")
 
 
-def _sektorkort_en(aksjer):
+def _sektorkort_en(aksjer, lenke=True):
     per = {}
     for a in aksjer:
         if a.get("sektor"):
@@ -1904,6 +1905,8 @@ def _sektorkort_en(aksjer):
         '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">',
         '    <div class="flex items-center justify-between mb-6">',
         '      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Explore by sector</h2>',
+        *(['      <a href="/en/explore/" class="text-sm text-green-700 dark:text-green-400 hover:underline">'
+           "Lists and calendars</a>"] if lenke else []),
         "    </div>",
         '    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">', *kort, "    </div>", "  </section>"])
 
@@ -1985,6 +1988,21 @@ FASTE_SIDER = {
               "tittel": "Terms of use | exday.no",
               "beskr": "The terms for using exday.no: no financial advice, no guarantee for the data, "
                        "and what you may reuse."},
+    "explore": {"nb": "/utforsk/", "smule": "Explore",
+                "tittel": "Explore Norwegian dividend stocks | exday.no",
+                "beskr": "Norwegian dividend stocks on Oslo Børs by sector, with the top lists, "
+                         "the dividend calendar and the report calendar.",
+                "data": "utforsk"},
+    "this-week": {"nb": "/uke/", "smule": "This week",
+                  "tittel": "Dividends this week on Oslo Børs | exday.no",
+                  "beskr": "Ex-dividend dates, dividend payments and quarterly reports on Oslo Børs "
+                           "in the next two weeks, with the last day to buy.",
+                  "data": "uke"},
+    "movers": {"nb": "/bevegelser/", "smule": "Price movers",
+               "tittel": "Price movers among dividend stocks | exday.no",
+               "beskr": "The day's biggest gainers and losers among Norwegian dividend stocks on "
+                        "Oslo Børs, with the price and the yield.",
+               "data": "bevegelser"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2005,8 +2023,14 @@ def norsk_side_kilde(slug):
             t = f.read()
     except OSError:
         return ""
-    t = t.split("<body", 1)[-1].split(">", 1)[-1]
-    t = re.split(r"<footer\b", t, 1)[0]
+    deler = re.findall(r"<!--EN-KILDE:START-->(.*?)<!--EN-KILDE:SLUTT-->", t, flags=re.S)
+    if deler:
+        # Sider der resten bygges av data (uke, bevegelser, utforsk): bare den
+        # håndskrevne teksten oversettes.
+        t = "\n".join(deler)
+    else:
+        t = t.split("<body", 1)[-1].split(">", 1)[-1]
+        t = re.split(r"<footer\b", t, 1)[0]
     t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", t, flags=re.S)
     t = re.sub(r'<nav class="site-nav".*?</nav>\s*(?:</div>\s*)?', "", t, flags=re.S)
     t = re.sub(r'<nav class="brodsmule".*?</nav>', "", t, flags=re.S)
@@ -2041,7 +2065,7 @@ def _faq_ld(innhold):
     return [{"@type": "FAQPage", "mainEntity": par}] if par else []
 
 
-def fast_side_en(slug, aksjer):
+def fast_side_en(slug, aksjer, today=None):
     """Den engelske faste siden som HTML, eller "" uten oversettelse."""
     import oversett
     rad = (oversett.tekster().get("side") or {}).get(slug) or {}
@@ -2049,11 +2073,143 @@ def fast_side_en(slug, aksjer):
         return ""
     cfg = FASTE_SIDER[slug]
     innhold = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
+    if cfg.get("data"):
+        topp, bunn = _DATABLOKKER[cfg["data"]](aksjer, today or datetime.date.today())
+        innhold = f"{topp}\n{innhold}\n{bunn}"
     smule, ld = _smule([(cfg["smule"], f"/en/{slug}/")])
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
                      f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
                      ekstra_head=cfg.get("head", ""),
                      ekstra_ld=_faq_ld(innhold) if slug == "faq" else None)
+
+
+_H1 = '  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">{}</h1>'
+_INGRESS = '  <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 les">{}</p>'
+_H2 = '    <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">{}</h2>'
+_LENKE = "text-green-700 dark:text-green-400 hover:underline"
+
+
+def _yield_celle(a, pris=None):
+    rate = fs._arsrate_til_liste(a) if a else 0
+    pris = pris or (a or {}).get("pris") or 0
+    return pst(rate / pris * 100) if rate and pris > 0 else "–"
+
+
+def _aksjecelle(a):
+    href, sprak, navn = _lenke_aksje(a)
+    return (f'<td><a href="{href}"{sprak}><span class="tett-ticker">{a["ticker"]}</span>'
+            f'<span class="tett-navn">{navn}</span></a></td>')
+
+
+def _liten_tabell(etikett, hode, rader):
+    tall = ' class="tall"'
+    th = "".join(f'<th scope="col"{tall if i else ""}>{h}</th>' for i, h in enumerate(hode))
+    return "\n".join([
+        f'    <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" '
+        f'aria-label="{html.escape(etikett)}">', f"      <thead><tr>{th}</tr></thead>", "      <tbody>",
+        *rader, "      </tbody>", "    </table></div>"])
+
+
+def _uke_blokk(aksjer, today):
+    """/en/this-week/: de neste to ukene, fra fs.uka_hendelser() som forsiden."""
+    h = fs.uka_hendelser(aksjer, today, dager=14)
+    slutt = today + datetime.timedelta(days=14)
+    deler = [_H1.format("Dividends this week on Oslo Børs"),
+             _INGRESS.format(f"Ex-dividend dates, payments and quarterly reports from {dato(today.isoformat())} "
+                             f"to {dato(slutt.isoformat())}, the earliest first. Built from the same data as "
+                             f'the <a href="{KALENDER_URL}" class="{_LENKE}">dividend calendar</a>.')]
+
+    def seksjon(tittel, forklaring, rader, datocelle):
+        if not rader:
+            return ""
+        linjer = []
+        for r in rader:
+            a = _finn(aksjer, r["ticker"], r["navn"])
+            linjer.append(f"        <tr>{_aksjecelle(a)}"
+                          f'<td class="tall">{datocelle(r)}</td><td class="tall tett-yield">{_yield_celle(a)}</td></tr>')
+        return "\n".join(['  <section class="mb-8">', _H2.format(tittel),
+                          f'    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">{forklaring}</p>',
+                          _liten_tabell(tittel, ["Stock", "Date", "Yield"], linjer), "  </section>"])
+
+    def ex_dato(r):
+        t = f"{dato(str(r['dato']))}<br><span class=\"tett-merk\">buy by {dato(str(r['kjop_senest']))}</span>"
+        if r.get("belop"):
+            t += f'<br><span class="tett-merk">NOK {nf(r["belop"])}</span>'
+        return t + ('<br><span class="tett-merk">proposed, not approved</span>' if r.get("forslag") else "")
+
+    biter = [
+        seksjon("Ex-dividend dates", "Buy by the trading day before at the latest to get the dividend.",
+                h["ex"], ex_dato),
+        seksjon("Dividend payments", "The money reaches your account on this day.", h["utbetaling"],
+                lambda r: dato(str(r["dato"])) + (f'<br><span class="tett-merk">NOK {nf(r["belop"])}</span>'
+                                                  if r.get("belop") else "")),
+        seksjon("Quarterly reports", "The next dividend is usually announced with the report.", h["rapport"],
+                lambda r: dato(str(r["dato"]))),
+    ]
+    biter = [b for b in biter if b]
+    if not biter:
+        biter = ['  <p class="text-sm text-gray-600 dark:text-gray-400 mb-8">No known ex-dividend dates, '
+                 "payments or reports in the next two weeks.</p>"]
+    return "\n".join(deler + biter), ""
+
+
+def _bevegelser_blokk(aksjer, today):
+    """/en/movers/: dagens endring fra data/priser.json, bare den nyeste børsdagen."""
+    priser = fs._priser_fra_disk() or {}
+    per = {a["ticker"]: a for a in aksjer if a.get("ticker")}
+    rader = [(t, p) for t, p in priser.items()
+             if t in per and isinstance(p, dict) and p.get("dato") and p.get("pris")]
+    nyeste = max((p["dato"] for _, p in rader), default="")
+    rader = sorted(((t, p) for t, p in rader if p["dato"] == nyeste and p.get("endring_pct") is not None),
+                   key=lambda x: -x[1]["endring_pct"])
+    deler = [_H1.format("Price movers among dividend stocks")]
+    if not rader:
+        deler.append(_INGRESS.format("No price data is available yet."))
+        return "\n".join(deler), ""
+    opp = [x for x in rader if round(x[1]["endring_pct"], 2) > 0]
+    ned = [x for x in rader if round(x[1]["endring_pct"], 2) < 0][::-1]
+    flat = len(rader) - len(opp) - len(ned)
+    dag = "today" if nyeste == today.isoformat() else f"on {dato(nyeste)}"
+    deler.append(_INGRESS.format(
+        f"Change in price {dag} for the dividend stocks on exday.no: {len(opp)} rose, {len(ned)} fell and "
+        f"{flat} were unchanged. This page is updated a few times a day, so a stock page "
+        f"can show a newer price. Prices from Yahoo Finance and Euronext."))
+
+    def linjer(utvalg):
+        return [f"        <tr>{_aksjecelle(per[t])}"
+                f'<td class="tall tett-idag">{_endring_celle_en({"pct": p["endring_pct"]})}</td>'
+                f'<td class="tall">{nf(p["pris"])}</td>'
+                f'<td class="tall tett-yield">{_yield_celle(per[t], p["pris"])}</td></tr>' for t, p in utvalg]
+
+    hode = ["Stock", "Change", "Price (NOK)", "Yield"]
+    for tittel, utvalg in ((f"Biggest gainers {dag}", opp[:10]), (f"Biggest losers {dag}", ned[:10]),
+                           ("All movements", rader)):
+        if utvalg:
+            deler += ['  <section class="mb-8">', _H2.format(tittel), _liten_tabell(tittel, hode, linjer(utvalg)),
+                      "  </section>"]
+    return "\n".join(deler), ""
+
+
+def _utforsk_blokk(aksjer, today):
+    """/en/explore/: tittel og ingress over teksten, sektorkortene og listene under."""
+    topp = "\n".join([_H1.format("Explore Norwegian dividend stocks"), _INGRESS.format(
+        f"<!--N:aksjer-->{fs.antall_i_katalog(aksjer)}"
+        f"<!--/N--> Norwegian stocks on {_markedsplass_en(aksjer)} with dividend data, ex-dividend dates "
+        "and history, sorted by sector.")])
+    lenker = [(f"/en/stocks/{s}/", t) for s, t in (
+        ("highest-yield", "Highest dividend yield"), ("dividend-growth", "Dividend growth"),
+        ("consistent-dividends", "Consistent dividends"), ("lowest-payout", "Lowest payout ratio"))]
+    lenker += [(KALENDER_URL, "Dividend calendar"), (RAPPORTKALENDER_URL, "Report calendar"),
+               ("/en/this-week/", "Dividends this week"), ("/en/movers/", "Price movers"),
+               ("/en/stocks/", "All stocks")]
+    liste = "\n".join(f'      <li><a href="{u}" class="{_LENKE}">{t}</a></li>' for u, t in lenker)
+    bunn = "\n".join([_sektorkort_en(aksjer, lenke=False).replace("max-w-5xl mx-auto px-4 sm:px-6 ", ""),
+                      '  <section class="mb-10">', _H2.format("Lists and calendars"),
+                      f'    <ul class="space-y-2 text-sm">\n{liste}\n    </ul>', "  </section>"])
+    return topp, bunn
+
+
+_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk}
 
 
 def generer_faste_sider_en(aksjer, root_dir):
