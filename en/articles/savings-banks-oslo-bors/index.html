@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .callout-red {
+      border-color: #a8433b;
+      background: #fbf4f3;
+    }
+    .dark .callout-red { background: #2d0f0f; border-color: #cf7a72; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .toc a { color: #2f7352; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #6fa98a; }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f3f7f5;
+      border: 1px solid #c6dccf;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.75rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s;
+    }
+    .tool-cta:hover { border-color: #3f8a63; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .dark .tool-cta:hover { border-color: #6fa98a; }
+    .tool-cta-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: #3f8a63;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sector-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .dark .sector-badge { background: #1a0533; color: #cbd5e1; }
+    .guide-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #e3eee8;
+      color: #275f45;
+    }
+    .dark .guide-badge { background: #0f251b; color: #6fa98a; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Norwegian savings banks: equity certificates and dividends</title>
+  <meta name="description" content="Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. What a certificate entitles you to, and why the dividend is so steady."/>
+  <link rel="canonical" href="https://exday.no/en/articles/savings-banks-oslo-bors/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/sparebanker-oslo-bors/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/savings-banks-oslo-bors/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/sparebanker-oslo-bors/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Norwegian savings banks: equity certificates and dividends"/>
+  <meta property="og:description" content="Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. What a certificate entitles you to, and why the dividend is so steady."/>
+  <meta property="og:url" content="https://exday.no/en/articles/savings-banks-oslo-bors/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/savings-banks-oslo-bors/", "url": "https://exday.no/en/articles/savings-banks-oslo-bors/", "name": "Norwegian savings banks: equity certificates and dividends", "description": "Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. What a certificate entitles you to, and why the dividend is so steady.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Savings banks on Oslo Børs", "item": "https://exday.no/en/articles/savings-banks-oslo-bors/"}]}, {"@type": "Article", "headline": "Savings banks on Oslo Børs: why their dividends are steady year after year", "description": "Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. What a certificate entitles you to, and why the dividend is so steady.", "url": "https://exday.no/en/articles/savings-banks-oslo-bors/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/savings-banks-oslo-bors/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-08-08", "dateModified": "2026-12-04"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Savings banks on Oslo Børs</span></nav>
+<header class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="sector-badge">Sector</span>
+        <span class="guide-badge">Guide</span>
+      </div>
+      <h1 class="side-h1 mb-3">
+        Savings banks on Oslo Børs: why their dividends are steady year after year
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">
+        Almost 30 savings banks are listed on Oslo Børs and Euronext Growth, and four of them have paid a dividend every year as far back as our figures go. What you buy is usually not a share but an equity certificate. Here we look at what the certificate entitles you to, what the law says about the dividend, where the figures on the usual websites go wrong, and what can stop the payment.
+      </p>
+      <p class="text-xs text-gray-400 dark:text-gray-600">8 August 2026 · 14 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-12-04">4 December 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+    <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 mb-8 text-sm" aria-label="Contents">
+      <p class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Contents</p>
+      <ol class="space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400">
+        <li><a href="#modellen">The savings bank model: a bank without owners</a></li>
+        <li><a href="#egenkapitalbevis">Equity certificates are not shares</a></li>
+        <li><a href="#historikken">The dividend record in figures</a></li>
+        <li><a href="#hvorfor-stabilt">Four reasons the dividend is so steady</a></li>
+        <li><a href="#yield">Yield and dividends today</a></li>
+        <li><a href="#pb-rabatten">Why P/B for savings banks is often wrong</a></li>
+        <li><a href="#risiko">Risks you need to know</a></li>
+        <li><a href="#slik-velger-du">What to look for in a savings bank</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose text-gray-700 dark:text-gray-300">
+
+      <h2 id="modellen">The savings bank model: a bank without owners</h2>
+
+      <p>
+        The first savings bank in Norway, Christiania Sparebank, was founded in 1822. Its purpose was to give ordinary people a safe place to save, not to give a return to owners. That idea still shapes the sector, and it explains much of how the dividend behaves.
+      </p>
+
+      <p>
+        A savings bank without equity certificates is <strong>self-owned</strong>. Nobody owns it. Its equity has been built up from profits retained over many years, and the law calls it primary capital. Many banks call it community capital, because in practice it belongs to the district the bank serves. Nobody can sell the bank or take this capital out.
+      </p>
+
+      <p>
+        That gives a different kind of governance from a public limited company. DNB is a public limited company and answers to its shareholders. A savings bank has traditionally aimed for financial strength and a local presence, and what was not paid out stayed in the bank. It is this capital that has made it possible to pay dividends even in years when earnings were weak.
+      </p>
+
+      <h2 id="egenkapitalbevis">Equity certificates are not shares</h2>
+
+      <p>
+        A self-owned bank cannot raise new equity from owners it does not have. It can only grow as fast as its profits allow. The solution was a security that gives a right to part of the profit and the equity, without owning the whole bank. Its first Norwegian name was <strong><em>grunnfondsbevis</em></strong>. Since 1 July 2009 it has been called an <strong>equity certificate</strong>.
+      </p>
+
+      <p>
+        So when you buy what looks like a share in <a href="/en/stocks/SBMO/">Sparebanken Møre</a> or <a href="/en/stocks/MING/">SpareBank 1 SMN</a>, you are buying an equity certificate. As of 4 December 2026 there are 28 savings banks in our catalogue, and 26 of them are listed with equity certificates. SpareBank 1 Sør-Norge and Bien Sparebank are public limited companies. There you buy ordinary shares, and the banks themselves state the dividend «per share». Voss Veksel- og Landmandsbank often appears in the same lists, but it is a commercial bank, not a savings bank.
+      </p>
+
+      <p>
+        The differences from an ordinary share are set out in the Financial Institutions Act:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Ordinary share</th>
+            <th>Equity certificate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>What you own</td><td>A part of the company</td><td>A part of the profit and of the share of equity that belongs to the certificate holders. You do not own the primary capital</td></tr>
+          <tr><td>Votes at the general meeting</td><td>One vote per share</td><td>The certificate holders together have at least one fifth and at most two fifths of the votes, however much of the bank they own</td></tr>
+          <tr><td>Share of the profit</td><td>The whole profit belongs to the shareholders</td><td>The part that matches the ownership fraction</td></tr>
+          <tr><td>On liquidation</td><td>Shareholders share what is left after the creditors</td><td>Certificate holders share their part of the equity. The primary capital does not go to them</td></tr>
+          <tr><td>Profit not paid out</td><td>Becomes other equity</td><td>Goes to the dividend equalisation fund, which the law says may be used to keep the dividend up</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-400 dark:text-gray-600">Source: Financial Institutions Act §§ 10-2, 10-11, 10-17, 10-18 and 10-20.</p>
+
+      <p>
+        Equity certificates listed on Oslo Børs can be held in a Norwegian share savings account (ASK). Certificates on Euronext Growth cannot today, because Euronext Growth is not a regulated market. In the budget for 2027 the government proposed opening ASK to Euronext Growth from 1 January 2027. It is a proposal, and our stock pages change only when the law has been amended. ASK is open only to taxpayers resident in Norway.
+      </p>
+
+      <h3>The ownership fraction decides your share</h3>
+
+      <p>
+        The profit of a savings bank is split between the certificate holders and the primary capital in proportion to the capital that belongs to each (Financial Institutions Act § 10-17). That proportion is called the <strong>ownership fraction</strong>. <a href="/en/stocks/SKUE/">Skue Sparebank</a> reported an ownership fraction of 45.12% for the second quarter of 2026. Of each krone the bank earns, about 45 øre then goes to the certificate holders and 55 øre to the primary capital.
+      </p>
+
+      <p>
+        The primary capital's part does not end up in anyone's pocket. It stays in the bank, or it is paid out as <strong>gifts to charitable causes</strong> where the articles of association allow it. <a href="/en/stocks/SOGN/">Sogn Sparebank</a> paid NOK 13.9 million in dividends to its certificate holders and NOK 9.9 million from its gift fund in the first three quarters of 2026. Several banks also have their own savings bank foundations.
+      </p>
+
+      <p>
+        The ownership fraction can change. Romerike Sparebank set up a savings bank foundation in August 2026 and converted part of its primary capital into equity certificates that the foundation received. The number of certificates rose from 2&nbsp;836&nbsp;270 to 7&nbsp;942&nbsp;034, and the ownership fraction from 16.07% to 45.00%.
+      </p>
+
+      <div class="callout callout-green">
+        <strong>Why this matters to you:</strong> Your dividend is calculated from the certificate holders' share of the profit, not the whole profit. When a savings bank states a payout ratio, it usually applies to the certificate holders' share. Tinde Sparebank, for example, writes that its target is a cash dividend of between 70 and 100% of the equity certificate holders' share of the net result. So compare a savings bank's payout ratio with other savings banks, not with an industrial company.
+      </div>
+
+      <h2 id="historikken">The dividend record in figures</h2>
+
+      <p>
+        The claim that savings banks are steady dividend payers is easy to check. Our dividend figures go back to 2000, and we count a year as paid when it has an ex-dividend date. As of 4 December 2026, four savings banks have an ex-dividend date in every single year from 2000 to 2026. Ten have paid every year for at least 17 years.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Bank</th>
+            <th>Dividend every year since</th>
+            <th>Years in a row</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/en/stocks/MING/"><strong>MING</strong></a></td><td>SpareBank 1 SMN</td><td>2000</td><td>27</td></tr>
+          <tr><td><a href="/en/stocks/SBMO/"><strong>SBMO</strong></a></td><td>Sparebanken Møre</td><td>2000</td><td>27</td></tr>
+          <tr><td><a href="/en/stocks/SBNOR/"><strong>SBNOR</strong></a></td><td>Sparebanken Norge</td><td>2000</td><td>27</td></tr>
+          <tr><td><a href="/en/stocks/MELG/"><strong>MELG</strong></a></td><td>Melhus Sparebank</td><td>2000</td><td>27</td></tr>
+          <tr><td><a href="/en/stocks/NONG/"><strong>NONG</strong></a></td><td>SpareBank 1 Nord-Norge</td><td>2003</td><td>24</td></tr>
+          <tr><td><a href="/en/stocks/SRHA/"><strong>SRHA</strong></a></td><td>SpareBank 1 Ringerike Hadeland</td><td>2008</td><td>19</td></tr>
+          <tr><td><a href="/en/stocks/SOAG/"><strong>SOAG</strong></a></td><td>SpareBank 1 Østfold Akershus</td><td>2008</td><td>19</td></tr>
+          <tr><td><a href="/en/stocks/HELG/"><strong>HELG</strong></a></td><td>SpareBank 1 Helgeland</td><td>2008</td><td>19</td></tr>
+          <tr><td><a href="/en/stocks/AURG/"><strong>AURG</strong></a></td><td>Aurskog Sparebank</td><td>2008</td><td>19</td></tr>
+          <tr><td><a href="/en/stocks/SPOG/"><strong>SPOG</strong></a></td><td>Sparebanken Øst</td><td>2010</td><td>17</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-400 dark:text-gray-600">Source: exday.no, as of 4 December 2026. A year counts when it has an ex-dividend date. The figures go back to 2000, so 27 years is the longest we can measure.</p>
+
+      <p>
+        Across the whole catalogue there are twelve stocks with an ex-dividend date every year since 2000: Orkla, Veidekke, Tomra, Bonheur, AF Gruppen, Wilh. Wilhelmsen (the A and B shares), Voss Veksel- og Landmandsbank and the four savings banks at the top of the table. Savings banks are well represented among the most persistent dividend payers on the exchange.
+      </p>
+
+      <p>
+        The streak does not tell the whole story. Several banks have no dividend in 2009, the year after the financial crisis. Sparebanken Øst, Skue Sparebank, Sogn Sparebank, Rogaland Sparebank and Jæren Sparebank have no ex-dividend date that year in our figures. That is why Sparebanken Øst shows 17 years in a row, although the bank has paid a dividend in 26 of the years. Høland og Setskog Sparebank is missing 2021, and SpareBank 1 Sør-Norge is missing 2020.
+      </p>
+
+      <h3>«Steady» does not mean «always up»</h3>
+
+      <p>
+        An unbroken streak means the bank has paid <em>something</em> every year, not that the amount has risen. This is what six of the banks have paid over the last five years:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Bank</th>
+            <th>2022</th>
+            <th>2023</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>MING</strong></td><td>7.50</td><td>6.50</td><td>12.00</td><td>12.50</td><td>13.50</td></tr>
+          <tr><td><strong>SBMO</strong></td><td>3.20</td><td>4.00</td><td>7.50</td><td>6.25</td><td>7.00</td></tr>
+          <tr><td><strong>SBNOR</strong></td><td>4.50</td><td>8.50</td><td>7.50</td><td>8.50</td><td>12.00</td></tr>
+          <tr><td><strong>MELG</strong></td><td>10.50</td><td>11.00</td><td>12.50</td><td>13.50</td><td>13.50</td></tr>
+          <tr><td><strong>NONG</strong></td><td>10.40</td><td>8.20</td><td>7.00</td><td>8.75</td><td>8.50</td></tr>
+          <tr><td><strong>HSPG</strong></td><td>7.00</td><td>7.00</td><td>7.00</td><td>9.00</td><td>5.00</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-400 dark:text-gray-600">NOK per equity certificate, by the year the dividend went ex. The amount in 2026 is the dividend for the financial year 2025. Source: exday.no.</p>
+
+      <p>
+        SpareBank 1 SMN cut its dividend from NOK 7.50 to NOK 6.50 in 2023 and paid NOK 12.00 the year after. SpareBank 1 Nord-Norge went from NOK 10.40 in 2022, split into two payments, to NOK 7.00 in 2024, a fall of a third. Høland og Setskog Sparebank paid NOK 5.00 in 2026 against NOK 9.00 the year before, and expects to pay nothing for 2026 (see the section on risks).
+      </p>
+
+      <p>
+        In 2021 many of the banks split the dividend in two. SpareBank 1 SMN paid NOK 1.30 in March and NOK 3.10 in November, Sparebanken Møre NOK 0.90 and NOK 1.80. The year before, Finanstilsynet, the Financial Supervisory Authority, had asked the banks to hold back dividends.
+      </p>
+
+      <p>
+        The pattern is an unbroken stream with large swings in the amount. That is something else than the American «dividend aristocrats», where the requirement is a dividend raised every year for at least 25 years.
+      </p>
+
+      <a href="/en/stocks/sectors/financials/" class="tool-cta">
+        <div class="tool-cta-icon">
+          <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-700 dark:text-green-400 text-sm">See all the financial stocks on exday.no</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Annual rate, yield, dividend history and ex-dividend dates for the whole sector</p>
+        </div>
+      </a>
+
+      <h2 id="hvorfor-stabilt">Four reasons the dividend is so steady</h2>
+
+      <p>
+        Four factors explain much of the long streaks. None of them is a guarantee.
+      </p>
+
+      <h3>1. The dividend equalisation fund</h3>
+
+      <p>
+        The part of the certificate holders' profit that is not paid out goes to the <strong>dividend equalisation fund</strong> (Financial Institutions Act § 10-17). The law says the money in the fund «may be used to maintain the dividend on the ownership capital», but only when that is prudent given the bank's equity (§ 10-18).
+      </p>
+
+      <p>
+        The fund is not an extra pot. It is the certificate holders' own profit from earlier years, and a public limited company can also pay dividends from such funds. What is particular is that the law says plainly what the fund is for, and that it is kept apart from the primary capital. A large equalisation fund gives the bank more to draw on in a weak year, and its size is in the annual report.
+      </p>
+
+      <h3>2. A predictable business model</h3>
+
+      <p>
+        A local savings bank earns most from net interest income, that is, the difference between the rate it charges on loans and the rate it pays on deposits. On top of that come fees from insurance and payment services, among other things. Its lending goes largely to mortgages in its district.
+      </p>
+
+      <p>
+        Loan losses have been low in Norwegian banks. Finanstilsynet summed up the banks this way when it presented its Financial Outlook in June 2026: falling net interest income, still low losses. Earnings therefore swing far less than in shipping, oil or aquaculture.
+      </p>
+
+      <h3>3. A strong local market position</h3>
+
+      <p>
+        Many savings banks have been the largest bank in their district for generations. Customers tend to stay a long time, and deposits are the cheapest funding a bank has. The bank also knows its borrowers and the local market better than a nationwide bank does.
+      </p>
+
+      <h3>4. Capital requirements as a floor, not a ceiling</h3>
+
+      <p>
+        Norwegian banks must hold a certain level of common equity tier 1 capital (CET1) relative to the risk in their lending, and Finanstilsynet supervises this. The requirements limit how much can be paid out, but they also force the banks to hold a lot of equity at all times.
+      </p>
+
+      <p>
+        Romerike Sparebank had a CET1 ratio of 18.9% at the end of the third quarter of 2026, against 22.9% at the turn of the year and a minimum target of 17.1%. The bank put the fall down to the foundation and NOK 157 million in gifts. A bank well above its target has room to pay out much of its profit. A bank close to its target does not.
+      </p>
+
+      <div class="callout">
+        <strong>How it fits together:</strong> Steady earnings (points 2 and 3) mean a cut is rarely <em>needed</em>. The equalisation fund (point 1) gives the bank something to draw on when it is. The capital requirements (point 4) make sure the equity is there, but they can also put a limit on the dividend.
+      </div>
+
+      <h2 id="yield">Yield and dividends today</h2>
+
+      <p>
+        As a group, the savings banks sit a little above the rest of the exchange. As of 4 December 2026 the median yield is <strong>6.11%</strong> for the 27 savings banks with an annual rate above zero, against <strong>5.51%</strong> for all stocks in the catalogue with an annual rate above zero. 14 of the 27 are at 6% or more.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Bank</th>
+            <th>Yield</th>
+            <th>Dividend</th>
+            <th>Price</th>
+            <th>Market</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/en/stocks/SPOG/"><strong>SPOG</strong></a></td><td>Sparebanken Øst</td><td>9.79%</td><td>6.90</td><td>70.49</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/ROGS/"><strong>ROGS</strong></a></td><td>Rogaland Sparebank</td><td>7.93%</td><td>11.70</td><td>147.60</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/SOGN/"><strong>SOGN</strong></a></td><td>Sogn Sparebank</td><td>7.48%</td><td>22.00</td><td>293.95</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/AASB/"><strong>AASB</strong></a></td><td>Aasen Sparebank</td><td>7.46%</td><td>10.00</td><td>134.04</td><td>Euronext Growth</td></tr>
+          <tr><td><a href="/en/stocks/MELG/"><strong>MELG</strong></a></td><td>Melhus Sparebank</td><td>7.30%</td><td>13.50</td><td>185.02</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/aksjer/ROMER/" hreflang="nb"><strong>ROMER</strong></a></td><td>Romerike Sparebank</td><td>6.77%</td><td>10.50</td><td>155.00</td><td>Euronext Growth</td></tr>
+          <tr><td><a href="/en/stocks/HGSB/"><strong>HGSB</strong></a></td><td>Haugesund Sparebank</td><td>6.60%</td><td>10.10</td><td>153.02</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/AURG/"><strong>AURG</strong></a></td><td>Aurskog Sparebank</td><td>6.52%</td><td>17.00</td><td>260.55</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/SKUE/"><strong>SKUE</strong></a></td><td>Skue Sparebank</td><td>6.36%</td><td>22.27</td><td>349.95</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/SBMO/"><strong>SBMO</strong></a></td><td>Sparebanken Møre</td><td>6.31%</td><td>7.00</td><td>111.00</td><td>Oslo Børs</td></tr>
+          <tr><td><a href="/en/stocks/SB68/"><strong>SB68</strong></a></td><td>SpareBank 68° Nord</td><td>6.31%</td><td>13.50</td><td>213.90</td><td>Euronext Growth</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-400 dark:text-gray-600">Price and dividend in NOK per equity certificate, as of 4 December 2026, sorted by yield. The dividend is what was paid for the financial year 2025. The last two are level. Current figures are on the stock pages; the Romerike page is in Norwegian.</p>
+
+      <p>
+        Look out for an extraordinary dividend. SpareBank 1 Ringerike Hadeland paid NOK 44 per certificate in April 2026. Of that, NOK 26.35 was an ordinary dividend and NOK 17.65 an extraordinary dividend, and together it was 100.2% of the certificate holders' share of the result for 2025. Our stock page calculates the yield from the ordinary amount.
+      </p>
+
+      <h3>One payment a year</h3>
+
+      <p>
+        All 28 savings banks in the catalogue pay a dividend once a year. Two of them had an extra ex-dividend date in the autumn of 2025: SpareBank 1 Østfold Akershus with NOK 10 in December and SpareBank 68° Nord with NOK 3 in October.
+      </p>
+
+      <p>
+        The payments also come at the same time. The general meetings decide the dividend in March and April, and 21 of the 28 went ex in March 2026 and seven in April. With many savings banks in a portfolio, most of the dividend therefore arrives in spring, and little during the rest of the year.
+      </p>
+
+      <div class="callout callout-warn">
+        <strong>Watch out for payouts above 100%.</strong> Some banks pay out more than the certificate holders' share of the year's result. Sparebanken Øst, which has the highest yield in the table, paid NOK 6.90 per certificate for 2025, against a result of NOK 6.82 per certificate. The bank writes that it aims to pay out up to 100% of the certificate holders' profit in the coming years, but up to 50% in the long run. That can go on for a while when equity is high, but it cannot last. Read the reasons in the annual report before you put weight on the yield.
+      </div>
+
+      <h2 id="pb-rabatten">Why P/B for savings banks is often wrong</h2>
+
+      <p>
+        P/B is the price divided by book equity per certificate. If you look at the figure on Yahoo Finance, many savings banks look very cheap. As of 4 December 2026 Yahoo shows 0.13 for Sogn Sparebank and 0.33 for Sparebanken Øst. It is the same figure our app shows in its stock window.
+      </p>
+
+      <h3>Yahoo measures against all the equity</h3>
+
+      <p>
+        The banks calculate differently. Sogn Sparebank reported book equity of NOK 261.11 per certificate at the end of the third quarter of 2026, and a price to book of 1.19. Sparebanken Øst reported NOK 61.77 per certificate. At the price on 4 December, NOK 70.49, that gives 1.14. SpareBank 1 SMN reported NOK 135.18 per certificate, and at a price of NOK 220.60 it comes to 1.63.
+      </p>
+
+      <p>
+        The difference is the ownership fraction. Multiply the bank's own P/B by the ownership fraction and you get Yahoo's figure: 1.14 times 28.59% gives 0.33 for Sparebanken Øst, and 1.63 times 67% gives 1.09 for SpareBank 1 SMN. Yahoo measures against all of the bank's equity, including the primary capital, which the certificate holders do not own. The lower the ownership fraction, the cheaper the bank looks. So use the price to book from the bank's own quarterly report.
+      </p>
+
+      <p>
+        Many savings banks can still trade at a low price against their own book value. Two things pull it down.
+      </p>
+
+      <h3>Liquidity</h3>
+
+      <p>
+        The smallest certificates trade little, and many are owned by local investors who hold them for a long time. Melhus Sparebank had 1&nbsp;119 holders at the end of the third quarter of 2026, and the 20 largest owned 45.5% of the certificates. For large funds, such securities are hard to buy without moving the price, and harder still to sell. That applies to you too: the spread between bid and ask can be wide, and a large order can move the price noticeably.
+      </p>
+
+      <h3>Limited takeover premium</h3>
+
+      <p>
+        In a limited company, a low price can tempt a buyer who wants to take over. In a savings bank that does not work. The certificate holders have at most two fifths of the votes at the general meeting, so whoever buys all the certificates still does not get control. A merger must be approved in both banks and by Finanstilsynet.
+      </p>
+
+      <div class="callout callout-green">
+        <strong>Mergers happen anyway, by choice.</strong> SpareBank 1 Sør-Norge was formed when SpareBank 1 Sørøst-Norge merged into SpareBank 1 SR-Bank on 1 October 2024. In the autumn of 2026 three new ones came:
+        <ul>
+          <li><strong>Skue and Romerike:</strong> On 29 October the boards adopted a plan under which Skue Sparebank takes over. The exchange ratio is 61.95% to Skue and 38.05% to Romerike. The owner bodies of both banks approved the plan on 8 December 2026. The merger needs approval from Finanstilsynet and the Norwegian Competition Authority and is planned to complete around 1 September 2027.</li>
+          <li><strong>Nidaros and Stadsbygd:</strong> Nidaros Sparebank takes over. Nidaros converts its primary capital into equity certificates that a new savings bank foundation receives, and today's certificate holders in Nidaros will own about 22% of the ownership capital afterwards. The board of trustees in Nidaros and the general meeting in Stadsbygd approved the merger on 15 December 2026. It needs approval from Finanstilsynet, and the banks aim to complete around 2 August 2027.</li>
+          <li><strong>Trøndelag and Ørland:</strong> The general meetings have approved the merger, and Trøndelag Sparebank continues under its own name. The banks aim to complete around 4 May 2027, and Finanstilsynet still has to approve.</li>
+        </ul>
+        In all three, the certificate holders in the bank that is absorbed receive new equity certificates, not cash. There is no bid premium as in an ordinary takeover.
+      </div>
+
+      <h2 id="risiko">Risks you need to know</h2>
+
+      <p>
+        Steady is not the same as risk free. This is what you should weigh.
+      </p>
+
+      <h3>1. The authorities can stop the dividend</h3>
+
+      <p>
+        This has happened. In the spring of 2020 Finanstilsynet asked Norwegian banks to hold back the dividend for 2019, and later to wait with dividends and share buyback programmes at least until 1 January 2021. The message also applied to insurers.
+      </p>
+
+      <p>
+        The point is that a bank matters for the economy to work. In a crisis, financial stability can come before the owners' wish for a dividend, however strong the bank is.
+      </p>
+
+      <h3>2. Net interest income follows the interest rate</h3>
+
+      <p>
+        When interest rates fall, net interest income is squeezed, because deposit rates cannot fall as far as lending rates. When rates rose from 2022, many savings banks earned more, and that explains much of the increase in the tables above. A high dividend today therefore rests partly on an interest rate level that will not necessarily last.
+      </p>
+
+      <p>
+        A rate rise can also squeeze the margin for a while. In the third quarter of 2026 Romerike Sparebank pointed to higher market rates and a time lag before rate increases reach customers.
+      </p>
+
+      <h3>3. Concentrated credit risk</h3>
+
+      <p>
+        Local roots are a strength in good times and a weakness when the district or an industry runs into trouble. Høland og Setskog Sparebank had large losses on loans to housing development. In its report for the third quarter of 2026 the bank wrote that it expects a weak result for the year and no dividend payment. By then it had paid a dividend in 26 of the years since 2000.
+      </p>
+
+      <p>
+        The case is not unique. In its Financial Outlook from June 2026 Finanstilsynet wrote that the risk in property development is still high, and pointed to high household debt and high property prices as key vulnerabilities in Norway. A sharp fall in house prices together with higher unemployment would mean larger losses, and then the dividend is hit.
+      </p>
+
+      <h3>4. Low liquidity in the smallest certificates</h3>
+
+      <p>
+        As mentioned above, the spread between bid and ask can be wide in the smallest certificates, and there may be few buyers when you want to sell. Compare your position with how much actually trades each day.
+      </p>
+
+      <h3>5. Digitalisation and competition</h3>
+
+      <p>
+        The local branch matters less than before. Digital banks compete on price without branches, and it is easy to compare mortgage rates and move a loan. Banks with high costs relative to income are most exposed. In their reports for the third quarter of 2026, SpareBank 1 Nord-Norge reported a cost ratio of 33.1%, while Aasen Sparebank reported 52.5% for costs relative to income.
+      </p>
+
+      <div class="callout callout-red">
+        <strong>Yield alone says little here.</strong> The highest yield in the table comes from a dividend that was larger than the certificate holders' result. If a bank pays out more than it earns, the yield cannot stay at today's level unless the result improves. Look at the yield together with the payout ratio and the equalisation fund.
+      </div>
+
+      <h2 id="slik-velger-du">What to look for in a savings bank</h2>
+
+      <p>
+        If you want to compare individual banks, these are the figures that tell you most:
+      </p>
+
+      <ol>
+        <li><strong>The dividend streak, and whether it has breaks.</strong> A streak that runs through both 2009 and 2020 has come through the financial crisis and the pandemic without a stop.</li>
+        <li><strong>The payout ratio as the bank itself calculates it.</strong> Much above 100% cannot last. Look for an explanation in the annual report.</li>
+        <li><strong>The size of the equalisation fund.</strong> It is in the annual report.</li>
+        <li><strong>The CET1 ratio against the bank's own target.</strong> Capital above the target can be paid out, capital below it cannot.</li>
+        <li><strong>The cost ratio.</strong> High costs make the bank vulnerable when margins are squeezed.</li>
+        <li><strong>The spread of the lending</strong>, both by region and by industry. The more concentrated, the greater the risk.</li>
+        <li><strong>The ownership fraction and the bank's own price to book</strong>, not P/B from Yahoo.</li>
+        <li><strong>The market.</strong> As of 4 December 2026, seven of the savings banks in the catalogue are on Euronext Growth and cannot be held in ASK: Aasen, Flekkefjord, Grong, Nidaros, Romerike, SpareBank 68° Nord and Tinde.</li>
+        <li><strong>How much the certificate trades for each day.</strong> The position should suit the liquidity.</li>
+      </ol>
+
+      <h3>How large a part of the portfolio?</h3>
+
+      <p>
+        Savings banks can bring calm to a Norwegian dividend portfolio alongside cyclical sectors such as shipping and oil. But they are exposed to the same things: Norwegian interest rates, the Norwegian housing market and Norwegian regulation. Five savings banks give far less diversification than five companies from five different sectors, and banks in different parts of the country give less regional risk than one bank alone.
+      </p>
+
+      <p>
+        If you want to set a target weight for financials and see what you need to buy or sell to reach it, the <a href="/en/tools/sector-rebalancing/">sector rebalancing tool</a> works it out for you.
+      </p>
+
+    </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
