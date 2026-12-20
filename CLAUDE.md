@@ -7965,3 +7965,18 @@ are written in words: the gate reads «Q1 2026» as the number 12026.
 after the Norwegian articles are translated.
 
 Tests: `TestArtikkelEnYield` (2) in `test_engelsk.py`.
+
+### Step 6, third article: «Slik vedtas utbytte» (2026-12-20)
+
+`/en/articles/how-dividends-are-approved/`, the same way as the first two. The
+BEWI paragraph in the Norwegian article was in the present tense about a
+dividend that has since been approved and paid; it now says the general
+meeting approved it on 1 December (685533, 685546). «Fakta sist kontrollert»
+stays 17 November, since the rest was not rechecked. The English text names
+the Norwegian laws in English (Public Limited Liability Companies Act,
+Financial Institutions Act, Register of Business Enterprises), says Ascension
+Day is a Norwegian public holiday, and tells the reader that the filters and
+«Nytt siden sist» exist only in the Norwegian calendar and app. The English
+dividend calendar links to it (`VEDTAK_ARTIKKEL`).
+
+Tests: `TestArtikkelEnVedtak` (2) in `test_engelsk.py`.

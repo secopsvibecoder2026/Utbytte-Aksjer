@@ -2229,6 +2229,12 @@ FASTE_SIDER = {
         "beskr": "One stock can have three different dividend yields on the same day. How each is "
                  "calculated, what makes them differ, and how to check the figure yourself.",
         "artikkel": "What is dividend yield? How the figure is calculated, and why sites show different answers"},
+    "articles/how-dividends-are-approved": {
+        "nb": "/artikler/slik-vedtas-utbytte/", "smule": "How dividends are approved",
+        "tittel": "How Norwegian dividends are proposed and approved | exday.no",
+        "beskr": "Next year's dividend calendar is almost empty in December. How a dividend on Oslo "
+                 "Børs goes from proposal to approval, ex-dividend date and payment.",
+        "artikkel": "Dividends in 2027: when companies propose, approve and pay"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2270,6 +2276,7 @@ def norsk_side_kilde(slug):
 
 EX_ARTIKKEL = "articles/what-is-the-ex-dividend-date"
 YIELD_ARTIKKEL = "articles/what-is-dividend-yield"
+VEDTAK_ARTIKKEL = "articles/how-dividends-are-approved"
 
 
 def har_fast_side_en(slug):
@@ -2860,6 +2867,10 @@ def kalender_side_en(aksjer, today, hentet=None):
     if har_fast_side_en(EX_ARTIKKEL):
         artikkel_lenke = (f'\n  <p class="les">New to this? Read <a href="/en/{EX_ARTIKKEL}/">what the '
                           'ex-dividend date is and how T+2 settlement works</a>.</p>')
+    if har_fast_side_en(VEDTAK_ARTIKKEL):
+        artikkel_lenke += (f'\n  <p class="les">Why the calendar fills up from February, and what '
+                           f'«Proposed» means: <a href="/en/{VEDTAK_ARTIKKEL}/">how dividends are '
+                           'proposed and approved</a>.</p>')
     innhold = f"""  {smule}
   <h1 class="side-h1">Dividend calendar {aar}</h1>
   <p class="ingress les">You must own the shares before the ex-dividend date to receive the dividend,
