@@ -7935,10 +7935,11 @@ whose `datePublished`/`dateModified` are read from the Norwegian page
   via fond» is gone, a Friday purchase for a Monday ex-date settles on Tuesday
   (the record date), and a paragraph says Norwegian companies deduct 25 %
   withholding tax for shareholders abroad. Both pages carry hreflang.
-- **Not checked against a source, kept as faithful translation:** that Euronext
-  plans a gradual move to T+1, the «85–95 %» price drop, and the DNB example,
-  which is hypothetical («Anta …»). The article agent should source or remove
-  them in its rewrite.
+- **Unsourced claims removed the same day:** the T+1 paragraph now states the
+  EU switch on 11 October 2027 (ESMA, Euronext's T+1 programme, Finanstilsynet),
+  the «85–95 %» price drop is replaced by the reasoning without a figure, the DNB
+  example is an imagined company, and the article has no em dashes left
+  (`sjekk_sprak.py` OK).
 - **Next articles:** one per PR, the same way: markers in the Norwegian article,
   an entry with `artikkel`, and `oversett.py --kilde/--skriv side articles/…`.
   There is no English article index yet, and «Articles» in `MENY` points at the
