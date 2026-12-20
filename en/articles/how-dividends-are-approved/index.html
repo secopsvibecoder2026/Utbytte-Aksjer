@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose a { color: #2f7352; }
+    .dark .prose a { color: #6fa98a; }
+    .prose a:hover { text-decoration: underline; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; font-variant-numeric: tabular-nums; }
+    .prose td.tall { white-space: nowrap; }
+    .prose td.dato { white-space: nowrap; }
+    .prose caption { caption-side: top; text-align: left; font-size: 0.8rem; color: #6b7280; padding-bottom: 0.4rem; }
+    .dark .prose caption { color: #9ca3af; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.8rem; }
+      .prose th, .prose td { padding: 0.45rem 0.5rem; }
+      .formula-box { font-size: 0.8rem; padding: 0.75rem 0.9rem; }
+    }
+    .callout {
+      border-left: 4px solid #6b7280;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .dark .callout { background: #111827; border-color: #4b5563; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .toc a { color: #2f7352; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #6fa98a; }
+    .guide-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #e3eee8;
+      color: #275f45;
+    }
+    .dark .guide-badge { background: #0f251b; color: #6fa98a; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>How Norwegian dividends are proposed and approved | exday.no</title>
+  <meta name="description" content="Next year&#x27;s dividend calendar is almost empty in December. How a dividend on Oslo Børs goes from proposal to approval, ex-dividend date and payment."/>
+  <link rel="canonical" href="https://exday.no/en/articles/how-dividends-are-approved/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/slik-vedtas-utbytte/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/how-dividends-are-approved/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/slik-vedtas-utbytte/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="How Norwegian dividends are proposed and approved | exday.no"/>
+  <meta property="og:description" content="Next year&#x27;s dividend calendar is almost empty in December. How a dividend on Oslo Børs goes from proposal to approval, ex-dividend date and payment."/>
+  <meta property="og:url" content="https://exday.no/en/articles/how-dividends-are-approved/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/how-dividends-are-approved/", "url": "https://exday.no/en/articles/how-dividends-are-approved/", "name": "How Norwegian dividends are proposed and approved | exday.no", "description": "Next year's dividend calendar is almost empty in December. How a dividend on Oslo Børs goes from proposal to approval, ex-dividend date and payment.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "How dividends are approved", "item": "https://exday.no/en/articles/how-dividends-are-approved/"}]}, {"@type": "Article", "headline": "Dividends in 2027: when companies propose, approve and pay", "description": "Next year's dividend calendar is almost empty in December. How a dividend on Oslo Børs goes from proposal to approval, ex-dividend date and payment.", "url": "https://exday.no/en/articles/how-dividends-are-approved/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/how-dividends-are-approved/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-11-17", "dateModified": "2026-11-17"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">How dividends are approved</span></nav>
+<header class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="guide-badge">Guide</span>
+        <span class="guide-badge">Calendar</span>
+      </div>
+      <h1 class="side-h1 mb-3">
+        Dividends in 2027: when companies propose, approve and pay
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">
+        In December, next year's dividend calendar is almost empty. The dates arrive in waves from February, when the boards present their proposals together with the annual reports. Here is the path from proposal to approval and money in the account, and what «proposed» means in the calendar.
+      </p>
+      <p class="text-xs text-gray-400 dark:text-gray-600">17 November 2026 · 10 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-11-17">17 November 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+    <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 mb-8 text-sm" aria-label="Contents">
+      <p class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Contents</p>
+      <ol class="space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400">
+        <li><a href="#tom-kalender">Why the 2027 calendar is empty in December</a></li>
+        <li><a href="#forslag-og-vedtak">The board proposes, the general meeting approves</a></li>
+        <li><a href="#fullmakt">Quarterly dividends and authorisation from the general meeting</a></li>
+        <li><a href="#til-konto">From approval to ex-dividend date and account</a></li>
+        <li><a href="#status">«Proposed», «approved» and «paid» in the calendar</a></li>
+        <li><a href="#forslag-endres">When a proposal does not become a dividend</a></li>
+        <li><a href="#dollar">Dividends declared in dollars</a></li>
+        <li><a href="#folg-sesongen">How to follow the 2027 season</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose text-gray-700 dark:text-gray-300">
+
+      <h2 id="tom-kalender">Why the 2027 calendar is empty in December</h2>
+
+      <p>
+        If you look for the 2027 dividend dates in December, you will find almost nothing, on exday.no and elsewhere. The dates do not exist yet. Most companies have not decided what to pay for 2026, and until that is decided there is no ex-dividend date to show.
+      </p>
+
+      <p>
+        Our figures on 16 November 2026 show how lopsided it is. Of 155 stocks, 128 paid a dividend. Fifteen of them had a known ex-dividend date ahead, and only one of those dates was in 2027: Equinor's on 15 February. At the same time, 84 companies had a known report date in February 2027, and 47 of them are to present their report during the three days from 10 to 12 February.
+      </p>
+
+      <p>
+        It is these reports that fill the calendar. The dividend proposal for the financial year usually comes with the report for the fourth quarter or the annual report. Of the 71 stocks we had registered as annual payers on 16 November, 43 had a report date in February 2027. And 70 of the 71 have gone ex in March, April, May or June in recent years.
+      </p>
+
+      <p>
+        <a href="/utbyttekalender/#exmnd-tittel" hreflang="nb">The month overview at the bottom of the Norwegian dividend calendar</a> shows the months in which the stocks usually go ex. It is an estimate from history, not dates the companies have announced. The real dates arrive in the order the rest of this article describes.
+      </p>
+
+      <h2 id="forslag-og-vedtak">The board proposes, the general meeting approves</h2>
+
+      <p>
+        The companies in these examples are Norwegian public limited companies (ASA), and for them the rules on dividends are in chapter 8 of the Public Limited Liability Companies Act. The dividend is approved by the general meeting, but only after the board has put forward a proposal. The general meeting cannot approve a higher dividend than the board has proposed or accepts (§ 8-2). It can vote for a lower amount, or approve nothing.
+      </p>
+
+      <p>
+        How much the company can distribute is calculated from the latest approved annual accounts (§ 8-1). That is why the dividend follows the financial year so closely. The annual accounts are approved at the ordinary general meeting, which must be held within six months of the end of the financial year (§ 5-6). If the company uses the calendar year as its financial year, that means by 30 June. This is the main reason the calendar is busiest in spring.
+      </p>
+
+      <p>
+        When the shares are listed on a regulated market such as Oslo Børs, the notice of the meeting must be sent at least 21 days before the meeting, unless the articles of association require more (§ 5-11 b). The notice contains the board's proposal, so the amount is known well in advance. Both Equinor and DNB in the examples below announced the amount to the exchange as early as February.
+      </p>
+
+      <h3>Equinor's dividend for the fourth quarter of 2025, step by step</h3>
+
+      <p>
+        <a href="/en/stocks/EQNR/">Equinor</a> pays every quarter, but the dividend for the fourth quarter has to go through the general meeting together with the annual accounts. That makes it a good example of the whole path:
+      </p>
+
+      <table>
+        <caption>Equinor, dividend for the fourth quarter of 2025. Source: the company's notices on NewsWeb</caption>
+        <thead>
+          <tr><th>Date</th><th>What happened</th><th>Notice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dato">4 Feb 2026</td><td>The board proposes 0.39 dollars per share. The notice says the dividend requires approval at the general meeting on 12 May.</td><td><a href="https://newsweb.oslobors.no/message/664786" target="_blank" rel="noopener noreferrer">664786</a></td></tr>
+          <tr><td class="dato">20 Apr 2026</td><td>Notice of the ordinary general meeting.</td><td><a href="https://newsweb.oslobors.no/message/670954" target="_blank" rel="noopener noreferrer">670954</a></td></tr>
+          <tr><td class="dato">12 May 2026</td><td>The general meeting approves the dividend. This is also the last day you can buy the share with the right to the dividend.</td><td><a href="https://newsweb.oslobors.no/message/673262" target="_blank" rel="noopener noreferrer">673262</a></td></tr>
+          <tr><td class="dato">13 May 2026</td><td>Ex-dividend date on Oslo Børs.</td><td><a href="https://newsweb.oslobors.no/message/664786" target="_blank" rel="noopener noreferrer">664786</a></td></tr>
+          <tr><td class="dato">15 May 2026</td><td>Record date.</td><td><a href="https://newsweb.oslobors.no/message/664786" target="_blank" rel="noopener noreferrer">664786</a></td></tr>
+          <tr><td class="dato">21 May 2026</td><td>The amount in kroner is set at NOK 3.6041 per share.</td><td><a href="https://newsweb.oslobors.no/message/674076" target="_blank" rel="noopener noreferrer">674076</a></td></tr>
+          <tr><td class="dato">27 May 2026</td><td>Payment.</td><td><a href="https://newsweb.oslobors.no/message/664786" target="_blank" rel="noopener noreferrer">664786</a></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        Notice that the last day with the right was the meeting day itself. Anyone who bought the share to get this dividend had to buy no later than the same day the shareholders voted. It went as the board proposed, but until the meeting it was a proposal. That difference is the whole point of the «proposed» status in the calendar.
+      </p>
+
+      <h3>Savings banks and equity certificates</h3>
+
+      <p>
+        Savings banks are not limited companies, and the rules for them are in chapter 10 of the Financial Institutions Act. There too it is the general meeting that approves the dividend, on a proposal from the board. What is particular is how the profit is shared. Under § 10-17 the year's profit is split between the holders of the equity certificates and the bank itself, in proportion to the ownership capital and the primary capital. The part that belongs to the primary capital is added to it, or, if the articles of association allow, can go to gifts for charitable purposes. How this affects the dividend is explained in the article on <a href="/artikler/sparebanker-oslo-bors/#egenkapitalbevis" hreflang="nb">savings banks on Oslo Børs</a> (in Norwegian).
+      </p>
+
+      <h2 id="fullmakt">Quarterly dividends and authorisation from the general meeting</h2>
+
+      <p>
+        If the general meeting had to approve every single dividend, a quarterly dividend would require four meetings a year. Instead, the general meeting can authorise the board to approve dividends on the basis of the latest approved annual accounts. The authorisation cannot last beyond the next ordinary general meeting, and it must be registered in the Register of Business Enterprises before the board can use it (§ 8-2, second paragraph).
+      </p>
+
+      <p>
+        Equinor's general meeting on 12 May 2026 gave the board such an authorisation, based on the annual accounts for 2025. According to the notice from the meeting, it applies until the next ordinary general meeting, but no later than 30 June 2027. When the company announced the dividend for the third quarter on 28 October, it said the board had decided the dividend, and the date of approval was 27 October. It is the authorisation that lets the board do this without gathering the shareholders.
+      </p>
+
+      <p>
+        For you as a shareholder, this means that a dividend approved under an authorisation is approved the moment it is announced. There is no general meeting left to vote on it. That is why such dividends stand as «approved» in the calendar from the first day.
+      </p>
+
+      <h3>When the dividend is announced two quarters ahead</h3>
+
+      <p>
+        At Equinor the ex-dividend date lies far ahead of the decision. The dividend for the second quarter of 2026 was announced on 22 July and went ex on 13 November. The dividend for the third quarter was announced on 28 October, the same day as the quarterly report, with the ex-dividend date on Oslo Børs on 15 February 2027 and payment on 26 February. From 28 October to 13 November there were thus two approved dividends that had not yet gone ex. That is why Equinor had the only 2027 date in our calendar in mid-November.
+      </p>
+
+      <p>
+        The notice also gives an ex-dividend date for the New York Stock Exchange, 16 February. It does not apply to shares bought on Oslo Børs. When the notice separates the exchanges, our calendar shows the date for Oslo Børs.
+      </p>
+
+      <h2 id="til-konto">From approval to ex-dividend date and account</h2>
+
+      <p>
+        Once a dividend has been proposed or approved, the company sends a notice with key information to Oslo Børs. It is usually called «Key information relating to the cash dividend» and has the same fields every time: amount per share, currency, last day including right, ex-dividend date, record date, payment date and date of approval («Date of approval»). The dates fit together like this:
+      </p>
+
+      <ul>
+        <li><strong>Last day including right</strong> is the last trading day on which you can buy the share and get the dividend.</li>
+        <li><strong>Ex-dividend date</strong> is the first trading day the share trades without the right to the dividend.</li>
+        <li><strong>Record date</strong> is the day the company checks the shareholder register to see who is entitled to the dividend. It is normally one trading day after the ex-dividend date, because a trade is settled two trading days after it is made.</li>
+        <li><strong>Payment date</strong> is the day the money is sent out.</li>
+      </ul>
+
+      <p>
+        In the Equinor example the record date was two days after the ex-dividend date, because 14 May 2026 was Ascension Day, a public holiday in Norway. Fourteen days passed from the ex-dividend date to payment. For most companies the money arrives one to two weeks after the ex-dividend date. Settlement, the price drop on the ex-dividend day and what happens if the ex-dividend date is a Monday are explained in the <a href="/en/articles/what-is-the-ex-dividend-date/#t-pluss-to">guide to the ex-dividend date</a>.
+      </p>
+
+      <h2 id="status">«Proposed», «approved» and «paid» in the calendar</h2>
+
+      <p>
+        The <a href="/en/dividend-calendar/">dividend calendar</a> on exday.no has a status column. It is based on the notice to Oslo Børs:
+      </p>
+
+      <ul>
+        <li><strong>Proposed</strong> means the notice says the dividend requires approval, and the date of approval has not passed.</li>
+        <li><strong>Approved</strong> means the date of approval has passed, or the board has approved the dividend under an authorisation.</li>
+        <li><strong>Paid</strong> means the payment date has passed. If the company has not given a payment date, we count the dividend as paid when the ex-dividend date is more than a month old.</li>
+      </ul>
+
+      <p>
+        The status changes from «proposed» to «approved» when the date of the general meeting has passed. We do not read the minutes of the meeting, so it is the date that drives the change. If the proposal is voted down or changed, the company's next notice corrects the calendar. A proposed amount is also not scaled up to an annual rate in the dividend yield on the company page.
+      </p>
+
+      <p>
+        When this article was written in November, <a href="/en/stocks/BEWI/">BEWI</a> stood in the calendar as proposed. On 4 November 2026 the board proposed an extraordinary dividend of NOK 1.15 per share, based on the approved annual accounts for 2025, and called an extraordinary general meeting on 1 December to vote on it. The last day with the right was also 1 December, the ex-dividend date 2 December and the record date 3 December. Payment was first given as around 7 December and was moved to 10 December in an updated notice on 16 November. The general meeting approved the dividend on 1 December, and from then on it stood as approved.
+      </p>
+
+      <p>
+        BEWI also shows that dividends can be approved outside the spring season. A company can call an extraordinary general meeting later in the year and approve a dividend on the basis of last year's approved accounts. BEWI's dividend entered the calendar four weeks before the ex-dividend date.
+      </p>
+
+      <h2 id="forslag-endres">When a proposal does not become a dividend</h2>
+
+      <p>
+        As a rule, the proposed amount is approved. But a proposal can change right up to the meeting, and <a href="/en/stocks/DNB/">DNB</a> in 2020 shows how far from the plan it can end up:
+      </p>
+
+      <table>
+        <caption>DNB, dividend for the 2019 financial year. Source: the company's notices on NewsWeb</caption>
+        <thead>
+          <tr><th>Date</th><th>What happened</th><th>Notice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dato">6 Feb 2020</td><td>DNB announces NOK 9.00 per share, with approval at the general meeting on 28 April and ex-dividend date on 29 April.</td><td><a href="https://newsweb.oslobors.no/message/494636" target="_blank" rel="noopener noreferrer">494636</a></td></tr>
+          <tr><td class="dato">2 Apr 2020</td><td>The general meeting is postponed. The dividend is not to be considered at the ordinary general meeting, but at an extraordinary one no later than December.</td><td><a href="https://newsweb.oslobors.no/message/500256" target="_blank" rel="noopener noreferrer">500256</a></td></tr>
+          <tr><td class="dato">22 Oct 2020</td><td>The board proposes that an extraordinary general meeting authorise it to distribute up to NOK 9 per share for 2019.</td><td><a href="https://newsweb.oslobors.no/message/516065" target="_blank" rel="noopener noreferrer">516065</a></td></tr>
+          <tr><td class="dato">30 Nov 2020</td><td>The extraordinary general meeting grants the authorisation.</td><td><a href="https://newsweb.oslobors.no/message/519354" target="_blank" rel="noopener noreferrer">519354</a></td></tr>
+          <tr><td class="dato">9 Feb 2021</td><td>The board approves NOK 8.40 per share. Last day with the right 23 February, ex-dividend date 24 February, payment from 4 March.</td><td><a href="https://newsweb.oslobors.no/message/524258" target="_blank" rel="noopener noreferrer">524258</a></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        In the April notice DNB wrote that the Norwegian authorities had stated an expectation that financial institutions wait to pay dividends until the great uncertainty had been reduced. The bank also referred to the European Central Bank having recommended that banks pay no dividends until 1 October 2020 at the earliest.
+      </p>
+
+      <p>
+        The result was that the dividend came 60 øre lower and ten months later than planned. The right to it went to those who owned the share on 23 February 2021, not to those who owned it in April 2020. Anyone who bought in March 2020 to get 9 kroner at the end of April and sold in the summer got nothing.
+      </p>
+
+      <p>
+        A proposed dividend is therefore a plan. The board can withdraw it, the general meeting can reduce it, and outside events can delay it. Only when the date of approval has passed do you know that whoever bought the share no later than the last day with the right will get the amount.
+      </p>
+
+      <h2 id="dollar">Dividends declared in dollars</h2>
+
+      <p>
+        Several companies on Oslo Børs approve their dividend in dollars, and some in other currencies. The calendar shows the amount in the currency the company has announced, for example 0.39 USD for Equinor's ex-dividend date on 15 February 2027, and does not convert it. The amount in kroner is not known until after the record date.
+      </p>
+
+      <p>
+        How the amount in kroner is set is stated in the company's notice. Equinor uses the average of Norges Bank's dollar rate over seven trading days, from three trading days before to three trading days after the record date. For the first quarter of 2026 the average was 9.4568, and 0.39 dollars became NOK 3.6882 per share (<a href="https://newsweb.oslobors.no/message/680267" target="_blank" rel="noopener noreferrer">notice 680267</a>). For the third quarter, the amount in kroner is to be announced on 22 February 2027. Other companies do it in other ways, so read the notice for the stock you own. How the currency affects the dividend yield is explained in the article on <a href="/en/articles/what-is-dividend-yield/">dividend yield</a>.
+      </p>
+
+      <h2 id="folg-sesongen">How to follow the 2027 season</h2>
+
+      <p>
+        Since the dates arrive in waves, it is easier to follow them where they are announced than to wait for the calendar to fill up:
+      </p>
+
+      <ul>
+        <li><strong>The <a href="/en/report-calendar/">report calendar</a></strong> shows when each company presents its next report. That is where most of the dividend proposals for 2026 will come, and in February 2027 they come close together.</li>
+        <li><strong>The <a href="/en/dividend-calendar/">dividend calendar</a></strong> lists every ex-dividend date with its status. The Norwegian version also lets you filter by upcoming ex-dividend dates, sector and status, and a filter shows only the stocks you have starred in the app.</li>
+        <li><strong>If you subscribe to the <a href="/en/dividend-calendar/exday.ics">calendar feed</a></strong> in your calendar program, new ex-dividend dates come in by themselves, with a reminder at nine o'clock the day before the last day to buy.</li>
+        <li><strong>In the <a href="/app/" hreflang="nb">app</a></strong> (in Norwegian), the card «Nytt siden sist» shows new ex-dividend dates for stocks you own, have starred or have in a list, and marks dividends that are only proposed.</li>
+        <li><strong>On <a href="https://newsweb.oslobors.no/" target="_blank" rel="noopener noreferrer">NewsWeb</a></strong> you will find the notices themselves. Search for the company and look for «Key information» in the title. The field «Date of approval» tells you whether the dividend has been approved or is still waiting for the general meeting.</li>
+      </ul>
+
+      <h2 id="kilder">Sources</h2>
+
+      <ul>
+        <li>Public Limited Liability Companies Act <a href="https://lovdata.no/dokument/NL/lov/1997-06-13-45/KAPITTEL_8" target="_blank" rel="noopener noreferrer">chapter 8</a> (§ 8-1 and § 8-2) and <a href="https://lovdata.no/dokument/NL/lov/1997-06-13-45/KAPITTEL_5" target="_blank" rel="noopener noreferrer">chapter 5</a> (§ 5-6 and § 5-11 b), Lovdata.</li>
+        <li>Financial Institutions Act <a href="https://lovdata.no/dokument/NL/lov/2015-04-10-17/KAPITTEL_10" target="_blank" rel="noopener noreferrer">chapter 10</a> (§ 10-17), Lovdata.</li>
+        <li>Equinor on NewsWeb: notices 664786, 670954, 673262, 674076, 678527, 680267, 684944, 684947 and 686467.</li>
+        <li>BEWI on NewsWeb: notices 685533, 685546, 686036 and 686605.</li>
+        <li>DNB on NewsWeb: notices 494636, 500256, 516065, 519354 and 524258.</li>
+        <li>Number of stocks, ex-dividend dates, report dates and ex-dividend months: the exday.no dataset, fetched 16 November 2026.</li>
+      </ul>
+
+    </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

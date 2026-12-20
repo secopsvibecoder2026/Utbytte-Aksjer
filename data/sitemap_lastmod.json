@@ -1,6 +1,6 @@
 {
  "https://exday.no/": {
-  "sha": "9fb0b60a78cf4771",
+  "sha": "38348b3c67552366",
   "dato": "2026-12-20"
  },
  "https://exday.no/aksjer/": {
@@ -1288,8 +1288,8 @@
   "dato": "2026-12-15"
  },
  "https://exday.no/artikler/hva-er-direkteavkastning/": {
-  "sha": "3c7177304b7c7002",
-  "dato": "2026-12-13"
+  "sha": "8113b00f144cf301",
+  "dato": "2026-12-20"
  },
  "https://exday.no/artikler/hva-er-ex-dato/": {
   "sha": "7c6f174ae6f21abe",
@@ -1316,8 +1316,8 @@
   "dato": "2026-12-20"
  },
  "https://exday.no/artikler/slik-vedtas-utbytte/": {
-  "sha": "3b1f2ef8736439ea",
-  "dato": "2026-12-13"
+  "sha": "b3de71fb2bd2fa8a",
+  "dato": "2026-12-20"
  },
  "https://exday.no/artikler/sparebanker-oslo-bors/": {
   "sha": "0d8356999cc4897e",
@@ -1347,12 +1347,20 @@
   "sha": "6c9a405b1a1d8cb0",
   "dato": "2026-12-19"
  },
+ "https://exday.no/en/articles/how-dividends-are-approved/": {
+  "sha": "d9d821e64a802cf0",
+  "dato": "2026-12-20"
+ },
+ "https://exday.no/en/articles/what-is-dividend-yield/": {
+  "sha": "e76a0d6383c98599",
+  "dato": "2026-12-20"
+ },
  "https://exday.no/en/articles/what-is-the-ex-dividend-date/": {
   "sha": "44bb81ad2fa032a0",
   "dato": "2026-12-20"
  },
  "https://exday.no/en/dividend-calendar/": {
-  "sha": "9a6b95df34c4ddfe",
+  "sha": "4138e119061f2925",
   "dato": "2026-12-20"
  },
  "https://exday.no/en/explore/": {
@@ -1812,7 +1820,7 @@
   "dato": "2026-12-20"
  },
  "https://exday.no/en/stocks/PUBLI/": {
-  "sha": "d06498bb7ad0073d",
+  "sha": "7a091fd84c578caf",
   "dato": "2026-12-20"
  },
  "https://exday.no/en/stocks/REACH/": {
@@ -1992,8 +2000,8 @@
   "dato": "2026-12-19"
  },
  "https://exday.no/en/stocks/highest-yield/": {
-  "sha": "e9cf89ce2a2ed24c",
-  "dato": "2026-12-19"
+  "sha": "4b2217ad5a0837cb",
+  "dato": "2026-12-20"
  },
  "https://exday.no/en/stocks/lowest-payout/": {
   "sha": "bc0919d947195df2",
@@ -2104,7 +2112,7 @@
   "dato": "2026-12-19"
  },
  "https://exday.no/utbyttekalender/": {
-  "sha": "4fead37ddca1dbe0",
+  "sha": "ef9e2cbfd5e8d13e",
   "dato": "2026-12-20"
  },
  "https://exday.no/utbyttekalkulator/": {
