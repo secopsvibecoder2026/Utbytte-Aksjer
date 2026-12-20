@@ -1016,5 +1016,24 @@ class TestArtikkelEnYield(unittest.TestCase):
                       en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
 
 
+class TestArtikkelEnVedtak(unittest.TestCase):
+    """Trinn 6: «Slik vedtas utbytte» på engelsk."""
+
+    SLUG = "articles/how-dividends-are-approved"
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler",
+                      "slik-vedtas-utbytte", "index.html")
+
+    def test_side_med_article_ld_og_hreflang(self):
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        self.assertIn("Dividends in 2027: when companies propose, approve and pay", side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertNotIn("Les også", side)
+        with open(self.NB, encoding="utf-8") as f:
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{self.SLUG}/"', f.read())
+
+    def test_kalenderen_lenker_til_artikkelen(self):
+        self.assertIn(f'href="/en/{self.SLUG}/"', en.kalender_side_en(_data(), DAG))
+
+
 if __name__ == "__main__":
     unittest.main()
