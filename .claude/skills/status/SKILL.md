@@ -30,6 +30,7 @@ python scripts/vedlikehold.py --dager 8        # Actions, live mot repo, NewsWeb
 python scripts/kvartalsrapport.py --ko         # rapporter uten oppsummering
 python scripts/valider_data.py                 # datavarsler (Sjekk 1–10)
 python scripts/sjekk_utdaterte.py --tort       # tickervarsler, skriver ingenting
+python scripts/oversett.py --dekning           # hva som mangler eller er utdatert på engelsk
 gh api "repos/secopsvibecoder2026/Utbytte-Aksjer/pulls?state=open" --jq '.[]|"#\(.number) \(.title)"'
 gh api "repos/secopsvibecoder2026/Utbytte-Aksjer/issues?state=open" --jq '.[]|select(.pull_request|not)|"#\(.number) \(.title)"'
 # Rapportrundenes funn i selskapstekstene (avsnittet «Selskapsteksten mot rapporten»)
@@ -46,6 +47,15 @@ er åpent så lenge setningen det siterer, fortsatt står i `data/tickers.json`
 (`data/tekster_en.json`). Det er den eneste sjekken som merker at en
 selskapstekst har gått ut på dato: Medistim sto med «årlig utbytte» i tre uker
 etter at rapportrunden hadde funnet kvartalsutbyttet.
+
+**Engelsk.** `oversett.py --dekning` teller det som mangler eller er utdatert
+på engelsk: aksjesider uten selskapstekst, utdaterte selskaps- og
+sektortekster og faste sider, og rapporter uten oversettelse. Ingen test feiler
+på dette: en ny aksje får bare norsk side til teksten er oversatt, og en rettet
+norsk tekst skjuler den engelske til den er oversatt på nytt. Linjene skal
+alltid stå på statussiden (se 3). En aksje uten engelsk side eller en utdatert
+tekst er et punkt under «Klar for agent» for `oversetter`; rapporter uten
+oversettelse er ett samlet punkt med de største først.
 
 Les også, med Artifact `action: "read"`:
 
@@ -75,7 +85,7 @@ Agent per type funn:
 | Kvartalsrapport uten oppsummering | `rapport` |
 | Feil tall, regel eller tekst på aksjesider, funn fra vedlikehold/tallkontroll | `fikser` |
 | Utdatert eller feil selskapstekst | `selskapstekst` |
-| Engelsk tekst merket utdatert (`oversett.py --ko`) | `oversetter` |
+| Engelsk tekst merket utdatert, aksje uten engelsk side, rapport uten oversettelse (`oversett.py --dekning`) | `oversetter` |
 | Søkesynlighet, ny Search Console-eksport | `seo` |
 | Mobilfeil, utseende | `design` |
 | Artikkel som er utdatert | `artikkel` |
@@ -104,7 +114,14 @@ Skriv markdown, høyst om lag 40 linjer, i denne rekkefølgen:
 
 ## Rolig
 Actions grønne, live = repo, ingen kritiske varsler, ingen åpne issues.
+
+## Engelsk
+Engelske aksjesider: 139 av 139 mulige. Rapporter på engelsk: 10 av 142.
+Største uten: YAR, STB, SB1NO …
 ```
+
+Avsnittet «Engelsk» står alltid sist, med linjene fra `oversett.py --dekning`
+som de er. Det som krever arbeid, er i tillegg et nummerert punkt over.
 
 Nummerer bare punkter eieren kan si go til. Gi en anbefaling per valg.
 

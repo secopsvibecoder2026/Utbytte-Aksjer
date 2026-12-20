@@ -931,5 +931,41 @@ class TestRapporterEn(unittest.TestCase):
         self.assertEqual(en.periode_en("2026-H1"), "First half 2026")
         self.assertEqual(en.periode_en("2026-AR"), "Full year 2026")
 
+
+class TestDekning(unittest.TestCase):
+    """oversett.py --dekning til statussiden (2026-12-20): teller det som
+    mangler eller er utdatert på engelsk, og bare det som kan få en side."""
+
+    def test_dekning_paa_dataene(self):
+        import oversett
+        d = oversett.dekning()
+        self.assertGreater(d["aksjer_mulige"], 100)
+        self.assertLessEqual(d["rapporter_oversatt"], d["rapporter"])
+        self.assertNotIn("EQNR", d["rapporter_uten"])  # oversatt 20.12.2026
+        tekst = oversett.dekning_tekst(d)
+        self.assertIn("Engelske aksjesider:", tekst)
+        self.assertIn("Rapporter på engelsk:", tekst)
+
+    def test_mangler_og_utdatert_skilles(self):
+        import oversett
+        aksjer = {a["ticker"]: a for a in _data()}
+        a = next(x for x in aksjer.values() if fs.har_engelsk_side(x))
+        ekte = oversett.tekster
+        data = json.loads(json.dumps(ekte()))
+        data["selskap"][a["ticker"]]["kilde"] = "0" * 16
+        try:
+            oversett.tekster = lambda: data
+            d = oversett.dekning(aksjer)
+            self.assertIn(a["ticker"], d["utdatert"].get("selskap", []))
+            self.assertNotIn(a["ticker"], d["aksjer_uten_side"])
+            del data["selskap"][a["ticker"]]
+            d = oversett.dekning(aksjer)
+            self.assertIn(a["ticker"], d["aksjer_uten_side"])
+        finally:
+            oversett.tekster = ekte
+        self.assertIn("og 2 til", oversett.dekning_tekst(
+            {"aksjer_mulige": 3, "aksjer_uten_side": ["A", "B", "C"], "utdatert": {}, "mangler": {},
+             "rapporter": 0, "rapporter_oversatt": 0, "rapporter_uten": []}, vis=1))
+
 if __name__ == "__main__":
     unittest.main()
