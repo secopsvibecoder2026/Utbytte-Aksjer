@@ -12292,6 +12292,10 @@ def _rapportside_html(a, rapporter, today):
     hopp = "".join(pils) if len(rapporter) > 1 else ""
     sist_skrevet = max((r.get("skrevet") or r.get("dato") or "") for r in rapporter)
     brod_html, brod_ld = brodsmule(sti_aksje(sektor, ticker) + [("Rapporter", f"/aksjer/{ticker}/rapporter/")])
+    # hreflang til /en/stocks/{TICKER}/reports/ når den finnes (engelsk.rapporter_en()).
+    import engelsk
+    hreflang = (engelsk_hreflang(f"/aksjer/{ticker}/rapporter/", engelsk.url_rapporter_en(ticker))
+                if har_engelsk_side(a) and engelsk.rapporter_en(ticker, {ticker: rapporter}) else "")
 
     json_ld = json.dumps({
         "@context": "https://schema.org",
@@ -12375,7 +12379,7 @@ def _rapportside_html(a, rapporter, today):
   <script src="/assets/consent.js" defer></script>
   <title>{html.escape(tittel)}</title>
   <meta name="description" content="{html.escape(desc, quote=True)}"/>
-  <link rel="canonical" href="{url}"/>
+  <link rel="canonical" href="{url}"/>{hreflang}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>

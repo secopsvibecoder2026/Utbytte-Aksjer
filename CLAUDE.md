@@ -7871,3 +7871,38 @@ Tests: `TestForklaringEn` (3) in `test_engelsk.py`.
 - Measured at 320, 390 and 1280 px in both themes: no overflow, no script errors.
 
 Tests: `TestVerktoyEn` (3) in `test_engelsk.py`.
+
+### Step 5: report summaries under `/en/stocks/{TICKER}/reports/` (2026-12-20)
+
+The owner chose to build the English report pages and start with the ten
+largest companies (EQNR, DNB, KOG, AKRBP, TEL, GJF, VAR, MOWI, ORK, FRO,
+third quarter 2026).
+
+- **A fourth kind in the gate, `rapport`.** The key is `TICKER/PERIODE`
+  (`EQNR/2026-Q3`). `oversett.py --kilde rapport EQNR/2026-Q3` prints the
+  fields the reader sees (`rapport_felt()`: resultat, nokkeltall, utbytte,
+  plan, ellers) as JSON, and the translation is JSON of the same shape.
+  `valider_rapport()` requires, cell by cell in the table, the same numbers,
+  the same sign and the same unit (`RAPPORT_ENHET`: mill. → million, mrd. →
+  billion, tusen → thousand, kr → NOK, tonn → tonnes, foe → boe; currency
+  codes kept). Every prose field must keep its numbers; «3. kvartal» may be
+  written «third quarter». The prose then goes through the usual checks
+  (length, glossary, no Norwegian words, no dashes). The checksum is taken of
+  the Norwegian fields, so a corrected summary hides the English one until it
+  is translated again.
+- **The page** (`rapport_side_en()`, `rapporter_en()` in `engelsk.py`) shows
+  only the ticker's own reports with a current translation, newest first:
+  period in English («Third quarter 2026»), «Presented», the NewsWeb link,
+  Results, the table (Key figure, this period, the same period last year),
+  Dividend, Dividend plan, Also in the report. No «Forrige rapport» column or
+  «Utvikling over tid» yet: no translated company has two reports. The page
+  is removed when no translation is current.
+- **Links.** The stock page's report box shows the English result and links
+  to the English page; the «Reports» tab follows. Without a translation both
+  still link to the Norwegian page with `hreflang="nb"`. The Norwegian report
+  page carries hreflang to the English one when it exists, so the language
+  button finds it.
+- **More companies:** translate with `--kilde` / `--skriv`, one batch per PR;
+  `kodeendring.yml` starts the data job on `data/tekster_en.json`.
+
+Tests: `TestRapporterEn` (5) in `test_engelsk.py`.

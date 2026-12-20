@@ -11,7 +11,13 @@ engelsk.py viser den ikke før den er oversatt på nytt.
     python scripts/oversett.py --ko 10                 # neste i køen
     python scripts/oversett.py --kilde selskap EQNR    # kilde og ordlistetreff
     python scripts/oversett.py --skriv selskap EQNR fil.txt
+    python scripts/oversett.py --kilde rapport EQNR/2026-Q3
     python scripts/oversett.py --sjekk [--streng]
+
+Rapportoppsummeringene (data/rapporter/) oversettes som JSON med samme form
+som kilden. Porten krever at hver tabellcelle har de samme tallene, samme
+fortegn og samme enhet (mill. → million, kr → NOK), og at hvert prosafelt har
+de samme tallene som det norske.
 """
 
 import argparse
@@ -26,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEKSTER = os.path.join(ROT, "data", "tekster_en.json")
 ORDLISTE = os.path.join(ROT, "data", "ordliste_en.json")
-ARTER = ("sektor", "selskap", "side")
+ARTER = ("sektor", "selskap", "side", "rapport")
 
 # Engelsk er lengre enn norsk i ord (sammensatte ord deles), men ikke mye.
 ORD_FORHOLD = (0.85, 1.6)
@@ -52,7 +58,7 @@ def ordliste():
 
 
 def tekster():
-    return _les(TEKSTER, {"sektor": {}, "selskap": {}, "side": {}})
+    return _les(TEKSTER, {"sektor": {}, "selskap": {}, "side": {}, "rapport": {}})
 
 
 def kontrollsum(tekst):
@@ -64,8 +70,132 @@ def _aksjer():
         return {a["ticker"]: a for a in json.load(f)["aksjer"]}
 
 
+# ── Rapportoppsummeringer ───────────────────────────────────────────────────
+# Nøkkelen er «TICKER/PERIODE» (EQNR/2026-Q3). Bare feltene leseren ser,
+# oversettes; tittelen på børsmeldingen og delingsteksten står ikke på siden.
+
+RAPPORT_PROSA = ("resultat", "utbytte", "plan")
+
+# Enheter i tabellcellene: norsk mønster → engelske former, minst én må stå.
+RAPPORT_ENHET = (
+    (r"\bmill\b", ("million",)), (r"\bmrd\b", ("billion",)), (r"\btusen\b", ("thousand",)),
+    (r"\bkr\b|\bkroner\b", ("NOK",)), (r"\btonn\b", ("tonnes", "tons")),
+    (r"\bfoe\b|\bo\.\s*e\.", ("boe", "oil equivalent")), (r"\bfat\b", ("barrel",)),
+    (r"\bper dag\b", ("per day", "/day")), (r"\bunderskudd\b", ("loss", "deficit")),
+    (r"%", ("%",)),
+)
+RAPPORT_KODER = ("USD", "EUR", "DKK", "SEK", "CHF", "GBP", "GWh", "boepd", "mboepd", "pp")
+
+
+def rapport_felt(r):
+    """Feltene i en oppsummering som oversettes, i en fast form."""
+    return {
+        "resultat": r.get("resultat") or "",
+        "nokkeltall": [{"navn": t.get("navn") or "", "naa": t.get("naa") or "",
+                        "forrige": t.get("forrige") or ""} for t in (r.get("nokkeltall") or [])],
+        "utbytte": r.get("utbytte") or "",
+        "plan": r.get("plan") or "",
+        "ellers": [x for x in (r.get("ellers") or []) if x],
+    }
+
+
+def rapport_kilde(r):
+    """Den norske kilden til en oppsummering som tekst; kontrollsummen tas av den."""
+    return json.dumps(rapport_felt(r), ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def rapport_nokkel(ticker, r):
+    return f"{ticker}/{r.get('periode') or ''}"
+
+
+def _finn_rapport(nokkel):
+    ticker, _, periode = nokkel.partition("/")
+    import kvartalsrapport as kr
+    for r in kr.les_rapporter(ROT).get(ticker) or []:
+        if r.get("periode") == periode:
+            return r
+    return None
+
+
+def _negativ(celle):
+    return bool(re.search(r"[−-]\s*\d|underskudd|\bloss\b|\bdeficit\b", celle, re.I))
+
+
+def _celle_feil(sted, no, en):
+    feil = []
+    if bool(no.strip()) != bool(en.strip()):
+        return [f"{sted}: tom på det ene språket"]
+    if _tall(no) != _tall(en):
+        feil.append(f"{sted}: tallene «{no}» og «{en}» er ikke de samme")
+    if _negativ(no) != _negativ(en):
+        feil.append(f"{sted}: fortegnet i «{no}» og «{en}» er ikke det samme")
+    for monster, former in RAPPORT_ENHET:
+        if re.search(monster, no, re.I) and not any(f.lower() in en.lower() for f in former):
+            feil.append(f"{sted}: «{no}» skal ha {' / '.join(former)} på engelsk")
+    for kode in RAPPORT_KODER:
+        if re.search(r"\b" + re.escape(kode) + r"\b", no) and kode not in en:
+            feil.append(f"{sted}: «{kode}» mangler i «{en}»")
+    return feil
+
+
+def _prosa_tall(no):
+    """Tallene et prosafelt må ha på engelsk. «3. kvartal» og «1. halvår» kan
+    skrives med ord («third quarter»), så de sifrene kreves ikke."""
+    ord_ = {m.group(1) for m in re.finditer(r"\b(\d)\.\s*(kvartal|halvår)", no)}
+    return _tall(no) - ord_
+
+
+def valider_rapport(engelsk, norsk, navn=""):
+    """Feil i en oversatt oppsummering. Formen, tallene og enhetene først,
+    så de vanlige språkkravene på all prosa samlet."""
+    try:
+        en = json.loads(engelsk)
+        no = json.loads(norsk)
+    except ValueError as e:
+        return [f"ikke gyldig JSON: {e}"]
+    if not isinstance(en, dict) or set(en) != set(no):
+        return [f"feltene skal være {sorted(no)}"]
+    feil = []
+    for felt in RAPPORT_PROSA:
+        n, e = no[felt], en[felt]
+        if not isinstance(e, str) or bool(n.strip()) != bool(e.strip()):
+            feil.append(f"{felt}: tom på det ene språket")
+            continue
+        mangler = _prosa_tall(n) - _tall(e)
+        if mangler:
+            feil.append(f"{felt}: tall som mangler: {sorted(mangler)}")
+    if not isinstance(en["ellers"], list) or len(en["ellers"]) != len(no["ellers"]):
+        feil.append(f"ellers: skal ha {len(no['ellers'])} punkter")
+    else:
+        for i, (n, e) in enumerate(zip(no["ellers"], en["ellers"])):
+            mangler = _prosa_tall(n) - _tall(e)
+            if mangler:
+                feil.append(f"ellers {i + 1}: tall som mangler: {sorted(mangler)}")
+    if not isinstance(en["nokkeltall"], list) or len(en["nokkeltall"]) != len(no["nokkeltall"]):
+        feil.append(f"nokkeltall: skal ha {len(no['nokkeltall'])} rader")
+    else:
+        for i, (n, e) in enumerate(zip(no["nokkeltall"], en["nokkeltall"])):
+            if not isinstance(e, dict) or set(e) != {"navn", "naa", "forrige"}:
+                feil.append(f"nokkeltall {i + 1}: skal ha navn, naa og forrige")
+                continue
+            if not e["navn"].strip():
+                feil.append(f"nokkeltall {i + 1}: navnet er tomt")
+            for k in ("naa", "forrige"):
+                feil += _celle_feil(f"nokkeltall {i + 1} {k}", n[k], e[k])
+    if feil:
+        return feil
+    # Prosa og radnavn samlet, mot de vanlige kravene (lengde, ordliste, norske ord, streker).
+    def prosa(d):
+        return "\n\n".join([d["resultat"], d["utbytte"], d["plan"]] + list(d["ellers"])
+                            + [t["navn"] for t in d["nokkeltall"]])
+    return valider("rapport", "", prosa(en), prosa(no), navn)
+
+
 def kilde(art, nokkel, aksjer=None):
     """Den norske kildeteksten, eller "" når den ikke finnes."""
+    if art == "rapport":
+        r = _finn_rapport(nokkel)
+        return rapport_kilde(r) if r else ""
     if art == "side":
         import engelsk
         return engelsk.norsk_side_kilde(nokkel) if nokkel in engelsk.FASTE_SIDER else ""
@@ -227,13 +357,20 @@ def main():
         with open(fil, encoding="utf-8") as f:
             engelsk = f.read()
         norsk = kilde(art, n)
-        navn = _aksjer().get(n, {}).get("navn", "") if art == "selskap" else ""
-        feil = valider(art, n, engelsk, norsk, navn) if norsk else [f"ingen kilde for {art} {n}"]
+        navn = _aksjer().get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport") else ""
+        if not norsk:
+            feil = [f"ingen kilde for {art} {n}"]
+        elif art == "rapport":
+            feil = valider_rapport(engelsk, norsk, navn)
+        else:
+            feil = valider(art, n, engelsk, norsk, navn)
         if feil:
             print(f"IKKE LAGRET {art} {n}:")
             for f_ in feil:
                 print(f"  - {f_}")
             return 1
+        if art == "rapport":
+            engelsk = json.dumps(json.loads(engelsk), ensure_ascii=False, indent=1)
         lagre(art, n, engelsk, norsk)
         print(f"Lagret {art} {n} ({len(_ord(engelsk))} ord)")
         return 0
@@ -245,8 +382,10 @@ def main():
                 if rad.get("kilde") != kontrollsum(norsk):
                     utdatert.append(f"{art} {n}")
                     continue
-                navn = aksjer.get(n, {}).get("navn", "") if art == "selskap" else ""
-                for f_ in valider(art, n, rad["tekst"], norsk, navn):
+                navn = aksjer.get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport") else ""
+                sjekk = (valider_rapport(rad["tekst"], norsk, navn) if art == "rapport"
+                         else valider(art, n, rad["tekst"], norsk, navn))
+                for f_ in sjekk:
                     print(f"{art} {n}: {f_}")
                     antall_feil += 1
         for u in utdatert:
