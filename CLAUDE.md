@@ -7917,3 +7917,31 @@ internal status page with an «Engelsk» section; work goes to `oversetter` as a
 numbered point. The owner chose the internal page over a public one. On
 20 December: 139 of 139 stock pages, 10 of 142 reports, nothing stale.
 Tests: `TestDekning` (2) in `test_engelsk.py`.
+
+### Step 6, first article: «Hva er ex-dato?» (2026-12-20)
+
+`/en/articles/what-is-the-ex-dividend-date/` is the first translated article.
+It is a `FASTE_SIDER` entry with `artikkel` (the headline): `fast_side_en()`
+then takes the Norwegian article's own `<style>` and builds an Article JSON-LD
+whose `datePublished`/`dateModified` are read from the Norwegian page
+(`_artikkel_deler()`), so the dates follow when the Norwegian one is updated.
+
+- **What is translated** stands between `EN-KILDE` markers in the Norwegian
+  article: header, contents, the eight sections and the FAQ. «Les også» and the
+  related pages are not on the English page. The FAQ link points at
+  `/en/dividend-calendar/`, and the calendar links back (`EX_ARTIKKEL`).
+- **Facts fixed in the Norwegian article first:** ASK has a shielding deduction
+  (on the lowest deposit balance in the year), the non-existent row «Aksjesparekonto
+  via fond» is gone, a Friday purchase for a Monday ex-date settles on Tuesday
+  (the record date), and a paragraph says Norwegian companies deduct 25 %
+  withholding tax for shareholders abroad. Both pages carry hreflang.
+- **Not checked against a source, kept as faithful translation:** that Euronext
+  plans a gradual move to T+1, the «85–95 %» price drop, and the DNB example,
+  which is hypothetical («Anta …»). The article agent should source or remove
+  them in its rewrite.
+- **Next articles:** one per PR, the same way: markers in the Norwegian article,
+  an entry with `artikkel`, and `oversett.py --kilde/--skriv side articles/…`.
+  There is no English article index yet, and «Articles» in `MENY` points at the
+  Norwegian `/artikler/`.
+
+Tests: `TestArtikkelEn` (3) in `test_engelsk.py`.

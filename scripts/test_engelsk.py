@@ -393,8 +393,8 @@ class TestFasteSiderEn(unittest.TestCase):
     def test_bunnteksten_lenker_til_de_engelske_sidene(self):
         side = en.aksje_side_en(next(x for x in _data() if x["ticker"] == "EQNR"), DAG)
         for slug, cfg in en.FASTE_SIDER.items():
-            if cfg.get("data") or slug == "how-to-calculate-dividends":
-                continue  # verktøy, utforsk, uke og bevegelser står ikke i bunnteksten
+            if cfg.get("data") or cfg.get("artikkel") or slug == "how-to-calculate-dividends":
+                continue  # verktøy, artikler, utforsk, uke og bevegelser står ikke i bunnteksten
             self.assertIn(f'href="/en/{slug}/"', side)
         self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
 
@@ -966,6 +966,34 @@ class TestDekning(unittest.TestCase):
         self.assertIn("og 2 til", oversett.dekning_tekst(
             {"aksjer_mulige": 3, "aksjer_uten_side": ["A", "B", "C"], "utdatert": {}, "mangler": {},
              "rapporter": 0, "rapporter_oversatt": 0, "rapporter_uten": []}, vis=1))
+
+class TestArtikkelEn(unittest.TestCase):
+    """Trinn 6: den første artikkelen på engelsk, «Hva er ex-dato?»."""
+
+    SLUG = "articles/what-is-the-ex-dividend-date"
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler", "hva-er-ex-dato",
+                      "index.html")
+
+    def test_siden_finnes_med_article_ld(self):
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        self.assertIn('<h1 class="side-h1 mb-4">What is the ex-dividend date?', side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/artikler/hva-er-ex-dato/"', side)
+
+    def test_datoene_folger_den_norske(self):
+        with open(self.NB, encoding="utf-8") as f:
+            nb = f.read()
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        for k in ("datePublished", "dateModified"):
+            verdi = re.search(rf'"{k}":\s*"([\d-]+)"', nb).group(1)
+            self.assertIn(f'"{k}": "{verdi}"', side)
+
+    def test_norsk_peker_til_engelsk_og_kalenderen_lenker(self):
+        with open(self.NB, encoding="utf-8") as f:
+            nb = f.read()
+        self.assertIn(f'hreflang="en" href="https://exday.no/en/{self.SLUG}/"', nb)
+        self.assertIn(f'href="/en/{self.SLUG}/"', en.kalender_side_en(_data(), DAG))
+
 
 if __name__ == "__main__":
     unittest.main()

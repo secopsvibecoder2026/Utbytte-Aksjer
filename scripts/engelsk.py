@@ -2212,6 +2212,14 @@ FASTE_SIDER = {
         "beskr": "The formulas behind dividend income, with worked examples: annual dividend, "
                  "tax in Norway and abroad, and what reinvesting does over 20 years.",
         "head": _REGNE_STIL},
+    # Artikler (trinn 6, 2026-12-20): én per PR. Den norske artikkelen markerer
+    # teksten som oversettes med EN-KILDE; stilen leses fra den norske siden.
+    "articles/what-is-the-ex-dividend-date": {
+        "nb": "/artikler/hva-er-ex-dato/", "smule": "What is the ex-dividend date?",
+        "tittel": "Ex-dividend date: last day to buy and T+2 | exday.no",
+        "beskr": "The ex-dividend date is the first trading day a share trades without the right to "
+                 "the dividend, so buy no later than the trading day before. How T+2 works.",
+        "artikkel": "What is the ex-dividend date? Last day to buy, price drop and T+2"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2251,6 +2259,9 @@ def norsk_side_kilde(slug):
     return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
 
 
+EX_ARTIKKEL = "articles/what-is-the-ex-dividend-date"
+
+
 def har_fast_side_en(slug):
     import oversett
     return bool((oversett.tekster().get("side") or {}).get(slug, {}).get("tekst"))
@@ -2287,11 +2298,38 @@ def fast_side_en(slug, aksjer, today=None):
         innhold = f"{topp}\n{innhold}\n{bunn}"
     smule, ld = _smule(([cfg["forelder"]] if cfg.get("forelder") else [])
                        + [(cfg["smule"], f"/en/{slug}/")])
+    head, ekstra_ld = cfg.get("head", ""), (_faq_ld(innhold) if slug == "faq" else [])
+    if cfg.get("artikkel"):
+        stil, artikkel_ld = _artikkel_deler(slug, cfg)
+        head += stil
+        ekstra_ld = ekstra_ld + [artikkel_ld]
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
                      f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
-                     ekstra_head=cfg.get("head", ""),
-                     ekstra_ld=_faq_ld(innhold) if slug == "faq" else None,
+                     ekstra_head=head, ekstra_ld=ekstra_ld or None,
                      ekstra_skript=cfg.get("skript", ""))
+
+
+def _artikkel_deler(slug, cfg):
+    """Stilen og Article-JSON-LD for en oversatt artikkel. Stilen er den norske
+    artikkelens egen <style>, så de to ser like ut; datoene leses fra den norske
+    artikkelens JSON-LD, så de følger når den norske oppdateres."""
+    sti = os.path.join(ROT, cfg["nb"].strip("/"), "index.html")
+    try:
+        with open(sti, encoding="utf-8") as f:
+            t = f.read()
+    except OSError:
+        t = ""
+    m = re.search(r"<style>.*?</style>", t, flags=re.S)
+    stil = "\n  " + m.group(0) if m else ""
+    datoer = {k: (re.search(rf'"{k}":\s*"([\d-]+)"', t) or [None, None])[1]
+              for k in ("datePublished", "dateModified")}
+    url = f"https://exday.no/en/{slug}/"
+    ld = {"@type": "Article", "headline": cfg["artikkel"], "description": cfg["beskr"][:155],
+          "url": url, "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+          "author": {"@type": "Organization", "name": "exday.no"},
+          "publisher": {"@id": "https://exday.no/#organisasjon"}}
+    ld.update({k: v for k, v in datoer.items() if v})
+    return stil, ld
 
 
 _H1 = '  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">{}</h1>'
@@ -2808,12 +2846,16 @@ def kalender_side_en(aksjer, today, hentet=None):
                      ("status", "Status"), ("frekvens", "Frequency"), ("sektor", "Sector")))
     tabell = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in rader)
     smule, ld = _smule([("Dividend calendar", KALENDER_URL)])
+    artikkel_lenke = ""
+    if har_fast_side_en(EX_ARTIKKEL):
+        artikkel_lenke = (f'\n  <p class="les">New to this? Read <a href="/en/{EX_ARTIKKEL}/">what the '
+                          'ex-dividend date is and how T+2 settlement works</a>.</p>')
     innhold = f"""  {smule}
   <h1 class="side-h1">Dividend calendar {aar}</h1>
   <p class="ingress les">You must own the shares before the ex-dividend date to receive the dividend,
   so the last day to buy is the trading day before. This is every ex-dividend date on Oslo Børs and
   Euronext Growth this year, with the amount per share, the last day to buy and the payment date.
-  The money usually reaches the account one to two weeks after the ex-dividend date.</p>
+  The money usually reaches the account one to two weeks after the ex-dividend date.</p>{artikkel_lenke}
   <h2>Ex-dividend dates in the next seven days</h2>
   {uke}
   <h2>All ex-dividend dates {aar}</h2>
