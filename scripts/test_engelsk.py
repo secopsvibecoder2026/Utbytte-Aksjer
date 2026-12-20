@@ -1035,5 +1035,26 @@ class TestArtikkelEnVedtak(unittest.TestCase):
         self.assertIn(f'href="/en/{self.SLUG}/"', en.kalender_side_en(_data(), DAG))
 
 
+
+class TestArtikkelEnSparebank(unittest.TestCase):
+    """Trinn 6: «Sparebanker på Oslo Børs» på engelsk."""
+
+    SLUG = "articles/savings-banks-oslo-bors"
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler",
+                      "sparebanker-oslo-bors", "index.html")
+
+    def test_side_med_article_ld_og_hreflang(self):
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        self.assertIn("Savings banks on Oslo Børs: why their dividends are steady", side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertNotIn("Les også", side)
+        with open(self.NB, encoding="utf-8") as f:
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{self.SLUG}/"', f.read())
+
+    def test_finanssiden_lenker_til_artikkelen(self):
+        aksjer = [a for a in _data() if a.get("sektor") == "Finans"]
+        self.assertIn(f'href="/en/{self.SLUG}/"', en.sektor_side_en("Finans", aksjer, DAG))
+
+
 if __name__ == "__main__":
     unittest.main()

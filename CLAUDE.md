@@ -7980,3 +7980,17 @@ Day is a Norwegian public holiday, and tells the reader that the filters and
 dividend calendar links to it (`VEDTAK_ARTIKKEL`).
 
 Tests: `TestArtikkelEnVedtak` (2) in `test_engelsk.py`.
+
+### Step 6, fourth article: «Sparebanker på Oslo Børs» (2026-12-20)
+
+`/en/articles/savings-banks-oslo-bors/`, the same way as the first three. The
+merger box in the Norwegian article said the Skue/Romerike and
+Nidaros/Stadsbygd plans «skal behandles» on 8 and 15 December; both were
+approved (688423, 689070), and the text now says so. «Fakta sist kontrollert»
+stays 4 December. The English text links banks with an English page to it
+(ROMER to the Norwegian page, since it has none), says ASK is only for
+taxpayers resident in Norway, and gives «grunnfondsbevis» as the old
+Norwegian name. «Høland og Setskog Sparebank» is in `egennavn`. The English
+Financials sector page links to it (`SPAREBANK_ARTIKKEL`).
+
+Tests: `TestArtikkelEnSparebank` (2) in `test_engelsk.py`.
