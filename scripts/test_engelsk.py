@@ -866,5 +866,70 @@ class TestVerktoyEn(unittest.TestCase):
             self.assertIn('hreflang="en" href="https://exday.no/en/tools/"', f.read())
 
 
+
+class TestRapporterEn(unittest.TestCase):
+    """Rapportoppsummeringer på engelsk (2026-12-20): porten krever samme tall,
+    fortegn og enhet i hver celle, og siden finnes bare med en gyldig oversettelse."""
+
+    NO = {"resultat": "Resultatet ble 9,8 milliarder kroner i 3. kvartal.",
+          "nokkeltall": [{"navn": "Resultat etter skatt", "naa": "9,8 mrd. kr", "forrige": "−204 mill. USD"}],
+          "utbytte": "Utbyttet er 2,30 kroner per aksje.", "plan": "", "ellers": ["Gjelden falt 5 %."]}
+    EN = {"resultat": "Net profit was 9.8 billion kroner in the third quarter.",
+          "nokkeltall": [{"navn": "Net profit", "naa": "NOK 9.8 billion", "forrige": "−204 million USD"}],
+          "utbytte": "The dividend is 2.30 kroner per share.", "plan": "", "ellers": ["Debt fell 5%."]}
+
+    def _feil(self, en):
+        import oversett
+        return oversett.valider_rapport(json.dumps(en), json.dumps(self.NO, ensure_ascii=False, sort_keys=True))
+
+    def test_gyldig_oversettelse_godtas(self):
+        self.assertEqual(self._feil(self.EN), [])
+
+    def test_feil_tall_enhet_og_fortegn_avvises(self):
+        import copy
+        for felt, verdi in (("naa", "NOK 9.9 billion"), ("naa", "NOK 9.8 million"),
+                            ("forrige", "204 million USD"), ("forrige", "−204 million NOK")):
+            en = copy.deepcopy(self.EN)
+            en["nokkeltall"][0][felt] = verdi
+            self.assertTrue(self._feil(en), verdi)
+        en = copy.deepcopy(self.EN)
+        en["utbytte"] = "The dividend is 2.40 kroner per share."
+        self.assertTrue(self._feil(en))
+        en = copy.deepcopy(self.EN)
+        en["ellers"] = []
+        self.assertTrue(self._feil(en))
+
+    def test_lagrede_oversettelser_bestaar(self):
+        import oversett, kvartalsrapport as kr
+        alle = kr.les_rapporter(ROT)
+        for nokkel, rad in oversett.tekster().get("rapport", {}).items():
+            t, _, p = nokkel.partition("/")
+            r = next((x for x in alle.get(t, []) if x.get("periode") == p), None)
+            if r is None or rad["kilde"] != oversett.kontrollsum(oversett.rapport_kilde(r)):
+                continue  # utdatert: siden viser den ikke
+            self.assertEqual(oversett.valider_rapport(rad["tekst"], oversett.rapport_kilde(r)), [], nokkel)
+
+    def test_side_og_lenker(self):
+        import kvartalsrapport as kr
+        alle = kr.les_rapporter(ROT)
+        a = next(x for x in _data() if x["ticker"] == "EQNR")
+        rapporter = en.rapporter_en("EQNR", alle)
+        self.assertTrue(rapporter)
+        side = en.rapport_side_en(a, rapporter)
+        self.assertIn('href="https://exday.no/en/stocks/EQNR/reports/"', side)
+        self.assertIn("Third quarter 2026", side)
+        self.assertIn("11.95 billion USD", side)
+        self.assertNotIn("milliarder", side)
+        boks, url = en.rapport_boks_en(a, alle)
+        self.assertEqual(url, "/en/stocks/EQNR/reports/")
+        self.assertNotIn('hreflang="nb"', en.faner_en(True, url))
+        # Uten oversettelse: ingen engelsk side, boksen lenker til den norske.
+        self.assertEqual(en.rapporter_en("EQNR", {"EQNR": [dict(alle["EQNR"][0], resultat="Endret.")]}), [])
+
+    def test_periode_en(self):
+        self.assertEqual(en.periode_en("2026-Q3"), "Third quarter 2026")
+        self.assertEqual(en.periode_en("2026-H1"), "First half 2026")
+        self.assertEqual(en.periode_en("2026-AR"), "Full year 2026")
+
 if __name__ == "__main__":
     unittest.main()
