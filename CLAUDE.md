@@ -7946,3 +7946,22 @@ whose `datePublished`/`dateModified` are read from the Norwegian page
   Norwegian `/artikler/`.
 
 Tests: `TestArtikkelEn` (3) in `test_engelsk.py`.
+
+### Step 6, second article: «Hva er direkteavkastning?» (2026-12-20)
+
+`/en/articles/what-is-dividend-yield/`, the same way as the first. The Norwegian
+article got two sentences before it was translated: the withholding tax for
+shareholders abroad, and a pointer to `/metode/` for the notes added after
+October («siste fire utbetalinger», «utdelinger på pause», «bare engangsutbytte
+siste 12 mnd»). «Fakta sist kontrollert» stays 21 October, since the rest was
+not rechecked. «Les også» was moved out of `<article>` into its own `.prose`
+div, so the `EN-KILDE` block closes the article tag it opens. The English text
+uses the English page labels («last 12 months», «Dividends paid», «proposed»)
+and links to the Norwegian articles with `hreflang="nb"` and «(in Norwegian)».
+`/en/stocks/highest-yield/` links to it (`YIELD_ARTIKKEL`). Quarter labels
+are written in words: the gate reads «Q1 2026» as the number 12026.
+
+**An English article for US readers** is noted in `ROADMAP.md`, to be written
+after the Norwegian articles are translated.
+
+Tests: `TestArtikkelEnYield` (2) in `test_engelsk.py`.

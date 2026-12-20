@@ -1596,6 +1596,9 @@ def toppliste_side_en(slug, aksjer, today):
                               "The list in figures")
     overskrift, avsnitt = _toppliste_tekst_en(slug, topp, aksjer)
     tekst = "\n  ".join(f"<p>{html.escape(t)}</p>" for t in avsnitt)
+    if slug == "hoyest-utbytte" and har_fast_side_en(YIELD_ARTIKKEL):
+        tekst += (f'\n  <p>Why sites show different yields for the same stock, and how exday.no '
+                  f'calculates it: <a href="/en/{YIELD_ARTIKKEL}/">what is dividend yield?</a></p>')
     andre = "".join(f'<li><a href="{url_toppliste_en(s)}">{html.escape(c["smule"])}</a></li>'
                     for s, c in TOPPLISTER_EN.items() if s != slug)
     smule, ld = _smule([("Stocks", "/en/stocks/"), (cfg["smule"], url_toppliste_en(slug))])
@@ -2220,6 +2223,12 @@ FASTE_SIDER = {
         "beskr": "The ex-dividend date is the first trading day a share trades without the right to "
                  "the dividend, so buy no later than the trading day before. How T+2 works.",
         "artikkel": "What is the ex-dividend date? Last day to buy, price drop and T+2"},
+    "articles/what-is-dividend-yield": {
+        "nb": "/artikler/hva-er-direkteavkastning/", "smule": "What is dividend yield?",
+        "tittel": "Dividend yield: how it is calculated and why sites differ",
+        "beskr": "One stock can have three different dividend yields on the same day. How each is "
+                 "calculated, what makes them differ, and how to check the figure yourself.",
+        "artikkel": "What is dividend yield? How the figure is calculated, and why sites show different answers"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2260,6 +2269,7 @@ def norsk_side_kilde(slug):
 
 
 EX_ARTIKKEL = "articles/what-is-the-ex-dividend-date"
+YIELD_ARTIKKEL = "articles/what-is-dividend-yield"
 
 
 def har_fast_side_en(slug):
