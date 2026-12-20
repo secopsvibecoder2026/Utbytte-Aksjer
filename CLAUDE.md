@@ -7906,3 +7906,14 @@ third quarter 2026).
   `kodeendring.yml` starts the data job on `data/tekster_en.json`.
 
 Tests: `TestRapporterEn` (5) in `test_engelsk.py`.
+
+**What is missing in English is counted for `/status` (owner, 2026-12-20).**
+Nothing fails when a new stock has only a Norwegian page, when a corrected
+Norwegian text hides the English one, or when a report has no translation.
+`oversett.py --dekning` (`dekning()`, `dekning_tekst()`) counts all three, and
+also sector texts and fixed pages, only for what can get an English page, the
+largest companies first. The `/status` skill runs it and always ends the
+internal status page with an «Engelsk» section; work goes to `oversetter` as a
+numbered point. The owner chose the internal page over a public one. On
+20 December: 139 of 139 stock pages, 10 of 142 reports, nothing stale.
+Tests: `TestDekning` (2) in `test_engelsk.py`.

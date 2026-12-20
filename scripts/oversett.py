@@ -13,6 +13,7 @@ engelsk.py viser den ikke før den er oversatt på nytt.
     python scripts/oversett.py --skriv selskap EQNR fil.txt
     python scripts/oversett.py --kilde rapport EQNR/2026-Q3
     python scripts/oversett.py --sjekk [--streng]
+    python scripts/oversett.py --dekning              # hva som mangler på engelsk (for /status)
 
 Rapportoppsummeringene (data/rapporter/) oversettes som JSON med samme form
 som kilden. Porten krever at hver tabellcelle har de samme tallene, samme
@@ -325,15 +326,102 @@ def ko(antall):
     return [(art, n, status) for _, _, art, n, status in ut[:antall]]
 
 
+def dekning(aksjer=None, rot=ROT):
+    """Hva som mangler eller er utdatert på engelsk, til den interne statussiden.
+
+    Teller bare det som kan få en engelsk side: aksjer etter
+    fetch_stocks.kan_faa_engelsk_side(), sektorer med aksjer, de faste sidene
+    og rapportene til aksjer med engelsk side. Aksjer og rapporter står
+    største selskap først."""
+    import engelsk
+    import fetch_stocks as fs
+    import kvartalsrapport as kr
+    import sektortekster
+    aksjer = aksjer or _aksjer()
+    data = tekster()
+    etter_verdi = sorted(aksjer.values(), key=lambda a: -(a.get("markedsverdi_mrd") or 0))
+
+    def status(art, nokkel, norsk):
+        rad = data.get(art, {}).get(nokkel)
+        if not rad:
+            return "mangler"
+        return "ok" if rad.get("kilde") == kontrollsum(norsk) else "utdatert"
+
+    ut = {"aksjer_mulige": 0, "aksjer_uten_side": [], "utdatert": {}, "mangler": {},
+          "rapporter": 0, "rapporter_oversatt": 0, "rapporter_uten": []}
+    for a in etter_verdi:
+        if not fs.kan_faa_engelsk_side(a):
+            continue
+        ut["aksjer_mulige"] += 1
+        st = status("selskap", a["ticker"], kilde("selskap", a["ticker"], aksjer))
+        if st == "mangler":
+            ut["aksjer_uten_side"].append(a["ticker"])
+        elif st == "utdatert":
+            ut["utdatert"].setdefault("selskap", []).append(a["ticker"])
+    i_bruk = {a.get("sektor") for a in aksjer.values()}
+    for sektor in sektortekster.SEKTOR_REDAKSJONELL:
+        if sektor in i_bruk:
+            st = status("sektor", sektor, kilde("sektor", sektor, aksjer))
+            if st != "ok":
+                ut["mangler" if st == "mangler" else "utdatert"].setdefault("sektor", []).append(sektor)
+    for slug in engelsk.FASTE_SIDER:
+        norsk = kilde("side", slug, aksjer)
+        if norsk:
+            st = status("side", slug, norsk)
+            if st != "ok":
+                ut["mangler" if st == "mangler" else "utdatert"].setdefault("side", []).append(slug)
+    alle = kr.les_rapporter(rot)
+    for a in etter_verdi:
+        if not fs.har_engelsk_side(a):
+            continue
+        for r in alle.get(a["ticker"]) or []:
+            ut["rapporter"] += 1
+            st = status("rapport", rapport_nokkel(a["ticker"], r), rapport_kilde(r))
+            if st == "ok":
+                ut["rapporter_oversatt"] += 1
+            else:
+                if st == "utdatert":
+                    ut["utdatert"].setdefault("rapport", []).append(rapport_nokkel(a["ticker"], r))
+                if a["ticker"] not in ut["rapporter_uten"]:
+                    ut["rapporter_uten"].append(a["ticker"])
+    return ut
+
+
+def dekning_tekst(d, vis=10):
+    """Dekningen som korte linjer, klare for statussiden."""
+    def liste(xs):
+        if not xs:
+            return "ingen"
+        return ", ".join(xs[:vis]) + (f" og {len(xs) - vis} til" if len(xs) > vis else "")
+    linjer = [
+        f"Engelske aksjesider: {d['aksjer_mulige'] - len(d['aksjer_uten_side'])} av "
+        f"{d['aksjer_mulige']} mulige. Mangler selskapstekst: {liste(d['aksjer_uten_side'])}.",
+        f"Rapporter på engelsk: {d['rapporter_oversatt']} av {d['rapporter']}. "
+        f"Største uten: {liste(d['rapporter_uten'])}.",
+    ]
+    for art in ARTER:
+        if d["utdatert"].get(art):
+            linjer.append(f"Utdatert ({art}): {liste(d['utdatert'][art])}.")
+        if d["mangler"].get(art):
+            linjer.append(f"Mangler ({art}): {liste(d['mangler'][art])}.")
+    if not d["utdatert"] and not d["mangler"]:
+        linjer.append("Ingen utdaterte eller manglende sektortekster, sider eller selskapstekster.")
+    return "\n".join(linjer)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ko", type=int, metavar="N")
     p.add_argument("--kilde", nargs=2, metavar=("ART", "NØKKEL"))
     p.add_argument("--skriv", nargs=3, metavar=("ART", "NØKKEL", "FIL"))
     p.add_argument("--sjekk", action="store_true")
+    p.add_argument("--dekning", action="store_true")
     p.add_argument("--streng", action="store_true")
     a = p.parse_args()
 
+    if a.dekning:
+        print(dekning_tekst(dekning()))
+        return 0
     if a.ko:
         for art, n, status in ko(a.ko):
             print(f"{art}\t{n}\t{status}")
