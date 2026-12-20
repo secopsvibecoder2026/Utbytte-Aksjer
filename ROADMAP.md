@@ -420,6 +420,25 @@ Bærekraft-analyse vises i modal, men ikke i kortvisning.
 
 Også opprett `/artikler/index.html` som oversiktsside for alle artikler.
 
+### Engelsk artikkel for amerikanske lesere (lagt til 20.12.2026, eierens valg)
+
+Skrives **etter at de norske artiklene er oversatt**, rett på engelsk (ingen norsk kilde).
+Arbeidstittel: «Norwegian dividend stocks for US investors: withholding tax, ex-dates and currency».
+
+- Hvorfor Oslo Børs: mange kvartalsbetalere, tungt i energi, shipping og havbruk
+- Eie direkte på Oslo Børs eller via aksjer notert i USA (Equinor og Frontline på NYSE)
+- Ex-datoen kan være ulik på de to børsene (Equinor 13. november i Oslo, 16. november i New York)
+- Kildeskatt: 25 %, lavere sats etter skatteavtalen Norge–USA, refusjon fra Skatteetaten,
+  foreign tax credit i USA
+- Valuta: utbytte i kroner eller omregnet fra dollar; mange rapporterer i dollar
+- Selskaper registrert på Bermuda, Kypros og Singapore trekker ikke norsk kildeskatt
+- Engangsutbytte og tilbakebetalt kapital som kan gi misvisende høy yield
+- Slik bruker du de engelske sidene: kalenderen, .ics-feeden og topplistene
+
+**Må kildesjekkes før skriving:** satsen i skatteavtalen (antatt 15 %, ikke sjekket),
+refusjonsprosessen hos Skatteetaten og IRS-reglene. Ingen skatteråd; hvert faktum får kilde.
+Når den finnes, bør det også lages en engelsk artikkeloversikt.
+
 ### Strukturerte data for aksjesider
 - [ ] `Corporation`-schema med `tickerSymbol` i JSON-LD
 - [ ] `FAQPage`-schema: «Hva er ex-dato for {TICKER}?»

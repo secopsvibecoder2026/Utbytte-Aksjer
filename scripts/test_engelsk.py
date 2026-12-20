@@ -995,5 +995,26 @@ class TestArtikkelEn(unittest.TestCase):
         self.assertIn(f'href="/en/{self.SLUG}/"', en.kalender_side_en(_data(), DAG))
 
 
+class TestArtikkelEnYield(unittest.TestCase):
+    """Trinn 6: «Hva er direkteavkastning?» på engelsk."""
+
+    SLUG = "articles/what-is-dividend-yield"
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler",
+                      "hva-er-direkteavkastning", "index.html")
+
+    def test_side_med_article_ld_og_hreflang(self):
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        self.assertIn("What is dividend yield?", side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertIn('"dateModified": "2026-10-21"', side)
+        self.assertNotIn("Les også", side)
+        with open(self.NB, encoding="utf-8") as f:
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{self.SLUG}/"', f.read())
+
+    def test_hoyest_yield_lenker_til_artikkelen(self):
+        self.assertIn(f'href="/en/{self.SLUG}/"',
+                      en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
+
+
 if __name__ == "__main__":
     unittest.main()
