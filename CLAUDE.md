@@ -7994,3 +7994,15 @@ Norwegian name. «Høland og Setskog Sparebank» is in `egennavn`. The English
 Financials sector page links to it (`SPAREBANK_ARTIKKEL`).
 
 Tests: `TestArtikkelEnSparebank` (2) in `test_engelsk.py`.
+
+## Nidaros and Stadsbygd approved the merger (2026-12-20)
+
+The board of trustees in Nidaros and the general meeting in Stadsbygd approved
+the merger on 15 December (NewsWeb 689070); completion is planned around
+2 August 2027, subject to the Financial Supervisory Authority. NISB's event
+text and company text both said the plan «skal behandles» that day. Both now
+state the decision; the event carries date 15 December and notice 689070, type
+unchanged (`fusjon_overtar`). The English company text was saved again in the
+same commit.
+
+Tests: `TestNidarosVedtatt` (2).

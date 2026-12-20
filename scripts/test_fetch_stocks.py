@@ -9043,6 +9043,26 @@ class TestSkueRomerVedtatt(unittest.TestCase):
             self.assertTrue(fs.gyldig_hendelse(h))
 
 
+class TestNidarosVedtatt(unittest.TestCase):
+    """Forstanderskapet i Nidaros og generalforsamlingen i Stadsbygd godkjente
+    sammenslåingen 15.12.2026 (689070). Hendelsen og selskapsteksten sa at
+    planen «skal behandles» den dagen."""
+
+    def test_hendelsen_folger_vedtaket(self):
+        h = fs.HENDELSE["NISB"]
+        self.assertEqual((h["type"], h["melding"], h["dato"]),
+                         ("fusjon_overtar", "689070", "2026-12-15"))
+        self.assertIn("godkjente sammenslåingen 15. desember 2026", h["tekst"])
+        self.assertNotIn("skal behandles", h["tekst"])
+        self.assertTrue(fs.gyldig_hendelse(h))
+
+    def test_selskapsteksten_folger_vedtaket(self):
+        rad = next(t for t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tickers.json"),
+                                             encoding="utf-8")) if t["ticker"] == "NISB")
+        self.assertIn("godkjente sammenslåingen 15. desember 2026", rad["beskrivelse"])
+        self.assertNotIn("skal behandles", rad["beskrivelse"])
+
+
 class TestVekstNaarUtbyttetErStoppet(unittest.TestCase):
     """Eieren 08.12.2026: femårsveksten vises ikke når utbyttet er stoppet,
     på pause eller bare var engangsutbytte. ELK viste «Utbyttevekst 5 år
