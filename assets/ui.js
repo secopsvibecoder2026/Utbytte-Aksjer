@@ -505,7 +505,7 @@ function visAskMotVanlig() {
       <p class="text-[11px] text-gray-400 dark:text-gray-600 leading-relaxed">
         Begge skattlegges med ${(SKATTESATS * 100).toLocaleString('nb-NO')}\u00a0% over skjermingsfradraget. Forenklet: innskudd i begynnelsen av året, jevn yield og kursvekst, samme skjermingsrente alle år, utbyttet reinvestert og ingen kurtasje.
         Tar du ut utbyttet underveis, er uttak opp til innskuddet skattefritt på ASK.
-        Bare aksjer i selskaper hjemmehørende i EØS og notert på et regulert marked kan ligge på ASK.${ikkeAsk ? ` ${ikkeAsk} av aksjene her kan ikke det, blant annet de som er registrert på Bermuda og de som handles på Euronext Growth.` : ''}
+        Bare aksjer i selskaper hjemmehørende i EØS kan ligge på ASK. De må være børsnotert eller, fra 2027, handles på en markedsplass som Euronext Growth.${ikkeAsk ? ` ${ikkeAsk} av aksjene her kan ikke ligge på ASK i dag, blant annet de som er registrert på Bermuda.` : ''}
       </p>
     </div>`;
 }
@@ -1319,7 +1319,7 @@ function forklarRisiko(a) {
 
   const askSt = askStatus(a);
   if (askSt === 'utenfor_eos') punkter.push(`Registrert utenfor EØS (${escHtml(a.inkorporeringsland || '')}) — kan ikke holdes i ASK`);
-  else if (askSt === 'growth') punkter.push('Handles på Euronext Growth, som ikke er et regulert marked — kan ikke holdes i ASK i dag');
+  else if (askSt === 'growth') punkter.push('Handles på Euronext Growth og kan først holdes i ASK fra 1. januar 2027');
 
   return punkter;
 }
@@ -3433,10 +3433,10 @@ if (typeof document !== 'undefined' && document.addEventListener) {
 
 // ── ASK ─────────────────────────────────────────────────────────────────────
 // Samme regel og ordlyd som ask_status()/ask_tekst() i fetch_stocks.py, som
-// også skriver `ask_status` inn i aksjer.json. Utregningen her er bare for
-// rader fra før feltet fantes, og kjenner ikke datoen ASK åpnes for Growth.
+// også skriver `ask_status` inn i aksjer.json. En rad som er regnet ut før
+// ASK åpnet for Growth (Lovvedtak 20 (2026-2027)), regnes på nytt etter datoen.
 // `ask_egnet` gjelder hjemstedet: true, false eller null (uavklart).
-const ASK_MHF_FORSLAG_TIL = '2027-01-01';
+const ASK_MHF_FRA = '2027-01-01';
 const _LAND_MED_PAA = new Set(['Bermuda', 'Marshalløyene', 'Kypros', 'Færøyene', 'Caymanøyene',
   'Jersey', 'Guernsey', 'Isle of Man', 'Island', 'Malta', 'Jomfruøyene']);
 
@@ -3444,31 +3444,29 @@ function registrertI(land) {
   return `${_LAND_MED_PAA.has(land) ? 'på' : 'i'} ${land}`;
 }
 
-function askStatus(a) {
-  if (a.ask_status) return a.ask_status;
+function askStatus(a, iDag) {
+  if (a.ask_status && a.ask_status !== 'growth') return a.ask_status;
   if (a.ask_egnet === false) return 'utenfor_eos';
-  if (/growth/i.test(a.bors || '')) return 'growth';
+  const growth = a.ask_status === 'growth' || /growth/i.test(a.bors || '');
+  if (growth && lokalIsoDato(iDag || new Date()) < ASK_MHF_FRA) return 'growth';
   if (a.ask_egnet === null) return 'uavklart';
   return 'ja';
 }
 
 function askTekst(a, iDag) {
   const land = a.inkorporeringsland || 'Norge';
-  const status = askStatus(a);
+  const status = askStatus(a, iDag);
   if (status === 'utenfor_eos') {
     return { status, tekst: `Selskapet er registrert ${registrertI(land)}, utenfor EØS, og aksjen kan ikke holdes i ASK.` };
   }
   if (status === 'growth') {
-    let tekst = 'Aksjen handles på Euronext Growth, som ikke er et regulert marked, og kan derfor ikke holdes i ASK i dag.';
-    if (lokalIsoDato(iDag || new Date()) < ASK_MHF_FORSLAG_TIL) {
-      tekst += ' Regjeringen foreslo i statsbudsjettet for 2027 å åpne ASK for slike aksjer fra 1. januar 2027.';
-    }
-    return { status, tekst };
+    return { status, tekst: 'Aksjen handles på Euronext Growth og kan ikke holdes i ASK i 2026. Fra 1. januar 2027 åpnes ASK for slike aksjer. Det vedtok Stortinget 14. desember 2026.' };
   }
   if (status === 'uavklart') {
     return { status, tekst: `Selskapet er registrert ${registrertI(land)}, utenfor EØS, men ledes fra et EØS-land. ASK krever at selskapet er skattemessig hjemmehørende i EØS, og det har vi ikke fått bekreftet. Spør banken eller megleren din før du kjøper aksjen på ASK.` };
   }
-  return { status, tekst: `Selskapet er registrert ${registrertI(land)} og aksjen er notert på Oslo Børs, så den kan holdes i ASK.` };
+  const marked = /growth/i.test(a.bors || '') ? 'handles på Euronext Growth' : 'er notert på Oslo Børs';
+  return { status, tekst: `Selskapet er registrert ${registrertI(land)} og aksjen ${marked}, så den kan holdes i ASK.` };
 }
 
 function modalKontoer(a) {

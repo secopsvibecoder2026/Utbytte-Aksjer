@@ -7437,7 +7437,7 @@ def _lag_investor_badges(a):
     if status == 'utenfor_eos':
         risiko_punkter.append(f'Registrert utenfor EØS ({land}) — kan ikke holdes i ASK')
     elif status == 'growth':
-        risiko_punkter.append('Handles på Euronext Growth, som ikke er et regulert marked — kan ikke holdes i ASK i dag')
+        risiko_punkter.append('Handles på Euronext Growth og kan først holdes i ASK fra 1. januar 2027')
 
     li_risiko = ''.join(f'<li>{p}</li>' for p in risiko_punkter)
 
@@ -7524,7 +7524,8 @@ def _lag_investor_badges(a):
 # ── Aksjesparekonto (ASK) ─────────────────────────────────────────────────────
 #
 # ASK krever to ting: at selskapet er hjemmehørende i EØS, og at aksjen er
-# notert på børs eller et annet regulert marked (skatteloven § 10-21).
+# børsnotert eller, fra og med inntektsåret 2027, tatt opp til handel på en
+# multilateral handelsfasilitet (skatteloven § 10-21 andre ledd).
 # `ask_egnet` i tickers.json svarer bare på det første: true, false, eller
 # null når selskapet er registrert utenfor EØS, men ledes fra et EØS-land, så
 # det skattemessige hjemstedet ikke er avklart (OET og CAPT, begge
@@ -7532,14 +7533,11 @@ def _lag_investor_badges(a):
 # multilateral handelsfasilitet, ikke et regulert marked, og alle 14
 # Growth-aksjene sto som «kan holdes i ASK» fram til 2026-10-09.
 #
-# Regjeringen foreslo i statsbudsjettet for 2027 (7.10.2026) å åpne ASK for
-# aksjer på multilaterale handelsfasiliteter fra 1. januar 2027. Sett
-# ASK_MHF_FRA til datoen loven gjelder fra når Stortinget har vedtatt den,
-# ikke før. ASK_MHF_FORSLAG_TIL er bare for teksten: etter den datoen er
-# «foreslått fra 1. januar 2027» foreldet uansett utfall, og setningen faller
-# bort.
-ASK_MHF_FRA = None
-ASK_MHF_FORSLAG_TIL = "2027-01-01"
+# Stortinget vedtok 14.12.2026 å åpne ASK for aksjer på multilaterale
+# handelsfasiliteter (Lovvedtak 20 (2026-2027)), «med virkning fra og med
+# inntektsåret 2027». ASK_MHF_FRA er datoen, og ASK_MHF_FRA i ui.js må være
+# den samme. Growth-aksjene skifter av seg selv den dagen.
+ASK_MHF_FRA = "2027-01-01"
 
 # «registrert på Bermuda», ikke «i Bermuda».
 _LAND_MED_PAA = {"Bermuda", "Marshalløyene", "Kypros", "Færøyene", "Caymanøyene",
@@ -7560,7 +7558,7 @@ def ask_status(eos, bors, i_dag=None):
         return "utenfor_eos"
     if "growth" in (bors or "").lower():
         dag = (i_dag or datetime.date.today()).isoformat()
-        if not (ASK_MHF_FRA and dag >= ASK_MHF_FRA):
+        if dag < ASK_MHF_FRA:
             return "growth"
     if eos is None:
         return "uavklart"
@@ -7587,20 +7585,18 @@ def ask_tekst(a, i_dag=None):
         return status, (f"Selskapet er registrert {_registrert_i(land)}, utenfor EØS, "
                         f"og aksjen kan ikke holdes i ASK.")
     if status == "growth":
-        tekst = ("Aksjen handles på Euronext Growth, som ikke er et regulert marked, "
-                 "og kan derfor ikke holdes i ASK i dag.")
-        dag = (i_dag or datetime.date.today()).isoformat()
-        if dag < ASK_MHF_FORSLAG_TIL:
-            tekst += (" Regjeringen foreslo i statsbudsjettet for 2027 å åpne ASK "
-                      "for slike aksjer fra 1. januar 2027.")
-        return status, tekst
+        return status, ("Aksjen handles på Euronext Growth og kan ikke holdes i ASK i 2026. "
+                        "Fra 1. januar 2027 åpnes ASK for slike aksjer. Det vedtok "
+                        "Stortinget 14. desember 2026.")
     if status == "uavklart":
         return status, (f"Selskapet er registrert {_registrert_i(land)}, utenfor EØS, men "
                         f"ledes fra et EØS-land. ASK krever at selskapet er skattemessig "
                         f"hjemmehørende i EØS, og det har vi ikke fått bekreftet. Spør "
                         f"banken eller megleren din før du kjøper aksjen på ASK.")
-    return status, (f"Selskapet er registrert {_registrert_i(land)} og aksjen er notert "
-                    f"på Oslo Børs, så den kan holdes i ASK.")
+    marked = ("handles på Euronext Growth" if "growth" in (a.get("bors") or "").lower()
+              else "er notert på Oslo Børs")
+    return status, (f"Selskapet er registrert {_registrert_i(land)} og aksjen {marked}, "
+                    f"så den kan holdes i ASK.")
 
 
 def _lag_kontoer_seksjon(a):
@@ -7861,7 +7857,7 @@ def _lag_faq_seksjon(a, today):
         ) if kap else ""
         # Setningen om ASK sto på alle sider, også der aksjen ikke kan stå på
         # ASK (2026-10-09).
-        status, ask_setning = ask_tekst(a)
+        status, ask_setning = ask_tekst(a, today)
         ask_faq = (
             "Eier du aksjen via aksjesparekonto (ASK), utsettes skatten til du tar ut midler, "
             "og utbyttet kan reinvesteres innen kontoen uten skatt underveis."

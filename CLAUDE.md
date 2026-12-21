@@ -1693,11 +1693,8 @@ The FAQ promised deferred tax on ASK on every page, Bermuda companies included.
   `uavklart`. `sett_ask_felter()` writes `ask_status` for every row in both
   `fetch_stocks.py` and `regenerer_sider.py`, fallback rows included.
   `askStatus()`/`askTekst()` in `ui.js` read it and fall back to the same rule.
-- **The government proposed opening ASK to Growth from 1 January 2027** in the
-  2027 budget (7 October 2026). `ASK_MHF_FRA = None` until the Storting has
-  adopted it; set it to the date the law applies from, and the 14 flip on that
-  day by themselves. The sentence about the proposal disappears after
-  `ASK_MHF_FORSLAG_TIL` either way, since it is stale whatever the outcome.
+- **ASK opens to Growth from 1 January 2027**, see «ASK opens to Euronext
+  Growth» at the end of this file.
 - `uavklart` gets an amber «?» row, not a cross. It does not add a risk point.
 
 Domicile was checked against the ISIN country in Euronext's own CSV for all 154:
@@ -7910,7 +7907,7 @@ longer says new purchases can go on ASK. The `bytte_av_marked` event is gone,
 since the move is done. The company text says the shares moved on 18 December
 and keeps the company's statement that existing holders may keep them on ASK;
 the English translation was saved again in the same commit. When
-`ASK_MHF_FRA` is set, AQUA flips with the other Growth stocks.
+`ASK_MHF_FRA` is reached, AQUA flips with the other Growth stocks.
 
 Tests: `TestAquaPaaGrowth` (1) replaces `TestAquaHendelse`.
 
@@ -8172,11 +8169,6 @@ stays 9 October, since the rest was not rechecked:
 The English Shipping sector page links to it (`SHIPPING_ARTIKKEL`). `_tall()` in
 `oversett.py` now resolves entities, so «5&nbsp;000» is 5000 and not 5 and 000.
 
-**Open, for the owner: `ASK_MHF_FRA` is still `None`.** With the law adopted it
-should be `"2027-01-01"`, and the texts that call the change a proposal need
-the same correction (stock-page FAQ, `/faq/`, `/metode/`, the articles on ASK,
-tax and savings banks, and their English versions).
-
 Tests: `TestArtikkelEnShipping` (3) in `test_engelsk.py`.
 
 ## Nidaros and Stadsbygd approved the merger (2026-12-20)
@@ -8190,3 +8182,25 @@ unchanged (`fusjon_overtar`). The English company text was saved again in the
 same commit.
 
 Tests: `TestNidarosVedtatt` (2).
+
+## ASK opens to Euronext Growth on 1 January 2027 (2026-12-21)
+
+The Storting adopted the change on 14 December 2026 (Lovvedtak 20 (2026-2027),
+skatteloven § 10-21 second paragraph): shares must be listed on an exchange or
+admitted to trading on a multilateral trading facility, with effect from the
+2027 income year. The company must still be resident in the EEA, and there is no
+transition rule, so moving shares in from an ordinary account counts as a sale.
+
+- `ASK_MHF_FRA = "2027-01-01"` in `fetch_stocks.py` and `ui.js`;
+  `TestAskStatus.test_samme_dato_i_appen` keeps them equal.
+  `ASK_MHF_FORSLAG_TIL` is gone. The 16 Growth stocks flip on the first data run
+  of the new year. The app also recalculates a stored `growth` status after the
+  date, so an old row does not say no.
+- **The sentence for a stock that can be held** said «notert på Oslo Børs» for
+  every stock. It now says «handles på Euronext Growth» for those that are.
+- The hand-written texts are phrased to be true both before and after the date:
+  `/faq/`, the articles on ASK, tax and savings banks, and the English FAQ and
+  savings bank article. «Fakta sist kontrollert» is unchanged, since only this
+  rule was rechecked. `/metode/` said nothing about Growth and ASK.
+
+Tests: `TestAskStatus` (3 new, 1 replaced) and `ui.test.js`.
