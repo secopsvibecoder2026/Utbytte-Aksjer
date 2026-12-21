@@ -3933,6 +3933,18 @@ the report change, plus HELG (two cuts, 10,77 → 8,43 → 7,67), HSPG (paid
 5,00 kr in 2026 against 9,00) and eight pages that lose «rom for å øke»
 because of an older cut. Tests: `TestTallkontroll2112` (5) and `ui.test.js` (+1).
 
+## ITERA is «Årlig» (tallkontrollen 2026-12-21)
+
+Itera pays an ordinary dividend in spring (0,20 kr for 2025, 671589) and, in
+2026, an «Additional dividend» of 0,10 kr in November under an AGM
+authorisation (685988). The derived label was «Halvårlig», with «0,20 NOK
+annualisert», «0,10 kroner per aksje hver gang» and «to ganger i året». By the
+owner's rule from CAMBI and BOUV the autumn payment is extra, so
+`frekvens: Årlig` is set in `tickers.json`. Regenerated: only ITERA's pages
+and the lists that show its frequency change. The rate stays 0,20 kr; the next
+full fetch should label it «siste 12 mnd, uten engangsutbytte».
+Test: `TestIteraArlig` (1).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
