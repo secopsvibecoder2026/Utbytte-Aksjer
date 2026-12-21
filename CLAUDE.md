@@ -4026,6 +4026,27 @@ chose points 2, 3, 5 and 6, built one per PR.
   the calendar; `.kalender-lenke` has `margin-bottom: 1.5rem` (24 px gap at 390
   and 1280 px). Test: `TestDatoboks2112`.
 
+- **The English calendar and history look like the Norwegian ones** (point 7,
+  «Følg norsk stil»).
+  - `kalender_side_en()` builds the page `lag_kalender_kropp()` builds: the same
+    top, a card with the next seven days (`kal-uke-rad`) and «See also this week
+    on Oslo Børs», headings in `text-lg font-bold`, and the same summary and
+    note classes, inside `<main class="max-w-6xl … kal-side">` (`ramme=False`).
+    `_KALENDER_STIL` neutralises the unlayered `h2`, `p` and `a` rules in
+    `CSS_BASIS`/`CSS`, which otherwise beat the Tailwind classes. The article,
+    `.ics` and report-calendar links stand last. The search, filters and export
+    are still Norwegian only.
+  - `historikk()` in `engelsk.py` reads `historiske_utbytter`, like the
+    Norwegian table. It shows the bar chart (`_generer_hist_chart(…, "en")`,
+    with English labels and number format) and the columns Year, Dividend and
+    Yield. The current year is marked «so far this year» (`hist-paagaar`). The
+    Norwegian chart is byte-identical for all 155 rows.
+  - `section > h2` moved to `CSS_BASIS`, so the English stock page uses the
+    `h2` rule in `AKSJE_SIDE_CSS` (16 px, as in Norwegian; it was 18,4 px).
+  - Measured at 320, 390 and 1280 px in both themes: headings 18/700 on both
+    calendars and 16/700 on both stock pages, no overflow.
+    Test: `TestLikNorsk2112` (3).
+
 Not built from the same review: the app's grey text (the app waits) and the
 ranking marker inside the fixed stock cell (point 4).
 

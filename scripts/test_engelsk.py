@@ -21,7 +21,7 @@ def _data():
 
 
 def _synlig_tekst(side):
-    kropp = side.split("<body>", 1)[1]
+    kropp = re.split(r"<body[^>]*>", side, 1)[1]
     kropp = re.sub(r"<script.*?</script>|<style.*?</style>", " ", kropp, flags=re.S)
     # Lenker merket lang="nb" er norske med vilje («Norsk»).
     kropp = re.sub(r'<a [^>]*lang="nb"[^>]*>.*?</a>', " ", kropp, flags=re.S)
@@ -498,7 +498,7 @@ class TestSammeUtseende(unittest.TestCase):
         data = _data()
         a = next(x for x in data if x["ticker"] == "EQNR")
         side = en.aksje_side_en(a, DAG)
-        self.assertEqual(side.count('<table class="en-tabell data-tabell">'), side.count("<table"))
+        self.assertEqual(len(re.findall(r'<table class="[^"]*data-tabell', side)), side.count("<table"))
         oversikt = en.oversikt_side_en([x for x in data if fs.har_engelsk_side(x)], DAG)
         self.assertIn('<table class="tett-tabell tabell-fast tett-stablet en-oversikt"', oversikt)
         self.assertIn('<span class="tett-ticker">EQNR</span>', oversikt)
@@ -1066,6 +1066,54 @@ class TestArtikkelEnSparebank(unittest.TestCase):
     def test_finanssiden_lenker_til_artikkelen(self):
         aksjer = [a for a in _data() if a.get("sektor") == "Finans"]
         self.assertIn(f'href="/en/{self.SLUG}/"', en.sektor_side_en("Finans", aksjer, DAG))
+
+
+class TestLikNorsk2112(unittest.TestCase):
+    """Designreviewet 21.12.2026, punkt 7: den engelske kalenderen og
+    utbyttehistorikken på den engelske aksjesiden har samme oppbygging og
+    klasser som de norske."""
+
+    def test_kalenderen_har_den_norske_oppbyggingen(self):
+        data = _data()
+        dag = datetime.date(2026, 12, 12)
+        side = en.kalender_side_en(data, dag, "2026-12-12T17:00:00Z")
+        nb = fs.lag_kalender_kropp(fs.kalender_rader(data, dag), dag)
+        for biter in ('<div class="space-y-3 max-w-3xl">',
+                      'text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les',
+                      'rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3',
+                      '<h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">',
+                      '<h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">',
+                      '<ul class="grid gap-3 sm:grid-cols-2 text-sm">', '<li class="kal-uke-rad">'):
+            self.assertIn(biter, nb)
+            self.assertIn(biter, side)
+        self.assertIn('<main class="max-w-6xl mx-auto px-4 py-6 space-y-8', side)
+        self.assertNotIn('class="wrap"', side)
+        self.assertNotIn("en-kal-uke", side)
+
+    def test_historikken_har_diagram_og_yield(self):
+        data = _data()
+        a = next(x for x in data if len(x.get("historiske_utbytter") or []) >= 3
+                 and fs.har_engelsk_side(x))
+        aar = max(h["ar"] for h in a["historiske_utbytter"])
+        tekst = en.historikk(a, datetime.date(aar, 12, 12))
+        self.assertIn('<svg viewBox="0 0 420 180"', tekst)
+        self.assertIn('aria-label="Dividends per share in ', tekst)
+        self.assertNotIn("per aksje", tekst)
+        self.assertIn('<table class="data-tabell tall-kolonner"><thead><tr><th>Year</th>'
+                      '<th>Dividend</th><th>Yield</th>', tekst)
+        self.assertIn('<span class="hist-paagaar">so far this year</span>', tekst)
+        rader = tekst.split("<tbody>", 1)[1].count("<tr>")
+        self.assertEqual(rader, len(a["historiske_utbytter"]))
+
+    def test_norsk_diagram_er_uendret(self):
+        hist = [{"ar": 2024, "utbytte": 1.5, "yield": 3.2}, {"ar": 2025, "utbytte": 2.25, "yield": 4.8}]
+        svg = fs._generer_hist_chart(hist, "NOK")
+        self.assertIn('aria-label="Historiske utbytter per aksje i NOK"', svg)
+        self.assertIn("NOK per aksje</text>", svg)
+        self.assertIn("2,25 NOK · 4,8", svg)
+        en_svg = fs._generer_hist_chart(hist, "NOK", "en")
+        self.assertIn("2.25 NOK · 4.8% yield", en_svg)
+        self.assertIn("NOK per share</text>", en_svg)
 
 
 if __name__ == "__main__":
