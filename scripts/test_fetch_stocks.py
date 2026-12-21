@@ -8843,6 +8843,29 @@ class TestForsideTopp(unittest.TestCase):
                 self.assertIn("oppdater_forside_topp(", f.read(), navn)
 
 
+class TestPeUtenAnslag(unittest.TestCase):
+    """«P/E» er de siste tolv månedenes, aldri Yahoos forwardPE (tallkontroll 21.12.2026)."""
+
+    def test_underskudd_gir_ingen_pe(self):
+        # HSPG: trailingEps -9,42, ingen trailingPE, forwardPE 45,2
+        info = {"trailingEps": -9.42, "forwardPE": 45.2, "forwardEps": 2.5}
+        self.assertEqual(fs.pe_fra_info(info), 0)
+
+    def test_ekte_pe_brukes(self):
+        self.assertEqual(fs.pe_fra_info({"trailingPE": 12.345, "forwardPE": 9.0}), 12.35)
+
+    def test_tom_og_ugyldig(self):
+        self.assertEqual(fs.pe_fra_info({}), 0)
+        self.assertEqual(fs.pe_fra_info(None), 0)
+        self.assertEqual(fs.pe_fra_info({"trailingPE": float("nan")}), 0)
+        self.assertEqual(fs.pe_fra_info({"trailingPE": -3.0}), 0)
+
+    def test_hent_aksje_leser_ikke_forward(self):
+        kilde = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "fetch_stocks.py"), encoding="utf-8").read()
+        self.assertNotIn('info.get("forwardPE")', kilde)
+
+
 class TestTallkontroll0712(unittest.TestCase):
     """Seks malfeil fra tallkontrollen 7.12.2026, rettet samme dag."""
 
