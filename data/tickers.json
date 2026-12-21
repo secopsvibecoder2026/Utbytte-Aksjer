@@ -53,7 +53,24 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "saerutbytte": [
+      {
+        "ex_dato": "2024-04-19",
+        "belop": 3.0,
+        "melding": "613504"
+      },
+      {
+        "ex_dato": "2025-04-25",
+        "belop": 6.0,
+        "melding": "641569"
+      },
+      {
+        "ex_dato": "2026-04-24",
+        "belop": 2.0,
+        "melding": "668729"
+      }
+    ]
   },
   {
     "ticker": "MOWI",
@@ -1680,7 +1697,14 @@
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
     "inkorporeringsland": "Norge",
-    "frekvens": "Årlig"
+    "frekvens": "Årlig",
+    "saerutbytte": [
+      {
+        "ex_dato": "2025-12-03",
+        "belop": 10.0,
+        "melding": "661116"
+      }
+    ]
   },
   {
     "ticker": "ROGS",

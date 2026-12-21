@@ -8843,6 +8843,54 @@ class TestForsideTopp(unittest.TestCase):
                 self.assertIn("oppdater_forside_topp(", f.read(), navn)
 
 
+class TestTallkontroll2112(unittest.TestCase):
+    """Årets kutt hos årlige betalere teller i risikopunktene og rekketeksten."""
+
+    def _jin(self):
+        i = datetime.date.today().year
+        per = {str(i - 3): 0.40, str(i - 2): 0.0, str(i - 1): 0.30}
+        hist = [{"ar": i - 4, "utbytte": 1.00}, {"ar": i - 3, "utbytte": 0.40},
+                {"ar": i - 1, "utbytte": 0.30}, {"ar": i, "utbytte": 0.18}]
+        return {"ticker": "JIN", "navn": "Jinhui", "frekvens": "Årlig",
+                "sektor": "Shipping", "utbytte_per_ar": per,
+                "historiske_utbytter": hist, "payout_ratio": 6,
+                "ar_med_utbytte": 4}
+
+    def test_aarets_kutt_er_siste_kutt(self):
+        i = datetime.date.today().year
+        kutt = fs.utbyttekutt(self._jin())
+        self.assertEqual(kutt[-1][1]["ar"], i)
+        self.assertEqual(kutt[-1][0]["utbytte"], 0.30)
+
+    def test_kommende_ex_dato_holder_aaret_utenfor(self):
+        a = self._jin()
+        a["ex_dato"] = f"{datetime.date.today().year}-12-31"
+        if datetime.date.today().isoformat() <= a["ex_dato"]:
+            self.assertNotEqual(fs.utbyttekutt(a)[-1][1]["ar"],
+                                datetime.date.today().year)
+
+    def test_rekken_ser_aarets_nedgang(self):
+        i = datetime.date.today().year
+        a = {"frekvens": "Årlig", "historiske_utbytter":
+             [{"ar": i - k, "utbytte": 32.52 if k == 1 else 10.0 + (5 - k)} for k in range(5, 0, -1)]
+             + [{"ar": i, "utbytte": 22.27}]}
+        nedganger, noen = fs.rekke_nedganger(a)
+        self.assertGreaterEqual(nedganger, 1)
+        self.assertTrue(noen)
+
+    def test_ikke_rom_for_aa_oke_etter_aarets_kutt(self):
+        tekst = fs._driver_selskapsledd(self._jin(), "Shipping")
+        self.assertNotIn("rom for å øke", tekst)
+
+    def test_ork_og_soag_har_saerutbytte_fra_meldingene(self):
+        t = {e["ticker"]: e for e in json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "data", "tickers.json"),
+            encoding="utf-8"))}
+        self.assertEqual({s["melding"] for s in t["ORK"]["saerutbytte"]},
+                         {"613504", "641569", "668729"})
+        self.assertEqual(t["SOAG"]["saerutbytte"][0]["belop"], 10.0)
+
+
 class TestPeUtenAnslag(unittest.TestCase):
     """«P/E» er de siste tolv månedenes, aldri Yahoos forwardPE (tallkontroll 21.12.2026)."""
 

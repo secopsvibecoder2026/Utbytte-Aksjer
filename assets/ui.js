@@ -1035,6 +1035,10 @@ function utbytteKutt(a, iDag) {
   const hele = ordinaerHistorikk(a)
     .filter(h => h.ar && h.ar < iaar && h.utbytte)
     .sort((x, y) => x.ar - y.ar);
+  // Årets utbytte hos en årlig betaler som har betalt, er ikke «hittil»
+  // (JIN, SKUE, tallkontrollen 2026-12-21). Speiler _hele_og_aarets().
+  const aarets = aaretsArsutbytte(a, iDag);
+  if (aarets) hele.push({ ar: aarets[0], utbytte: aarets[1] });
   const kutt = [];
   for (let i = 1; i < hele.length; i++) {
     // Bare år rett etter hverandre; et hull kan være Yahoos (ENTR, ELK, tallkontrollen 2026-12-07).
