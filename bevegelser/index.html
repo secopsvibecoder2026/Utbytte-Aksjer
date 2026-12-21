@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="/assets/tailwind.css" />
   <link rel="stylesheet" href="/assets/style.css" />
   <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Kursbevegelser", "item": "https://exday.no/bevegelser/"}]}</script>
 </head>
 <body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
   <nav class="site-nav" aria-label="Hovedmeny">
@@ -134,29 +135,13 @@
   </script>
 
 
-  <!-- HEADER -->
-  <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors" aria-label="Tilbake til forsiden">
-          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-          <span class="text-sm font-medium">exday.no</span>
-        </a>
-        <span class="text-gray-300 dark:text-gray-600">/</span>
-        <h1 class="text-sm font-semibold">Kursbevegelser</h1>
-      </div>
-      <button id="dark-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition-colors" aria-label="Bytt fargemodus">
-        <svg class="w-5 h-5 dark:hidden" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-        <svg class="w-5 h-5 hidden dark:block" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-      </button>
-    </div>
-  </header>
 
   <main class="max-w-3xl mx-auto px-4 py-6 space-y-8">
 
     <!-- INTRO -->
     <div>
-      <h2 class="text-2xl font-bold tracking-tight">Kursbevegelser Oslo Børs</h2>
+      <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Kursbevegelser</span></nav>
+      <h1 class="side-h1">Kursbevegelser Oslo Børs</h1>
       <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" id="undertittel">Laster kursdata…</p>
     </div>
 
@@ -278,10 +263,6 @@
     if (savedTheme !== 'light') {
       root.classList.add('dark');
     }
-    document.getElementById('dark-toggle').addEventListener('click', () => {
-      const isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-    });
 
     function fmtPct(v) {
       return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2).replace('.', ',') + '\u00a0%';
