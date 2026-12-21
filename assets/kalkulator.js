@@ -52,11 +52,17 @@ function kDripGevinst(medDrip, utenDrip) {
   function el(id) { return document.getElementById(id); }
   function tall(id) { return parseFloat(el(id).value) || 0; }
 
-  var btnTopp = el('tilbake-topp');
-  if (btnTopp) {
+  // Skriptet lastes rett etter resultatblokken, uten defer, så resultatet er
+  // tegnet før siden vises (CLS 0,19–0,23 før 21.12.2026). Knappen «til
+  // toppen» står lenger ned og kobles når resten av siden er lest.
+  function koblTopp() {
+    var btnTopp = el('tilbake-topp');
+    if (!btnTopp) return;
     window.addEventListener('scroll', function () { btnTopp.classList.toggle('hidden', window.scrollY < 400); }, { passive: true });
     btnTopp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', koblTopp);
+  else koblTopp();
 
   el('avansert-toggle').addEventListener('click', function () {
     var p = el('avansert-panel');

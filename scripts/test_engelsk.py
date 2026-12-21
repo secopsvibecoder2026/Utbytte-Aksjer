@@ -802,6 +802,18 @@ class TestKalkulatorEn(unittest.TestCase):
         tabell = side.split("<table", 1)[1].split("</table>", 1)[0]
         self.assertNotIn("sr-only", tabell)
 
+    def test_skriptet_tegner_resultatet_for_siden_vises(self):
+        """Med defer kom resultatet etter første tegning, og siden hoppet
+        (CLS 0,16 på norsk og 0,10 på engelsk ved 390 px, designreview 21.12.2026).
+        Skriptet står uten defer rett etter resultatblokken på begge sider."""
+        with open(os.path.join(en.ROT, "verktoy", "kalkulator", "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
+        for t in (nb, side):
+            self.assertNotIn('kalkulator.js" defer', t)
+            self.assertLess(t.index('id="k-tbody"'), t.index('src="/assets/kalkulator.js"'))
+            self.assertEqual(t.count('src="/assets/kalkulator.js"'), 1)
+
     def test_norsk_side_bruker_samme_skript_og_peker_til_engelsk(self):
         with open(os.path.join(en.ROT, "verktoy", "kalkulator", "index.html"), encoding="utf-8") as f:
             t = f.read()
