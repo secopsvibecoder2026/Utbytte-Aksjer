@@ -3968,6 +3968,19 @@ SBO, YAR), and the window was found for all 11. Not changed: the positive
 sentences still say «de siste fem årene» when the window is four years.
 Tests: `TestSamletEndring2112` (3, all error on the old code).
 
+## Five years without a dividend in the history FAQ (tallkontrollen 2026-12-21)
+
+The FAQ answer on the history read «I de hele årene 2021–2025 betalte … til
+sammen 0,00 kroner … Hvert av årene ga 0,00 kroner» on BINT, GOD, HEX, KOA,
+NKR, NOD and NRC. When every whole year in the window is 0,
+`_lag_faq_seksjon()` now says the company paid no dividend in those years,
+names the last earlier year with one from `utbytteaar` («Det siste utbyttet
+før det har vi registrert i 2014»), and keeps the sentence on this year's
+payment (GOD 2,50 kr). Without an earlier year no year is named.
+Simulated by regenerating every page with old and new code: only those seven
+stock pages change. Tests: `TestFaqUtenUtbytte2112` (3, two fail on the old
+code).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at

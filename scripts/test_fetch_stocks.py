@@ -8935,6 +8935,35 @@ class TestSamletEndring2112(unittest.TestCase):
         self.assertNotIn("lavere", fs._driver_selskapsledd(a, "Industri"))
 
 
+class TestFaqUtenUtbytte2112(unittest.TestCase):
+    """Fem år uten utbytte gir ikke «Hvert av årene ga 0,00 kroner» (tallkontrollen 2026-12-21)."""
+
+    NULL = {"2021": 0.0, "2022": 0.0, "2023": 0.0, "2024": 0.0, "2025": 0.0}
+
+    def svar(self, **ekstra):
+        a = {"ticker": "GOD", "navn": "Goodtech ASA", "valuta": "NOK", "utbytte_yield": 0,
+             "utbytte_per_aksje": 0, "pris": 15.0, "utbytte_forste_ar": 2010,
+             "utbytte_per_ar": self.NULL, "historiske_utbytter": []}
+        a.update(ekstra)
+        return fs._lag_faq_seksjon(a, "2026-12-21")[0]
+
+    def test_ingen_nullsetning(self):
+        t = self.svar(utbytteaar=[2010, 2012, 2014])
+        self.assertNotIn("0,00 kroner", t)
+        self.assertNotIn("til sammen", t)
+        self.assertIn("Goodtech ASA betalte ikke utbytte i noen av de hele årene 2021–2025", t)
+        self.assertIn("Det siste utbyttet før det har vi registrert i 2014.", t)
+
+    def test_hittil_i_aar(self):
+        t = self.svar(utbytteaar=[2014, 2026], historiske_utbytter=[{"ar": 2026, "utbytte": 2.5}])
+        self.assertIn("Hittil i 2026 er det betalt 2,50 kroner per aksje.", t)
+
+    def test_uten_tidligere_aar_ingen_aarstall(self):
+        t = self.svar()
+        self.assertNotIn("Det siste utbyttet", t)
+        self.assertIn("betalte ikke utbytte", t)
+
+
 class TestPeUtenAnslag(unittest.TestCase):
     """«P/E» er de siste tolv månedenes, aldri Yahoos forwardPE (tallkontroll 21.12.2026)."""
 
