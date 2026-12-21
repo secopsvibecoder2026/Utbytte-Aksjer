@@ -2210,8 +2210,7 @@ FASTE_SIDER = {
         "tittel": "Dividend calculator with reinvestment (DRIP) | exday.no",
         "beskr": "Project dividend income and portfolio value year by year, with or without "
                  "reinvesting the dividend, your own tax rate and inflation.",
-        "data": "kalkulator",
-        "skript": '\n<script src="/assets/kalkulator.js" defer></script>'},
+        "data": "kalkulator"},
     "how-to-calculate-dividends": {
         "forelder": ("Tools", VERKTOY_URL),
         "nb": "/utbyttekalkulator/", "smule": "How to calculate dividends",
@@ -2640,6 +2639,7 @@ def _kalkulator_blokk(aksjer, today):
       </div>
     </div>
   </div>
+  <script src="/assets/kalkulator.js"></script>
   <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mb-6">The calculator needs JavaScript.</p></noscript>"""
     bunn = f"""  <p class="text-sm text-gray-600 dark:text-gray-400 mt-8 les">The formulas behind the calculator,
     with worked examples: <a href="/en/how-to-calculate-dividends/" class="{_LENKE}">how to calculate dividend income yourself</a>.</p>

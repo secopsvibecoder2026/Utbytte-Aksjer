@@ -3996,6 +3996,13 @@ chose points 2, 3, 5 and 6, built one per PR.
   `BreadcrumbList`. Title, meta and the text inside `EN-KILDE` are unchanged.
   Measured at 320, 390 and 1280 px in both themes: no overflow, no script
   errors, the menu's theme button works. Test: `TestIngenDobbelTopplinje`.
+- **The calculator no longer jumps.** `assets/kalkulator.js` was loaded with
+  `defer`, so the results and the ten-row table appeared after the first paint
+  and pushed «Hva er DRIP?» down. It now stands without `defer` right after
+  `#k-resultat`, on `/verktoy/kalkulator/` and in `_DATABLOKKER` for
+  `/en/tools/dividend-calculator/`, and the back-to-top button is wired on
+  `DOMContentLoaded`. CLS at 390 px: 0,162 → 0 (Norwegian), 0,095 → 0,004
+  (English). Test: `TestKalkulatorEn.test_skriptet_tegner_resultatet_for_siden_vises`.
 
 ## App review of 2026-10-20
 
