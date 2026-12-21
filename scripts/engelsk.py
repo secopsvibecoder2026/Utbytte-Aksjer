@@ -1357,10 +1357,13 @@ def sektor_side_en(sektor, i_sektor, today):
     snitt = fs.sektor_snitt_yield(aksjer)
     hoyest = max([a.get("utbytte_yield") or 0 for a in aksjer if fs.i_rangering(a)] or [0])
     antall = f"{len(aksjer)} {'company' if len(aksjer) == 1 else 'companies'}"
-    sparebank = ""
+    artikkel = ""
     if sektor == "Finans" and har_fast_side_en(SPAREBANK_ARTIKKEL):
-        sparebank = (f'\n  <p class="les">Most of the banks here are savings banks with equity certificates: '
+        artikkel = (f'\n  <p class="les">Most of the banks here are savings banks with equity certificates: '
                      f'<a href="/en/{SPAREBANK_ARTIKKEL}/">why their dividends are steady</a>.</p>')
+    elif sektor == "Shipping" and har_fast_side_en(SHIPPING_ARTIKKEL):
+        artikkel = (f'\n  <p class="les">Read more: <a href="/en/{SHIPPING_ARTIKKEL}/">why shipping '
+                     f'dividends swing so much, and what to look at instead of P/E</a>.</p>')
     ruter = fs.tallruter_html([
         ("Companies", str(len(aksjer))),
         ("Average yield", pst(snitt, 1) if snitt else "—"),
@@ -1377,7 +1380,7 @@ def sektor_side_en(sektor, i_sektor, today):
   {_tabell_en([_rad_en(a, today, sektor_kol=False) for a in aksjer], f"{navn} stocks", sektor_kol=False)}
   <p class="note les">The average yield counts the companies that pay a dividend and leaves out those
   on their way off the exchange. The yield is the annual dividend measured against today's share price.</p>
-  {om}{sparebank}
+  {om}{artikkel}
   <p class="les"><a href="{SEKTORER_URL}">All sectors</a></p>"""
     tittel = f"{navn} dividend stocks on Oslo Børs | exday.no"
     if len(tittel) > fs.TITTEL_MAKS:
@@ -2246,6 +2249,12 @@ FASTE_SIDER = {
         "beskr": "Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. "
                  "What a certificate entitles you to, and why the dividend is so steady.",
         "artikkel": "Savings banks on Oslo Børs: why their dividends are steady year after year"},
+    "articles/norwegian-shipping-stocks": {
+        "nb": "/artikler/norske-shippingaksjer/", "smule": "Norwegian shipping stocks",
+        "tittel": "Norwegian shipping stocks: dividends, cycles and risk",
+        "beskr": "What the shipping companies on Oslo Børs have paid in dividends, why the amounts "
+                 "swing so much from quarter to quarter, and what to look at instead of P/E.",
+        "artikkel": "Norwegian shipping stocks and dividends: high yields, cycles and risk"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2289,6 +2298,7 @@ EX_ARTIKKEL = "articles/what-is-the-ex-dividend-date"
 YIELD_ARTIKKEL = "articles/what-is-dividend-yield"
 VEDTAK_ARTIKKEL = "articles/how-dividends-are-approved"
 SPAREBANK_ARTIKKEL = "articles/savings-banks-oslo-bors"
+SHIPPING_ARTIKKEL = "articles/norwegian-shipping-stocks"
 
 
 def har_fast_side_en(slug):

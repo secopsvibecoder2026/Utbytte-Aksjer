@@ -23,6 +23,7 @@ de samme tallene som det norske.
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -217,8 +218,8 @@ def _ord(tekst):
 def _tall(tekst):
     """Tall som mengde av sifferstrenger, uten tusen- og desimalskille. En
     HTML-tagg skiller to tall, så «<td>5</td><td>129 000 kr</td>» er 5 og 129000,
-    ikke 5129000."""
-    return {re.sub(r"\D", "", t) for t in re.findall(r"\d[\d\s.,]*\d|\d", re.sub(r"<[^>]+>", " | ", tekst))
+    ikke 5129000. Entiteter løses opp, så «5&nbsp;000» er 5000."""
+    return {re.sub(r"\D", "", t) for t in re.findall(r"\d[\d\s.,]*\d|\d", html.unescape(re.sub(r"<[^>]+>", " | ", tekst)))
             if re.sub(r"\D", "", t)}
 
 
