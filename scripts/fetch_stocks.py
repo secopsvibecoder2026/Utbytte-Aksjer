@@ -4496,6 +4496,47 @@ def hent_historiske_utbytter(dividends, hist_prices, years=5, current_price=0.0)
     return historiske, snitt_yield
 
 
+def vekst_periode(a, i_dag=None):
+    """(første år, beløp, siste år, beløp) som `utbytte_vekst_5ar` er regnet over.
+
+    beregn_utbytte_vekst() flytter første år ett år fram når det har flere
+    utbetalinger enn vanlig, så vinduet er fire eller fem år (HUNT: 2022–2025).
+    Vinduet finnes igjen ved å regne raten for begge mulige startår og ta det
+    som gir den lagrede verdien. Uten treff gir den None, og teksten nevner
+    ingen periode. Brukt der en negativ rate tidligere sto som «samlet sett
+    X % lavere i året enn for fem år siden» (ITERA 3,8 % mot faktisk 14,3 %,
+    tallkontrollen 2026-12-21).
+    """
+    vekst = a.get("utbytte_vekst_5ar")
+    if not vekst:
+        return None
+    siste = (i_dag or datetime.date.today()).year - 1
+    per = ordinaer_per_ar(a)
+    try:
+        slutt = float(per.get(str(siste)) or 0)
+    except (TypeError, ValueError):
+        return None
+    if slutt <= 0:
+        return None
+    for forste in (siste - 4, siste - 3):
+        try:
+            start = float(per.get(str(forste)) or 0)
+        except (TypeError, ValueError):
+            continue
+        if start <= 0:
+            continue
+        rate = ((slutt / start) ** (1 / (siste - forste)) - 1) * 100
+        if abs(round(rate, 1) - float(vekst)) <= 0.15:
+            return forste, start, siste, slutt
+    return None
+
+
+def _samlet_endring(periode):
+    """Samlet endring i prosent fra første til siste år i perioden."""
+    forste, start, siste, slutt = periode
+    return (slutt / start - 1) * 100
+
+
 def beregn_utbytte_vekst(dividends, years=5, i_dag=None):
     """CAGR for utbyttet mellom første og siste *hele* kalenderår i vinduet.
 
@@ -6611,10 +6652,14 @@ def _driver_selskapsledd(a, sektor):
                 f"Veksten i utbyttet har ligget på {_pst(vekst, 1)} i året over fem år{topp_ledd}"
             )
         elif vekst < 0:
-            setninger.append(
-                f"Utbyttet er samlet sett {_pst(abs(vekst), 1)} lavere i året enn "
-                f"for fem år siden"
-            )
+            # En årlig rate er ikke en samlet endring (tallkontrollen
+            # 2026-12-21): si hvor mye lavere siste år var, med årstallene.
+            periode = vekst_periode(a)
+            if periode:
+                setninger.append(
+                    f"Utbyttet for {periode[2]} var "
+                    f"{_pst(abs(_samlet_endring(periode)), 1)} lavere enn for {periode[0]}"
+                )
 
     # Hva payout sier om rommet framover. 0 betyr ukjent — ikke lav.
     if payout > 0:
@@ -7120,10 +7165,21 @@ def _lag_investor_vurdering(a, sektor_snitt):
             f"{_nf(opp_belop, 2)} NOK, mot {_nf(fjor_belop, 2)} NOK for {fjor_ar}."
         )
     elif vekst is not None and vekst < -5:
-        vurdering_deler.append(
-            f"Utbyttet har falt med {_pst(abs(vekst), 1)} per år de siste fem årene, "
-            f"noe som krever at investoren setter seg inn i hva som har drevet nedgangen."
-        )
+        # Vinduet kan være fire år (HUNT 2022–2025), så årene står i setningen.
+        periode = vekst_periode(a)
+        if periode:
+            vurdering_deler.append(
+                f"Fra {periode[0]} til {periode[2]} falt utbyttet med "
+                f"{_pst(abs(vekst), 1)} per år, til sammen "
+                f"{_pst(abs(_samlet_endring(periode)), 1)}. Det krever at investoren "
+                f"setter seg inn i hva som har drevet nedgangen."
+            )
+        else:
+            vurdering_deler.append(
+                f"Målt fra første til siste hele år har utbyttet falt med "
+                f"{_pst(abs(vekst), 1)} per år. Det krever at investoren setter "
+                f"seg inn i hva som har drevet nedgangen."
+            )
 
     vurdering_html = (
         f'<div class="vurdering-seksjon">'

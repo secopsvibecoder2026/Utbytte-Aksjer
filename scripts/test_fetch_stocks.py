@@ -8902,6 +8902,39 @@ class TestIteraArlig(unittest.TestCase):
         self.assertEqual(t["ITERA"].get("frekvens"), "Årlig")
 
 
+class TestSamletEndring2112(unittest.TestCase):
+    """En negativ femårsrate står som samlet endring med årstall (tallkontrollen 2026-12-21)."""
+
+    def _rad(self, per, vekst):
+        return {"ticker": "X", "navn": "X ASA", "sektor": "Industri", "frekvens": "Årlig",
+                "utbytte_per_ar": per, "utbytte_vekst_5ar": vekst, "ar_med_utbytte": 8,
+                "payout_ratio": 50, "historiske_utbytter": []}
+
+    def test_itera(self):
+        i = datetime.date.today().year - 1
+        per = {str(i - 4): 0.35, str(i - 3): 0.5, str(i - 2): 0.7, str(i - 1): 0.4, str(i): 0.3}
+        a = self._rad(per, -3.8)
+        self.assertEqual(fs.vekst_periode(a)[0], i - 4)
+        tekst = fs._driver_selskapsledd(a, "Industri")
+        self.assertNotIn("lavere i året", tekst)
+        self.assertIn(f"Utbyttet for {i} var 14,3", tekst)
+        self.assertIn(f"lavere enn for {i - 4}", tekst)
+
+    def test_hunt_fire_aar(self):
+        i = datetime.date.today().year - 1
+        per = {str(i - 4): 26.5247, str(i - 3): 26.5247, str(i - 2): 40.8481,
+               str(i - 1): 0.0, str(i): 0.3}
+        a = self._rad(per, -77.6)
+        self.assertEqual(fs.vekst_periode(a)[0], i - 3)
+        self.assertAlmostEqual(fs._samlet_endring(fs.vekst_periode(a)), -98.87, places=1)
+
+    def test_uten_treff_ingen_periode(self):
+        i = datetime.date.today().year - 1
+        a = self._rad({str(i - 4): 1.0, str(i): 1.0}, -10.0)
+        self.assertIsNone(fs.vekst_periode(a))
+        self.assertNotIn("lavere", fs._driver_selskapsledd(a, "Industri"))
+
+
 class TestPeUtenAnslag(unittest.TestCase):
     """«P/E» er de siste tolv månedenes, aldri Yahoos forwardPE (tallkontroll 21.12.2026)."""
 

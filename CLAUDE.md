@@ -3945,6 +3945,29 @@ and the lists that show its frequency change. The rate stays 0,20 kr; the next
 full fetch should label it «siste 12 mnd, uten engangsutbytte».
 Test: `TestIteraArlig` (1).
 
+## A negative five-year rate is a total change, with the years (tallkontrollen 2026-12-21)
+
+The driver text said «Utbyttet er samlet sett 3,8 % lavere i året enn for fem
+år siden» (ITERA). 3,8 % is the yearly rate; from 0,35 kr in 2021 to 0,30 kr in
+2025 the dividend fell 14,3 %. HUNT read «77,6 %», and its assessment «har
+falt med 77,6 % per år de siste fem årene», although `beregn_utbytte_vekst()`
+had moved the start to 2022 (2021 had more payments than usual).
+
+- `vekst_periode()` finds the window again: it computes the rate for both
+  possible start years from `ordinaer_per_ar()` and keeps the one that gives
+  the stored `utbytte_vekst_5ar`. No match gives None, and no period is named.
+- The driver text now reads «Utbyttet for 2025 var 14,3 % lavere enn for 2021»
+  (`_samlet_endring()`), and the assessment «Fra 2022 til 2025 falt utbyttet
+  med 77,6 % per år, til sammen 98,9 %». Without a period it reads «Målt fra
+  første til siste hele år …», with no «fem år».
+- No copy in `ui.js` or `engelsk.py`.
+
+Simulated by regenerating every page with old and new code: exactly the 11
+pages in the report change (ABG, AFG, AFK, ENTR, GYL, HUNT, ITERA, KID, NONG,
+SBO, YAR), and the window was found for all 11. Not changed: the positive
+sentences still say «de siste fem årene» when the window is four years.
+Tests: `TestSamletEndring2112` (3, all error on the old code).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
