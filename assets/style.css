@@ -1020,7 +1020,7 @@ section[id] { scroll-margin-top: 100px; }
   /* Tabeller med få kolonner og store tall (/bevegelser/) trenger ikke de faste breddene. */
   .tett-tabell.tett-auto { table-layout: auto; }
 }
-.kalender-lenke { margin-top: 0.75rem; }
+.kalender-lenke { margin-top: 0.75rem; margin-bottom: 1.5rem; }
 
 /* Kontrollene finnes bare med JavaScript (assets/utbyttekalender.js). */
 .kal-kontroller { display: flex; flex-direction: column; gap: 0.75rem; }

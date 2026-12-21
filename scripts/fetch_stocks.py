@@ -5785,7 +5785,7 @@ def _lag_analyse_tekst(a, sektor_snitt=None):
             kjop_str = f"{kjop_d.day}. {mnd[kjop_d.month-1]}"
             if dager > 0:
                 deler.append(
-                    f"Neste ex-dato er {_fmt_dato(ex)} — kjøp innen {kjop_str} for å motta "
+                    f"Neste ex-dato er {_fmt_dato(ex)}. Kjøp innen {kjop_str} for å motta "
                     # Beløpet bare når DNB eller børsmeldingen oppga det for nettopp
                     # denne ex-datoen — ellers kan det høre til en annen utbetaling
                     # (Telenor har to). Bare når det er erklært i NOK.
@@ -14206,7 +14206,7 @@ def lag_frekvens_blokker(grupper, dato=""):
         "        </tbody>",
         "      </table>",
         "",
-        '      <p class="text-xs text-gray-400 dark:text-gray-600 -mt-2">',
+        '      <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">',
         f"        {fra}Sykliske sektorer er {sykliske}. «År på rad» er den sammenhengende "
         "rekken av år med utbytte fram til i dag. Median yield er regnet over alle aksjene "
         "i gruppen, også dem som ikke betaler nå.",

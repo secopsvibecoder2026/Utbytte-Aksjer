@@ -4020,10 +4020,14 @@ chose points 2, 3, 5 and 6, built one per PR.
   Measured at 320, 390 and 1280 px in both themes: no link under 44 px in
   those sections, no overflow. Test: `TestTrykkflater2112`.
 
-Not built from the same review: the app's grey text (the app waits), the
-ranking marker inside the fixed stock cell (point 4), Norwegian and English
-calendar alike (point 7) and the dash and spacing in the stock page's date box
-(point 8).
+- **The date box on the stock page** read «Neste ex-dato er 15. feb 2027 —
+  kjøp innen 12. feb …», against SKRIVESTIL.md. It is two sentences now
+  (`_lag_analyse_tekst()`). «Historiske utbytter» stood right under the link to
+  the calendar; `.kalender-lenke` has `margin-bottom: 1.5rem` (24 px gap at 390
+  and 1280 px). Test: `TestDatoboks2112`.
+
+Not built from the same review: the app's grey text (the app waits) and the
+ranking marker inside the fixed stock cell (point 4).
 
 ## App review of 2026-10-20
 

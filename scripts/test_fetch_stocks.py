@@ -7088,6 +7088,10 @@ class TestKontrast2112(unittest.TestCase):
         for p in glob.glob(os.path.join(self.ROT, "artikler", "*", "index.html")):
             with open(p, encoding="utf-8") as f:
                 self.assertNotIn("text-gray-400 dark:text-gray-600", f.read(), p)
+        # Indeksen og malen datajobben skriver frekvensartikkelen fra.
+        with open(os.path.join(self.ROT, "artikler", "index.html"), encoding="utf-8") as f:
+            self.assertNotIn("text-gray-400 dark:text-gray-600", f.read())
+        self.assertNotIn("text-gray-400 dark:text-gray-600", open(fs.__file__, encoding="utf-8").read())
 
     def test_aksjesiden(self):
         css = fs.AKSJE_SIDE_CSS
@@ -7110,6 +7114,20 @@ class TestTrykkflater2112(unittest.TestCase):
         en_kilde = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "engelsk.py"), encoding="utf-8").read()
         for url in ("/en/this-week/", "/en/explore/"):
             self.assertIn(f'<a href="{url}" class="inline-flex items-center min-h-11 text-sm', en_kilde)
+
+
+class TestDatoboks2112(unittest.TestCase):
+    """Datoboksen hadde tankestrek («… 2027 — kjøp innen …»), og «Historiske utbytter»
+    sto klistret til lenken til kalenderen (designreviewet 21.12.2026)."""
+
+    def test_ingen_tankestrek_og_luft(self):
+        ex = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+        tekst = fs._lag_analyse_tekst({"ex_dato": ex, "sektor": "Energi", "utbytte_yield": 0})
+        self.assertNotIn("—", tekst)
+        self.assertIn(". Kjøp innen ", tekst)
+        css = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "assets", "style.css"), encoding="utf-8").read()
+        self.assertIn(".kalender-lenke { margin-top: 0.75rem; margin-bottom: 1.5rem; }", css)
 
 
 class TestTabellerHaandskrevneSider(unittest.TestCase):
