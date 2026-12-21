@@ -7100,6 +7100,18 @@ class TestKontrast2112(unittest.TestCase):
         self.assertIn("color:'+tf+'", graf)
 
 
+class TestTrykkflater2112(unittest.TestCase):
+    """«Andre topplister» var 37 px høye, og to lenker på /en/ 20 px
+    (designreviewet 21.12.2026)."""
+
+    def test_topplister_og_engelsk_forside(self):
+        kilde = inspect.getsource(fs)
+        self.assertIn(".relatert li a { display: flex; align-items: center; min-height: 2.75rem;", kilde)
+        en_kilde = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "engelsk.py"), encoding="utf-8").read()
+        for url in ("/en/this-week/", "/en/explore/"):
+            self.assertIn(f'<a href="{url}" class="inline-flex items-center min-h-11 text-sm', en_kilde)
+
+
 class TestTabellerHaandskrevneSider(unittest.TestCase):
     """/avnoteringer/, /bevegelser/ og /uke/ har samme tabellstil som resten av nettstedet
     (06.12.2026): `.data-tabell` eller `.tett-tabell` i style.css, ingen egne tabellregler,

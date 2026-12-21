@@ -4013,6 +4013,17 @@ chose points 2, 3, 5 and 6, built one per PR.
   green-600 / red-600 in light and green-400 / red-400 in dark (5,44:1 and
   7,40:1; the chart line keeps its colour), and `.konto-ok` is green-400 in
   dark mode (5,93:1). Test: `TestKontrast2112`.
+- **Tap targets.** The «Andre topplister» pills on the four toplists were
+  37 px high and are now 44 px (`.relatert li a`, `min-height: 2.75rem`).
+  «Next two weeks» and «Lists and calendars» on `/en/` were 20 px and now
+  carry `inline-flex items-center min-h-11`, as the Norwegian front page does.
+  Measured at 320, 390 and 1280 px in both themes: no link under 44 px in
+  those sections, no overflow. Test: `TestTrykkflater2112`.
+
+Not built from the same review: the app's grey text (the app waits), the
+ranking marker inside the fixed stock cell (point 4), Norwegian and English
+calendar alike (point 7) and the dash and spacing in the stock page's date box
+(point 8).
 
 ## App review of 2026-10-20
 

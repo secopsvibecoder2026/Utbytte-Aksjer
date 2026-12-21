@@ -2041,7 +2041,7 @@ def _uka_en(aksjer, today):
         '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="uka-tittel">',
         '    <div class="flex items-center justify-between mb-2">',
         '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">This week on Oslo Børs</h2>',
-        '      <a href="/en/this-week/" class="text-sm text-green-700 dark:text-green-400 hover:underline">Next two weeks</a>',
+        '      <a href="/en/this-week/" class="inline-flex items-center min-h-11 text-sm text-green-700 dark:text-green-400 hover:underline">Next two weeks</a>',
         "    </div>",
         f'    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">The next seven days from {dato(today.isoformat())}.</p>',
         '    <div class="grid gap-4 sm:grid-cols-3">', *kortene, "    </div>", "  </section>"])
@@ -2078,7 +2078,7 @@ def _sektorkort_en(aksjer, lenke=True):
         '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">',
         '    <div class="flex items-center justify-between mb-6">',
         '      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Explore by sector</h2>',
-        *(['      <a href="/en/explore/" class="text-sm text-green-700 dark:text-green-400 hover:underline">'
+        *(['      <a href="/en/explore/" class="inline-flex items-center min-h-11 text-sm text-green-700 dark:text-green-400 hover:underline">'
            "Lists and calendars</a>"] if lenke else []),
         "    </div>",
         '    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">', *kort, "    </div>", "  </section>"])

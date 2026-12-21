@@ -11342,7 +11342,7 @@ def generer_topplistesider(aksjer, root_dir):
     .relatert { margin-top: 2rem; }
     .relatert h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
     .relatert ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .relatert li a { display: block; border-radius: 0.5rem; padding: 0.4rem 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
+    .relatert li a { display: flex; align-items: center; min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
     .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
 
     body { background: #f9fafb; color: #111827; }
