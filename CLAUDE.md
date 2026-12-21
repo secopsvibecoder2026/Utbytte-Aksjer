@@ -4003,6 +4003,16 @@ chose points 2, 3, 5 and 6, built one per PR.
   `/en/tools/dividend-calculator/`, and the back-to-top button is wired on
   `DOMContentLoaded`. CLS at 390 px: 0,162 → 0 (Norwegian), 0,095 → 0,004
   (English). Test: `TestKalkulatorEn.test_skriptet_tegner_resultatet_for_siden_vises`.
+- **Small contrast faults.** The date line in 13 articles was
+  `text-gray-400 dark:text-gray-600` (2,49:1) and is now
+  `text-gray-500 dark:text-gray-400`, as the footer got in round 1. The four
+  translated articles carry the same class inside `EN-KILDE`, so their English
+  texts were saved again with the new class. On the stock page the month cells
+  in «Utbyttet gjennom året» went from 2,32:1 to 6,90:1 (light) and 3,07:1 to
+  5,76:1 (dark), the change in the price chart header («▲ +64,3 %») uses
+  green-600 / red-600 in light and green-400 / red-400 in dark (5,44:1 and
+  7,40:1; the chart line keeps its colour), and `.konto-ok` is green-400 in
+  dark mode (5,93:1). Test: `TestKontrast2112`.
 
 ## App review of 2026-10-20
 

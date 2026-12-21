@@ -7076,6 +7076,30 @@ class TestIngenDobbelTopplinje(unittest.TestCase):
                 self.assertIn('<nav class="brodsmule"', t)
 
 
+class TestKontrast2112(unittest.TestCase):
+    """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
+    (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
+    «▲» i kursgrafen (4,0:1) og haken i kontotypene i mørkt tema (2,84:1)."""
+
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def test_artikler(self):
+        import glob
+        for p in glob.glob(os.path.join(self.ROT, "artikler", "*", "index.html")):
+            with open(p, encoding="utf-8") as f:
+                self.assertNotIn("text-gray-400 dark:text-gray-600", f.read(), p)
+
+    def test_aksjesiden(self):
+        css = fs.AKSJE_SIDE_CSS
+        self.assertIn("letter-spacing: 0.02em; color: #4b5563;", css)
+        self.assertIn(".dark .mnd-celle { background: #1e293b; color: #9ca3af; }", css)
+        self.assertIn(".dark .konto-ok { color: #6fa98a; }", css)
+        graf = fs.kursgraf_html("EQNR", [{"d": "2026-01-02", "k": 300}, {"d": "2026-06-01", "k": 310},
+                                         {"d": "2026-09-01", "k": 320}, {"d": "2026-12-01", "k": 330}], "NOK")
+        self.assertIn("var tf=opp?(dkHdr?'#6fa98a':'#2f7352'):(dkHdr?'#cf7a72':'#a8433b');", graf)
+        self.assertIn("color:'+tf+'", graf)
+
+
 class TestTabellerHaandskrevneSider(unittest.TestCase):
     """/avnoteringer/, /bevegelser/ og /uke/ har samme tabellstil som resten av nettstedet
     (06.12.2026): `.data-tabell` eller `.tett-tabell` i style.css, ingen egne tabellregler,
