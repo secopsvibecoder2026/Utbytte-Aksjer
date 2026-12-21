@@ -135,11 +135,13 @@
     .dark .sub { color: #9ca3af; }
     .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
     h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     p { line-height: 1.6; }
     a { color: #275f45; } .dark a { color: #6fa98a; }
 
     .norsk-boks p { color: inherit; }
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
@@ -157,8 +159,6 @@
     .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
     .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
     .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
-    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
-    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
     .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
     .liste-tekst p { margin: 0 0 0.9rem; }
     .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
