@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; white-space: nowrap; }
+    .prose table.kompakt th, .prose table.kompakt td { padding: 0.5rem 0.6rem; }
+    .prose a { color: #2f7352; }
+    .dark .prose a { color: #6fa98a; }
+    .prose a:hover { text-decoration: underline; }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .callout-red {
+      border-color: #a8433b;
+      background: #fbf4f3;
+    }
+    .dark .callout-red { background: #2d0f0f; border-color: #cf7a72; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f3f7f5;
+      border: 1px solid #c6dccf;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.75rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s;
+    }
+    .tool-cta:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .dark .tool-cta:hover { border-color: #6fa98a; }
+    .prose a.tool-cta, .dark .prose a.tool-cta { color: inherit; }
+    .tool-cta-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: #3f8a63;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sector-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .dark .sector-badge { background: #1a0533; color: #cbd5e1; }
+    .sector-badge.badge-strategi { background: #f5edd8; color: #805a22; }
+    .dark .sector-badge.badge-strategi { background: #30210f; color: #dcc183; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Norwegian shipping stocks: dividends, cycles and risk</title>
+  <meta name="description" content="What the shipping companies on Oslo Børs have paid in dividends, why the amounts swing so much from quarter to quarter, and what to look at instead of P/E."/>
+  <link rel="canonical" href="https://exday.no/en/articles/norwegian-shipping-stocks/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/norske-shippingaksjer/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/norwegian-shipping-stocks/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/norske-shippingaksjer/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Norwegian shipping stocks: dividends, cycles and risk"/>
+  <meta property="og:description" content="What the shipping companies on Oslo Børs have paid in dividends, why the amounts swing so much from quarter to quarter, and what to look at instead of P/E."/>
+  <meta property="og:url" content="https://exday.no/en/articles/norwegian-shipping-stocks/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/norwegian-shipping-stocks/", "url": "https://exday.no/en/articles/norwegian-shipping-stocks/", "name": "Norwegian shipping stocks: dividends, cycles and risk", "description": "What the shipping companies on Oslo Børs have paid in dividends, why the amounts swing so much from quarter to quarter, and what to look at instead of P/E.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Norwegian shipping stocks", "item": "https://exday.no/en/articles/norwegian-shipping-stocks/"}]}, {"@type": "Article", "headline": "Norwegian shipping stocks and dividends: high yields, cycles and risk", "description": "What the shipping companies on Oslo Børs have paid in dividends, why the amounts swing so much from quarter to quarter, and what to look at instead of P/E.", "url": "https://exday.no/en/articles/norwegian-shipping-stocks/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/norwegian-shipping-stocks/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-06-06", "dateModified": "2026-10-09"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Norwegian shipping stocks</span></nav>
+<header class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="sector-badge">Sector</span>
+        <span class="sector-badge badge-strategi">Strategy</span>
+      </div>
+      <h1 class="side-h1 mb-3">
+        Norwegian shipping stocks and dividends: high yields, cycles and risk
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">
+        Oslo Børs has more listed shipping companies than almost any other exchange, and many of them pay out large amounts. The amounts also swing more than in any other sector. Here we look at what the companies have actually paid over the past year, why the dividend from one and the same company can become seven times as large in less than a year or fall by more than 80% from one quarter to the next, and what you can look at instead of P/E.
+      </p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">6 June 2026 · 13 min read</p>
+      <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-09">9 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+    </header>
+
+    <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 mb-8 text-sm" aria-label="Contents">
+      <p class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Contents</p>
+      <ol class="space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400">
+        <li><a href="#shippingmekka">Why Oslo Børs is a global centre for shipping stocks</a></li>
+        <li><a href="#sub-sektorer">The six segments</a></li>
+        <li><a href="#yield">Dividend yield: what has actually been paid</a></li>
+        <li><a href="#syklisitet">Cycles: the ups and downs of freight rates</a></li>
+        <li><a href="#valuta">Dollar exposure and the currency effect</a></li>
+        <li><a href="#analyse">What to look at instead of P/E</a></li>
+        <li><a href="#risiko">Risk factors</a></li>
+        <li><a href="#egnethet">Are shipping stocks right for you?</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose text-gray-700 dark:text-gray-300">
+
+      <h2 id="shippingmekka">Why Oslo Børs is a global centre for shipping stocks</h2>
+
+      <p>
+        Norway has been a major seafaring nation since the 1800s, and it shows on the exchange. The trade fair Nor-Shipping wrote in May 2025 that Oslo has become the world's leading marketplace for listed shipping companies, measured by the number of companies.
+      </p>
+
+      <p>
+        Many of the companies are Norwegian mainly in the sense that the shares trade in Oslo. Frontline is registered in Cyprus and run from Oslo, Hafnia is based in Singapore, and Okeanis Eco Tankers is managed from Greece. What most of them share is that the income comes in dollars. The dividend is usually declared in dollars too, but shareholders who hold the shares in the Norwegian central securities depository (VPS) are paid in kroner.
+      </p>
+
+      <p>
+        For a dividend investor, shipping is the sector where the dividend can be both the largest and the least predictable. In a good year the dividend can equal a tenth of the share price, and in a bad year it can disappear entirely. Anyone who needs a predictable amount every quarter will rarely find it here.
+      </p>
+
+      <h2 id="sub-sektorer">The six segments</h2>
+
+      <p>
+        Shipping is six quite different markets. A tanker company can have a record year while a car carrier cuts its dividend, and that is exactly what happened in 2026.
+      </p>
+
+      <h3>Crude oil and product tankers</h3>
+      <p>
+        Crude tankers come in the sizes VLCC, Suezmax and Aframax/LR2, while product tankers carry petrol, diesel and jet fuel. Earnings depend on how much oil needs to be moved and how far, and therefore on OPEC production, sanctions and detours. Here you find <strong>Frontline (<a href="/en/stocks/FRO/">FRO</a>)</strong>, <strong>Okeanis Eco Tankers (<a href="/en/stocks/OET/">OET</a>)</strong> and <strong>Hafnia (<a href="/en/stocks/HAFNI/">HAFNI</a>)</strong>, along with <strong>Hunter Group (<a href="/en/stocks/HUNT/">HUNT</a>)</strong>, which charters in VLCCs and charters them out again, and the newcomer <strong>Capital Tankers (<a href="/en/stocks/CAPT/">CAPT</a>)</strong>, which moved from Euronext Growth to Oslo Børs on 25 November 2026.
+      </p>
+
+      <h3>LNG and LPG</h3>
+      <p>
+        Gas carriers transport liquefied natural gas (LNG), which is kept at around minus 162 degrees Celsius, and liquefied petroleum gas (LPG) such as propane and butane. <strong>BW LPG (<a href="/en/stocks/BWLPG/">BWLPG</a>)</strong> describes itself as the world's largest owner and operator of VLGCs, the large LPG ships. <strong>ALNG (<a href="/en/stocks/ALNG/">ALNG</a>)</strong>, formerly Awilco LNG, has two LNG carriers and has not paid a dividend since 2024. Flex LNG was delisted from Oslo Børs in September 2025 and now trades only in New York (see <a href="/avnoteringer/" hreflang="nb">delisted companies</a>, in Norwegian).
+      </p>
+
+      <h3>Dry bulk</h3>
+      <p>
+        Dry bulk ships carry iron ore, coal, grain and other raw materials loose in the hold, and rates move above all with Chinese imports of ore and coal. <strong>Himalaya Shipping (<a href="/en/stocks/HSHP/">HSHP</a>)</strong> owns large Newcastlemax vessels and pays out money every month. <strong>Jinhui (<a href="/en/stocks/JIN/">JIN</a>)</strong> is managed from Hong Kong, and <strong>Western Bulk (<a href="/en/stocks/WEST/">WEST</a>)</strong> mostly charters its ships in instead of owning them. Golden Ocean was merged into the Belgian company <strong>CMB.TECH (<a href="/en/stocks/CMBTO/">CMBTO</a>)</strong> in August 2025, and its owners received CMB.TECH shares, which are now listed in Oslo. <strong>2020 Bulkers</strong> no longer belongs here: the company sold all its dry bulk ships in April 2026, bought anchor handling vessels for the offshore industry, and has been called <strong>AHTS Group (<a href="/en/stocks/AHTS/">AHTS</a>)</strong> since 10 December 2026.
+      </p>
+
+      <h3>Containers</h3>
+      <p>
+        <strong>MPC Container Ships (<a href="/en/stocks/MPCC/">MPCC</a>)</strong> does not run any container lines. It owns small and medium-sized container ships and lets them to the liner companies on time charters, which are contracts with a fixed day rate for a set period. It is the only pure container company among the shipping stocks we follow.
+      </p>
+
+      <h3>Car carriers (RoRo/PCC)</h3>
+      <p>
+        <strong>Höegh Autoliners (<a href="/en/stocks/HAUTO/">HAUTO</a>)</strong> and <strong>Wallenius Wilhelmsen (<a href="/en/stocks/WAWI/">WAWI</a>)</strong> carry cars, construction machinery and other rolling cargo between continents. According to Höegh, exports from China are what mainly drives demand now. Both have multi-year contracts with car makers and are building new ships that can run on LNG.
+      </p>
+
+      <h3>Chemical tankers and combination carriers</h3>
+      <p>
+        Chemical tankers have many separate tanks, often in stainless steel, so that one ship can take several cargoes on the same voyage. <strong>Stolt-Nielsen (<a href="/en/stocks/SNI/">SNI</a>)</strong> and <strong>Odfjell (<a href="/en/stocks/ODF/">ODF</a> and <a href="/aksjer/ODFB/" hreflang="nb">ODFB</a>)</strong> are two of the large companies in the world market and also own tank terminals, alone or with partners. <strong>Stainless Tankers (<a href="/aksjer/STST/" hreflang="nb">STST</a>)</strong> is in the process of selling its entire fleet. <strong>Klaveness Combination Carriers (<a href="/en/stocks/KCC/">KCC</a>)</strong> carries liquid cargo one way and dry cargo the other, so its ships rarely sail empty.
+      </p>
+
+      <h2 id="yield">Dividend yield: what has actually been paid</h2>
+
+      <p>
+        The table shows what the companies paid per share in the twelve months to 9 October 2026, counted by ex-dividend date, and what that amounts to against the closing price that day. We show what has been paid and not an estimate for next year, because an estimate rarely holds in this sector.
+      </p>
+
+      <table class="kompakt">
+        <thead>
+          <tr><th>Company</th><th class="tall">Yield</th><th class="tall">Paid, 12 months</th><th class="tall">Price 9 Oct</th><th class="tall">Payments</th><th>Segment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Okeanis (OET)</td><td class="tall">10.2%</td><td class="tall">NOK 91.44</td><td class="tall">NOK 896.00</td><td class="tall">4</td><td>Crude tankers</td></tr>
+          <tr><td>Frontline (FRO)</td><td class="tall">10.9%</td><td class="tall">NOK 59.18</td><td class="tall">NOK 543.60</td><td class="tall">4</td><td>Crude tankers</td></tr>
+          <tr><td>Hafnia (HAFNI)</td><td class="tall">10.3%</td><td class="tall">NOK 10.64</td><td class="tall">NOK 103.30</td><td class="tall">4</td><td>Product tankers</td></tr>
+          <tr><td>BW LPG (BWLPG)</td><td class="tall">9.7%</td><td class="tall">NOK 24.60</td><td class="tall">NOK 252.40</td><td class="tall">4</td><td>LPG</td></tr>
+          <tr><td>Himalaya (HSHP)</td><td class="tall">9.1%</td><td class="tall">NOK 15.71</td><td class="tall">NOK 173.00</td><td class="tall">12</td><td>Dry bulk</td></tr>
+          <tr><td>Klaveness (KCC)</td><td class="tall">6.7%</td><td class="tall">NOK 7.08</td><td class="tall">NOK 105.40</td><td class="tall">4</td><td>Combination</td></tr>
+          <tr><td>Höegh (HAUTO)</td><td class="tall">6.4%</td><td class="tall">NOK 11.87</td><td class="tall">NOK 184.60</td><td class="tall">4</td><td>Car carriers</td></tr>
+          <tr><td>Wallenius Wilh. (WAWI)</td><td class="tall">9.0%</td><td class="tall">NOK 15.51</td><td class="tall">NOK 173.00</td><td class="tall">2</td><td>Car carriers</td></tr>
+          <tr><td>Odfjell A (ODF)</td><td class="tall">7.4%</td><td class="tall">NOK 9.61</td><td class="tall">NOK 129.20</td><td class="tall">2</td><td>Chemicals</td></tr>
+          <tr><td>Stolt-Nielsen (SNI)</td><td class="tall">5.4%</td><td class="tall">NOK 19.15</td><td class="tall">NOK 356.50</td><td class="tall">2</td><td>Chemicals</td></tr>
+          <tr><td>MPC Container (MPCC)</td><td class="tall">6.0%</td><td class="tall">NOK 1.75</td><td class="tall">NOK 28.94</td><td class="tall">4</td><td>Containers</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400">Source: exday.no (the dividend series from Yahoo Finance) and closing prices on 9 October 2026, checked against the companies' notices on NewsWeb. The yield is the amount paid over the last 12 months divided by the price. See the stock pages for current figures.</p>
+
+      <p>
+        Two of the figures need an explanation. In September 2026 Frontline paid a one-off dividend of USD 0.80 per share after selling two VLCCs, on top of USD 2.61 for the second quarter. Without it the total would have been about an eighth lower. Wallenius Wilhelmsen has added an extraordinary part to the ordinary dividend in both of its last two payments: USD 0.47 of 1.01 for the second half of 2025 and USD 0.24 of 0.61 for the first half of 2026. The tanker companies at the top also had a highly unusual 2026 (see the next section), so their yields reflect a peak year.
+      </p>
+
+      <h3>The companies that are not in the table</h3>
+      <ul>
+        <li><strong>AHTS Group</strong>, called 2020 Bulkers until December 2026, paid out the proceeds from selling its whole fleet in April 2026. The amount is many times the share price afterwards.</li>
+        <li><strong>Stainless Tankers</strong>, <strong>Hunter Group</strong> and <strong>Capital Tankers</strong> have made all or part of their distributions as repayment of paid-in capital, not as dividends. Stainless Tankers is also selling its fleet.</li>
+        <li><strong>CMB.TECH</strong> has been listed in Oslo only since August 2025. Its distribution in June 2026 was USD 0.20 in dividend and USD 0.44 from the share premium account.</li>
+        <li><strong>ALNG</strong> has not paid since 2024, <strong>Jinhui</strong> usually pays once a year, and <strong>Western Bulk</strong> paid nothing for the first and second quarters of 2026.</li>
+      </ul>
+
+      <p>
+        For a private shareholder resident in Norway, repaid capital is normally not taxed when it is paid out. The amount is deducted from the cost basis, and the tax comes as a larger gain when the shares are sold. An ordinary dividend is taxed at an effective 37.84% of the part above the shielding deduction. See <a href="/artikler/utbytte-og-skatt/" hreflang="nb">the article on dividends and tax</a> (in Norwegian). If you live elsewhere, your own country's rules decide.
+      </p>
+
+      <div class="callout callout-green">
+        <strong>Why not a five-year average?</strong> An average over five years mixes peaks and troughs into a figure that none of the years resembled. The stock pages show both what has been paid over the last twelve months and year by year, and the running yield, which is an estimate.
+      </div>
+
+      <a href="/en/stocks/sectors/shipping/" class="tool-cta">
+        <div class="tool-cta-icon">
+          <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-700 dark:text-green-400 text-sm">The shipping stocks on exday.no</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Dividend, ex-dividend date and history for every stock in the sector</p>
+        </div>
+      </a>
+
+      <h2 id="syklisitet">Cycles: the ups and downs of freight rates</h2>
+
+      <p>
+        Freight rates, and with them the dividend, can change sharply from one quarter to the next. The table shows the dividend at seven companies from the third quarter of 2025 to the second quarter of 2026, as the companies themselves reported it to Oslo Børs.
+      </p>
+
+      <table class="kompakt">
+        <thead>
+          <tr><th>Company</th><th class="tall">3rd qtr<br>2025</th><th class="tall">4th qtr<br>2025</th><th class="tall">1st qtr<br>2026</th><th class="tall">2nd qtr<br>2026</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Okeanis</td><td class="tall">0.75</td><td class="tall">1.55</td><td class="tall">2.00</td><td class="tall">5.25</td></tr>
+          <tr><td>Frontline</td><td class="tall">0.19</td><td class="tall">1.03</td><td class="tall">1.55</td><td class="tall">2.61*</td></tr>
+          <tr><td>Hafnia</td><td class="tall">0.15</td><td class="tall">0.18</td><td class="tall">0.29</td><td class="tall">0.50</td></tr>
+          <tr><td>BW LPG</td><td class="tall">0.40</td><td class="tall">0.57</td><td class="tall">0.67</td><td class="tall">0.95</td></tr>
+          <tr><td>Klaveness</td><td class="tall">0.12</td><td class="tall">0.08</td><td class="tall">0.25</td><td class="tall">0.30</td></tr>
+          <tr><td>Höegh</td><td class="tall">0.16</td><td class="tall">0.52</td><td class="tall">0.49</td><td class="tall">0.08</td></tr>
+          <tr><td>MPC Container</td><td class="tall">0.05</td><td class="tall">0.05</td><td class="tall">0.04</td><td class="tall">0.04</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400">US dollars per share, rounded to two decimals. The quarter is the period the dividend relates to, and the money usually arrives one to three months after the quarter ends. *A one-off dividend of USD 0.80 came in addition. Source: the companies' dividend notices on NewsWeb.</p>
+
+      <p>
+        At Okeanis the dividend became seven times as large in three quarters, and Frontline went from USD 0.19 to USD 2.61. Over the same period Höegh Autoliners fell from USD 0.49 to USD 0.08, a drop of 83% from the first to the second quarter. The company pointed to more expensive fuel, for which customers pay a surcharge only five to six months later, and a one-time rearrangement of cargo that tied up cash. Because its policy is to pay out the cash above a fixed minimum balance, this went straight into the dividend.
+      </p>
+
+      <p>
+        The figures for the third quarter of 2026 came in October and November. Okeanis raised its dividend to USD 7.00, BW LPG to 1.30 and Klaveness to 0.36, while Frontline went down to 2.38. Höegh Autoliners was back at USD 0.52, and MPC Container Ships stayed at 0.04.
+      </p>
+
+      <h3>Five years with MPC Container Ships</h3>
+      <p>
+        The container market boomed during the pandemic. MPCC paid its first dividend in 2022, and it has fallen every year since.
+      </p>
+
+      <table>
+        <thead>
+          <tr><th>Year</th><th class="tall">MPCC dividend per share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2021</td><td class="tall">NOK 0.00</td></tr>
+          <tr><td>2022</td><td class="tall">NOK 9.24</td></tr>
+          <tr><td>2023</td><td class="tall">NOK 7.03</td></tr>
+          <tr><td>2024</td><td class="tall">NOK 4.92</td></tr>
+          <tr><td>2025</td><td class="tall">NOK 2.75</td></tr>
+          <tr><td>Last 12 months, to 9 October 2026</td><td class="tall">NOK 1.75</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400">Source: exday.no (the dividend series from Yahoo Finance), counted by ex-dividend date. The amounts in kroner are also affected by the dollar rate at the time of payment.</p>
+
+      <p>
+        The Red Sea crisis pushed container rates up in 2024, but it did not lift MPCC's dividend that year. The ships are let on fixed time charters, so higher market rates take effect only when a contract expires and the ship is let again. At the same time, part of the money goes to new ships.
+      </p>
+
+      <h3>What drives freight rates?</h3>
+      <p>
+        On the <strong>demand side</strong>, both volume and distance count. A detour around Africa ties up a ship for several weeks longer than the voyage through the Suez Canal, and for the market it works as if the fleet had become smaller. On the <strong>supply side</strong>, what matters is the order book, meaning how many ships are under construction, and how many old ships are scrapped. A new ship usually takes two to three years from order to delivery, so supply cannot increase quickly when rates rise.
+      </p>
+
+      <p>
+        <strong>Geopolitics</strong> can move rates more than anything else, and recent years have given two examples. The Houthi attacks in the Red Sea from late 2023 led many shipping companies to sail around the Cape of Good Hope. In early March 2026 Iran's Revolutionary Guard declared the Strait of Hormuz closed. The strait is the only way out of the Persian Gulf by sea, and traffic fell sharply while many tankers were left stuck in the Gulf. In September 2026 it cost more than one million dollars a day for the first time to charter a VLCC from the Persian Gulf to China, according to figures from the Baltic Exchange reported by gCaptain. That is much of the background to the high tanker dividends in 2026.
+      </p>
+
+      <div class="callout callout-warn">
+        <strong>Important:</strong> A high dividend after a record quarter is not a promise about the next one. When rates fall, the dividend falls with them, often within one or two quarters.
+      </div>
+
+      <h2 id="valuta">Dollar exposure and the currency effect</h2>
+
+      <p>
+        Most of the companies earn their money in dollars and keep their accounts in dollars. The dividend is therefore declared in dollars and converted to kroner before it is paid to shareholders in VPS, so the amount in kroner depends on the dollar rate that day. This is what a dividend of USD 1.50 per share would have been in kroner at the average rate in some different periods:
+      </p>
+
+      <table class="kompakt">
+        <thead>
+          <tr><th>Period</th><th class="tall">USD/NOK, average</th><th class="tall">USD 1.50 in kroner</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2014</td><td class="tall">6.30</td><td class="tall">NOK 9.45</td></tr>
+          <tr><td>2021</td><td class="tall">8.60</td><td class="tall">NOK 12.90</td></tr>
+          <tr><td>2023</td><td class="tall">10.56</td><td class="tall">NOK 15.85</td></tr>
+          <tr><td>2024</td><td class="tall">10.74</td><td class="tall">NOK 16.11</td></tr>
+          <tr><td>2025</td><td class="tall">10.39</td><td class="tall">NOK 15.59</td></tr>
+          <tr><td>September 2026</td><td class="tall">9.38</td><td class="tall">NOK 14.07</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400">Source: Norges Bank, average of daily rates for each year (for September 2026 the average for the month).</p>
+
+      <p>
+        From 2021 to 2024 the same dollar dividend gave 25% more kroner, without anything having changed in the freight market. From 2024 to September 2026 the amount in kroner became 13% lower. Over the decade from 2014 to 2024 the dollar rose by 70% against the krone.
+      </p>
+
+      <p>
+        The yield as a percentage is affected less. For shares that also trade in New York, the price in Oslo in practice follows the price there converted to kroner, so when the dollar weakens, both the dividend and the share price fall in kroner. What you notice is the amount in kroner in your account.
+      </p>
+
+      <h2 id="analyse">What to look at instead of P/E</h2>
+
+      <p>
+        P/E says little about shipping companies. Earnings swing so much that P/E becomes low at the top of the cycle, when the share is often expensive, and high or impossible to calculate at the bottom. These are the measures the industry itself uses:
+      </p>
+
+      <h3>NAV, net asset value</h3>
+      <p>
+        NAV is the market value of the fleet, based on broker valuations of comparable second-hand ships, plus other assets and minus net debt, divided by the number of shares. If the share trades below NAV, the market values the company at less than its ships could have been sold for. That may mean the share is cheap, or that the market expects lower rates and falling ship values.
+      </p>
+
+      <h3>TCE rate (Time Charter Equivalent)</h3>
+      <p>
+        TCE is income per ship per day after voyage costs such as fuel and port charges, and it makes it possible to compare a ship in the spot market with one on a time charter. Compare it with the break-even rate, which is what the ship must earn to cover operations, administration, interest and debt repayments. If TCE stays below break-even over time, there is little left for dividends.
+      </p>
+
+      <h3>Charter coverage and contract length</h3>
+      <p>
+        A company with most of its fleet on multi-year time charters largely knows what it will earn over the next year, but misses the upside when rates rise. MPC Container Ships states in every quarterly report how large a share of the coming ship days is already let. A company in the spot market, such as Okeanis, gets the full effect both ways. Nor does a time charter always mean a fixed rate: Himalaya Shipping has let its ships at a rate that follows the Baltic index for capesize vessels.
+      </p>
+
+      <h3>Dividend policy</h3>
+      <p>
+        The companies have very different rules for how much is paid out. Some examples from their own guidelines:
+      </p>
+      <ul>
+        <li>Frontline aims for a quarterly dividend equal or close to adjusted earnings per share.</li>
+        <li>Hafnia pays out between half and nine-tenths of adjusted earnings, depending on how high its debt is relative to the value of the ships.</li>
+        <li>BW LPG pays out half of the profit in its shipping business, and more when debt is low enough.</li>
+        <li>Odfjell and MPC Container Ships pay out half of adjusted net profit.</li>
+        <li>Klaveness Combination Carriers pays out at least four-fifths of adjusted free cash flow.</li>
+        <li>Höegh Autoliners pays out the cash above a fixed minimum balance.</li>
+      </ul>
+      <p>
+        A high share gives a high yield in good times and quick cuts in bad ones. A policy that depends on debt or cash can give a lower dividend even in a year with good earnings. There is more on the payout ratio in <a href="/artikler/hva-er-payout-ratio/" hreflang="nb">the article on payout ratios</a> (in Norwegian).
+      </p>
+
+      <h3>Order book and fleet renewal</h3>
+      <p>
+        The order book is the ships that have been ordered but not delivered, usually measured as a share of the fleet sailing today. A large order book means that a lot of new capacity will arrive in the coming years and push rates down when the ships are delivered. In the summer of 2022 the order book for crude and product tankers was only 5.1% of the fleet, the lowest share since 1996, according to the industry association BIMCO. That is why little new capacity arrived in the years that followed.
+      </p>
+
+      <a href="/en/tools/dividend-calculator/" class="tool-cta">
+        <div class="tool-cta-icon">
+          <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-700 dark:text-green-400 text-sm">Dividend calculator</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Work out dividends over time at different yields</p>
+        </div>
+      </a>
+
+      <h2 id="risiko">Risk factors</h2>
+
+      <p>
+        These are the most important risks, and most of them are outside the companies' control:
+      </p>
+
+      <h3>1. Volatile rates</h3>
+      <p>
+        As the tables above show, the dividend can become many times larger or smaller in the course of a year. Most of the companies pay out a share of earnings or cash flow and not a fixed amount, so when rates fall, the dividend falls quickly.
+      </p>
+
+      <h3>2. Regulation (IMO, EU and emissions)</h3>
+      <p>
+        Since 1 January 2023 the UN's maritime organisation, the IMO, has set requirements for the energy efficiency of ships (EEXI) and given them an annual rating for carbon intensity (CII). In the EU, ships of 5,000 gross tonnes and above have been part of the emissions trading system EU ETS since January 2024, phased in gradually: allowances for 40% of emissions in 2024, 70% in 2025 and all of them from 2026. FuelEU Maritime sets requirements for the fuel from 2025. The rules make older ships more expensive to run and may force lower speeds, conversions or earlier scrapping. That costs money that could otherwise have gone to dividends, but it can also tighten the supply of ships.
+      </p>
+
+      <h3>3. Geopolitics and disrupted routes</h3>
+      <p>
+        Closures and detours often lift rates, but they also bring higher insurance costs, danger to ships and crews and less certain income, and they do not hit everyone equally. Western Bulk dropped its dividend for the first quarter of 2026 and pointed among other things to three ships waiting to get through the Strait of Hormuz.
+      </p>
+
+      <h3>4. Capital structure and refinancing risk</h3>
+      <p>
+        A contract for a new VLCC cost around 130 million dollars in 2026, according to the shipbroker Allied. The companies finance their fleets with a lot of debt, often bank loans or sale and leaseback, and interest and repayments come before the dividend. Loan terms can also stop distributions. At Hafnia the loan agreements can halt dividends if the terms are breached, and ALNG has been given a two-year break from repayments, with the deferred amounts added in 2029 and 2030. High debt and falling rates are a dangerous combination.
+      </p>
+
+      <h3>5. Company risk and place of registration</h3>
+      <p>
+        Many of the companies are registered outside Norway: Stolt-Nielsen, Himalaya Shipping, Jinhui and AHTS Group in Bermuda, Okeanis Eco Tankers and Capital Tankers in the Marshall Islands, Frontline in Cyprus and CMB.TECH in Belgium. Hafnia and BW LPG moved from Bermuda to Singapore in 2024. The company law of the country of registration then applies and not the Norwegian Public Limited Liability Companies Act, so the rules for general meetings and the protection of minority shareholders may differ. Look at who controls the company.
+      </p>
+
+      <p>
+        The home country also decides whether the share can be held in a Norwegian <a href="/artikler/aksjesparekonto-ask/" hreflang="nb">share savings account (ASK)</a>, which is open only to taxpayers resident in Norway (the article is in Norwegian). According to the Norwegian Tax Administration, the account is only for listed shares in companies resident in the EEA. Companies registered in Bermuda or Singapore, such as Stolt-Nielsen, Himalaya Shipping, Jinhui, Hafnia and BW LPG, can therefore not be held there. Shares on Euronext Growth, such as Western Bulk and Stainless Tankers, have not been allowed either. On 14 December 2026 the Norwegian parliament voted to open the account to such shares, with effect from the 2027 income year. The requirement that the company is resident in the EEA stands.
+      </p>
+
+      <p>
+        The home country may also deduct withholding tax. The Belgian company CMB.TECH stated that its dividend in December 2025 was subject in full to 30% withholding tax unless an exemption or reduction applies, while the part of the June 2026 distribution that came from the share premium account was free of withholding tax. How withholding tax is credited against Norwegian tax is covered in <a href="/artikler/utbytte-og-skatt/#utenlandske" hreflang="nb">the article on dividends and tax</a> (in Norwegian).
+      </p>
+
+      <p>
+        If you live outside Norway, Norwegian companies such as Höegh Autoliners and MPC Container Ships deduct 25% withholding tax from the dividend, or less if a tax treaty gives a lower rate. For companies registered in other countries, the rules of that country apply. The tax section on each company page says where the company is registered.
+      </p>
+
+      <h3>6. Currency risk</h3>
+      <p>
+        A stronger krone gives fewer kroner for the same dollar dividend, even if the business is doing just as well. From 2021 to 2024 the dollar rate alone gave a quarter more kroner.
+      </p>
+
+      <div class="callout callout-red">
+        <strong>Do not underestimate the order book.</strong> High rates lead the companies to order new ships, and the ships arrive two to three years later, often many at once. There were orders for 139 new VLCCs from January to July 2026, and the tanker order book rose to around a quarter of the current fleet measured by capacity, according to the shipbroker Allied. In the summer of 2022 the share for crude and product tankers was 5.1%.
+      </div>
+
+      <h2 id="egnethet">Are shipping stocks right for you?</h2>
+
+      <p>
+        Shipping is best suited to investors who:
+      </p>
+      <ul>
+        <li>understand and accept that the dividend can swing sharply from quarter to quarter and from year to year</li>
+        <li>have a <strong>long time horizon</strong> and can sit through weak periods without having to sell</li>
+        <li>follow the freight market, or are willing to read the companies' quarterly reports</li>
+        <li>do not depend on a particular dividend amount for fixed expenses</li>
+      </ul>
+
+      <p>
+        If you need a steady and predictable amount every year, shipping is a poor fit for that part of the portfolio. How large a share the sector should have is for you to decide.
+      </p>
+
+      <p>
+        Some features give a steadier dividend, but none of them is a guarantee. Long contracts dampen the swings, and Stolt-Nielsen has a large terminal business that can soften a weak year at sea. Even so, the dividend at Höegh Autoliners fell by 83% in one quarter, despite multi-year contracts with car makers, because the dividend policy follows the cash and not the contracts. Low debt gives room to keep the dividend up for longer when rates fall.
+      </p>
+
+      <div class="callout callout-green">
+        <strong>Tip:</strong> It is easier to get to know one segment well, for example LPG or car carriers, than to follow all of them at once. The quarterly reports of the companies in the segment often explain the market better than any newspaper article.
+      </div>
+
+    </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
