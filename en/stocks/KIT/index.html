@@ -157,9 +157,9 @@
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
     .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #9ca3af; background: #f1f5f9; border-radius: 0.25rem; }
+    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
     .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #64748b; }
+    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
     .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
     @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
@@ -181,6 +181,7 @@
     .konto-rad strong { font-size: 0.875rem; }
     .konto-rad p { font-size: 0.8rem; color: #4b5563; margin: 0.2rem 0 0; line-height: 1.5; }
     .konto-ok { font-size: 1rem; color: #2f7352; flex-shrink: 0; margin-top: 0.1rem; }
+    .dark .konto-ok { color: #6fa98a; }
     .konto-nei { font-size: 1rem; color: #a8433b; flex-shrink: 0; margin-top: 0.1rem; }
     .dark .konto-rad { background: #0f251b; border-color: #214d39; }
     .dark .konto-rad p { color: #9ca3af; }
@@ -459,7 +460,8 @@
       var end=((pr[n-1]-pr[0])/pr[0]*100).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
       var hdr=document.getElementById('kurs-header-KIT');
       var dkHdr=document.documentElement.classList.contains('dark');
-      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+fg+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
+      var tf=opp?(dkHdr?'#6fa98a':'#2f7352'):(dkHdr?'#cf7a72':'#a8433b');
+      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+tf+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
       var cv=document.getElementById('kurs-canvas-KIT'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
@@ -497,7 +499,7 @@
   })();
   </script>
 </div>
-  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>11 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Apr</dd></div><div><dt>5-year average yield</dt><dd>0.54%</dd></div><div><dt>Years with dividend</dt><dd>16</dd></div><div><dt>P/E</dt><dd>24.7</dd></div><div><dt>Payout ratio</dt><dd>17%</dd></div><div><dt>Market cap</dt><dd>NOK 20.6 bn</dd></div></dl>
+  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>11 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Apr</dd></div><div><dt>5-year average yield</dt><dd>0.54%</dd></div><div><dt>Years with dividend</dt><dd>16</dd></div><div><dt>P/E</dt><dd>23.9</dd></div><div><dt>Payout ratio</dt><dd>17%</dd></div><div><dt>Market cap</dt><dd>NOK 20.6 bn</dd></div></dl>
   <p class="note">Figures fetched 21 Dec 2026.</p>
   <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 0.70</td><td class="tall">0.74%</td></tr><tr><td>2025</td><td class="tall">NOK 0.35</td><td class="tall">0.37%</td></tr><tr><td>Average 2024–25</td><td class="tall">NOK 0.55</td><td class="tall">0.59%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 0.53</td><td class="tall">0.57%</td></tr><tr><td>Average 2022–25</td><td class="tall">NOK 0.46</td><td class="tall">0.49%</td></tr><tr><td>Average 2021–25</td><td class="tall">NOK 0.51</td><td class="tall">0.54%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
   <h2 id="about">About the company</h2><div class="om les"><p>The electronics Kitron makes end up in other companies&#x27; products. The company is a contract manufacturer that develops, industrialises and produces circuit boards, cables and fully assembled units to order. The head office is at Billingstad outside Oslo, and the factories are in the Nordic countries, Central and Eastern Europe, Asia and the United States.</p><p>Customers are spread across five markets, and one of them has taken over. Defence and aerospace is now the largest part and the core of both growth and profitability, while industry, connected devices, electrification and medical devices swing more with the business cycle. The defence push was strengthened in January 2026, when Kitron took over the Swedish company DeltaNordic, which makes rugged electronics and electrical systems for defence, mining and infrastructure. The purchase was paid for with cash, new shares and an earn-out that depends on revenue, and a private placement in the autumn of 2025 raised much of the money. The model ties up capital in inventory and receivables, and access to components is a risk the company itself points to.</p><p>The accounts are kept in euros, while the dividend is paid in kroner. The dividend policy gives a wide range: the board can pay out between one fifth and three fifths of profit, and where in the range it lands depends on financial position and investment plans. The dividend for 2025 was doubled from the year before. No owner controls the company, and Folketrygdfondet, which manages the Norwegian state&#x27;s domestic pension fund, is the largest shareholder.</p></div>

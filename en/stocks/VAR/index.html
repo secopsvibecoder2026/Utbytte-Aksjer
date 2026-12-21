@@ -157,9 +157,9 @@
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
     .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #9ca3af; background: #f1f5f9; border-radius: 0.25rem; }
+    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
     .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #64748b; }
+    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
     .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
     @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
@@ -181,6 +181,7 @@
     .konto-rad strong { font-size: 0.875rem; }
     .konto-rad p { font-size: 0.8rem; color: #4b5563; margin: 0.2rem 0 0; line-height: 1.5; }
     .konto-ok { font-size: 1rem; color: #2f7352; flex-shrink: 0; margin-top: 0.1rem; }
+    .dark .konto-ok { color: #6fa98a; }
     .konto-nei { font-size: 1rem; color: #a8433b; flex-shrink: 0; margin-top: 0.1rem; }
     .dark .konto-rad { background: #0f251b; border-color: #214d39; }
     .dark .konto-rad p { color: #9ca3af; }
@@ -459,7 +460,8 @@
       var end=((pr[n-1]-pr[0])/pr[0]*100).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
       var hdr=document.getElementById('kurs-header-VAR');
       var dkHdr=document.documentElement.classList.contains('dark');
-      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+fg+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
+      var tf=opp?(dkHdr?'#6fa98a':'#2f7352'):(dkHdr?'#cf7a72':'#a8433b');
+      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+tf+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
       var cv=document.getElementById('kurs-canvas-VAR'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
@@ -497,7 +499,7 @@
   })();
   </script>
 </div>
-  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>9 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Feb, Jun, Aug, Nov</dd></div><div><dt>4-year average yield</dt><dd>9.83%</dd></div><div><dt>Years with dividend</dt><dd>5</dd></div><div><dt>P/E</dt><dd>7.6</dd></div><div><dt>Payout ratio</dt><dd>86%</dd></div><div><dt>Market cap</dt><dd>NOK 120.9 bn</dd></div></dl>
+  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>9 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Feb, Jun, Aug, Nov</dd></div><div><dt>4-year average yield</dt><dd>9.83%</dd></div><div><dt>Years with dividend</dt><dd>5</dd></div><div><dt>P/E</dt><dd>7.8</dd></div><div><dt>Payout ratio</dt><dd>86%</dd></div><div><dt>Market cap</dt><dd>NOK 120.9 bn</dd></div></dl>
   <p class="note">Figures fetched 21 Dec 2026.</p>
   <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 5.04</td><td class="tall">11.45%</td></tr><tr><td>2025</td><td class="tall">NOK 4.89</td><td class="tall">11.10%</td></tr><tr><td>Average 2024–25</td><td class="tall">NOK 4.79</td><td class="tall">10.88%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 4.75</td><td class="tall">10.78%</td></tr><tr><td>Average 2022–25</td><td class="tall">NOK 4.33</td><td class="tall">9.83%</td></tr><tr><td>Average 2022–25</td><td class="tall">NOK 4.33</td><td class="tall">9.83%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
   <h2 id="about">About the company</h2><div class="om les"><p>Vår Energi traces its roots back to the very first production licence on the Norwegian continental shelf, awarded in 1965, and to Eni Norge, which was founded the same year. Today&#x27;s company was formed in 2018, when Eni Norge merged with Point Resources. Since then it has grown through acquisitions: ExxonMobil&#x27;s stakes in fields operated by others came in 2019, and Neptune Energy&#x27;s Norwegian business in 2024. Vår Energi was listed in February 2022, and Italy&#x27;s Eni is still the largest owner with a clear majority of the shares.</p><p>The company holds stakes in many of the producing fields on the Norwegian shelf. It is itself operator of Balder, Ringhorne, Gjøa and Duva in the North Sea, Fenja in the Norwegian Sea and Goliat in the Barents Sea. A large part of the gas is sold to Europe. This breadth means a production stop at one field matters less for the whole than at a producer with few fields, but everything still lies on one shelf and under one tax regime.</p><p>The dividend is set as a total dollar amount for the whole company each quarter. It is converted to kroner per share at Norges Bank&#x27;s dollar rate when the dividend is announced. The long-term policy ties the payout to a share of cash flow from operations after tax, viewed over a full cycle. In July 2026 Vår Energi and BlueNord agreed to merge, and BlueNord&#x27;s shareholders are to receive new shares in Vår Energi and cash. This gives Vår Energi production outside Norway for the first time, from Tyra and the other hubs in the Danish North Sea. The company has said the merger will increase its capacity to pay out, but the dividend will also be shared among more shares than before.</p></div>

@@ -157,9 +157,9 @@
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
     .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #9ca3af; background: #f1f5f9; border-radius: 0.25rem; }
+    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
     .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #64748b; }
+    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
     .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
     @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
@@ -181,6 +181,7 @@
     .konto-rad strong { font-size: 0.875rem; }
     .konto-rad p { font-size: 0.8rem; color: #4b5563; margin: 0.2rem 0 0; line-height: 1.5; }
     .konto-ok { font-size: 1rem; color: #2f7352; flex-shrink: 0; margin-top: 0.1rem; }
+    .dark .konto-ok { color: #6fa98a; }
     .konto-nei { font-size: 1rem; color: #a8433b; flex-shrink: 0; margin-top: 0.1rem; }
     .dark .konto-rad { background: #0f251b; border-color: #214d39; }
     .dark .konto-rad p { color: #9ca3af; }
@@ -459,7 +460,8 @@
       var end=((pr[n-1]-pr[0])/pr[0]*100).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
       var hdr=document.getElementById('kurs-header-OTL');
       var dkHdr=document.documentElement.classList.contains('dark');
-      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+fg+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
+      var tf=opp?(dkHdr?'#6fa98a':'#2f7352'):(dkHdr?'#cf7a72':'#a8433b');
+      if(hdr) hdr.innerHTML='<span style="font-size:0.85rem;color:'+(dkHdr?'#9ca3af':'#6b7280')+'">'+(hele?'Whole period':PERIODER[periode])+'</span><span style="font-size:0.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:'+tf+'">'+(opp?'▲ +':'▼ ')+end+'%</span>';
       var cv=document.getElementById('kurs-canvas-OTL'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
@@ -497,7 +499,7 @@
   })();
   </script>
 </div>
-  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>26 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Feb, May, Aug, Nov</dd></div><div><dt>3-year average yield</dt><dd>6.92%</dd></div><div><dt>Years with dividend</dt><dd>4</dd></div><div><dt>P/E</dt><dd>8.0</dd></div><div><dt>Payout ratio</dt><dd>40%</dd></div><div><dt>Market cap</dt><dd>NOK 2.4 bn</dd></div></dl>
+  <dl class="korttall"><div><dt>Next quarterly report</dt><dd>26 Feb 2027</dd></div><div><dt>Usual ex-months</dt><dd>Feb, May, Aug, Nov</dd></div><div><dt>3-year average yield</dt><dd>6.92%</dd></div><div><dt>Years with dividend</dt><dd>4</dd></div><div><dt>P/E</dt><dd>8.1</dd></div><div><dt>Payout ratio</dt><dd>40%</dd></div><div><dt>Market cap</dt><dd>NOK 2.4 bn</dd></div></dl>
   <p class="note">Figures fetched 21 Dec 2026.</p>
   <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 3.04</td><td class="tall">4.94%</td></tr><tr><td>2025</td><td class="tall">NOK 6.08</td><td class="tall">9.87%</td></tr><tr><td>Average 2024–25</td><td class="tall">NOK 5.13</td><td class="tall">8.33%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 4.27</td><td class="tall">6.92%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 4.27</td><td class="tall">6.92%</td></tr><tr><td>Average 2023–25</td><td class="tall">NOK 4.27</td><td class="tall">6.92%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
   <h2 id="about">About the company</h2><div class="om les"><p>Odfjell Technology does not own rigs. The company sells manpower, equipment and engineering services to oil companies and rig owners. One business area runs drilling and maintenance on fixed platforms for the operators and manages mobile units for other owners. Well Services rents out drilling tools and provides casing running, wellbore cleaning and well plugging, also for customers in the Middle East and Asia. On top of this comes project and engineering work. Customers include ConocoPhillips, which in 2026 signed a contract for integrated services on the Norwegian continental shelf through 2031, and EnQuest, where the company has run the drilling on the Magnus platform on the UK continental shelf since August that year.</p><p>The company was spun off from Odfjell Drilling in 2022. Shareholders there received one share in the new company for every six they owned, and trading on Oslo Børs began on 29 March 2022. Odfjell Technology is registered in Bermuda and has its head office in Aberdeen. The largest owner is a holding company of the Odfjell family, and Helene Odfjell, who controls it, is chair. A long-running tax case concerning the subsidiary Odfjell Offshore ended in the company&#x27;s favour in 2026, and the refund came in October.</p><p>The board declares dividends quarterly, in Norwegian kroner. The policy is to pay out a share of group profit over time, weighed against growth opportunities, order backlog and financing needs. How that balance can turn out became clear in 2026: the dividends for the first and second quarters were held back to finance the purchase of majority stakes in Kaseum and Razor Oiltools, two companies in well intervention and plugging. The purchase was also financed with an increased bond loan. The dividend was resumed for the third quarter. Under the agreement the rest of the two companies is to be bought within three years, at a price that depends on their results, so there is a capital need ahead.</p></div>
