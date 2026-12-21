@@ -3981,6 +3981,22 @@ Simulated by regenerating every page with old and new code: only those seven
 stock pages change. Tests: `TestFaqUtenUtbytte2112` (3, two fail on the old
 code).
 
+## Design review of 2026-12-21
+
+The design agent measured 14 pages at 320 to 1280 px in both themes. The owner
+chose points 2, 3, 5 and 6, built one per PR.
+
+- **One page top on four more pages.** `/utbyttekalender/`, `/uke/`,
+  `/bevegelser/` and `/innstillinger/` had the menu and an old sticky
+  `<header>` (69 px) with «/» as separator and a second theme button. On the
+  calendar the path stood three times before the H1. The old header and its
+  `dark-toggle` script are gone. `/uke/`, `/bevegelser/` and `/innstillinger/`
+  had their only H1 in that header (13 px) or an H2 as title; they now have
+  `nav.brodsmule` and one `h1.side-h1`, and `/uke/` and `/bevegelser/` a
+  `BreadcrumbList`. Title, meta and the text inside `EN-KILDE` are unchanged.
+  Measured at 320, 390 and 1280 px in both themes: no overflow, no script
+  errors, the menu's theme button works. Test: `TestIngenDobbelTopplinje`.
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at

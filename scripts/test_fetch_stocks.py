@@ -7055,6 +7055,27 @@ class TestLinjelengde(unittest.TestCase):
                     self.assertFalse({"mx-auto", "text-center", "text-right"} & alle, f"{navn}: {sorted(alle)}")
 
 
+class TestIngenDobbelTopplinje(unittest.TestCase):
+    """Fire sider hadde både menyen og en egen sticky topplinje med «/» og en
+    temaknapp nummer to (designreview 21.12.2026). Nå har de menyen, én
+    brødsmule med «›» og én overskrift i `.side-h1`."""
+
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    SIDER = ("utbyttekalender", "uke", "bevegelser", "innstillinger")
+
+    def test_en_topp(self):
+        for s in self.SIDER:
+            with open(os.path.join(self.ROT, s, "index.html"), encoding="utf-8") as f:
+                t = f.read()
+            with self.subTest(side=s):
+                self.assertNotIn('<header class="bg-white', t)
+                self.assertNotIn('id="dark-toggle"', t)
+                self.assertNotIn("getElementById('dark-toggle')", t)
+                self.assertEqual(len(re.findall(r"<h1\b", t)), 1)
+                self.assertRegex(t, r'<h1[^>]*class="side-h1"')
+                self.assertIn('<nav class="brodsmule"', t)
+
+
 class TestTabellerHaandskrevneSider(unittest.TestCase):
     """/avnoteringer/, /bevegelser/ og /uke/ har samme tabellstil som resten av nettstedet
     (06.12.2026): `.data-tabell` eller `.tett-tabell` i style.css, ingen egne tabellregler,
