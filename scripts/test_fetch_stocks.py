@@ -8891,6 +8891,17 @@ class TestTallkontroll2112(unittest.TestCase):
         self.assertEqual(t["SOAG"]["saerutbytte"][0]["belop"], 10.0)
 
 
+class TestIteraArlig(unittest.TestCase):
+    """ITERA er «Årlig»: høstens 0,10 kr er et tilleggsutbytte (685988), ordinært
+    utbytte kommer om våren (671589). Eierens regel fra CAMBI og BOUV."""
+
+    def test_frekvens(self):
+        t = {e["ticker"]: e for e in json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "data", "tickers.json"),
+            encoding="utf-8"))}
+        self.assertEqual(t["ITERA"].get("frekvens"), "Årlig")
+
+
 class TestPeUtenAnslag(unittest.TestCase):
     """«P/E» er de siste tolv månedenes, aldri Yahoos forwardPE (tallkontroll 21.12.2026)."""
 
