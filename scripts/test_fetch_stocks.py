@@ -1857,7 +1857,8 @@ class TestAquaPaaGrowth(unittest.TestCase):
         self.assertEqual(a["bors"], "Euronext Growth Oslo")
         self.assertNotIn("hendelse", a)
         self.assertNotIn("AQUA", fs.HENDELSE)
-        self.assertEqual(fs.ask_status(a["ask_egnet"], a["bors"]), "growth")
+        # ASK åpnet for Growth 1.1.2027, så datoen må stå her.
+        self.assertEqual(fs.ask_status(a["ask_egnet"], a["bors"], datetime.date(2026, 12, 18)), "growth")
         self.assertIn("18. desember 2026", a["beskrivelse"])
         self.assertNotIn("19. februar 2027", a["beskrivelse"])
 
@@ -3119,7 +3120,7 @@ class TestManuellDelAvsnitt(unittest.TestCase):
 
 
 class TestAskStatus(unittest.TestCase):
-    """ASK krever EØS-hjemsted *og* et regulert marked.
+    """ASK krever EØS-hjemsted *og* børs, fra 2027 børs eller Growth.
 
     Alle 14 aksjene på Euronext Growth sto som «kan holdes i ASK», og FAQ-en
     lovet utsatt skatt på ASK også for Bermuda-selskapene (2026-10-09).
@@ -3137,20 +3138,39 @@ class TestAskStatus(unittest.TestCase):
         self.assertEqual(fs.ask_status(None, "Oslo Børs", self.FOR), "uavklart")
         self.assertEqual(fs.ask_status(None, "Euronext Growth Oslo", self.FOR), "growth")
 
-    def test_growth_aapnes_forst_naar_datoen_er_satt(self):
-        self.assertEqual(fs.ask_status(True, "Euronext Growth Oslo", self.ETTER), "growth")
-        gml = fs.ASK_MHF_FRA
-        try:
-            fs.ASK_MHF_FRA = "2027-01-01"
-            self.assertEqual(fs.ask_status(True, "Euronext Growth Oslo", self.FOR), "growth")
-            self.assertEqual(fs.ask_status(True, "Euronext Growth Oslo", self.ETTER), "ja")
-        finally:
-            fs.ASK_MHF_FRA = gml
+    def test_growth_aapnes_1_januar_2027(self):
+        """Lovvedtak 20 (2026-2027), vedtatt 14.12.2026, fra inntektsåret 2027."""
+        growth = "Euronext Growth Oslo"
+        self.assertEqual(fs.ask_status(True, growth, datetime.date(2026, 12, 31)), "growth")
+        self.assertEqual(fs.ask_status(True, growth, datetime.date(2027, 1, 1)), "ja")
+        # Hjemstedet avgjør fortsatt.
+        self.assertEqual(fs.ask_status(False, growth, self.ETTER), "utenfor_eos")
+        self.assertEqual(fs.ask_status(None, growth, self.ETTER), "uavklart")
 
-    def test_forslaget_nevnes_bare_for_2027(self):
+    def test_teksten_paa_growth_foer_og_etter(self):
         a = {"ask_egnet": True, "bors": "Euronext Growth Oslo"}
-        self.assertIn("statsbudsjettet for 2027", fs.ask_tekst(a, self.FOR)[1])
-        self.assertNotIn("statsbudsjettet", fs.ask_tekst(a, self.ETTER)[1])
+        foer, etter = fs.ask_tekst(a, self.FOR)[1], fs.ask_tekst(a, self.ETTER)[1]
+        self.assertIn("vedtok Stortinget 14. desember 2026", foer)
+        self.assertNotIn("foreslo", foer)
+        # Setningen sa «notert på Oslo Børs» til alle som kan stå på ASK.
+        self.assertIn("handles på Euronext Growth, så den kan holdes i ASK", etter)
+        self.assertNotIn("Oslo Børs", etter)
+
+    def test_samme_dato_i_appen(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "assets", "ui.js"),
+                  encoding="utf-8") as f:
+            self.assertIn(f"const ASK_MHF_FRA = '{fs.ASK_MHF_FRA}';", f.read())
+
+    def test_ingen_side_kaller_det_et_forslag(self):
+        import glob
+        rot = os.path.join(os.path.dirname(__file__), "..")
+        for f in glob.glob(os.path.join(rot, "artikler", "*", "index.html")) + [
+                os.path.join(rot, "faq", "index.html")]:
+            with open(f, encoding="utf-8") as fil:
+                t = fil.read()
+            for frase in ("Forslaget er ikke vedtatt", "foreslått å åpne for Growth",
+                          "å åpne ASK for Euronext Growth fra"):
+                self.assertNotIn(frase, t, f)
 
     def test_paa_og_i(self):
         bm = fs.ask_tekst({"ask_egnet": False, "inkorporeringsland": "Bermuda"}, self.FOR)[1]
@@ -3164,7 +3184,8 @@ class TestAskStatus(unittest.TestCase):
         self.assertIn("ikke fått bekreftet", oet[1])
 
     def test_kontoraden(self):
-        h = fs._lag_kontoer_seksjon({"ask_egnet": True, "bors": "Euronext Growth Oslo"})
+        h = fs._lag_kontoer_seksjon({"ask_egnet": True, "bors": "Euronext Growth Oslo",
+                                     "ask_status": "growth"})
         self.assertIn("konto-ikke", h)
         self.assertIn("Euronext Growth", h)
         h = fs._lag_kontoer_seksjon({"ask_egnet": None, "inkorporeringsland": "Marshalløyene"})
@@ -3185,7 +3206,7 @@ class TestAskStatus(unittest.TestCase):
                          fs._beregn_risiko_py(dict(base, ask_egnet=None)))
 
     def test_katalogen(self):
-        """Ingen Growth-aksje får «ja», og land helt utenfor EØS står som false."""
+        """Ingen Growth-aksje får «ja» før 2027, og land helt utenfor EØS står som false."""
         with open(os.path.join(os.path.dirname(__file__), "..", "data", "tickers.json"),
                   encoding="utf-8") as f:
             tickere = json.load(f)

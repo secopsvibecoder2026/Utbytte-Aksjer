@@ -852,9 +852,14 @@ test('dripGevinst: med skatt sammenlignes netto mot netto', () => {
 // ── ASK: EØS-hjemsted og regulert marked (2026-10-09) ────────────────────────
 // Samme tilfeller og ordlyd som TestAskStatus i scripts/test_fetch_stocks.py.
 test('askStatus: feltet fra aksjer.json vinner, ellers regnes det ut', () => {
-  assert.equal(askStatus({ ask_status: 'growth', ask_egnet: true }), 'growth');
+  const for27 = new Date(2026, 11, 31), etter27 = new Date(2027, 0, 1);
+  assert.equal(askStatus({ ask_status: 'utenfor_eos', ask_egnet: true }), 'utenfor_eos');
+  assert.equal(askStatus({ ask_status: 'growth', ask_egnet: true }, for27), 'growth');
+  // En rad regnet ut før nyttår skal ikke si nei etter at ASK åpnet for Growth.
+  assert.equal(askStatus({ ask_status: 'growth', ask_egnet: true }, etter27), 'ja');
+  assert.equal(askStatus({ ask_status: 'growth', ask_egnet: null }, etter27), 'uavklart');
   assert.equal(askStatus({ ask_egnet: true, bors: 'Oslo Børs' }), 'ja');
-  assert.equal(askStatus({ ask_egnet: true, bors: 'Euronext Growth Oslo' }), 'growth');
+  assert.equal(askStatus({ ask_egnet: true, bors: 'Euronext Growth Oslo' }, for27), 'growth');
   assert.equal(askStatus({ ask_egnet: false, bors: 'Euronext Growth Oslo' }), 'utenfor_eos');
   assert.equal(askStatus({ ask_egnet: null, bors: 'Oslo Børs' }), 'uavklart');
   assert.equal(askStatus({ bors: 'Oslo Børs' }), 'ja');
@@ -863,8 +868,8 @@ test('askStatus: feltet fra aksjer.json vinner, ellers regnes det ut', () => {
 test('askTekst: samme setninger som aksjesiden', () => {
   const for27 = new Date(2026, 9, 9), etter27 = new Date(2027, 0, 2);
   const growth = { ask_egnet: true, bors: 'Euronext Growth Oslo' };
-  assert.match(askTekst(growth, for27).tekst, /statsbudsjettet for 2027/);
-  assert.doesNotMatch(askTekst(growth, etter27).tekst, /statsbudsjettet/);
+  assert.match(askTekst(growth, for27).tekst, /Det vedtok Stortinget 14\. desember 2026/);
+  assert.match(askTekst(growth, etter27).tekst, /aksjen handles på Euronext Growth, så den kan holdes i ASK/);
   assert.match(askTekst({ ask_egnet: false, inkorporeringsland: 'Bermuda' }).tekst,
     /registrert på Bermuda, utenfor EØS/);
   assert.equal(askTekst({ ask_egnet: true, inkorporeringsland: 'Sverige', bors: 'Oslo Børs' }).tekst,
@@ -876,7 +881,7 @@ test('modalKontoer: uavklart hjemsted får egen rad, ikke kryss', () => {
   const h = modalKontoer({ ask_egnet: null, inkorporeringsland: 'Marshalløyene', bors: 'Oslo Børs' });
   assert.match(h, /modal-konto-rad uavklart/);
   assert.match(h, /ikke fått bekreftet/);
-  assert.match(modalKontoer({ ask_status: 'growth', bors: 'Euronext Growth Oslo' }), /modal-konto-rad ikke/);
+  assert.match(modalKontoer({ ask_status: 'utenfor_eos', inkorporeringsland: 'Bermuda' }), /modal-konto-rad ikke/);
   delete global.escHtml;
 });
 
