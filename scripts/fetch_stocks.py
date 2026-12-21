@@ -665,6 +665,18 @@ def safe_float(value, default=0.0):
         return default
 
 
+def pe_fra_info(info):
+    """P/E fra de siste tolv månedenes resultat, eller 0 når det ikke finnes.
+
+    Yahoo gir ingen ``trailingPE`` når resultatet er negativt. Før 2026-12-21 falt
+    vi da tilbake på ``forwardPE``, et analytikeranslag, og viste det under
+    samme merkelapp: HSPG fikk «P/E 45,2» med et resultat på minus 4,10 kroner
+    per bevis. Et selskap med underskudd har ingen P/E, så siden viser «—».
+    """
+    pe = safe_float((info or {}).get("trailingPE"))
+    return pe if pe > 0 else 0.0
+
+
 def markedsverdi_fra_fast_info(stk):
     """Markedsverdien fra Yahoos fast_info, eller 0.
 
@@ -4882,7 +4894,7 @@ def hent_aksje(meta):
         markedsverdi_mrd = round(mkt_cap / 1e9, 1)
 
         # Nøkkeltall
-        pe_ratio = safe_float(info.get("trailingPE") or info.get("forwardPE"))
+        pe_ratio = pe_fra_info(info)
         pb_ratio = safe_float(info.get("priceToBook"))
         payout_ratio = safe_float(info.get("payoutRatio", 0)) * 100
         payout_ratio = round(payout_ratio, 1)

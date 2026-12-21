@@ -5166,6 +5166,20 @@ Sjekk 6 in `valider_data.py` rather than passing silently.
 
 **⚠️ `payout_ratio == 0` means UNKNOWN, not LOW.** It is the value for both "Yahoo gave us nothing" and "the number was implausible and we zeroed it". Any branch that treats low payout as a positive signal **must** guard with `payout > 0`. This bit us once: the "høy yield"-investor blurb read `payout > 80 ? warn : 'payout ratio indikerer at utbyttet er håndterbart'`, so six stocks with unknown payout were told their dividend was manageable — an unfounded reassurance built from missing data. Fixed in both `assets/ui.js` and the SEO template in `scripts/fetch_stocks.py`; the same pattern is easy to reintroduce.
 
+### 6. «P/E» was Yahoo's forward P/E for loss-making companies (fixed 2026-12-21)
+
+`hent_aksje()` read `trailingPE or forwardPE`. Yahoo gives no `trailingPE`
+when the last twelve months' result is negative, so 21 pages showed an
+analyst estimate under the label «P/E»: HSPG «P/E 45,2» beside its own
+report's minus 4,10 kr per certificate, HEX 24,4 beside a loss, VEND 23,5
+with `trailingEps` −15,85. `pe_fra_info()` now takes `trailingPE` only and
+gives 0, shown as «—» on the page and in the app. The payout correction
+(`payout_fra_pe`) then has no P/E to work from on those stocks, which is
+right: a forward EPS says nothing about the payout of the last year.
+Values already in `aksjer.json` change on the next successful fetch; a row
+reused from a failed fetch keeps the old figure until then.
+Tests: `TestPeUtenAnslag` (4).
+
 ### Historical yields design decision
 
 **`historiske_utbytter.yield` is computed at the CURRENT stock price**, not the historical year-end price. This is a deliberate design choice for display consistency: a user comparing "2023 yield" to "current yield" is comparing at the same price base. This means:
