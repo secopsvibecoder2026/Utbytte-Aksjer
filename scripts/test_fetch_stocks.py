@@ -7112,6 +7112,20 @@ class TestTrykkflater2112(unittest.TestCase):
             self.assertIn(f'<a href="{url}" class="inline-flex items-center min-h-11 text-sm', en_kilde)
 
 
+class TestDatoboks2112(unittest.TestCase):
+    """Datoboksen hadde tankestrek («… 2027 — kjøp innen …»), og «Historiske utbytter»
+    sto klistret til lenken til kalenderen (designreviewet 21.12.2026)."""
+
+    def test_ingen_tankestrek_og_luft(self):
+        ex = (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+        tekst = fs._lag_analyse_tekst({"ex_dato": ex, "sektor": "Energi", "utbytte_yield": 0})
+        self.assertNotIn("—", tekst)
+        self.assertIn(". Kjøp innen ", tekst)
+        css = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "assets", "style.css"), encoding="utf-8").read()
+        self.assertIn(".kalender-lenke { margin-top: 0.75rem; margin-bottom: 1.5rem; }", css)
+
+
 class TestTabellerHaandskrevneSider(unittest.TestCase):
     """/avnoteringer/, /bevegelser/ og /uke/ har samme tabellstil som resten av nettstedet
     (06.12.2026): `.data-tabell` eller `.tett-tabell` i style.css, ingen egne tabellregler,
