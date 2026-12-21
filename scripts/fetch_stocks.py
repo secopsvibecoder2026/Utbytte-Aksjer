@@ -5292,10 +5292,19 @@ def pent_akse(min_, maks, maks_tikk=6):
             "verdier": verdier, "desimaler": desimaler}
 
 
-def _generer_hist_chart(hist, valuta="NOK"):
-    """Lager et inline SVG søylediagram med Y-akse og hover-tooltip for historiske utbytter."""
+def _generer_hist_chart(hist, valuta="NOK", sprak="nb"):
+    """Lager et inline SVG søylediagram med Y-akse og hover-tooltip for historiske utbytter.
+
+    sprak="en" gir den engelske aksjesiden samme diagram med engelsk tekst og
+    tallformat (designreviewet 21.12.2026). Koordinatene er de samme."""
     if not hist or len(hist) < 2:
         return ""
+    en = sprak == "en"
+    if en:
+        tall = lambda x, d: f"{float(x):,.{d}f}"
+        prosent = lambda x, d: f"{float(x):.{d}f}%"
+    else:
+        tall, prosent = _nf, _pst
 
     sortert = sorted(hist, key=lambda x: x["ar"])
     maks = max(h["utbytte"] for h in sortert) or 1
@@ -5330,7 +5339,7 @@ def _generer_hist_chart(hist, valuta="NOK"):
         )
         # yield kan være None når tallet ikke er troverdig (se hent_historiske_utbytter)
         _y = h.get("yield")
-        tip = f'{_nf(h["utbytte"], 2)} {valuta}' + (f' · {_pst(_y, 1)} yield' if _y is not None else '')
+        tip = f'{tall(h["utbytte"], 2)} {valuta}' + (f' · {prosent(_y, 1)} yield' if _y is not None else '')
         tooltips.append(
             f'<rect class="htip-bg" x="{min(x - 52, W - pad_r - 106):.1f}" y="{max(by - 28, 2):.1f}" '
             f'width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/>'
@@ -5348,19 +5357,20 @@ def _generer_hist_chart(hist, valuta="NOK"):
             f'<line x1="{pad_l}" y1="{y:.1f}" x2="{W - pad_r}" y2="{y:.1f}" '
             f'stroke="#e5e7eb" stroke-width="1" class="ytick"/>'
             f'<text x="{pad_l - 4}" y="{y + 4:.1f}" text-anchor="end" '
-            f'font-size="10" fill="#9ca3af">{_nf(t, akse["desimaler"])}</text>'
+            f'font-size="10" fill="#9ca3af">{tall(t, akse["desimaler"])}</text>'
         )
 
     svg = (
         f'<svg viewBox="0 0 {W} {H}" style="width:100%;max-width:{W}px;height:auto;display:block;margin-bottom:0.5rem;" '
-        f'aria-label="Historiske utbytter per aksje i {valuta}">'
+        + (f'aria-label="Dividends per share in {valuta}">' if en
+           else f'aria-label="Historiske utbytter per aksje i {valuta}">')
         + "".join(y_ticks)
         + "".join(bars)
         + "".join(labels)
         + "".join(tooltips)
         + f'<text x="{pad_l - 36}" y="{pad_t + chart_h/2:.1f}" text-anchor="middle" '
         f'font-size="10" fill="#9ca3af" transform="rotate(-90,{pad_l - 36},{pad_t + chart_h/2:.1f})">'
-        f'{valuta} per aksje</text>'
+        + f'{valuta} {"per share" if en else "per aksje"}</text>'
         + "</svg>"
         + """<script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}

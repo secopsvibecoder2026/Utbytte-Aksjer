@@ -393,29 +393,31 @@ def betalt_tabell(a):
 
 
 def historikk(a, today):
-    """Hele år fra utbytte_per_ar, og inneværende år som «so far»."""
-    per_ar = a.get("utbytte_per_ar") or {}
-    if not per_ar:
+    """Samme seksjon som «Historiske utbytter» på den norske aksjesiden:
+    søylediagram og tabell med år, utbytte og yield fra historiske_utbytter,
+    nyeste først, og inneværende år merket «so far this year»
+    (designreviewet 21.12.2026)."""
+    hist = a.get("historiske_utbytter") or []
+    if not hist:
         return ""
+    valuta = a.get("valuta") or "NOK"
     aar = str(today)[:4]
-    hittil = sum(b for d, b in (a.get("utbetalinger") or []) if str(d)[:4] == aar)
-    forste = a.get("utbytte_forste_ar")
     rader = []
-    if hittil > 0:
-        rader.append(f'<tr><td>{aar} <span class="note">so far</span></td>'
-                     f'<td class="tall">{html.escape(belop(hittil))}</td></tr>')
-    for y in sorted(per_ar, reverse=True):
-        if forste and int(y) < forste:
-            continue
-        verdi = html.escape(belop(per_ar[y])) if per_ar[y] else "No dividend"
-        rader.append(f'<tr><td>{y}</td><td class="tall">{verdi}</td></tr>')
+    for h in sorted(hist, key=lambda x: x["ar"], reverse=True):
+        celle = str(h["ar"])
+        if str(h["ar"]) == aar:
+            celle += ' <span class="hist-paagaar">so far this year</span>'
+        y = pst(h["yield"]) if h.get("yield") is not None else "—"
+        rader.append(f'<tr><td>{celle}</td><td>{html.escape(belop(h["utbytte"], valuta))}</td>'
+                     f'<td>{y}</td></tr>')
     # Rekken, ikke antallet år med utbytte («År på rad» i CLAUDE.md).
     rekke = (fs.utbytterekke(a, today) or {}).get("rad") or 0
     linje = (f'<p class="les">{kort_navn(a)} has paid a dividend {rekke} years in a row.</p>'
              if rekke >= 3 else "")
     return ('<h2 id="history">Dividend history</h2>' + linje +
-            '<div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Year</th>'
-            '<th class="tall">Per share</th></tr></thead><tbody>' + "".join(rader) +
+            fs._generer_hist_chart(hist, valuta, "en") +
+            '<div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr>'
+            '<th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody>' + "".join(rader) +
             '</tbody></table></div>')
 
 
@@ -513,13 +515,15 @@ CSS_BASIS = """
     .dark .sub { color: #9ca3af; }
     .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
     h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     p { line-height: 1.6; }
     a { color: #275f45; } .dark a { color: #6fa98a; }
 """
 
 CSS = """
     .norsk-boks p { color: inherit; }
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
     section > p.note { margin-top: 0.5rem; }
     .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
@@ -537,8 +541,6 @@ CSS = """
     .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
     .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
     .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
-    .en-kal-uke { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; font-size: 0.9rem; }
-    @media (min-width: 40rem) { .en-kal-uke { grid-template-columns: 1fr 1fr; } }
     .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
     .liste-tekst p { margin: 0 0 0.9rem; }
     .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
@@ -2856,15 +2858,24 @@ def kalender_side_en(aksjer, today, hentet=None):
                    else "no amount in kroner announced yet")
             forslag = " · proposed, not yet approved" if r["status"] == "foreslatt" else ""
             linjer.append(
-                f'<li><a href="{href}"{hl} class="font-semibold">{html.escape(r["navn"])}</a>{merke} '
-                f'<span class="note">{r["ticker"]}</span><br><span class="note">{bel} · '
+                '        <li class="kal-uke-rad">'
+                f'<a href="{href}"{hl} class="kal-navn font-semibold text-gray-900 dark:text-gray-100 '
+                f'hover:underline">{html.escape(r["navn"])}</a>{merke} '
+                f'<span class="text-gray-500 dark:text-gray-400">{r["ticker"]}</span>'
+                f'<br><span class="text-xs text-gray-600 dark:text-gray-400">{bel} · '
                 f'ex {_kort_dato_en(r["ex"])} · buy by {_kort_dato_en(r["kjop"])}{forslag}</span></li>')
-        uke = '<ul class="en-kal-uke">' + "".join(linjer) + "</ul>"
+        uke = ('      <ul class="grid gap-3 sm:grid-cols-2 text-sm">\n'
+               + "\n".join(linjer) + "\n      </ul>")
     else:
         neste = next((r for r in rader if r["ex"] > slutt), None)
-        uke = ('<p class="les">No ex-dividend dates in the next seven days.'
-               + (f' The next is {html.escape(neste["navn"])} on {_kort_dato_en(neste["ex"])}.'
-                  if neste else "") + "</p>")
+        tekst = ""
+        if neste:
+            href, hl, merke = _aksjelenke_en(neste["ticker"], per_ticker.get(neste["ticker"]))
+            tekst = (f' The next is <a href="{href}"{hl} class="text-green-700 dark:text-green-400 '
+                     f'hover:underline">{html.escape(neste["navn"])}</a>{merke} on '
+                     f'{_kort_dato_en(neste["ex"])}.')
+        uke = ('      <p class="text-sm text-gray-600 dark:text-gray-400">No ex-dividend dates in '
+               'the next seven days.' + tekst + "</p>")
 
     hentet_tekst = f" Figures fetched {hentet_dato(hentet)}." if hentet_dato(hentet) else ""
     hode = "".join(
@@ -2874,42 +2885,78 @@ def kalender_side_en(aksjer, today, hentet=None):
                      ("status", "Status"), ("frekvens", "Frequency"), ("sektor", "Sector")))
     tabell = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in rader)
     smule, ld = _smule([("Dividend calendar", KALENDER_URL)])
-    artikkel_lenke = ""
+    lenke = 'class="text-green-700 dark:text-green-400 hover:underline"'
+    ekstra = []
     if har_fast_side_en(EX_ARTIKKEL):
-        artikkel_lenke = (f'\n  <p class="les">New to this? Read <a href="/en/{EX_ARTIKKEL}/">what the '
-                          'ex-dividend date is and how T+2 settlement works</a>.</p>')
+        ekstra.append(f'New to this? Read <a href="/en/{EX_ARTIKKEL}/" {lenke}>what the '
+                      'ex-dividend date is and how T+2 settlement works</a>.')
     if har_fast_side_en(VEDTAK_ARTIKKEL):
-        artikkel_lenke += (f'\n  <p class="les">Why the calendar fills up from February, and what '
-                           f'«Proposed» means: <a href="/en/{VEDTAK_ARTIKKEL}/">how dividends are '
-                           'proposed and approved</a>.</p>')
-    innhold = f"""  {smule}
-  <h1 class="side-h1">Dividend calendar {aar}</h1>
-  <p class="ingress les">You must own the shares before the ex-dividend date to receive the dividend,
-  so the last day to buy is the trading day before. This is every ex-dividend date on Oslo Børs and
-  Euronext Growth this year, with the amount per share, the last day to buy and the payment date.
-  The money usually reaches the account one to two weeks after the ex-dividend date.</p>{artikkel_lenke}
-  <h2>Ex-dividend dates in the next seven days</h2>
-  {uke}
-  <h2>All ex-dividend dates {aar}</h2>
-  <p class="note les">{len(rader)} ex-dividend dates: {kommende} upcoming, earliest first, and
-  {len(rader) - kommende} past, most recent first.{hentet_tekst}</p>
-  <div class="kal-ramme tabell-ramme tett-ramme">
-  <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {aar}">
-  <thead><tr>{hode}</tr></thead>
-  <tbody>
+        ekstra.append(f'Why the calendar fills up from February, and what «Proposed» means: '
+                      f'<a href="/en/{VEDTAK_ARTIKKEL}/" {lenke}>how dividends are proposed and '
+                      'approved</a>.')
+    ekstra.append(f'<a href="{KALENDER_URL}exday.ics" {lenke}>Subscribe in your calendar app '
+                  '(exday.ics)</a>. The feed reminds you the day before the last day to buy.')
+    ekstra.append('Most dividends are announced with the quarterly results. See when each company '
+                  f'reports in the <a href="{RAPPORTKALENDER_URL}" {lenke}>report calendar</a>.')
+    uka_lenke = ""
+    if har_fast_side_en("this-week"):
+        uka_lenke = ('      <p class="text-xs text-gray-500 dark:text-gray-400">See also '
+                     f'<a href="/en/this-week/" {lenke}>this week on Oslo Børs</a> with payments '
+                     'and reports.</p>\n')
+    ekstra_html = "\n".join(
+        f'      <p class="text-sm text-gray-600 dark:text-gray-400 les">{t}</p>' for t in ekstra)
+    # Samme oppbygging og klasser som lag_kalender_kropp() på /utbyttekalender/
+    # (designreviewet 21.12.2026): topp, kort med de neste sju dagene, tabellen.
+    innhold = f"""<main class="max-w-6xl mx-auto px-4 py-6 space-y-8 kal-side">
+    <div class="space-y-3 max-w-3xl">
+      {smule}
+      <h1 class="side-h1">Dividend calendar {aar}</h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les">You must
+      own the shares before the ex-dividend date to receive the dividend, so the last day to buy is
+      the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth this
+      year, with the amount per share, the last day to buy and the payment date. The money usually
+      reaches the account one to two weeks after the ex-dividend date.</p>
+    </div>
+    <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">
+      <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates in the next seven days</h2>
+{uke}
+{uka_lenke}    </section>
+    <section class="space-y-3" aria-labelledby="kal-tittel">
+      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">All ex-dividend dates {aar}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 les">{len(rader)} ex-dividend dates:
+      {kommende} upcoming, earliest first, and {len(rader) - kommende} past, most recent
+      first.{hentet_tekst}</p>
+      <div class="kal-ramme tabell-ramme tett-ramme">
+      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {aar}">
+      <thead><tr>{hode}</tr></thead>
+      <tbody>
 {tabell}
-  </tbody></table></div>
-  <p class="note les">The dividend is per share, in the currency the company announced. Past amounts
-  are in Norwegian kroner, as they were paid. The yield is the stock's annual dividend at today's
-  price, not the yield of the single payment. «Paid» without a known payment date means the
-  ex-dividend date is more than {fs.KAL_BETALT_ETTER_DAGER} days old. Investors outside Norway pay
-  withholding tax on the dividend; each company page explains it.</p>
-  <p class="les"><a href="{KALENDER_URL}exday.ics">Subscribe in your calendar app (exday.ics)</a>. The
-  feed reminds you the day before the last day to buy.</p>
-  <p class="les">Most dividends are announced with the quarterly results. See when each company
-  reports in the <a href="{RAPPORTKALENDER_URL}">report calendar</a>.</p>"""
+      </tbody></table></div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 les">The dividend is per share, in the
+      currency the company announced. Past amounts are in Norwegian kroner, as they were paid. The
+      yield is the stock's annual dividend at today's price, not the yield of the single payment.
+      «Paid» without a known payment date means the ex-dividend date is more than
+      {fs.KAL_BETALT_ETTER_DAGER} days old. Investors outside Norway pay withholding tax on the
+      dividend; each company page explains it.</p>
+    </section>
+    <section class="space-y-3">
+{ekstra_html}
+    </section>
+  </main>"""
     return _dokument(kalender_tittel_en(today), kalender_meta_en(today), KALENDER_URL,
-                     KALENDER_NB, ld, innhold)
+                     KALENDER_NB, ld, innhold, ramme=False, ekstra_head=_KALENDER_STIL)
+
+
+_KALENDER_STIL = """
+  <style>
+    /* CSS_BASIS og CSS har ulagde regler for h2, p og a som ellers slår
+       Tailwind-klassene og gjør siden ulik /utbyttekalender/. */
+    .kal-side h2 { font-size: 1.125rem; line-height: 1.75rem; margin: 0; }
+    .kal-side p { line-height: revert-layer; }
+    .kal-side a.kal-navn { color: #111827; text-decoration: none; }
+    .dark .kal-side a.kal-navn { color: #f3f4f6; }
+    .kal-side a.kal-navn:hover { text-decoration: underline; }
+  </style>"""
 
 
 def kalender_ics_en(aksjer, today):
