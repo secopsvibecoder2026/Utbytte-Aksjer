@@ -7924,10 +7924,22 @@ def _lag_faq_seksjon(a, today):
         hittil = next((h.get("utbytte") or 0 for h in hist if h.get("ar") == i_aar), 0)
         hittil_tekst = (f" Hittil i {i_aar} er det betalt {_nf(hittil, 2)} kroner per aksje."
                         if hittil > 0 else "")
-        svar = (
-            f"I de hele årene {f_ar}–{s_ar} betalte {navn} til sammen {_nf(total, 2)} "
-            f"kroner per aksje, regnet etter ex-dato. {spenn}{hittil_tekst}"
-        )
+        if total <= 0:
+            # Ingen utbytte i noe av årene: «til sammen 0,00 kroner … Hvert av
+            # årene ga 0,00 kroner» sa ingenting (tallkontrollen 2026-12-21).
+            tidligere = [y for y in (a.get("utbytteaar") or [])
+                         if isinstance(y, int) and y < f_ar]
+            siste_tekst = (f" Det siste utbyttet før det har vi registrert i {max(tidligere)}."
+                           if tidligere else "")
+            svar = (
+                f"{navn} betalte ikke utbytte i noen av de hele årene {f_ar}–{s_ar}, "
+                f"regnet etter ex-dato.{siste_tekst}{hittil_tekst}"
+            )
+        else:
+            svar = (
+                f"I de hele årene {f_ar}–{s_ar} betalte {navn} til sammen {_nf(total, 2)} "
+                f"kroner per aksje, regnet etter ex-dato. {spenn}{hittil_tekst}"
+            )
         qas.append((f"Hva er utbyttehistorikken til {ticker} de siste årene?", svar))
 
     if not qas:
