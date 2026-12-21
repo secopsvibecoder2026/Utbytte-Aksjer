@@ -1068,6 +1068,34 @@ class TestArtikkelEnSparebank(unittest.TestCase):
         self.assertIn(f'href="/en/{self.SLUG}/"', en.sektor_side_en("Finans", aksjer, DAG))
 
 
+class TestArtikkelEnShipping(unittest.TestCase):
+    """Trinn 6: «Norske shippingaksjer» på engelsk (22.12.2026)."""
+
+    SLUG = "articles/norwegian-shipping-stocks"
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler",
+                      "norske-shippingaksjer", "index.html")
+
+    def test_side_med_article_ld_og_hreflang(self):
+        side = en.fast_side_en(self.SLUG, _data(), DAG)
+        self.assertIn("Norwegian shipping stocks and dividends", side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertNotIn("Les også", side)
+        with open(self.NB, encoding="utf-8") as f:
+            nb = f.read()
+        self.assertIn(f'hreflang="en" href="https://exday.no/en/{self.SLUG}/"', nb)
+        # Vedtatt 14.12.2026 (Lovvedtak 20 (2026-2027), skatteloven § 10-21).
+        self.assertIn("Stortinget vedtok 14. desember 2026", nb)
+        self.assertNotIn("Forslaget blir lov", nb)
+
+    def test_shippingsiden_lenker_til_artikkelen(self):
+        aksjer = [a for a in _data() if a.get("sektor") == "Shipping"]
+        self.assertIn(f'href="/en/{self.SLUG}/"', en.sektor_side_en("Shipping", aksjer, DAG))
+
+    def test_hardt_mellomrom_deler_ikke_tallet(self):
+        import oversett
+        self.assertEqual(oversett._tall("skip på 5&nbsp;000 tonn"), {"5000"})
+
+
 class TestLikNorsk2112(unittest.TestCase):
     """Designreviewet 21.12.2026, punkt 7: den engelske kalenderen og
     utbyttehistorikken på den engelske aksjesiden har samme oppbygging og

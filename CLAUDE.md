@@ -8154,6 +8154,31 @@ Financials sector page links to it (`SPAREBANK_ARTIKKEL`).
 
 Tests: `TestArtikkelEnSparebank` (2) in `test_engelsk.py`.
 
+### Step 6, fifth article: «Norske shippingaksjer» (2026-12-22)
+
+`/en/articles/norwegian-shipping-stocks/`, the same way as the first four. The
+Norwegian article was corrected first, and the date «Fakta sist kontrollert»
+stays 9 October, since the rest was not rechecked:
+
+- **ASK and Euronext Growth is law, not a proposal.** The Storting adopted it on
+  14 December 2026 (Lovvedtak 20 (2026-2027), skatteloven § 10-21 second
+  paragraph), with effect from the 2027 income year.
+- 2020 Bulkers is AHTS Group in the two lists. «Over 2 000 prosent» of the
+  share price came from Yahoo's frozen price and is gone.
+- The quarterly table is dated (third quarter 2025 to second quarter 2026), and
+  a paragraph gives the third quarter of 2026 from the report summaries.
+- One paragraph on the 25 % withholding tax for shareholders abroad.
+
+The English Shipping sector page links to it (`SHIPPING_ARTIKKEL`). `_tall()` in
+`oversett.py` now resolves entities, so «5&nbsp;000» is 5000 and not 5 and 000.
+
+**Open, for the owner: `ASK_MHF_FRA` is still `None`.** With the law adopted it
+should be `"2027-01-01"`, and the texts that call the change a proposal need
+the same correction (stock-page FAQ, `/faq/`, `/metode/`, the articles on ASK,
+tax and savings banks, and their English versions).
+
+Tests: `TestArtikkelEnShipping` (3) in `test_engelsk.py`.
+
 ## Nidaros and Stadsbygd approved the merger (2026-12-20)
 
 The board of trustees in Nidaros and the general meeting in Stadsbygd approved
