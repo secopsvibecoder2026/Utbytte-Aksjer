@@ -1476,3 +1476,12 @@ test('sisteUtbytteKort: året kuttes ikke av truncate', () => {
   assert.ok(sisteUtbytteKort({}).includes('—'));
   delete global.escHtml;
 });
+
+test('utbytteKutt: årets kutt hos en årlig betaler som har betalt (JIN, tallkontrollen 2026-12-21)', () => {
+  const a = { frekvens: 'Årlig', historiske_utbytter: [
+    { ar: 2024, utbytte: 0.40 }, { ar: 2025, utbytte: 0.30 }, { ar: 2026, utbytte: 0.18 }] };
+  const kutt = utbytteKutt(a, new Date(2026, 11, 21));
+  assert.equal(kutt[kutt.length - 1][1].ar, 2026);
+  // Med en ex-dato igjen i år kan mer komme, og året er fortsatt «hittil».
+  assert.equal(utbytteKutt({ ...a, ex_dato: '2026-12-28' }, new Date(2026, 11, 21)).length, 1);
+});

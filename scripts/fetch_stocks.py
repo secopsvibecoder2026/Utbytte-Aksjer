@@ -6113,11 +6113,7 @@ def utbyttekutt(a, i_dag_ar=None):
     """
     iaar = i_dag_ar or datetime.date.today().year
     # Uten særutbytte: VEND fikk «kuttet før — fra 87,66 til 4,47» (2026-10-26).
-    komplette = sorted(
-        [h for h in ordinaer_historikk(a)
-         if h.get("ar") and h["ar"] < iaar and h.get("utbytte")],
-        key=lambda h: h["ar"],
-    )
+    komplette = _hele_og_aarets(a, iaar)
     # Bare to år som står rett etter hverandre kan være et kutt. Et år uten
     # registrert utbytte imellom kan være et hull i Yahoos serie, og da sier
     # sammenligningen over hullet ingenting om selskapet. ENTR, ELK, HUNT, GYL
@@ -6130,6 +6126,28 @@ def utbyttekutt(a, i_dag_ar=None):
         if komplette[i]["ar"] - komplette[i - 1]["ar"] == 1
         and komplette[i]["utbytte"] < komplette[i - 1]["utbytte"] * KUTT_ANDEL
     ]
+
+
+def _hele_og_aarets(a, iaar):
+    """Hele år med utbytte, eldste først, pluss årets når det er kjent.
+
+    For en årlig betaler som har betalt årets utbytte, er året ikke «hittil»
+    (aarets_arsutbytte()). Historikkteksten sa «For 2026 er det betalt 0,18
+    kroner, mot 0,30 for 2025», mens risikopunktet på samme side sa «satt ned
+    før, sist i 2023» og SKUE og ORK fikk «aldri gått ned» (tallkontrollen
+    2026-12-21). Årets rad tas bare med når `iaar` er inneværende år.
+    """
+    hele = sorted(
+        [h for h in ordinaer_historikk(a)
+         if h.get("ar") and h["ar"] < iaar and h.get("utbytte")],
+        key=lambda h: h["ar"],
+    )
+    i_dag = datetime.date.today()
+    if iaar == i_dag.year:
+        aarets = aarets_arsutbytte(a, i_dag)
+        if aarets:
+            hele.append({"ar": aarets[0], "utbytte": aarets[1]})
+    return hele
 
 
 def _hele_ar_med_utbytte(a, i_dag_ar=None):
@@ -6275,9 +6293,7 @@ def rekke_nedganger(a, iaar=None):
     """(nedganger over 5 %, noen nedgang i det hele tatt) over hele år, eller
     None med færre enn fire år. Felles for norsk og engelsk utbytterekke."""
     iaar = iaar or datetime.date.today().year
-    hist = [h for h in ordinaer_historikk(a)
-            if h.get("ar") and h["ar"] < iaar and h.get("utbytte")]
-    hist.sort(key=lambda h: h["ar"])
+    hist = _hele_og_aarets(a, iaar)
     if len(hist) < 4:
         return None
     belop = [h["utbytte"] for h in hist]
@@ -6419,14 +6435,16 @@ def _lag_nedtur_test(a):
                 continue
         pauser = sorted(pauser)
         ned = aarets_nedgang(a)
-        if utbyttekutt(a):
+        # Årets nedgang først: utbyttekutt() teller også årets utbytte
+        # (2026-12-21), og beløpene sier mer enn «satt ned før».
+        if ned:
+            kontekst = (f" For {ned[0]} er det betalt {_nf(ned[1], 2)} kroner per aksje, "
+                        f"mot {_nf(ned[3], 2)} kroner for {ned[2]}.")
+        elif utbyttekutt(a):
             kontekst = (
                 " Selskapet har satt ned utbyttet før, så terskelen for å "
                 "gjøre det igjen er neppe høy."
             )
-        elif ned:
-            kontekst = (f" For {ned[0]} er det betalt {_nf(ned[1], 2)} kroner per aksje, "
-                        f"mot {_nf(ned[3], 2)} kroner for {ned[2]}.")
         elif pauser:
             kontekst = f" For {_aar_liste(pauser)} har vi ikke registrert noe utbytte."
         elif smaa:
@@ -6601,9 +6619,13 @@ def _driver_selskapsledd(a, sektor):
     # Hva payout sier om rommet framover. 0 betyr ukjent — ikke lav.
     if payout > 0:
         if payout < 40:
+            # Ikke «rom for å øke» om et utbytte som nettopp er satt ned (JIN,
+            # HGSB, tallkontrollen 2026-12-21), samme regel som vurderingen.
+            kuttet = utbyttekutt(a) or aarets_nedgang(a, grense=KUTT_ANDEL)
             setninger.append(
                 f"Payout ratio på {_pst(payout, 0)} lar mesteparten av "
-                f"inntjeningen bli igjen i selskapet, så det er rom for å øke"
+                f"inntjeningen bli igjen i selskapet"
+                + ("" if kuttet else ", så det er rom for å øke")
             )
         elif payout <= 75:
             setninger.append(

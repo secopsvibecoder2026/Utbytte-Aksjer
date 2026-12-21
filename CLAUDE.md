@@ -3905,6 +3905,34 @@ multiplied by four. The next run gave 2,00 kr «siste 12 mnd».
 
 Tests: `TestOkeaPaaExDagen` (3, two fail on the old code).
 
+## Årets kutt hos årlige betalere (tallkontrollen 2026-12-21)
+
+`utbyttekutt()` and `rekke_nedganger()` read only whole years, so a cut an
+annual payer had already paid this year was seen by the history text
+(`aarets_nedgang()`) and the risk rating, but not by the risk points or the
+streak text. JIN read «satt ned før, sist i 2023» beside «For 2026 er det
+betalt 0,18 kroner, mot 0,30 for 2025»; SKUE and ORK got «aldri gått ned».
+
+- `_hele_og_aarets()` gives the whole years plus this year's amount when
+  `aarets_arsutbytte()` knows it (annual payer, paid, no ex-date left this
+  year). Both functions use it, and `utbytteKutt()` in `ui.js` mirrors it.
+- The downturn test checks `aarets_nedgang()` before `utbyttekutt()`, so it
+  keeps the sentence with both amounts.
+- `_driver_selskapsledd()` drops «så det er rom for å øke» after a cut or
+  this year's decline, the same rule as the assessment.
+- **ORK and SOAG were not cuts.** Orkla's ordinary dividend was 3, 3, 4 and
+  4 kr; on top came 3,00 (613504), 6,00 (641569) and 2,00 kr (668729), «in
+  addition to the company's ordinary dividend». SOAG's 10,00 kr in December
+  2025 was a «tilleggsutbytte for regnskapsåret 2024» (658667, 661116). Both
+  are in `saerutbytte`. ORK's growth goes from 38,1 % to 9,8 %, and the next
+  full fetch likely moves its annual rate from 6,00 to 4,00 kr «uten
+  engangsutbytte».
+
+Simulated by regenerating every page with old and new code: the 11 stocks in
+the report change, plus HELG (two cuts, 10,77 → 8,43 → 7,67), HSPG (paid
+5,00 kr in 2026 against 9,00) and eight pages that lose «rom for å øke»
+because of an older cut. Tests: `TestTallkontroll2112` (5) and `ui.test.js` (+1).
+
 ## App review of 2026-10-20
 
 Every tab, sub-tab and fourteen stock modals were opened with Playwright at
