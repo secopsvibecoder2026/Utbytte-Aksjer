@@ -14206,7 +14206,7 @@ def lag_frekvens_blokker(grupper, dato=""):
         "        </tbody>",
         "      </table>",
         "",
-        '      <p class="text-xs text-gray-400 dark:text-gray-600 -mt-2">',
+        '      <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">',
         f"        {fra}Sykliske sektorer er {sykliske}. «År på rad» er den sammenhengende "
         "rekken av år med utbytte fram til i dag. Median yield er regnet over alle aksjene "
         "i gruppen, også dem som ikke betaler nå.",

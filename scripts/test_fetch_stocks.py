@@ -7088,6 +7088,10 @@ class TestKontrast2112(unittest.TestCase):
         for p in glob.glob(os.path.join(self.ROT, "artikler", "*", "index.html")):
             with open(p, encoding="utf-8") as f:
                 self.assertNotIn("text-gray-400 dark:text-gray-600", f.read(), p)
+        # Indeksen og malen datajobben skriver frekvensartikkelen fra.
+        with open(os.path.join(self.ROT, "artikler", "index.html"), encoding="utf-8") as f:
+            self.assertNotIn("text-gray-400 dark:text-gray-600", f.read())
+        self.assertNotIn("text-gray-400 dark:text-gray-600", open(fs.__file__, encoding="utf-8").read())
 
     def test_aksjesiden(self):
         css = fs.AKSJE_SIDE_CSS
