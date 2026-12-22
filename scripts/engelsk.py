@@ -2293,6 +2293,11 @@ FASTE_SIDER = {
         "tittel": "Building a dividend portfolio: sector weights | exday.no",
         "beskr": "How to spread a dividend portfolio across sectors on Oslo Børs, set target weights and rebalance, with figures for the main sectors.",
         "artikkel": "How to build a dividend portfolio: sector weights and rebalancing"},
+    "articles/what-is-payout-ratio": {
+        "nb": "/artikler/hva-er-payout-ratio/", "smule": "What is the payout ratio?",
+        "tittel": "Payout ratio: what it says about a dividend | exday.no",
+        "beskr": "The payout ratio shows how much of its profit a company pays out. How to read it, what lies behind a ratio above 100%, and when it says nothing.",
+        "artikkel": "What is the payout ratio, and what does it say about the dividend?"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "

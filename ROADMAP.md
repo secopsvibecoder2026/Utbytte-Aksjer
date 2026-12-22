@@ -420,6 +420,15 @@ Bærekraft-analyse vises i modal, men ikke i kortvisning.
 
 Også opprett `/artikler/index.html` som oversiktsside for alle artikler.
 
+### «Beste utbytteaksjer 2027» (lagt til 22.12.2026, eierens valg)
+
+`/artikler/beste-utbytteaksjer-2026/` er fra august, og noen av tallene er feil: år med
+utbytte står som sammenhengende rekker, og tellinger sier hverandre imot. I januar 2027:
+
+- [ ] Ny utgave med tall for hele 2026. Rekker fra `utbytterekke()`, utvalg fra `i_rangering()`
+- [ ] Velg URL: ny side for 2027, eller samme innhold på en URL uten årstall med videresending
+- [ ] Oversett den til engelsk. Det er den siste artikkelen som mangler
+
 ### Engelsk artikkel for amerikanske lesere (lagt til 20.12.2026, eierens valg)
 
 Skrives **etter at de norske artiklene er oversatt**, rett på engelsk (ingen norsk kilde).
