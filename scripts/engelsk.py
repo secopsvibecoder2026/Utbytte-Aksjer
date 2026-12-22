@@ -2255,6 +2255,12 @@ FASTE_SIDER = {
         "beskr": "What the shipping companies on Oslo Børs have paid in dividends, why the amounts "
                  "swing so much from quarter to quarter, and what to look at instead of P/E.",
         "artikkel": "Norwegian shipping stocks and dividends: high yields, cycles and risk"},
+    "articles/euronext-growth-share-savings-account": {
+        "nb": "/artikler/euronext-growth-ask/", "smule": "Euronext Growth in the ASK account",
+        "tittel": "Euronext Growth in Norway's ASK account from 2027 | exday.no",
+        "beskr": "From 2027 shares on Euronext Growth can be held in a Norwegian share savings "
+                 "account (ASK). The requirements, the shares, and what a switch costs.",
+        "artikkel": "Euronext Growth in the share savings account (ASK) from 2027: what changes"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2299,6 +2305,7 @@ YIELD_ARTIKKEL = "articles/what-is-dividend-yield"
 VEDTAK_ARTIKKEL = "articles/how-dividends-are-approved"
 SPAREBANK_ARTIKKEL = "articles/savings-banks-oslo-bors"
 SHIPPING_ARTIKKEL = "articles/norwegian-shipping-stocks"
+GROWTH_ARTIKKEL = "articles/euronext-growth-share-savings-account"
 
 
 def har_fast_side_en(slug):
