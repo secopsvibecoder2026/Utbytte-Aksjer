@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h2 { scroll-margin-top: 5rem; }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; font-variant-numeric: tabular-nums; }
+    .prose td.tall { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.8rem; }
+      .prose th, .prose td { padding: 0.45rem 0.5rem; }
+      .formula-box { font-size: 0.8rem; padding: 0.75rem 0.9rem; }
+    }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .prose ol.step-list { counter-reset: steps; margin: 1rem 0; padding: 0; list-style: none; }
+    .step-list li {
+      counter-increment: steps;
+      padding-left: 2.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute; left: 0;
+      width: 1.75rem; height: 1.75rem;
+      background: #2f7352; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700;
+      top: 0.1rem;
+    }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Euronext Growth in Norway&#x27;s ASK account from 2027 | exday.no</title>
+  <meta name="description" content="From 2027 shares on Euronext Growth can be held in a Norwegian share savings account (ASK). The requirements, the shares, and what a switch costs."/>
+  <link rel="canonical" href="https://exday.no/en/articles/euronext-growth-share-savings-account/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/euronext-growth-ask/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/euronext-growth-share-savings-account/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/euronext-growth-ask/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Euronext Growth in Norway&#x27;s ASK account from 2027 | exday.no"/>
+  <meta property="og:description" content="From 2027 shares on Euronext Growth can be held in a Norwegian share savings account (ASK). The requirements, the shares, and what a switch costs."/>
+  <meta property="og:url" content="https://exday.no/en/articles/euronext-growth-share-savings-account/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/euronext-growth-share-savings-account/", "url": "https://exday.no/en/articles/euronext-growth-share-savings-account/", "name": "Euronext Growth in Norway's ASK account from 2027 | exday.no", "description": "From 2027 shares on Euronext Growth can be held in a Norwegian share savings account (ASK). The requirements, the shares, and what a switch costs.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Euronext Growth in the ASK account", "item": "https://exday.no/en/articles/euronext-growth-share-savings-account/"}]}, {"@type": "Article", "headline": "Euronext Growth in the share savings account (ASK) from 2027: what changes", "description": "From 2027 shares on Euronext Growth can be held in a Norwegian share savings account (ASK). The requirements, the shares, and what a switch costs.", "url": "https://exday.no/en/articles/euronext-growth-share-savings-account/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/euronext-growth-share-savings-account/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" hreflang="nb">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Euronext Growth in the ASK account</span></nav>
+<header class="mb-8">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span>
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">ASK</span>
+    </div>
+    <h1 class="side-h1 mb-4">Euronext Growth in the share savings account (ASK) from 2027: what changes</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
+      From 2027 shares and equity certificates on Euronext Growth can be held in a Norwegian share savings account (ASK), where tax on dividends and gains is deferred. The company must be resident in the EEA. The change applies to new purchases. Shares you already own in an ordinary account must be sold and bought again, and the gain is then taxed.
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">22 December 2026 · 6 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-12-22">22 December 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+  <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-10" aria-label="Contents">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-3">Contents</p>
+    <ol style="margin:0;padding-left:1.25rem;list-style:decimal;">
+      <li style="margin-bottom:0.4rem;"><a href="#vedtaket">What the Storting decided</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#kravene">The requirements from 2027</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#aksjene">The Euronext Growth stocks we follow</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#eier-fra-for">You already own the share in an ordinary account</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#utbytte">What ASK gives a dividend investor</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#growth">Growth is not the main list</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#sjekkliste">Checklist</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#sporsmal">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <h2 id="vedtaket">What the Storting decided</h2>
+
+    <p>On 14 December 2026 the Storting, the Norwegian parliament, amended § 10-21 of the Taxation Act (<a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, in Norwegian). In our translation the new sentence reads: "Shares and equity certificates must be listed on a stock exchange or admitted to trading on a multilateral trading facility." It applies from the 2027 income year.</p>
+
+    <p>A multilateral trading facility is a marketplace with lighter requirements than a stock exchange. Euronext Growth Oslo is one. Oslo Børs and Euronext Expand are regulated markets and count as a stock exchange, so shares there could be held in ASK all along.</p>
+
+    <p>When we checked on 22 December 2026, the website of the Norwegian Tax Administration and its handbook, Skatte-ABC, still described the old rule. They say that Euronext Growth does not count as a stock exchange. That is correct up to and including 2026.</p>
+
+    <h2 id="kravene">The requirements from 2027</h2>
+
+    <p>A share must meet two requirements when you buy it in ASK:</p>
+
+    <ol>
+      <li><strong>The company is resident in the EEA.</strong> This requirement has not changed.</li>
+      <li><strong>The share is listed on a stock exchange or traded on a multilateral trading facility.</strong> The second option is new.</li>
+    </ol>
+
+    <p>Companies registered in Bermuda or Singapore still cannot be held in the account, whichever marketplace they trade on. That rules out several shipping companies on Oslo Børs. Unlisted shares are not allowed either, and nor are subscription rights.</p>
+
+    <p>The law says what is permitted. It does not require brokers to offer it. On 22 December 2026 the customer pages of the broker Nordnet still said that Growth shares must be traded in an ordinary share and fund account or a Zero account, and we found no date from either Nordnet or DNB for when purchases in ASK will open. Ask your broker before you plan a purchase.</p>
+
+    <p>Private individuals resident in the EEA can open the account. If you live outside Norway, whatever you withdraw beyond your deposits counts as a dividend (Taxation Act § 10-21, fourth paragraph). Ask the broker whether it accepts customers who live abroad.</p>
+
+    <h2 id="aksjene">The Euronext Growth stocks we follow</h2>
+
+    <p>exday.no follows 16 stocks on Euronext Growth. All are Norwegian companies, so residence is no obstacle. The table is alphabetical and shows what each has paid per share in the last twelve months, counted by ex-dividend date up to 21 December 2026. The stock pages have updated figures. Pages marked (NO) are in Norwegian.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Stock</th>
+          <th class="tall">Last 12 months</th>
+          <th>How often</th>
+          <th>Sector</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/en/stocks/AASB/" class="text-green-600 dark:text-green-400 hover:underline">Aasen Sparebank</a></td>
+          <td class="tall">NOK&nbsp;10.00</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AQUA/" class="text-green-600 dark:text-green-400 hover:underline">Aqualis</a><br><span class="text-xs text-gray-500 dark:text-gray-400">Moved from Oslo Børs on 18 December 2026</span></td>
+          <td class="tall">NOK&nbsp;0.90</td>
+          <td>Semi-annual</td>
+          <td>Energy services</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/AFISH/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Arctic Fish</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span></td>
+          <td class="tall">None</td>
+          <td>None on record</td>
+          <td>Aquaculture</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BMA/" class="text-green-600 dark:text-green-400 hover:underline">Byggma</a></td>
+          <td class="tall">None</td>
+          <td>Last in 2022</td>
+          <td>Industrials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/CAMBI/" class="text-green-600 dark:text-green-400 hover:underline">Cambi</a></td>
+          <td class="tall">NOK&nbsp;0.75</td>
+          <td>Annual</td>
+          <td>Industrials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/FFSB/" class="text-green-600 dark:text-green-400 hover:underline">Flekkefjord Sparebank</a></td>
+          <td class="tall">NOK&nbsp;6.40</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GRONG/" class="text-green-600 dark:text-green-400 hover:underline">Grong Sparebank</a></td>
+          <td class="tall">NOK&nbsp;11.00</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ISLAX/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Icelandic Salmon</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span></td>
+          <td class="tall">None</td>
+          <td>None on record</td>
+          <td>Aquaculture</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/MAS/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Måsøval</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">SalMar has agreed to buy the main owner's shares</span></td>
+          <td class="tall">None</td>
+          <td>Last in 2024</td>
+          <td>Aquaculture</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NISB/" class="text-green-600 dark:text-green-400 hover:underline">Nidaros Sparebank</a></td>
+          <td class="tall">NOK&nbsp;5.75</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NORAM/" class="text-green-600 dark:text-green-400 hover:underline">NorAm Drilling</a></td>
+          <td class="tall">NOK&nbsp;4.56</td>
+          <td>Monthly</td>
+          <td>Energy services</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ROMER/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Romerike Sparebank</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">To merge with Skue Sparebank, planned for 1 September 2027</span></td>
+          <td class="tall">NOK&nbsp;10.50</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SB68/" class="text-green-600 dark:text-green-400 hover:underline">SpareBank 68° Nord</a></td>
+          <td class="tall">NOK&nbsp;13.50</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/STST/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Stainless Tankers</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">Selling its whole fleet and winding down</span></td>
+          <td class="tall">NOK&nbsp;5.09</td>
+          <td>Quarterly</td>
+          <td>Shipping</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/TINDE/" class="text-green-600 dark:text-green-400 hover:underline">Tinde Sparebank</a></td>
+          <td class="tall">NOK&nbsp;4.90</td>
+          <td>Annual</td>
+          <td>Financials</td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/WEST/" class="text-green-600 dark:text-green-400 hover:underline">Western Bulk Chartering</a></td>
+          <td class="tall">NOK&nbsp;2.60</td>
+          <td>Irregular</td>
+          <td>Shipping</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Three of the companies are leaving or winding down: Måsøval, Romerike Sparebank and Stainless Tankers. For them the history says little about future dividends. The amount for Cambi is an ordinary dividend of NOK 0.30 and an additional dividend of NOK 0.45.</p>
+
+    <p>At Aqualis and Stainless Tankers the latest payment was a return of paid-in capital. In an ordinary account a shareholder resident in Norway pays no tax on that when the money arrives, but it lowers the cost basis. The rules are in <a href="/artikler/utbytte-og-skatt/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the article on dividends and tax</a> (in Norwegian).</p>
+
+    <h2 id="eier-fra-for">You already own the share in an ordinary account</h2>
+
+    <p>When ASK was introduced in 2017, you could move shares in without tax during a transition period. This time the law has no such rule. To get a Growth share into ASK, you first have to take it out of the ordinary account, and that counts as a sale. The gain is taxed in the year you sell, and a loss is deductible in the same year.</p>
+
+    <p>The examples below use an imaginary share and a holding of 100 shares, for a shareholder resident in Norway. The rate is 37.84%, and we leave out the shielding deduction and brokerage.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="tall">With a gain</th>
+          <th class="tall">With a loss</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Bought for</td><td class="tall">NOK&nbsp;20,000</td><td class="tall">NOK&nbsp;30,000</td></tr>
+        <tr><td>Sold for</td><td class="tall">NOK&nbsp;30,000</td><td class="tall">NOK&nbsp;20,000</td></tr>
+        <tr><td>Gain or loss</td><td class="tall">NOK&nbsp;10,000</td><td class="tall">−NOK&nbsp;10,000</td></tr>
+        <tr><td>Tax to pay (37.84%)</td><td class="tall">NOK&nbsp;3,784</td><td class="tall">−NOK&nbsp;3,784</td></tr>
+        <tr><td>Deposit in ASK if the whole sale amount is paid in</td><td class="tall">NOK&nbsp;30,000</td><td class="tall">NOK&nbsp;20,000</td></tr>
+      </tbody>
+    </table>
+
+    <p>With a gain you pay NOK 3,784 now, instead of on the day you would otherwise have sold. In return your deposit in ASK becomes NOK 30,000, and you can withdraw that much later without tax.</p>
+
+    <p>With a loss your tax is NOK 3,784 lower in the year you sell in the ordinary account. If the share keeps falling after it has entered ASK, you get no deduction until the whole account is closed.</p>
+
+    <p>Tax is not the only cost. You pay brokerage twice, and you sell at the price buyers bid and buy at the price sellers ask. If there is 4% between the two prices, the switch costs NOK 1,200 on a holding of NOK 30,000. If you bought in several rounds and sell only some of the shares, the oldest are treated as sold first.</p>
+
+    <h2 id="utbytte">What ASK gives a dividend investor</h2>
+
+    <p>In an ordinary account the dividend is taxed in the year you receive it. Of NOK 10,000, up to NOK 3,784 goes to tax if you are resident in Norway, and the rest can be reinvested. In ASK all NOK 10,000 stays in the account. The tax comes when you have withdrawn more than you paid in, and the rate is the same.</p>
+
+    <p>The advantage is the deferral. It is largest for those who leave the dividends in the account for a long time, and small for those who withdraw and spend them every year once the deposits are used up. The shielding deduction, withdrawals and a calculation over 15 years are in <a href="/artikler/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the guide to the share savings account</a> (in Norwegian).</p>
+
+    <h2 id="growth">Growth is not the main list</h2>
+
+    <p>Being allowed in ASK does not make these shares any more like the companies on the main list. The requirements are lighter, and some of the rules that protect small shareholders do not apply.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Oslo Børs</th>
+          <th>Euronext Growth Oslo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Shares held by the public at admission</td><td>At least 25% as a main rule</td><td>At least 15%</td></tr>
+        <tr><td>Number of owners at admission</td><td>500 with at least NOK 10,000 each (200 for equity certificates)</td><td>30 with at least NOK 5,000 each</td></tr>
+        <tr><td>Deadline for the annual report</td><td>4 months</td><td>5 months</td></tr>
+        <tr><td>Deadline for the half-year report</td><td>2 months</td><td>3 months</td></tr>
+        <tr><td>Statutory mandatory offer when an owner passes 1/3 of a Norwegian company</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Statutory duty to disclose when an owner passes 5%</td><td>Yes</td><td>No</td></tr>
+      </tbody>
+    </table>
+
+    <p>The mandatory offer matters most to a small owner. Anyone who gains control of a Norwegian company on Oslo Børs must offer to buy out the others. On Growth the law does not give you that right. The rules on inside information, on the other hand, are the same on both marketplaces.</p>
+
+    <p>With few owners there is often little trading. The gap between the bid and ask price can then be wide, and an order worth a few tens of thousands of kroner can move the price. You may not notice until you want to sell, especially if several others want out at the same time. Look at the order book and the turnover in recent weeks, and use a limit order, so that you decide the price you accept.</p>
+
+    <h2 id="sjekkliste">Checklist</h2>
+
+    <ul>
+      <li>Will your broker open ASK for Growth shares, and from what date?</li>
+      <li>Is the company resident in the EEA? Each of our Norwegian stock pages says so.</li>
+      <li>How large is your gain or loss if you sell in the ordinary account? Include any unused shielding deduction.</li>
+      <li>What does the switch itself cost in brokerage and price difference?</li>
+      <li>Is there an ex-dividend date in the days around the switch? If you do not own the share when the exchange closes on the last trading day before the ex-dividend date, you do not get the dividend. The dates are in <a href="/en/dividend-calendar/" class="text-green-600 dark:text-green-400 hover:underline">the dividend calendar</a>.</li>
+    </ul>
+
+    <h2 id="sporsmal">Frequently asked questions</h2>
+
+    <h3>Can I buy Growth shares in ASK from 1 January?</h3>
+    <p>The law applies from the 2027 income year, but the exchange is closed on 1 January. The first trading day is Monday 4 January 2027. Whether you can buy that day depends on your broker.</p>
+
+    <h3>Does it apply to the savings banks on Growth too?</h3>
+    <p>Yes. The law mentions both shares and equity certificates. Seven of the 16 in the table are <a href="/en/articles/savings-banks-oslo-bors/" class="text-green-600 dark:text-green-400 hover:underline">savings banks</a>.</p>
+
+    <h3>What happens if the company changes marketplace or is delisted?</h3>
+    <p>Shares that were allowed when you bought them can stay in the account. That also applies if the company later moves out of the EEA. Aqualis is an example. The share moved from Oslo Børs to Growth on 18 December 2026, and according to the company those who already held it in ASK could keep it there.</p>
+
+    <h3>Can I move the share between two share savings accounts?</h3>
+    <p>Yes, without tax, also between two brokers. Both have to take part in the transfer, so check that the new broker accepts Growth shares.</p>
+
+    <h2 id="kilder">Sources</h2>
+
+    <p>The sources are in Norwegian unless another language is given.</p>
+
+    <ul>
+      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
+      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share savings account (ASK)</a>, and Skatte-ABC <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-10</a></li>
+      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2026-09/2026-09-01%20-%20Euronext%20Growth%20Oslo%20Regelbok%20-%20Del%20II%20.pdf" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Euronext Growth Oslo Rule Book, part II</a>, 1 September 2026, sections 2.1.5 and 3.12</li>
+      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2025-07/Oslo%20Rulebook%20II%20-%20Issuer%20Rules.pdf" class="text-green-600 dark:text-green-400 hover:underline">Oslo Rule Book II</a> (in English), sections 3.1.4 and 4.3.1</li>
+      <li>Taxation Act <a href="https://lovdata.no/lov/1999-03-26-14/§10-21" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§ 10-21</a></li>
+      <li>Securities Trading Act <a href="https://lovdata.no/lov/2007-06-29-75/§4-1" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§§ 4-1 and 4-2</a>, <a href="https://lovdata.no/lov/2007-06-29-75/§5-4" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§§ 5-4 to 5-6</a> and <a href="https://lovdata.no/lov/2007-06-29-75/§6-1" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§ 6-1</a></li>
+      <li>Nordnet: <a href="https://www.nordnet.no/faq/handel/handelsplassene-vare/euronext-growth" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Euronext Growth</a>, read 22 December 2026</li>
+      <li>Dividend per share: exday.no, retrieved 21 December 2026</li>
+    </ul>
+
+  </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
