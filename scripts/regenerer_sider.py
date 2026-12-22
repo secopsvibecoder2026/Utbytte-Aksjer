@@ -17,7 +17,7 @@ from fetch_stocks import (oppdater_rundet_antall_i_sider, generer_aksjesider, ge
                           generer_sitemap, _last_kurshistorikk_fra_disk,
                           generer_rapportkalender, generer_rapportsider, sett_ask_felter, sett_hendelse, sett_snitt_felter,
                           sett_utenfor_rangering,
-                          sett_saerutbytte, sett_utbetalingsmaaneder,
+                          sett_payout, sett_saerutbytte, sett_utbetalingsmaaneder,
                           oppdater_app_noscript_liste, oppdater_antall_i_sider,
                           oppdater_aarstall_i_sider, oppdater_forside_uka, oppdater_forside_liste, oppdater_forside_topp,
                           oppdater_forside_artikler,
@@ -71,6 +71,7 @@ def main():
         # Snittet er avledet av utbytte_per_ar og kursen, og må stå før
         # beskrivelsen og historikkteksten under, som begge siterer det.
         sett_snitt_felter(a)
+        sett_payout(a)
 
         # Teksten i tickers.json er en mal der kun innledningsavsnittet er
         # manuelt forfattet — utbytteprofil- og driver-avsnittene bygges på
