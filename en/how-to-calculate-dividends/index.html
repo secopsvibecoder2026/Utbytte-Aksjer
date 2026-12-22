@@ -93,6 +93,16 @@
     .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
     .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
     .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
+    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
+    .nylig li:first-child { border-top: 0; }
+    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
+    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
+    .dark .nylig .dag { color: #9ca3af; }
+    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
+    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
+    .alle-liste li { break-inside: avoid; }
     .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
     .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
     .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
