@@ -436,7 +436,20 @@ class TestKalenderEn(unittest.TestCase):
     def test_aaret_folger_den_norske_siden(self):
         self.assertEqual(en.kalenderaar_en(datetime.date(2026, 11, 30)), "2026")
         self.assertEqual(en.kalenderaar_en(datetime.date(2026, 12, 1)), "2026 and 2027")
-        self.assertEqual(en.kalenderaar_en(datetime.date(2027, 1, 2)), "2027")
+        self.assertEqual(en.kalenderaar_en(datetime.date(2027, 1, 2)), "2026 and 2027")
+        self.assertEqual(en.kalenderaar_en(datetime.date(2027, 6, 1)), "2027")
+
+    def test_fjoraaret_staar_til_og_med_mai(self):
+        """22.12.2026: uten dette gikk siden til to rader ved nyttår."""
+        data = _data()
+        dag = datetime.date(2027, 1, 2)
+        side = en.kalender_side_en(data, dag)
+        fjor = fs.kalender_fjorrader(data, dag)
+        self.assertGreater(len(fjor), 200)
+        self.assertEqual(side.count("<tr><td"), len(fs.kalender_rader(data, dag)) + len(fjor))
+        self.assertIn("All ex-dividend dates 2027</h2>", side)
+        self.assertIn('href="#kal-fjor-tittel"', side)
+        self.assertNotIn("kal-fjor-tittel", en.kalender_side_en(data, datetime.date(2027, 6, 1)))
         # Ingen tall som flytter seg i beskrivelsen, bare årstallene.
         self.assertEqual(set(re.findall(r"\d+", en.kalender_meta_en(datetime.date(2026, 12, 12)))),
                          {"2026", "2027"})

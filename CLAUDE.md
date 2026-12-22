@@ -798,6 +798,9 @@ Generated pages (`/aksjer/**`) compute their own numbers and are skipped.
 
 #### Next year from November (2026-10-19), from December since 2026-11-16
 
+(Since 2026-12-22 the two years stand until the end of May, see «Last year
+stays in the calendar until May».)
+
 The year used to switch only on 1 January, so the page advertised the
 current year through the weeks when people start searching for next year's
 calendar. DNB already shows next year by then. `kalenderaar_tekst()` now
@@ -2977,6 +2980,25 @@ JavaScript off, every row stays visible in the server order.
 
 Tests: `tests/utbyttekalender.test.js` (8) and
 `TestUtbyttekalenderTabell.test_ics`.
+
+### Last year stays in the calendar until May (2026-12-22)
+
+On 1 January the table would have gone from 277 rows to 2 in both languages,
+and the title would have lost 2026 while most searches still ask for it.
+
+- `kalenderaar()` gives both years from December through May
+  (`KALENDER_NESTE_AAR_FRA_MND`, `KALENDER_FJORAAR_TIL_MND`), so title, meta,
+  H1 and link texts read «2026 og 2027» across the new year and change once,
+  in June.
+- The main table holds this year and every coming date, as before.
+  `kalender_fjorrader()` gives last year's rows, and `lag_kalender_fjoraar()`
+  writes them between `<!--KAL-FJOR:START-->` and `<!--KAL-FJOR:SLUTT-->` under
+  the month overview, in a `<details>` that is still in the HTML. They carry no
+  `data-*` attributes: `assets/utbyttekalender.js` reads only the main table.
+- Shortcuts to the years stand under the lead only while last year is there.
+- One URL for every year, by the owner's choice. No page per year.
+
+Tests: `TestKalenderOverNyttaar` (3) and `TestKalenderEn` (+1).
 
 ## Trust and consistency: one count, /metode/, /om/ and freshness (2026-11-18)
 

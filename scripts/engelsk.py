@@ -3008,10 +3008,8 @@ _UKEDAG_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def kalenderaar_en(today):
-    """«2026», eller «2026 and 2027» fra samme måned som den norske siden."""
-    if today.month >= fs.KALENDER_NESTE_AAR_FRA_MND:
-        return f"{today.year} and {today.year + 1}"
-    return str(today.year)
+    """«2026», eller «2026 and 2027» i de samme månedene som den norske siden."""
+    return " and ".join(str(a) for a in fs.kalenderaar(today))
 
 
 def kalender_tittel_en(today):
@@ -3070,6 +3068,8 @@ def kalender_side_en(aksjer, today, hentet=None):
     per_ticker = {a.get("ticker"): a for a in aksjer}
     rader = fs.kalender_rader(aksjer, today)
     aar = kalenderaar_en(today)
+    tabell_aar = " and ".join(str(a) for a in fs.tabellaar(today))
+    fjor = fs.kalender_fjorrader(aksjer, today)
     slutt = today + datetime.timedelta(days=fs.KAL_NESTE_DAGER)
     uka = [r for r in rader if today < r["ex"] <= slutt]
     kommende = sum(1 for r in rader if r["kommende"])
@@ -3108,6 +3108,33 @@ def kalender_side_en(aksjer, today, hentet=None):
                      ("utbytte", "Dividend per share"), ("yield", "Yield"), ("betaling", "Payment"),
                      ("status", "Status"), ("frekvens", "Frequency"), ("sektor", "Sector")))
     tabell = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in rader)
+    passerte = len(rader) - kommende
+    if passerte:
+        oppsummering = (f"{len(rader)} ex-dividend dates: {kommende} upcoming, earliest first, "
+                        f"and {passerte} past, most recent first.")
+    else:   # de første dagene i januar
+        oppsummering = ("1 upcoming ex-dividend date." if kommende == 1
+                        else f"{kommende} upcoming ex-dividend dates, earliest first.")
+    snarvei = fjor_html = ""
+    if fjor:
+        snarvei = "\n" + fs.kalender_snarveier(
+            [("kal-tittel", f"Ex-dividend dates {today.year}"),
+             ("kal-fjor-tittel", f"Ex-dividend dates {today.year - 1}")], "Shortcuts in the calendar")
+        fjor_rader = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in fjor)
+        fjor_html = f"""
+    <section class="space-y-3" aria-labelledby="kal-fjor-tittel">
+      <h2 id="kal-fjor-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates and dividends in {today.year - 1}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 les">These dividends went ex last year. The dates
+      for {today.year} often come at about the same time of year, but the amounts can differ. The
+      yield is today's dividend yield, not last year's.</p>
+      <details class="text-sm"><summary class="cursor-pointer py-3 text-green-700 dark:text-green-400">Show all {len(fjor)} ex-dividend dates in {today.year - 1}</summary>
+      <div class="kal-ramme tabell-ramme tett-ramme">
+      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {today.year - 1}">
+      <thead><tr>{hode}</tr></thead>
+      <tbody>
+{fjor_rader}
+      </tbody></table></div></details>
+    </section>"""
     smule, ld = _smule([("Dividend calendar", KALENDER_URL)])
     lenke = 'class="text-green-700 dark:text-green-400 hover:underline"'
     ekstra = []
@@ -3139,19 +3166,17 @@ def kalender_side_en(aksjer, today, hentet=None):
       own the shares before the ex-dividend date to receive the dividend, so the last day to buy is
       the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth this
       year, with the amount per share, the last day to buy and the payment date. The money usually
-      reaches the account one to two weeks after the ex-dividend date.</p>
+      reaches the account one to two weeks after the ex-dividend date.</p>{snarvei}
     </div>
     <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">
       <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates in the next seven days</h2>
 {uke}
 {uka_lenke}    </section>
     <section class="space-y-3" aria-labelledby="kal-tittel">
-      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">All ex-dividend dates {aar}</h2>
-      <p class="text-sm text-gray-600 dark:text-gray-400 les">{len(rader)} ex-dividend dates:
-      {kommende} upcoming, earliest first, and {len(rader) - kommende} past, most recent
-      first.{hentet_tekst}</p>
+      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">All ex-dividend dates {tabell_aar}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 les">{oppsummering}{hentet_tekst}</p>
       <div class="kal-ramme tabell-ramme tett-ramme">
-      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {aar}">
+      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {tabell_aar}">
       <thead><tr>{hode}</tr></thead>
       <tbody>
 {tabell}
@@ -3162,7 +3187,7 @@ def kalender_side_en(aksjer, today, hentet=None):
       «Paid» without a known payment date means the ex-dividend date is more than
       {fs.KAL_BETALT_ETTER_DAGER} days old. Investors outside Norway pay withholding tax on the
       dividend; each company page explains it.</p>
-    </section>
+    </section>{fjor_html}
     <section class="space-y-3">
 {ekstra_html}
     </section>
