@@ -10174,7 +10174,7 @@ MENY = (
         ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),
     )),
-    ("artikler", "Artikler", "/artikler/", "Articles", None, ()),
+    ("artikler", "Artikler", "/artikler/", "Articles", "/en/articles/", ()),
     ("faq", "FAQ", "/faq/", "FAQ", "/en/faq/", ()),
     ("om", "Om", "/om/", "About", "/en/about/", ()),
 )
