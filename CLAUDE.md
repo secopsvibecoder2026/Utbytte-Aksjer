@@ -8204,3 +8204,17 @@ transition rule, so moving shares in from an ordinary account counts as a sale.
   rule was rechecked. `/metode/` said nothing about Growth and ASK.
 
 Tests: `TestAskStatus` (3 new, 1 replaced) and `ui.test.js`.
+
+### The article on it: `/artikler/euronext-growth-ask/` (2026-12-22)
+
+Written from the statute, Skatte-ABC A-10, the Securities Trading Act and
+Euronext's rule books (Growth part II of 1 September 2026, Oslo Rule Book II).
+
+- **The table of the 16 Growth stocks is static and dated** (paid per share in
+  the 12 months to 21 December 2026). It does not follow the data job; a
+  sentence points to the stock pages. Remove a row when a stock leaves.
+- **Brokers.** On 22 December neither Nordnet nor DNB had published a date for
+  Growth shares on ASK, and Nordnet's help page still said no. The article says
+  so with the date. Update that paragraph when they announce something.
+- Skatteetaten's page and Skatte-ABC still described the old rule that day. The
+  paragraph saying so can go when they are updated.

@@ -12872,6 +12872,12 @@ def generer_sitemap(aksjer, root_dir, today, alle_tickers=None):
     <priority>0.6</priority>
   </url>""",
         f"""  <url>
+    <loc>https://exday.no/artikler/euronext-growth-ask/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>""",
+        f"""  <url>
     <loc>https://exday.no/artikler/aksjesparekonto-ask/</loc>
     <lastmod>{today}</lastmod>
     <changefreq>monthly</changefreq>

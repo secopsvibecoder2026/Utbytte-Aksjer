@@ -609,6 +609,14 @@ function initFire() {
 // modalen for alle aksjer i de sektorene.
 const ARTIKLER = [
   {
+    slug: '/artikler/euronext-growth-ask/',
+    tittel: 'Euronext Growth på ASK fra 2027: dette endrer seg',
+    ingress: 'Fra 2027 kan aksjer og egenkapitalbevis på Euronext Growth stå på aksjesparekonto. Det du allerede eier på vanlig konto, må selges og kjøpes på nytt. Her er kravene, aksjene det gjelder, og hva byttet koster.',
+    meta: '22. desember 2026 · 6 min',
+    tags: ['Skatt', 'ASK'],
+    sektorer: [],
+  },
+  {
     slug: '/artikler/slik-vedtas-utbytte/',
     tittel: 'Utbytte i 2027: når selskapene foreslår, vedtar og betaler',
     ingress: 'I desember står neste års utbyttekalender nesten tom. Datoene kommer i bølger fra februar, når styrene legger fram forslagene sammen med årsrapportene. Her er veien fra forslag til vedtak og penger på konto, og hva «foreslått» betyr i kalenderen.',
