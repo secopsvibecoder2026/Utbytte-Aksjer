@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; font-variant-numeric: tabular-nums; }
+    .prose td.tall { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.8rem; }
+      .prose th, .prose td { padding: 0.45rem 0.5rem; }
+      .formula-box { font-size: 0.8rem; padding: 0.75rem 0.9rem; }
+    }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Dividend tax in Norway: rates and shielding deduction</title>
+  <meta name="description" content="How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital."/>
+  <link rel="canonical" href="https://exday.no/en/articles/dividends-and-tax-norway/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/utbytte-og-skatt/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/dividends-and-tax-norway/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/utbytte-og-skatt/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Dividend tax in Norway: rates and shielding deduction"/>
+  <meta property="og:description" content="How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital."/>
+  <meta property="og:url" content="https://exday.no/en/articles/dividends-and-tax-norway/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/dividends-and-tax-norway/", "url": "https://exday.no/en/articles/dividends-and-tax-norway/", "name": "Dividend tax in Norway: rates and shielding deduction", "description": "How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://exday.no/en/articles/"}, {"@type": "ListItem", "position": 3, "name": "Dividends and tax in Norway", "item": "https://exday.no/en/articles/dividends-and-tax-norway/"}]}, {"@type": "Article", "headline": "Dividends and tax in Norway: 37.84%, the shielding deduction and ASK", "description": "How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital.", "url": "https://exday.no/en/articles/dividends-and-tax-norway/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/dividends-and-tax-norway/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-04-23", "dateModified": "2026-10-14"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/articles/" class="active">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Dividends and tax in Norway</span></nav>
+<header class="mb-8">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span> <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">Guide</span>
+    </div>
+    <h1 class="side-h1 mb-4">Dividends and tax in Norway: 37.84%, the shielding deduction and ASK</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
+      The rate is the easy part. What you actually pay in tax on a dividend is decided by the shielding deduction on each share, by which account the shares are in, and by whether the payment is a dividend at all. The rules below apply to private shareholders resident in Norway and were checked against the Norwegian Tax Administration and the Taxation Act in October 2026.
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">23 April 2026 · 13 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-14">14 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+  <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-10" aria-label="Contents">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-3">Contents</p>
+    <ol style="margin:0;padding-left:1.25rem;list-style:decimal;">
+      <li style="margin-bottom:0.4rem;"><a href="#skattesats">How the 37.84% rate is calculated</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#skjermingsfradrag">The shielding deduction, share by share</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#kapital">When the payment is a return of capital</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#ask">The share savings account (ASK) for dividend investors</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#ask-vs-vps">ASK or an ordinary account: what is the difference?</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#eksempler">Worked examples</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#utenlandske">Shares registered abroad and withholding tax</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#aksjeselskap">Shares owned through your own company</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#vanlige-feil">Common misunderstandings about dividends and tax</a></li>
+      <li><a href="#sammendrag">The tax return: what is filled in for you, and what should you check?</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <h2 id="skattesats">How the 37.84% rate is calculated</h2>
+
+    <p>A dividend to a private shareholder is taxed as ordinary income, and the rate for ordinary income is 22% in both 2025 and 2026. Before the tax is calculated, the shielding deduction is subtracted, and what is left is multiplied by a gross-up factor of 1.72. That is why share income is taxed more heavily than interest income, which is taxed at 22%.</p>
+
+    <div class="formula-box">
+      Taxable dividend = dividend − shielding deduction<br> Tax = taxable dividend × 1.72 × 22%<br> Effective rate = 1.72 × 22% = <strong>37.84%</strong>
+    </div>
+
+    <p>The factor is 1.72 for the income years 2023 to 2026, according to the Tax Administration. For 2021 it was 1.44. The government's budget proposal for 2027, presented on 7 October 2026, keeps the rates for dividends and capital gains on shares.</p>
+
+    <div class="callout">
+      <p><strong>Example without shielding:</strong> You receive a dividend of NOK 10,000 and have no shielding deduction to subtract. Grossed-up basis: 10,000 × 1.72 = NOK 17,200. Tax: 17,200 × 22% = NOK 3,784. You are left with NOK 6,216.</p>
+    </div>
+
+    <p>The tax return does not show 37.84% as a separate rate. The gross-up of 72% appears as a separate addition to income under the summary and tax calculation, and the total is taxed at 22%.</p>
+
+    <p>If you live in the support zone in Troms and Finnmark in the far north, the rate for ordinary income is 18.5% instead of 22%, and the tax on dividends is then lower too. The rest of the article uses 37.84%, which applies to shares you own directly in an ordinary account.</p>
+
+    <p>The rules in this article apply to you if you are resident in Norway. If you live in another country, Norwegian companies instead deduct 25% withholding tax from the dividend, or less when your country's tax treaty with Norway gives a lower rate.</p>
+
+    <h2 id="skjermingsfradrag">The shielding deduction, share by share</h2>
+
+    <p>The shielding deduction corresponds to a risk-free return on what you paid for the share, and only the dividend above this amount is taxed. You do not need to apply for it. The Tax Administration works it out from the cost basis.</p>
+
+    <h3>How the shielding deduction is calculated</h3>
+
+    <div class="formula-box">
+      Shielding basis = cost basis + unused shielding from earlier years<br> Shielding deduction = shielding basis × shielding rate
+    </div>
+
+    <p>The cost basis is what you paid for the share, including brokerage and other costs of the purchase. The shielding rate is set by the Directorate of Taxes in January of the year after the income year. It builds on the average interest rate on treasury bills with a maturity of three months. To that 0.5 percentage points are added, and the sum is multiplied by 0.78, so the rate is after tax. For 2025 that gave 4.648 × 0.78 = 3.6% after rounding.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Income year</th>
+          <th class="tall">Shielding rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2022</td><td class="tall">1.7%</td></tr>
+        <tr><td>2023</td><td class="tall">3.2%</td></tr>
+        <tr><td>2024</td><td class="tall">3.9%</td></tr>
+        <tr><td>2025</td><td class="tall">3.6%</td></tr>
+        <tr><td>2026</td><td class="tall">set in January 2027</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The rules that decide how much the deduction is worth</h3>
+
+    <ul>
+      <li><strong>The deduction is calculated for each share.</strong> Shielding on one share cannot be used against dividends from another. That also applies to shares in the same company that you bought at different prices.</li>
+      <li><strong>Only shares you own on 31 December get shielding for that year.</strong> If you sell in November, the year's deduction goes to whoever owns the share at the turn of the year, even if they bought it in December.</li>
+      <li><strong>The deduction cannot exceed the dividend on the share.</strong> What is not used is carried forward. It is added to the next year's shielding basis and can be set against later dividends on the same share.</li>
+      <li><strong>Unused shielding can be deducted from the gain when you sell,</strong> but it cannot create or increase a loss. What is still unused when the share is sold is lost.</li>
+    </ul>
+
+    <div class="callout-green callout">
+      <p><strong>Example for 2025:</strong> You have owned shares with a cost basis of NOK 100,000 all year and receive a dividend of NOK 5,000. The shielding deduction is 100,000 × 3.6% = NOK 3,600, so NOK 1,400 is taxable. The tax is 1,400 × 37.84% = NOK 529.76, against NOK 1,892 without the deduction.</p>
+    </div>
+
+    <h2 id="kapital">When the payment is a return of capital</h2>
+
+    <p>When a company makes a return of paid-in capital, either share capital or share premium, it is not a dividend under § 10-11 of the Taxation Act, even though the money arrives in the same way. You pay no tax on the amount when you receive it. Instead the cost basis and the shielding basis of the shares fall by the same amount, and the tax comes as a larger gain the day you sell.</p>
+
+    <p>What a payment is may be stated in the company's notice to Oslo Børs. Atea wrote on 31 March 2026 that both payments of NOK 3.75 per share in 2026, with ex-dividend dates 20 May and 18 November, are a return of paid-in capital for tax purposes. Hunter Group split the payment with ex-dividend date 26 March 2026 into NOK 0.50 in returned capital and NOK 0.08 in ordinary dividend. Stainless Tankers wrote the same as Atea about the distribution with ex-dividend date 7 August 2026. It applies to each payment separately, so a company can pay a dividend one year and return capital the next.</p>
+
+    <div class="callout">
+      <p><strong>Example:</strong> You own 200 Atea shares that you bought for NOK 26,000 and hold them through both ex-dividend dates in 2026. You receive 200 × 7.50 = NOK 1,500, and none of it is taxable in 2026. The cost basis falls to NOK 24,500, and so does the shielding basis. If you later sell for NOK 30,000, the gain is NOK 5,500 instead of NOK 4,000.</p>
+    </div>
+
+    <p>If the returns add up to more than you paid for the shares, the cost basis goes below zero. According to the Tax Administration's handbook the rule applies then too, so the excess is not taxed when it is paid but becomes part of the gain when you sell. In October 2025 the Ministry of Finance sent out for consultation a proposal to limit the tax-free return to the cost basis from 2027. In the budget for 2027, presented on 7 October 2026, the proposal is postponed: the ministry is still considering it and proposes no change from 1 January 2027. Today's rule therefore applies until further notice, and no new date has been set. If the shares are in a share savings account, such a return does not change the deposit in the account.</p>
+
+    <h2 id="ask">The share savings account (ASK) for dividend investors</h2>
+
+    <p>The share savings account was introduced in 2017. Since 2019 dividends on shares held in the account have not been taxed when they are paid. The money goes into the account and can be used for new shares, and gains on sales inside the account are not taxed either. The tax comes only when you withdraw more than you have paid in.</p>
+
+    <h3>What can be held in ASK</h3>
+
+    <p>Under § 10-21 of the Taxation Act the account can be used for listed shares and equity certificates in companies resident in the EEA, from 2027 also for those traded on Euronext Growth, and for units in equity funds resident in the EEA. An equity fund here is a securities fund with more than 80% shares at the start of the year. Cash in the account earns no interest.</p>
+
+    <ul>
+      <li><strong>The company must be resident in the EEA, wherever it is listed.</strong> Companies on Oslo Børs that are registered in Bermuda or Singapore, such as Stolt-Nielsen, Borr Drilling, Hafnia and BW LPG, cannot be held in ASK. The Tax Administration itself writes that several companies on Oslo Børs do not qualify.</li>
+      <li><strong>Euronext Expand counts as a stock exchange. Euronext Growth does not,</strong> so shares on Growth cannot be held in ASK before 2027.</li>
+      <li><strong>From 2027 ASK opens to Growth.</strong> On 14 December 2026 the Storting, the Norwegian parliament, decided that shares and equity certificates on multilateral trading facilities such as Euronext Growth can be held in ASK from the 2027 income year, still only for companies in the EEA. There is no transition rule, so shares you already own in an ordinary account cannot be moved in without counting as a sale. <a href="/en/articles/euronext-growth-share-savings-account/" class="text-green-600 dark:text-green-400 hover:underline">More about Growth in ASK</a>.</li>
+      <li><strong>A share that was allowed when you bought it can stay</strong> even if the company later moves out of the EEA.</li>
+    </ul>
+
+    <h3>Withdrawals and shielding in ASK</h3>
+
+    <p>When you withdraw money or shares, your deposits are treated as taken out first, and that is free of tax. What is withdrawn beyond the deposit is taxable after the shielding deduction and is grossed up by 1.72 like an ordinary dividend. Withdrawals in 2025 and 2026 are thus taxed at 37.84%.</p>
+
+    <p>The deduction is calculated for the account as a whole, not per share. The basis is the lowest deposit balance during the year, plus unused shielding from earlier years. If you have NOK 100,000 in deposits at the start of the year and withdraw NOK 30,000 in May, the lowest balance is NOK 70,000, even if you pay in more in September. The deduction can only be set against taxable withdrawals, and the rest is carried forward.</p>
+
+    <p>Losses in ASK are deductible only when the account is closed. If you move shares from an ordinary account to ASK, it counts as a sale, with tax on the gain or a deduction for the loss.</p>
+
+    <div class="callout-warn callout">
+      <p><strong>Withholding tax in ASK:</strong> If withholding tax has been deducted from a dividend from a foreign company, the Tax Administration treats that tax as withdrawn from the account. The deposit you can withdraw without tax then falls by the same amount. A credit for the foreign tax can become relevant only when you make a taxable withdrawal.</p>
+    </div>
+
+    <h2 id="ask-vs-vps">ASK or an ordinary account: what is the difference?</h2>
+
+    <p>The rate is the same in both. The difference is when the tax is paid, how the shielding deduction is calculated, and which shares you can own. An ordinary account here means a normal share account, often called a VPS account.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>ASK</th>
+          <th>Ordinary account</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tax on dividends</td>
+          <td>None when the dividend arrives. Tax when withdrawals exceed the deposit</td>
+          <td>Every year, on the dividend above the shielding deduction</td>
+        </tr>
+        <tr>
+          <td>Tax on gains</td>
+          <td>When withdrawals exceed the deposit</td>
+          <td>When you sell</td>
+        </tr>
+        <tr>
+          <td>Deduction for losses</td>
+          <td>When the account is closed</td>
+          <td>When you sell</td>
+        </tr>
+        <tr>
+          <td>Shielding basis</td>
+          <td>Lowest deposit balance in the year plus unused shielding, for the whole account</td>
+          <td>Cost basis plus unused shielding, for each share</td>
+        </tr>
+        <tr>
+          <td>Rate in 2025 and 2026</td>
+          <td>37.84%</td>
+          <td>37.84%</td>
+        </tr>
+        <tr>
+          <td>Which shares</td>
+          <td>Listed shares and equity certificates in EEA companies, and equity funds in the EEA</td>
+          <td>All</td>
+        </tr>
+        <tr>
+          <td>The dividend goes</td>
+          <td>Into the account, and can be withdrawn without tax as long as you have deposits left</td>
+          <td>Into your bank account</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The advantage of ASK is that the tax is deferred, so the money that would otherwise have gone to tax each year earns a return until you withdraw it. If you take everything out after one year, the result is the same as in an ordinary account. Example 2 below shows what the deferral is worth over a longer time.</p>
+
+    <p>If you live off the dividends, you can withdraw from ASK without tax until the withdrawals reach your deposit, and after that every withdrawal is taxable. You can have both types of account, and shares that cannot be held in ASK have to be in an ordinary account in any case.</p>
+
+    <h2 id="eksempler">Worked examples</h2>
+
+    <p>The examples use the rates that applied to the income years 2024 and 2025: 37.84% tax, and a shielding rate of 3.9% for 2024 and 3.6% for 2025.</p>
+
+    <h3>Example 1: Shielding carried forward</h3>
+
+    <p>You buy shares in January 2024 for NOK 100,000 including brokerage and own them to the end of 2025. In 2024 you receive a dividend of NOK 3,000, in 2025 NOK 6,000.</p>
+
+    <div class="formula-box">
+      <strong>2024</strong><br> Shielding: 100,000 × 3.9% = NOK 3,900<br> Dividend NOK 3,000, taxable NOK 0<br> Unused shielding: NOK 900<br> <br> <strong>2025</strong><br> Shielding basis: 100,000 + 900 = NOK 100,900<br> Shielding for the year: 100,900 × 3.6% = NOK 3,632.40<br> To be deducted: 3,632.40 + 900 = NOK 4,532.40<br> Taxable: 6,000 − 4,532.40 = NOK 1,467.60<br> <strong>Tax: 1,467.60 × 37.84% = NOK 555.34</strong>
+    </div>
+
+    <p>Without shielding the tax would have been NOK 1,135.20 for 2024 and NOK 2,270.40 for 2025, NOK 3,405.60 in total. With shielding it was NOK 555.34.</p>
+
+    <p>If the dividend in 2025 had been only NOK 2,000, NOK 2,532.40 of the shielding would have been unused. If you sell the shares in February 2026 for NOK 112,000, before the next dividend, it is deducted from the gain of NOK 12,000. You pay tax on NOK 9,467.60, and the tax is NOK 3,582.54. For 2026 you get no shielding, because you do not own the shares on 31 December. On a sale at a loss the unused shielding would have been lost.</p>
+
+    <h3>Example 2: The same savings in ASK and an ordinary account</h3>
+
+    <p>You pay in NOK 100,000 once. The shares give a 5% dividend and rise 3% a year. In the ordinary account the dividend is taxed every year above the shielding deduction, and the rest is spent on new shares. In ASK the whole dividend is spent on new shares. At the end everything is sold or withdrawn, and the tax is paid. The shielding rate is set to 3.6% in every year, and brokerage is not included.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>NOK after</th>
+          <th class="tall">ASK before tax</th>
+          <th class="tall">ASK after tax</th>
+          <th class="tall">Ordinary after tax</th>
+          <th class="tall">Difference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 year</td><td class="tall">108,000</td><td class="tall">106,335</td><td class="tall">106,335</td><td class="tall">0</td></tr>
+        <tr><td>10 years</td><td class="tall">215,892</td><td class="tall">188,094</td><td class="tall">186,839</td><td class="tall">1,255</td></tr>
+        <tr><td>20 years</td><td class="tall">466,096</td><td class="tall">366,487</td><td class="tall">355,229</td><td class="tall">11,258</td></tr>
+      </tbody>
+    </table>
+
+    <p>Before the tax on withdrawal, the ASK account is 6.5% larger after ten years. When the tax has been paid on both, the difference is NOK 1,255, or 0.7%. After 20 years it is NOK 11,258, or 3.2%. The deferred tax still has to be paid.</p>
+
+    <p>The figures come from the same model as the calculator that compares ASK with an ordinary account in <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the app</a> (in Norwegian), where you can try your own figures.</p>
+
+    <h2 id="utenlandske">Shares registered abroad and withholding tax</h2>
+
+    <p>For a shareholder resident in Norway, a dividend from a foreign company is taxed in Norway under the same rules as a Norwegian dividend, with the shielding deduction and 37.84%. That also applies to companies outside the EEA. In addition, the company's home country may deduct withholding tax before the money reaches you, and the rate depends on the country.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Home country</th>
+          <th>Example on Oslo Børs</th>
+          <th>Withholding tax on dividends</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Belgium</td>
+          <td>CMB.TECH</td>
+          <td>30% on the interim dividend approved in December 2025, unless an exemption or reduction applies</td>
+        </tr>
+        <tr>
+          <td>Sweden</td>
+          <td>Public Property Invest</td>
+          <td>30% under Swedish law, 15% under the tax treaty with Norway</td>
+        </tr>
+        <tr>
+          <td>Cyprus</td>
+          <td>Frontline</td>
+          <td>None on dividends to shareholders resident outside Cyprus</td>
+        </tr>
+        <tr>
+          <td>Singapore</td>
+          <td>Hafnia, BW LPG</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>Bermuda</td>
+          <td>Stolt-Nielsen, Borr Drilling</td>
+          <td>None</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="text-xs text-gray-500 dark:text-gray-400">Sources: CMB.TECH's notice on NewsWeb of 17 December 2025. For the other countries PwC Worldwide Tax Summaries, last reviewed 22 September 2026 (Sweden), 4 August 2026 (Cyprus), 2 July 2026 (Singapore) and 19 February 2026 (Bermuda). The rates can change.</p>
+
+    <h3>Credit for foreign tax and refunds</h3>
+
+    <p>If withholding tax has been deducted, you can get a deduction for it in your Norwegian tax. This credit cannot exceed the withholding tax the tax treaty entitles the source country to, and it cannot exceed the Norwegian tax on the same dividend. According to the Tax Administration's handbook the treaty rate for dividends is usually 15%.</p>
+
+    <p>If more has been deducted than the treaty allows, you must claim the excess back from the source country. You cannot choose to have all of it deducted in Norway instead. The claim normally has to include a confirmation from the Norwegian tax authorities that you are resident in Norway. You claim the credit yourself in the tax return for the year the dividend is taxed in Norway, and you must be able to document that the tax has been paid.</p>
+
+    <div class="callout">
+      <p><strong>Example:</strong> A company pays you a dividend of NOK 1,000 and deducts 30% withholding tax, so you receive NOK 700. The tax treaty allows 15%, which is NOK 150. Norwegian tax without shielding is NOK 378.40. With NOK 150 in credit you pay NOK 228.40 in Norway. The other NOK 150 you have to claim back from the source country. Until you receive it, you have paid NOK 528.40 in tax on a dividend of NOK 1,000, against NOK 378.40 for a Norwegian company.</p>
+    </div>
+
+    <h2 id="aksjeselskap">Shares owned through your own company</h2>
+
+    <p>If you own the shares through a limited company, the exemption method in § 2-38 of the Taxation Act applies instead of the shareholder model. Dividends and gains on shares in companies resident in the EEA are then largely free of tax for the company, and losses are as a main rule not deductible. But 3% of the dividend must be included as income and taxed at 22%, which gives an effective tax of 0.66% of the dividend. There is no shielding deduction, and gains are not covered by the three per cent rule.</p>
+
+    <p>The three per cent rule does not apply between companies in the same group, where the recipient owns more than nine tenths of the shares and has as large a share of the votes. For an ordinary holding of listed shares that is not relevant.</p>
+
+    <p>A dividend from a company outside the EEA is covered only when your company owns at least 10% of the capital and the votes for a continuous period of two years that includes the distribution. A dividend from an ordinary holding in a company registered in Bermuda, Singapore or the Marshall Islands is therefore taxed in full at 22% in the company. Withholding tax on dividends covered by the exemption method gives no credit.</p>
+
+    <div class="callout">
+      <p><strong>Example:</strong> Your company receives a dividend of NOK 10,000 from a Norwegian listed company. 3% is NOK 300, and the tax is NOK 66. If the remaining NOK 9,934 is paid straight on to you as a dividend, it is taxed under the shareholder model. Without shielding the tax is NOK 3,759.03, in total NOK 3,825.03, against NOK 3,784 if you owned the shares yourself. The advantage is that the tax is deferred as long as the money stays in the company.</p>
+    </div>
+
+    <p>A limited company has its own duties and costs, and whether it pays off depends on more than the tax rates. This article does not take a view on that.</p>
+
+    <h2 id="vanlige-feil">Common misunderstandings about dividends and tax</h2>
+
+    <h3>"The dividend yield is what I actually receive"</h3>
+
+    <p>No. The dividend yield on exday.no and elsewhere is the dividend per share divided by the share price, before tax. A share with an 8% dividend yield gives 8 × (1 − 0.3784) = 4.97% after tax in an ordinary account, a little more if the shielding deduction covers part of the dividend.</p>
+
+    <h3>"Dividends in ASK are free of tax"</h3>
+
+    <p>The dividend is not taxed when it arrives, but the tax does not disappear. It comes when you withdraw more than you have paid in, and if you withdraw a lot at once, all of it is taxed in the same year.</p>
+
+    <h3>"The shielding deduction does not apply to me because my income is low"</h3>
+
+    <p>Wrong. It applies to all private shareholders resident in Norway, whatever their income, and also to shares in foreign companies. It is tied to the share, not to the person.</p>
+
+    <h3>"I do not need to declare foreign dividends"</h3>
+
+    <p>Dividends from foreign companies are taxable in Norway for residents. Much is filled in for you, but not everything. See the next section.</p>
+
+    <h3>"High dividend = good investment"</h3>
+
+    <p>A very high dividend yield can mean that the share price has fallen sharply, that the company pays out more than it earns, or that the figure includes a one-off dividend. The payout ratio and the company's earnings say more about how long the dividend can be kept up.</p>
+
+    <h2 id="sammendrag">The tax return: what is filled in for you, and what should you check?</h2>
+
+    <p>Most of it is filled in beforehand, but you are responsible for the figures being right.</p>
+
+    <ul>
+      <li><strong>The share statement</strong> from the Tax Administration shows shares in Norwegian companies, foreign companies registered on Oslo Børs and equity certificates in savings banks. Check the cost basis, which should be what you paid including brokerage. If it is wrong, correct it in the share statement. Errors in the dividend are corrected directly in the tax return.</li>
+      <li><strong>Shares in ASK</strong> are not in the share statement. The provider of the account reports, and taxable withdrawals should be filled in beforehand.</li>
+      <li><strong>Foreign shares held with a Norwegian bank or broker</strong> are reported by them and filled in beforehand. Foreign shares held with a foreign bank or broker are not, and you have to enter them yourself under the finance topic.</li>
+      <li><strong>Credit for withholding tax</strong> you have to claim yourself.</li>
+      <li><strong>A return of capital</strong> can be checked against the company's notice to Oslo Børs, which says what the payment is.</li>
+    </ul>
+
+    <div class="callout-green callout">
+      <p>In <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the app</a> (in Norwegian) you can register purchases, sales, dividends and returned capital and see the tax year under the portfolio. It is meant as a check against the tax return you receive, not as a replacement for it. Unused shielding from earlier years is not included, and shares in ASK should be left out.</p>
+    </div>
+
+    <p>The article explains the rules. How they work out for you depends on your situation, so always check the tax return you receive, and contact the Tax Administration if something is wrong.</p>
+
+    <h2 id="kilder">Sources (in Norwegian)</h2>
+
+    <ul>
+      <li>Norwegian Tax Administration: the rates for <a href="https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share income</a>, <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the shielding rate</a> and <a href="https://www.skatteetaten.no/satser/alminnelig-inntekt/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">ordinary income</a></li>
+      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjonarmodellen/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the shareholder model</a>, <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the share savings account</a>, <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/skjema/aksjeoppgaven/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the share statement</a> and <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/utenlandske-aksjer-og-andre-finansprodukter/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">foreign shares</a></li>
+      <li>Skatte-ABC, the Tax Administration's handbook: <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-10, share savings account</a>, <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-6-aksjer--utbytte/A-6.060/A-6.061/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-6-7, return of paid-in capital</a>, <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/f-32-fritaksmetoden/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">F-32, the exemption method</a> and <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/u-20-utland--unngaelse-av-dobbeltbeskatning/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">U-20, avoiding double taxation</a></li>
+      <li>Taxation Act §§ 2-38, 10-11, 10-12, 10-21 and 10-35</li>
+      <li>Notices on NewsWeb: Atea 31.03.2026, Hunter Group 24.03.2026, Stainless Tankers 25.08.2026, CMB.TECH 17.12.2025</li>
+      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, 14 December 2026 (Taxation Act § 10-21)</li>
+      <li>The budget for 2027 as reported by Thommessen, KPMG and Sands on 7 October 2026, and the review of the tax changes by Revisorforeningen, the auditors' association (on paid-in capital)</li>
+    </ul>
+
+    <p class="text-xs text-gray-500 dark:text-gray-400">Rewritten on 10 October 2026. The previous version described withdrawals and shielding in ASK incorrectly, and it overstated the difference between ASK and an ordinary account.</p>
+
+  </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

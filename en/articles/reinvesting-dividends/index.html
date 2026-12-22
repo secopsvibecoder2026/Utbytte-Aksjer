@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.82rem; }
+      .prose th, .prose td { padding: 0.5rem 0.3rem; }
+      .prose td { white-space: nowrap; }
+    }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f3f7f5;
+      border: 1px solid #c6dccf;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.75rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s;
+    }
+    .tool-cta:hover { border-color: #3f8a63; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .dark .tool-cta:hover { border-color: #6fa98a; }
+    .tool-cta-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: #3f8a63;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .highlight-row td { background: #f3f7f5 !important; font-weight: 600; }
+    .dark .highlight-row td { background: #0f251b !important; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Reinvesting dividends: compounding over 20 years | exday.no</title>
+  <meta name="description" content="What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you."/>
+  <link rel="canonical" href="https://exday.no/en/articles/reinvesting-dividends/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/reinvestering-av-utbytte/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/reinvesting-dividends/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/reinvestering-av-utbytte/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Reinvesting dividends: compounding over 20 years | exday.no"/>
+  <meta property="og:description" content="What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you."/>
+  <meta property="og:url" content="https://exday.no/en/articles/reinvesting-dividends/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/reinvesting-dividends/", "url": "https://exday.no/en/articles/reinvesting-dividends/", "name": "Reinvesting dividends: compounding over 20 years | exday.no", "description": "What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://exday.no/en/articles/"}, {"@type": "ListItem", "position": 3, "name": "Reinvesting dividends", "item": "https://exday.no/en/articles/reinvesting-dividends/"}]}, {"@type": "Article", "headline": "Reinvesting dividends: compounding over 20 years", "description": "What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you.", "url": "https://exday.no/en/articles/reinvesting-dividends/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/reinvesting-dividends/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-05-24", "dateModified": "2026-10-08"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/articles/" class="active">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Reinvesting dividends</span></nav>
+<header class="mb-8">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Strategy</span>
+    </div>
+    <h1 class="side-h1 mb-4">Reinvesting dividends: compounding over 20&nbsp;years</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
+      When you reinvest a dividend, you buy more shares, and they pay a dividend themselves the year after. Here is the calculation over 5, 10, 15 and 20&nbsp;years: with and without reinvestment, at different yield levels, with monthly savings and after tax.
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">24 May 2026 · 10 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-08">8 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+  <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-10" aria-label="Contents">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-3">Contents</p>
+    <ol style="margin:0;padding-left:1.25rem;list-style:decimal;">
+      <li style="margin-bottom:0.4rem;"><a href="#hva-er-drip">What does it mean to reinvest dividends?</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#rentes-rente">How compounding works</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#talleksempel">Example: NOK 100,000 over 20 years</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#yield-variasjon">What the yield level means</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#maanedlig-sparing">Monthly savings plus reinvestment</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#praktisk">How to reinvest in practice on Oslo Børs</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#skatt">Tax and reinvestment: what you actually keep</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#fire">Reinvestment and the road to financial independence</a></li>
+      <li><a href="#sammendrag">Summary</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <h2 id="hva-er-drip">What does it mean to reinvest dividends?</h2>
+
+    <p>When a company you own shares in pays a dividend, the money goes into your account. You then have two choices:</p>
+
+    <ul>
+      <li><strong>Take the money out</strong> and use the dividend as income.</li>
+      <li><strong>Reinvest it</strong>, that is, buy more shares with the dividend, in the same company or in others.</li>
+    </ul>
+
+    <p>If you reinvest, the new shares also pay a dividend next year, and you can put that dividend back in as well. The base the dividend is calculated on grows every year. It is compound interest, only with shares instead of a bank account.</p>
+
+    <p>One reservation belongs here. The share price normally falls by about the size of the dividend on the <a href="/en/articles/what-is-the-ex-dividend-date/" class="text-green-600 dark:text-green-400 hover:underline">ex-dividend date</a>, so the dividend does not come on top of the value of the share. It is a part of the return that is either taken out or left in. Reinvesting means leaving it in.</p>
+
+    <p>In the United States this is often called a <em>DRIP</em> (Dividend Reinvestment Plan), and many brokers there reinvest the dividend automatically. In Norway that automation does not exist for individual shares. The broker Nordnet itself wrote in May 2026 that nobody in the country offers such a "DRIP button". The principle is the same, but you have to buy yourself once the dividend has been paid. The closest you get to automation is an accumulating fund, where the dividend stays in the fund.</p>
+
+    <h2 id="rentes-rente">How compounding works</h2>
+
+    <p>The quote about compound interest being "the eighth wonder of the world" is often attributed to Albert Einstein, but there is no source showing that he said it. The arithmetic holds in any case. The basic formula is:</p>
+
+    <div class="formula-box">
+      Future value = starting amount × (1 + return)^number of years
+    </div>
+
+    <p>It is the exponent that makes the difference. Without reinvestment you receive the same amount every year. With reinvestment the return in kroner grows with every year that passes, because it is calculated on a larger amount.</p>
+
+    <p>Imagine you have NOK 100,000 invested at a 5% total return a year (price growth plus dividend), and that everything is left in:</p>
+
+    <ul>
+      <li>Year 1: you earn NOK 5,000 (on a base of NOK 100,000)</li>
+      <li>Year 10: you earn NOK 7,757 (on a base of NOK 155,133)</li>
+      <li>Year 20: you earn NOK 12,635 (on a base of NOK 252,695)</li>
+    </ul>
+
+    <p>The return in year 20 is more than 2.5 times as large in kroner as in year 1, without you paying in a single krone more.</p>
+
+    <div class="callout callout-green">
+      The effect is not linear. At 5% a year the portfolio grows by NOK 57,437 in the last five years of a 20-year period. That is almost as much as the NOK 62,889 it grew in the first ten years. The longer the money stays in, the more of the growth comes towards the end.
+    </div>
+
+    <h2 id="talleksempel">Example: NOK 100,000 over 20&nbsp;years</h2>
+
+    <p>Here are three ways of handling the dividend, for a starting investment of NOK 100,000 with a 5% dividend yield and no price growth. It is a cautious assumption that only shows what the dividend does:</p>
+
+    <ol>
+      <li><strong>No reinvestment:</strong> the dividend is taken out every year.</li>
+      <li><strong>Full reinvestment:</strong> the whole dividend is used to buy new shares.</li>
+      <li><strong>Partial reinvestment (50%):</strong> half is reinvested, half is taken out.</li>
+    </ol>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>No reinvestment</th>
+          <th>50% reinvested</th>
+          <th>Full reinvestment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;100,000</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;113,141</td>
+          <td>NOK&nbsp;127,628</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;128,008</td>
+          <td>NOK&nbsp;162,889</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;144,830</td>
+          <td>NOK&nbsp;207,893</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>20</td>
+          <td>NOK&nbsp;100,000</td>
+          <td>NOK&nbsp;163,862</td>
+          <td>NOK&nbsp;265,330</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The table shows the value of the shares. After 20&nbsp;years the portfolio with full reinvestment is worth <strong>NOK 265,330</strong>, against NOK 100,000 without reinvestment. The person who took the dividend out has received NOK 5,000 a year, NOK 100,000 in total, but that money has not earned anything more. Add it to the shares, and it is 200,000 against NOK 265,330. The difference of NOK 65,330 is what compounding has given. The person who reinvested half has NOK 163,862 in shares and has taken out NOK 63,862 along the way.</p>
+
+    <p>With full reinvestment most of the growth comes late: from year 15 to year 20 the portfolio grows by more than NOK 57,000, while from year 0 to year 5 it grows by only NOK 27,628.</p>
+
+    <div class="callout">
+      <strong>Note:</strong> The example counts only the dividend and no price growth. If share prices rise over time, the final amount is larger, but there is no guarantee that they will.
+    </div>
+
+    <a href="/en/tools/dividend-calculator/" class="tool-cta" style="text-decoration:none;">
+      <div class="tool-cta-icon">
+        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold text-green-700 dark:text-green-400" style="margin:0;">Dividend calculator: work out your own portfolio</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400" style="margin:0.2rem 0 0;">Enter the starting amount, yield, monthly savings and number of years, and see how the portfolio grows when the dividend is reinvested.</p>
+      </div>
+    </a>
+
+    <h2 id="yield-variasjon">What the yield level means</h2>
+
+    <p>The yield level decides how fast the portfolio grows. Here is NOK 100,000 with full reinvestment and different yields over 20&nbsp;years, still without price growth:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Yield</th>
+          <th>After 5 years</th>
+          <th>After 10 years</th>
+          <th>After 15 years</th>
+          <th>After 20 years</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3%</td>
+          <td>NOK&nbsp;115,927</td>
+          <td>NOK&nbsp;134,392</td>
+          <td>NOK&nbsp;155,797</td>
+          <td>NOK&nbsp;180,611</td>
+        </tr>
+        <tr>
+          <td>4%</td>
+          <td>NOK&nbsp;121,665</td>
+          <td>NOK&nbsp;148,024</td>
+          <td>NOK&nbsp;180,094</td>
+          <td>NOK&nbsp;219,112</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>5%</td>
+          <td>NOK&nbsp;127,628</td>
+          <td>NOK&nbsp;162,889</td>
+          <td>NOK&nbsp;207,893</td>
+          <td>NOK&nbsp;265,330</td>
+        </tr>
+        <tr>
+          <td>7%</td>
+          <td>NOK&nbsp;140,255</td>
+          <td>NOK&nbsp;196,715</td>
+          <td>NOK&nbsp;275,903</td>
+          <td>NOK&nbsp;386,968</td>
+        </tr>
+        <tr>
+          <td>10%</td>
+          <td>NOK&nbsp;161,051</td>
+          <td>NOK&nbsp;259,374</td>
+          <td>NOK&nbsp;417,725</td>
+          <td>NOK&nbsp;672,750</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The table assumes that the yield holds for 20&nbsp;years, and at 10% that is a strong assumption. Of the stocks in our catalogue that paid 10% or more in the last twelve months (measured on 8 October 2026), eleven out of sixteen were in shipping and energy services. There the dividend follows rates and workload, and it swings a lot from year to year.</p>
+
+    <p>The step from a 5 to a 7% yield gives NOK 121,639 more after 20&nbsp;years on a starting investment of NOK 100,000. That assumes the 7 per cent is actually paid every year. A dividend that is cut leaves nothing to reinvest.</p>
+
+    <h3>Yield on Oslo Børs: what is realistic?</h3>
+
+    <p>The percentages below are what the companies actually paid in the last twelve months, measured against the closing price on 8&nbsp;October 2026. Extraordinary dividends are included, so some companies are higher than usual.</p>
+    <ul>
+      <li><strong>Savings banks:</strong> the median for the 28 savings banks in the catalogue was 6.4%, and 22 of them were between 4.5 and 8%. Bank dividends can stop too. In 2020 the Ministry of Finance took the view that banks should not pay dividends, and DNB paid nothing that year.</li>
+      <li><strong>Real estate:</strong> the three real estate companies we follow were between 2.4 and 4.9%. The dividend is sensitive to interest rates. Entra paid NOK 5.20 per share in 2022 and nothing in 2024.</li>
+      <li><strong>Energy (Equinor, DNO):</strong> the dividend follows oil and gas prices and can change a lot from one year to the next.</li>
+      <li><strong>Seafood and fish farming (Lerøy, SalMar):</strong> uneven, also between companies. Lerøy has paid NOK 2.50 per share every year from 2022 to 2026, while SalMar went from NOK 22 in 2025 to NOK 10 in 2026.</li>
+      <li><strong>Shipping:</strong> the median was 7.4%, but the range ran from 1.8 to almost 20%.</li>
+    </ul>
+
+    <p>For all dividend-paying stocks in the catalogue taken together the median was 5.8%. The 5% in the examples is thus a little below that.</p>
+
+    <h2 id="maanedlig-sparing">Monthly savings plus reinvestment</h2>
+
+    <p>The effect is larger when you also save a fixed amount. Here you start with NOK 100,000 and pay in NOK 2,000 a month, with full reinvestment of a 5% dividend and no price growth. The deposits are assumed to be spread evenly through the year, as in our dividend calculator:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Starting amount only (reinvested)</th>
+          <th>+ NOK 2,000 a month (reinvested)</th>
+          <th>Extra value from monthly savings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5</td>
+          <td>NOK&nbsp;127,628</td>
+          <td>NOK&nbsp;263,559</td>
+          <td>+NOK&nbsp;135,931</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>NOK&nbsp;162,889</td>
+          <td>NOK&nbsp;472,306</td>
+          <td>+NOK&nbsp;309,416</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>NOK&nbsp;207,893</td>
+          <td>NOK&nbsp;738,725</td>
+          <td>+NOK&nbsp;530,833</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>20</td>
+          <td>NOK&nbsp;265,330</td>
+          <td>NOK&nbsp;1,078,752</td>
+          <td>+NOK&nbsp;813,422</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>With NOK 2,000 extra a month the portfolio passes NOK 1&nbsp;million after 20&nbsp;years. Of that you have paid in NOK 580,000 yourself: 100,000 at the start and 480,000 in monthly deposits. The rest, almost NOK 500,000, is dividends that have been reinvested and have earned new dividends.</p>
+
+    <div class="callout callout-green">
+      Over 20&nbsp;years the regular deposits matter more than the starting amount. Of the final amount NOK 813,422 comes from the monthly savings and the return on them, against NOK 265,330 from the starting amount.
+    </div>
+
+    <h2 id="praktisk">How to reinvest in practice on Oslo Børs</h2>
+
+    <p>Since no Norwegian broker reinvests dividends on individual shares for you, you have to do it by hand. The routine is simple:</p>
+
+    <ol>
+      <li><strong>Follow the ex-dividend dates.</strong> You must have bought the share no later than the trading day before the ex-dividend date to receive the dividend. <a href="/en/dividend-calendar/" class="text-green-600 dark:text-green-400 hover:underline">The dividend calendar on exday.no</a> shows upcoming dates.</li>
+      <li><strong>Wait for the payment.</strong> The money comes a few days to a couple of weeks after the ex-dividend date, and the date is in the company's notice to Oslo Børs. Among the nine companies that had announced both an ex-dividend date and a payment date on 8&nbsp;October 2026, the gap was between 4 and 13 days.</li>
+      <li><strong>Buy more.</strong> Use the dividend to buy new shares, in the same company or spread across the portfolio by the sector weights you have chosen. If your broker has a minimum brokerage fee, it can eat a noticeable part of a small amount. It can then be better to collect several payments before you buy.</li>
+      <li><strong>Repeat.</strong> In our catalogue <!--N:arlig-->74<!--/N--> stocks pay once a year, <!--N:halvarlig-->18<!--/N--> semi-annually, <!--N:kvartalsvis-->33<!--/N--> quarterly and <!--N:manedlig-->2<!--/N--> every month. Annual dividends are approved at the annual general meeting in the spring, and in recent years nearly all the annual payers have gone ex-dividend between March and June.</li>
+    </ol>
+
+    <h3>Tip: rebalance at the same time</h3>
+
+    <p>When the dividend is to be reinvested, it is a natural time to check whether the portfolio has drifted away from your target weights. If the energy share has grown too large, the dividend can go to the sector that is underweight. You then rebalance without selling anything, and in an ordinary account you also avoid realising a gain and paying tax on it.</p>
+
+    <a href="/en/tools/sector-rebalancing/" class="tool-cta" style="text-decoration:none;">
+      <div class="tool-cta-icon">
+        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold text-green-700 dark:text-green-400" style="margin:0;">Sector rebalancing tool</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400" style="margin:0.2rem 0 0;">Enter the value per sector and your target weights, and see how much you need to buy or sell.</p>
+      </div>
+    </a>
+
+    <h2 id="skatt">Tax and reinvestment: what you actually keep</h2>
+
+    <p>This section applies to shareholders resident in Norway. In an ordinary share account reinvestment is not free of tax. The dividend is taxed in the year you receive it. What exceeds the shielding deduction is multiplied by 1.72 and taxed at 22%, which gives an effective rate of <strong>37.84%</strong> for 2025 and 2026. You reinvest only what is left after tax.</p>
+
+    <p>The shielding deduction is the cost basis of the share, plus any unused shielding from earlier years, multiplied by the shielding rate. That part of the dividend is free of tax. The Tax Administration sets the rate for each year in January of the year after. It was 1.7% for 2022, 3.2% for 2023, 3.9% for 2024 and 3.6% for 2025.</p>
+
+    <p>This is the example above with tax. One column ignores the shielding deduction, the other uses a shielding rate of 3.6% every year. The share price is still flat, so the cost basis equals the value of the shares:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Yield</th>
+          <th>Yield after tax, without shielding</th>
+          <th>Value after 20 years, without shielding</th>
+          <th>Value after 20 years, with shielding</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4%</td>
+          <td>2.49%</td>
+          <td>NOK&nbsp;163,400</td>
+          <td>NOK&nbsp;212,800</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>5%</td>
+          <td>3.11%</td>
+          <td>NOK&nbsp;184,400</td>
+          <td>NOK&nbsp;239,800</td>
+        </tr>
+        <tr>
+          <td>7%</td>
+          <td>4.35%</td>
+          <td>NOK&nbsp;234,400</td>
+          <td>NOK&nbsp;303,800</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Without tax 5% became NOK 265,330. The shielding deduction recovers more than two thirds of what the tax takes, because only the part of the yield above the shielding rate is taxed in the example. In a year with a low shielding rate, such as 2022, the deduction is smaller.</p>
+
+    <p>Some companies make a return of paid-in capital instead of paying a dividend. That is not a dividend and is not taxed when you receive the money. The amount is instead subtracted from the cost basis and the shielding basis of the shares, so the tax comes as a larger gain the day you sell. The whole amount can therefore be reinvested at once. The stock pages on exday.no say so when the company's latest payment was a return of capital.</p>
+
+    <h3>The share savings account (ASK) and reinvestment</h3>
+
+    <p>If you hold the shares in a <strong>share savings account (ASK)</strong>, the dividend is not taxed when it arrives. It stays in the account, and you can reinvest the whole amount. The tax comes when you withdraw more than you have paid in, at the same effective rate. The dividend does not count as a deposit, and the shielding deduction in ASK is calculated on the lowest deposit during the year, not on the dividends you have reinvested.</p>
+
+    <p>The advantage is that the tax comes later, not that the rate is lower. Calculated as above, with a 5% yield and a shielding rate of 3.6%, you are left with about NOK 241,700 after tax if you take everything out of ASK after 20&nbsp;years, against NOK 239,800 in an ordinary account. At a 7% yield the difference is around NOK 13,500. The deferral is worth more the higher the dividend is and the longer the money stays in.</p>
+
+    <p>Shares in companies resident outside the EEA cannot be held in ASK. That applies to several shipping companies registered in Bermuda, among others.</p>
+
+    <div class="callout callout-green">
+      A calculator in <a href="/app/" class="text-green-700 dark:text-green-400 underline" hreflang="nb">the app</a> (in Norwegian) compares ASK with an ordinary account using your own figures.
+    </div>
+
+    <p>Read more about the tax rules in the articles <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">Dividends and tax in Norway</a> and <a href="/en/articles/share-savings-account-ask/" class="text-green-600 dark:text-green-400 hover:underline">The share savings account (ASK) for dividend investors</a>.</p>
+
+    <h2 id="fire">Reinvestment and the road to financial independence</h2>
+
+    <p>FIRE (<em>Financial Independence, Retire Early</em>) is about building a portfolio large enough for the dividend, or the return, to cover your living costs. While you build it up, it is the deposits and the reinvested dividends that make it grow.</p>
+
+    <p>The most widely used rule of thumb is <strong>the 4% rule</strong>. It comes from American studies of historical returns, first William Bengen in 1994 and later the Trinity study. If you took out 4% of the portfolio in the first year and then adjusted the amount for inflation, the money lasted at least 30&nbsp;years in almost all the periods tested. The rule does not promise that the capital stays untouched, and it builds on American shares and bonds. To live off NOK 30,000 a month before tax you need, by the rule:</p>
+
+    <div class="formula-box">
+      Portfolio needed = monthly spending × 12 / 0.04<br> = 30,000 × 12 / 0.04 = <strong>NOK 9,000,000</strong>
+    </div>
+
+    <p>That looks like a lot. The table shows how long it takes with a 5% dividend that is reinvested, monthly deposits and no price growth, before tax and without adjusting for inflation:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Starting amount</th>
+          <th>Monthly savings</th>
+          <th>Yield (reinvested)</th>
+          <th>Years to NOK 9 million</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NOK&nbsp;500,000</td>
+          <td>NOK 5,000 a month</td>
+          <td>5%</td>
+          <td>about 37 years</td>
+        </tr>
+        <tr>
+          <td>NOK&nbsp;500,000</td>
+          <td>NOK 10,000 a month</td>
+          <td>5%</td>
+          <td>about 28 years</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>NOK&nbsp;500,000</td>
+          <td>NOK 15,000 a month</td>
+          <td>5%</td>
+          <td>about 23 years</td>
+        </tr>
+        <tr>
+          <td>NOK&nbsp;1,000,000</td>
+          <td>NOK 10,000 a month</td>
+          <td>5%</td>
+          <td>about 25 years</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>If you raise the monthly savings from 10,000 to NOK 15,000, you get there about five years earlier. The starting amount matters less: doubling it from NOK 500,000 to NOK 1&nbsp;million, with NOK 10,000 a month, saves three years. Remember too that 9 million in 25 or 37 years will buy less than 9 million today.</p>
+
+    <a href="/verktoy/fire-kalkulator/" class="tool-cta" style="text-decoration:none;" hreflang="nb">
+      <div class="tool-cta-icon">
+        <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold text-green-700 dark:text-green-400" style="margin:0;">FIRE calculator: work out your own timeline</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400" style="margin:0.2rem 0 0;">Enter the monthly spending you want, your savings and the yield, and see how many years it takes to build the portfolio. The calculator is in Norwegian.</p>
+      </div>
+    </a>
+
+    <h2 id="sammendrag">Summary</h2>
+
+    <p>These are the figures to take away from the article:</p>
+
+    <ul>
+      <li><strong>The effect grows with time.</strong> At 5% the portfolio grows almost as much in the last five years of twenty as in the first ten.</li>
+      <li><strong>The yield level matters a lot, if it holds.</strong> 7% gives around 46% more than 5% after 20&nbsp;years with reinvestment, but only if the dividend is actually paid every year.</li>
+      <li><strong>Regular deposits matter most.</strong> With NOK 2,000 a month around three quarters of the final amount after 20&nbsp;years comes from the monthly savings and the return on them.</li>
+      <li><strong>The shielding deduction softens the tax.</strong> For shareholders resident in Norway, only the part of the dividend above the deduction is taxed at 37.84%.</li>
+      <li><strong>ASK defers the tax but does not lower the rate.</strong> You reinvest the whole dividend and pay tax when you withdraw more than you have paid in.</li>
+      <li><strong>Reinvestment and rebalancing go together.</strong> The dividend can go to the sectors that are underweight, without you selling anything.</li>
+    </ul>
+
+    <div class="callout callout-green">
+      Check in <a href="/en/dividend-calendar/" class="text-green-700 dark:text-green-400 underline">the dividend calendar</a> which of your shares go ex-dividend in the next month. Then you know roughly when the next payment comes, and can decide in advance what it is for.
+    </div>
+
+  </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

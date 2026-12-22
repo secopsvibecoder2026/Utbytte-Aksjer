@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; font-variant-numeric: tabular-nums; }
+    .prose td.tall { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.8rem; }
+      .prose th, .prose td { padding: 0.45rem 0.5rem; }
+      .formula-box { font-size: 0.8rem; padding: 0.75rem 0.9rem; }
+    }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .prose ol.step-list { counter-reset: steps; margin: 1rem 0; padding: 0; list-style: none; }
+    .step-list li {
+      counter-increment: steps;
+      padding-left: 2.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute; left: 0;
+      width: 1.75rem; height: 1.75rem;
+      background: #2f7352; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700;
+      top: 0.1rem;
+    }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>Norway&#x27;s share savings account (ASK) explained | exday.no</title>
+  <meta name="description" content="How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives."/>
+  <link rel="canonical" href="https://exday.no/en/articles/share-savings-account-ask/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/aksjesparekonto-ask/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/share-savings-account-ask/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/aksjesparekonto-ask/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Norway&#x27;s share savings account (ASK) explained | exday.no"/>
+  <meta property="og:description" content="How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives."/>
+  <meta property="og:url" content="https://exday.no/en/articles/share-savings-account-ask/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/share-savings-account-ask/", "url": "https://exday.no/en/articles/share-savings-account-ask/", "name": "Norway's share savings account (ASK) explained | exday.no", "description": "How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://exday.no/en/articles/"}, {"@type": "ListItem", "position": 3, "name": "Share savings account (ASK)", "item": "https://exday.no/en/articles/share-savings-account-ask/"}]}, {"@type": "Article", "headline": "The share savings account (ASK) for dividend investors: a complete guide", "description": "How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives.", "url": "https://exday.no/en/articles/share-savings-account-ask/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/share-savings-account-ask/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-05-03", "dateModified": "2026-10-10"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/articles/" class="active">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Share savings account (ASK)</span></nav>
+<header class="mb-8">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span> <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">Guide</span>
+    </div>
+    <h1 class="side-h1 mb-4">The share savings account (ASK) for dividend investors: a complete guide</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
+      In a Norwegian share savings account (ASK) dividends stay in the account, and the tax comes only when you withdraw more than you have paid in. The rate is the same as in an ordinary account. This guide explains what happens to the dividend, how the shielding deduction and withdrawals are calculated, which shares on Oslo Børs can be held in the account, and how much it is worth to defer the tax. The rules were checked against the Norwegian Tax Administration and the Taxation Act in October 2026.
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">3 May 2026 · 13 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-10">10 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+  <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-10" aria-label="Contents">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-3">Contents</p>
+    <ol style="margin:0;padding-left:1.25rem;list-style:decimal;">
+      <li style="margin-bottom:0.4rem;"><a href="#hva-er-ask">What is a share savings account (ASK)?</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#utbytte-i-ask">How dividends are treated in ASK</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#skjermingsfradrag">The shielding deduction in ASK</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#uttak">How withdrawals from ASK work</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#hvilke-aksjer">Which shares can be held in ASK?</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#eksempel">Worked example: ASK and an ordinary account over 15 years</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#tips">Practical tips for dividend investors</a></li>
+      <li><a href="#sammendrag">Checklist before you use ASK</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <h2 id="hva-er-ask">What is a share savings account (ASK)?</h2>
+
+    <p>The share savings account was introduced in 2017. It is an account in which you can buy and sell shares and equity funds without the gain being taxed along the way, and since 2019 the same has applied to dividends. The tax comes when you withdraw more than you have paid in. Losses are deductible only when the account is closed. The account is for private individuals resident in the EEA, not for companies. The tax rules below apply to holders resident in Norway. For holders who live abroad, withdrawals beyond the deposits count as dividends.</p>
+
+    <p>The rate is the same as in an ordinary share account, often called a VPS account: 37.84% on taxable withdrawals in 2025 and 2026, which is 22% multiplied by the gross-up factor 1.72. What you would otherwise have paid in tax on the dividend each year stays invested until you take the money out.</p>
+
+    <p>Banks and online brokers offer ASK, and the tax rules are the same with all of them. What differs is the price and which shares and funds you can trade.</p>
+
+    <div class="callout-green callout">
+      <p><strong>The main rule:</strong> In ASK you pay no tax on the dividend in the year you receive it, but the tax does not disappear. It comes when your withdrawals exceed what you have paid in, and the rate is 37.84% then too. The timing is different, not the rate.</p>
+    </div>
+
+    <h2 id="utbytte-i-ask">How dividends are treated in ASK</h2>
+
+    <p>When a share in ASK pays a dividend, the money goes into the ASK account, <strong>not into your bank account</strong>. There you can:</p>
+    <ul>
+      <li>buy new shares or funds. That triggers no tax.</li>
+      <li>leave the money as cash. It then earns nothing, because under the Taxation Act no interest can be earned in the account.</li>
+      <li>withdraw it. The withdrawal is free of tax as long as your total withdrawals do not exceed what you have paid in (see <a href="#uttak">withdrawals</a>).</li>
+    </ul>
+
+    <p>The dividend does not increase your deposit. Your deposit is only what you have paid in yourself, as cash or as shares and funds you have moved into the account. That matters when you withdraw, because the deposit decides how much you can take out without tax.</p>
+
+    <p>In an ordinary account the dividend is taxable in the year it is paid, whether the money goes to your bank account or stays with the broker.</p>
+
+    <h3>What happens in practice at the broker?</h3>
+
+    <p>Say you own 1,000 shares in ASK in a company that pays a dividend of NOK 10 per share.</p>
+
+    <ol class="step-list">
+      <li><strong>Ex-dividend date:</strong> You must have bought the shares no later than the trading day before the ex-dividend date to receive the dividend. The rule is the same for ASK and an ordinary account.</li>
+      <li><strong>Payment date:</strong> Usually one to two weeks after the ex-dividend date, NOK 10,000 arrives as cash in the ASK account.</li>
+      <li><strong>No tax that year:</strong> The dividend is not included as taxable income in your tax return, and you do not need to do anything.</li>
+      <li><strong>You decide:</strong> The money can go to new purchases, stay in the account or be withdrawn.</li>
+    </ol>
+
+    <h3>Dividends from foreign companies</h3>
+
+    <p>If a foreign company deducts withholding tax from the dividend, the Tax Administration treats the tax as withdrawn from the account. If you receive a dividend of NOK 1,000 and NOK 150 is deducted in withholding tax, NOK 850 goes into the account and your deposit falls by NOK 150. You can then withdraw NOK 150 less without tax later. A deduction in Norwegian tax for the withholding tax, called a credit for foreign tax, can become relevant only when you make a taxable withdrawal. How much each country deducts is covered in the article on <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>.</p>
+
+    <h3>When the company returns capital</h3>
+
+    <p>Some companies on Oslo Børs make a return of paid-in capital instead of paying a dividend. In an ordinary account that is free of tax when the money arrives, and the cost basis of the shares falls. In ASK the difference does not matter. The money goes into the account, the deposit does not change, and the amount is taxed like any other return once your withdrawals exceed the deposit. <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">The rules for an ordinary account</a> are explained in the tax article.</p>
+
+    <div class="callout-warn callout">
+      <p><strong>About dividend yield:</strong> The dividend yield on exday.no and elsewhere is the dividend per share divided by the share price, before tax. In ASK the tax is deferred, not removed. What you are left with after tax depends on when and how much you withdraw.</p>
+    </div>
+
+    <h2 id="skjermingsfradrag">The shielding deduction in ASK</h2>
+
+    <p>The shielding deduction is meant to match a risk-free return, and only the return above it is taxed. In ASK it is calculated for the account as a whole. In an ordinary account it is calculated for each share, from what you paid for it.</p>
+
+    <h3>How the basis for the deduction is calculated</h3>
+
+    <p>The basis is the lowest deposit you have had in the account during the year, plus any shielding deduction you have not used in earlier years. Buying and selling inside the account does not change the deposit, and nor does the share price. If you pay in more in the middle of the year, it does not count that year, because the balance was lower before the deposit.</p>
+
+    <div class="formula-box">
+      Shielding basis = lowest deposit balance in the year + unused shielding from earlier years<br> Shielding for the year = shielding basis × shielding rate<br> Shielding rate 2024: 3.9%<br> Shielding rate 2025: 3.6%<br> Shielding rate 2026: set in January 2027
+    </div>
+
+    <p>The deduction is calculated as of 31 December. It can only be set against taxable withdrawals, that is, what you take out beyond the deposit. What you do not use is carried forward and added to the basis the year after, so the unused deduction also grows by the shielding rate.</p>
+
+    <h3>Example of the shielding deduction in ASK</h3>
+
+    <p>At the start of 2025 you have NOK 200,000 in deposits in ASK and NOK 4,000 in unused shielding from earlier years. In March you withdraw NOK 50,000, and in October you pay in NOK 100,000.</p>
+
+    <div class="formula-box">
+      Lowest deposit balance in 2025: 200,000 − 50,000 = NOK 150,000<br> Shielding basis: 150,000 + 4,000 = NOK 154,000<br> Shielding for 2025: 154,000 × 3.6% = NOK 5,544<br> Unused shielding at the end of 2025: 4,000 + 5,544 = NOK 9,544
+    </div>
+
+    <p>The withdrawal in March is free of tax because it is smaller than the deposit. After the payment in October you have NOK 250,000 in deposits, and that is the amount that counts from 2026 if you make no more withdrawals.</p>
+
+    <p>Over time the unused deduction can become large. If a deposit of NOK 500,000 is left untouched for ten years with a shielding rate of 3.6% every year, you end up with about NOK 212,000 in unused shielding. It is deducted when you one day withdraw more than the deposit.</p>
+
+    <div class="callout">
+      <p><strong>Note:</strong> The deduction in ASK is tied to the deposit, not to what the account is worth. If you have paid in NOK 500,000 and the account is worth NOK 800,000, the deduction is calculated on NOK 500,000 plus any unused shielding.</p>
+    </div>
+
+    <h2 id="uttak">How withdrawals from ASK work</h2>
+
+    <p>When you withdraw money or shares, your deposit is treated as taken out first. That follows from § 10-21, fourth paragraph, of the Taxation Act. The order is:</p>
+
+    <ol class="step-list">
+      <li><strong>The deposit comes out first, without tax.</strong> If you have paid in NOK 500,000, you can withdraw NOK 500,000 without paying tax on any of it, whatever the account is worth.</li>
+      <li><strong>After that, withdrawals are taxable.</strong> What you take out beyond the deposit is gains and dividends that have built up in the account.</li>
+      <li><strong>The shielding deduction is subtracted from the taxable amount.</strong> The rest is taxed at 37.84% in 2025 and 2026.</li>
+    </ol>
+
+    <p>The deduction is therefore not used until your withdrawals have passed the deposit. If you withdraw shares instead of money, they count as withdrawn at their market value that day. It is not a sale, but the value counts as a withdrawal in the same way as cash.</p>
+
+    <h3>An example with two withdrawals</h3>
+
+    <p>You have paid in NOK 500,000, the account is worth NOK 800,000, and you have NOK 40,000 in unused shielding.</p>
+
+    <div class="formula-box">
+      First withdrawal: NOK 300,000<br> Within the deposit, tax NOK 0. Deposit left: NOK 200,000<br> <br> Second withdrawal: the rest, NOK 500,000<br> Deposit left: NOK 200,000, free of tax<br> Beyond the deposit: NOK 300,000<br> Shielding deduction: NOK 40,000<br> Taxable: NOK 260,000<br> <strong>Tax: 260,000 × 37.84% = NOK 98,384</strong>
+    </div>
+
+    <p>The first withdrawal also gives you a smaller shielding deduction in the years after, because the remaining deposit is lower.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>What you withdraw</th>
+          <th>Tax</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to what you have paid in</td>
+          <td>None. The deposit falls by the same amount</td>
+        </tr>
+        <tr>
+          <td>What exceeds the deposit</td>
+          <td>37.84% after the shielding deduction</td>
+        </tr>
+        <tr>
+          <td>The whole account, at a loss</td>
+          <td>The loss is deductible at 37.84% when the account is closed</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Losses in ASK</h3>
+
+    <p>If you sell a share at a loss inside the account, you get no deduction for it. The loss is counted only when the account is closed. If what is left in the account is then less than the deposit, the difference is a loss that is deductible in the same way as a loss on the sale of shares.</p>
+
+    <h3>Partial withdrawals and planning</h3>
+
+    <p>The taxable withdrawal counts as ordinary income, not as personal income. It triggers neither bracket tax nor National Insurance contributions, and the rate is the same whether you earn little or much that year.</p>
+
+    <p>If you spread withdrawals over several years, the rest stays invested without tax in the meantime. It is the same deferral that makes ASK worthwhile in the first place.</p>
+
+    <h2 id="hvilke-aksjer">Which shares can be held in ASK?</h2>
+
+    <p>Under § 10-21 of the Taxation Act the money in the account can only be used for shares and equity certificates in companies resident in the EEA, and for units in equity funds resident in the EEA. The shares must also be listed on a stock exchange or, from 2027, traded on a multilateral trading facility such as Euronext Growth. For shares there are thus two requirements, and both must be met. The same requirements apply to equity certificates in Norwegian savings banks.</p>
+
+    <h3>The company must be resident in the EEA</h3>
+
+    <p>It is the company's home country that decides, not where the share trades. Several companies on Oslo Børs are registered in Bermuda or Singapore, and their shares cannot be held in ASK even though they trade in Oslo. The Tax Administration itself writes that several of the companies on Oslo Børs do not qualify. Many of them are shipping and offshore companies.</p>
+
+    <h3>The share must be listed or, from 2027, traded on Euronext Growth</h3>
+
+    <p>Euronext Oslo Børs and Euronext Expand count as a stock exchange. Euronext Growth is not a regulated market and does not count as a stock exchange, so shares there cannot be held in ASK before 2027, even when the company is Norwegian.</p>
+
+    <p>On 14 December 2026 the Storting, the Norwegian parliament, voted to open ASK to shares and equity certificates on multilateral trading facilities such as Euronext Growth, with effect from the 2027 income year. The other requirements, including residence in the EEA, still apply. The law has no transition rule for this, so shares you already own in an ordinary account cannot be moved in without counting as a sale. See <a href="/en/articles/euronext-growth-share-savings-account/" class="text-green-600 dark:text-green-400 hover:underline">which Growth shares it applies to, and what the switch costs</a>.</p>
+
+    <h3>Norwegian dividend stocks: some examples</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Stock</th>
+          <th>Home country</th>
+          <th>Trades on</th>
+          <th>Allowed in ASK?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Equinor</td>
+          <td>Norway</td>
+          <td>Oslo Børs</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>DNB Bank</td>
+          <td>Norway</td>
+          <td>Oslo Børs</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Frontline</td>
+          <td>Cyprus</td>
+          <td>Oslo Børs</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Stolt-Nielsen</td>
+          <td>Bermuda</td>
+          <td>Oslo Børs</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Hafnia</td>
+          <td>Singapore</td>
+          <td>Oslo Børs</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Okeanis Eco Tankers</td>
+          <td>Marshall Islands</td>
+          <td>Oslo Børs</td>
+          <td>Not settled</td>
+        </tr>
+        <tr>
+          <td>Western Bulk Chartering</td>
+          <td>Norway</td>
+          <td>Euronext Growth</td>
+          <td>Yes, from 2027</td>
+        </tr>
+        <tr>
+          <td>A US company</td>
+          <td>USA</td>
+          <td>NYSE or Nasdaq</td>
+          <td>No</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Okeanis is registered in the Marshall Islands but has its head office in Greece. Whether such a company counts as resident in the EEA is not settled, so we do not say that the share can be held in ASK. Ask your broker before you buy it there. For the others the home country decides: Frontline is registered in Cyprus, which is in the EEA, while Stolt-Nielsen and Hafnia are not. Every Norwegian stock page on exday.no shows whether the share can be held in ASK.</p>
+
+    <h3>When a share changes status</h3>
+
+    <p>A share that met the requirements when you bought it can stay in the account even if the company later moves out of the EEA or is delisted. But if you receive a dividend in the form of something that cannot be held in ASK, for example shares in a company outside the EEA, it must be taken out of the account at once. That counts as a withdrawal.</p>
+
+    <h3>Equity funds and ETFs</h3>
+
+    <p>Units in equity funds can be held in ASK when the fund is resident in the EEA and held more than 80% shares at the start of the year. A fund that met the requirement when you bought it can stay even if its share of equities later falls. Fixed-income funds cannot be held in the account, and nor can balanced funds with a lower share of equities. The same requirements decide for exchange-traded funds (ETFs), so ask your broker about the fund in question.</p>
+
+    <div class="callout-warn callout">
+      <p><strong>Moving shares from an ordinary account counts as a sale:</strong> You cannot move shares from an ordinary account to ASK without tax. The Tax Administration treats it as a sale from the ordinary account and a new purchase in ASK. The gain is taxed, and a loss is deductible. The transition rules that let you move shares without tax applied only to 2017–2019. If you have large unrealised gains, work out the tax before you move them.</p>
+    </div>
+
+    <h2 id="eksempel">Worked example: ASK and an ordinary account over 15 years</h2>
+
+    <p>Two people each put NOK 300,000 into a basket of dividend stocks. One uses ASK, the other an ordinary account. Both spend the whole dividend, after any tax, on new shares. At the end everything is sold or withdrawn, and the tax is paid.</p>
+
+    <h3>Assumptions</h3>
+    <ul>
+      <li>Deposit: NOK 300,000 once, at the start</li>
+      <li>Dividend: 6% of the value each year (NOK 18,000 in the first year)</li>
+      <li>Share price growth: 4% a year</li>
+      <li>Tax: 37.84% above the shielding deduction</li>
+      <li>Shielding rate: 3.6% in every year (simplified)</li>
+      <li>No brokerage</li>
+    </ul>
+
+    <div class="formula-box">
+      Ordinary account, year 1:<br> Dividend: 300,000 × 6% = NOK 18,000<br> Shielding: 300,000 × 3.6% = NOK 10,800<br> Taxable: 18,000 − 10,800 = NOK 7,200<br> Tax: 7,200 × 37.84% = NOK 2,724<br> For new shares: NOK 15,276<br> <br> ASK, year 1:<br> Dividend: NOK 18,000, into the account<br> Tax this year: NOK 0<br> For new shares: NOK 18,000
+    </div>
+
+    <p>After the first year the ASK investor has NOK 2,724 more in shares. The gap grows every year, because the kroner that did not go to tax also earn dividends and price growth. But the tax in ASK is only deferred, and it has to be paid when the money is withdrawn:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>NOK after</th>
+          <th class="tall">ASK before tax</th>
+          <th class="tall">ASK after tax</th>
+          <th class="tall">Ordinary after tax</th>
+          <th class="tall">Difference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 year</td><td class="tall">330,000</td><td class="tall">322,735</td><td class="tall">322,735</td><td class="tall">0</td></tr>
+        <tr><td>5 years</td><td class="tall">483,153</td><td class="tall">435,807</td><td class="tall">434,385</td><td class="tall">1,422</td></tr>
+        <tr><td>10 years</td><td class="tall">778,123</td><td class="tall">645,366</td><td class="tall">635,448</td><td class="tall">9,918</td></tr>
+        <tr><td>15 years</td><td class="tall">1,253,174</td><td class="tall">971,934</td><td class="tall">936,510</td><td class="tall">35,424</td></tr>
+      </tbody>
+    </table>
+
+    <p>After one year the result is the same. The rate is the same, and without time to grow, the deferred tax gives nothing. After 15 years the ASK investor is left with NOK 35,424 more after tax, or 3.8% more than in an ordinary account. The advantage comes from the tax being deferred, not from it being lower.</p>
+
+    <p>The column "ASK before tax" is what you see at your broker, and it makes the difference look larger than it is. After 15 years the ASK account is worth NOK 1,253,174 against NOK 1,068,837 in the ordinary account before the sale, but NOK 281,241 of the ASK account is tax that has not been paid yet. In the ordinary account NOK 105,416 has been paid in tax along the way and NOK 132,327 at the sale, NOK 237,743 in total. The ASK investor therefore pays more tax in kroner, because the account is larger, and still ends up with the most.</p>
+
+    <p>How large the difference becomes depends mostly on how much of the dividend lies above the shielding deduction. With an 8% dividend and 4% price growth, ASK is 3.4% better after ten years. With a 3% dividend and 4% price growth there is no difference after ten years, because the dividend in the first years lies below the deduction and is not taxed in an ordinary account either. For a share without a dividend that you do not sell until the end, there is no difference at all. With NOK 100,000, a 5% dividend and 3% price growth, as in the article on <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>, the difference is NOK 1,255 after ten years and NOK 11,258 after 20 years.</p>
+
+    <p>The figures come from the same model as the calculator that compares ASK with an ordinary account in <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the app</a> (in Norwegian), where you can try your own figures.</p>
+
+    <div class="callout">
+      <p><strong>Note:</strong> The example is simplified. Dividends, share prices and the shielding rate vary from year to year, and the model pays everything in at the start and takes everything out at the end. If you buy and sell inside the account there is one more advantage: the gain on each sale is not taxed until you withdraw the money.</p>
+    </div>
+
+    <h2 id="tips">Practical tips for dividend investors with ASK</h2>
+
+    <h3>1. The advantage grows with time</h3>
+
+    <p>For shares you will own for one or two years, ASK gives almost nothing. Over 10 to 20 years the difference becomes noticeable.</p>
+
+    <h3>2. The dividend can go to new purchases without tax</h3>
+
+    <p>The dividend can go to any shares or funds allowed in the account. It does not have to go to the company that paid it. That makes it easy to shift weight between sectors without selling anything. The deferral is only worth something as long as the money is invested.</p>
+
+    <h3>3. Cash in ASK earns no interest</h3>
+
+    <p>Under the Taxation Act no interest can be earned in the account. Dividends left as cash therefore stand still. Money you want to keep as a buffer gives no return in ASK.</p>
+
+    <h3>4. You can have several ASK accounts</h3>
+
+    <p>You can have as many accounts as you like, with the same or different providers. The shielding deduction is calculated for each account separately, from the lowest deposit balance in that account.</p>
+
+    <h3>5. You can move ASK to another provider without tax</h3>
+
+    <p>Shares, funds and cash can be moved between your own ASK accounts without tax, also when the accounts are with different providers. Deposits and unused shielding follow in the same proportion as the assets that are moved. Both providers have to take part in the transfer.</p>
+
+    <h3>6. A low income does not give a lower rate on withdrawals</h3>
+
+    <p>Waiting to withdraw until a year with low pay or a pension does not lower the rate, because the withdrawal does not count as personal income. The exception is if your ordinary income is so low that the personal allowance is not used up.</p>
+
+    <h3>7. If you live off the dividends</h3>
+
+    <p>In an ordinary account you receive the dividend every year and pay tax on it the same year. In ASK you have to withdraw the money yourself, but the withdrawals are free of tax until they reach your deposit. Shares that cannot be held in ASK have to be in an ordinary account in any case, so it can make sense to have both.</p>
+
+    <h2 id="sammendrag">Checklist before you use ASK</h2>
+
+    <ul>
+      <li><strong>Check the company's home country.</strong> The exchange alone does not decide. Companies registered in Bermuda or Singapore cannot be held in ASK. If the company is registered outside the EEA but managed from an EEA country, the question is not settled.</li>
+      <li><strong>Check the marketplace.</strong> Shares on Euronext Growth can be held in ASK only from 2027.</li>
+      <li><strong>Keep track of the deposit.</strong> It is what you can withdraw without tax, and withholding tax and withdrawals reduce it.</li>
+      <li><strong>Work out the tax before you move shares from an ordinary account.</strong> The move counts as a sale.</li>
+      <li><strong>Check your tax return</strong> for the year you withdraw more than the deposit. The provider reports it, and taxable withdrawals should be filled in beforehand.</li>
+      <li><strong>Try your own figures</strong> in the calculator that compares the two accounts in the Norwegian app.</li>
+    </ul>
+
+    <div class="callout-green callout">
+      <p>On <a href="https://exday.no/" style="color:inherit;text-decoration:underline;" hreflang="nb">exday.no</a> you will find dividend history and upcoming ex-dividend dates for Norwegian dividend stocks. In the app, which is in Norwegian, you can keep your portfolio and see the tax year for shares in an ordinary account.</p>
+    </div>
+
+    <h2 id="kilder">Sources (in Norwegian)</h2>
+
+    <ul>
+      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share savings account (ASK)</a>, the rates for <a href="https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share income</a> and <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the shielding rate</a></li>
+      <li>Skatte-ABC, the Tax Administration's handbook: <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-10</a></li>
+      <li>Taxation Act § 10-21</li>
+      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
+      <li>The Norwegian government: <a href="https://www.regjeringen.no/no/aktuelt/aksjesparekonto-far-flere-investeringsmuligheter/id3174678/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">more investment choices for the share savings account</a>, 7 October 2026</li>
+    </ul>
+
+    <p class="text-xs text-gray-500 dark:text-gray-400">Rewritten on 10 October 2026. The previous version said that the exchange decides and not the home country, and that companies registered in Bermuda can be held in ASK. That is wrong. It also described the shielding basis and the order of withdrawals incorrectly, and the worked example overstated the difference between ASK and an ordinary account.</p>
+
+  </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .callout-red {
+      border-color: #a8433b;
+      background: #fbf4f3;
+    }
+    .dark .callout-red { background: #2d0f0f; border-color: #cf7a72; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] summary .chevron { transform: rotate(180deg); }
+    .toc a { color: #2f7352; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #6fa98a; }
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f3f7f5;
+      border: 1px solid #c6dccf;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.75rem 0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s;
+    }
+    .tool-cta:hover { border-color: #3f8a63; }
+    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
+    .dark .tool-cta:hover { border-color: #6fa98a; }
+    .tool-cta-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: #3f8a63;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sector-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .dark .sector-badge { background: #1a0533; color: #cbd5e1; }
+    .guide-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      background: #e3eee8;
+      color: #275f45;
+    }
+    .dark .guide-badge { background: #0f251b; color: #6fa98a; }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+  <title>How to read a dividend calendar for Oslo Børs | exday.no</title>
+  <meta name="description" content="What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly."/>
+  <link rel="canonical" href="https://exday.no/en/articles/how-to-read-the-dividend-calendar/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/artikler/slik-leser-du-utbyttekalenderen/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/articles/how-to-read-the-dividend-calendar/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/artikler/slik-leser-du-utbyttekalenderen/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="How to read a dividend calendar for Oslo Børs | exday.no"/>
+  <meta property="og:description" content="What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly."/>
+  <meta property="og:url" content="https://exday.no/en/articles/how-to-read-the-dividend-calendar/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/articles/how-to-read-the-dividend-calendar/", "url": "https://exday.no/en/articles/how-to-read-the-dividend-calendar/", "name": "How to read a dividend calendar for Oslo Børs | exday.no", "description": "What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://exday.no/en/articles/"}, {"@type": "ListItem", "position": 3, "name": "How to read the dividend calendar", "item": "https://exday.no/en/articles/how-to-read-the-dividend-calendar/"}]}, {"@type": "Article", "headline": "How to read the dividend calendar", "description": "What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly.", "url": "https://exday.no/en/articles/how-to-read-the-dividend-calendar/", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://exday.no/en/articles/how-to-read-the-dividend-calendar/"}, "author": {"@type": "Organization", "name": "exday.no"}, "publisher": {"@id": "https://exday.no/#organisasjon"}, "datePublished": "2026-08-21", "dateModified": "2026-12-04"}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+    body { margin: 0; background: #f9fafb; color: #111827; }
+    .dark body { background: #030712; color: #f3f4f6; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
+    .dark .sub { color: #9ca3af; }
+    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
+       på den norske siden (designreviewet 21.12.2026). */
+    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
+    p { line-height: 1.6; }
+    a { color: #275f45; } .dark a { color: #6fa98a; }
+
+    .norsk-boks p { color: inherit; }
+    section > p.note { margin-top: 0.5rem; }
+    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
+    .tett-ramme { margin-bottom: 0.5rem; }
+    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
+    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
+    .dark .varsel { background: rgba(87,61,27,0.25); }
+    .varsel p { margin: 0; }
+    .om p { margin: 0 0 1rem; }
+    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
+    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
+    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
+    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
+    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
+    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
+    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
+    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
+    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
+    .liste-tekst p { margin: 0 0 0.9rem; }
+    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
+    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
+    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
+    .dark .en-faq details { background: #111827; border-color: #1f2937; }
+    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
+    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
+    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main menu">
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
+            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/articles/" class="active">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+    })();
+  </script>
+<div class="wrap">
+  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">How to read the dividend calendar</span></nav>
+<header class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="guide-badge">Guide</span> <span class="guide-badge">Calendar</span>
+      </div>
+      <h1 class="side-h1 mb-3">
+        How to read the dividend calendar and plan your cash flow
+      </h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4">
+        The dividend calendar shows only ex-dividend dates that companies have announced. For most of the year it holds a handful of upcoming dates, even though most of the stocks will pay. Here is what the calendar can tell you, what you can plan with when it is thin, and why an even monthly cash flow on Oslo Børs has a price.
+      </p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">21 August 2026 · 9 min read</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-12-04">4 December 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
+
+    <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 mb-8 text-sm" aria-label="Contents">
+      <p class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Contents</p>
+      <ol class="space-y-1 list-decimal list-inside text-gray-600 dark:text-gray-400">
+        <li><a href="#annonsert">The calendar shows what is announced, not what is coming</a></li>
+        <li><a href="#tre-datoer">The three dates</a></li>
+        <li><a href="#gapet">From the ex-dividend date to money in the account</a></li>
+        <li><a href="#sesongen">The dividend season: why spring is busy</a></li>
+        <li><a href="#frekvens">How often companies pay, and what that says</a></li>
+        <li><a href="#manedlig">Can you build a monthly cash flow?</a></li>
+        <li><a href="#praksis">How to plan in practice</a></li>
+        <li><a href="#feil">Four common mistakes</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose text-gray-700 dark:text-gray-300">
+
+      <h2 id="annonsert">The calendar shows what is announced, not what is coming</h2>
+
+      <p>
+        What confuses people most is how little is in it. Of the <strong><!--N:aksjer-->155<!--/N--> stocks</strong> exday.no follows, <strong><!--N:utbytte-->123<!--/N--></strong> pay a dividend today, and <strong><!--N:historikk-->149<!--/N--></strong> have at least one year of dividends behind them. Still, only <strong><!--N:exdato-->3<!--/N--></strong> of them have an announced ex-dividend date right now.
+      </p>
+
+      <p>
+        The others have not stopped paying. They have just not announced the next payment yet.
+      </p>
+
+      <div class="callout">
+        <strong>A dividend calendar is a list of announced dividends, not a forecast.</strong> An ex-dividend date is entered only when the company has announced it to Oslo Børs, usually with the quarterly report or the notice of the general meeting. If the dividend has only been proposed, it is marked "Proposed" in the calendar until the general meeting has voted on it. After that it is marked "Approved", and when the money has been paid, "Paid".
+      </div>
+
+      <p>
+        <a href="/en/dividend-calendar/" class="text-green-700 dark:text-green-400 underline">The dividend calendar</a> on exday.no has three parts. At the top are the ex-dividend dates of the next seven days, with the last day to buy. Below is a table of every ex-dividend date this year, with the upcoming ones first and then those that have passed, with the amount in kroner as it was paid. At the bottom is an overview of the months in which each stock usually goes ex-dividend, built on its history.
+      </p>
+
+      <p>
+        The list of upcoming dates therefore fills up in waves. In 2025 almost half of all ex-dividend dates for the stocks in the catalogue fell in March, April and May, while January, July and December had the fewest. If you look at the calendar in a quiet week and conclude that nothing is happening, you are looking at a calendar that has not been written yet.
+      </p>
+
+      <h3>What you can use when the calendar is thin</h3>
+
+      <p>
+        When the list is short, it is the history that tells you something. A company that has paid every year for twenty years will probably pay again, even though the date is not known. That is no guarantee, but it is a better starting point than an empty row.
+      </p>
+
+      <p>
+        Each stock page shows how many years in a row the company has paid, how often it pays and in which months it usually goes ex-dividend. The month overview at the bottom of the calendar gathers the last of these for all the stocks. A month counts when the stock has gone ex-dividend in it in at least two of the last years, so a single extra dividend does not turn a month into a regular dividend month.
+      </p>
+
+      <h2 id="tre-datoer">The three dates</h2>
+
+      <p>
+        Three dates belong to every dividend, and they are often mixed up:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>What it means</th>
+            <th>What you have to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ex-dividend date</strong></td>
+            <td>The first trading day the share trades <em>without</em> the right to the dividend</td>
+            <td>Have bought <strong>no later than the trading day before</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Record date</strong><br><span class="text-xs text-gray-400">(in the shareholder register)</span></td>
+            <td>The day the shareholder register decides who gets the dividend, normally the trading day after the ex-dividend date</td>
+            <td>Nothing, it follows from the settlement</td>
+          </tr>
+          <tr>
+            <td><strong>Payment date</strong></td>
+            <td>The day the money reaches your account</td>
+            <td>Nothing</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The most common mistake is to think you have to own the share <em>on</em> the ex-dividend date. It is the other way round. If you buy on the ex-dividend date, you have bought the share without the dividend. If you sell on the ex-dividend date, you keep it, because the right was settled at the close the day before.
+      </p>
+
+      <p>
+        The explanation is settlement. A trade on Oslo Børs is settled two trading days after it is made (T+2), so someone who buys the trading day before the ex-dividend date is in the shareholder register on the record date. It also means that the last day to buy is the trading day before, not the calendar day before. SED Energy goes ex-dividend on Monday 7 December 2026, and the last day to buy with the right to the distribution is Friday 4 December. The calendar shows the deadline in its own column.
+      </p>
+
+      <div class="callout callout-green">
+        What happens to the share price on the ex-dividend day, and how the tax falls, is covered in <a href="/en/articles/what-is-the-ex-dividend-date/" class="text-green-700 dark:text-green-400 underline">the article on the ex-dividend date</a>. Here it is about what you do with the dates when you plan.
+      </div>
+
+      <h2 id="gapet">From the ex-dividend date to money in the account</h2>
+
+      <p>
+        The ex-dividend date and the payment date are not the same day. The money usually comes one to two weeks after the ex-dividend date. When we went through the latest payments of about half the companies in October 2026, the median was ten days, and more than four out of five came between seven and 14 days after the ex-dividend date.
+      </p>
+
+      <p>
+        This is how it looked for the announced payments with a known payment date on 4 December 2026:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stock</th>
+            <th>Ex-dividend date</th>
+            <th>Payment date</th>
+            <th>Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>SED Energy (ENH)</td><td>7 Dec 2026</td><td>11 Dec 2026</td><td>4</td></tr>
+          <tr><td>MPC Container Ships (MPCC)</td><td>10 Dec 2026</td><td>17 Dec 2026</td><td>7</td></tr>
+          <tr><td>Capital Tankers (CAPT)</td><td>9 Dec 2026</td><td>17 Dec 2026</td><td>8</td></tr>
+          <tr><td>PPI Public Property Invest (PUBLI)</td><td>29 Dec 2026</td><td>7 Jan 2027</td><td>9</td></tr>
+          <tr><td>Frontline (FRO)</td><td>8 Dec 2026</td><td>18 Dec 2026</td><td>10</td></tr>
+          <tr><td>Equinor (EQNR)</td><td>15 Feb 2027</td><td>26 Feb 2027</td><td>11</td></tr>
+          <tr><td>CMB.TECH (CMBTO)</td><td>8 Dec 2026</td><td>22 Dec 2026</td><td>14</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">
+        The dates are from the companies' own notices to Oslo Børs, checked on 4 December 2026.
+      </p>
+
+      <p>
+        Some take longer. Tomra went ex-dividend on 24 April 2026 and paid on 19 May, Jinhui Shipping went ex-dividend on 28 May and paid on 23 June, and Aqualis went ex-dividend on 2 November and paid on 30 November. That is three to four weeks.
+      </p>
+
+      <p>
+        If you are going to use the dividend for something in particular, plan by the payment date and not by the ex-dividend date. A margin of two weeks covers most companies, but not all.
+      </p>
+
+      <h3>What the amount in the calendar tells you</h3>
+
+      <p>
+        The amount is given in the currency the company has announced. Many shipping and oil companies announce the dividend in dollars, and you then do not know the amount in kroner until it has been converted. Equinor sets the amount in kroner only after the record date, from Norges Bank's exchange rate.
+      </p>
+
+      <p>
+        A special dividend is in the same table as an ordinary dividend. A large amount one year therefore says little about what next year brings. Some companies also make a return of paid-in capital instead of paying a dividend. A private shareholder resident in Norway is not taxed on that when it is paid. It is subtracted from the cost basis, and the tax comes as a larger gain when you sell. In the calendar such payments are ordinary rows, but the stock page says so when the latest payment was a return of capital. More on this in <a href="/en/articles/dividends-and-tax-norway/" class="text-green-700 dark:text-green-400 underline">the article on dividends and tax</a>.
+      </p>
+
+      <h2 id="sesongen">The dividend season: why spring is busy</h2>
+
+      <p>
+        In a Norwegian public limited company it is the general meeting that approves the dividend, on a proposal from the board, and it cannot approve more than the board has proposed (Public Limited Liability Companies Act § 8-2). The annual general meeting must be held within six months of the end of the financial year (§ 5-6), and most hold it in the spring. A company that pays once a year therefore usually goes ex-dividend right after the general meeting in March, April or May.
+      </p>
+
+      <p>
+        Companies that pay more often usually do so under an authorisation. The general meeting then allows the board to approve dividends on the basis of last year's accounts, and the authorisation lasts until the next annual general meeting. Several of the quarterly payers are also registered outside Norway, for example in Bermuda, Cyprus or Singapore, and follow the company law of that country.
+      </p>
+
+      <p>
+        This gives Oslo Børs a clear season. <strong><!--N:arlig-->74<!--/N--> of <!--N:aksjer-->155<!--/N--> stocks</strong> pay once a year, and that is by far the largest group. In 2025 more than eight out of ten ex-dividend dates for these stocks fell in March, April and May.
+      </p>
+
+      <div class="callout callout-warn">
+        <strong>That is a trap for anyone who lives off dividends.</strong> If you build the portfolio only from annual payers, almost the whole year's income can arrive within a few weeks in the spring, and the rest of the year is quiet. That is not dangerous, but you then have to spread the money over the year yourself instead of spending it as it comes.
+      </div>
+
+      <h2 id="frekvens">How often companies pay, and what that says</h2>
+
+      <p>
+        The most important point in this guide is not obvious until you see the figures. This is how the <!--N:aksjer-->155<!--/N--> stocks are divided by how often they pay:
+      </p>
+
+      <!--FREKV:tabell-->
+      <table>
+        <thead><tr><th>Frequency</th><th>Stocks</th><th>Cyclical</th><th>Median years in a row</th><th>Median yield</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Monthly</strong></td><td>2</td><td>100%</td><td>4</td><td>11.43%</td></tr>
+          <tr><td><strong>Quarterly</strong></td><td>33</td><td>88%</td><td>4</td><td>7.01%</td></tr>
+          <tr><td><strong>Semi-annual</strong></td><td>18</td><td>39%</td><td>6</td><td>4.47%</td></tr>
+          <tr><td><strong>Annual</strong></td><td>74</td><td>15%</td><td>9</td><td>4.68%</td></tr>
+          <tr><td><strong>Irregular</strong></td><td>28</td><td>54%</td><td>0</td><td>0.00%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">
+        Cyclical sectors are Shipping, Energy, Energy services, Seafood and Materials. "Years in a row" is the unbroken run of years with a dividend up to today. The median yield covers every stock in the group, including those that pay nothing now.
+      </p>
+      <!--/FREKV-->
+
+      <p>
+        <!--FREKV:analyse-->Look at the column for cyclical sectors. <strong>88% of the quarterly payers are cyclical companies, against 15% of the annual payers.</strong> Of the 33 quarterly payers, 11 are in Energy services, 10 in Shipping and 7 in Energy. On the other side, 35 of the 74 annual payers are financial companies, most of them savings banks.<!--/FREKV-->
+      </p>
+
+      <p>
+        There is an explanation. Shipping and oil service companies have income that swings with rates and the oil price, and several of them have a dividend policy under which a share of the quarter's result is paid out. Savings banks and most industrial companies tie the dividend to the annual result, which the general meeting deals with once a year.
+      </p>
+
+      <div class="callout callout-red">
+        <strong>The drawback is that the more even a cash flow you build from such companies, the more cyclical the portfolio becomes.</strong> The dividend follows the result, also down. Höegh Autoliners paid USD 0.49 per share for the dividend with an ex-dividend date in May 2026. In August it was USD 0.08, and in November USD 0.52. Archer paused its distributions in October 2026.
+      </div>
+
+      <p>
+        <!--FREKV:rekke-->The median number of years in a row tells the same story: 4 for the quarterly payers, against 9 for the annual and 6 for the semi-annual ones. The stocks that pay most often have the shortest record of managing it.<!--/FREKV-->
+      </p>
+
+      <h3>One group deserves a warning</h3>
+
+      <p>
+        <!--FREKV:uregelmessig-->The 28 stocks marked <strong>"Irregular"</strong> have no fixed rhythm. Some have paid now and then, often after a single good year or a sale, and some have paid nothing at all in the years we have figures for. Only three of them have a running dividend yield today. In practice these are mostly not dividend stocks, and you should not build cash flow plans on them.<!--/FREKV-->
+      </p>
+
+      <h2 id="manedlig">Can you build a monthly cash flow?</h2>
+
+      <p>
+        Partly, and it costs something.
+      </p>
+
+      <p>
+        <!--FREKV:manedlig-->Among the stocks exday.no follows, <strong>only two currently pay monthly</strong>: <a href="/en/stocks/HSHP/" class="text-green-700 dark:text-green-400 underline">Himalaya Shipping (HSHP)</a> and <a href="/en/stocks/NORAM/" class="text-green-700 dark:text-green-400 underline">NorAm Drilling (NORAM)</a>. The dividend yield is now 12.38% for HSHP and 10.47% for NORAM. Both are in cyclical sectors. So few stocks are not a portfolio. If you want something that resembles a monthly salary, you have to put it together yourself from quarterly and semi-annual payers with staggered payment cycles.<!--/FREKV-->
+      </p>
+
+      <p>
+        It can be done. But since most of the quarterly payers are cyclical, such a portfolio in practice becomes heavy in shipping, energy and oil services. If those industries have a bad year, it is not just one payment that falls away. Several disappear at once, because the companies are affected by the same thing.
+      </p>
+
+      <div class="callout callout-green">
+        <strong>Another way is to even out the cash flow in your bank account.</strong> If you choose the stocks for quality and spread across sectors, and the whole year's dividend comes in May, the money can sit in a savings account and be withdrawn at one twelfth a month. You then get the same even flow without gathering the risk in one industry.
+      </div>
+
+      <p>
+        <!--FREKV:halvarlig-->If you still want to aim for more even payments, the <strong>semi-annual</strong> payers are an interesting middle ground: 39% of them are cyclical, against 88% of the quarterly payers, and the group has a median of 6 years in a row.<!--/FREKV-->
+      </p>
+
+      <a href="/en/tools/sector-rebalancing/" class="tool-cta">
+        <div class="tool-cta-icon">
+          <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-700 dark:text-green-400 text-sm">Sector rebalancing</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">See how concentrated your portfolio really is, and what it takes to even it out</p>
+        </div>
+      </a>
+
+      <h2 id="praksis">How to plan in practice</h2>
+
+      <ol>
+        <li>
+          <strong>Start with the history, not the calendar.</strong> Look at how many years in a row the shares you own have paid, how often and in which months. It gives a rough picture of when the money comes, also before the dates are announced.
+        </li>
+        <li>
+          <strong>Use the filters in the Norwegian calendar.</strong> The English calendar is a plain table. The Norwegian one can be filtered by period (this week, next week, the next 30 days or a given month), frequency, sector, status and minimum yield, and it can show only the shares you have starred, or the dates as an ordinary calendar sheet.
+        </li>
+        <li>
+          <strong>Plan by the payment date.</strong> Most pay one to two weeks after the ex-dividend date, some three to four.
+        </li>
+        <li>
+          <strong>Subscribe to the calendar.</strong> If you add <a href="/en/dividend-calendar/exday.ics" class="text-green-700 dark:text-green-400 underline">https://exday.no/en/dividend-calendar/exday.ics</a> as a subscription in your calendar program, new ex-dividend dates come in by themselves, with a reminder at nine o'clock the day before the last day to buy.
+        </li>
+        <li>
+          <strong>Check the sector weight before you chase frequency.</strong> If you add a quarterly payer to fill a hole in the calendar, the chances are high that you also increase the weight in shipping, energy or oil services.
+        </li>
+        <li>
+          <strong>The ex-dividend date alone gives no gain.</strong> The share price normally falls by about as much as the dividend when the share goes ex-dividend. In an ordinary account a shareholder resident in Norway pays tax the same year on the dividend above the shielding deduction, so someone who buys right before the ex-dividend date to "catch" the dividend gets the money out without having become any richer.
+        </li>
+      </ol>
+
+      <h2 id="feil">Four common mistakes</h2>
+
+      <h3>1. "The calendar is empty, so there are no dividends"</h3>
+      <p>
+        It is thin because the companies have not announced the next dividend yet. Only <!--N:exdato-->3<!--/N--> of <!--N:aksjer-->155<!--/N--> stocks have an announced ex-dividend date right now, and most of the others will pay.
+      </p>
+
+      <h3>2. "I have to own the share on the ex-dividend date"</h3>
+      <p>
+        The other way round. You must have bought no later than the trading day before. If you buy on the ex-dividend date, you do not get the dividend.
+      </p>
+
+      <h3>3. "The money comes on the ex-dividend date"</h3>
+      <p>
+        It usually comes one to two weeks later, and for some companies three to four. Aqualis took 28 days in November 2026.
+      </p>
+
+      <h3>4. "Monthly dividends are safer because they come more often"</h3>
+      <p>
+        How often a company pays says nothing about how safe the dividend is. On Oslo Børs it is the most cyclical industries that pay most often, and there the dividend follows the result both up and down.
+      </p>
+
+      <p>
+        An even cash flow is thus not free. You pay for it with cyclical risk. That can be a perfectly good trade, but it should be a choice you have made, not something that happened while you were filling a hole in a calendar.
+      </p>
+
+    </article>
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('dark-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
+    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
+    sync();
+    btn.addEventListener('click', function() {
+      var d = root.classList.toggle('dark');
+      localStorage.setItem('tema', d ? 'dark' : 'light');
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
