@@ -445,6 +445,39 @@ class TestUtbyttekalenderTabell(unittest.TestCase):
         self.assertEqual(lang.replace("\r\n ", ""), "DESCRIPTION:" + "æ" * 100)
 
 
+class TestAarITittel(unittest.TestCase):
+    """Årstallet i tittelen følger pengene, ikke kalenderen (22.12.2026)."""
+
+    def rad(self, **felt):
+        return dict({"ticker": "DNB", "navn": "DNB Bank ASA", "pris": 280.0, "utbytte_per_aksje": 18.0,
+                     "utbytte_yield": 6.4, "frekvens": "Årlig",
+                     "utbetalinger": [["2025-04-30", 16.75], ["2026-04-22", 18.0]]}, **felt)
+
+    def test_fjoraarets_utbytte_beholder_aaret(self):
+        for dag in ("2026-12-22", "2027-01-02", "2027-03-01"):
+            self.assertIn("DNB Bank utbytte 2026: 18,00\u00a0kr", fs.lag_aksje_tittel(self.rad(), dag))
+            self.assertTrue(fs.lag_aksje_h1(self.rad(), dag).startswith("DNB Bank utbytte 2026"))
+
+    def test_ny_ex_dato_bytter_aar(self):
+        a = self.rad(ex_dato="2027-04-21", annonsert_ex="2027-04-21", annonsert_utbytte=19.0)
+        t = fs.lag_aksje_tittel(a, "2027-02-05")
+        self.assertIn("DNB Bank utbytte 2027: 19,00\u00a0kr per aksje – ex-dato 21. apr", t)
+        self.assertNotIn("apr 2027", t)          # året står alt i tittelen
+        # Når årets er betalt, blir det stående på 2027.
+        b = self.rad(utbetalinger=[["2026-04-22", 18.0], ["2027-04-21", 19.0]])
+        self.assertEqual(fs.aar_i_tittel(b, "2027-05-10"), 2027)
+
+    def test_uten_lopende_utbytte_og_uten_beloep(self):
+        self.assertEqual(fs.aar_i_tittel(self.rad(utbytte_per_aksje=0), "2027-01-02"), 2027)
+        # Yielden i en tittel uten beløp gjelder også fjorårets penger.
+        a = self.rad(hendelse={"type": "fusjon", "dato": "2026-12-01", "tekst": "x"})
+        self.assertIn("DNB Bank utbytte 2026 – fusjon", fs.lag_aksje_tittel(a, "2027-01-02"))
+
+    def test_engelsk_tittel_har_samme_aar(self):
+        import engelsk
+        self.assertIn("dividend 2026: NOK 18.00", engelsk.tittel_og_h1(self.rad(), "2027-01-02")[0])
+
+
 class TestKalenderOverNyttaar(unittest.TestCase):
     """Fjoråret blir stående i kalenderen til og med mai (22.12.2026)."""
 
@@ -740,7 +773,7 @@ class TestBelopITittel(unittest.TestCase):
         e = fs.lag_aksje_tittel(self.rad(ticker="EQNR", navn="Equinor ASA", ex_dato="2027-02-15",
                                          annonsert_utland={"belop": 0.39, "valuta": "USD",
                                                            "ex": "2027-02-15"}), self.I_DAG)
-        self.assertIn("ex-dato 15. feb 2027 | EQNR", e)
+        self.assertIn("utbytte 2027: 0,39\u00a0USD per aksje – ex-dato 15. feb | EQNR", e)
         self.assertLessEqual(len(e), fs.TITTEL_TAK)
 
     def test_hele_katalogen(self):

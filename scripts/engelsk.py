@@ -204,7 +204,7 @@ def kort_navn(a):
 def tittel_og_h1(a, today):
     """(title, h1). Samme beløp som den norske tittelen, ingen yield i H1."""
     navn, ticker = kort_navn(a), a["ticker"]
-    aar = str(today)[:4]
+    aar = fs.aar_i_tittel(a, today)
     t = fs.utbytte_i_tittel(a, today)
     if not t:
         h1 = f"{navn} dividend and yield"
