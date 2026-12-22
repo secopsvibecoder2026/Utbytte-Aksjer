@@ -8228,3 +8228,28 @@ first paragraph says private individuals resident in the EEA, and for holders
 abroad a withdrawal beyond the deposits counts as a dividend (fourth
 paragraph). Both are corrected, and the Norwegian Growth article says so.
 Tests: `TestArtikkelEnGrowth` (2).
+
+## Six more articles in English and `/en/articles/` (2026-12-22)
+
+The owner said to translate the rest of the articles. Six went out together:
+the share savings account (`share-savings-account-ask`), dividends and tax
+(`dividends-and-tax-norway`), reinvesting, the calendar guide, the mortgage
+comparison and sector weights. **Two are left, `beste-utbytteaksjer-2026` and
+`hva-er-payout-ratio`**, because their figures are from August and partly
+wrong (years with a dividend described as unbroken streaks, counts that
+disagree with each other). They must be corrected in Norwegian first.
+
+- **`/en/articles/`** (`artikler_side_en()`) lists the English articles from
+  `FASTE_SIDER`, newest first. A new entry with `artikkel` appears by itself.
+  «Articles» in the menu points there, and the articles have it in the
+  breadcrumb.
+- **The calendar guide's number blocks** (`<!--FREKV:…-->`) are built in English
+  by `frekvens_blokker_en()`, with the rules of `lag_frekvens_blokker()`. The
+  blocks are emptied in `norsk_side_kilde()`, or every data run would have made
+  the translation stale. Change a rule in one and the other must follow.
+- **Links in older English texts** now go to the English article when there is
+  one. `TestArtiklerEn2212` fails if a new translation leaves such a link behind.
+- **Norwegian corrections on the way:** the ASK article said payment comes one
+  to three weeks after the ex-date (one to two); the tax article now names the
+  25 % withholding tax for shareholders abroad; the mortgage article told the
+  reader to move shares into ASK without saying that it counts as a sale.

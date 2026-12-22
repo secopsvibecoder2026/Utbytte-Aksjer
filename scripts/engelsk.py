@@ -653,6 +653,7 @@ def _aktiv_meny(sti):
     for prefiks, nokkel in (("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"),
                             ("/en/dividend-calendar/", "kalender"), ("/en/report-calendar/", "kalender"),
                             ("/en/tools/", "verktoy"), ("/en/how-to-calculate-dividends/", "verktoy"),
+                            ("/en/articles/", "artikler"),
                             ("/en/faq/", "faq"), ("/en/about/", "om")):
         if sti.startswith(prefiks):
             return nokkel
@@ -2148,6 +2149,7 @@ def generer_forside_en(aksjer, root_dir, today):
 # fylles her, siden oppdater_antall_i_sider() går før denne genereringen.
 
 VERKTOY_URL = "/en/tools/"
+ARTIKLER_URL = "/en/articles/"
 VERKTOY_NB = "/verktoy/"
 
 # Stilen fra /utbyttekalkulator/: regnebokser, verktøylenken og tabeller som
@@ -2261,6 +2263,36 @@ FASTE_SIDER = {
         "beskr": "From 2027 shares on Euronext Growth can be held in a Norwegian share savings "
                  "account (ASK). The requirements, the shares, and what a switch costs.",
         "artikkel": "Euronext Growth in the share savings account (ASK) from 2027: what changes"},
+    "articles/share-savings-account-ask": {
+        "nb": "/artikler/aksjesparekonto-ask/", "smule": "Share savings account (ASK)",
+        "tittel": "Norway's share savings account (ASK) explained | exday.no",
+        "beskr": "How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives.",
+        "artikkel": "The share savings account (ASK) for dividend investors: a complete guide"},
+    "articles/reinvesting-dividends": {
+        "nb": "/artikler/reinvestering-av-utbytte/", "smule": "Reinvesting dividends",
+        "tittel": "Reinvesting dividends: compounding over 20 years | exday.no",
+        "beskr": "What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you.",
+        "artikkel": "Reinvesting dividends: compounding over 20 years"},
+    "articles/how-to-read-the-dividend-calendar": {
+        "nb": "/artikler/slik-leser-du-utbyttekalenderen/", "smule": "How to read the dividend calendar",
+        "tittel": "How to read a dividend calendar for Oslo Børs | exday.no",
+        "beskr": "What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly.",
+        "artikkel": "How to read the dividend calendar"},
+    "articles/dividends-and-tax-norway": {
+        "nb": "/artikler/utbytte-og-skatt/", "smule": "Dividends and tax in Norway",
+        "tittel": "Dividend tax in Norway: rates and shielding deduction",
+        "beskr": "How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital.",
+        "artikkel": "Dividends and tax in Norway: 37.84%, the shielding deduction and ASK"},
+    "articles/pay-down-mortgage-or-invest": {
+        "nb": "/artikler/nedbetale-boliglan-eller-investere/", "smule": "Pay down the mortgage or invest?",
+        "tittel": "Pay down the mortgage or invest in Norway? | exday.no",
+        "beskr": "Paying down a Norwegian mortgage gives a certain return. How the interest deduction and share tax change the comparison with investing in shares.",
+        "artikkel": "Pay down the mortgage or invest? The calculation after tax"},
+    "articles/dividend-portfolio-sector-weights": {
+        "nb": "/artikler/utbytteportefolje-sektorvekting/", "smule": "Sector weights in a dividend portfolio",
+        "tittel": "Building a dividend portfolio: sector weights | exday.no",
+        "beskr": "How to spread a dividend portfolio across sectors on Oslo Børs, set target weights and rebalance, with figures for the main sectors.",
+        "artikkel": "How to build a dividend portfolio: sector weights and rebalancing"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "
@@ -2296,7 +2328,10 @@ def norsk_side_kilde(slug):
     t = re.sub(r'\s*<p class="til-engelsk".*?</p>', "", t, flags=re.S)
     t = re.sub(r'<nav\b[^>]*aria-label="(?:Main menu|Hovedmeny)".*?</nav>', "", t, flags=re.S)
     t = _MARKOR.sub(lambda m: m.group(1) + m.group(4), t)
-    t = re.sub(r"<!--(?!N:|/N).*?-->", "", t, flags=re.S)
+    # Tallblokkene i kalenderguiden bygges på engelsk (frekvens_blokker_en()), så
+    # innholdet er ikke kilde; ellers ble oversettelsen utdatert ved hver kjøring.
+    t = fs._FREKV_MONSTER.sub(lambda m: f"<!--FREKV:{m.group(1)}--><!--/FREKV-->", t)
+    t = re.sub(r"<!--(?!N:|/N|FREKV:|/FREKV).*?-->", "", t, flags=re.S)
     return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
 
 
@@ -2331,6 +2366,127 @@ def _faq_ld(innhold):
     return [{"@type": "FAQPage", "mainEntity": par}] if par else []
 
 
+_ANTALL_ORD_EN = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+                  7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def _data_dato_en():
+    """«22 December 2026» fra fs.DATA_SIST_OPPDATERT, eller tom streng uten dato."""
+    try:
+        d = datetime.date.fromisoformat(str(fs.DATA_SIST_OPPDATERT or "")[:10])
+    except ValueError:
+        return ""
+    return d.strftime("%-d %B %Y")
+
+
+def _ramse_en(deler):
+    return deler[0] if len(deler) == 1 else ", ".join(deler[:-1]) + " and " + deler[-1]
+
+
+def frekvens_blokker_en(grupper, dato_tekst=""):
+    """fs.lag_frekvens_blokker() på engelsk, med de samme reglene: en setning som
+    trekker en slutning fra tallene, skrives bare når tallene bærer den."""
+    def andel(g):
+        return pst(fs._syklisk_andel(g), 0)
+
+    def median(v):
+        return "—" if v is None else f"{v:g}"
+
+    blokker = {}
+    rader = [f'          <tr><td><strong>{FREKVENS_EN[f]}</strong></td><td>{g["antall"]}</td>'
+             f'<td>{andel(g)}</td><td>{median(g["rekke"])}</td><td>{pst(g["yield"])}</td></tr>'
+             for f, g in grupper.items()]
+    sykliske = _ramse_en([SEKTOR_EN[s] for s in fs.SYKLISKE_SEKTORER])
+    fra = f"The figures are from {dato_tekst}. " if dato_tekst else ""
+    kol = "".join(f"<th>{k}</th>" for k in ("Frequency", "Stocks", "Cyclical",
+                                            "Median years in a row", "Median yield"))
+    blokker["tabell"] = "\n".join([
+        "", "      <table>", f"        <thead><tr>{kol}</tr></thead>", "        <tbody>", *rader,
+        "        </tbody>", "      </table>", "",
+        '      <p class="text-xs text-gray-500 dark:text-gray-400 -mt-2">',
+        f"        {fra}Cyclical sectors are {sykliske}. \"Years in a row\" is the unbroken run of "
+        "years with a dividend up to today. The median yield covers every stock in the group, "
+        "including those that pay nothing now.", "      </p>", "      "])
+    kv, ar = grupper.get("Kvartalsvis"), grupper.get("Årlig")
+    ha, ur, mnd = grupper.get("Halvårlig"), grupper.get("Uregelmessig"), grupper.get("Månedlig")
+    if kv and ar:
+        t = (f"Look at the column for cyclical sectors. <strong>{andel(kv)} of the quarterly payers "
+             f"are cyclical companies, against {andel(ar)} of the annual payers.</strong>")
+        topp = [(s, n) for s, n in kv["sektorer"] if s in SEKTOR_EN][:3]
+        if len(topp) >= 2:
+            t += (f" Of the {kv['antall']} quarterly payers, "
+                  + _ramse_en([f"{n} are in {SEKTOR_EN[s]}" if not i else f"{n} in {SEKTOR_EN[s]}"
+                               for i, (s, n) in enumerate(topp)]) + ".")
+        finans = dict(ar["sektorer"]).get("Finans", 0)
+        if finans:
+            t += f" On the other side, {finans} of the {ar['antall']} annual payers are financial companies"
+            t += ", most of them savings banks." if ar["sparebanker"] * 2 > finans else "."
+        blokker["analyse"] = t
+    if kv and ar and ha and None not in (kv["rekke"], ar["rekke"], ha["rekke"]):
+        k, a_, h = (median(g["rekke"]) for g in (kv, ar, ha))
+        if kv["rekke"] < min(ar["rekke"], ha["rekke"]):
+            blokker["rekke"] = (
+                f"The median number of years in a row tells the same story: {k} for the quarterly payers, "
+                f"against {a_} for the annual and {h} for the semi-annual ones. The stocks that pay "
+                "most often have the shortest record of managing it.")
+        else:
+            blokker["rekke"] = (f"The median number of years in a row is {k} for the quarterly payers, "
+                                f"{a_} for the annual and {h} for the semi-annual ones.")
+    if ur:
+        n, k = ur["antall"], ur["betaler"]
+        t = (f"The {n} stocks marked <strong>\"Irregular\"</strong> have no fixed rhythm. Some have paid "
+             "now and then, often after a single good year or a sale")
+        t += (", and some have paid nothing at all in the years we have figures for."
+              if ur["aldri"] else ".")
+        ord_ = _ANTALL_ORD_EN.get(k, str(k))
+        t += (" None of them has a running dividend yield today." if k == 0 else
+              f" Only {ord_} of them {'has' if k == 1 else 'have'} a running dividend yield today."
+              if k * 2 <= n else f" {k} of them have a running dividend yield today.")
+        t += (" In practice these are mostly not dividend stocks, and you should not build cash flow "
+              "plans on them." if k * 2 <= n else
+              " The payments still come without a fixed rhythm, so do not build cash flow plans on them.")
+        blokker["uregelmessig"] = t
+    slutt = (" If you want something that resembles a monthly salary, you have to put it together "
+             "yourself from quarterly and semi-annual payers with staggered payment cycles.")
+    if not mnd:
+        blokker["manedlig"] = ("Among the stocks exday.no follows, <strong>none currently pays "
+                               "monthly</strong>." + slutt)
+    else:
+        lenker = []
+        for a in mnd["aksjer"]:
+            href, sprak, _ = _lenke_aksje(a)
+            lenker.append(f'<a href="{href}"{sprak} class="text-green-700 dark:text-green-400 underline">'
+                          f'{html.escape(kort_navn(a))} ({a["ticker"]})</a>')
+        yielder = [f'{pst(a["utbytte_yield"])} for {a["ticker"]}' for a in mnd["aksjer"]
+                   if (a.get("utbytte_yield") or 0) > 0]
+        n = len(lenker)
+        t = (f"Among the stocks exday.no follows, <strong>only {_ANTALL_ORD_EN.get(n, n)} currently "
+             f"{'pays' if n == 1 else 'pay'} monthly</strong>: {_ramse_en(lenker)}.")
+        if yielder:
+            t += (f" The dividend yield was {_ramse_en(yielder)} on {dato_tekst}." if dato_tekst
+                  else f" The dividend yield is now {_ramse_en(yielder)}.")
+        if all(a.get("sektor") in fs.SYKLISKE_SEKTORER for a in mnd["aksjer"]):
+            t += {1: " The company is in a cyclical sector.",
+                  2: " Both are in cyclical sectors."}.get(n, " All are in cyclical sectors.")
+        t += " One stock is not a portfolio." if n == 1 else " So few stocks are not a portfolio."
+        blokker["manedlig"] = t + slutt
+    if ha and kv:
+        andeler = f"{andel(ha)} of them are cyclical, against {andel(kv)} of the quarterly payers"
+        t = ("If you still want to aim for more even payments, the <strong>semi-annual</strong> payers "
+             f"are an interesting middle ground: {andeler}"
+             if fs._syklisk_andel(ha) < fs._syklisk_andel(kv) else
+             f"Look at the <strong>semi-annual</strong> payers too: {andeler}")
+        lengst = max((g["rekke"] for g in grupper.values() if g["rekke"] is not None), default=None)
+        if ha["rekke"] is not None:
+            t += (f", and the group has the longest record of all, with a median of {median(ha['rekke'])} "
+                  "years in a row." if ha["rekke"] == lengst else
+                  f", and the group has a median of {median(ha['rekke'])} years in a row.")
+        else:
+            t += "."
+        blokker["halvarlig"] = t
+    return blokker
+
+
 def fast_side_en(slug, aksjer, today=None):
     """Den engelske faste siden som HTML, eller "" uten oversettelse."""
     import oversett
@@ -2339,10 +2495,15 @@ def fast_side_en(slug, aksjer, today=None):
         return ""
     cfg = FASTE_SIDER[slug]
     innhold = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
+    if "<!--FREKV:" in innhold:
+        blokker = frekvens_blokker_en(fs.frekvensfordeling(aksjer, today), _data_dato_en())
+        innhold = fs._FREKV_MONSTER.sub(
+            lambda m: f"<!--FREKV:{m.group(1)}-->{blokker.get(m.group(1), '')}<!--/FREKV-->", innhold)
     if cfg.get("data"):
         topp, bunn = _DATABLOKKER[cfg["data"]](aksjer, today or datetime.date.today())
         innhold = f"{topp}\n{innhold}\n{bunn}"
-    smule, ld = _smule(([cfg["forelder"]] if cfg.get("forelder") else [])
+    forelder = cfg.get("forelder") or (("Articles", ARTIKLER_URL) if cfg.get("artikkel") else None)
+    smule, ld = _smule(([forelder] if forelder else [])
                        + [(cfg["smule"], f"/en/{slug}/")])
     head, ekstra_ld = cfg.get("head", ""), (_faq_ld(innhold) if slug == "faq" else [])
     if cfg.get("artikkel"):
@@ -2786,6 +2947,47 @@ def generer_verktoy_en(root_dir):
         f.write(verktoy_side_en())
 
 
+# ── Artikkeloversikten (2026-12-22) ────────────────────────────────────────
+#
+# /en/articles/ viser artiklene som finnes på engelsk, nyeste først etter
+# datePublished i den norske. Kortene bygges av FASTE_SIDER, så en ny oversatt
+# artikkel står der av seg selv.
+
+def artikler_en():
+    """[(slug, oppføring, publiseringsdato)] for de oversatte artiklene, nyeste først."""
+    ut = [(slug, cfg, _artikkel_deler(slug, cfg)[1].get("datePublished", ""))
+          for slug, cfg in FASTE_SIDER.items() if cfg.get("artikkel") and har_fast_side_en(slug)]
+    return sorted(ut, key=lambda x: x[2], reverse=True)
+
+
+def artikler_side_en():
+    """/en/articles/ som HTML."""
+    kort = "\n".join(
+        f"""    <a href="/en/{slug}/" class="verktoy-kort {_KORT}">
+      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">{html.escape(cfg["artikkel"])}</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{html.escape(cfg["beskr"])}</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">{dato(pub)}</p>
+    </a>""" for slug, cfg, pub in artikler_en())
+    innhold = f"""{_H1.format("Articles about Norwegian dividend stocks")}
+{_INGRESS.format("Guides to dividends on Oslo Børs: the dates, the tax, the figures and the sectors. "
+                 "They are translated from Norwegian.")}
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+{kort}
+  </div>"""
+    smule, ld = _smule([("Articles", ARTIKLER_URL)])
+    return _dokument("Articles on dividends and Oslo Børs | exday.no",
+                     "Guides to Norwegian dividend stocks: ex-dividend dates, yield, tax in Norway, the share "
+                     "savings account, savings banks and shipping.",
+                     ARTIKLER_URL, "/artikler/", ld, f"  {smule}\n{innhold}", ekstra_head=_VERKTOY_STIL)
+
+
+def generer_artikler_en(root_dir):
+    mappe = os.path.join(root_dir, "en", "articles")
+    os.makedirs(mappe, exist_ok=True)
+    with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
+        f.write(artikler_side_en())
+
+
 # ── Utbyttekalenderen (trinn 3, 2026-12-12) ────────────────────────────────
 #
 # /en/dividend-calendar/ med de samme radene som /utbyttekalender/
@@ -3053,6 +3255,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
     generer_rapportkalender_en(aksjer, root_dir, today)
     generer_forside_en(aksjer, root_dir, today)
     generer_verktoy_en(root_dir)
+    generer_artikler_en(root_dir)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)

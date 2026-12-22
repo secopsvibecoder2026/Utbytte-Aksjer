@@ -1120,6 +1120,47 @@ class TestArtikkelEnGrowth(unittest.TestCase):
             self.assertIn(f'href="/en/{en.GROWTH_ARTIKKEL}/"', sider[slug]["tekst"], slug)
 
 
+class TestArtiklerEn2212(unittest.TestCase):
+    """22.12.2026: seks artikler til på engelsk, og en oversikt på /en/articles/."""
+
+    def test_hver_oversatte_artikkel_har_side_og_hreflang(self):
+        for slug, cfg, pub in en.artikler_en():
+            side = en.fast_side_en(slug, _data(), DAG)
+            self.assertIn('"@type": "Article"', side, slug)
+            self.assertIn('<a href="/en/articles/">Articles</a>', side, slug)
+            self.assertNotIn("Les også", side, slug)
+            self.assertTrue(pub, slug)
+            with open(os.path.join(en.ROT, cfg["nb"].strip("/"), "index.html"), encoding="utf-8") as f:
+                self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', f.read(), slug)
+
+    def test_oversikten_og_menyen(self):
+        side = en.artikler_side_en()
+        self.assertGreaterEqual(len(en.artikler_en()), 12)
+        for slug, _, _ in en.artikler_en():
+            self.assertIn(f'href="/en/{slug}/"', side)
+        self.assertIn('hreflang="nb" href="https://exday.no/artikler/"', side)
+        self.assertIn('href="/en/articles/"', fs._site_nav_html("artikler", "en"))
+        with open(os.path.join(en.ROT, "artikler", "index.html"), encoding="utf-8") as f:
+            self.assertIn('hreflang="en" href="https://exday.no/en/articles/"', f.read())
+
+    def test_ingen_lenker_til_en_norsk_artikkel_som_finnes_paa_engelsk(self):
+        import oversett
+        oversatt = {cfg["nb"] for _, cfg, _ in en.artikler_en()}
+        for slug, rad in oversett.tekster()["side"].items():
+            for nb in oversatt:
+                self.assertNotIn(f'href="{nb}', rad["tekst"], slug)
+
+    def test_frekvensblokkene_bygges_paa_engelsk(self):
+        side = en.fast_side_en("articles/how-to-read-the-dividend-calendar", _data(), DAG)
+        self.assertIn("<th>Median yield</th>", side)
+        self.assertIn("of the quarterly payers are cyclical companies", side)
+        for ord_ in ("Frekvens", "Kvartalsvis", "betalerne"):
+            self.assertNotIn(ord_, side.split("<article", 1)[1].split("</article>", 1)[0])
+        # Tallene i den norske er ikke kilde, så en ny kjøring gjør ikke teksten utdatert.
+        self.assertIn("<!--FREKV:analyse--><!--/FREKV-->",
+                      en.norsk_side_kilde("articles/how-to-read-the-dividend-calendar"))
+
+
 class TestLikNorsk2112(unittest.TestCase):
     """Designreviewet 21.12.2026, punkt 7: den engelske kalenderen og
     utbyttehistorikken på den engelske aksjesiden har samme oppbygging og
