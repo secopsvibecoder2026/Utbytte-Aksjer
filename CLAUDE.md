@@ -4787,6 +4787,10 @@ follows up the next time.
 
 Tests: `scripts/test_seo.py` (14), in CI.
 
+**Bing Webmaster Tools (2026-12-22).** `BingSiteAuth.xml` in the root proves
+that the owner controls the site. Bing checks it again from time to time, so it
+must stay; `MAA_MED` in `nettstedfiler.py` stops the deploy if it goes.
+
 ## SEO round 1 (2026-11-26)
 
 From the SEO agent's first analysis (proposals 3 and 5, and the clean faults).

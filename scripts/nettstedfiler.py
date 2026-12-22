@@ -25,7 +25,7 @@ KONFIG = ROT / "_config.yml"
 # galt med lista, og da er det bedre å stoppe deployen enn å publisere et
 # halvt nettsted.
 MAA_MED = ("index.html", "CNAME", "ads.txt", "robots.txt", "sw.js",
-           "manifest.json", "data/aksjer.json")
+           "manifest.json", "data/aksjer.json", "BingSiteAuth.xml")
 
 
 def les_unntak(tekst):
