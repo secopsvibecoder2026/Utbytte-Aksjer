@@ -248,7 +248,7 @@ class TestAarstallISider(unittest.TestCase):
                           "<!--AAR-SYNK-->\n"
                           "<title>Utbyttekalender 2026 – Oslo Børs</title>\n"
                           '<meta name="description" content="Utbyttekalender 2026 for Oslo Børs." />')
-        fs.oppdater_aarstall_i_sider(self.rot, i_dag=datetime.date(2029, 1, 2))
+        fs.oppdater_aarstall_i_sider(self.rot, i_dag=datetime.date(2029, 6, 2))
         t = self._les(sti)
         self.assertIn("<title>Utbyttekalender 2029 – Oslo Børs</title>", t)
         self.assertIn("Utbyttekalender 2029 for Oslo Børs.", t)
@@ -286,9 +286,12 @@ class TestAarstallISider(unittest.TestCase):
         self.assertEqual(fs.kalenderaar_tekst(D(2026, 11, 30)), "2026")
         self.assertEqual(fs.kalenderaar_tekst(D(2026, 12, 1)), "2026 og 2027")
         self.assertEqual(fs.kalenderaar_tekst(D(2026, 12, 5)), "2026 og 2027")
-        self.assertEqual(fs.kalenderaar_tekst(D(2027, 1, 2)), "2027")
+        # Tittelen er den samme over nyttår og fram til og med mai (22.12.2026).
+        self.assertEqual(fs.kalenderaar_tekst(D(2027, 1, 2)), "2026 og 2027")
+        self.assertEqual(fs.kalenderaar_tekst(D(2027, 5, 31)), "2026 og 2027")
+        self.assertEqual(fs.kalenderaar_tekst(D(2027, 6, 1)), "2027")
 
-    def test_begge_ar_i_desember_og_tilbake_i_januar(self):
+    def test_begge_ar_fra_desember_og_tilbake_i_juni(self):
         sti = self._skriv("utbyttekalender/index.html",
                           "<!--AAR-SYNK--><title>Utbyttekalender 2026 – Oslo Børs</title>"
                           '<h1>Utbyttekalender <span id="aar">2026</span></h1>')
@@ -301,6 +304,8 @@ class TestAarstallISider(unittest.TestCase):
         fs.oppdater_aarstall_i_sider(self.rot, i_dag=datetime.date(2026, 12, 6))
         self.assertEqual(t, self._les(sti))
         fs.oppdater_aarstall_i_sider(self.rot, i_dag=datetime.date(2027, 1, 2))
+        self.assertEqual(t, self._les(sti))
+        fs.oppdater_aarstall_i_sider(self.rot, i_dag=datetime.date(2027, 6, 1))
         t = self._les(sti)
         self.assertIn("<title>Utbyttekalender 2027 – Oslo Børs</title>", t)
         self.assertIn('<span id="aar">2027</span>', t)
@@ -438,6 +443,58 @@ class TestUtbyttekalenderTabell(unittest.TestCase):
             self.assertLessEqual(len(linje.encode("utf-8")), 75, linje)
         lang = fs._ics_brett("DESCRIPTION:" + "æ" * 100)
         self.assertEqual(lang.replace("\r\n ", ""), "DESCRIPTION:" + "æ" * 100)
+
+
+class TestKalenderOverNyttaar(unittest.TestCase):
+    """Fjoråret blir stående i kalenderen til og med mai (22.12.2026)."""
+
+    NYTTAAR = datetime.date(2027, 1, 2)
+
+    def _aksjer(self):
+        return [{"ticker": "EQNR", "navn": "Equinor ASA", "sektor": "Energi", "frekvens": "Kvartalsvis",
+                 "utbytte_yield": 5.0, "markedsverdi_mrd": 700,
+                 "utbetalinger": [["2025-11-14", 3.7], ["2026-08-14", 3.9], ["2026-11-13", 3.8]],
+                 "ex_dato": "2027-02-15"}]
+
+    def test_radene_deles_paa_to_tabeller(self):
+        self.assertEqual([r["ex"].isoformat() for r in fs.kalender_rader(self._aksjer(), self.NYTTAAR)],
+                         ["2027-02-15"])
+        self.assertEqual([r["ex"].isoformat() for r in fs.kalender_fjorrader(self._aksjer(), self.NYTTAAR)],
+                         ["2026-11-13", "2026-08-14"])
+        for dag in (datetime.date(2026, 12, 31), datetime.date(2027, 6, 1)):
+            self.assertEqual(fs.kalender_fjorrader(self._aksjer(), dag), [])
+
+    def test_fjoraaret_paa_siden_og_borte_i_juni(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as rot:
+            os.makedirs(os.path.join(rot, "utbyttekalender"))
+            sti = os.path.join(rot, "utbyttekalender", "index.html")
+            with open(sti, "w", encoding="utf-8") as f:
+                f.write("<head><!--KAL-HODE:START--><!--KAL-HODE:SLUTT--></head><main><!--KAL:START-->"
+                        "<!--KAL:SLUTT--><!--KAL-FJOR:START--><!--KAL-FJOR:SLUTT--></main>")
+
+            def skriv(dag):
+                fs.oppdater_utbyttekalender(self._aksjer(), rot, i_dag=dag, hentet="")
+                return open(sti, encoding="utf-8").read()
+
+            t = skriv(self.NYTTAAR)
+            self.assertIn("<title>Utbyttekalender 2026 og 2027", t)
+            self.assertIn("Alle ex-datoer 2027</h2>", t)
+            self.assertIn("1 kommende ex-dato.", t)
+            self.assertIn('id="kal-fjor-tittel"', t)
+            self.assertIn('href="#kal-fjor-tittel"', t)
+            self.assertIn("Vis alle 2 ex-datoene i 2026", t)
+            # Skriptet leser bare årets tabell, så fjorårets rader har ingen data-attributter.
+            self.assertEqual((t.count("<tr data-ticker="), t.count("<tr><td")), (1, 2))
+            t = skriv(datetime.date(2027, 6, 1))
+            self.assertIn("<title>Utbyttekalender 2027:", t)
+            self.assertNotIn("kal-fjor-tittel", t)
+
+    def test_markoren_staar_paa_siden(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        t = open(os.path.join(rot, "utbyttekalender", "index.html"), encoding="utf-8").read()
+        self.assertEqual(len(fs._KAL_FJOR_MONSTER.findall(t)), 1)
+        self.assertGreater(t.index("<!--KAL-FJOR:START-->"), t.index("<!--EXMND:SLUTT-->"))
 
 
 class TestKalenderMaaneder(unittest.TestCase):
