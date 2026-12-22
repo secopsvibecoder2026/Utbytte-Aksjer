@@ -6,6 +6,7 @@ import os
 import re
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engelsk as en  # noqa: E402
@@ -660,7 +661,9 @@ class TestAksjesideDelerEn(unittest.TestCase):
         a = next((x for x in _data() if x["ticker"] == t), None)
         if a is None or not fs.har_engelsk_side(a):
             self.skipTest("ingen rapport for en aksje med engelsk side")
-        _, side = self._side(t)
+        # Alle rapportene kan være oversatt, så testen later som ingen er det.
+        with unittest.mock.patch.object(en, "rapporter_en", return_value=[]):
+            _, side = self._side(t)
         self.assertIn('id="kvartalsrapport"', side)
         self.assertIn(f'href="/aksjer/{t}/rapporter/', side)
         self.assertIn(">Reports</a>", side)
