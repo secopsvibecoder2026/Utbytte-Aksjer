@@ -1589,8 +1589,8 @@ def _toppliste_tekst_en(slug, topp, alle):
         lange = sum(1 for a in topp if (a.get("ar_med_utbytte") or 0) >= 10)
         if ukjent + over100:
             utbetaling = (f"Of the {n} stocks on this list, {over100} pay out more than they earn, and "
-                          f"for {ukjent} we have no earnings figure. A blank payout ratio means unknown, "
-                          f"not low. That leaves {ukjent + over100} of {n} where the payout ratio does "
+                          f"for {ukjent} we show no payout ratio, because the company made a loss, "
+                          f"earned next to nothing or has no earnings figure. That leaves {ukjent + over100} of {n} where the payout ratio does "
                           f"not confirm that the dividend is covered.")
         else:
             utbetaling = (f"All {n} stocks on the list have a known payout ratio below 100%, which is "

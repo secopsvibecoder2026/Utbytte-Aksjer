@@ -665,6 +665,45 @@ def safe_float(value, default=0.0):
         return default
 
 
+# Resultat per aksje kan ikke være vesentlig høyere enn hele resultatet delt på
+# aksjene. Grensen skiller de tre bankene Yahoo har feil for (1,34 og oppover)
+# fra JAREN, TRSB og ELK (inntil 1,17), der tallet stemmer med kvartalene.
+EPS_MAKS_MOT_RESULTAT = 1.25
+
+
+def eps_fra_info(info):
+    """Resultat per aksje siste tolv måneder. Negativt ved underskudd, None når ukjent.
+
+    Yahoos ``trailingEps`` stemmer med kvartalsrapportene for alle vi kunne
+    etterprøve 22.12.2026, unntatt tre sparebanker:
+
+    - SBNOR 21,19, mens kvartalene summerer til 15,84 og resultatet gir 15,86;
+    - HGSB 32,60, mens banken selv har 10,58 for årets ni første måneder;
+    - ROMER 66,54, mens banken selv har 7,73 for ni måneder.
+
+    Sparebanker har lavere resultat per bevis enn resultatet delt på bevisene,
+    siden grunnfondet eier resten. Det motsatte kan ikke stemme. Da brukes
+    resultatet delt på aksjene, og er fortegnene ulike, er tallet ukjent.
+    Beløpet sammenlignes bare når selskapet rapporterer i kroner, siden
+    ``trailingEps`` er i kroner og ``netIncomeToCommon`` i rapportvalutaen.
+    """
+    info = info or {}
+    if info.get("trailingEps") is None:
+        return None
+    eps = safe_float(info.get("trailingEps"))
+    resultat = safe_float(info.get("netIncomeToCommon"))
+    aksjer = safe_float(info.get("sharesOutstanding"))
+    if not eps:
+        return None
+    if eps > 0 > resultat:
+        return None
+    if info.get("financialCurrency") == "NOK" and resultat > 0 and aksjer > 0:
+        per_aksje = resultat / aksjer
+        if eps > per_aksje * EPS_MAKS_MOT_RESULTAT:
+            return round(per_aksje, 2)
+    return round(eps, 4)
+
+
 def pe_fra_info(info):
     """P/E fra de siste tolv månedenes resultat, eller 0 når det ikke finnes.
 
@@ -672,9 +711,49 @@ def pe_fra_info(info):
     vi da tilbake på ``forwardPE``, et analytikeranslag, og viste det under
     samme merkelapp: HSPG fikk «P/E 45,2» med et resultat på minus 4,10 kroner
     per bevis. Et selskap med underskudd har ingen P/E, så siden viser «—».
+
+    Er Yahoos resultat per aksje forkastet i eps_fra_info(), må P/E regnes av
+    det samme tallet som payout, ellers motsier de hverandre på siden.
     """
-    pe = safe_float((info or {}).get("trailingPE"))
-    return pe if pe > 0 else 0.0
+    info = info or {}
+    pe = safe_float(info.get("trailingPE"))
+    if pe <= 0:
+        return 0.0
+    raa = safe_float(info.get("trailingEps"))
+    if raa:
+        eps = eps_fra_info(info)
+        if eps is None or eps <= 0:
+            return 0.0
+        if abs(eps - raa) > 0.01 * abs(raa):
+            return round(pe * raa / eps, 2)
+    return pe
+
+
+def payout_av(rate, eps):
+    """Årsraten delt på resultatet per aksje, i prosent. 0 betyr ukjent.
+
+    0 ved underskudd (andelen av et underskudd finnes ikke), uten løpende
+    utbytte, og fra 500 %, der resultatet er så nær null at tallet ikke sier
+    noe. Grensen er inklusiv.
+    """
+    if not rate or not eps or rate <= 0 or eps <= 0:
+        return 0
+    payout = round(rate / eps * 100, 1)
+    return payout if payout < 500 else 0
+
+
+def sett_payout(a):
+    """Sett `payout_ratio` fra årsraten siden viser og `eps_12m`.
+
+    Yahoos ``payoutRatio`` bygger ofte på et eldre eller ufullstendig utbytte:
+    AFG viste 54 % av 6,50 kroner, mens selskapet betalte 11,00 (92 %), SBMO
+    36 % mot 72 %. Yahoo gir også en payout til selskaper med underskudd:
+    BWO sto med «44 %, god buffer» og et resultat på minus 1,67 kroner. Målt
+    22.12.2026 avvek 40 av 126 aksjer. Avledet, og må kjøres etter alt som
+    setter årsraten. En rad fra før feltet fantes, beholder tallet sitt.
+    """
+    if "eps_12m" in a:
+        a["payout_ratio"] = payout_av(a.get("utbytte_per_aksje"), a["eps_12m"])
 
 
 def markedsverdi_fra_fast_info(stk):
@@ -4937,27 +5016,10 @@ def hent_aksje(meta):
         # Nøkkeltall
         pe_ratio = pe_fra_info(info)
         pb_ratio = safe_float(info.get("priceToBook"))
-        payout_ratio = safe_float(info.get("payoutRatio", 0)) * 100
-        payout_ratio = round(payout_ratio, 1)
-
-        # Korriger payout_ratio når Yahoo bruker stale/nedskrivingsbelastet EPS.
-        # Yahoo sin payoutRatio og trailingPE bruker noen ganger ulike EPS-tall
-        # (f.eks. payoutRatio basert på et kvartal med ekstraordinære tap, mens PE
-        # allerede reflekterer normalisert inntjening). Vi beregner payout fra PE
-        # og bruker den lavere verdien når avviket er vesentlig.
-        if pris > 0 and pe_ratio and 0.5 < pe_ratio < 200 and utbytte_per_aksje > 0:
-            eps_fra_pe = pris / pe_ratio
-            payout_fra_pe = round(utbytte_per_aksje / eps_fra_pe * 100, 1)
-            if payout_ratio > 150 and payout_fra_pe < payout_ratio * 0.6:
-                print(f"    Korrigerer [{ticker}]: payout_ratio {payout_ratio:.0f}% → {payout_fra_pe:.0f}% (PE-basert EPS {eps_fra_pe:.2f})")
-                payout_ratio = payout_fra_pe
-        # Cap: payout ≥ 500% er meningsløst for visning (skyldes nær-null
-        # EPS-kvartal). Grensen er inklusiv — med «> 500» slapp nøyaktig 500,0 %
-        # gjennom og ble vist, mens 500,1 % ble til «—». Jo mer ekstremt
-        # tallet var, jo mindre fikk brukeren vite.
-        if payout_ratio >= 500:
-            print(f"    Nullstiller [{ticker}]: payout_ratio {payout_ratio:.0f}% ≥ 500% — settes til 0 (ukjent)")
-            payout_ratio = 0
+        # Foreløpig: main() setter den på nytt når årsraten er endelig. Yahoos
+        # egen payoutRatio brukes ikke, se sett_payout().
+        eps_12m = eps_fra_info(info)
+        payout_ratio = payout_av(utbytte_per_aksje, eps_12m)
 
         valuta = info.get("currency", "NOK")
 
@@ -5003,6 +5065,7 @@ def hent_aksje(meta):
             "payout_ratio": payout_ratio,
             "pe_ratio": pe_ratio,
             "pb_ratio": pb_ratio,
+            "eps_12m": eps_12m,
             "ex_dato": ex_dato,
             "betaling_dato": betaling_dato,
             "rapport_dato": rapport_dato,
@@ -11173,8 +11236,9 @@ def _toppliste_analyse(slug, topp, alle):
             f"({_pst(median_bors, 2)}) er først og fremst et spørsmål: hva er "
             f"det markedet priser inn som du ennå ikke har sett?",
             f"Av de {len(topp)} aksjene på denne listen deler {over100} ut mer "
-            f"enn de tjener, og for {ukjent} mangler vi inntjeningstall — blankt "
-            f"felt betyr ukjent, ikke lavt. Til sammen er det {svake} av "
+            f"enn de tjener, og for {ukjent} viser vi ingen payout ratio, fordi "
+            f"selskapet gikk med underskudd, tjente nesten ingenting eller "
+            f"mangler inntjeningstall. Til sammen er det {svake} av "
             f"{len(topp)} der utbetalingsgraden ikke bekrefter at utbyttet er "
             f"bærekraftig." if svake else
             f"Alle {len(topp)} aksjene på listen har kjent utbetalingsgrad under "
@@ -13417,6 +13481,10 @@ def main():
     # Merkelappen skal si hva tallet er. Tallet endres ikke.
     for aksje in resultater:
         merk_kunngjort_rate(aksje) or merk_betalt_og_kunngjort(aksje) or merk_rate_lik_betalt(aksje)
+
+    # Årsraten er endelig her, så payout kan regnes av tallet siden viser.
+    for aksje in resultater:
+        sett_payout(aksje)
 
     # ── Tilbakebetaling av innbetalt kapital ──────────────────────────────────
     # Leser den samme nyeste meldingen som ex-dato-steget (mellomlagret), så

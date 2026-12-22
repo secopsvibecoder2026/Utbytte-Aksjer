@@ -9173,6 +9173,73 @@ class TestPeUtenAnslag(unittest.TestCase):
         self.assertNotIn('info.get("forwardPE")', kilde)
 
 
+class TestPayoutAvArsraten(unittest.TestCase):
+    """Payout er årsraten på siden delt på resultatet per aksje (22.12.2026).
+
+    Tallene er Yahoos fra samme dag, og fasiten er selskapenes rapporter for
+    tredje kvartal."""
+
+    def info(self, eps, resultat=None, aksjer=None, valuta="NOK", pe=None):
+        return {"trailingEps": eps, "netIncomeToCommon": resultat, "sharesOutstanding": aksjer,
+                "financialCurrency": valuta, "trailingPE": pe}
+
+    def test_afg_og_sbmo(self):
+        # Yahoo: 54 % (bare utbyttet i mai) og 36 %
+        self.assertEqual(fs.payout_av(11.0, fs.eps_fra_info(
+            self.info(11.99, 1342000000, 114166970))), 91.7)
+        self.assertEqual(fs.payout_av(7.0, fs.eps_fra_info(
+            self.info(9.73, 484000000, 49579403))), 71.9)
+
+    def test_underskudd_gir_ingen_payout(self):
+        # BWO: Yahoo 44 %, resultat minus 1,67 kr
+        eps = fs.eps_fra_info(self.info(-1.67, -10300000, 181215735, "USD"))
+        self.assertEqual(eps, -1.67)
+        self.assertEqual(fs.payout_av(3.68, eps), 0)
+
+    def test_sbnor_bruker_resultatet(self):
+        i = self.info(21.19, 2747000064, 173150881, pe=9.605947)
+        self.assertEqual(fs.eps_fra_info(i), 15.86)
+        self.assertEqual(fs.payout_av(12.0, fs.eps_fra_info(i)), 75.7)
+        self.assertAlmostEqual(fs.pe_fra_info(i), 12.83, places=1)
+
+    def test_romer_er_ukjent(self):
+        i = self.info(66.54, -1905000, 7942034, pe=2.33)
+        self.assertIsNone(fs.eps_fra_info(i))
+        self.assertEqual(fs.pe_fra_info(i), 0)
+        self.assertEqual(fs.payout_av(10.5, fs.eps_fra_info(i)), 0)
+
+    def test_grunnfondet_er_ikke_en_feil(self):
+        # MING 17,61 mot 24,84 i resultat per bevis, og JAREN 28,90 mot 24,75
+        self.assertEqual(fs.eps_fra_info(self.info(17.61, 24840, 1000)), 17.61)
+        self.assertEqual(fs.eps_fra_info(self.info(28.9, 24750, 1000)), 28.9)
+
+    def test_annen_rapportvaluta_sammenlignes_ikke(self):
+        # BWLPG: 44,42 kr mot 4,61 dollar
+        self.assertEqual(fs.eps_fra_info(self.info(44.42, 4610, 1000, "USD")), 44.42)
+
+    def test_payout_av_uten_utbytte_og_over_500(self):
+        self.assertEqual(fs.payout_av(0, 10), 0)
+        self.assertEqual(fs.payout_av(None, 10), 0)
+        self.assertEqual(fs.payout_av(50, 10), 0)
+        self.assertEqual(fs.payout_av(49.9, 10), 499.0)
+
+    def test_sett_payout(self):
+        a = {"utbytte_per_aksje": 11.0, "payout_ratio": 54.0, "eps_12m": 11.99}
+        fs.sett_payout(a)
+        self.assertEqual(a["payout_ratio"], 91.7)
+        # Rad fra før feltet fantes: tallet står til neste henting
+        b = {"utbytte_per_aksje": 11.0, "payout_ratio": 54.0}
+        fs.sett_payout(b)
+        self.assertEqual(b["payout_ratio"], 54.0)
+
+    def test_settes_etter_at_arsraten_er_endelig(self):
+        kilde = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "fetch_stocks.py"), encoding="utf-8").read()
+        self.assertNotIn('info.get("payoutRatio"', kilde)
+        self.assertGreater(kilde.index("        sett_payout(aksje)"),
+                           kilde.index("        merk_kunngjort_rate(aksje) or"))
+
+
 class TestTallkontroll0712(unittest.TestCase):
     """Seks malfeil fra tallkontrollen 7.12.2026, rettet samme dag."""
 

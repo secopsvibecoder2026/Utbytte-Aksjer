@@ -5349,6 +5349,8 @@ Sjekk 6 in `valider_data.py` rather than passing silently.
 
 **Fix:** Values ≥ 500% are zeroed out in the data pipeline. (The bound is inclusive: with `> 500`, exactly 500.0% slipped through and rendered, while 500.1% became "—" — the more extreme the value, the less the user was told.)
 
+**Since 2026-12-22** Yahoo's `payoutRatio` is not read at all, see «Payout is our own rate over earnings» at the end of this file.
+
 **⚠️ `payout_ratio == 0` means UNKNOWN, not LOW.** It is the value for both "Yahoo gave us nothing" and "the number was implausible and we zeroed it". Any branch that treats low payout as a positive signal **must** guard with `payout > 0`. This bit us once: the "høy yield"-investor blurb read `payout > 80 ? warn : 'payout ratio indikerer at utbyttet er håndterbart'`, so six stocks with unknown payout were told their dividend was manageable — an unfounded reassurance built from missing data. Fixed in both `assets/ui.js` and the SEO template in `scripts/fetch_stocks.py`; the same pattern is easy to reintroduce.
 
 ### 6. «P/E» was Yahoo's forward P/E for loss-making companies (fixed 2026-12-21)
@@ -8308,13 +8310,8 @@ dividend described as unbroken streaks, counts that disagreed with each other).
   22 December 2026 and translated (`what-is-payout-ratio`). Streaks come from
   `utbytterekke()`. The August claim that a long record goes with a payout under
   50 % did not hold: the eleven stocks with 27 years in a row span 21 to 111 %.
-- **Payout is not always right on the site** (found while checking that article,
-  open for the owner). Yahoo's `payoutRatio` is shown as it is, also when our
-  annual rate is another figure: AFG 54 % with only the May dividend (92 % with
-  both), SBMO 36 % against 72 % from the reported earnings. About 17 stocks
-  differ by more than 30 % from rate × P/E. `pe_ratio` is not safe either:
-  SBNOR's 76 % matches the report and its P/E does not. So the fix is not to
-  swap one for the other without checking.
+- **Payout was not always right on the site** (found while checking that
+  article). Fixed the same day, see «Payout is our own rate over earnings».
 - **`beste-utbytteaksjer-2026` stays Norwegian only** (owner). It gets a 2027
   edition in January with fresh figures, and that one is translated
   (`ROADMAP.md`).
@@ -8332,3 +8329,39 @@ dividend described as unbroken streaks, counts that disagreed with each other).
   to three weeks after the ex-date (one to two); the tax article now names the
   25 % withholding tax for shareholders abroad; the mortgage article told the
   reader to move shares into ASK without saying that it counts as a sale.
+
+## Payout is our own rate over earnings (2026-12-22)
+
+Yahoo's `payoutRatio` was shown as it came. Checked against the third-quarter
+reports, it was off by more than 15 % on about 40 of 126 stocks:
+
+- **An old or partial dividend.** AFG 54 % from the May payment alone (92 %),
+  SBMO 36 % (72 %), AURG 31 % (94 %), EIOF 23 % (78 %), FRO 57 % (83 %).
+- **A payout for companies with a loss.** BWO showed «Sunn payout ratio (44 %)
+  — god buffer» on earnings of −1,67 kr. Also ENTR, PEN, GENT, AFK and VEND.
+
+`sett_payout()` now sets `payout_ratio` to the annual rate on the page divided
+by `eps_12m` (new field). It runs in `fetch_stocks.main()` after everything
+that sets the rate, and in `regenerer_sider.py`. `payout_av()` gives 0 (unknown)
+for a loss, no running dividend, and from 500 %. So the paused stocks and
+AKAST have no payout any more. A row without `eps_12m` keeps its old figure.
+
+**Earnings per share.** `trailingEps` agrees with the reports and with Yahoo's
+own quarters for every stock that could be checked, except three savings banks:
+SBNOR 21,19 (15,84), HGSB 32,60 (about 9,8) and ROMER 66,54 (about 10).
+`eps_fra_info()` catches them without an extra request: a savings bank earns
+*less* per certificate than profit divided by certificates, since the primary
+capital owns the rest, so more than 1,25 times that (`EPS_MAKS_MOT_RESULTAT`)
+cannot be right, and profit per share is used. Opposite signs mean unknown
+(ROMER). JAREN, TRSB and ELK are at 1,14 to 1,17 and correct. Only companies that report
+in NOK are compared. `pe_fra_info()` uses the same figure, so SBNOR's P/E went
+from 9,6 to 12,8 and HGSB's from 4,8 to 16,8.
+
+**Not caught:** JIN. Yahoo gives 0,62 kr some days, while four quarters are
+0,287 dollars, about 2,80 kr. Its payout then reads 27 % instead of 6 %.
+
+The payout article, `/metode/` and both English translations carry the new
+figures. The toplist text no longer says «mangler vi inntjeningstall» about
+companies with a loss.
+
+Tests: `TestPayoutAvArsraten` (9).
