@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+
+  <!-- Google Analytics med Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+
+  <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png" />
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg" />
+
+  <title>Euronext Growth på ASK fra 2027: dette endrer seg | exday.no</title>
+  <meta name="description" content="Fra 2027 kan aksjer på Euronext Growth stå på aksjesparekonto. Se kravene, aksjene det gjelder, og hva det koster å flytte aksjer du allerede eier." />
+  <link rel="canonical" href="https://exday.no/artikler/euronext-growth-ask/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://exday.no/artikler/euronext-growth-ask/" />
+  <meta property="og:title" content="Euronext Growth på ASK fra 2027: dette endrer seg" />
+  <meta property="og:description" content="Stortinget har åpnet aksjesparekontoen for Euronext Growth. Det du allerede eier på vanlig konto, må selges og kjøpes på nytt." />
+  <meta property="og:site_name" content="exday.no" />
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script>
+    (function() {
+      var t = localStorage.getItem('tema');
+      if (t !== 'light') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .prose h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: inherit;
+    }
+    .prose h2 { scroll-margin-top: 5rem; }
+    .prose h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      color: inherit;
+    }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+    .prose ol { margin: 0.75rem 0 1rem 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
+    .dark .prose th { background: #1f2937; border-color: #374151; }
+    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; vertical-align: top; }
+    .dark .prose td { border-color: #374151; }
+    .prose tr:nth-child(even) td { background: #fff; }
+    .dark .prose tr:nth-child(even) td { background: #111827; }
+    .prose td.tall, .prose th.tall { text-align: right; font-variant-numeric: tabular-nums; }
+    .prose td.tall { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .prose table { font-size: 0.8rem; }
+      .prose th, .prose td { padding: 0.45rem 0.5rem; }
+      .formula-box { font-size: 0.8rem; padding: 0.75rem 0.9rem; }
+    }
+    .callout {
+      border-left: 4px solid #475569;
+      background: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .callout p { margin-bottom: 0.5rem; }
+    .callout p:last-child { margin-bottom: 0; }
+    .dark .callout { background: #1e293b; border-color: #64748b; }
+    .callout-green {
+      border-color: #2f7352;
+      background: #f3f7f5;
+    }
+    .dark .callout-green { background: #0f251b; border-color: #6fa98a; }
+    .callout-warn {
+      border-color: #9c7029;
+      background: #fbf8f0;
+    }
+    .dark .callout-warn { background: #2d1f00; border-color: #b98a3a; }
+    .toc a { color: #475569; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .dark .toc a { color: #94a3b8; }
+    .formula-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .dark .formula-box { background: #0f172a; border-color: #334155; }
+    .prose ol.step-list { counter-reset: steps; margin: 1rem 0; padding: 0; list-style: none; }
+    .step-list li {
+      counter-increment: steps;
+      padding-left: 2.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute; left: 0;
+      width: 1.75rem; height: 1.75rem;
+      background: #2f7352; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700;
+      top: 0.1rem;
+    }
+    .les-ogsa-lenke {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Euronext Growth på ASK fra 2027: dette endrer seg",
+    "description": "Fra 2027 kan aksjer på Euronext Growth stå på aksjesparekonto. Se kravene, aksjene det gjelder, og hva det koster å flytte aksjer du allerede eier.",
+    "url": "https://exday.no/artikler/euronext-growth-ask/",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": { "@type": "Organization", "name": "exday.no" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "exday.no",
+      "url": "https://exday.no"
+    },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://exday.no/artikler/euronext-growth-ask/" }
+  }
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Artikler", "item": "https://exday.no/artikler/"}, {"@type": "ListItem", "position": 3, "name": "Euronext Growth på ASK", "item": "https://exday.no/artikler/euronext-growth-ask/"}]}</script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+
+  <nav class="site-nav" aria-label="Hovedmeny">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no - hjem">
+        <img src="/logo/exday_icon_primary.svg" class="site-logo-icon site-logo-icon-light" alt="" width="28" height="28" loading="eager"><img src="/logo/exday_icon_inverse.svg" class="site-logo-icon site-logo-icon-dark" alt="" width="28" height="28" loading="eager">
+        <span>e<span class="site-logo-x">x</span>day<span class="site-logo-dot">.no</span></span>
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/aksjer/" class="">Aksjer</a>
+          <ul class="nav-dropdown">
+            <li><a href="/aksjer/">Alle aksjer</a></li>
+            <li><a href="/avnoteringer/">Avnoterte aksjer</a></li>
+          </ul>
+        </li>
+        <li><a href="/aksjer/sektor/" class="">Sektorer</a></li>
+        <li class="has-dropdown">
+          <a href="/utbyttekalender/" class="">Kalender</a>
+          <ul class="nav-dropdown">
+            <li><a href="/utbyttekalender/">Utbyttekalender</a></li>
+            <li><a href="/rapportkalender/">Rapportkalender</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/verktoy/">Verktøy</a>
+          <ul class="nav-dropdown">
+            <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
+            <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
+            <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/" class="active">Artikler</a></li>
+        <li><a href="/faq/" class="">FAQ</a></li>
+        <li><a href="/om/" class="">Om</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/app/" class="site-app-btn">Åpne app</a>
+        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="site-dark-toggle" class="site-dark-btn" aria-label="Bytt fargemodus">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Vis meny" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+      var darkToggle = document.getElementById('site-dark-toggle');
+      if (darkToggle) {
+        darkToggle.addEventListener('click', function() {
+          var isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('tema', isDark ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+
+<div class="max-w-2xl mx-auto px-6 pt-10 pb-20">
+
+  <!-- BREADCRUMB -->
+  <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/artikler/">Artikler</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Euronext Growth på ASK</span></nav>
+
+  <!-- HEADER -->
+  <header class="mb-8">
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Skatt</span>
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">ASK</span>
+    </div>
+    <h1 class="side-h1 mb-4">Euronext Growth på ASK fra 2027: dette endrer seg</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
+      Fra og med 2027 kan aksjer og egenkapitalbevis på Euronext Growth stå på aksjesparekonto (ASK). Kravet er at selskapet hører hjemme i EØS. Endringen gjelder nye kjøp. Aksjer du allerede eier på vanlig konto, må selges og kjøpes på nytt, og da skattlegges gevinsten.
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-4">22. desember 2026 · 6 min lesing</p>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Fakta sist kontrollert <time datetime="2026-12-22">22. desember 2026</time> · <a href="/metode/" class="underline hover:no-underline">Slik kontrolleres tallene</a></p>
+  </header>
+
+  <!-- INNHOLDSFORTEGNELSE -->
+  <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-10" aria-label="Innholdsfortegnelse">
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-3">Innhold</p>
+    <ol style="margin:0;padding-left:1.25rem;list-style:decimal;">
+      <li style="margin-bottom:0.4rem;"><a href="#vedtaket">Hva Stortinget vedtok</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#kravene">Kravene fra 2027</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#aksjene">Aksjene vi følger på Euronext Growth</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#eier-fra-for">Du eier aksjen på vanlig konto</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#utbytte">Hva ASK gir en utbytteinvestor</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#growth">Growth er ikke hovedlisten</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#sjekkliste">Sjekkliste</a></li>
+      <li style="margin-bottom:0.4rem;"><a href="#sporsmal">Vanlige spørsmål</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+
+    <h2 id="vedtaket">Hva Stortinget vedtok</h2>
+
+    <p>Stortinget endret skatteloven § 10-21 den 14. desember 2026 (<a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline">Lovvedtak 20 (2026–2027)</a>). Den nye setningen lyder: «Aksjer og egenkapitalbevis må være børsnotert eller tatt opp til handel på multilateral handelsfasilitet.» Endringen har virkning fra og med inntektsåret 2027.</p>
+
+    <p>En multilateral handelsfasilitet er en markedsplass med lettere krav enn en børs. Euronext Growth Oslo er en slik. Oslo Børs og Euronext Expand er regulerte markeder og regnes som børs, så aksjer der har kunnet stå på ASK hele tiden.</p>
+
+    <p>Da vi kontrollerte 22. desember 2026, beskrev Skatteetatens sider og Skatte-ABC fortsatt den gamle regelen. Der står det at Euronext Growth ikke regnes som børs. Det stemmer til og med 2026.</p>
+
+    <h2 id="kravene">Kravene fra 2027</h2>
+
+    <p>En aksje må oppfylle to krav når du kjøper den på ASK:</p>
+
+    <ol>
+      <li><strong>Selskapet hører hjemme i EØS.</strong> Dette kravet er ikke endret.</li>
+      <li><strong>Aksjen er børsnotert eller handles på en multilateral handelsfasilitet.</strong> Det siste er nytt.</li>
+    </ol>
+
+    <p>Selskaper som er registrert på Bermuda eller i Singapore, kan fortsatt ikke stå på kontoen, uansett hvilken markedsplass de handles på. Det gjelder flere rederier på Oslo Børs. Unoterte aksjer slipper heller ikke inn, og det gjør ikke tegningsretter.</p>
+
+    <p>Loven sier hva som er tillatt. Den pålegger ikke megleren å tilby det. Nordnets kundesider sa 22. desember 2026 fortsatt at Growth-aksjer må handles på aksje- og fondskonto eller Zero-konto, og vi fant ingen dato fra verken Nordnet eller DNB for når kjøp på ASK åpner. Spør megleren din før du planlegger et kjøp.</p>
+
+    <h2 id="aksjene">Aksjene vi følger på Euronext Growth</h2>
+
+    <p>exday.no følger 16 aksjer på Euronext Growth. Alle er norske selskaper, så hjemstedet er ikke noe hinder. Tabellen er alfabetisk og viser hva hver av dem har betalt per aksje de siste tolv månedene, regnet etter ex-dato fram til 21. desember 2026. Aksjesidene har oppdaterte tall.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Aksje</th>
+          <th class="tall">Siste 12 mnd</th>
+          <th>Hvor ofte</th>
+          <th>Sektor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/aksjer/AASB/" class="text-green-600 dark:text-green-400 hover:underline">Aasen Sparebank</a></td>
+          <td class="tall">10,00&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/AQUA/" class="text-green-600 dark:text-green-400 hover:underline">Aqualis</a><br><span class="text-xs text-gray-500 dark:text-gray-400">Flyttet fra Oslo Børs 18. desember 2026</span></td>
+          <td class="tall">0,90&nbsp;kr</td>
+          <td>Halvårlig</td>
+          <td>Energitjenester</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/AFISH/" class="text-green-600 dark:text-green-400 hover:underline">Arctic Fish</a></td>
+          <td class="tall">Ingen</td>
+          <td>Aldri registrert</td>
+          <td>Havbruk</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/BMA/" class="text-green-600 dark:text-green-400 hover:underline">Byggma</a></td>
+          <td class="tall">Ingen</td>
+          <td>Sist i 2022</td>
+          <td>Industri</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/CAMBI/" class="text-green-600 dark:text-green-400 hover:underline">Cambi</a></td>
+          <td class="tall">0,75&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Industri</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/FFSB/" class="text-green-600 dark:text-green-400 hover:underline">Flekkefjord Sparebank</a></td>
+          <td class="tall">6,40&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/GRONG/" class="text-green-600 dark:text-green-400 hover:underline">Grong Sparebank</a></td>
+          <td class="tall">11,00&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ISLAX/" class="text-green-600 dark:text-green-400 hover:underline">Icelandic Salmon</a></td>
+          <td class="tall">Ingen</td>
+          <td>Aldri registrert</td>
+          <td>Havbruk</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/MAS/" class="text-green-600 dark:text-green-400 hover:underline">Måsøval</a><br><span class="text-xs text-gray-500 dark:text-gray-400">SalMar har avtalt å kjøpe aksjene til hovedeieren</span></td>
+          <td class="tall">Ingen</td>
+          <td>Sist i 2024</td>
+          <td>Havbruk</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/NISB/" class="text-green-600 dark:text-green-400 hover:underline">Nidaros Sparebank</a></td>
+          <td class="tall">5,75&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/NORAM/" class="text-green-600 dark:text-green-400 hover:underline">NorAm Drilling</a></td>
+          <td class="tall">4,56&nbsp;kr</td>
+          <td>Månedlig</td>
+          <td>Energitjenester</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ROMER/" class="text-green-600 dark:text-green-400 hover:underline">Romerike Sparebank</a><br><span class="text-xs text-gray-500 dark:text-gray-400">Skal slås sammen med Skue Sparebank, planlagt 1. september 2027</span></td>
+          <td class="tall">10,50&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/SB68/" class="text-green-600 dark:text-green-400 hover:underline">SpareBank 68° Nord</a></td>
+          <td class="tall">13,50&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/STST/" class="text-green-600 dark:text-green-400 hover:underline">Stainless Tankers</a><br><span class="text-xs text-gray-500 dark:text-gray-400">Selger hele flåten og er under avvikling</span></td>
+          <td class="tall">5,09&nbsp;kr</td>
+          <td>Kvartalsvis</td>
+          <td>Shipping</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/TINDE/" class="text-green-600 dark:text-green-400 hover:underline">Tinde Sparebank</a></td>
+          <td class="tall">4,90&nbsp;kr</td>
+          <td>Årlig</td>
+          <td>Finans</td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/WEST/" class="text-green-600 dark:text-green-400 hover:underline">Western Bulk Chartering</a></td>
+          <td class="tall">2,60&nbsp;kr</td>
+          <td>Uregelmessig</td>
+          <td>Shipping</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Tre av selskapene er på vei ut eller under avvikling: Måsøval, Romerike Sparebank og Stainless Tankers. For dem sier historikken lite om utbyttet framover. Beløpet for Cambi er et ordinært utbytte på 0,30 kroner og et tilleggsutbytte på 0,45 kroner.</p>
+
+    <p>Hos Aqualis og Stainless Tankers var den siste utbetalingen tilbakebetaling av innbetalt kapital. På vanlig konto skattlegges ikke det når pengene kommer, men det senker inngangsverdien din. Reglene står i <a href="/artikler/utbytte-og-skatt/" class="text-green-600 dark:text-green-400 hover:underline">artikkelen om utbytte og skatt</a>.</p>
+
+    <h2 id="eier-fra-for">Du eier aksjen på vanlig konto</h2>
+
+    <p>Da ASK kom i 2017, kunne du flytte aksjer inn uten skatt i en overgangsperiode. Denne gangen har loven ingen slik regel. Skal en Growth-aksje over på ASK, må den ut av den vanlige kontoen først, og det regnes som et salg. Gevinsten skattlegges det året du selger, og et tap gir fradrag samme år.</p>
+
+    <p>Eksemplene under gjelder en oppdiktet aksje og 100 aksjer. Satsen er 37,84&nbsp;%, og vi ser bort fra skjermingsfradrag og kurtasje.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="tall">Med gevinst</th>
+          <th class="tall">Med tap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Kjøpt for</td><td class="tall">20&nbsp;000 kr</td><td class="tall">30&nbsp;000 kr</td></tr>
+        <tr><td>Solgt for</td><td class="tall">30&nbsp;000 kr</td><td class="tall">20&nbsp;000 kr</td></tr>
+        <tr><td>Gevinst eller tap</td><td class="tall">10&nbsp;000 kr</td><td class="tall">−10&nbsp;000 kr</td></tr>
+        <tr><td>Skatt å betale (37,84&nbsp;%)</td><td class="tall">3&nbsp;784 kr</td><td class="tall">−3&nbsp;784 kr</td></tr>
+        <tr><td>Innskudd på ASK hvis hele salgssummen settes inn</td><td class="tall">30&nbsp;000 kr</td><td class="tall">20&nbsp;000 kr</td></tr>
+      </tbody>
+    </table>
+
+    <p>Med gevinst betaler du 3&nbsp;784 kroner nå, i stedet for den dagen du ellers ville solgt. Til gjengjeld blir innskuddet på ASK 30&nbsp;000 kroner, og så mye kan du ta ut uten skatt senere.</p>
+
+    <p>Med tap blir skatten din 3&nbsp;784 kroner lavere det året du selger på vanlig konto. Faller aksjen videre etter at den er kommet på ASK, gir det ikke fradrag før hele kontoen avsluttes.</p>
+
+    <p>Skattesatsen er ikke den eneste kostnaden. Du betaler kurtasje to ganger, og du selger til det kjøperne byr og kjøper til det selgerne vil ha. Er det 4&nbsp;% mellom de to prisene, koster byttet 1&nbsp;200 kroner på en post på 30&nbsp;000. Har du kjøpt i flere omganger og selger bare noe, regnes de eldste aksjene som solgt først.</p>
+
+    <h2 id="utbytte">Hva ASK gir en utbytteinvestor</h2>
+
+    <p>På vanlig konto skattlegges utbyttet det året du får det. Av 10&nbsp;000 kroner går inntil 3&nbsp;784 til skatt, og resten kan investeres på nytt. På ASK blir alle 10&nbsp;000 stående på kontoen. Skatten kommer når du har tatt ut mer enn du har satt inn, og satsen er den samme.</p>
+
+    <p>Fordelen er altså utsettelsen. Den er størst for den som lar utbyttet stå lenge, og liten for den som tar det ut og bruker det hvert år så snart innskuddet er brukt opp. Skjerming, uttak og et regnestykke over 15 år står i <a href="/artikler/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline">guiden til aksjesparekonto</a>.</p>
+
+    <h2 id="growth">Growth er ikke hovedlisten</h2>
+
+    <p>At aksjene kan stå på ASK, gjør dem ikke mer like selskapene på hovedlisten. Kravene er lettere, og noen av reglene som beskytter småaksjonærer, gjelder ikke.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Oslo Børs</th>
+          <th>Euronext Growth Oslo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Aksjer spredt blant allmennheten ved opptak</td><td>Minst 25&nbsp;% som hovedregel</td><td>Minst 15&nbsp;%</td></tr>
+        <tr><td>Antall eiere ved opptak</td><td>500 med minst 10&nbsp;000 kr hver (200 for egenkapitalbevis)</td><td>30 med minst 5&nbsp;000 kr hver</td></tr>
+        <tr><td>Frist for årsrapport</td><td>4 måneder</td><td>5 måneder</td></tr>
+        <tr><td>Frist for halvårsrapport</td><td>2 måneder</td><td>3 måneder</td></tr>
+        <tr><td>Lovens tilbudsplikt når en eier passerer 1/3 i et norsk selskap</td><td>Ja</td><td>Nei</td></tr>
+        <tr><td>Lovens plikt til å melde fra når en eier passerer 5&nbsp;%</td><td>Ja</td><td>Nei</td></tr>
+      </tbody>
+    </table>
+
+    <p>Tilbudsplikten betyr mest for en liten eier. Får noen kontroll over et norsk selskap på Oslo Børs, må de tilby å kjøpe ut de andre. På Growth gir ikke loven deg den retten. Reglene om innsideinformasjon er derimot de samme på begge markedsplassene.</p>
+
+    <p>Med få eiere omsettes det ofte lite. Da kan avstanden mellom kjøps- og salgskurs være stor, og en ordre på noen titusen kroner kan flytte kursen. Du merker det gjerne først når du skal selge, særlig hvis flere vil ut samtidig. Se på ordreboken og omsetningen de siste ukene, og bruk limitordre, så du selv bestemmer prisen du godtar.</p>
+
+    <h2 id="sjekkliste">Sjekkliste</h2>
+
+    <ul>
+      <li>Åpner megleren din for Growth-aksjer på ASK, og fra hvilken dato?</li>
+      <li>Hører selskapet hjemme i EØS? Det står på hver aksjeside hos oss.</li>
+      <li>Hvor stor er gevinsten eller tapet ditt hvis du selger på vanlig konto? Regn med ubrukt skjerming hvis du har det.</li>
+      <li>Hva koster selve byttet i kurtasje og kursforskjell?</li>
+      <li>Er det ex-dato i dagene rundt byttet? Eier du ikke aksjen når børsen stenger siste børsdag før ex-dato, får du ikke utbyttet. Datoene står i <a href="/utbyttekalender/" class="text-green-600 dark:text-green-400 hover:underline">utbyttekalenderen</a>.</li>
+    </ul>
+
+    <h2 id="sporsmal">Vanlige spørsmål</h2>
+
+    <h3>Kan jeg kjøpe Growth-aksjer på ASK fra 1. januar?</h3>
+    <p>Loven gjelder fra inntektsåret 2027, men børsen er stengt 1. januar. Første handelsdag er mandag 4. januar 2027. Om du kan kjøpe den dagen, avhenger av megleren.</p>
+
+    <h3>Gjelder det sparebankene på Growth også?</h3>
+    <p>Ja. Lovteksten nevner både aksjer og egenkapitalbevis. Sju av de 16 i tabellen er sparebanker.</p>
+
+    <h3>Hva skjer hvis selskapet bytter markedsplass eller blir tatt av børs?</h3>
+    <p>Aksjer som var tillatt da du kjøpte dem, kan bli stående på kontoen. Det gjelder også hvis selskapet senere flytter ut av EØS. Aqualis er et eksempel. Aksjen flyttet fra Oslo Børs til Growth 18. desember 2026, og ifølge selskapet kunne de som hadde den på ASK fra før, beholde den der.</p>
+
+    <h3>Kan jeg flytte aksjen mellom to aksjesparekontoer?</h3>
+    <p>Ja, uten skatt, også mellom to meglere. Begge må være med på flyttingen, så sjekk at den nye megleren tar imot Growth-aksjer.</p>
+
+    <h2 id="kilder">Kilder</h2>
+
+    <ul>
+      <li>Stortinget: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline">Lovvedtak 20 (2026–2027)</a>, 14. desember 2026</li>
+      <li>Skatteetaten: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline">aksjesparekonto (ASK)</a>, og Skatte-ABC <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline">A-10 Aksjesparekonto</a></li>
+      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2026-09/2026-09-01%20-%20Euronext%20Growth%20Oslo%20Regelbok%20-%20Del%20II%20.pdf" class="text-green-600 dark:text-green-400 hover:underline">Euronext Growth Oslo Regelbok, del II</a>, 1. september 2026, punkt 2.1.5 og 3.12</li>
+      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2025-07/Oslo%20Rulebook%20II%20-%20Issuer%20Rules.pdf" class="text-green-600 dark:text-green-400 hover:underline">Oslo Rule Book II</a>, punkt 3.1.4 og 4.3.1</li>
+      <li>Verdipapirhandelloven <a href="https://lovdata.no/lov/2007-06-29-75/§4-1" class="text-green-600 dark:text-green-400 hover:underline">§§ 4-1 og 4-2</a>, <a href="https://lovdata.no/lov/2007-06-29-75/§5-4" class="text-green-600 dark:text-green-400 hover:underline">§§ 5-4 til 5-6</a> og <a href="https://lovdata.no/lov/2007-06-29-75/§6-1" class="text-green-600 dark:text-green-400 hover:underline">§ 6-1</a></li>
+      <li>Nordnet: <a href="https://www.nordnet.no/faq/handel/handelsplassene-vare/euronext-growth" class="text-green-600 dark:text-green-400 hover:underline">Euronext Growth</a>, lest 22. desember 2026</li>
+      <li>Utbytte per aksje: exday.no, hentet 21. desember 2026</li>
+    </ul>
+
+    <h2>Les også</h2>
+    <ul class="list-none" style="margin-left:0;padding-left:0;list-style:none;">
+      <li>
+        <a href="/artikler/aksjesparekonto-ask/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Aksjesparekonto (ASK) for utbytteinvestorer</span>
+        </a>
+      </li>
+      <li>
+        <a href="/artikler/utbytte-og-skatt/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Utbytte og skatt i Norge: 37,84&nbsp;%, skjermingsfradrag og ASK</span>
+        </a>
+      </li>
+      <li>
+        <a href="/artikler/sparebanker-oslo-bors/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Sparebanker på Oslo Børs</span>
+        </a>
+      </li>
+    </ul>
+
+  </article>
+
+</div>
+
+<footer class="mt-8 sm:mt-12 border-t border-gray-200 dark:border-gray-800 py-6 text-center text-xs text-gray-500 dark:text-gray-400 space-y-1 px-4">
+  <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>
+  <p class="max-w-xl mx-auto leading-relaxed">
+    exday.no er ikke et verdipapirforetak og tilbyr ikke finansiell rådgivning.
+    Data kan inneholde feil eller forsinkelser — verifiser alltid mot Oslo Børs eller selskapets egne rapporter.
+    Historisk utbytte er ingen garanti for fremtidig utbytte.
+    Gjør alltid din egen analyse før du tar investeringsbeslutninger.
+  </p>
+  <p class="mt-2">
+    <a href="/om/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Om exday.no</a>
+    <span class="mx-2">·</span>
+    <a href="/metode/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Metode og datakilder</a>
+    <span class="mx-2">·</span>
+    <a href="/personvern/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Personvern og informasjonskapsler</a>
+    <span class="mx-2">·</span>
+    <a href="/vilkaar/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vilkår for bruk</a>
+    <span class="mx-2">·</span>
+    <a href="/faq/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vanlige spørsmål (FAQ)</a>
+  </p>
+  <p class="mt-3">
+    <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-11 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+      Følg exday.no på Facebook
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
