@@ -8234,11 +8234,24 @@ Tests: `TestArtikkelEnGrowth` (2).
 The owner said to translate the rest of the articles. Six went out together:
 the share savings account (`share-savings-account-ask`), dividends and tax
 (`dividends-and-tax-norway`), reinvesting, the calendar guide, the mortgage
-comparison and sector weights. **Two are left, `beste-utbytteaksjer-2026` and
-`hva-er-payout-ratio`**, because their figures are from August and partly
-wrong (years with a dividend described as unbroken streaks, counts that
-disagree with each other). They must be corrected in Norwegian first.
+comparison and sector weights. Two were
+held back because their figures were from August and partly wrong (years with a
+dividend described as unbroken streaks, counts that disagreed with each other).
 
+- **`hva-er-payout-ratio` was rewritten the same day** with figures dated
+  22 December 2026 and translated (`what-is-payout-ratio`). Streaks come from
+  `utbytterekke()`. The August claim that a long record goes with a payout under
+  50 % did not hold: the eleven stocks with 27 years in a row span 21 to 111 %.
+- **Payout is not always right on the site** (found while checking that article,
+  open for the owner). Yahoo's `payoutRatio` is shown as it is, also when our
+  annual rate is another figure: AFG 54 % with only the May dividend (92 % with
+  both), SBMO 36 % against 72 % from the reported earnings. About 17 stocks
+  differ by more than 30 % from rate × P/E. `pe_ratio` is not safe either:
+  SBNOR's 76 % matches the report and its P/E does not. So the fix is not to
+  swap one for the other without checking.
+- **`beste-utbytteaksjer-2026` stays Norwegian only** (owner). It gets a 2027
+  edition in January with fresh figures, and that one is translated
+  (`ROADMAP.md`).
 - **`/en/articles/`** (`artikler_side_en()`) lists the English articles from
   `FASTE_SIDER`, newest first. A new entry with `artikkel` appears by itself.
   «Articles» in the menu points there, and the articles have it in the

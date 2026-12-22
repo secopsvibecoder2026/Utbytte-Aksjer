@@ -659,8 +659,8 @@ const ARTIKLER = [
   {
     slug: '/artikler/hva-er-payout-ratio/',
     tittel: 'Hva er payout ratio, og hva forteller den deg om utbyttets bærekraft?',
-    ingress: 'Over 20 utbytteaksjer betaler mer enn de tjener. Når tallet er nyttig, når det er støy, og hvorfor blankt ikke betyr lavt.',
-    meta: '15. august 2026 · 12 min',
+    ingress: 'Rundt hver femte utbytteaksje deler ut mer enn selskapet tjener. Hva tallet måler, når det ikke sier noe, og hvorfor blankt ikke betyr lavt.',
+    meta: '15. august 2026 · 8 min',
     tags: ['Guide', 'Nøkkeltall'],
     sektorer: [],
   },
