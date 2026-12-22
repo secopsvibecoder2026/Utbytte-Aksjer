@@ -1096,6 +1096,30 @@ class TestArtikkelEnShipping(unittest.TestCase):
         self.assertEqual(oversett._tall("skip på 5&nbsp;000 tonn"), {"5000"})
 
 
+class TestArtikkelEnGrowth(unittest.TestCase):
+    """Trinn 6: «Euronext Growth på ASK» på engelsk (22.12.2026)."""
+
+    NB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "artikler",
+                      "euronext-growth-ask", "index.html")
+
+    def test_side_med_article_ld_og_hreflang(self):
+        side = en.fast_side_en(en.GROWTH_ARTIKKEL, _data(), DAG)
+        self.assertIn("Euronext Growth in the share savings account (ASK)", side)
+        self.assertIn('"@type": "Article"', side)
+        self.assertNotIn("Les også", side)
+        with open(self.NB, encoding="utf-8") as f:
+            self.assertIn(f'hreflang="en" href="https://exday.no/en/{en.GROWTH_ARTIKKEL}/"', f.read())
+
+    def test_hvem_som_kan_ha_ask_og_lenker_inn(self):
+        """Skatteloven § 10-21 første ledd: privatpersoner bosatt i EØS, ikke bare i Norge."""
+        import oversett
+        sider = oversett.tekster()["side"]
+        for slug, rad in sider.items():
+            self.assertNotIn("open only to taxpayers resident in Norway", rad["tekst"], slug)
+        for slug in (en.SPAREBANK_ARTIKKEL, en.SHIPPING_ARTIKKEL, "faq"):
+            self.assertIn(f'href="/en/{en.GROWTH_ARTIKKEL}/"', sider[slug]["tekst"], slug)
+
+
 class TestLikNorsk2112(unittest.TestCase):
     """Designreviewet 21.12.2026, punkt 7: den engelske kalenderen og
     utbyttehistorikken på den engelske aksjesiden har samme oppbygging og

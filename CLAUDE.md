@@ -8144,8 +8144,8 @@ merger box in the Norwegian article said the Skue/Romerike and
 Nidaros/Stadsbygd plans «skal behandles» on 8 and 15 December; both were
 approved (688423, 689070), and the text now says so. «Fakta sist kontrollert»
 stays 4 December. The English text links banks with an English page to it
-(ROMER to the Norwegian page, since it has none), says ASK is only for
-taxpayers resident in Norway, and gives «grunnfondsbevis» as the old
+(ROMER to the Norwegian page, since it has none), says who can open an ASK
+(corrected 2026-12-22: residents of the EEA, not only of Norway), and gives «grunnfondsbevis» as the old
 Norwegian name. «Høland og Setskog Sparebank» is in `egennavn`. The English
 Financials sector page links to it (`SPAREBANK_ARTIKKEL`).
 
@@ -8218,3 +8218,13 @@ Euronext's rule books (Growth part II of 1 September 2026, Oslo Rule Book II).
   so with the date. Update that paragraph when they announce something.
 - Skatteetaten's page and Skatte-ABC still described the old rule that day. The
   paragraph saying so can go when they are updated.
+
+**In English the same day:** `/en/articles/euronext-growth-share-savings-account/`
+(`GROWTH_ARTIKKEL`), built the usual way. In the table, stocks without an
+English page link to the Norwegian one, marked (NO). The English FAQ and the
+articles on savings banks and shipping link to it. Two of the English articles
+said ASK is open only to taxpayers resident in Norway. Taxation Act § 10-21
+first paragraph says private individuals resident in the EEA, and for holders
+abroad a withdrawal beyond the deposits counts as a dividend (fourth
+paragraph). Both are corrected, and the Norwegian Growth article says so.
+Tests: `TestArtikkelEnGrowth` (2).
