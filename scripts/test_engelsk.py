@@ -627,6 +627,55 @@ class TestForsideSomNorsk(unittest.TestCase):
         self.assertIn('href="/en/stocks/EQNR/"', side)
 
 
+class TestSeoEn2212(unittest.TestCase):
+    """SEO-runden for de engelske sidene (22.12.2026): beskrivelser med svar,
+    lenker til artiklene og til alle rapportsidene."""
+
+    def test_beskrivelsen_har_beloep_yield_og_maaneder(self):
+        a = {"ticker": "DNB", "navn": "DNB Bank ASA", "pris": 280.0, "utbytte_per_aksje": 18.0,
+             "utbytte_yield": 6.43, "frekvens": "Årlig", "utbetalingsmaaneder": [4]}
+        m = en.meta_beskrivelse(a, "2026-12-22")
+        self.assertIn("pays NOK 18.00 per share a year, a yield of 6.4%. Usually ex-dividend in April.", m)
+        b = dict(a, ex_dato="2027-01-05", annonsert_ex="2027-01-05", annonsert_utbytte=1.5,
+                 ex_forbehold="2027-01-04")
+        self.assertIn("has proposed NOK 1.50", en.meta_beskrivelse(b, "2026-12-22"))
+
+    def test_beskrivelsene_i_katalogen(self):
+        alle = [en.meta_beskrivelse(a, DAG) for a in _data() if fs.har_engelsk_side(a)]
+        self.assertEqual(len(alle), len(set(alle)))
+        for m in alle:
+            self.assertTrue(70 <= len(m) <= 155 and m.endswith("."), m)
+
+    def test_les_mer_foelger_siden(self):
+        a = {"ticker": "X", "navn": "X Sparebank", "sektor": "Finans", "payout_ratio": 40, "bors": "Oslo Børs"}
+        t = en.les_mer_en(a)
+        self.assertIn(en.EX_ARTIKKEL, t)
+        self.assertIn(en.SPAREBANK_ARTIKKEL, t)
+        for slug in (en.PAYOUT_ARTIKKEL, en.SHIPPING_ARTIKKEL, en.GROWTH_ARTIKKEL):
+            self.assertNotIn(slug, t)
+        b = dict(a, navn="X ASA", sektor="Shipping", payout_ratio=130, bors="Euronext Growth Oslo")
+        t = en.les_mer_en(b)
+        self.assertNotIn(en.SPAREBANK_ARTIKKEL, t)
+        for slug in (en.PAYOUT_ARTIKKEL, en.SHIPPING_ARTIKKEL, en.GROWTH_ARTIKKEL):
+            self.assertIn(slug, t)
+
+    def test_skatt_lenker_til_artikkelen_for_norske_selskaper(self):
+        norsk = {"ticker": "X", "navn": "X ASA", "inkorporeringsland": "Norge"}
+        self.assertIn(en.SKATT_ARTIKKEL, en.skatt(norsk))
+        self.assertNotIn(en.SKATT_ARTIKKEL, en.skatt(dict(norsk, inkorporeringsland="Bermuda")))
+
+    def test_rapportkalenderen_lenker_til_alle_engelske_rapportsider(self):
+        import kvartalsrapport as kr
+        data, alle = _data(), kr.les_rapporter(ROT)
+        t = en.nylig_framlagt_en(data, alle)
+        med = [a["ticker"] for a in data if fs.har_engelsk_side(a) and en.rapporter_en(a["ticker"], alle)]
+        self.assertGreater(len(med), 100)
+        for ticker in med:
+            self.assertIn(f'href="/en/stocks/{ticker}/reports/#', t)
+        self.assertNotIn("/rapporter/", t)
+        self.assertEqual(en.nylig_framlagt_en(data, {}), "")
+
+
 class TestAksjesideDelerEn(unittest.TestCase):
     """Datoer, FAQ med FAQPage, andre aksjer i sektoren og rapportboksen på
     den engelske aksjesiden, som på den norske (2026-12-13)."""
