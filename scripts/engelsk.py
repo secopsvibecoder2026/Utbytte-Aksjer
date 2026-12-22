@@ -484,6 +484,8 @@ def skatt(a):
     if (fs.kapital_andel(a) or 0) > 0:
         tekst += (" The latest payment was a return of paid-in capital rather than a dividend. "
                   "Check how your country treats it.")
+    if land == "Norge" and har_fast_side_en(SKATT_ARTIKKEL):
+        tekst += (f' Read more in <a href="/en/{SKATT_ARTIKKEL}/">dividends and tax in Norway</a>.')
     return f'<h2 id="tax">Tax for investors outside Norway</h2><p class="les">{tekst}</p>'
 
 
@@ -546,6 +548,16 @@ CSS = """
     .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
     .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
     .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
+    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
+    .nylig li:first-child { border-top: 0; }
+    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
+    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
+    .dark .nylig .dag { color: #9ca3af; }
+    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
+    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
+    .alle-liste li { break-inside: avoid; }
     .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
     .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
     .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
@@ -624,16 +636,49 @@ def url_nb(ticker):
     return f"/aksjer/{ticker}/"
 
 
+def _meta_av(setninger, haler=(), maks=155):
+    """Så mange hele setninger som får plass, i rekkefølge, og den første av
+    `haler` det er rom for. Aldri en halv setning."""
+    tekst = setninger[0]
+    for neste in setninger[1:]:
+        if len(tekst) + 1 + len(neste) <= maks:
+            tekst += " " + neste
+    hale = next((h for h in haler if len(tekst) + 1 + len(h) <= maks), "")
+    return (tekst + (" " + hale if hale else ""))[:maks]
+
+
 def meta_beskrivelse(a, today):
+    """Svaret først: beløpet, yielden og når aksjen pleier å gå ex.
+
+    Fram til 22.12.2026 sto det «Equinor (EQNR) dividend per share, yield,
+    ex-dividend months and payment history.» på alle sider uten kjent ex-dato:
+    en liste over hva siden har, uten et eneste svar. Beløpet følger tittelen
+    (fs.utbytte_i_tittel()), så de to aldri sier hvert sitt."""
     t = fs.utbytte_i_tittel(a, today)
     navn = kort_navn(a)
     if t and t["art"] == "neste":
         siste = fs.forrige_borsdag(datetime.date.fromisoformat(t["ex"]))
-        tekst = (f"{navn} pays {belop(t['belop'], t['valuta'])} per share, ex-dividend "
-                 f"{dato(t['ex'])}. Last day to buy: {dato(siste.isoformat())}. Yield, history and tax.")
-    else:
-        tekst = f"{navn} ({a['ticker']}) dividend per share, yield, ex-dividend months and payment history."
-    return tekst[:155]
+        verb = "has proposed" if t["forbehold"] else "pays"
+        return _meta_av([f"{navn} {verb} {belop(t['belop'], t['valuta'])} per share, ex-dividend "
+                         f"{dato(t['ex'])}.", f"Last day to buy: {dato(siste.isoformat())}.",
+                         "Yield, history and tax."])
+    if t:
+        merke = rate_merke_en(a)
+        yield_ = a.get("utbytte_yield") or 0
+        mnd = a.get("utbetalingsmaaneder") or []
+        setn = [f"{navn} pays {belop(t['belop'])} per share a year" + (f" ({merke})" if merke else "")
+                + (f", a yield of {pst(yield_, 1)}" if yield_ > 0 else "") + "."]
+        if len(mnd) == 12:
+            setn.append("It goes ex-dividend every month.")
+        elif mnd:
+            setn.append(f"Usually ex-dividend in {maaneder(mnd)}.")
+        return _meta_av(setn, ("Payment history and tax for investors abroad.", "Payment history and tax."))
+    navn_t = navn if navn.lower() == a["ticker"].lower() else f"{navn} ({a['ticker']})"
+    start = (f"{navn_t} has paused its distributions." if fs.utdelinger_paa_pause(a)
+             else f"{navn_t} dividend history on {a.get('bors') or 'Oslo Børs'}.")
+    ex = a.get("ex_dato") or ""
+    kommende = [f"Next ex-dividend date: {dato(ex)}."] if ex[:10] >= str(today)[:10] else []
+    return _meta_av([start] + kommende + ["See what it has paid per share, year by year, and the tax for investors abroad."])
 
 
 def _smule(ledd):
@@ -774,6 +819,25 @@ def datoer_en(a, today, sektor_aksjer=()):
 def _kalender_lenke():
     return ('<p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the '
             f'<a href="{KALENDER_URL}">dividend calendar</a>.</p>')
+
+
+def les_mer_en(a):
+    """«Read more»: artiklene som svarer på noe akkurat denne siden viser
+    (22.12.2026). Ex-datoen gjelder alle; resten kommer bare når den passer,
+    så listen er ikke lik på alle sidene."""
+    navn = kort_navn(a)
+    valg = [(EX_ARTIKKEL, "What the ex-dividend date is, and the last day to buy")]
+    if (a.get("payout_ratio") or 0) >= 100 and not fs.utdelinger_paa_pause(a):
+        valg.append((PAYOUT_ARTIKKEL, "What a payout ratio above 100% means"))
+    if a.get("sektor") == "Finans" and "sparebank" in (a.get("navn") or "").lower():
+        valg.append((SPAREBANK_ARTIKKEL, "How equity certificates in Norwegian savings banks work"))
+    if a.get("sektor") == "Shipping":
+        valg.append((SHIPPING_ARTIKKEL, "Why dividends from shipping companies swing so much"))
+    if "growth" in (a.get("bors") or "").lower():
+        valg.append((GROWTH_ARTIKKEL, f"{navn} trades on Euronext Growth: the share savings account from 2027"))
+    li = "".join(f'<li><a href="/en/{slug}/" class="inline-flex items-center min-h-11 py-1.5">{html.escape(t)}</a></li>'
+                 for slug, t in valg if har_fast_side_en(slug))
+    return f'<section id="read-more" class="les"><h2>Read more</h2><ul>{li}</ul></section>' if li else ""
 
 
 def relaterte_en(a, sektor_aksjer):
@@ -970,6 +1034,8 @@ def rapport_side_en(a, rapporter):
     tittel = f"{kort} {pk} report and dividend | exday.no"
     beskr = (f"The {pk} report from {kort} ({ticker}) in short: the results, the dividend "
              "and the dividend plan, from the company's notice to Oslo Børs.")
+    if len(beskr) > 155:
+        beskr = f"The {pk} report from {kort} ({ticker}) in short: the results, the dividend and the dividend plan."
     smule, ld = _smule(sti_sektor_en(a.get("sektor")) + [(ticker, url_en(ticker)),
                                                        ("Reports", url_rapporter_en(ticker))])
     hopp = ""
@@ -1196,6 +1262,8 @@ def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
   {nokkeltall_tabell(a)}
   </section>
 {f'<section id="faq">{faq_html}</section>' if faq_html else ''}
+
+  {les_mer_en(a)}
 
   {relaterte_en(a, sektor_aksjer)}
 
@@ -1747,7 +1815,40 @@ def _rapport_tekst_en(kommende, per_maaned, aksjer):
     ]
 
 
-def rapportkalender_side_en(aksjer, today):
+def nylig_framlagt_en(aksjer, alle, maks=8):
+    """«Recently published»: de nyeste rapportene med engelsk oppsummering, og
+    én lenke til hvert selskap som har en. Samme oppbygging som
+    fs.lag_nylig_framlagt() (22.12.2026: 135 engelske rapportsider hadde bare
+    én lenke inn, fra aksjesiden)."""
+    import kvartalsrapport as kr
+    rader = [(r.get("dato") or "", a, r) for a in aksjer if fs.har_engelsk_side(a)
+             for r, _ in rapporter_en(a["ticker"], alle)]
+    if not rader:
+        return ""
+    rader.sort(key=lambda x: x[0], reverse=True)
+
+    def _lenke(a, r):
+        p = r.get("periode") or ""
+        return (f'<a href="{url_rapporter_en(a["ticker"])}#{html.escape(kr.anker(p))}">'
+                f'{html.escape(kort_navn(a))}: {html.escape(periode_kort_en(p))}</a>')
+
+    li = "".join(f'<li><span class="dag">{dato(d) if d else ""}</span> {_lenke(a, r)}</li>'
+                 for d, a, r in rader[:maks])
+    nyeste = {}
+    for _, a, r in rader:
+        nyeste.setdefault(a["ticker"], (a, r))
+    alle_html = ""
+    if len(nyeste) > maks:
+        alle_li = "".join(f"<li>{_lenke(a, r)}</li>"
+                          for a, r in sorted(nyeste.values(), key=lambda x: kort_navn(x[0]).casefold()))
+        alle_html = (f'<details class="alle-rapporter"><summary>All {len(nyeste)} companies with a '
+                     f'report summary</summary><ul class="alle-liste">{alle_li}</ul></details>')
+    return ('<section id="recently-published"><h2>Recently published, with a summary</h2>'
+            "<p>The results, the key figures and the dividend from each report, written from the "
+            f'company\'s own stock exchange notice.</p><ul class="nylig">{li}</ul>{alle_html}</section>')
+
+
+def rapportkalender_side_en(aksjer, today, alle=None):
     """Hele /en/report-calendar/ som HTML, eller None uten kommende datoer."""
     today = datetime.date.fromisoformat(str(today)[:10])
     kommende, per_maaned = fs.rapport_kommende(aksjer, today)
@@ -1805,9 +1906,8 @@ def rapportkalender_side_en(aksjer, today):
   <div class="les liste-tekst">{tekst}</div>
   {"".join(seksjoner)}
   <p class="note les">The yield is the annual dividend measured against today's share price. A dash
-  under Ex-dividend means no upcoming ex-dividend date is announced. Summaries of the latest quarterly
-  reports, in Norwegian, are on the <a href="{RAPPORTKALENDER_NB}" hreflang="nb">Norwegian report
-  calendar</a>. Announced dividends are in the <a href="{KALENDER_URL}">dividend calendar</a>.</p>
+  under Ex-dividend means no upcoming ex-dividend date is announced. Announced dividends are in the <a href="{KALENDER_URL}">dividend calendar</a>.</p>
+  {nylig_framlagt_en(aksjer, alle or {})}
   <div class="les en-faq"><h2>Frequently asked questions</h2>{faq_html}</div>"""
     tittel = f"Oslo Børs report calendar {today.year}: quarterly results | exday.no"
     if len(tittel) > fs.TITTEL_MAKS:
@@ -1821,7 +1921,8 @@ def rapportkalender_side_en(aksjer, today):
 def generer_rapportkalender_en(aksjer, root_dir, today):
     import shutil
     mappe = os.path.join(root_dir, "en", "report-calendar")
-    side = rapportkalender_side_en(aksjer, today)
+    import kvartalsrapport as kr
+    side = rapportkalender_side_en(aksjer, today, kr.les_rapporter(root_dir))
     if side is None:
         if os.path.isdir(mappe):
             shutil.rmtree(mappe)
@@ -2346,6 +2447,8 @@ VEDTAK_ARTIKKEL = "articles/how-dividends-are-approved"
 SPAREBANK_ARTIKKEL = "articles/savings-banks-oslo-bors"
 SHIPPING_ARTIKKEL = "articles/norwegian-shipping-stocks"
 GROWTH_ARTIKKEL = "articles/euronext-growth-share-savings-account"
+SKATT_ARTIKKEL = "articles/dividends-and-tax-norway"
+PAYOUT_ARTIKKEL = "articles/what-is-payout-ratio"
 
 
 def har_fast_side_en(slug):

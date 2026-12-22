@@ -8272,6 +8272,29 @@ abroad a withdrawal beyond the deposits counts as a dividend (fourth
 paragraph). Both are corrected, and the Norwegian Growth article says so.
 Tests: `TestArtikkelEnGrowth` (2).
 
+## SEO round for the English pages (2026-12-22)
+
+From the SEO review of the same day (figures stay out of the repo):
+
+- **Stock descriptions answer the question.** `meta_beskrivelse()` read
+  «Equinor (EQNR) dividend per share, yield, ex-dividend months and payment
+  history.» on every page without a coming ex-date. It now gives the amount,
+  the yield and the usual ex-months, from the same rule as the title
+  (`fs.utbytte_i_tittel()`), as whole sentences within 155 characters
+  (`_meta_av()`). A proposed dividend says «has proposed».
+- **`/en/report-calendar/` links to every English report page**
+  (`nylig_framlagt_en()`), as the Norwegian one does. They had one link in.
+- **Stock pages link to the articles** (`les_mer_en()`, «Read more»): the
+  ex-date article on every page; payout above 100 %, savings banks, shipping and
+  Euronext Growth only where they apply. The tax section links to the tax
+  article for Norwegian companies.
+- **`x-default` stays Norwegian.** Pointing it at the English page was proposed
+  and dropped: it is not established that Google counts Norwegian searchers as
+  `nb`, and if not they would be sent to the English page. English searchers
+  already match `en`.
+
+Tests: `TestSeoEn2212` (5).
+
 ## Six more articles in English and `/en/articles/` (2026-12-22)
 
 The owner said to translate the rest of the articles. Six went out together:
