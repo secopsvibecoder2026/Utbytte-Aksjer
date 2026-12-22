@@ -3000,6 +3000,23 @@ and the title would have lost 2026 while most searches still ask for it.
 
 Tests: `TestKalenderOverNyttaar` (3) and `TestKalenderEn` (+1).
 
+### The year in a stock title follows the money (2026-12-22)
+
+On 1 January about 230 titles in both languages would have said «utbytte 2027:
+18,00 kr» about a dividend paid in 2026. `aar_i_tittel()` decides the year in
+title and H1, also for `tittel_og_h1()` in `engelsk.py`:
+
+- a coming ex-date gives its year (EQNR and HUNT read 2027 from 22 December);
+- otherwise last year, while the rate rests on a payment from then and the
+  company has not gone ex this year;
+- a stock without a running dividend gets the current year; its title carries
+  no amount.
+
+Simulated on 2 January: 121 keep 2026, 34 say 2027 (two with an announced
+ex-date, 32 without a rate). The titles then change one at a time as
+companies announce. **For the title measurement in January:** EQNR and HUNT
+changed on 22 December. Tests: `TestAarITittel` (4).
+
 ## Trust and consistency: one count, /metode/, /om/ and freshness (2026-11-18)
 
 Google treats finance pages as YMYL. Search Console had indexed different

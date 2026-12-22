@@ -8151,7 +8151,31 @@ def _dager_til(iso, today):
 DAGER_EX_DATO_I_TITTEL = 45
 
 
-def _lag_sidetittel(navn, ticker, yield_, ex, today, merke=""):
+def aar_i_tittel(a, today):
+    """Årstallet i «Telenor utbytte 2026», i tittel og H1 på begge språk.
+
+    Året følger pengene, ikke kalenderen (22.12.2026). Ved nyttår ville rundt
+    230 sider sagt «utbytte 2027: 18,00 kr» om det som ble betalt i 2026.
+
+    - Kjent ex-dato fram i tid: året den ligger i.
+    - Ellers fjoråret så lenge årsraten bygger på utbetalinger derfra og
+      selskapet ikke har gått ex i år.
+    - Uten løpende utbytte: inneværende år. Tittelen har da ikke noe beløp.
+    """
+    dag = str(today)[:10]
+    iaar = int(dag[:4])
+    ex = a.get("ex_dato") or ""
+    if ex[:10] >= dag:
+        return int(ex[:4])
+    if (a.get("utbytte_per_aksje") or 0) <= 0:
+        return iaar
+    datoer = [str(u[0]) for u in (a.get("utbetalinger") or []) if u and u[0]]
+    datoer.append(str(a.get("siste_utbytte_dato") or ""))
+    siste = max((d for d in datoer if d and d[:10] <= dag), default="")
+    return iaar - 1 if siste[:4] == str(iaar - 1) else iaar
+
+
+def _lag_sidetittel(navn, ticker, yield_, ex, today, merke="", aar=None):
     """Tittel på en aksjeside, bygget for hvordan folk faktisk søker.
 
     Den gamle formen var «EQNR – Equinor ASA | Utbytte og ex-dato | exday.no».
@@ -8171,7 +8195,7 @@ def _lag_sidetittel(navn, ticker, yield_, ex, today, merke=""):
     yielden, se lag_aksje_tittel(). Ex-datoen går foran, for den er et faktum.
     """
     kort = _kort_selskapsnavn(navn)
-    ar = (today or "")[:4]
+    ar = aar or (today or "")[:4]
     base = f"{kort} utbytte {ar}".strip()
     # For 16 selskaper er kortnavnet identisk med tickeren («DNO utbytte 2026
     # | DNO»). Da er gjentakelsen bare bortkastet plass i en tittel som
@@ -8417,9 +8441,11 @@ def lag_aksje_tittel(a, today):
         merke = tittel_merke(a)
         if hendelse_uten_mal(a) or utenfor_rangering_grunn(a):
             yield_ = 0
-        return _lag_sidetittel(navn, ticker, yield_, a.get("ex_dato") or "", today, merke)
+        return _lag_sidetittel(navn, ticker, yield_, a.get("ex_dato") or "", today, merke,
+                               aar_i_tittel(a, today))
     kort = _kort_selskapsnavn(navn)
-    base = f"{kort} utbytte {str(today)[:4]}"
+    aar = aar_i_tittel(a, today)
+    base = f"{kort} utbytte {aar}"
     belop = _belop_tekst(t["belop"], t["valuta"])
     ledd = f"foreslått {belop} per aksje" if t["forbehold"] else f"{belop} per aksje"
     # Uten ex-dato er beløpet årsraten. «5,47 kr per aksje» for et selskap
@@ -8427,7 +8453,8 @@ def lag_aksje_tittel(a, today):
     if _flere_i_aaret(a, t):
         ledd += " i året"
     if t["ex"]:
-        tillegg = f"ex-dato {_dato_kort(t['ex'], today)}"
+        # Året står alt i tittelen, så ex-datoen trenger det ikke.
+        tillegg = f"ex-dato {_dato_kort(t['ex'], f'{aar}-01-01')}"
     elif yield_ > 0:
         tillegg = f"yield {_pst(yield_, 1)}"
     else:
@@ -8552,7 +8579,7 @@ def lag_aksje_h1(a, today):
     """H1 som matcher tittelen: «Vår Energi utbytte 2026: 1,37 kr per aksje»."""
     kort = _kort_selskapsnavn(a["navn"])
     t = utbytte_i_tittel(a, today)
-    h1 = f"{kort} utbytte {str(today)[:4]}"
+    h1 = f"{kort} utbytte {aar_i_tittel(a, today)}"
     if t:
         belop = _belop_tekst(t["belop"], t["valuta"])
         h1 += f": {'foreslått ' if t['forbehold'] else ''}{belop} per aksje"
