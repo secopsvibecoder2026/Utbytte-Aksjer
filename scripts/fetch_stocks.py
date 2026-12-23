@@ -15166,8 +15166,26 @@ def forside_tall(aksjer, i_dag):
     }
 
 
-def _osebx_linje(osebx):
-    """«OSEBX 2 127,27 +0,09 % · sluttkurs fre. 4. des», eller "" uten to punkter."""
+# Børsen stenger 16.20, sluttauksjonen er ferdig 16.25, og Yahoo ligger om lag
+# et kvarter etter. Er tallet hentet før dette, er det ikke sikkert sluttkursen.
+SLUTTKURS_FRA = datetime.time(16, 45)
+
+
+def osebx_hentet_underveis(dag, hentet=None):
+    """Tidspunktet i Oslo når siste OSEBX-punkt er hentet i børstiden, ellers None.
+
+    `dag` er datoen for punktet. En eldre dag er alltid en sluttkurs. Uten
+    tidspunkt vet vi det ikke, og da sier siden sluttkurs som før.
+    """
+    t = _oslo_tidspunkt(hentet if hentet is not None else DATA_SIST_OPPDATERT)
+    return t if t and t.date() == dag and t.time() < SLUTTKURS_FRA else None
+
+
+def _osebx_linje(osebx, hentet=None):
+    """«OSEBX 2 127,27 +0,09 % · Sluttkurs fre. 4. des», eller "" uten to punkter.
+
+    Datajobben går også mens børsen er åpen. Da står det «Hentet … kl. 14.47».
+    """
     try:
         punkter = sorted((k, float(v)) for k, v in (osebx or {}).items() if v)
     except (TypeError, ValueError):
@@ -15177,13 +15195,15 @@ def _osebx_linje(osebx):
     d = _iso_dato(punkter[-1][0])
     if not d:
         return ""
+    t = osebx_hentet_underveis(d, hentet)
+    naar = f"Hentet {_kort_dato(d)} kl. {t:%H.%M}" if t else f"Sluttkurs {_kort_dato(d)}"
     naa, for_ = punkter[-1][1], punkter[-2][1]
     pst = (naa / for_ - 1) * 100
     retning = "opp" if pst > 0 else ("ned" if pst < 0 else "flat")
     fortegn = "+" if pst > 0 else ("−" if pst < 0 else "")
     return (f'<p class="topp-marked"><span>OSEBX <b>{_nf_tusen(naa, 2)}</b> '
             f'<span class="topp-{retning}">{fortegn}{_pst(abs(pst), 2)}</span></span>'
-            f'<span>Sluttkurs {_kort_dato(d)}</span></p>')
+            f'<span>{naar}</span></p>')
 
 
 def lag_forside_topp(aksjer, i_dag, osebx=None):
@@ -15532,4 +15552,7 @@ def oppdater_app_noscript_liste(aksjer, root_dir: str):
 
 
 if __name__ == "__main__":
+    # engelsk.py importerer fetch_stocks. Uten dette får den sin egen kopi av
+    # modulen, der DATA_SIST_OPPDATERT er tom.
+    sys.modules["fetch_stocks"] = sys.modules["__main__"]
     main()

@@ -9017,6 +9017,24 @@ class TestForsideTopp(unittest.TestCase):
         ned = fs._osebx_linje({"2026-12-03": 2000, "2026-12-04": 1980})
         self.assertIn('class="topp-ned">\u22121,00\u00a0%', ned)
 
+    def test_osebx_er_sluttkurs_forst_etter_stengetid(self):
+        # 23.12.2026: siden sa «Sluttkurs» om et tall hentet kl. 11.50.
+        o = {"2026-12-22": 2121.0, "2026-12-23": 2153.87}
+        for utc, ventet in (("2026-12-23T10:50:49Z", "Hentet ons. 23. des kl. 11.50"),
+                            ("2026-12-23T15:22:17Z", "Hentet ons. 23. des kl. 16.22"),
+                            ("2026-12-23T15:45:00Z", "Sluttkurs ons. 23. des"),
+                            ("2026-12-23T16:52:00Z", "Sluttkurs ons. 23. des"),
+                            ("2026-12-24T07:50:00Z", "Sluttkurs ons. 23. des"),
+                            ("2026-06-23T14:44:00Z", "Sluttkurs ons. 23. des"),
+                            ("", "Sluttkurs ons. 23. des")):
+            with self.subTest(hentet=utc):
+                self.assertIn(f"<span>{ventet}</span>", fs._osebx_linje(o, utc))
+
+    def test_hovedskriptet_deler_modulen_med_engelsk(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch_stocks.py"), encoding="utf-8") as f:
+            slutt = f.read().split('if __name__ == "__main__":')[1]
+        self.assertIn('sys.modules["fetch_stocks"] = sys.modules["__main__"]', slutt)
+
     def test_oppdater_er_idempotent_og_krever_markor(self):
         with tempfile.TemporaryDirectory() as d:
             sti = os.path.join(d, "index.html")
