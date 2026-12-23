@@ -182,6 +182,7 @@ function lastInnData(json) {
   oppdaterSammendrag();
   visOversikt();
   if (typeof visNyttSidenSist === 'function') visNyttSidenSist();
+  if (typeof visUtbytteaarInngang === 'function') visUtbytteaarInngang();
   visKalender();
   mergPriser();
   sjekkExDatoerDirekte();

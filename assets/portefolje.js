@@ -1178,6 +1178,7 @@ function sjekkDummyAktivering() {
 }
 
 function visPortefolje() {
+  if (typeof visUtbytteaarInngang === 'function') visUtbytteaarInngang();
   if (sjekkDummyAktivering()) return visPortefolje();
   fyllPFDropdown();
   const pf = hentPF();
