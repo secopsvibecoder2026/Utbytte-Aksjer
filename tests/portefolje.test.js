@@ -754,3 +754,33 @@ test('osebxForSammeKjop: før serien, etter serien og uten data', () => {
   assert.equal(osebxForSammeKjop(lott('2025-01-02'), {}), null);
   assert.equal(osebxForSammeKjop([], OSEBX_SERIE), null);
 });
+
+// ── Utbytte på aksjene som fortsatt eies ────────────────────────────────────
+
+test('beregnKostbasis: utbytte på solgte aksjer er ikke med i utbytteEide', () => {
+  const kjop  = { dato: '2024-01-02', type: 'kjøp', antall: 100, kurs: 50 };
+  const utb   = { dato: '2024-05-02', type: 'utbytte', antall: 100, kurs: 4 };
+  const salg  = { dato: '2024-06-03', type: 'salg', antall: 75, kurs: 60 };
+  const etter = { dato: '2025-05-02', type: 'utbytte', antall: 25, kurs: 5 };
+  const kb = beregnKostbasis('EQNR', { EQNR: [kjop, utb, salg, etter] });
+  assert.equal(kb.mottattUtbytte, 525);
+  assert.equal(kb.utbytteEide, 25 * 4 + 25 * 5);
+  // Uten salg er de to like.
+  assert.equal(beregnKostbasis('EQNR', { EQNR: [kjop, utb] }).utbytteEide, 400);
+  // Alt solgt, eller utbytte uten registrert kjøp: ingenting eies.
+  assert.equal(beregnKostbasis('EQNR', { EQNR: [kjop, utb, { ...salg, antall: 100 }] }).utbytteEide, 0);
+  assert.equal(beregnKostbasis('EQNR', { EQNR: [utb] }).utbytteEide, 0);
+});
+
+test('beregnKostbasis: et senere kjøp får ikke del i et tidligere utbytte', () => {
+  const kb = beregnKostbasis('EQNR', { EQNR: [
+    { dato: '2024-01-02', type: 'kjøp', antall: 100, kurs: 50 },
+    { dato: '2024-05-02', type: 'utbytte', antall: 100, kurs: 4 },
+    { dato: '2024-06-03', type: 'kjøp', antall: 100, kurs: 50 },
+    { dato: '2024-07-03', type: 'kapital', antall: 40, kurs: 5 },
+    { dato: '2024-08-03', type: 'salg', antall: 100, kurs: 60 },
+  ] });
+  // FIFO: de solgte er dem som fikk utbyttet.
+  assert.equal(kb.utbytteEide, 0);
+  assert.equal(kb.antall, 100);
+});
