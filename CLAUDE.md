@@ -8393,3 +8393,14 @@ portfolio, rename, the CSV import, the stock selector and the amount in the
 stock modal.
 
 Test: `TestSkjemafeltKrymper`.
+
+## The app no longer reloads on the first visit (2026-12-23)
+
+`sw.js` takes over open pages at once (`skipWaiting()`, `clients.claim()`), and
+`initVarsler()` reloads the app when that happens, so an open app gets the new
+files after a deploy. On the first visit there was no Service Worker before, so
+the reload only gave a jump and a second download of `aksjer.json`. It now
+skips the first takeover when the page had no controller. A new version still
+reloads the app once, also in the same session as the first visit.
+
+Tests: `ui.test.js` (2).

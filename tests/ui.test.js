@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1489,4 +1489,34 @@ test('utbytteKutt: årets kutt hos en årlig betaler som har betalt (JIN, tallko
   assert.equal(kutt[kutt.length - 1][1].ar, 2026);
   // Med en ex-dato igjen i år kan mer komme, og året er fortsatt «hittil».
   assert.equal(utbytteKutt({ ...a, ex_dato: '2026-12-28' }, new Date(2026, 11, 21)).length, 1);
+});
+
+// ── Service Worker: omlasting bare når en ny versjon tar over ────────────────
+
+async function _swOmlastinger(kontroller, antallBytter) {
+  const foer = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  let lytter = null, omlastinger = 0;
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { serviceWorker: {
+    controller: kontroller,
+    register: async () => {},
+    addEventListener: (_, f) => { lytter = f; },
+  } } });
+  global.window.location = { reload: () => { omlastinger++; } };
+  try {
+    await initVarsler();
+    for (let i = 0; i < antallBytter; i++) lytter();
+  } finally {
+    if (foer) Object.defineProperty(globalThis, 'navigator', foer); else delete globalThis.navigator;
+    delete global.window.location;
+  }
+  return omlastinger;
+}
+
+test('initVarsler: første besøk laster ikke appen på nytt', async () => {
+  assert.equal(await _swOmlastinger(null, 1), 0);
+});
+
+test('initVarsler: en ny versjon laster appen på nytt én gang', async () => {
+  assert.equal(await _swOmlastinger({}, 2), 1);
+  assert.equal(await _swOmlastinger(null, 2), 1);
 });
