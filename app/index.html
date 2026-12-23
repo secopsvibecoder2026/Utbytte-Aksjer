@@ -204,6 +204,9 @@
     <!-- NYTT SIDEN SIST: fylles av visNyttSidenSist() i ui.js -->
     <div id="nytt-siden-sist" class="hidden"></div>
 
+    <!-- DITT UTBYTTEÅR: fylles av visUtbytteaarInngang() i utbytteaar.js, 20. des til 31. jan -->
+    <div id="utbytteaar-kort" class="hidden"></div>
+
     <!-- SAMMENDRAGSKORT -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <div class="stat-card">
@@ -870,6 +873,7 @@
 
         <!-- ── INNTEKT ── -->
         <div id="stats-sub-inntekt" class="hidden space-y-4">
+          <div id="pf-utbytteaar" class="hidden"></div>
 
         <!-- Min utbyttelønn: 12-måneders kontantstrømprognose -->
         <div id="pf-prognose-card" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
@@ -1693,6 +1697,7 @@
   <script src="/assets/storage.js"></script>
   <script src="/assets/ui.js"></script>
   <script src="/assets/portefolje.js"></script>
+  <script src="/assets/utbytteaar.js"></script>
   <script src="/assets/app.js"></script>
 </body>
 </html>

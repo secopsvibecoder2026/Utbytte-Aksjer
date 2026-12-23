@@ -8508,3 +8508,30 @@ NOTC and joined the 22 930 906 shares on Oslo Børs that day (NewsWeb 689694). I
 is not a split and not a data fault, so nothing is adjusted. The company text
 says so in both languages. Up to 40 million more consideration shares follow
 (689757).
+
+## «Ditt utbytteår» (2026-12-23)
+
+`assets/utbytteaar.js` sums up the user's year in four or five cards, with an
+image to share on the last. It shows from 20 December to 31 January
+(`utbytteaarNaa()`), as a card at the top of the app and a row under
+Portefølje → Statistikk → Inntekt. The card can be closed for the year; the row
+stays.
+
+- **Same numbers as the rest of the portfolio:** `medBeregnetUtbytte()`, by
+  ex-date, before tax, for the active portfolio.
+- **Amounts are hidden** until the reader shows them, on the image as well.
+- **The Nordnet import sets the buy date to the import date,** so a portfolio
+  imported in November had almost no dividends for the year.
+  `manglendeUtbetalinger()` finds the payments before the first registered buy,
+  and the first card asks whether the reader owned the shares then. Nothing is
+  added without a yes, and it can be undone. The answer applies to this summary
+  only.
+- **Percent against last year** only when the first buy is older than last year
+  and nothing is assumed. Otherwise the card counts the companies that paid more
+  per share than last year.
+- The choices are stored in `localStorage` under `utbytteaar` (`{aar, lukket,
+  hele}`). The image is drawn in the browser and sent nowhere; phones get the
+  share sheet, computers a file.
+- The window is the same dark green in both themes, like the image.
+
+Tests: `tests/utbytteaar.test.js` (8).

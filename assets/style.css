@@ -1521,3 +1521,77 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
    sidene manglet. !important slår style="display:none" i markupen. */
 html:not(.dark) .sun-icon, .dark .moon-icon { display: block !important; }
 html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }
+
+/* ── DITT UTBYTTEÅR ───────────────────────────────────────────────────────
+   Kortet i appen og vinduet med årets oppsummering (utbytteaar.js). Vinduet
+   er likt i begge temaer: det er en plakat, og bildet som deles, ser likt ut. */
+.ua-inngang {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; color: #4b5563;
+  font-size: 0.875rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.ua-inngang-tekst { flex: 1; min-width: 0; }
+.ua-inngang-tittel { font-weight: 600; color: #111827; }
+.dark .ua-inngang { background: #111827; border-color: #1f2937; color: #9ca3af; }
+.dark .ua-inngang-tittel { color: #f3f4f6; }
+.ua-knapp {
+  min-height: 44px; padding: 0 1.125rem; border-radius: 0.5rem; flex-shrink: 0;
+  background: #2f7352; color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+}
+.ua-knapp:hover { background: #275f45; }
+.ua-lukk {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 44px; height: 44px; margin-right: -0.75rem; color: #6b7280;
+}
+.dark .ua-lukk { color: #9ca3af; }
+
+.ua-vindu {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+.ua-vindu.hidden { display: none; }
+.ua-panel {
+  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 1rem 1.25rem;
+  padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  background: #0f251b; color: #c6dccf; outline: none; overflow-y: auto; overscroll-behavior: contain;
+}
+@media (min-width: 30rem) and (min-height: 40rem) {
+  .ua-panel { width: 26rem; height: 42rem; max-height: calc(100vh - 2rem); border-radius: 1rem; }
+}
+.ua-topp { display: flex; align-items: center; gap: 0.75rem; }
+.ua-panel .ua-lukk { color: #c6dccf; }
+.ua-framdrift { flex: 1; display: flex; gap: 4px; }
+.ua-framdrift i { flex: 1; height: 3px; border-radius: 2px; background: #27493a; }
+.ua-framdrift .paa { background: #6fa98a; }
+.ua-kort { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: 1rem 0; line-height: 1.5; }
+.ua-etikett { font-weight: 600; color: #9cc2ad; }
+.ua-stort {
+  font-size: clamp(2.25rem, 11vw, 3.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+  color: #f3f7f5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.ua-soyler { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 11rem; margin-top: 1rem; }
+.ua-soyler div { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; text-align: center; font-size: 0.75rem; color: #9cc2ad; }
+.ua-soyler div > span { flex-shrink: 0; padding-top: 6px; }
+.ua-soyler i { display: block; flex-shrink: 1; min-height: 3px; border-radius: 3px 3px 0 0; background: #3f8a63; }
+.ua-soyler .ua-tom i { background: #27493a; }
+.ua-soyler .ua-beste i { background: #f3f7f5; }
+.ua-soyler .ua-beste { color: #f3f7f5; font-weight: 600; }
+.ua-betalere { display: grid; gap: 0.625rem; margin-top: 1rem; font-size: 0.875rem; }
+.ua-betalere li { display: grid; grid-template-columns: 4rem 1fr 3rem; align-items: center; gap: 0.5rem; }
+.ua-betalere span { font-weight: 600; color: #f3f7f5; }
+.ua-betalere i { height: 10px; border-radius: 0 3px 3px 0; background: #3f8a63; }
+.ua-betalere li:first-child i { background: #f3f7f5; }
+.ua-betalere b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ua-spor { margin-top: 1rem; padding: 0.875rem 1rem; border: 1px solid #27493a; border-radius: 0.5rem; font-size: 0.875rem; }
+.ua-spor button { min-height: 44px; font-weight: 600; color: #f3f7f5; text-decoration: underline; text-underline-offset: 3px; }
+.ua-bilde { display: flex; justify-content: center; }
+.ua-bilde canvas { width: auto; height: auto; max-width: 100%; max-height: 27rem; border: 1px solid #27493a; border-radius: 0.5rem; }
+.ua-bunn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
+.ua-nav { display: flex; gap: 0.5rem; margin-left: auto; }
+.ua-belop, .ua-tilbake { min-height: 44px; padding: 0 0.5rem; font-size: 0.875rem; font-weight: 600; color: #c6dccf; }
+.ua-belop { margin-left: -0.5rem; }
+.ua-panel button:focus-visible { outline: 2px solid #f3f7f5; outline-offset: 2px; border-radius: 0.375rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ua-kort > * { animation: ua-inn 260ms ease-out both; }
+  @keyframes ua-inn { from { opacity: 0; transform: translateY(8px); } }
+}

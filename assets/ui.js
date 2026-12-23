@@ -3947,7 +3947,7 @@ function historiskChart(a) {
 // ── Fokus i vinduene ────────────────────────────────────────────────────────
 // Et åpent vindu skal ha tastaturfokus, og Tab skal bli i det (aria-modal).
 // Når det lukkes, går fokus tilbake til raden eller knappen som åpnet det.
-const VINDU_IDER = ['modal-overlay', 'del-modal', 'qr-modal'];
+const VINDU_IDER = ['modal-overlay', 'del-modal', 'qr-modal', 'utbytteaar-vindu'];
 const FOKUSERBART = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 let _fokusFoerVindu = null;
 
@@ -3961,7 +3961,7 @@ function flyttFokusInn(overlay, varApen) {
     return;
   }
   // Selve vinduet, ikke lukkeknappen: da leser skjermleseren overskriften.
-  (overlay.querySelector('#modal-content') || overlay.querySelector(FOKUSERBART))?.focus({ preventScroll: true });
+  (overlay.querySelector('#modal-content, [data-vindu-fokus]') || overlay.querySelector(FOKUSERBART))?.focus({ preventScroll: true });
 }
 
 function flyttFokusTilbake() {
@@ -4040,6 +4040,7 @@ function initModal() {
     // Aksje-modal
     const aksjeModal = document.getElementById('modal-overlay');
     if (aksjeModal && !aksjeModal.classList.contains('hidden')) { lukkModal(); return; }
+    if (vinduApent(document.getElementById('utbytteaar-vindu'))) { lukkUtbytteaar(); return; }
     // Del-modal
     const delModal = document.getElementById('del-modal');
     if (delModal && !delModal.classList.contains('hidden')) { delModal.classList.add('hidden'); delModal.classList.remove('flex'); return; }
