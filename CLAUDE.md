@@ -8437,3 +8437,10 @@ drawn again, since yield, the paid table and the calculator are built on it too.
 The open tab is kept. It happens once, right after the page has loaded.
 
 Test: `ui.test.js` (1).
+
+## «1 av 3 aksjer» in the app's list headings (2026-12-23)
+
+The headings «Annonsert / vedtatt» and «Forventet / estimert» counted the rows
+on the current page, so the list said «1 aksje» with an ex-date when three
+had one. `gruppeTelling()` now counts the whole filtered list and says «1 av 3
+aksjer» when the rest are on another page. Test: `ui.test.js` (1).

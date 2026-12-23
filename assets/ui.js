@@ -1671,6 +1671,11 @@ function oppdaterFilterTeller() {
   el.classList.toggle('hidden', !n);
 }
 
+// «1 av 3 aksjer» når resten av gruppen står på en annen side i listen.
+function gruppeTelling(paaSiden, totalt) {
+  return paaSiden < totalt ? `${paaSiden} av ${aksjerTekst(totalt)}` : aksjerTekst(totalt);
+}
+
 function visOversikt(bevarSide = false) {
   if (!bevarSide) paginering.side = 1;
   oppdaterFilterTeller();
@@ -1733,6 +1738,8 @@ function visOversikt(bevarSide = false) {
   const bekreftet = data.filter(a => a.ex_dato);
   const estimert  = data.filter(a => !a.ex_dato);
   const visSeksjon = bekreftet.length > 0 && estimert.length > 0;
+  const bekreftetTekst = gruppeTelling(bekreftet.length, alleData.filter(a => a.ex_dato).length);
+  const estimertTekst  = gruppeTelling(estimert.length, alleData.filter(a => !a.ex_dato).length);
 
   const tabellSeksjonHeader = (label, sublabel) => `
     <tr class="bg-gray-100 dark:bg-gray-800">
@@ -1810,9 +1817,9 @@ function visOversikt(bevarSide = false) {
   };
 
   let tabellHtml = '';
-  if (visSeksjon) tabellHtml += tabellSeksjonHeader('Annonsert / vedtatt', `ex-dato kjent · ${aksjerTekst(bekreftet.length)}`);
+  if (visSeksjon) tabellHtml += tabellSeksjonHeader('Annonsert / vedtatt', `ex-dato kjent · ${bekreftetTekst}`);
   tabellHtml += bekreftet.map(byggTabellRad).join('');
-  if (visSeksjon) tabellHtml += tabellSeksjonHeader('Forventet / estimert', `basert på siste 12 mnd · ${aksjerTekst(estimert.length)}`);
+  if (visSeksjon) tabellHtml += tabellSeksjonHeader('Forventet / estimert', `basert på siste 12 mnd · ${estimertTekst}`);
   tabellHtml += estimert.map(byggTabellRad).join('');
   tbody.innerHTML = tabellHtml;
 
@@ -1943,9 +1950,9 @@ function visOversikt(bevarSide = false) {
   };
 
   let kortHtml = '';
-  if (visSeksjon) kortHtml += kortSeksjonHeader('Annonsert / vedtatt', `ex-dato kjent · ${aksjerTekst(bekreftet.length)}`);
+  if (visSeksjon) kortHtml += kortSeksjonHeader('Annonsert / vedtatt', `ex-dato kjent · ${bekreftetTekst}`);
   kortHtml += bekreftet.map(byggKort).join('');
-  if (visSeksjon) kortHtml += kortSeksjonHeader('Forventet / estimert', `basert på siste 12 mnd · ${aksjerTekst(estimert.length)}`);
+  if (visSeksjon) kortHtml += kortSeksjonHeader('Forventet / estimert', `basert på siste 12 mnd · ${estimertTekst}`);
   kortHtml += estimert.map(byggKort).join('');
   kortBody.innerHTML = kortHtml;
 
@@ -6379,4 +6386,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
