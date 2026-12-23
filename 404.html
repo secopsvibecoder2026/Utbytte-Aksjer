@@ -4,10 +4,83 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="robots" content="noindex"/>
-  <title>Side ikke funnet – exday.no</title>
-  <script>window.location.replace('/');</script>
+  <title>Siden finnes ikke | exday.no</title>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
 </head>
-<body>
-  <p>Siden ble ikke funnet. Du sendes tilbake til <a href="/">forsiden</a>.</p>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+    <p class="mb-6"><a href="/" id="hjem" class="font-semibold inline-flex items-center min-h-11">exday.no</a></p>
+    <!-- GitHub Pages viser denne siden for alle adresser som ikke finnes. Til
+         2026-12-23 sendte den leseren stille til forsiden. -->
+    <section id="nb">
+      <h1 class="side-h1 mb-3">Siden finnes ikke</h1>
+      <p class="text-gray-600 dark:text-gray-400 mb-3" id="nb-tekst">Adressen er feil, eller siden er flyttet.</p>
+      <p class="mb-2">Her finner du det meste:</p>
+      <ul>
+          <li><a href="/aksjer/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Alle aksjer</a></li>
+          <li><a href="/utbyttekalender/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Utbyttekalender</a></li>
+          <li><a href="/avnoteringer/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Aksjer som er tatt av børs eller har byttet navn</a></li>
+          <li><a href="/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Forsiden</a></li>
+      </ul>
+    </section>
+    <section id="en" lang="en" hidden>
+      <h1 class="side-h1 mb-3">Page not found</h1>
+      <p class="text-gray-600 dark:text-gray-400 mb-3" id="en-tekst">The address is wrong, or the page has moved.</p>
+      <p class="mb-2">You will find most things here:</p>
+      <ul>
+          <li><a href="/en/stocks/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">All stocks</a></li>
+          <li><a href="/en/dividend-calendar/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Dividend calendar</a></li>
+          <li><a href="/en/" class="text-green-700 dark:text-green-400 hover:underline inline-flex items-center min-h-11">Front page</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="mt-8 sm:mt-12 border-t border-gray-200 dark:border-gray-800 py-6 text-center text-xs text-gray-500 dark:text-gray-400 space-y-1 px-4">
+    <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>
+    <p class="max-w-xl mx-auto leading-relaxed">
+      exday.no er ikke et verdipapirforetak og tilbyr ikke finansiell rådgivning.
+      Data kan inneholde feil eller forsinkelser — verifiser alltid mot Oslo Børs eller selskapets egne rapporter.
+      Historisk utbytte er ingen garanti for fremtidig utbytte.
+      Gjør alltid din egen analyse før du tar investeringsbeslutninger.
+    </p>
+    <p class="mt-2">
+    <a href="/om/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Om exday.no</a>
+    <span class="mx-2">·</span>
+    <a href="/metode/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Metode og datakilder</a>
+    <span class="mx-2">·</span>
+    <a href="/personvern/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Personvern og informasjonskapsler</a>
+    <span class="mx-2">·</span>
+    <a href="/vilkaar/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vilkår for bruk</a>
+    <span class="mx-2">·</span>
+    <a href="/faq/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vanlige spørsmål (FAQ)</a>
+  </p>
+    <p class="mt-3">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-11 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Følg exday.no på Facebook
+      </a>
+    </p>
+  </footer>
+  <script>
+    (function () {
+      var sti = location.pathname, en = /^\/en(\/|$)/.test(sti);
+      if (en) {
+        document.documentElement.lang = 'en';
+        document.title = 'Page not found | exday.no';
+        document.getElementById('nb').hidden = true;
+        document.getElementById('en').hidden = false;
+        document.getElementById('hjem').href = '/en/';
+      }
+      // En aksje som er tatt ut av katalogen, er den vanligste årsaken.
+      var m = sti.match(/^\/(?:aksjer|en\/stocks)\/([A-Za-z0-9]{1,10})(?:\/|$)/);
+      if (!m) return;
+      var t = m[1].toUpperCase();
+      document.getElementById(en ? 'en-tekst' : 'nb-tekst').textContent = en
+        ? 'We have no English page for ' + t + '. The company may have left the exchange or changed its ticker.'
+        : 'Vi har ingen side for ' + t + '. Selskapet kan være tatt av børs eller ha byttet ticker.';
+    })();
+  </script>
 </body>
 </html>

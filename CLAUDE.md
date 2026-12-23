@@ -8490,3 +8490,12 @@ are facts. `sett_snitt_fra_aar()` runs in both scripts. Set it only when the
 company has sold the business that paid.
 
 Tests: `TestSnittFraAar` (2) and `ui.test.js` (1).
+
+## `404.html` says that the page does not exist (2026-12-23)
+
+It sent every reader to the front page without a word, so an old link to a
+delisted stock looked like a fault. It now says the page is missing, names the
+ticker when the address is a stock page, and links to the stocks, the calendar
+and `/avnoteringer/`. Addresses under `/en/` get it in English. GitHub Pages
+serves the file on every missing address, so every link in it starts at the
+root. Test: `TestSide404`.
