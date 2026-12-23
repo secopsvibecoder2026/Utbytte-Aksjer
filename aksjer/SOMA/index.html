@@ -150,6 +150,24 @@
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -224,12 +242,6 @@
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -326,6 +338,9 @@
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -434,7 +449,7 @@
   <p class="sub">Solstad Maritime ASA (SOMA) · Energitjenester · Kvartalsvis utbytte · Oslo Børs</p>
   <p class="ingress les">Solstad Maritime betaler 3,18 kr per aksje i året (annualisert), en direkteavkastning på 10,13 % med dagens kurs. Neste ex-dato er ikke kjent ennå.</p>
 
-  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">31,40<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-ned" title="Endring fra forrige sluttkurs, ned">−0,30 (−0,95 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 17,68 til 32,00"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">17,68</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:95.8%"></span></span><span class="kh-spenn-tall">32,00</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>10,13 %</dd></div><div><dt>Utbytte/aksje</dt><dd>3,18 NOK</dd><span class="kh-note"><span class="kcard-note">annualisert</span></span></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl></div>
+  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">31,40<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-ned" title="Endring fra forrige sluttkurs, ned">−0,30 (−0,95 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 17,68 til 32,00"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">17,68</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:95.8%"></span></span><span class="kh-spenn-tall">32,00</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>10,13 %</dd></div><div><dt>Utbytte/aksje</dt><dd>3,18 NOK</dd><span class="kh-note"><span class="kcard-note">annualisert</span></span></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-utbytte siste 12 måneder</span><span>Siste: 6. nov 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-utbytte siste 12 måneder: februar, mai, juli og november. Siste: 6. nov 2026."><span class="ab-nei"><i></i>J</span><span class="ab-ja"><i></i>F</span><span class="ab-nei"><i></i>M</span><span class="ab-nei"><i></i>A</span><span class="ab-ja"><i></i>M</span><span class="ab-nei"><i></i>J</span><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>A</span><span class="ab-nei"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-ja"><i></i>N</span><span class="ab-nei"><i></i>D</span></div></div></div>
   <p class="kurs-varsel" id="kurs-varsel" data-kursdag="2026-12-23" data-fridager="2026-12-24,2026-12-25,2026-12-26,2026-12-31,2027-01-01,2027-03-25,2027-03-26,2027-03-29,2027-05-01,2027-05-06,2027-05-17,2027-12-24,2027-12-25,2027-12-26,2027-12-31" role="status" hidden></p><script src="/assets/kursferskhet.js" defer></script>
 
   <nav class="ak-tabnav" id="ak-tabnav" aria-label="Sideseksjoner">
@@ -452,7 +467,7 @@
 
   
 <div class="kurs-lenker">
-  <h2>Kursgraf</h2>
+  <h2>Kurs og utbytte</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">1 år</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -462,8 +477,10 @@
   </div>
   <div id="kurs-header-SOMA" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-SOMA" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-SOMA" class="kurs-note" hidden></p>
   <script>
   (function() {
+    var UTB = [["2025-05-20", 0.7722], ["2025-07-16", 0.7572], ["2025-11-10", 0.3254], ["2026-02-23", 0.3064], ["2026-05-18", 0.7885], ["2026-07-17", 0.9728], ["2026-11-06", 1.1073]];
     var ALLE = [{"d": "2025-05-16", "k": 23.9}, {"d": "2025-05-23", "k": 22.09}, {"d": "2025-05-30", "k": 22.0}, {"d": "2025-06-06", "k": 21.93}, {"d": "2025-06-13", "k": 22.68}, {"d": "2025-06-20", "k": 23.02}, {"d": "2025-06-27", "k": 24.12}, {"d": "2025-07-04", "k": 24.6}, {"d": "2025-07-11", "k": 25.6}, {"d": "2025-07-18", "k": 23.76}, {"d": "2025-07-25", "k": 24.82}, {"d": "2025-08-01", "k": 24.42}, {"d": "2025-08-08", "k": 24.21}, {"d": "2025-08-15", "k": 24.2}, {"d": "2025-08-22", "k": 25.23}, {"d": "2025-08-29", "k": 25.39}, {"d": "2025-09-05", "k": 24.8}, {"d": "2025-09-12", "k": 22.8}, {"d": "2025-09-19", "k": 24.55}, {"d": "2025-09-26", "k": 23.25}, {"d": "2025-10-03", "k": 22.6}, {"d": "2025-10-10", "k": 19.84}, {"d": "2025-10-17", "k": 17.58}, {"d": "2025-10-24", "k": 17.4}, {"d": "2025-10-31", "k": 17.86}, {"d": "2025-11-07", "k": 18.6}, {"d": "2025-11-14", "k": 18.9}, {"d": "2025-11-21", "k": 18.0}, {"d": "2025-11-28", "k": 18.2}, {"d": "2025-12-05", "k": 18.54}, {"d": "2025-12-12", "k": 18.6}, {"d": "2025-12-19", "k": 17.32}, {"d": "2025-12-23", "k": 17.76}, {"d": "2026-01-02", "k": 18.4}, {"d": "2026-01-09", "k": 19.24}, {"d": "2026-01-16", "k": 19.92}, {"d": "2026-01-23", "k": 20.6}, {"d": "2026-01-30", "k": 21.8}, {"d": "2026-02-06", "k": 21.8}, {"d": "2026-02-13", "k": 22.6}, {"d": "2026-02-20", "k": 24.25}, {"d": "2026-02-27", "k": 25.05}, {"d": "2026-03-06", "k": 24.85}, {"d": "2026-03-13", "k": 25.3}, {"d": "2026-03-20", "k": 26.95}, {"d": "2026-03-27", "k": 28.25}, {"d": "2026-04-01", "k": 28.75}, {"d": "2026-04-10", "k": 29.15}, {"d": "2026-04-17", "k": 27.8}, {"d": "2026-04-24", "k": 29.95}, {"d": "2026-04-30", "k": 28.7}, {"d": "2026-05-08", "k": 28.7}, {"d": "2026-05-15", "k": 29.2}, {"d": "2026-05-22", "k": 27.3}, {"d": "2026-05-29", "k": 27.35}, {"d": "2026-06-05", "k": 27.4}, {"d": "2026-06-12", "k": 26.8}, {"d": "2026-06-19", "k": 25.7}, {"d": "2026-06-26", "k": 24.8}, {"d": "2026-07-03", "k": 25.6}, {"d": "2026-07-10", "k": 27.0}, {"d": "2026-07-17", "k": 26.25}, {"d": "2026-07-24", "k": 28.25}, {"d": "2026-07-31", "k": 28.2}, {"d": "2026-08-07", "k": 27.95}, {"d": "2026-08-14", "k": 29.3}, {"d": "2026-08-21", "k": 28.8}, {"d": "2026-08-28", "k": 28.45}, {"d": "2026-09-04", "k": 29.35}, {"d": "2026-09-11", "k": 27.95}, {"d": "2026-09-18", "k": 29.45}, {"d": "2026-09-25", "k": 29.2}, {"d": "2026-10-02", "k": 28.35}, {"d": "2026-10-09", "k": 28.75}, {"d": "2026-10-16", "k": 30.2}, {"d": "2026-10-23", "k": 28.35}, {"d": "2026-10-30", "k": 27.95}, {"d": "2026-11-06", "k": 27.2}, {"d": "2026-11-13", "k": 27.35}, {"d": "2026-11-20", "k": 26.6}, {"d": "2026-11-27", "k": 27.3}, {"d": "2026-12-04", "k": 28.55}, {"d": "2026-12-11", "k": 28.4}, {"d": "2026-12-18", "k": 29.95}, {"d": "2026-12-23", "k": 31.4}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -514,7 +531,26 @@
       var cv=document.getElementById('kurs-canvas-SOMA'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){return u[0]>=da[0]&&u[0]<=da[n-1];});
+      var bel=ub.map(function(u){return u[1].toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){
+        var j=da.findIndex(function(d){return d>=u[0];});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      });
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){return pL+i/(n-1)*(CW-pL-pR);};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));});
+      var plass=ub.length>0&&bel.every(function(b,k){
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      });
+      if(plass) { pB+=20; CH+=20; }
+      var note=document.getElementById('kurs-note-SOMA');
+      if(note) { note.hidden=!ub.length; note.textContent=plass?'Sirklene er ex-datoene, med utbytte i kroner under.':'Sirklene er ex-datoene.'; }
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){return pL+i/(n-1)*(CW-pL-pR);};
@@ -535,6 +571,18 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      });
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'.'+d.slice(0,2),sx(i),CH-8);});
     }
@@ -545,6 +593,10 @@
       });
     });
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    });
   })();
   </script>
 </div>
@@ -587,7 +639,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
 
   
 
-  <div class="utbetalingsaar-seksjon"><h2>Utbyttet gjennom året</h2><div class="mnd-strip"><div class="mnd-celle"><span>jan</span></div><div class="mnd-celle mnd-ja"><span>feb</span></div><div class="mnd-celle"><span>mar</span></div><div class="mnd-celle"><span>apr</span></div><div class="mnd-celle mnd-ja"><span>mai</span></div><div class="mnd-celle"><span>jun</span></div><div class="mnd-celle mnd-ja"><span>jul</span></div><div class="mnd-celle"><span>aug</span></div><div class="mnd-celle"><span>sep</span></div><div class="mnd-celle"><span>okt</span></div><div class="mnd-celle mnd-ja"><span>nov</span></div><div class="mnd-celle"><span>des</span></div></div><p>Solstad Maritime ASA betaler ut fire ganger i året, med ex-dato i februar, mai, juli og november. Grovt regnet blir det 0,80 kroner per aksje hver gang. Månedene er ex-datoene i 2026. Selve pengene kommer som regel én til to uker etter ex-datoen, så en ex-dato sent i måneden betales ut i den neste.</p></div>
+  <div class="utbetalingsaar-seksjon"><h2>Utbyttet gjennom året</h2><p>Solstad Maritime ASA betaler ut fire ganger i året, med ex-dato i februar, mai, juli og november. Grovt regnet blir det 0,80 kroner per aksje hver gang. Månedene er ex-datoene i 2026. Selve pengene kommer som regel én til to uker etter ex-datoen, så en ex-dato sent i måneden betales ut i den neste.</p></div>
 
   <div class="vurdering-seksjon"><h2>Vurdering som utbytteaksje</h2><p class="vurdering-tekst">Yielden på 10,1 % er nær sektorsnittet for Energitjenester (8,6 %).</p></div><div class="driver-seksjon"><h2>Hva driver utbyttet i SOMA?</h2><p class="driver-tekst">Aktivitetsnivået på norsk sokkel og internasjonalt offshore er den primære driveren. Oljepris påvirker kundenes vilje til å sette i gang nye prosjekter. Kontraktsdekning og dag-rater for rigger og fartøy gir direkte innsikt i inntjeningsutsiktene.</p><p class="driver-tekst">Med 2 år med utbytte er historikken hos Solstad Maritime ASA fortsatt kort, så utbyttepolitikken er ikke ferdig prøvd. Payout ratio på 59 % er et nivå som pleier å kunne holdes over tid. Utbyttet går ex kvartalsvis, i februar, mai, juli og november.</p></div>
 

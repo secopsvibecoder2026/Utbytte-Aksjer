@@ -150,6 +150,24 @@
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -224,12 +242,6 @@
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -326,6 +338,9 @@
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -434,7 +449,7 @@
   <p class="sub">DOF Group ASA (DOF) · Energitjenester · Kvartalsvis utbytte · Oslo Børs</p>
   <p class="ingress les">DOF betaler 14,20 kr per aksje i året (annualisert), en direkteavkastning på 9,46 % med dagens kurs. Neste ex-dato er ikke kjent ennå.</p>
 
-  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">150,10<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-ned" title="Endring fra forrige sluttkurs, ned">−0,50 (−0,33 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 93,85 til 151,00"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">93,85</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:98.4%"></span></span><span class="kh-spenn-tall">151,00</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>9,46 %</dd></div><div><dt>Utbytte/aksje</dt><dd>14,20 NOK</dd><span class="kh-note"><span class="kcard-note">annualisert</span></span></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl></div>
+  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">150,10<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-ned" title="Endring fra forrige sluttkurs, ned">−0,50 (−0,33 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 93,85 til 151,00"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">93,85</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:98.4%"></span></span><span class="kh-spenn-tall">151,00</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>9,46 %</dd></div><div><dt>Utbytte/aksje</dt><dd>14,20 NOK</dd><span class="kh-note"><span class="kcard-note">annualisert</span></span></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-utbytte siste 12 måneder</span><span>Siste: 20. nov 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-utbytte siste 12 måneder: februar, mai, august og november. Siste: 20. nov 2026."><span class="ab-nei"><i></i>J</span><span class="ab-ja"><i></i>F</span><span class="ab-nei"><i></i>M</span><span class="ab-nei"><i></i>A</span><span class="ab-ja"><i></i>M</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>J</span><span class="ab-ja"><i></i>A</span><span class="ab-nei"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-ja"><i></i>N</span><span class="ab-nei"><i></i>D</span></div></div></div>
   <p class="kurs-varsel" id="kurs-varsel" data-kursdag="2026-12-23" data-fridager="2026-12-24,2026-12-25,2026-12-26,2026-12-31,2027-01-01,2027-03-25,2027-03-26,2027-03-29,2027-05-01,2027-05-06,2027-05-17,2027-12-24,2027-12-25,2027-12-26,2027-12-31" role="status" hidden></p><script src="/assets/kursferskhet.js" defer></script>
 
   <nav class="ak-tabnav" id="ak-tabnav" aria-label="Sideseksjoner">
@@ -452,7 +467,7 @@
 
   
 <div class="kurs-lenker">
-  <h2>Kursgraf</h2>
+  <h2>Kurs og utbytte</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">1 år</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -462,8 +477,10 @@
   </div>
   <div id="kurs-header-DOF" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-DOF" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-DOF" class="kurs-note" hidden></p>
   <script>
   (function() {
+    var UTB = [["2025-05-21", 3.0945], ["2025-08-27", 3.0431], ["2025-11-19", 3.5376], ["2026-02-25", 3.3446], ["2026-05-28", 3.4314], ["2026-08-27", 3.5478], ["2026-11-20", 3.8725]];
     var ALLE = [{"d": "2023-06-23", "k": 35.0}, {"d": "2023-06-30", "k": 35.2}, {"d": "2023-07-07", "k": 35.32}, {"d": "2023-07-14", "k": 38.0}, {"d": "2023-07-21", "k": 40.33}, {"d": "2023-07-28", "k": 40.0}, {"d": "2023-08-04", "k": 42.7}, {"d": "2023-08-11", "k": 42.65}, {"d": "2023-08-18", "k": 42.63}, {"d": "2023-08-25", "k": 46.88}, {"d": "2023-09-01", "k": 48.78}, {"d": "2023-09-08", "k": 47.76}, {"d": "2023-09-15", "k": 48.22}, {"d": "2023-09-22", "k": 50.62}, {"d": "2023-09-29", "k": 51.0}, {"d": "2023-10-06", "k": 47.68}, {"d": "2023-10-13", "k": 50.61}, {"d": "2023-10-20", "k": 52.93}, {"d": "2023-10-27", "k": 51.63}, {"d": "2023-11-03", "k": 54.55}, {"d": "2023-11-10", "k": 53.11}, {"d": "2023-11-17", "k": 56.33}, {"d": "2023-11-24", "k": 56.4}, {"d": "2023-12-01", "k": 51.82}, {"d": "2023-12-08", "k": 49.38}, {"d": "2023-12-15", "k": 50.0}, {"d": "2023-12-22", "k": 52.43}, {"d": "2023-12-29", "k": 56.71}, {"d": "2024-01-05", "k": 57.5}, {"d": "2024-01-12", "k": 56.0}, {"d": "2024-01-19", "k": 56.65}, {"d": "2024-01-26", "k": 57.77}, {"d": "2024-02-02", "k": 59.18}, {"d": "2024-02-09", "k": 59.31}, {"d": "2024-02-16", "k": 60.28}, {"d": "2024-02-23", "k": 63.77}, {"d": "2024-03-01", "k": 69.0}, {"d": "2024-03-08", "k": 69.4}, {"d": "2024-03-15", "k": 72.2}, {"d": "2024-03-22", "k": 72.8}, {"d": "2024-03-27", "k": 73.68}, {"d": "2024-04-05", "k": 72.35}, {"d": "2024-04-12", "k": 76.0}, {"d": "2024-04-19", "k": 77.8}, {"d": "2024-04-26", "k": 79.65}, {"d": "2024-05-03", "k": 81.9}, {"d": "2024-05-10", "k": 94.5}, {"d": "2024-05-16", "k": 90.9}, {"d": "2024-05-24", "k": 90.75}, {"d": "2024-05-31", "k": 96.55}, {"d": "2024-06-07", "k": 88.3}, {"d": "2024-06-14", "k": 87.0}, {"d": "2024-06-21", "k": 87.25}, {"d": "2024-06-28", "k": 96.75}, {"d": "2024-07-05", "k": 100.7}, {"d": "2024-07-12", "k": 100.0}, {"d": "2024-07-19", "k": 104.3}, {"d": "2024-07-26", "k": 107.0}, {"d": "2024-08-02", "k": 106.2}, {"d": "2024-08-09", "k": 101.5}, {"d": "2024-08-16", "k": 98.85}, {"d": "2024-08-23", "k": 99.6}, {"d": "2024-08-30", "k": 98.7}, {"d": "2024-09-06", "k": 93.0}, {"d": "2024-09-13", "k": 93.55}, {"d": "2024-09-20", "k": 91.1}, {"d": "2024-09-27", "k": 85.85}, {"d": "2024-10-04", "k": 93.65}, {"d": "2024-10-11", "k": 94.35}, {"d": "2024-10-18", "k": 89.65}, {"d": "2024-10-25", "k": 86.8}, {"d": "2024-11-01", "k": 87.65}, {"d": "2024-11-08", "k": 91.2}, {"d": "2024-11-15", "k": 89.35}, {"d": "2024-11-22", "k": 87.3}, {"d": "2024-11-29", "k": 85.0}, {"d": "2024-12-06", "k": 81.0}, {"d": "2024-12-13", "k": 82.8}, {"d": "2024-12-20", "k": 82.4}, {"d": "2024-12-27", "k": 84.0}, {"d": "2025-01-03", "k": 89.2}, {"d": "2025-01-10", "k": 94.5}, {"d": "2025-01-17", "k": 94.2}, {"d": "2025-01-24", "k": 92.7}, {"d": "2025-01-31", "k": 95.4}, {"d": "2025-02-07", "k": 93.85}, {"d": "2025-02-14", "k": 91.75}, {"d": "2025-02-21", "k": 91.4}, {"d": "2025-02-28", "k": 88.4}, {"d": "2025-03-07", "k": 84.15}, {"d": "2025-03-14", "k": 83.35}, {"d": "2025-03-21", "k": 92.0}, {"d": "2025-03-28", "k": 94.5}, {"d": "2025-04-04", "k": 79.6}, {"d": "2025-04-11", "k": 76.8}, {"d": "2025-04-16", "k": 80.3}, {"d": "2025-04-25", "k": 81.0}, {"d": "2025-05-02", "k": 82.95}, {"d": "2025-05-09", "k": 82.45}, {"d": "2025-05-16", "k": 92.0}, {"d": "2025-05-23", "k": 86.05}, {"d": "2025-05-30", "k": 88.95}, {"d": "2025-06-06", "k": 89.2}, {"d": "2025-06-13", "k": 90.8}, {"d": "2025-06-20", "k": 89.9}, {"d": "2025-06-27", "k": 88.65}, {"d": "2025-07-04", "k": 90.5}, {"d": "2025-07-11", "k": 92.0}, {"d": "2025-07-18", "k": 90.0}, {"d": "2025-07-25", "k": 92.35}, {"d": "2025-08-01", "k": 93.25}, {"d": "2025-08-08", "k": 94.85}, {"d": "2025-08-15", "k": 93.55}, {"d": "2025-08-22", "k": 100.0}, {"d": "2025-08-29", "k": 98.0}, {"d": "2025-09-05", "k": 97.05}, {"d": "2025-09-12", "k": 97.15}, {"d": "2025-09-19", "k": 97.2}, {"d": "2025-09-26", "k": 99.8}, {"d": "2025-10-03", "k": 99.5}, {"d": "2025-10-10", "k": 96.65}, {"d": "2025-10-17", "k": 88.8}, {"d": "2025-10-24", "k": 89.65}, {"d": "2025-10-31", "k": 90.9}, {"d": "2025-11-07", "k": 95.8}, {"d": "2025-11-14", "k": 99.6}, {"d": "2025-11-21", "k": 95.65}, {"d": "2025-11-28", "k": 94.1}, {"d": "2025-12-05", "k": 96.0}, {"d": "2025-12-12", "k": 94.2}, {"d": "2025-12-19", "k": 91.2}, {"d": "2025-12-23", "k": 94.25}, {"d": "2026-01-02", "k": 96.0}, {"d": "2026-01-09", "k": 101.4}, {"d": "2026-01-16", "k": 109.1}, {"d": "2026-01-23", "k": 110.8}, {"d": "2026-01-30", "k": 112.8}, {"d": "2026-02-06", "k": 114.3}, {"d": "2026-02-13", "k": 113.9}, {"d": "2026-02-20", "k": 126.5}, {"d": "2026-02-27", "k": 126.6}, {"d": "2026-03-06", "k": 122.8}, {"d": "2026-03-13", "k": 124.5}, {"d": "2026-03-20", "k": 127.7}, {"d": "2026-03-27", "k": 135.0}, {"d": "2026-04-01", "k": 137.3}, {"d": "2026-04-10", "k": 137.8}, {"d": "2026-04-17", "k": 132.5}, {"d": "2026-04-24", "k": 137.6}, {"d": "2026-04-30", "k": 137.4}, {"d": "2026-05-08", "k": 136.2}, {"d": "2026-05-15", "k": 142.0}, {"d": "2026-05-22", "k": 128.9}, {"d": "2026-05-29", "k": 119.6}, {"d": "2026-06-05", "k": 123.5}, {"d": "2026-06-12", "k": 121.7}, {"d": "2026-06-19", "k": 118.1}, {"d": "2026-06-26", "k": 114.1}, {"d": "2026-07-03", "k": 120.1}, {"d": "2026-07-10", "k": 122.6}, {"d": "2026-07-17", "k": 121.1}, {"d": "2026-07-24", "k": 125.8}, {"d": "2026-07-31", "k": 124.5}, {"d": "2026-08-07", "k": 125.3}, {"d": "2026-08-14", "k": 134.4}, {"d": "2026-08-21", "k": 133.0}, {"d": "2026-08-28", "k": 130.0}, {"d": "2026-09-04", "k": 132.8}, {"d": "2026-09-11", "k": 133.3}, {"d": "2026-09-18", "k": 135.8}, {"d": "2026-09-25", "k": 131.0}, {"d": "2026-10-02", "k": 127.8}, {"d": "2026-10-09", "k": 130.6}, {"d": "2026-10-16", "k": 131.1}, {"d": "2026-10-23", "k": 128.5}, {"d": "2026-10-30", "k": 132.0}, {"d": "2026-11-06", "k": 122.1}, {"d": "2026-11-13", "k": 127.1}, {"d": "2026-11-20", "k": 124.0}, {"d": "2026-11-27", "k": 137.8}, {"d": "2026-12-04", "k": 141.2}, {"d": "2026-12-11", "k": 140.6}, {"d": "2026-12-18", "k": 145.2}, {"d": "2026-12-23", "k": 150.1}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -514,7 +531,26 @@
       var cv=document.getElementById('kurs-canvas-DOF'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){return u[0]>=da[0]&&u[0]<=da[n-1];});
+      var bel=ub.map(function(u){return u[1].toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){
+        var j=da.findIndex(function(d){return d>=u[0];});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      });
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){return pL+i/(n-1)*(CW-pL-pR);};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));});
+      var plass=ub.length>0&&bel.every(function(b,k){
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      });
+      if(plass) { pB+=20; CH+=20; }
+      var note=document.getElementById('kurs-note-DOF');
+      if(note) { note.hidden=!ub.length; note.textContent=plass?'Sirklene er ex-datoene, med utbytte i kroner under.':'Sirklene er ex-datoene.'; }
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){return pL+i/(n-1)*(CW-pL-pR);};
@@ -535,6 +571,18 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      });
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'.'+d.slice(0,2),sx(i),CH-8);});
     }
@@ -545,6 +593,10 @@
       });
     });
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    });
   })();
   </script>
 </div>
@@ -587,7 +639,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
 
   
 
-  <div class="utbetalingsaar-seksjon"><h2>Utbyttet gjennom året</h2><div class="mnd-strip"><div class="mnd-celle"><span>jan</span></div><div class="mnd-celle mnd-ja"><span>feb</span></div><div class="mnd-celle"><span>mar</span></div><div class="mnd-celle"><span>apr</span></div><div class="mnd-celle mnd-ja"><span>mai</span></div><div class="mnd-celle"><span>jun</span></div><div class="mnd-celle"><span>jul</span></div><div class="mnd-celle mnd-ja"><span>aug</span></div><div class="mnd-celle"><span>sep</span></div><div class="mnd-celle"><span>okt</span></div><div class="mnd-celle mnd-ja"><span>nov</span></div><div class="mnd-celle"><span>des</span></div></div><p>DOF Group ASA betaler ut fire ganger i året, med ex-dato i februar, mai, august og november. Grovt regnet blir det 3,55 kroner per aksje hver gang. Månedene er ex-datoene i 2026. Selve pengene kommer som regel én til to uker etter ex-datoen, så en ex-dato sent i måneden betales ut i den neste.</p></div>
+  <div class="utbetalingsaar-seksjon"><h2>Utbyttet gjennom året</h2><p>DOF Group ASA betaler ut fire ganger i året, med ex-dato i februar, mai, august og november. Grovt regnet blir det 3,55 kroner per aksje hver gang. Månedene er ex-datoene i 2026. Selve pengene kommer som regel én til to uker etter ex-datoen, så en ex-dato sent i måneden betales ut i den neste.</p></div>
 
   <div class="vurdering-seksjon"><h2>Vurdering som utbytteaksje</h2><p class="vurdering-tekst">Yielden på 9,5 % er nær sektorsnittet for Energitjenester (8,6 %).</p></div><div class="driver-seksjon"><h2>Hva driver utbyttet i DOF?</h2><p class="driver-tekst">Aktivitetsnivået på norsk sokkel og internasjonalt offshore er den primære driveren. Oljepris påvirker kundenes vilje til å sette i gang nye prosjekter. Kontraktsdekning og dag-rater for rigger og fartøy gir direkte innsikt i inntjeningsutsiktene.</p><p class="driver-tekst">Med 2 år med utbytte er historikken hos DOF Group ASA fortsatt kort, så utbyttepolitikken er ikke ferdig prøvd. Utbyttet går ex kvartalsvis, i februar, mai, august og november.</p></div>
 

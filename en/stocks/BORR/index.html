@@ -82,6 +82,24 @@
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -156,12 +174,6 @@
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -258,6 +270,9 @@
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -410,7 +425,7 @@
   <section id="oversikt" class="les">
   
 <div class="kurs-lenker">
-  <h2>Price chart</h2>
+  <h2>Price and dividends</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">1Y</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -420,8 +435,10 @@
   </div>
   <div id="kurs-header-BORR" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-BORR" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-BORR" class="kurs-note" hidden></p>
   <script>
   (function() {
+    var UTB = [["2024-01-02", 0.524], ["2024-03-01", 0.4976], ["2024-05-31", 0.9951], ["2024-08-21", 0.9951], ["2024-11-28", 0.199]];
     var ALLE = [{"d": "2021-12-23", "k": 17.83}, {"d": "2021-12-30", "k": 18.75}, {"d": "2022-01-07", "k": 20.15}, {"d": "2022-01-14", "k": 19.37}, {"d": "2022-01-21", "k": 18.2}, {"d": "2022-01-28", "k": 18.3}, {"d": "2022-02-04", "k": 20.23}, {"d": "2022-02-11", "k": 21.36}, {"d": "2022-02-18", "k": 18.04}, {"d": "2022-02-25", "k": 18.54}, {"d": "2022-03-04", "k": 25.69}, {"d": "2022-03-11", "k": 28.29}, {"d": "2022-03-18", "k": 27.2}, {"d": "2022-03-25", "k": 29.91}, {"d": "2022-04-01", "k": 33.9}, {"d": "2022-04-08", "k": 34.94}, {"d": "2022-04-13", "k": 36.9}, {"d": "2022-04-22", "k": 37.81}, {"d": "2022-04-29", "k": 38.82}, {"d": "2022-05-06", "k": 44.29}, {"d": "2022-05-13", "k": 47.5}, {"d": "2022-05-20", "k": 49.3}, {"d": "2022-05-27", "k": 48.28}, {"d": "2022-06-03", "k": 62.01}, {"d": "2022-06-10", "k": 60.13}, {"d": "2022-06-17", "k": 55.13}, {"d": "2022-06-24", "k": 53.14}, {"d": "2022-07-01", "k": 37.71}, {"d": "2022-07-08", "k": 38.85}, {"d": "2022-07-15", "k": 27.7}, {"d": "2022-07-22", "k": 26.88}, {"d": "2022-07-29", "k": 35.02}, {"d": "2022-08-05", "k": 40.38}, {"d": "2022-08-12", "k": 38.02}, {"d": "2022-08-19", "k": 36.96}, {"d": "2022-08-26", "k": 39.21}, {"d": "2022-09-02", "k": 42.9}, {"d": "2022-09-09", "k": 40.1}, {"d": "2022-09-16", "k": 40.51}, {"d": "2022-09-23", "k": 35.4}, {"d": "2022-09-30", "k": 36.84}, {"d": "2022-10-07", "k": 43.24}, {"d": "2022-10-14", "k": 39.1}, {"d": "2022-10-21", "k": 40.39}, {"d": "2022-10-28", "k": 46.28}, {"d": "2022-11-04", "k": 52.23}, {"d": "2022-11-11", "k": 49.99}, {"d": "2022-11-18", "k": 47.06}, {"d": "2022-11-25", "k": 46.51}, {"d": "2022-12-02", "k": 47.9}, {"d": "2022-12-09", "k": 41.81}, {"d": "2022-12-16", "k": 43.74}, {"d": "2022-12-23", "k": 47.74}, {"d": "2022-12-30", "k": 53.35}, {"d": "2023-01-06", "k": 51.3}, {"d": "2023-01-13", "k": 55.45}, {"d": "2023-01-20", "k": 57.98}, {"d": "2023-01-27", "k": 59.68}, {"d": "2023-02-03", "k": 59.79}, {"d": "2023-02-10", "k": 63.8}, {"d": "2023-02-17", "k": 70.07}, {"d": "2023-02-24", "k": 70.0}, {"d": "2023-03-03", "k": 77.86}, {"d": "2023-03-10", "k": 75.27}, {"d": "2023-03-17", "k": 71.37}, {"d": "2023-03-24", "k": 73.92}, {"d": "2023-03-31", "k": 80.01}, {"d": "2023-04-05", "k": 80.6}, {"d": "2023-04-14", "k": 79.05}, {"d": "2023-04-21", "k": 75.2}, {"d": "2023-04-28", "k": 73.6}, {"d": "2023-05-05", "k": 75.55}, {"d": "2023-05-12", "k": 73.1}, {"d": "2023-05-19", "k": 79.6}, {"d": "2023-05-26", "k": 81.1}, {"d": "2023-06-02", "k": 82.45}, {"d": "2023-06-09", "k": 79.05}, {"d": "2023-06-16", "k": 73.85}, {"d": "2023-06-23", "k": 71.0}, {"d": "2023-06-30", "k": 78.7}, {"d": "2023-07-07", "k": 77.6}, {"d": "2023-07-14", "k": 79.95}, {"d": "2023-07-21", "k": 79.5}, {"d": "2023-07-28", "k": 83.35}, {"d": "2023-08-04", "k": 89.5}, {"d": "2023-08-11", "k": 87.35}, {"d": "2023-08-18", "k": 78.6}, {"d": "2023-08-25", "k": 74.0}, {"d": "2023-09-01", "k": 76.9}, {"d": "2023-09-08", "k": 74.55}, {"d": "2023-09-15", "k": 80.8}, {"d": "2023-09-22", "k": 75.3}, {"d": "2023-09-29", "k": 75.2}, {"d": "2023-10-06", "k": 73.0}, {"d": "2023-10-13", "k": 79.0}, {"d": "2023-10-20", "k": 74.95}, {"d": "2023-10-27", "k": 67.75}, {"d": "2023-11-03", "k": 70.2}, {"d": "2023-11-10", "k": 67.0}, {"d": "2023-11-17", "k": 68.25}, {"d": "2023-11-24", "k": 68.9}, {"d": "2023-12-01", "k": 67.55}, {"d": "2023-12-08", "k": 65.65}, {"d": "2023-12-15", "k": 72.75}, {"d": "2023-12-22", "k": 74.25}, {"d": "2023-12-29", "k": 75.85}, {"d": "2024-01-05", "k": 72.8}, {"d": "2024-01-12", "k": 68.55}, {"d": "2024-01-19", "k": 69.7}, {"d": "2024-01-26", "k": 75.6}, {"d": "2024-02-02", "k": 62.75}, {"d": "2024-02-09", "k": 67.3}, {"d": "2024-02-16", "k": 68.0}, {"d": "2024-02-23", "k": 65.8}, {"d": "2024-03-01", "k": 64.65}, {"d": "2024-03-08", "k": 67.5}, {"d": "2024-03-15", "k": 73.7}, {"d": "2024-03-22", "k": 73.8}, {"d": "2024-03-27", "k": 69.0}, {"d": "2024-04-05", "k": 61.75}, {"d": "2024-04-12", "k": 63.7}, {"d": "2024-04-19", "k": 60.4}, {"d": "2024-04-26", "k": 60.5}, {"d": "2024-05-03", "k": 58.25}, {"d": "2024-05-10", "k": 63.75}, {"d": "2024-05-16", "k": 62.2}, {"d": "2024-05-24", "k": 71.55}, {"d": "2024-05-31", "k": 70.1}, {"d": "2024-06-07", "k": 67.9}, {"d": "2024-06-14", "k": 67.1}, {"d": "2024-06-21", "k": 66.8}, {"d": "2024-06-28", "k": 68.7}, {"d": "2024-07-05", "k": 66.85}, {"d": "2024-07-12", "k": 70.55}, {"d": "2024-07-19", "k": 73.35}, {"d": "2024-07-26", "k": 74.3}, {"d": "2024-08-02", "k": 67.3}, {"d": "2024-08-09", "k": 65.9}, {"d": "2024-08-16", "k": 67.4}, {"d": "2024-08-23", "k": 65.75}, {"d": "2024-08-30", "k": 62.95}, {"d": "2024-09-06", "k": 58.65}, {"d": "2024-09-13", "k": 59.25}, {"d": "2024-09-20", "k": 59.95}, {"d": "2024-09-27", "k": 57.9}, {"d": "2024-10-04", "k": 60.05}, {"d": "2024-10-11", "k": 56.75}, {"d": "2024-10-18", "k": 56.35}, {"d": "2024-10-25", "k": 52.55}, {"d": "2024-11-01", "k": 45.24}, {"d": "2024-11-08", "k": 42.36}, {"d": "2024-11-15", "k": 44.86}, {"d": "2024-11-22", "k": 44.78}, {"d": "2024-11-29", "k": 42.0}, {"d": "2024-12-06", "k": 36.74}, {"d": "2024-12-13", "k": 42.02}, {"d": "2024-12-20", "k": 39.58}, {"d": "2024-12-27", "k": 40.3}, {"d": "2024-12-30", "k": 40.56}, {"d": "2025-12-19", "k": 39.5}, {"d": "2025-12-23", "k": 40.62}, {"d": "2026-01-02", "k": 40.88}, {"d": "2026-01-09", "k": 43.62}, {"d": "2026-01-16", "k": 43.97}, {"d": "2026-01-23", "k": 45.0}, {"d": "2026-01-30", "k": 44.06}, {"d": "2026-02-06", "k": 49.5}, {"d": "2026-02-13", "k": 52.14}, {"d": "2026-02-20", "k": 57.14}, {"d": "2026-02-27", "k": 56.56}, {"d": "2026-03-06", "k": 54.82}, {"d": "2026-03-13", "k": 49.13}, {"d": "2026-03-20", "k": 45.53}, {"d": "2026-03-27", "k": 58.6}, {"d": "2026-04-01", "k": 56.5}, {"d": "2026-04-10", "k": 55.58}, {"d": "2026-04-17", "k": 51.42}, {"d": "2026-04-24", "k": 52.17}, {"d": "2026-04-30", "k": 56.52}, {"d": "2026-05-08", "k": 53.13}, {"d": "2026-05-15", "k": 57.45}, {"d": "2026-05-22", "k": 51.24}, {"d": "2026-05-29", "k": 46.8}, {"d": "2026-06-05", "k": 46.58}, {"d": "2026-06-12", "k": 44.4}, {"d": "2026-06-19", "k": 42.5}, {"d": "2026-06-26", "k": 42.87}, {"d": "2026-07-03", "k": 44.1}, {"d": "2026-07-10", "k": 41.99}, {"d": "2026-07-17", "k": 40.4}, {"d": "2026-07-24", "k": 41.38}, {"d": "2026-07-31", "k": 37.56}, {"d": "2026-08-07", "k": 36.7}, {"d": "2026-08-14", "k": 41.53}, {"d": "2026-08-21", "k": 41.86}, {"d": "2026-08-28", "k": 41.63}, {"d": "2026-09-04", "k": 42.69}, {"d": "2026-09-11", "k": 39.71}, {"d": "2026-09-18", "k": 41.85}, {"d": "2026-09-25", "k": 39.97}, {"d": "2026-10-02", "k": 37.96}, {"d": "2026-10-09", "k": 44.58}, {"d": "2026-10-16", "k": 43.23}, {"d": "2026-10-23", "k": 39.85}, {"d": "2026-10-30", "k": 37.1}, {"d": "2026-11-06", "k": 31.29}, {"d": "2026-11-13", "k": 32.15}, {"d": "2026-11-20", "k": 34.24}, {"d": "2026-11-27", "k": 40.42}, {"d": "2026-12-04", "k": 45.95}, {"d": "2026-12-11", "k": 44.2}, {"d": "2026-12-18", "k": 46.65}, {"d": "2026-12-23", "k": 48.65}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -472,7 +489,26 @@
       var cv=document.getElementById('kurs-canvas-BORR'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){return u[0]>=da[0]&&u[0]<=da[n-1];});
+      var bel=ub.map(function(u){return u[1].toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){
+        var j=da.findIndex(function(d){return d>=u[0];});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      });
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){return pL+i/(n-1)*(CW-pL-pR);};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));});
+      var plass=ub.length>0&&bel.every(function(b,k){
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      });
+      if(plass) { pB+=20; CH+=20; }
+      var note=document.getElementById('kurs-note-BORR');
+      if(note) { note.hidden=!ub.length; note.textContent=plass?'The circles are ex-dividend dates, with the dividend in NOK below.':'The circles are ex-dividend dates.'; }
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){return pL+i/(n-1)*(CW-pL-pR);};
@@ -493,6 +529,18 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      });
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'/'+d.slice(0,2),sx(i),CH-8);});
     }
@@ -503,6 +551,10 @@
       });
     });
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    });
   })();
   </script>
 </div>
@@ -517,7 +569,7 @@
   <p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the <a href="/en/dividend-calendar/">dividend calendar</a>.</p>
   <h2 id="history">Dividend history</h2><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody><tr><td>2024</td><td>NOK 3.21</td><td>6.60%</td></tr></tbody></table></div>
   
-  <div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2><div class="mnd-strip"><div class="mnd-celle mnd-ja"><span>Jan</span></div><div class="mnd-celle"><span>Feb</span></div><div class="mnd-celle mnd-ja"><span>Mar</span></div><div class="mnd-celle"><span>Apr</span></div><div class="mnd-celle mnd-ja"><span>May</span></div><div class="mnd-celle"><span>Jun</span></div><div class="mnd-celle"><span>Jul</span></div><div class="mnd-celle mnd-ja"><span>Aug</span></div><div class="mnd-celle"><span>Sep</span></div><div class="mnd-celle"><span>Oct</span></div><div class="mnd-celle mnd-ja"><span>Nov</span></div><div class="mnd-celle"><span>Dec</span></div></div><p>In 2024, the ex-dividend dates of Borr Drilling Limited fell in January, March, May, August and November. The months are the ex-dividend dates in 2024. The money itself usually arrives one to two weeks after the ex-dividend date, so an ex-dividend date late in the month is paid in the next.</p></div>
+  <div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2><p>In 2024, the ex-dividend dates of Borr Drilling Limited fell in January, March, May, August and November. The months are the ex-dividend dates in 2024. The money itself usually arrives one to two weeks after the ex-dividend date, so an ex-dividend date late in the month is paid in the next.</p></div>
   <h2 id="tax">Tax for investors outside Norway</h2><p class="les">Borr Drilling is registered in Bermuda. Norwegian withholding tax is deducted by Norwegian companies, so the rules of Bermuda apply instead. Bermuda does not withhold tax on dividends. Your own country may also tax the dividend.</p>
   </section>
 

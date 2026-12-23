@@ -82,6 +82,24 @@
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -156,12 +174,6 @@
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -258,6 +270,9 @@
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -403,14 +418,14 @@
   
   <p class="ingress les">Capital Tankers pays NOK 7.00 per share a year (last 12 months), a yield of 3.69% at today&#x27;s price. The ex-dividend date has usually been in June, September and December.</p>
 
-  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">189.88<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Change from previous close, up">+1.88 (+1.00%)</span> <span class="kh-meta-dato">Price 23 Dec 2026</span></div></div><div class="kh-spenn" aria-label="52-week range from 113.00 to 215.95"><span class="kh-spenn-tekst">52 weeks</span><span class="kh-spenn-tall">113.00</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:74.7%"></span></span><span class="kh-spenn-tall">215.95</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>3.69%</dd></div><div><dt>Dividend/share</dt><dd>7.00 NOK</dd><span class="kh-note">last 12 months</span></div><div><dt>Ex-date</dt><dd><span class="kh-ukjent">Not known</span></dd></div></dl></div>
+  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">189.88<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Change from previous close, up">+1.88 (+1.00%)</span> <span class="kh-meta-dato">Price 23 Dec 2026</span></div></div><div class="kh-spenn" aria-label="52-week range from 113.00 to 215.95"><span class="kh-spenn-tekst">52 weeks</span><span class="kh-spenn-tall">113.00</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:74.7%"></span></span><span class="kh-spenn-tall">215.95</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>3.69%</dd></div><div><dt>Dividend/share</dt><dd>7.00 NOK</dd><span class="kh-note">last 12 months</span></div><div><dt>Ex-date</dt><dd><span class="kh-ukjent">Not known</span></dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-dividend, last 12 months</span><span>Latest: 9 Dec 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-dividend, last 12 months: June, September and December. Latest: 9 Dec 2026."><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>F</span><span class="ab-nei"><i></i>M</span><span class="ab-nei"><i></i>A</span><span class="ab-nei"><i></i>M</span><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>A</span><span class="ab-ja"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-nei"><i></i>N</span><span class="ab-ja"><i></i>D</span></div></div></div>
 
   <nav class="ak-tabnav" id="ak-tabnav" aria-label="Page sections"><a href="#oversikt" class="ak-tab aktiv">Overview</a><a href="#utbytte" class="ak-tab">Dividends</a><a href="#nokkeltall" class="ak-tab">Key figures</a><a href="#faq" class="ak-tab">FAQ</a><a href="/en/stocks/CAPT/reports/" class="ak-side">Reports</a></nav>
 
   <section id="oversikt" class="les">
   
 <div class="kurs-lenker">
-  <h2>Price chart</h2>
+  <h2>Price and dividends</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">1Y</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -420,8 +435,10 @@
   </div>
   <div id="kurs-header-CAPT" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-CAPT" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-CAPT" class="kurs-note" hidden></p>
   <script>
   (function() {
+    var UTB = [["2026-06-04", 0.5], ["2026-09-10", 3.0], ["2026-12-09", 3.5]];
     var ALLE = [{"d": "2026-04-24", "k": 126.64}, {"d": "2026-04-30", "k": 126.0}, {"d": "2026-05-08", "k": 123.64}, {"d": "2026-05-15", "k": 122.0}, {"d": "2026-05-22", "k": 126.8}, {"d": "2026-05-29", "k": 124.22}, {"d": "2026-06-05", "k": 116.36}, {"d": "2026-06-12", "k": 119.94}, {"d": "2026-06-19", "k": 128.26}, {"d": "2026-06-26", "k": 126.9}, {"d": "2026-07-03", "k": 134.32}, {"d": "2026-07-10", "k": 127.28}, {"d": "2026-07-17", "k": 122.5}, {"d": "2026-07-24", "k": 124.58}, {"d": "2026-07-31", "k": 128.02}, {"d": "2026-08-07", "k": 132.28}, {"d": "2026-08-14", "k": 138.5}, {"d": "2026-08-21", "k": 157.0}, {"d": "2026-08-28", "k": 154.16}, {"d": "2026-09-04", "k": 172.94}, {"d": "2026-09-11", "k": 175.54}, {"d": "2026-09-18", "k": 185.52}, {"d": "2026-09-25", "k": 168.5}, {"d": "2026-10-02", "k": 184.5}, {"d": "2026-10-09", "k": 196.64}, {"d": "2026-10-16", "k": 195.1}, {"d": "2026-10-23", "k": 194.7}, {"d": "2026-10-30", "k": 206.85}, {"d": "2026-11-06", "k": 178.0}, {"d": "2026-11-13", "k": 169.98}, {"d": "2026-11-20", "k": 164.28}, {"d": "2026-11-27", "k": 177.34}, {"d": "2026-12-04", "k": 183.94}, {"d": "2026-12-11", "k": 172.14}, {"d": "2026-12-18", "k": 183.0}, {"d": "2026-12-23", "k": 189.88}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -472,7 +489,26 @@
       var cv=document.getElementById('kurs-canvas-CAPT'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){return u[0]>=da[0]&&u[0]<=da[n-1];});
+      var bel=ub.map(function(u){return u[1].toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){
+        var j=da.findIndex(function(d){return d>=u[0];});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      });
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){return pL+i/(n-1)*(CW-pL-pR);};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));});
+      var plass=ub.length>0&&bel.every(function(b,k){
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      });
+      if(plass) { pB+=20; CH+=20; }
+      var note=document.getElementById('kurs-note-CAPT');
+      if(note) { note.hidden=!ub.length; note.textContent=plass?'The circles are ex-dividend dates, with the dividend in NOK below.':'The circles are ex-dividend dates.'; }
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){return pL+i/(n-1)*(CW-pL-pR);};
@@ -493,6 +529,18 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      });
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'/'+d.slice(0,2),sx(i),CH-8);});
     }
@@ -503,6 +551,10 @@
       });
     });
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    });
   })();
   </script>
 </div>
@@ -517,7 +569,7 @@
   <div class="analyse"><h2>Yield against the sector</h2><p>At 3.69% the yield is below the average for Shipping, 9.52%, counted over the companies that pay a dividend. No ex-dividend date has been announced yet.</p></div><p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the <a href="/en/dividend-calendar/">dividend calendar</a>.</p>
   <h2 id="history">Dividend history</h2><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody><tr><td>2026 <span class="hist-paagaar">so far this year</span></td><td>NOK 7.00</td><td>3.69%</td></tr></tbody></table></div>
   
-  <div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2><div class="mnd-strip"><div class="mnd-celle"><span>Jan</span></div><div class="mnd-celle"><span>Feb</span></div><div class="mnd-celle"><span>Mar</span></div><div class="mnd-celle"><span>Apr</span></div><div class="mnd-celle"><span>May</span></div><div class="mnd-celle mnd-ja"><span>Jun</span></div><div class="mnd-celle"><span>Jul</span></div><div class="mnd-celle"><span>Aug</span></div><div class="mnd-celle mnd-ja"><span>Sep</span></div><div class="mnd-celle"><span>Oct</span></div><div class="mnd-celle"><span>Nov</span></div><div class="mnd-celle mnd-ja"><span>Dec</span></div></div><p>In 2026, the ex-dividend dates of Capital Tankers Corp. fell in among others, June, September and December. The months are the ex-dividend dates in 2026. The money itself usually arrives one to two weeks after the ex-dividend date, so an ex-dividend date late in the month is paid in the next.</p></div>
+  <div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2><p>In 2026, the ex-dividend dates of Capital Tankers Corp. fell in among others, June, September and December. The months are the ex-dividend dates in 2026. The money itself usually arrives one to two weeks after the ex-dividend date, so an ex-dividend date late in the month is paid in the next.</p></div>
   <h2 id="tax">Tax for investors outside Norway</h2><p class="les">Capital Tankers is registered in the Marshall Islands. Norwegian withholding tax is deducted by Norwegian companies, so the rules of the Marshall Islands apply instead. Your own country may also tax the dividend. The latest payment was a return of paid-in capital rather than a dividend. Check how your country treats it.</p>
   </section>
 
@@ -528,7 +580,7 @@
 
   <section id="read-more" class="les"><h2>Read more</h2><ul><li><a href="/en/articles/what-is-the-ex-dividend-date/" class="inline-flex items-center min-h-11 py-1.5">What the ex-dividend date is, and the last day to buy</a></li><li><a href="/en/articles/what-is-payout-ratio/" class="inline-flex items-center min-h-11 py-1.5">What a payout ratio above 100% means</a></li><li><a href="/en/articles/norwegian-shipping-stocks/" class="inline-flex items-center min-h-11 py-1.5">Why dividends from shipping companies swing so much</a></li></ul></section>
 
-  <div class="relaterte"><h2>Other shipping stocks with a dividend</h2><div class="rel-grid"><a href="/en/stocks/OET/" class="rel-kort"><span class="rel-ticker">OET</span><span class="rel-navn">Okeanis Eco Tankers</span><span class="rel-yield">18.1%</span></a><a href="/en/stocks/FRO/" class="rel-kort"><span class="rel-ticker">FRO</span><span class="rel-navn">Frontline</span><span class="rel-yield">15.2%</span></a><a href="/en/stocks/BWLPG/" class="rel-kort"><span class="rel-ticker">BWLPG</span><span class="rel-navn">BW LPG</span><span class="rel-yield">14.9%</span></a><a href="/en/stocks/HUNT/" class="rel-kort"><span class="rel-ticker">HUNT</span><span class="rel-navn">Hunter</span><span class="rel-yield">13.0%</span></a></div></div>
+  <div class="relaterte"><h2>Other shipping stocks with a dividend</h2><div class="rel-grid"><a href="/en/stocks/OET/" class="rel-kort"><span class="rel-ticker">OET</span><span class="rel-navn">Okeanis Eco Tankers</span><span class="rel-yield">18.2%</span></a><a href="/en/stocks/FRO/" class="rel-kort"><span class="rel-ticker">FRO</span><span class="rel-navn">Frontline</span><span class="rel-yield">15.2%</span></a><a href="/en/stocks/BWLPG/" class="rel-kort"><span class="rel-ticker">BWLPG</span><span class="rel-navn">BW LPG</span><span class="rel-yield">14.9%</span></a><a href="/en/stocks/HUNT/" class="rel-kort"><span class="rel-ticker">HUNT</span><span class="rel-navn">Hunter</span><span class="rel-yield">13.0%</span></a></div></div>
 
   <div class="norsk-boks les">
     <p>More analysis of the dividend

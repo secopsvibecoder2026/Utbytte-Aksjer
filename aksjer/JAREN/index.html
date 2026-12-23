@@ -150,6 +150,24 @@
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -224,12 +242,6 @@
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -326,6 +338,9 @@
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -434,7 +449,7 @@
   <p class="sub">Jæren Sparebank (JAREN) · Finans · Årlig utbytte · Oslo Børs</p>
   <p class="ingress les">Jæren Sparebank betaler 20,00 kr per aksje i året, en direkteavkastning på 6,31 % med dagens kurs. Neste ex-dato er ikke kjent ennå.</p>
 
-  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">317,00<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Endring fra forrige sluttkurs, opp">+1,45 (+0,46 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 310,05 til 388,95"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">310,05</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:8.8%"></span></span><span class="kh-spenn-tall">388,95</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>6,31 %</dd></div><div><dt>Utbytte/aksje</dt><dd>20,00 NOK</dd></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl></div>
+  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">317,00<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Endring fra forrige sluttkurs, opp">+1,45 (+0,46 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 310,05 til 388,95"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">310,05</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:8.8%"></span></span><span class="kh-spenn-tall">388,95</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>6,31 %</dd></div><div><dt>Utbytte/aksje</dt><dd>20,00 NOK</dd></div><div><dt>Ex-dato</dt><dd><span class="kh-ukjent">Ikke kjent</span></dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-utbytte siste 12 måneder</span><span>Siste: 27. mar 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-utbytte siste 12 måneder: mars. Siste: 27. mar 2026."><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>F</span><span class="ab-ja"><i></i>M</span><span class="ab-nei"><i></i>A</span><span class="ab-nei"><i></i>M</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>A</span><span class="ab-nei"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-nei"><i></i>N</span><span class="ab-nei"><i></i>D</span></div></div></div>
   <p class="kurs-varsel" id="kurs-varsel" data-kursdag="2026-12-23" data-fridager="2026-12-24,2026-12-25,2026-12-26,2026-12-31,2027-01-01,2027-03-25,2027-03-26,2027-03-29,2027-05-01,2027-05-06,2027-05-17,2027-12-24,2027-12-25,2027-12-26,2027-12-31" role="status" hidden></p><script src="/assets/kursferskhet.js" defer></script>
 
   <nav class="ak-tabnav" id="ak-tabnav" aria-label="Sideseksjoner">
@@ -452,7 +467,7 @@
 
   
 <div class="kurs-lenker">
-  <h2>Kursgraf</h2>
+  <h2>Kurs og utbytte</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">1 år</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -462,8 +477,10 @@
   </div>
   <div id="kurs-header-JAREN" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-JAREN" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-JAREN" class="kurs-note" hidden></p>
   <script>
   (function() {
+    var UTB = [["2022-04-01", 11.0], ["2023-03-31", 12.5], ["2024-04-05", 16.0], ["2025-04-11", 20.0], ["2026-03-27", 20.0]];
     var ALLE = [{"d": "2022-01-07", "k": 218.0}, {"d": "2022-01-14", "k": 226.0}, {"d": "2022-01-21", "k": 220.0}, {"d": "2022-01-28", "k": 230.0}, {"d": "2022-02-04", "k": 230.0}, {"d": "2022-02-11", "k": 244.0}, {"d": "2022-02-18", "k": 250.0}, {"d": "2022-02-25", "k": 248.0}, {"d": "2022-03-04", "k": 244.0}, {"d": "2022-03-11", "k": 254.0}, {"d": "2022-03-18", "k": 252.0}, {"d": "2022-03-25", "k": 262.0}, {"d": "2022-04-01", "k": 250.0}, {"d": "2022-04-08", "k": 246.0}, {"d": "2022-04-13", "k": 250.0}, {"d": "2022-04-22", "k": 248.0}, {"d": "2022-04-29", "k": 250.0}, {"d": "2022-05-06", "k": 238.0}, {"d": "2022-05-13", "k": 238.0}, {"d": "2022-05-20", "k": 230.0}, {"d": "2022-05-27", "k": 234.0}, {"d": "2022-06-03", "k": 232.0}, {"d": "2022-06-10", "k": 234.0}, {"d": "2022-06-17", "k": 230.0}, {"d": "2022-06-24", "k": 226.0}, {"d": "2022-07-01", "k": 230.0}, {"d": "2022-07-08", "k": 230.0}, {"d": "2022-07-15", "k": 234.0}, {"d": "2022-07-22", "k": 232.0}, {"d": "2022-07-29", "k": 234.0}, {"d": "2022-08-05", "k": 244.0}, {"d": "2022-08-12", "k": 242.0}, {"d": "2022-08-19", "k": 240.0}, {"d": "2022-08-26", "k": 240.0}, {"d": "2022-09-02", "k": 236.0}, {"d": "2022-09-09", "k": 234.0}, {"d": "2022-09-16", "k": 238.0}, {"d": "2022-09-23", "k": 232.0}, {"d": "2022-09-30", "k": 222.0}, {"d": "2022-10-07", "k": 218.0}, {"d": "2022-10-14", "k": 218.0}, {"d": "2022-10-21", "k": 224.0}, {"d": "2022-10-28", "k": 216.0}, {"d": "2022-11-04", "k": 232.0}, {"d": "2022-11-11", "k": 228.0}, {"d": "2022-11-18", "k": 230.0}, {"d": "2022-11-25", "k": 234.0}, {"d": "2022-12-02", "k": 234.0}, {"d": "2022-12-09", "k": 234.0}, {"d": "2022-12-16", "k": 234.0}, {"d": "2022-12-23", "k": 234.0}, {"d": "2022-12-30", "k": 238.0}, {"d": "2023-01-06", "k": 234.0}, {"d": "2023-01-13", "k": 248.0}, {"d": "2023-01-20", "k": 248.0}, {"d": "2023-01-27", "k": 244.0}, {"d": "2023-02-03", "k": 242.0}, {"d": "2023-02-10", "k": 244.0}, {"d": "2023-02-17", "k": 250.0}, {"d": "2023-02-24", "k": 256.0}, {"d": "2023-03-03", "k": 260.0}, {"d": "2023-03-10", "k": 264.0}, {"d": "2023-03-17", "k": 254.0}, {"d": "2023-03-24", "k": 254.0}, {"d": "2023-03-31", "k": 250.0}, {"d": "2023-04-05", "k": 254.0}, {"d": "2023-04-14", "k": 254.0}, {"d": "2023-04-21", "k": 248.0}, {"d": "2023-04-28", "k": 252.0}, {"d": "2023-05-05", "k": 250.0}, {"d": "2023-05-12", "k": 248.0}, {"d": "2023-05-19", "k": 248.0}, {"d": "2023-05-26", "k": 250.0}, {"d": "2023-06-02", "k": 244.0}, {"d": "2023-06-09", "k": 240.0}, {"d": "2023-06-16", "k": 244.0}, {"d": "2023-06-23", "k": 238.0}, {"d": "2023-06-30", "k": 240.0}, {"d": "2023-07-07", "k": 238.0}, {"d": "2023-07-14", "k": 230.0}, {"d": "2023-07-21", "k": 236.0}, {"d": "2023-07-28", "k": 240.0}, {"d": "2023-08-04", "k": 248.0}, {"d": "2023-08-11", "k": 254.0}, {"d": "2023-08-18", "k": 254.0}, {"d": "2023-08-25", "k": 256.0}, {"d": "2023-09-01", "k": 252.0}, {"d": "2023-09-08", "k": 254.0}, {"d": "2023-09-15", "k": 252.0}, {"d": "2023-09-22", "k": 248.0}, {"d": "2023-09-29", "k": 250.0}, {"d": "2023-10-06", "k": 250.0}, {"d": "2023-10-13", "k": 242.0}, {"d": "2023-10-20", "k": 240.0}, {"d": "2023-10-27", "k": 244.0}, {"d": "2023-11-03", "k": 242.0}, {"d": "2023-11-10", "k": 256.0}, {"d": "2023-11-17", "k": 260.0}, {"d": "2023-11-24", "k": 250.0}, {"d": "2023-12-01", "k": 256.0}, {"d": "2023-12-08", "k": 248.0}, {"d": "2023-12-15", "k": 254.0}, {"d": "2023-12-22", "k": 262.0}, {"d": "2023-12-29", "k": 264.0}, {"d": "2024-01-05", "k": 268.0}, {"d": "2024-01-12", "k": 274.0}, {"d": "2024-01-19", "k": 278.0}, {"d": "2024-01-26", "k": 280.0}, {"d": "2024-02-02", "k": 270.0}, {"d": "2024-02-09", "k": 274.0}, {"d": "2024-02-16", "k": 276.0}, {"d": "2024-02-23", "k": 274.0}, {"d": "2024-03-01", "k": 270.0}, {"d": "2024-03-08", "k": 270.0}, {"d": "2024-03-15", "k": 266.0}, {"d": "2024-03-22", "k": 270.0}, {"d": "2024-03-27", "k": 282.0}, {"d": "2024-04-05", "k": 272.0}, {"d": "2024-04-12", "k": 269.0}, {"d": "2024-04-19", "k": 267.0}, {"d": "2024-04-26", "k": 273.0}, {"d": "2024-05-03", "k": 277.0}, {"d": "2024-05-10", "k": 280.0}, {"d": "2024-05-16", "k": 281.5}, {"d": "2024-05-24", "k": 282.0}, {"d": "2024-05-31", "k": 285.0}, {"d": "2024-06-07", "k": 287.0}, {"d": "2024-06-14", "k": 287.0}, {"d": "2024-06-21", "k": 297.0}, {"d": "2024-06-28", "k": 297.0}, {"d": "2024-07-05", "k": 298.0}, {"d": "2024-07-12", "k": 297.95}, {"d": "2024-07-19", "k": 294.5}, {"d": "2024-07-26", "k": 293.8}, {"d": "2024-08-02", "k": 298.0}, {"d": "2024-08-09", "k": 300.0}, {"d": "2024-08-16", "k": 304.45}, {"d": "2024-08-23", "k": 300.0}, {"d": "2024-08-30", "k": 305.95}, {"d": "2024-09-06", "k": 303.6}, {"d": "2024-09-13", "k": 308.0}, {"d": "2024-09-20", "k": 313.0}, {"d": "2024-09-27", "k": 308.7}, {"d": "2024-10-04", "k": 313.95}, {"d": "2024-10-11", "k": 308.95}, {"d": "2024-10-18", "k": 308.1}, {"d": "2024-10-25", "k": 316.0}, {"d": "2024-11-01", "k": 313.0}, {"d": "2024-11-08", "k": 315.0}, {"d": "2024-11-15", "k": 316.0}, {"d": "2024-11-22", "k": 315.0}, {"d": "2024-11-29", "k": 318.9}, {"d": "2024-12-06", "k": 322.0}, {"d": "2024-12-13", "k": 326.0}, {"d": "2024-12-20", "k": 330.0}, {"d": "2024-12-27", "k": 328.5}, {"d": "2025-01-03", "k": 327.6}, {"d": "2025-01-10", "k": 336.0}, {"d": "2025-01-17", "k": 335.0}, {"d": "2025-01-24", "k": 345.0}, {"d": "2025-01-31", "k": 349.0}, {"d": "2025-02-07", "k": 359.0}, {"d": "2025-02-14", "k": 360.0}, {"d": "2025-02-21", "k": 367.0}, {"d": "2025-02-28", "k": 360.0}, {"d": "2025-03-07", "k": 358.0}, {"d": "2025-03-14", "k": 359.0}, {"d": "2025-03-21", "k": 360.0}, {"d": "2025-03-28", "k": 360.0}, {"d": "2025-04-04", "k": 360.0}, {"d": "2025-04-11", "k": 344.9}, {"d": "2025-04-16", "k": 344.9}, {"d": "2025-04-25", "k": 344.5}, {"d": "2025-05-02", "k": 345.0}, {"d": "2025-05-09", "k": 348.95}, {"d": "2025-05-16", "k": 360.0}, {"d": "2025-05-23", "k": 355.0}, {"d": "2025-05-30", "k": 360.0}, {"d": "2025-06-06", "k": 360.0}, {"d": "2025-06-13", "k": 367.75}, {"d": "2025-06-20", "k": 359.9}, {"d": "2025-06-27", "k": 356.95}, {"d": "2025-07-04", "k": 348.5}, {"d": "2025-07-11", "k": 357.0}, {"d": "2025-07-18", "k": 355.0}, {"d": "2025-07-25", "k": 353.0}, {"d": "2025-08-01", "k": 364.9}, {"d": "2025-08-08", "k": 372.9}, {"d": "2025-08-15", "k": 369.0}, {"d": "2025-08-22", "k": 372.0}, {"d": "2025-08-29", "k": 375.0}, {"d": "2025-09-05", "k": 382.0}, {"d": "2025-09-12", "k": 375.05}, {"d": "2025-09-19", "k": 373.95}, {"d": "2025-09-26", "k": 380.0}, {"d": "2025-10-03", "k": 385.9}, {"d": "2025-10-10", "k": 388.25}, {"d": "2025-10-17", "k": 374.95}, {"d": "2025-10-24", "k": 369.0}, {"d": "2025-10-31", "k": 388.95}, {"d": "2025-11-07", "k": 370.0}, {"d": "2025-11-14", "k": 378.95}, {"d": "2025-11-21", "k": 377.45}, {"d": "2025-11-28", "k": 382.6}, {"d": "2025-12-05", "k": 380.0}, {"d": "2025-12-12", "k": 370.05}, {"d": "2025-12-19", "k": 380.0}, {"d": "2025-12-23", "k": 386.95}, {"d": "2026-01-02", "k": 384.0}, {"d": "2026-01-09", "k": 360.0}, {"d": "2026-01-16", "k": 356.0}, {"d": "2026-01-23", "k": 362.0}, {"d": "2026-01-30", "k": 359.0}, {"d": "2026-02-06", "k": 346.0}, {"d": "2026-02-13", "k": 354.05}, {"d": "2026-02-20", "k": 369.0}, {"d": "2026-02-27", "k": 355.0}, {"d": "2026-03-06", "k": 353.3}, {"d": "2026-03-13", "k": 358.0}, {"d": "2026-03-20", "k": 360.5}, {"d": "2026-03-27", "k": 349.5}, {"d": "2026-04-01", "k": 344.9}, {"d": "2026-04-10", "k": 347.0}, {"d": "2026-04-17", "k": 350.0}, {"d": "2026-04-24", "k": 349.5}, {"d": "2026-04-30", "k": 350.0}, {"d": "2026-05-08", "k": 343.0}, {"d": "2026-05-15", "k": 348.5}, {"d": "2026-05-22", "k": 344.95}, {"d": "2026-05-29", "k": 346.0}, {"d": "2026-06-05", "k": 342.45}, {"d": "2026-06-12", "k": 342.0}, {"d": "2026-06-19", "k": 340.0}, {"d": "2026-06-26", "k": 336.0}, {"d": "2026-07-03", "k": 341.0}, {"d": "2026-07-10", "k": 339.9}, {"d": "2026-07-17", "k": 339.95}, {"d": "2026-07-24", "k": 336.1}, {"d": "2026-07-31", "k": 336.1}, {"d": "2026-08-07", "k": 339.9}, {"d": "2026-08-14", "k": 339.0}, {"d": "2026-08-21", "k": 334.0}, {"d": "2026-08-28", "k": 333.95}, {"d": "2026-09-04", "k": 334.05}, {"d": "2026-09-11", "k": 335.0}, {"d": "2026-09-18", "k": 340.0}, {"d": "2026-09-25", "k": 340.9}, {"d": "2026-10-02", "k": 341.0}, {"d": "2026-10-09", "k": 343.0}, {"d": "2026-10-16", "k": 344.95}, {"d": "2026-10-23", "k": 324.95}, {"d": "2026-10-30", "k": 325.0}, {"d": "2026-11-06", "k": 328.95}, {"d": "2026-11-13", "k": 335.0}, {"d": "2026-11-20", "k": 325.0}, {"d": "2026-11-27", "k": 338.0}, {"d": "2026-12-04", "k": 337.85}, {"d": "2026-12-11", "k": 329.8}, {"d": "2026-12-18", "k": 316.55}, {"d": "2026-12-23", "k": 317.0}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -514,7 +531,26 @@
       var cv=document.getElementById('kurs-canvas-JAREN'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){return u[0]>=da[0]&&u[0]<=da[n-1];});
+      var bel=ub.map(function(u){return u[1].toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){
+        var j=da.findIndex(function(d){return d>=u[0];});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      });
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){return pL+i/(n-1)*(CW-pL-pR);};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));});
+      var plass=ub.length>0&&bel.every(function(b,k){
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      });
+      if(plass) { pB+=20; CH+=20; }
+      var note=document.getElementById('kurs-note-JAREN');
+      if(note) { note.hidden=!ub.length; note.textContent=plass?'Sirklene er ex-datoene, med utbytte i kroner under.':'Sirklene er ex-datoene.'; }
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){return pL+i/(n-1)*(CW-pL-pR);};
@@ -535,6 +571,18 @@
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      });
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'.'+d.slice(0,2),sx(i),CH-8);});
     }
@@ -545,6 +593,10 @@
       });
     });
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    });
   })();
   </script>
 </div>
