@@ -1765,7 +1765,7 @@ function visOversikt(bevarSide = false) {
     const _harNotat  = !!_d.notat;
     const _underMal  = _d.malPris > 0 && a.pris > 0 && a.pris <= _d.malPris;
     return `
-    <tr class="table-row ${rowClass}" data-ticker="${escHtml(a.ticker)}">
+    <tr class="table-row ${rowClass}" data-ticker="${escHtml(a.ticker)}" tabindex="0">
       <td class="px-2 py-3 w-8">${stjerne(a.ticker)}</td>
       <td class="px-4 py-3 font-semibold text-gray-900 dark:text-gray-100 whitespace-nowrap">${escHtml(a.ticker)}</td>
       <td class="px-4 py-3 max-w-[9rem] lg:max-w-[12rem]">
@@ -1862,7 +1862,7 @@ function visOversikt(bevarSide = false) {
 
     // ── KOMPAKT MOBILKORT (liste-rad) ──────────────────────────────────
     const kompaktKort = `
-    <div class="aksje-kort-kompakt ${snartEx ? 'snart-ex' : ''}" data-ticker="${escHtml(a.ticker)}">
+    <div class="aksje-kort-kompakt ${snartEx ? 'snart-ex' : ''}" data-ticker="${escHtml(a.ticker)}" tabindex="0">
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2">
           ${stjerne(a.ticker, 'shrink-0')}
@@ -1898,7 +1898,7 @@ function visOversikt(bevarSide = false) {
       ? ` <span class="text-xs font-medium ${a.endring_pct > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">${a.endring_pct > 0 ? '+' : ''}${fmtPst(a.endring_pct, 2)}</span>`
       : '';
     const normalKort = `
-    <div class="aksje-kort ${snartEx ? 'snart-ex' : ''}" data-ticker="${escHtml(a.ticker)}">
+    <div class="aksje-kort ${snartEx ? 'snart-ex' : ''}" data-ticker="${escHtml(a.ticker)}" tabindex="0">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-start gap-2 min-w-0">
           ${stjerne(a.ticker, 'mt-0.5 shrink-0')}
@@ -2597,6 +2597,7 @@ function visDeltPortefolje(data) {
   modal.classList.remove('hidden');
   const lukk = () => modal.classList.add('hidden');
   document.getElementById('del-modal-lukk').onclick = lukk;
+  document.getElementById('del-modal-lukk').focus({ preventScroll: true });
   modal.onclick = e => { if (e.target === modal) lukk(); };
 }
 
@@ -3741,8 +3742,10 @@ function visModal(a) {
     </div>
   `;
 
+  const varApen = vinduApent(overlay);
   overlay.classList.remove('hidden');
   overlay.classList.add('flex');
+  flyttFokusInn(overlay, varApen);
 
   kobleBetaltBoks(body, a);
 
@@ -3941,10 +3944,58 @@ function historiskChart(a) {
     </div>`;
 }
 
+// ── Fokus i vinduene ────────────────────────────────────────────────────────
+// Et åpent vindu skal ha tastaturfokus, og Tab skal bli i det (aria-modal).
+// Når det lukkes, går fokus tilbake til raden eller knappen som åpnet det.
+const VINDU_IDER = ['modal-overlay', 'del-modal', 'qr-modal'];
+const FOKUSERBART = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+let _fokusFoerVindu = null;
+
+function vinduApent(el) { return !!el && !el.classList.contains('hidden'); }
+
+function flyttFokusInn(overlay, varApen) {
+  if (!varApen) {
+    const el = document.activeElement;
+    _fokusFoerVindu = { el, ticker: el?.closest?.('[data-ticker]')?.dataset.ticker || null };
+  } else if (overlay.contains(document.activeElement)) {
+    return;
+  }
+  // Selve vinduet, ikke lukkeknappen: da leser skjermleseren overskriften.
+  (overlay.querySelector('#modal-content') || overlay.querySelector(FOKUSERBART))?.focus({ preventScroll: true });
+}
+
+function flyttFokusTilbake() {
+  const { el, ticker } = _fokusFoerVindu || {};
+  _fokusFoerVindu = null;
+  // Listen kan være tegnet på nytt imens, og da finnes raden bare med ticker.
+  const maal = el && el.isConnected && el !== document.body ? el
+    : ticker ? [...document.querySelectorAll(`[data-ticker="${CSS.escape(ticker)}"][tabindex="0"]`)].find(x => x.offsetParent !== null) : null;
+  maal?.focus({ preventScroll: true });
+}
+
+/** Neste element ved Tab i et vindu, eller null når nettleseren kan ta det selv. */
+function nesteFokus(liste, aktiv, bakover) {
+  if (!liste.length) return null;
+  const i = liste.indexOf(aktiv);
+  if (i < 0) return bakover ? liste[liste.length - 1] : liste[0];
+  if (!bakover && i === liste.length - 1) return liste[0];
+  if (bakover && i === 0) return liste[liste.length - 1];
+  return null;
+}
+
+function holdFokusIVindu(e) {
+  const vindu = VINDU_IDER.map(id => document.getElementById(id)).find(vinduApent);
+  if (!vindu) return;
+  const liste = [...vindu.querySelectorAll(FOKUSERBART)].filter(x => x.offsetParent !== null);
+  const maal = nesteFokus(liste, document.activeElement, e.shiftKey);
+  if (maal) { e.preventDefault(); maal.focus(); }
+}
+
 function lukkModal() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.add('hidden');
   overlay.classList.remove('flex');
+  flyttFokusTilbake();
   // Fjern ?aksje= fra URL uten å laste siden på nytt
   const url = new URL(location.href);
   if (url.searchParams.has('aksje')) {
@@ -3978,9 +4029,13 @@ function initModal() {
     oppdaterFavBtn();
     // Re-render stjernen inne i modal uten å lukke
     visModal(alleAksjer.find(x => x.ticker === btn.dataset.ticker));
+    overlay.querySelector('.fav-btn')?.focus({ preventScroll: true });
   });
-  // ESC lukker alle modaler
   document.addEventListener('keydown', e => {
+    if (e.key === 'Tab') { holdFokusIVindu(e); return; }
+    // Radene og kortene i listen åpnes med Enter, som med et klikk.
+    if (e.key === 'Enter' && e.target.matches?.('[data-ticker][tabindex="0"]')) { e.preventDefault(); e.target.click(); return; }
+    // ESC lukker alle modaler
     if (e.key !== 'Escape') return;
     // Aksje-modal
     const aksjeModal = document.getElementById('modal-overlay');
@@ -5209,8 +5264,10 @@ function visScoreInfoModal() {
           <span class="text-xs font-bold text-brand-600 dark:text-brand-400 shrink-0">${p}</span>
         </div>`).join('')}
     </div>`;
+  const varApen = vinduApent(overlay);
   overlay.classList.remove('hidden');
   overlay.classList.add('flex');
+  flyttFokusInn(overlay, varApen);
 }
 
 function notatSeksjon(a) {
@@ -5837,6 +5894,7 @@ function visQRModal() {
   const modal = document.getElementById('qr-modal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  document.getElementById('qr-lukk')?.focus({ preventScroll: true });
   document.getElementById('qr-utlopt').classList.add('hidden');
 
   const expiresAt = payload.ts + 5 * 60 * 1000;
@@ -6402,4 +6460,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { nesteFokus, visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

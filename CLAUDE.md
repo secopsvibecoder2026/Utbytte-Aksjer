@@ -8453,3 +8453,16 @@ on that, so no notification came and the rest of the list was skipped.
 `visVarsel()` goes through the Service Worker first, and a notification that
 could not be shown is tried again next time. Checked in Chromium and with a
 constructor that throws, not on a phone. Test: `ui.test.js` (1).
+
+## The keyboard reaches the stock window in the app (2026-12-23)
+
+With a stock open, 60 of 60 Tab presses landed on the page behind it.
+
+- The window takes focus when it opens (`flyttFokusInn()`), Tab stays in it
+  (`holdFokusIVindu()`, also for the shared portfolio and the QR code), and
+  closing gives focus back to the row it was opened from, also when the list
+  has been drawn again.
+- Rows and cards in the list have `tabindex="0"` and open with Enter. Before
+  this only a mouse or a finger could open a stock.
+
+Test: `ui.test.js` (1), and measured in Chromium.

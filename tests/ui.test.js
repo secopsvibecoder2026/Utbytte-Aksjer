@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { oppdaterModalEndring, gruppeTelling, visVarsel, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { oppdaterModalEndring, gruppeTelling, visVarsel, nesteFokus, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1576,4 +1576,14 @@ test('visVarsel: Service Worker først, ellers konstruktøren, ellers false', as
     delete global.Notification;
     if (foer) Object.defineProperty(globalThis, 'navigator', foer); else delete globalThis.navigator;
   }
+});
+
+test('nesteFokus: Tab blir i vinduet og går rundt i begge retninger', () => {
+  const [a, b, c] = ['a', 'b', 'c'];
+  assert.equal(nesteFokus([a, b, c], c, false), a);
+  assert.equal(nesteFokus([a, b, c], a, true), c);
+  assert.equal(nesteFokus([a, b, c], a, false), null);      // nettleseren tar det
+  assert.equal(nesteFokus([a, b, c], 'bak vinduet', false), a);
+  assert.equal(nesteFokus([a, b, c], 'bak vinduet', true), c);
+  assert.equal(nesteFokus([], a, false), null);
 });
