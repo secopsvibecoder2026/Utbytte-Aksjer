@@ -8383,3 +8383,13 @@ against +78 %. For the same amounts on the same dates OSEBX gave +58 %.
   figure, while their cost does not.
 
 Tests: `portefolje.test.js` (+4).
+
+## Text fields in a flex row need `min-w-0` (2026-12-23)
+
+An `<input class="flex-1">` does not shrink below the browser's own minimum
+width. On `/innstillinger/` that pushed «+ Opprett» out of the card: all of
+it at 320 px, and 26 px of it at 390 px. Five fields now carry `min-w-0`: new
+portfolio, rename, the CSV import, the stock selector and the amount in the
+stock modal.
+
+Test: `TestSkjemafeltKrymper`.

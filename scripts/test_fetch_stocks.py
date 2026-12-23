@@ -7187,6 +7187,22 @@ class TestIngenDobbelTopplinje(unittest.TestCase):
                 self.assertIn('<nav class="brodsmule"', t)
 
 
+class TestSkjemafeltKrymper(unittest.TestCase):
+    """Et `<input class="flex-1">` krymper ikke under nettleserens egen
+    minstebredde uten `min-w-0`. På /innstillinger/ skjøv feltet knappen
+    «+ Opprett» 26 til 96 px utenfor kortet på mobil (23.12.2026)."""
+
+    def test_flex_felt_har_min_w_0(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for fil in ("app/index.html", "innstillinger/index.html", "assets/ui.js", "assets/portefolje.js"):
+            with open(os.path.join(rot, fil), encoding="utf-8") as f:
+                felt = [t for t in re.findall(r"<(?:input|select)\b[^>]*>", f.read())
+                        if re.search(r'[\s"]flex-1\b', t) and 'type="range"' not in t]
+            for t in felt:
+                with self.subTest(fil=fil, felt=t[:80]):
+                    self.assertIn("min-w-0", t)
+
+
 class TestKontrast2112(unittest.TestCase):
     """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
     (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
