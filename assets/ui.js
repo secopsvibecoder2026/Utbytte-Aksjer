@@ -4377,6 +4377,8 @@ function utbyttePerioder(a) {
     // som utbytte_perioder() i fetch_stocks.py.
     yield: pris > 0 && belop <= 2 * pris
       && !(vindu || []).some(y => (Number(perAr[String(y)]) || 0) > 2 * pris)
+      // Årene før `snitt_fra_aar` er fra en virksomhet selskapet har solgt.
+      && !(vindu && Math.min(...vindu) < (a.snitt_fra_aar || 0))
       ? Math.round(belop / pris * 10000) / 100 : null,
     fra: vindu ? Math.min(...vindu) : null,
     til: vindu ? Math.max(...vindu) : null,
