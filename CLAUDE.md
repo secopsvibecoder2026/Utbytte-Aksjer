@@ -8387,9 +8387,9 @@ Tests: `portefolje.test.js` (+4).
 ## Text fields in a flex row need `min-w-0` (2026-12-23)
 
 An `<input class="flex-1">` does not shrink below the browser's own minimum
-width. On `/innstillinger/` that pushed «+ Opprett» out of the card at every
-phone width: 1 px of it showed at 320 px, and it ended at x 400 in a card
-ending at 374 on a 390 px phone. Four fields now carry `min-w-0`: new
-portfolio, rename, the CSV import and the stock selector.
+width. On `/innstillinger/` that pushed «+ Opprett» out of the card: all of
+it at 320 px, and 26 px of it at 390 px. Five fields now carry `min-w-0`: new
+portfolio, rename, the CSV import, the stock selector and the amount in the
+stock modal.
 
 Test: `TestSkjemafeltKrymper`.

@@ -3825,7 +3825,7 @@ function modalKalkulator(a) {
         <div class="flex items-center gap-3">
           <label class="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">Invester (kr)</label>
           <input id="modal-kal-belop" type="number" min="1" step="1000" value="${startBelop}"
-            class="filter-input flex-1 text-right font-semibold" />
+            class="filter-input flex-1 min-w-0 text-right font-semibold" />
         </div>
         <div class="grid grid-cols-3 gap-2 text-center text-xs">
           <div class="rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-2.5">
