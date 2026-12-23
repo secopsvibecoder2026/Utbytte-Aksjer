@@ -8404,3 +8404,21 @@ skips the first takeover when the page had no controller. A new version still
 reloads the app once, also in the same session as the first visit.
 
 Tests: `ui.test.js` (2).
+
+## «Sluttkurs» only after the close (2026-12-23)
+
+The OSEBX line on both front pages said «Sluttkurs» («Close») about any last
+point, also from the data runs at 08:41, 11:41 and 14:41, when the exchange is
+open. `osebx_hentet_underveis()` now decides for both languages: a point from
+the same day as the fetch, fetched before 16:45 in Oslo (`SLUTTKURS_FRA`), reads
+«Hentet ons. 23. des kl. 11.50». The auction ends at 16:25 and Yahoo runs about a
+quarter of an hour late.
+
+**`engelsk.py` had its own copy of `fetch_stocks` in the data job.** The job runs
+`fetch_stocks.py` as `__main__`, and `import fetch_stocks` in `engelsk.py` then
+loads a second module, where `DATA_SIST_OPPDATERT` is empty. `/en/` has therefore
+lacked «Figures fetched …» since it was built, and no test saw it, since the
+tests and `regenerer_sider.py` import the module by name. The main block now
+registers itself as `fetch_stocks`.
+
+Tests: `TestForsideTopp` (+2), `TestOsebxLinjeEn` (1).

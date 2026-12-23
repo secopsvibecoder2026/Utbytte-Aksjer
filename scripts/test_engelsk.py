@@ -627,6 +627,14 @@ class TestForsideSomNorsk(unittest.TestCase):
         self.assertIn('href="/en/stocks/EQNR/"', side)
 
 
+class TestOsebxLinjeEn(unittest.TestCase):
+    def test_close_forst_etter_stengetid(self):
+        o = {"2026-12-22": 2121.0, "2026-12-23": 2153.87}
+        self.assertIn("<span>Fetched 23 Dec 2026, 11:50 Oslo time</span>", en._osebx_en(o, "2026-12-23T10:50:49Z"))
+        self.assertIn("<span>Close 23 Dec 2026</span>", en._osebx_en(o, "2026-12-23T16:52:00Z"))
+        self.assertIn("<span>Close 23 Dec 2026</span>", en._osebx_en(o, "2026-12-24T07:50:00Z"))
+
+
 class TestSeoEn2212(unittest.TestCase):
     """SEO-runden for de engelske sidene (22.12.2026): beskrivelser med svar,
     lenker til artiklene og til alle rapportsidene."""
