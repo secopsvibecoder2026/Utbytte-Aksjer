@@ -8426,3 +8426,14 @@ tests and `regenerer_sider.py` import the module by name. The main block now
 registers itself as `fetch_stocks`.
 
 Tests: `TestForsideTopp` (+2), `TestOsebxLinjeEn` (1).
+
+## A shared stock link shows one price (2026-12-23)
+
+`/app/?aksje=EQNR` opens the modal before `mergPriser()` has read
+`priser.json`. `oppdaterModalEndring()` then replaced only the change, so the
+header read 380,10 kr with the change that belongs to 381,90. When the price
+differs from the one the modal was drawn with (`data-pris`), the modal is now
+drawn again, since yield, the paid table and the calculator are built on it too.
+The open tab is kept. It happens once, right after the page has loaded.
+
+Test: `ui.test.js` (1).
