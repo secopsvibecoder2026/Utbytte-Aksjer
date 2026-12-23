@@ -8474,3 +8474,19 @@ and the front page had the script that swaps the icon. `assets/style.css` now
 decides from `.dark` («TEMAIKON»): the sun in dark mode, the moon in light. The
 class names are swapped in the markup: `.sun-icon` holds the moon. Test:
 `TestTemaikon`.
+
+## `snitt_fra_aar`: no average across a business that was sold (2026-12-23)
+
+Hunter's 5-year average came back as 61 %, with «48,3 prosentpoeng under
+5-årssnittet» on the page. 2021 to 2023 hold the proceeds from the VLCC sales,
+26,52, 26,52 and 40,85 kr. The rule from 22 November hid them only while the
+price was under half of them, and the price went from 16 to 31 kr in a month.
+A limit against the price cannot answer a question about the business.
+
+`snitt_fra_aar` in `tickers.json` (HUNT 2024, AHTS 2026) is the first year an
+average may hold. An average with an older year gets no yield, in
+`utbytte_perioder()` and `utbyttePerioder()`; the amounts still show, since they
+are facts. `sett_snitt_fra_aar()` runs in both scripts. Set it only when the
+company has sold the business that paid.
+
+Tests: `TestSnittFraAar` (2) and `ui.test.js` (1).

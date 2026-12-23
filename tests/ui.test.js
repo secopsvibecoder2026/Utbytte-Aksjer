@@ -1587,3 +1587,12 @@ test('nesteFokus: Tab blir i vinduet og går rundt i begge retninger', () => {
   assert.equal(nesteFokus([a, b, c], 'bak vinduet', true), c);
   assert.equal(nesteFokus([], a, false), null);
 });
+
+test('utbyttePerioder: år før snitt_fra_aar gir ingen direkteavkastning', () => {
+  const hunt = { pris: 30.9, utbytte_12m: 4.03, utbytte_forste_ar: 2021,
+    utbytte_per_ar: { 2021: 26.5247, 2022: 26.5247, 2023: 40.8481, 2024: 0, 2025: 0.3 } };
+  assert.ok(utbyttePerioder(hunt).find(r => r.periode === '5').yield > 60);
+  const r = Object.fromEntries(utbyttePerioder({ ...hunt, snitt_fra_aar: 2024 }).map(x => [x.periode, x.yield]));
+  assert.deepEqual([r['3'], r['4'], r['5']], [null, null, null]);
+  assert.ok(r['12m'] > 13 && r['1'] > 0 && r['2'] > 0);
+});

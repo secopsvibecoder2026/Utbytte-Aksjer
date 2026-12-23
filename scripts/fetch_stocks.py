@@ -275,6 +275,13 @@ EKSTRAORDINAERT_ER_ORDINAERT = {t["ticker"] for t in _ticker_data
 # 48,86 % (22.11.2026). `{"grunn": "salgsproveny", "melding": "…"}`. Se i_rangering().
 UTENFOR_RANGERING = {t["ticker"]: t["utenfor_rangering"] for t in _ticker_data
                      if isinstance(t.get("utenfor_rangering"), dict)}
+# Første år som kan stå i et snitt av direkteavkastningen. Årene før hører til en
+# virksomhet selskapet har solgt: Hunter solgte supertankerne i 2021 og 2022 og
+# delte ut salgssummen til og med 2023. Grensen på 2x kursen i
+# utbytte_perioder() skjulte det til kursen doblet seg i desember 2026, og siden
+# viste et 5-årssnitt på 61 %.
+SNITT_FRA_AAR = {t["ticker"]: int(t["snitt_fra_aar"]) for t in _ticker_data
+                 if t.get("snitt_fra_aar")}
 # Utbetalinger Yahoo mangler og NewsWeb-lista ikke lenger når, lest av for hånd
 # fra selskapets ex-melding. Se kommentaren over SUPPLER_DAGER.
 UTBETALINGER_FRA_MELDING = {t["ticker"]: t["utbetalinger_fra_melding"]
@@ -2424,6 +2431,14 @@ def sett_utenfor_rangering(a, verdi):
         a.pop("utenfor_rangering", None)
 
 
+def sett_snitt_fra_aar(a, aar):
+    """Kopierer `snitt_fra_aar` fra tickers.json inn i raden, eller fjerner feltet."""
+    if aar:
+        a["snitt_fra_aar"] = int(aar)
+    else:
+        a.pop("snitt_fra_aar", None)
+
+
 def rangering_merke(a):
     """Teksten i sektortabellen som forklarer hvorfor aksjen ikke rangeres, eller «»."""
     if hendelse_uten_mal(a):
@@ -2802,13 +2817,16 @@ def lag_betalt_boks(a, nf):
         # Årsspennet holdes samlet: uten det brøt «2024–25» etter tankestreken.
         return f'Snitt <span class="nowrap">{r["fra"]}–{str(r["til"])[2:]}</span>'
 
-    html_rader, avkortet, over_kurs = [], None, False
+    html_rader, avkortet, over_kurs, solgt = [], None, False, False
     for r in rader:
         if r["ar_brukt"] is not None and r["ar_brukt"] < r["ar_onsket"]:
             avkortet = r["fra"]
             continue
         if r["yield"] is None:
-            over_kurs = True
+            if r["fra"] and r["fra"] < (a.get("snitt_fra_aar") or 0):
+                solgt = True
+            else:
+                over_kurs = True
         y = f"{nf(r['yield'], 2)} %" if r["yield"] is not None else "—"
         html_rader.append(
             f"<tr><td>{periode_tekst(r)}</td><td>{nf(r['belop'], 2)} kr</td><td>{y}</td></tr>")
@@ -2822,6 +2840,9 @@ def lag_betalt_boks(a, nf):
     saer = saerutbytte_fotnote(a)
     if saer:
         fotnoter.append(saer)
+    if solgt:
+        fotnoter.append(f"Årene før {a['snitt_fra_aar']} er fra en virksomhet selskapet har solgt, "
+                        "så snitt med dem vises ikke som yield.")
     if over_kurs:
         fotnoter.append("— betyr at beløpet, eller ett av årene i snittet, er over to "
                         "ganger dagens kurs. Det er som regel en engangsutdeling eller "
@@ -3299,6 +3320,9 @@ def utbytte_perioder(a, ordinaer=False):
         # (rapportbunken 22.11.2026). Samme grense som Sjekk 6 i valider_data.py.
         if y is not None and vindu and any(
                 float(per_ar.get(str(v)) or 0) > 2 * pris for v in vindu):
+            y = None
+        # Årene før `snitt_fra_aar` er fra en virksomhet som er solgt.
+        if vindu and min(vindu) < (a.get("snitt_fra_aar") or 0):
             y = None
         return {"periode": periode, "belop": round(belop, 2), "yield": y,
                 "fra": min(vindu) if vindu else None, "til": max(vindu) if vindu else None,
@@ -13515,6 +13539,7 @@ def main():
                         INKORPORERINGSLAND.get(aksje["ticker"], "Norge"))
         sett_hendelse(aksje, HENDELSE.get(aksje["ticker"]))
         sett_utenfor_rangering(aksje, UTENFOR_RANGERING.get(aksje["ticker"]))
+        sett_snitt_fra_aar(aksje, SNITT_FRA_AAR.get(aksje["ticker"]))
         sett_saerutbytte(aksje)
         # Etter frekvens og ex-dato er satt: årets måneder når året er komplett.
         sett_utbetalingsmaaneder(aksje)

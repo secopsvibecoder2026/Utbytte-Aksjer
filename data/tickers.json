@@ -840,6 +840,7 @@
     "ask_egnet": false,
     "inkorporeringsland": "Bermuda",
     "frekvens": "Uregelmessig",
+    "snitt_fra_aar": 2026,
     "lopende_utbytte_fra": "2026-05-01"
   },
   {
@@ -1050,7 +1051,8 @@
     "ask_egnet": true,
     "inkorporeringsland": "Norge",
     "frekvens": "Uregelmessig",
-    "ekstraordinaert_er_ordinaert": true
+    "ekstraordinaert_er_ordinaert": true,
+    "snitt_fra_aar": 2024
   },
   {
     "ticker": "ALNG",

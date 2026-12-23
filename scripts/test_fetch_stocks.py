@@ -7227,6 +7227,35 @@ class TestTemaikon(unittest.TestCase):
                 self.assertRegex(t, r'(?s)class="moon-icon"[^>]*><path[^>]*d="M12 3v1')
 
 
+class TestSnittFraAar(unittest.TestCase):
+    """HUNT fikk et 5-årssnitt på 61 % da kursen doblet seg: grensen på 2x
+    kursen slapp utdelingene fra skipssalget inn igjen (23.12.2026)."""
+
+    HUNT = {"ticker": "HUNT", "pris": 30.9, "utbytte_12m": 4.03, "utbytte_forste_ar": 2021,
+            "utbytte_per_ar": {"2021": 26.5247, "2022": 26.5247, "2023": 40.8481, "2024": 0.0, "2025": 0.3}}
+
+    def test_snittet_faller_bort_uansett_kurs(self):
+        for pris in (16.26, 30.9, 300.0):
+            a = dict(self.HUNT, pris=pris)
+            fs.sett_snitt_fra_aar(a, fs.SNITT_FRA_AAR.get("HUNT"))
+            fs.sett_snitt_felter(a)
+            with self.subTest(pris=pris):
+                self.assertEqual(a["snitt_yield_5ar"], 0)
+                per = {r["periode"]: r for r in fs.utbytte_perioder(a)}
+                self.assertIsNone(per["5"]["yield"])
+                self.assertGreater(per["5"]["belop"], 18)      # beløpet er et faktum
+                self.assertIsNotNone(per["2"]["yield"])        # 2024 og 2025
+                boks = fs.lag_betalt_boks(a, fs._nf)
+                self.assertIn("Årene før 2024 er fra en virksomhet selskapet har solgt", boks)
+                self.assertNotIn("over to ganger dagens kurs", boks)
+
+    def test_uten_feltet_er_alt_som_foer(self):
+        a = dict(self.HUNT)
+        fs.sett_snitt_fra_aar(a, None)
+        fs.sett_snitt_felter(a)
+        self.assertGreater(a["snitt_yield_5ar"], 60)
+
+
 class TestKontrast2112(unittest.TestCase):
     """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
     (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
