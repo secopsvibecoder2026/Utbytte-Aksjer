@@ -7227,6 +7227,24 @@ class TestTemaikon(unittest.TestCase):
                 self.assertRegex(t, r'(?s)class="moon-icon"[^>]*><path[^>]*d="M12 3v1')
 
 
+class TestToppenAvAppen(unittest.TestCase):
+    """Tannhjulet sto midt i linja i appen, fordi logo, tannhjul og temaknapp
+    var tre løse deler med like mye luft imellom (23.12.2026)."""
+
+    def test_knappene_staar_samlet(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(rot, "app", "index.html"), encoding="utf-8") as f:
+            topp = re.search(r'(?s)<header class="app-topp">.*?</header>', f.read())
+        self.assertIsNotNone(topp)
+        gruppe = re.search(r'(?s)<div class="site-nav-actions">.*?</div>', topp.group(0))
+        self.assertIsNotNone(gruppe)
+        self.assertIn('id="profil-btn"', gruppe.group(0))
+        self.assertIn('id="dark-toggle"', gruppe.group(0))
+        # Appen beholder den hele logoen (eieren, 23.12.2026).
+        self.assertIn("/logo/exday_logo_primary.svg", topp.group(0))
+        self.assertIn("/logo/exday_logo_inverse.svg", topp.group(0))
+
+
 class TestSnittFraAar(unittest.TestCase):
     """HUNT fikk et 5-årssnitt på 61 % da kursen doblet seg: grensen på 2x
     kursen slapp utdelingene fra skipssalget inn igjen (23.12.2026)."""
