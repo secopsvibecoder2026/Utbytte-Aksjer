@@ -8499,3 +8499,12 @@ ticker when the address is a stock page, and links to the stocks, the calendar
 and `/avnoteringer/`. Addresses under `/en/` get it in English. GitHub Pages
 serves the file on every missing address, so every link in it starts at the
 root. Test: `TestSide404`.
+
+## AHTS fell 75 % when the new shares were listed (2026-12-23)
+
+The price went from 13,31 to 3,30 kr on 23 December, and Euronext shows the same.
+The acquisition shares, 1 207 519 195 of 1 230 450 101, had traded on Euronext
+NOTC and joined the 22 930 906 shares on Oslo Børs that day (NewsWeb 689694). It
+is not a split and not a data fault, so nothing is adjusted. The company text
+says so in both languages. Up to 40 million more consideration shares follow
+(689757).
