@@ -3554,7 +3554,14 @@ function oppdaterModalEndring() {
   const el = document.getElementById('modal-endring');
   if (!el || !Array.isArray(window.alleAksjer)) return;
   const a = window.alleAksjer.find(x => x.ticker === el.dataset.ticker);
-  if (a) el.innerHTML = modalEndring(a);
+  if (!a) return;
+  if (el.dataset.pris === String(a.pris)) { el.innerHTML = modalEndring(a); return; }
+  // Kursen er ny. Yield, utbyttetabell, kalkulator og nøkkeltall regnes alle av
+  // den, så vinduet tegnes på nytt. Til 2026-12-23 ble bare endringen byttet, og
+  // en delt lenke viste 380,10 kr med endringen til 381,90.
+  const fane = document.querySelector('#modal-body .modal-tab.aktiv')?.dataset.panel;
+  visModal(a);
+  if (fane && fane !== 'oversikt') document.querySelector(`#modal-body .modal-tab[data-panel="${fane}"]`)?.click();
 }
 
 
@@ -3572,7 +3579,7 @@ function visModal(a) {
   // Kurshode (STYLE.md, tiltak 3): kurs, dagens endring, yield og neste
   // ex-dato på én linje øverst, over alle fanene. Før måtte leseren gå til
   // «Utbytte» for å se yielden, og kursen sto bare i et kort under grafen.
-  const _endring = `<span id="modal-endring" data-ticker="${escHtml(a.ticker)}" class="inline-flex flex-wrap items-baseline gap-x-1.5">${modalEndring(a)}</span>`;
+  const _endring = `<span id="modal-endring" data-ticker="${escHtml(a.ticker)}" data-pris="${Number(a.pris)}" class="inline-flex flex-wrap items-baseline gap-x-1.5">${modalEndring(a)}</span>`;
   const _kurshode = `
     <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1 mb-3 tabular-nums">
       <div class="flex flex-wrap items-baseline gap-x-1.5">
@@ -6372,4 +6379,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

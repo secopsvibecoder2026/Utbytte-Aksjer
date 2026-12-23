@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1519,4 +1519,30 @@ test('initVarsler: første besøk laster ikke appen på nytt', async () => {
 test('initVarsler: en ny versjon laster appen på nytt én gang', async () => {
   assert.equal(await _swOmlastinger({}, 2), 1);
   assert.equal(await _swOmlastinger(null, 2), 1);
+});
+
+// ── Delt lenke: kurs og endring hører sammen ─────────────────────────────────
+
+test('oppdaterModalEndring: samme kurs bytter bare endringen', () => {
+  const el = { dataset: { ticker: 'EQNR', pris: '381.9' }, innerHTML: '' };
+  const foer = global.document.getElementById;
+  global.document.getElementById = id => {
+    if (id === 'modal-endring') return el;
+    throw new Error('tegnet på nytt: ' + id);
+  };
+  const a = { ticker: 'EQNR', pris: 381.9, endring_krs: -5.9, endring_pct: -1.52, kurs_dato: '2026-12-22' };
+  global.window.alleAksjer = [a];
+  const escFoer = global.escHtml;
+  global.escHtml = s => String(s);
+  try {
+    oppdaterModalEndring();
+    assert.match(el.innerHTML, /5,90/);
+    // Ny kurs: hele vinduet skal tegnes på nytt, ikke bare endringen.
+    a.pris = 380.1;
+    assert.throws(() => oppdaterModalEndring(), /tegnet på nytt: modal-overlay/);
+  } finally {
+    global.document.getElementById = foer;
+    delete global.window.alleAksjer;
+    global.escHtml = escFoer;
+  }
 });
