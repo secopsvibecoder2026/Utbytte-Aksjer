@@ -8444,3 +8444,12 @@ The headings «Annonsert / vedtatt» and «Forventet / estimert» counted the ro
 on the current page, so the list said «1 aksje» with an ex-date when three
 had one. `gruppeTelling()` now counts the whole filtered list and says «1 av 3
 aksjer» when the rest are on another page. Test: `ui.test.js` (1).
+
+## Ex-date notifications on Android (2026-12-23)
+
+`sjekkExDatoerDirekte()`, the check that runs when the app opens, used
+`new Notification()`. Chrome on Android throws `TypeError: Illegal constructor`
+on that, so no notification came and the rest of the list was skipped.
+`visVarsel()` goes through the Service Worker first, and a notification that
+could not be shown is tried again next time. Checked in Chromium and with a
+constructor that throws, not on a phone. Test: `ui.test.js` (1).
