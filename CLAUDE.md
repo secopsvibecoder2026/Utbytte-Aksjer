@@ -8379,10 +8379,14 @@ against +78 %. For the same amounts on the same dates OSEBX gave +58 %.
   from its first day, and the card says so. The nearest date is used, since the
   series has one point a week before the last two years.
 - YTD and «1 år» still show OSEBX alone.
-- **Open:** dividends received on shares since sold count in the portfolio
-  figure, while their cost does not.
+- **Dividends on shares since sold are out too** (same day). Their cost is not in
+  the figure, so counting the dividend made the return too high. Each lot carries
+  the dividend it has received, and `beregnKostbasis()` returns the sum for the
+  shares still held as `utbytteEide`. «Faktisk avkastning» says «på aksjene du
+  eier». `mottattUtbytte` is still everything received, for the tax year and the
+  detail row; IRR covers sold shares as well.
 
-Tests: `portefolje.test.js` (+4).
+Tests: `portefolje.test.js` (+6).
 
 ## Text fields in a flex row need `min-w-0` (2026-12-23)
 

@@ -62,12 +62,12 @@ function beregnKostbasis(ticker, txMap, tilDato) {
   const sortert = tx.slice()
     .filter(t => !tilDato || (t.dato || '') <= tilDato)
     .sort((a, b) => (a.dato || '').localeCompare(b.dato || ''));
-  const lotter = [];  // { antall, kurs, dato } — eldste først; kurs er inngangsverdi per aksje
+  const lotter = [];  // { antall, kurs, dato, utbytte } — eldste først; kurs er inngangsverdi per aksje
   let mottattUtbytte = 0, mottattKapital = 0;
   const realisert = [];          // { dato, antall, salgssum, kostpris, gevinst }
   sortert.forEach(t => {
     if (t.type === 'kjøp') {
-      lotter.push({ antall: t.antall, kurs: t.kurs, dato: t.dato });
+      lotter.push({ antall: t.antall, kurs: t.kurs, dato: t.dato, utbytte: 0 });
     } else if (t.type === 'salg') {
       let rest = t.antall, kostpris = 0, solgtTotalt = 0;
       while (rest > 0 && lotter.length > 0) {
@@ -75,6 +75,7 @@ function beregnKostbasis(ticker, txMap, tilDato) {
         const solgt = Math.min(rest, lott.antall);
         kostpris   += solgt * lott.kurs;
         solgtTotalt += solgt;
+        lott.utbytte *= 1 - solgt / lott.antall;   // utbyttet på de solgte følger med ut
         lott.antall -= solgt;
         rest        -= solgt;
         if (lott.antall === 0) lotter.shift();
@@ -85,6 +86,15 @@ function beregnKostbasis(ticker, txMap, tilDato) {
       }
     } else if (t.type === 'utbytte') {
       mottattUtbytte += t.antall * t.kurs;
+      // Fordelt på de eldste aksjene, så det går an å si hva de aksjene
+      // brukeren fortsatt eier, har gitt.
+      let rest = t.antall;
+      for (const lott of lotter) {
+        const med = Math.min(rest, lott.antall);
+        if (med <= 0) break;
+        lott.utbytte += med * t.kurs;
+        rest -= med;
+      }
     } else if (t.type === 'kapital') {
       mottattKapital += t.antall * t.kurs;
       // Trekk beløpet per aksje fra de `antall` eldste aksjene. En lott som
@@ -95,7 +105,9 @@ function beregnKostbasis(ticker, txMap, tilDato) {
       for (let i = 0; i < lotter.length && rest > 0; i++) {
         const lott = lotter[i];
         if (lott.antall > rest) {
-          lotter.splice(i + 1, 0, { antall: lott.antall - rest, kurs: lott.kurs, dato: lott.dato });
+          const utbyttePer = lott.utbytte / lott.antall;
+          lotter.splice(i + 1, 0, { ...lott, antall: lott.antall - rest, utbytte: utbyttePer * (lott.antall - rest) });
+          lott.utbytte = utbyttePer * rest;
           lott.antall = rest;
         }
         lott.kurs -= t.kurs;
@@ -103,14 +115,15 @@ function beregnKostbasis(ticker, txMap, tilDato) {
       }
     }
   });
-  let antall = 0, totalKost = 0, skjermingsgrunnlag = 0;
+  let antall = 0, totalKost = 0, skjermingsgrunnlag = 0, utbytteEide = 0;
   lotter.forEach(l => {
+    utbytteEide += l.utbytte;
     antall += l.antall;
     totalKost += l.antall * l.kurs;
     skjermingsgrunnlag += l.antall * Math.max(0, l.kurs);
   });
   const vwap = antall > 0 ? totalKost / antall : 0;
-  return { antall, totalKost, vwap, skjermingsgrunnlag, mottattUtbytte, mottattKapital, realisert, lotter };
+  return { antall, totalKost, vwap, skjermingsgrunnlag, mottattUtbytte, utbytteEide, mottattKapital, realisert, lotter };
 }
 
 /**
@@ -1378,12 +1391,14 @@ function visPortefolje() {
     let invKost = 0, invMottatt = 0, invMarkert = 0, harTx = false;
     alleBeholdning.forEach(a => {
       const kb = beregnKostbasis(a.ticker, txMap);
-      if (kb.totalKost > 0 || kb.mottattUtbytte > 0) {
+      if (kb.antall > 0) {
         invKost    += kb.totalKost;
         lotter.push(...kb.lotter);
         // Tilbakebetalt kapital legges ikke til her: den er alt trukket fra
         // totalKost, så den ville blitt telt to ganger.
-        invMottatt += kb.mottattUtbytte;
+        // Bare utbytte på aksjene som fortsatt eies. Kostprisen til de solgte er
+        // ute av totalKost, så utbyttet på dem gjorde avkastningen for høy.
+        invMottatt += kb.utbytteEide;
         invMarkert += kb.antall * (a.pris || 0);
         harTx = true;
       }
@@ -1396,7 +1411,7 @@ function visPortefolje() {
       if (faktiskEl) {
         faktiskEl.textContent = (pfPctTotal >= 0 ? '+' : '') + fmtPst(pfPctTotal, 1);
         faktiskEl.className   = 'stat-value text-base ' + (pfPctTotal >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-500');
-        if (faktiskTekst) faktiskTekst.textContent = (totalReturnKr >= 0 ? '+' : '') + fmtKr(totalReturnKr);
+        if (faktiskTekst) faktiskTekst.textContent = (totalReturnKr >= 0 ? '+' : '') + fmtKr(totalReturnKr) + ' på aksjene du eier';
       }
     } else if (faktiskEl) {
       faktiskEl.textContent = '—';
