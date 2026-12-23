@@ -7256,6 +7256,25 @@ class TestSnittFraAar(unittest.TestCase):
         self.assertGreater(a["snitt_yield_5ar"], 60)
 
 
+class TestSide404(unittest.TestCase):
+    """404-siden sendte leseren stille til forsiden (23.12.2026)."""
+
+    def test_sier_fra_og_viser_vei(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(rot, "404.html"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertNotIn("location.replace", t)
+        self.assertIn('content="noindex"', t)
+        for tekst in ("Siden finnes ikke", "Page not found", "localStorage.getItem('tema')"):
+            self.assertIn(tekst, t)
+        # Siden vises på alle adresser, så hver lenke må begynne på roten.
+        for u in re.findall(r'(?:href|src)="([^"]+)"', t):
+            with self.subTest(lenke=u):
+                self.assertRegex(u, r"^(/|https://)")
+                if u.startswith("/") and u.endswith("/"):
+                    self.assertTrue(os.path.exists(os.path.join(rot, u.strip("/"), "index.html")), u)
+
+
 class TestKontrast2112(unittest.TestCase):
     """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
     (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
