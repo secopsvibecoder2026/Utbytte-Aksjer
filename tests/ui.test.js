@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { oppdaterModalEndring, gruppeTelling, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { oppdaterModalEndring, gruppeTelling, visVarsel, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1551,4 +1551,29 @@ test('gruppeTelling: sier fra når resten av gruppen står på en annen side', (
   assert.equal(gruppeTelling(1, 3), '1 av 3 aksjer');
   assert.equal(gruppeTelling(3, 3), '3 aksjer');
   assert.equal(gruppeTelling(1, 1), '1 aksje');
+});
+
+// ── Varsler: Service Worker først, Android tillater ikke konstruktøren ───────
+
+test('visVarsel: Service Worker først, ellers konstruktøren, ellers false', async () => {
+  const foer = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const sett = v => Object.defineProperty(globalThis, 'navigator', { configurable: true, value: v });
+  const vist = [];
+  const android = function () { throw new TypeError('Illegal constructor'); };
+  const reg = { active: {}, showNotification: async t => { vist.push('sw ' + t); } };
+  try {
+    global.Notification = android;
+    sett({ serviceWorker: { getRegistration: async () => reg } });
+    assert.equal(await visVarsel('A', {}), true);
+    sett({ serviceWorker: { getRegistration: async () => undefined } });
+    assert.equal(await visVarsel('B', {}), false);
+    global.Notification = function (t) { vist.push('direkte ' + t); };
+    assert.equal(await visVarsel('C', {}), true);
+    sett({});
+    assert.equal(await visVarsel('D', {}), true);
+    assert.deepEqual(vist, ['sw A', 'direkte C', 'direkte D']);
+  } finally {
+    delete global.Notification;
+    if (foer) Object.defineProperty(globalThis, 'navigator', foer); else delete globalThis.navigator;
+  }
 });
