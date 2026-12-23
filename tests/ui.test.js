@@ -24,7 +24,7 @@ global.document = {
 // ui.js uses alleAksjer global — stub it
 global.alleAksjer = [];
 
-const { oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
+const { oppdaterModalEndring, gruppeTelling, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, saerutbytteFotnote, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, datoKort, aksjerTekst, fmtPst, fmtTall, dagerTil, dagerTilTekst, snittNavn, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, utbytteKutt, beregnRisiko, modalHendelse,
   fmt,
   formaterDato,
   yieldKlasse,
@@ -1545,4 +1545,10 @@ test('oppdaterModalEndring: samme kurs bytter bare endringen', () => {
     delete global.window.alleAksjer;
     global.escHtml = escFoer;
   }
+});
+
+test('gruppeTelling: sier fra når resten av gruppen står på en annen side', () => {
+  assert.equal(gruppeTelling(1, 3), '1 av 3 aksjer');
+  assert.equal(gruppeTelling(3, 3), '3 aksjer');
+  assert.equal(gruppeTelling(1, 1), '1 aksje');
 });
