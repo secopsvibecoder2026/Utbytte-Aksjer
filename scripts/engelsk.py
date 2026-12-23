@@ -299,6 +299,8 @@ def kurshode_en(a, today, priser=None):
     ex_verdi = dato(ex) if ex and ex >= str(today)[:10] else '<span class="kh-ukjent">Not known</span>'
     merke = rate_merke_en(a)
     upa_note = f'<span class="kh-note">{html.escape(merke)}</span>' if merke else ""
+    band = fs.lag_aarsband(a, today, "en", dato,
+                           lambda mnd: _og_liste_en(MND_LANG_EN[m - 1] for m in mnd))
     return (f'<div class="kurshode"><div class="kh-topp">'
             f'<div><div class="kh-pris">{nf(pris) if pris else "—"}'
             f'<span class="kh-valuta">{valuta if pris else ""}</span></div>'
@@ -307,7 +309,7 @@ def kurshode_en(a, today, priser=None):
             f'<div><dt>Yield</dt><dd>{pst(yield_) if yield_ else "—"}</dd></div>'
             f'<div><dt>Dividend/share</dt><dd>{nf(upa)} {valuta}</dd>{upa_note}</div>'
             f'<div><dt>Ex-date{forbehold}</dt><dd>{ex_verdi}</dd></div>'
-            f'</dl></div>')
+            f'</dl>{band}</div>')
 
 
 def korttall_en(a, today):
@@ -1175,10 +1177,6 @@ def utbetalingsaar_en(a, today=None):
         return ""
     navn = html.escape(navn_en(a))
     upa = a.get("utbytte_per_aksje") or 0
-    celler = "".join(
-        f'<div class="{"mnd-celle mnd-ja" if m in mnd else "mnd-celle"}"><span>{MND_EN[m - 1]}</span></div>'
-        for m in range(1, 13))
-    strip = f'<div class="mnd-strip">{celler}</div>'
     maaneder = _og_liste_en(MND_LANG_EN[m - 1] for m in mnd)
     forventet = fs.UTBETALINGER_PR_AAR.get(a.get("frekvens"))
     kilde, kilde_ar, meldt = fs.maaneder_kilde(a, mnd, today)
@@ -1205,7 +1203,7 @@ def utbetalingsaar_en(a, today=None):
     tekst = (f"{innledning} {hvor} The money itself usually arrives one to two weeks after "
              f"the ex-dividend date, so an ex-dividend date late in the month is paid in the next.")
     return (f'<div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2>'
-            f'{strip}<p>{tekst}</p></div>')
+            f'<p>{tekst}</p></div>')
 
 
 def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
@@ -1227,7 +1225,7 @@ def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
     om = om_selskapet(a)
     kurs_hist = a.get("kurs_historikk") or fs._last_kurshistorikk_fra_disk(
         ticker, os.path.join(ROT, "data", "kurs")) or []
-    graf = fs.kursgraf_html(ticker, kurs_hist, a.get("valuta") or "NOK", "en")
+    graf = fs.kursgraf_html(ticker, kurs_hist, a.get("valuta") or "NOK", "en", a.get("utbetalinger"))
     sektor_aksjer = sektor_aksjer or []
     faq_html, faq_ld = faq_en(a, today)
     rapport_html, rapport_url = rapport_boks_en(a, alle)

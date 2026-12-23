@@ -765,7 +765,10 @@ class TestRekkeOgAarEn(unittest.TestCase):
         self.assertIn("pays a dividend twice a year", aar)
         self.assertIn("May and November", aar)
         self.assertIn("NOK 2.00 per share each time", aar)
-        self.assertEqual(aar.count("mnd-celle mnd-ja"), 2)
+        band = en.kurshode_en({**a, "ex_dato": "2027-02-15",
+                               "utbytte_12m_liste": [{"ex_dato": "2026-05-13", "belop": 2.0}]},
+                              "2026-12-23", {})
+        self.assertIn('aria-label="Ex-dividend, last 12 months: May. Next: ', band)
 
     def test_ingen_norsk_og_ingen_tankestrek(self):
         for a in _data():

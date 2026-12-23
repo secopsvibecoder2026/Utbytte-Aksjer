@@ -8535,3 +8535,27 @@ stays.
 - The window is the same dark green in both themes, like the image.
 
 Tests: `tests/utbytteaar.test.js` (8).
+
+## The year band and dividends on the price chart (2026-12-23)
+
+Two things that show what a stock page is about, on the Norwegian and the
+English page (`lag_aarsband()`, `kursgraf_html(..., utbetalinger=)`):
+
+- **The year band** sits at the bottom of the price header: twelve months, green
+  where the stock went ex in the last 12 months, and the next announced ex-date
+  in the text colour (white in dark mode). It is built from what was paid
+  (`utbytte_12m_liste`), not from `utbetalingsmaaneder`, which is shorter than
+  the frequency for many stocks. On the ex-date itself the date is not «next»,
+  since it is too late to buy. A proposed dividend says «Foreslått». Without
+  dates there is no band (ACR and the others that have never paid).
+- **The strip in «Utbyttet gjennom året» is gone.** The band replaces it, and two
+  strips from two sources could have disagreed on one page. The text stays.
+- **The chart** marks every ex-date in the period with a circle on the line. The
+  amounts stand under it only when all of them fit; otherwise the note under the
+  chart says just that the circles are ex-dates. The heading is «Kurs og
+  utbytte» when there is a payment in the series.
+- The app's chart is not changed.
+- At 320 px the label and the ex-date ran out of the three tiles in the price
+  header. Fixed in the same pass.
+
+Tests: `TestAarsband` (6) and `TestRekkeOgAarEn`.

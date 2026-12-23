@@ -7277,8 +7277,7 @@ class TestSide404(unittest.TestCase):
 
 class TestKontrast2112(unittest.TestCase):
     """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
-    (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
-    «▲» i kursgrafen (4,0:1) og haken i kontotypene i mørkt tema (2,84:1)."""
+    (2,49:1), «▲» i kursgrafen (4,0:1) og haken i kontotypene i mørkt tema (2,84:1)."""
 
     ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -7294,13 +7293,65 @@ class TestKontrast2112(unittest.TestCase):
 
     def test_aksjesiden(self):
         css = fs.AKSJE_SIDE_CSS
-        self.assertIn("letter-spacing: 0.02em; color: #4b5563;", css)
-        self.assertIn(".dark .mnd-celle { background: #1e293b; color: #9ca3af; }", css)
         self.assertIn(".dark .konto-ok { color: #6fa98a; }", css)
         graf = fs.kursgraf_html("EQNR", [{"d": "2026-01-02", "k": 300}, {"d": "2026-06-01", "k": 310},
                                          {"d": "2026-09-01", "k": 320}, {"d": "2026-12-01", "k": 330}], "NOK")
         self.assertIn("var tf=opp?(dkHdr?'#6fa98a':'#2f7352'):(dkHdr?'#cf7a72':'#a8433b');", graf)
         self.assertIn("color:'+tf+'", graf)
+
+
+class TestAarsband(unittest.TestCase):
+    """Årsbåndet øverst på aksjesiden og ex-datoene på kursgrafen (23.12.2026)."""
+
+    EQNR = {"ticker": "EQNR", "frekvens": "Kvartalsvis", "ex_dato": "2027-02-15",
+            "utbytte_12m_liste": [{"ex_dato": d, "belop": 3.5} for d in
+                                  ("2026-02-16", "2026-05-13", "2026-08-13", "2026-11-13")]}
+
+    def _klasser(self, h):
+        import re
+        return re.findall(r'<span class="ab-(ja|neste|nei)">', h)
+
+    def test_betalte_maaneder_og_neste(self):
+        h = fs.lag_aarsband(self.EQNR, "2026-12-23")
+        k = self._klasser(h)
+        self.assertEqual([i + 1 for i, x in enumerate(k) if x == "ja"], [5, 8, 11])
+        self.assertEqual(k[1], "neste")
+        self.assertIn("<span>Neste: 15. feb 2027</span>", h)
+        self.assertIn('aria-label="Ex-utbytte siste 12 måneder: februar, mai, august og november. '
+                      'Neste: 15. feb 2027."', h)
+
+    def test_ex_dagen_er_ikke_neste(self):
+        """På ex-dagen er det for sent å kjøpe, så den kan ikke stå som neste."""
+        h = fs.lag_aarsband({**self.EQNR, "ex_dato": "2026-12-23"}, "2026-12-23")
+        self.assertNotIn("Neste", h)
+        self.assertIn("Siste: 23. des 2026", h)
+        self.assertEqual(self._klasser(h)[11], "ja")
+
+    def test_foreslaatt_og_tomt(self):
+        h = fs.lag_aarsband({"ex_dato": "2027-01-05", "ex_forbehold": "2026-12-31"}, "2026-12-23")
+        self.assertIn("Foreslått: 5. jan 2027", h)
+        self.assertIn("siste 12 måneder: ingen.", h)
+        self.assertEqual(fs.lag_aarsband({"ticker": "ACR"}, "2026-12-23"), "")
+
+    def test_baandet_staar_i_kurshodet_og_stripen_er_borte(self):
+        with open(os.path.join(_REPO, "data", "aksjer.json"), encoding="utf-8") as f:
+            a = next(x for x in json.load(f)["aksjer"] if x["ticker"] == "EQNR")
+        self.assertIn('class="aarsband"', fs._lag_kurshode(a, "NOK", priser={}))
+        self.assertNotIn("mnd-strip", fs._lag_utbetalingsaar(a))
+
+    HIST = [{"d": f"2026-0{m}-02", "k": 300 + m} for m in range(1, 7)]
+
+    def test_grafen_faar_ex_datoene(self):
+        g = fs.kursgraf_html("X", self.HIST, "NOK", utbetalinger=[["2025-11-13", 3.7], ["2026-02-16", 3.5249]])
+        self.assertIn("<h2>Kurs og utbytte</h2>", g)
+        # Utbetalingen fra før kurshistorikken begynner, har ikke noe sted å stå.
+        self.assertIn('var UTB = [["2026-02-16", 3.5249]];', g)
+        self.assertIn("Price and dividends", fs.kursgraf_html("X", self.HIST, "NOK", "en", [["2026-02-16", 3.5]]))
+
+    def test_grafen_uten_utbytte_er_en_kursgraf(self):
+        g = fs.kursgraf_html("X", self.HIST, "NOK", utbetalinger=[])
+        self.assertIn("<h2>Kursgraf</h2>", g)
+        self.assertIn("var UTB = [];", g)
 
 
 class TestTrykkflater2112(unittest.TestCase):

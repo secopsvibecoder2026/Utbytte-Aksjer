@@ -6621,14 +6621,6 @@ def _lag_utbetalingsaar(a):
 
     navn = a.get("navn") or a.get("ticker") or ""
     upa = a.get("utbytte_per_aksje") or 0
-    celler = []
-    for m in range(1, 13):
-        aktiv = m in mnd
-        klasse = "mnd-celle mnd-ja" if aktiv else "mnd-celle"
-        celler.append(
-            f'<div class="{klasse}"><span>{MAANEDSNAVN[m][:3]}</span></div>'
-        )
-    strip = f'<div class="mnd-strip">{"".join(celler)}</div>'
 
     # Månedslisten er observert, frekvensen er utledet et helt annet sted, og
     # for 17 aksjer er de uenige: DOF står som kvartalsvis med to gjenkjente
@@ -6676,7 +6668,6 @@ def _lag_utbetalingsaar(a):
     return (
         f'<div class="utbetalingsaar-seksjon">'
         f'<h2>Utbyttet gjennom året</h2>'
-        f'{strip}'
         f'<p>{tekst}</p>'
         f'</div>'
     )
@@ -8802,6 +8793,51 @@ def _endring_html(e):
     return f'<span class="kh-endring kh-{klasse}" title="Endring fra forrige sluttkurs, {ord_}">{tekst}</span>'
 
 
+AARSBAND_TEKST = {
+    "nb": {"tittel": "Ex-utbytte siste 12 måneder", "neste": "Neste", "foreslaatt": "Foreslått",
+           "siste": "Siste", "ingen": "ingen", "bokstaver": "JFMAMJJASOND"},
+    "en": {"tittel": "Ex-dividend, last 12 months", "neste": "Next", "foreslaatt": "Proposed",
+           "siste": "Latest", "ingen": "none", "bokstaver": "JFMAMJJASOND"},
+}
+
+
+def lag_aarsband(a, i_dag=None, sprak="nb", fmt_dato=None, maaneder_tekst=None):
+    """Tolv ruter som viser når aksjen gikk ex siste 12 måneder, og neste ex-dato.
+
+    Bygger på det som faktisk er betalt (`utbytte_12m_liste`), ikke på mønsteret
+    i `utbetalingsmaaneder`: der er listen kortere enn frekvensen for mange
+    aksjer, og et bånd med to ruter under «Kvartalsvis» ville sagt noe galt.
+    Neste ex-dato er bare med når den er etter i dag. På ex-dagen er det for
+    sent å kjøpe, og da hører datoen til de passerte. Tom uten datoer.
+    """
+    T = AARSBAND_TEKST[sprak]
+    fmt_dato = fmt_dato or _fmt_dato
+    maaneder_tekst = maaneder_tekst or _maaneder_tekst
+    i_dag = str(i_dag or datetime.date.today())[:10]
+    betalt = sorted(str(b.get("ex_dato") or "")[:10] for b in a.get("utbytte_12m_liste") or [])
+    betalt = [d for d in betalt if len(d) == 10 and d <= i_dag]
+    ex = str(a.get("ex_dato") or "")[:10]
+    if ex == i_dag and ex not in betalt:
+        betalt.append(ex)
+    neste = ex if ex > i_dag else ""
+    if not betalt and not neste:
+        return ""
+    mnd = sorted({int(d[5:7]) for d in betalt})
+    neste_mnd = int(neste[5:7]) if neste else None
+    if neste:
+        merke = T["foreslaatt"] if ex_forbehold_gjelder(a, datetime.date.fromisoformat(i_dag)) else T["neste"]
+        hoyre = f"{merke}: {fmt_dato(neste)}"
+    else:
+        hoyre = f"{T['siste']}: {fmt_dato(betalt[-1])}"
+    ruter = "".join(
+        f'<span class="{"ab-neste" if m == neste_mnd else "ab-ja" if m in mnd else "ab-nei"}">'
+        f'<i></i>{T["bokstaver"][m - 1]}</span>' for m in range(1, 13))
+    skjermleser = f'{T["tittel"]}: {maaneder_tekst(mnd) if mnd else T["ingen"]}. {hoyre}.'
+    return (f'<div class="aarsband"><div class="ab-topp"><span class="ab-tittel">{T["tittel"]}</span>'
+            f'<span>{hoyre}</span></div>'
+            f'<div class="ab-ruter" role="img" aria-label="{skjermleser}">{ruter}</div></div>')
+
+
 def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
     """Kurshodet øverst på aksjesiden: kurs, 52-ukers spenn og tre nøkkeltall.
 
@@ -8862,6 +8898,7 @@ def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
         f'<div><dt>Utbytte/aksje{delaar_note}</dt><dd>{_nf(upa, 2)} {valuta}</dd>{upa_note}</div>'
         f'<div><dt>Ex-dato{forbehold}</dt><dd>{ex_verdi}</dd></div>'
         f'</dl>'
+        f'{lag_aarsband(a)}'
         f'</div>'
     )
 
@@ -9026,6 +9063,24 @@ AKSJE_SIDE_CSS = r"""
       .kh-tall > div { padding: 0.6rem 0.65rem; }
       .kh-tall dd { font-size: 0.98rem; }
     }
+    /* 320 px: «Utbytte/aksje» og ex-datoen gikk ut over ruten sin. */
+    @media (max-width: 23rem) {
+      .kh-tall { grid-template-columns: auto auto auto; }
+      .kh-tall > div { padding: 0.6rem 0.4rem; }
+      .kh-tall dt { font-size: 0.6rem; letter-spacing: 0; }
+      .kh-tall dd { font-size: 0.85rem; }
+    }
+    .kurs-note { font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
+    /* Årsbåndet: tolv måneder, grønn der aksjen gikk ex, og neste ex-dato i tekstfargen. */
+    .aarsband { margin-top: 1.25rem; }
+    .ab-topp { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: #6b7280; }
+    .ab-tittel { font-weight: 600; color: #111827; }
+    .ab-ruter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ab-ruter span { text-align: center; font-size: 0.7rem; line-height: 1.2; color: #6b7280; }
+    .ab-ruter i { display: block; height: 4px; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+    .ab-ruter .ab-ja, .ab-ruter .ab-neste { font-weight: 600; color: #111827; }
+    .ab-ja i { height: 2rem; background: #3f8a63; }
+    .ab-neste i { height: 2rem; background: #111827; }
     /* Resten av de gamle nøkkelkortene, som en kompakt tabell i to spalter. */
     .korttall { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin: 0 0 1.5rem; }
     .korttall > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #e5e7eb; font-size: 0.9rem; }
@@ -9100,12 +9155,6 @@ AKSJE_SIDE_CSS = r"""
     .dark .delaar-seksjon.delaar-noytral { border-left-color: #475569; }
     .hendelse-seksjon p.hendelse-kilde { font-size: 0.8rem; color: #6b7280; }
     .dark .hendelse-seksjon p.hendelse-kilde { color: #9ca3af; }
-    .mnd-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-bottom: 0.85rem; }
-    .mnd-celle { text-align: center; padding: 0.4rem 0.1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #4b5563; background: #f1f5f9; border-radius: 0.25rem; }
-    .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    .dark .mnd-celle { background: #1e293b; color: #9ca3af; }
-    .dark .mnd-celle.mnd-ja { background: #275f45; color: #fff; }
-    @media (max-width: 480px) { .mnd-strip { grid-template-columns: repeat(6, 1fr); } }
     .driver-seksjon { margin: 1.5rem 0; }
     .driver-seksjon h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
     .driver-tekst { font-size: 0.875rem; line-height: 1.75; color: #4b5563; margin: 0; }
@@ -9202,6 +9251,9 @@ AKSJE_SIDE_CSS = r"""
 
     /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
+    .dark .kurs-note, .dark .ab-topp, .dark .ab-ruter span { color: #9ca3af; }
+    .dark .ab-tittel, .dark .ab-ruter .ab-ja, .dark .ab-ruter .ab-neste { color: #f3f4f6; }
+    .dark .ab-nei i { background: #1f2937; } .dark .ab-neste i { background: #f3f7f5; }
     .dark .kh-pris, .dark .kh-tall dd, .dark .korttall dd { color: #f3f4f6; }
     .dark .kh-valuta, .dark .kh-meta, .dark .kh-spenn, .dark .kh-tall dt, .dark .kh-note, .dark .korttall dt { color: #9ca3af; }
     .dark .kh-opp { color: #6fa98a; } .dark .kh-ned { color: #cf7a72; } .dark .kh-flat { color: #d1d5db; }
@@ -9308,24 +9360,33 @@ AKSJE_SIDE_SKRIPT = r"""<script>
 
 # Tekstene i kursgrafen per språk. Resten av grafen er lik.
 KURSGRAF_TEKST = {
-    "nb": {"tittel": "Kursgraf", "1ar": "1 år", "2ar": "2 år", "3ar": "3 år", "5ar": "5 år",
+    "nb": {"tittel": "Kursgraf", "med_utbytte": "Kurs og utbytte",
+           "note": "Sirklene er ex-datoene.", "belop": "Sirklene er ex-datoene, med utbytte i kroner under.", "1ar": "1 år", "2ar": "2 år", "3ar": "3 år", "5ar": "5 år",
            "perioder": "{'1ar':'Siste år','ytd':'Hittil i år','2ar':'Siste 2 år','3ar':'Siste 3 år','5ar':'Siste 5 år'}",
            "hele": "Hele perioden", "lokale": "nb-NO", "pst": "\u00a0%", "datoskille": "."},
-    "en": {"tittel": "Price chart", "1ar": "1Y", "2ar": "2Y", "3ar": "3Y", "5ar": "5Y",
+    "en": {"tittel": "Price chart", "med_utbytte": "Price and dividends",
+           "note": "The circles are ex-dividend dates.", "belop": "The circles are ex-dividend dates, with the dividend in NOK below.", "1ar": "1Y", "2ar": "2Y", "3ar": "3Y", "5ar": "5Y",
            "perioder": "{'1ar':'Last year','ytd':'Year to date','2ar':'Last 2 years','3ar':'Last 3 years','5ar':'Last 5 years'}",
            "hele": "Whole period", "lokale": "en-GB", "pst": "%", "datoskille": "/"},
 }
 
 
-def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
-    """Kursgrafen på aksjesiden, på norsk eller engelsk. Tom uten kurshistorikk."""
+def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb", utbetalinger=None):
+    """Kursgrafen på aksjesiden, på norsk eller engelsk. Tom uten kurshistorikk.
+
+    `utbetalinger` er [[ex-dato, kroner], …] fra aksjer.json. Hver ex-dato i
+    perioden får en sirkel på kurven. Beløpene står under når det er plass til
+    alle; noen av dem ville sett ut som at resten manglet.
+    """
     if not kurs_hist:
         return ""
     T = KURSGRAF_TEKST[sprak]
+    utbytter = [[str(p[0])[:10], p[1]] for p in utbetalinger or []
+                if len(p) == 2 and p[1] and p[1] > 0 and str(p[0])[:10] >= kurs_hist[0]["d"]]
     kurs_json_str = json.dumps(kurs_hist, ensure_ascii=False)
     return f"""
 <div class="kurs-lenker">
-  <h2>{T["tittel"]}</h2>
+  <h2>{T["med_utbytte"] if utbytter else T["tittel"]}</h2>
   <div style="display:flex;gap:4px;margin-bottom:8px;">
     <button class="kp-btn kp-aktiv" data-p="1ar">{T["1ar"]}</button>
     <button class="kp-btn" data-p="ytd">YTD</button>
@@ -9335,8 +9396,10 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
   </div>
   <div id="kurs-header-{ticker}" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"></div>
   <canvas id="kurs-canvas-{ticker}" style="display:block;border-radius:10px;width:100%;"></canvas>
+  <p id="kurs-note-{ticker}" class="kurs-note" hidden></p>
   <script>
   (function() {{
+    var UTB = {json.dumps(utbytter)};
     var ALLE = {kurs_json_str};
     var VAL = '{valuta}';
     function filtrer(p) {{
@@ -9387,7 +9450,26 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
       var cv=document.getElementById('kurs-canvas-{ticker}'); if(!cv) return;
       var dk=document.documentElement.classList.contains('dark');
       var DPR=Math.min(window.devicePixelRatio||1,2), CW=cv.parentElement.offsetWidth||680, CH=200;
+      var ub=UTB.filter(function(u){{return u[0]>=da[0]&&u[0]<=da[n-1];}});
+      var bel=ub.map(function(u){{return u[1].toLocaleString('{T["lokale"]}',{{minimumFractionDigits:2,maximumFractionDigits:2}});}});
       var pL=54,pR=12,pT=14,pB=30;
+      // Plassen på linjen: mellom de to ukeskursene datoen ligger mellom.
+      var px=ub.map(function(u){{
+        var j=da.findIndex(function(d){{return d>=u[0];}});
+        if(j<=0) return 0;
+        var t0=Date.parse(da[j-1]), t1=Date.parse(da[j]);
+        return j-1+(Date.parse(u[0])-t0)/(t1-t0);
+      }});
+      var mal=cv.getContext('2d'); mal.font='600 11px Inter, system-ui, sans-serif';
+      var x0=function(i){{return pL+i/(n-1)*(CW-pL-pR);}};
+      // Beløpet holdes innenfor kanten, så det første og siste ikke kuttes.
+      var tx=bel.map(function(b,k){{var h=mal.measureText(b).width/2;return Math.min(CW-4-h,Math.max(pL-10+h,x0(px[k])));}});
+      var plass=ub.length>0&&bel.every(function(b,k){{
+        return !k||tx[k]-tx[k-1]>=(mal.measureText(b).width+mal.measureText(bel[k-1]).width)/2+5;
+      }});
+      if(plass) {{ pB+=20; CH+=20; }}
+      var note=document.getElementById('kurs-note-{ticker}');
+      if(note) {{ note.hidden=!ub.length; note.textContent=plass?'{T["belop"]}':'{T["note"]}'; }}
       cv.width=CW*DPR; cv.height=CH*DPR; cv.style.height=CH+'px';
       var ctx=cv.getContext('2d'); ctx.scale(DPR,DPR);
       var sx=function(i){{return pL+i/(n-1)*(CW-pL-pR);}};
@@ -9408,6 +9490,18 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
       ctx.stroke();
       ctx.beginPath(); ctx.arc(sx(n-1),sy(pr[n-1]),4,0,Math.PI*2); ctx.fillStyle=fg; ctx.fill();
       ctx.strokeStyle=dk?'#111827':'#fff'; ctx.lineWidth=2; ctx.stroke();
+      var tett=ub.length>1&&(sx(px[ub.length-1])-sx(px[0]))/(ub.length-1)<13;
+      ub.forEach(function(u,k){{
+        var i=Math.floor(px[k]), y=sy(pr[i]+(pr[Math.min(i+1,n-1)]-pr[i])*(px[k]-i)), x=sx(px[k]), R=tett?2.5:4;
+        if(plass) {{
+          ctx.beginPath(); ctx.moveTo(x,y+R); ctx.lineTo(x,CH-pB+4); ctx.strokeStyle=dk?'#374151':'#d1d5db'; ctx.lineWidth=1; ctx.stroke();
+          ctx.fillStyle=dk?'#f3f4f6':'#111827'; ctx.textAlign='center'; ctx.font='600 11px Inter, system-ui, sans-serif';
+          ctx.fillText(bel[k],tx[k],CH-pB+17);
+        }}
+        ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fillStyle=dk?'#111827':'#fff'; ctx.fill();
+        ctx.strokeStyle=dk?'#f3f4f6':'#111827'; ctx.lineWidth=tett?1.25:1.75; ctx.stroke();
+      }});
+      ctx.font='11px Inter, system-ui, sans-serif';
       ctx.fillStyle=dk?'#6b7280':'#9ca3af'; ctx.textAlign='center';
       [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(function(i){{var d=da[i].slice(5);ctx.textAlign=i===0?'left':i===n-1?'right':'center';ctx.fillText(d.slice(3,5)+'{T["datoskille"]}'+d.slice(0,2),sx(i),CH-8);}});
     }}
@@ -9418,6 +9512,10 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb"):
       }});
     }});
     if(ALLE.length>0) tegn('1ar');
+    // Tekstbredden måles, så grafen tegnes én gang til når Inter er lastet.
+    if(UTB.length&&document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(function(){{
+      var b=document.querySelector('.kp-btn.kp-aktiv'); if(b) tegn(b.dataset.p);
+    }});
   }})();
   </script>
 </div>"""
@@ -9621,7 +9719,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     # Kursgraf-seksjon med Canvas og periodeknapper
     kurs_hist = a.get("kurs_historikk") or []
     kurs_json_str = json.dumps(kurs_hist, ensure_ascii=False)
-    tv_chart_seksjon = kursgraf_html(ticker, kurs_hist, valuta)
+    tv_chart_seksjon = kursgraf_html(ticker, kurs_hist, valuta, utbetalinger=a.get("utbetalinger"))
 
     # Nye innholdsseksjoner
     profil_html          = _lag_utbytte_profil(a, sektor_snitt or {})
