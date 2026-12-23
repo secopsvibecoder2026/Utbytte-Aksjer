@@ -1513,3 +1513,11 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
 /* Med «EN» var menyen 18 px for bred ved 320 px. Under 23rem står logoen
    uten ordmerket, som på de engelske sidene. */
 @media (max-width: 23rem) { .site-nav .site-logo > span { display: none; } }
+
+/* ── TEMAIKON ─────────────────────────────────────────────────────────────
+   Knappen viser det du bytter til: solen i mørkt tema, månen i lyst. Klassene
+   er forbyttet fra gammelt av: .sun-icon holder månen, .moon-icon solen.
+   Styrt av .dark her, ikke av skriptet på hver side, som de 30 håndskrevne
+   sidene manglet. !important slår style="display:none" i markupen. */
+html:not(.dark) .sun-icon, .dark .moon-icon { display: block !important; }
+html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }

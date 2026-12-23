@@ -8466,3 +8466,11 @@ With a stock open, 60 of 60 Tab presses landed on the page behind it.
   this only a mouse or a finger could open a stock.
 
 Test: `ui.test.js` (1), and measured in Chromium.
+
+## The theme icon follows the theme on every page (2026-12-23)
+
+The 30 hand-written pages showed the moon in both themes; only the templates
+and the front page had the script that swaps the icon. `assets/style.css` now
+decides from `.dark` («TEMAIKON»): the sun in dark mode, the moon in light. The
+class names are swapped in the markup: `.sun-icon` holds the moon. Test:
+`TestTemaikon`.

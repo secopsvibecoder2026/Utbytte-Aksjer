@@ -7203,6 +7203,30 @@ class TestSkjemafeltKrymper(unittest.TestCase):
                     self.assertIn("min-w-0", t)
 
 
+class TestTemaikon(unittest.TestCase):
+    """De håndskrevne sidene viste månen i begge temaer, fordi bare malene
+    hadde skriptet som byttet ikon (23.12.2026). Nå styrer style.css det."""
+
+    def test_stilarket_bytter_ikonet(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(rot, "assets", "style.css"), encoding="utf-8") as f:
+            css = f.read()
+        self.assertIn("html:not(.dark) .sun-icon, .dark .moon-icon { display: block !important; }", css)
+        self.assertIn("html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }", css)
+        # Alle sider med knappen må ha stilarket, og ikonene må ligge likt.
+        for sti, _, under in os.walk(rot):
+            if "/.claude" in sti or "/node_modules" in sti or "index.html" not in under:
+                continue
+            with open(os.path.join(sti, "index.html"), encoding="utf-8") as f:
+                t = f.read()
+            if "sun-icon" not in t:
+                continue
+            with self.subTest(side=sti):
+                self.assertIn("/assets/style.css", t)
+                self.assertRegex(t, r'(?s)class="sun-icon"[^>]*><path[^>]*d="M20\.354')
+                self.assertRegex(t, r'(?s)class="moon-icon"[^>]*><path[^>]*d="M12 3v1')
+
+
 class TestKontrast2112(unittest.TestCase):
     """Små kontrastfeil fra designreviewet 21.12.2026: datolinjen i artiklene
     (2,49:1), månedene i «Utbyttet gjennom året» (2,32:1 lyst, 3,07:1 mørkt),
