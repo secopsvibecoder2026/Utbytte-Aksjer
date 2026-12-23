@@ -62,12 +62,12 @@ function beregnKostbasis(ticker, txMap, tilDato) {
   const sortert = tx.slice()
     .filter(t => !tilDato || (t.dato || '') <= tilDato)
     .sort((a, b) => (a.dato || '').localeCompare(b.dato || ''));
-  const lotter = [];  // { antall, kurs } — eldste først; kurs er inngangsverdi per aksje
+  const lotter = [];  // { antall, kurs, dato } — eldste først; kurs er inngangsverdi per aksje
   let mottattUtbytte = 0, mottattKapital = 0;
   const realisert = [];          // { dato, antall, salgssum, kostpris, gevinst }
   sortert.forEach(t => {
     if (t.type === 'kjøp') {
-      lotter.push({ antall: t.antall, kurs: t.kurs });
+      lotter.push({ antall: t.antall, kurs: t.kurs, dato: t.dato });
     } else if (t.type === 'salg') {
       let rest = t.antall, kostpris = 0, solgtTotalt = 0;
       while (rest > 0 && lotter.length > 0) {
@@ -95,7 +95,7 @@ function beregnKostbasis(ticker, txMap, tilDato) {
       for (let i = 0; i < lotter.length && rest > 0; i++) {
         const lott = lotter[i];
         if (lott.antall > rest) {
-          lotter.splice(i + 1, 0, { antall: lott.antall - rest, kurs: lott.kurs });
+          lotter.splice(i + 1, 0, { antall: lott.antall - rest, kurs: lott.kurs, dato: lott.dato });
           lott.antall = rest;
         }
         lott.kurs -= t.kurs;
@@ -110,7 +110,7 @@ function beregnKostbasis(ticker, txMap, tilDato) {
     skjermingsgrunnlag += l.antall * Math.max(0, l.kurs);
   });
   const vwap = antall > 0 ? totalKost / antall : 0;
-  return { antall, totalKost, vwap, skjermingsgrunnlag, mottattUtbytte, mottattKapital, realisert };
+  return { antall, totalKost, vwap, skjermingsgrunnlag, mottattUtbytte, mottattKapital, realisert, lotter };
 }
 
 /**
@@ -786,9 +786,51 @@ function _osebxStartForPeriode(periode, osebxDatoer, osebxSluttDato, forsteTxDat
 }
 
 
+/**
+ * OSEBX for de samme pengene på de samme datoene.
+ *
+ * Hver kjøpslott som fortsatt eies (`lotter` fra beregnKostbasis()), måles fra
+ * sin egen kjøpsdato, og prosenten vektes med inngangsverdien. Porteføljetallet
+ * er regnet av samme inngangsverdi, så de to kan settes opp mot hverandre. Til
+ * 2026-12-23 ble alt målt fra det aller første kjøpet: penger satt inn i 2025
+ * ble sammenlignet med OSEBX siden 2023.
+ *
+ * Et kjøp før serien starter måles fra seriens første dag. `forsteKjop` er
+ * datoen for den eldste lotten, så visningen kan si fra om det.
+ */
+function osebxForSammeKjop(lotter, serie) {
+  const datoer = Object.keys(serie || {}).sort();
+  const slutt  = datoer[datoer.length - 1];
+  const med    = (lotter || []).filter(l => l.dato && l.antall > 0 && l.kurs > 0);
+  if (datoer.length < 2 || !med.length) return null;
+  // Nærmeste dato: før den daglige serien begynner, har vi bare ett punkt i uka.
+  const naermest = dato => {
+    const i = datoer.findIndex(d => d >= dato);
+    if (i <= 0) return i < 0 ? slutt : datoer[0];
+    const tid = d => new Date(d + 'T12:00:00Z').getTime();
+    return tid(dato) - tid(datoer[i - 1]) < tid(datoer[i]) - tid(dato) ? datoer[i - 1] : datoer[i];
+  };
+  let kost = 0, verdi = 0, forsteKjop = null;
+  med.forEach(l => {
+    const start = naermest(l.dato);
+    const belop = l.antall * l.kurs;
+    kost  += belop;
+    verdi += belop * serie[slutt] / serie[start];
+    if (!forsteKjop || l.dato < forsteKjop) forsteKjop = l.dato;
+  });
+  return {
+    pct: (verdi / kost - 1) * 100,
+    forsteKjop,
+    startDato: naermest(forsteKjop),
+    sluttDato: slutt,
+  };
+}
+
+
 function _oppdaterOsebxPeriode(periode) {
   if (!_pfOsebxState) return;
-  const { alleBeholdning, invKost, totalReturnKr, forsteTxDato } = _pfOsebxState;
+  const { alleBeholdning, invKost, totalReturnKr, lotter } = _pfOsebxState;
+  let { forsteTxDato } = _pfOsebxState;
   // Porteføljetallet er avkastningen *siden kjøp*. YTD og 1 år satte det opp
   // mot OSEBX for perioden — en sammenligning av to ulike tidsrom. For de
   // periodene vises OSEBX alene til vi kan regne porteføljen for perioden.
@@ -796,9 +838,14 @@ function _oppdaterOsebxPeriode(periode) {
   const serie          = _osebxSerie();
   const osebxDatoer    = Object.keys(serie).sort();
   const osebxSluttDato = osebxDatoer[osebxDatoer.length - 1];
-  const startDato      = _osebxStartForPeriode(periode, osebxDatoer, osebxSluttDato, forsteTxDato);
+  let startDato        = _osebxStartForPeriode(periode, osebxDatoer, osebxSluttDato, forsteTxDato);
   let osebxPct = null;
-  if (startDato && osebxSluttDato && startDato !== osebxSluttDato) {
+  const likt = pfPct !== null ? osebxForSammeKjop(lotter, serie) : null;
+  if (likt) {
+    osebxPct     = likt.pct;
+    startDato    = likt.startDato;
+    forsteTxDato = likt.forsteKjop;
+  } else if (startDato && osebxSluttDato && startDato !== osebxSluttDato) {
     osebxPct = (serie[osebxSluttDato] - serie[startDato]) / serie[startDato] * 100;
   }
   _pfOsebxState.aktivPeriode = periode;
@@ -925,6 +972,7 @@ function visOsebxSammenligning(alleBeholdning, pfPct, osebxPct, invKost, totalRe
           ${fmtPct(diff)} (${diffKr >= 0 ? '+' : ''}${fmtKr(diffKr)})
         </span>
       </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400">OSEBX viser hva de samme beløpene ville gitt, satt inn i indeksen på de samme datoene.</p>
     </div>`;
 }
 
@@ -1326,11 +1374,13 @@ function visPortefolje() {
     const osebxTekst  = document.getElementById('pf-stat-osebx-tekst');
 
     const txMap = hentTransaksjonerMedUtbytte();
+    const lotter = [];
     let invKost = 0, invMottatt = 0, invMarkert = 0, harTx = false;
     alleBeholdning.forEach(a => {
       const kb = beregnKostbasis(a.ticker, txMap);
       if (kb.totalKost > 0 || kb.mottattUtbytte > 0) {
         invKost    += kb.totalKost;
+        lotter.push(...kb.lotter);
         // Tilbakebetalt kapital legges ikke til her: den er alt trukket fra
         // totalKost, så den ville blitt telt to ganger.
         invMottatt += kb.mottattUtbytte;
@@ -1364,7 +1414,7 @@ function visPortefolje() {
 
     // Lagre tilstand for periodebytte uten full re-render. Kortet og
     // sammenligningen tegnes ett sted, så de ikke kan si hver sin ting.
-    _pfOsebxState = { alleBeholdning, pfPct: pfPctTotal, invKost, totalReturnKr, forsteTxDato, aktivPeriode };
+    _pfOsebxState = { alleBeholdning, pfPct: pfPctTotal, invKost, totalReturnKr, forsteTxDato, lotter, aktivPeriode };
     const forsteDaglig = Object.keys(osebxHistorikk).sort()[0];
     if (forsteTxDato && forsteDaglig && forsteTxDato < forsteDaglig) _lastOsebxUkentlig();
     _oppdaterOsebxPeriode(aktivPeriode);
@@ -3186,4 +3236,4 @@ function visAnalyse() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
+if (typeof module !== 'undefined') module.exports = { beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };

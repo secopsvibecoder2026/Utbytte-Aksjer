@@ -8365,3 +8365,21 @@ figures. The toplist text no longer says «mangler vi inntjeningstall» about
 companies with a loss.
 
 Tests: `TestPayoutAvArsraten` (9).
+
+## The app's OSEBX comparison uses the same purchases (2026-12-23)
+
+«Siden kjøp» measured OSEBX from the very first purchase, also for money put
+in years later. A test portfolio with purchases from 2023 to 2025 read +45 %
+against +78 %. For the same amounts on the same dates OSEBX gave +58 %.
+
+- `osebxForSammeKjop()` in `portefolje.js` measures each lot still held from its
+  own purchase date and weights by the cost basis, the figure the portfolio
+  percentage is built on. `beregnKostbasis()` returns the lots, with `dato`.
+- A sold lot leaves both sides. A purchase before the series starts is measured
+  from its first day, and the card says so. The nearest date is used, since the
+  series has one point a week before the last two years.
+- YTD and «1 år» still show OSEBX alone.
+- **Open:** dividends received on shares since sold count in the portfolio
+  figure, while their cost does not.
+
+Tests: `portefolje.test.js` (+4).

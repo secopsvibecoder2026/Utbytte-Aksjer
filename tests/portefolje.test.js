@@ -35,7 +35,7 @@ global.visModal = () => {};
 global.SEKTOR_FARGE = {};
 global.FARGE_FALLBACK = '#9ca3af';
 
-const { beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
+const { beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
 
 // ── beregnKostbasis ─────────────────────────────────────────────────────────
 
@@ -702,4 +702,55 @@ test('medBeregnetUtbytte: inn i kostbasis og skatteår, uten å røre de lagrede
   assert.ok(r.utbytte > 1100 && r.utbytte < 1130, r.utbytte);
   // En beregnet rad i inndata blir ikke regnet to ganger.
   assert.equal(medBeregnetUtbytte(m, [SOFF_RAD], '2026-11-10').SOFF.length, 5);
+});
+
+// ── OSEBX for de samme kjøpene ──────────────────────────────────────────────
+
+const OSEBX_SERIE = { '2023-01-02': 100, '2025-01-02': 180, '2026-01-02': 200 };
+const naer = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
+
+test('osebxForSammeKjop: hvert kjøp måles fra sin egen dato', () => {
+  const { lotter } = beregnKostbasis('EQNR', { EQNR: [
+    { dato: '2023-01-02', type: 'kjøp', antall: 10, kurs: 100 },
+    { dato: '2025-01-02', type: 'kjøp', antall: 30, kurs: 100 },
+  ] });
+  const r = osebxForSammeKjop(lotter, OSEBX_SERIE);
+  // 1 000 kr doblet, 3 000 kr opp en niendedel. Fra første kjøp ville alt gitt +100 %.
+  naer(r.pct, ((2000 + 3000 * 200 / 180) / 4000 - 1) * 100);
+  assert.equal(r.startDato, '2023-01-02');
+  assert.equal(r.sluttDato, '2026-01-02');
+});
+
+test('osebxForSammeKjop: solgte aksjer teller ikke med', () => {
+  const { lotter } = beregnKostbasis('EQNR', { EQNR: [
+    { dato: '2023-01-02', type: 'kjøp', antall: 10, kurs: 100 },
+    { dato: '2025-01-02', type: 'kjøp', antall: 30, kurs: 100 },
+    { dato: '2025-06-02', type: 'salg', antall: 10, kurs: 150 },
+  ] });
+  const r = osebxForSammeKjop(lotter, OSEBX_SERIE);
+  naer(r.pct, (200 / 180 - 1) * 100);
+  assert.equal(r.forsteKjop, '2025-01-02');
+});
+
+test('osebxForSammeKjop: delvis tilbakebetalt kapital beholder kjøpsdatoen', () => {
+  const { lotter } = beregnKostbasis('STST', { STST: [
+    { dato: '2025-01-02', type: 'kjøp', antall: 30, kurs: 100 },
+    { dato: '2025-06-02', type: 'kapital', antall: 10, kurs: 5 },
+  ] });
+  assert.deepEqual(lotter.map(l => [l.antall, l.kurs, l.dato]),
+    [[10, 95, '2025-01-02'], [20, 100, '2025-01-02']]);
+  naer(osebxForSammeKjop(lotter, OSEBX_SERIE).pct, (200 / 180 - 1) * 100);
+});
+
+test('osebxForSammeKjop: før serien, etter serien og uten data', () => {
+  const lott = dato => [{ antall: 1, kurs: 100, dato }];
+  const for_ = osebxForSammeKjop(lott('2020-05-04'), OSEBX_SERIE);
+  assert.equal(for_.startDato, '2023-01-02');
+  assert.equal(for_.forsteKjop, '2020-05-04');
+  naer(osebxForSammeKjop(lott('2026-02-02'), OSEBX_SERIE).pct, 0);
+  const uke = { '2023-05-05': 100, '2023-05-12': 110, '2023-05-19': 120 };
+  assert.equal(osebxForSammeKjop(lott('2023-05-08'), uke).startDato, '2023-05-05');
+  assert.equal(osebxForSammeKjop(lott('2023-05-10'), uke).startDato, '2023-05-12');
+  assert.equal(osebxForSammeKjop(lott('2025-01-02'), {}), null);
+  assert.equal(osebxForSammeKjop([], OSEBX_SERIE), null);
 });
