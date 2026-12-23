@@ -245,8 +245,6 @@ function oppdaterViewToggle() {
 function initDarkMode() {
   const root = document.documentElement;
   const btn = document.getElementById('dark-toggle');
-  const moon = document.getElementById('icon-moon');
-  const sun = document.getElementById('icon-sun');
 
   const pref = localStorage.getItem('tema') || 'dark';
   settTema(pref);
@@ -257,8 +255,6 @@ function initDarkMode() {
 
   function settTema(t) {
     root.classList.toggle('dark', t === 'dark');
-    moon.classList.toggle('hidden', t === 'dark');
-    sun.classList.toggle('hidden', t !== 'dark');
     localStorage.setItem('tema', t);
   }
 }

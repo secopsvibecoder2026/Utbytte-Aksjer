@@ -1522,6 +1522,14 @@ label:has(> input[type="checkbox"]) { min-height: 44px; }
 html:not(.dark) .sun-icon, .dark .moon-icon { display: block !important; }
 html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }
 
+/* ── TOPPEN AV APPEN ──────────────────────────────────────────────────────
+   Samme linje som .site-nav på nettsiden: sidens egen flate, tynn strek
+   under, ingen skygge. Knappene bruker menyens egne klasser og står samlet
+   til høyre. */
+.app-topp { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e5e7eb; }
+.dark .app-topp { background: #030712; border-color: #1f2937; }
+.app-topp .site-nav-actions { margin-right: -0.75rem; gap: 0; }
+
 /* ── DITT UTBYTTEÅR ───────────────────────────────────────────────────────
    Kortet i appen og vinduet med årets oppsummering (utbytteaar.js). Vinduet
    er likt i begge temaer: det er en plakat, og bildet som deles, ser likt ut. */

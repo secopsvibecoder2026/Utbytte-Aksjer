@@ -8559,3 +8559,15 @@ English page (`lag_aarsband()`, `kursgraf_html(..., utbetalinger=)`):
   header. Fixed in the same pass.
 
 Tests: `TestAarsband` (6) and `TestRekkeOgAarEn`.
+
+## The top of the app (2026-12-23)
+
+The gear stood in the middle of the bar: logo, gear and theme button were three
+loose items with `justify-between`. `.app-topp` now has the flat bar of the
+website menu (page background, one line, no shadow), and the two buttons stand
+together to the right in `.site-nav-actions`. The bar is 69 px, down from 83.
+The theme icon follows `.dark` in `style.css`, as on every other page, so
+`initDarkMode()` no longer swaps it.
+
+**The app keeps its own logo** (`exday_logo_*.svg`); the owner prefers it to the
+one on the website. Test: `TestToppenAvAppen`.
