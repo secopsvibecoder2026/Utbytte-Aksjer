@@ -8744,3 +8744,19 @@ One PR each:
   a slow mouse left the `<li>` in that gap and closed the menu. `top` is `100%`
   now. Never put air between a hover menu and its parent
   (`TestSidemeny.test_undermenyen_ligger_inntil_forelderen`).
+- **One script and one source for the menu.** `assets/meny.js` runs the
+  hamburger, the submenus and the theme button on every page except the app. It
+  replaced a copy on 35 hand-written pages and eight in the templates. The copy
+  on `/vilkaar/` set `open` on the wrong element, so its hamburger never opened.
+  The hand-written pages get their menu from `scripts/synk_meny.py`, and
+  `TestSidemeny` requires them to equal the template. **To change the menu: edit
+  `MENY` or `_site_nav_html()`, run `synk_meny.py`, commit both.**
+- **The hamburger closes** on Escape, on a tap outside, when focus leaves it and
+  when the window gets wide. The page behind is dimmed and does not scroll.
+  Opened from the keyboard, focus goes to the first link. `.hopp-lenke` is the
+  first stop on every page. On a wide touch screen the first tap on a parent
+  opens its submenu, the second follows the link.
+- **Where the reader is** comes from the address: `_site_nav_html(sti, sprak)`
+  marks the section (`meny_nokkel()`, both languages) and gives the page itself
+  `aria-current="page"`. `/utbyttekalkulator/` marked «Kalkulator», another
+  page, and `/rapportkalender/` marked only its parent.

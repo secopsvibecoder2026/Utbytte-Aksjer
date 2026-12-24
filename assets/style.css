@@ -26,6 +26,8 @@
 .dark .site-nav-menu .nav-dropdown { background: #111827; border-color: #1f2937; }
 .site-nav-menu .has-dropdown:hover .nav-dropdown,
 .site-nav-menu .has-dropdown:focus-within .nav-dropdown { display: flex; }
+/* Escape lukker undermenyen uten å flytte pekeren eller fokus (meny.js). */
+.site-nav-menu .has-dropdown.lukket .nav-dropdown { display: none; }
 .site-nav-menu .nav-dropdown a {
   display: block; padding: 0.5rem 1rem;
   font-size: 0.8125rem; color: #374151; white-space: nowrap;
@@ -584,6 +586,14 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
 .site-nav.open .site-nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .site-nav.open .site-nav-burger span:nth-child(2) { opacity: 0; }
 .site-nav.open .site-nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+/* Første stopp for tastatur og skjermleser: forbi de tjue lenkene i menyen. */
+.hopp-lenke {
+  position: absolute; left: 1rem; top: -4rem; z-index: 110;
+  padding: 0.7rem 1rem; border-radius: 0 0 0.5rem 0.5rem;
+  background: #2f7352; color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none;
+}
+.hopp-lenke:focus { top: 0; }
+#etter-menyen:focus { outline: none; }
 @media (max-width: 860px) {
   .site-nav-burger { display: flex; }
   .site-nav-menu {
@@ -601,8 +611,15 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   /* Stående liste: streken står til venstre i stedet for under. */
   .site-nav-menu a.active { box-shadow: inset 2px 0 0 #2f7352; }
   .dark .site-nav-menu a.active { box-shadow: inset 2px 0 0 #6fa98a; }
-  /* Med undermenyene åpne er lista høyere enn en liten skjerm. */
-  .site-nav-menu { max-height: calc(100vh - 3.5rem); overflow-y: auto; flex-wrap: nowrap; }
+  /* Med undermenyene åpne er lista høyere enn en liten skjerm. dvh regner med
+     adressefeltet i mobilnettleseren; med vh lå de siste punktene bak det. */
+  .site-nav-menu { max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; flex-wrap: nowrap; }
+  /* Siden bak dempes og står stille mens menyen er åpen. Trykk der lukker. */
+  .site-nav.open::after {
+    content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh;
+    background: rgba(3, 7, 18, 0.55);
+  }
+  .meny-aapen, .meny-aapen body { overflow: hidden; }
   .site-nav-menu a { padding: 0.7rem 0.85rem; }
   .site-nav-menu { flex: 0 0 auto; }
   .site-nav-actions { margin-left: auto; }

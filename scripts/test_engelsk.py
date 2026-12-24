@@ -503,8 +503,9 @@ class TestSammeUtseende(unittest.TestCase):
             self.assertIn(del_, side)
         self.assertIn(fs.AKSJE_SIDE_CSS, side)
         self.assertIn(fs.AKSJE_SIDE_SKRIPT, side)
-        # Ett sett med temaskript: to ville slått mørk modus av og på igjen.
-        self.assertEqual(side.count("getElementById('dark-toggle')"), 1)
+        # Temaknappen styres av meny.js alene: to skript ville slått mørk modus av og på igjen.
+        self.assertEqual(side.count('src="/assets/meny.js"'), 1)
+        self.assertNotIn("getElementById('dark-toggle')", side)
 
     def test_tabellene_har_samme_stil_som_de_norske(self):
         """Tabellene på aksjesiden er .data-tabell og oversikten er en tett aksjetabell med
@@ -605,7 +606,7 @@ class TestFellesRamme(unittest.TestCase):
     def test_engelske_sider_bruker_felles_meny_og_bunntekst(self):
         a = next(x for x in _data() if x["ticker"] == "EQNR")
         side = en.aksje_side_en(a, DAG)
-        self.assertIn(fs._site_nav_html("aksjer", "en"), side)
+        self.assertIn(fs._site_nav_html("/en/stocks/EQNR/", "en"), side)
         self.assertIn("Follow exday.no on Facebook", side)
         self.assertIn('<a href="/en/">exday.no</a>', side)
 
@@ -856,7 +857,7 @@ class TestSektorrebalanseringEn(unittest.TestCase):
         self.assertNotIn("sb-tabell", kilde)
 
     def test_menyen_lenker_til_engelsk_side(self):
-        self.assertIn('href="/en/tools/sector-rebalancing/"', fs._site_nav_html("verktoy", "en"))
+        self.assertIn('href="/en/tools/sector-rebalancing/"', fs._site_nav_html("/en/tools/", "en"))
 
 
 class TestKalkulatorEn(unittest.TestCase):
@@ -901,7 +902,7 @@ class TestKalkulatorEn(unittest.TestCase):
         self.assertNotIn("k-beregn", kilde)
 
     def test_menyen_lenker_til_engelsk_side(self):
-        self.assertIn('href="/en/tools/dividend-calculator/"', fs._site_nav_html("verktoy", "en"))
+        self.assertIn('href="/en/tools/dividend-calculator/"', fs._site_nav_html("/en/tools/", "en"))
 
 
 class TestForklaringEn(unittest.TestCase):
@@ -949,7 +950,7 @@ class TestVerktoyEn(unittest.TestCase):
         self.assertIn('<a href="/en/tools/">Tools</a>', smule)
 
     def test_menyen_og_norsk_side_peker_til_oversikten(self):
-        self.assertIn('href="/en/tools/"', fs._site_nav_html("verktoy", "en"))
+        self.assertIn('href="/en/tools/"', fs._site_nav_html("/en/tools/", "en"))
         with open(os.path.join(en.ROT, "verktoy", "index.html"), encoding="utf-8") as f:
             self.assertIn('hreflang="en" href="https://exday.no/en/tools/"', f.read())
 
@@ -1215,7 +1216,7 @@ class TestArtiklerEn2212(unittest.TestCase):
         for slug, _, _ in en.artikler_en():
             self.assertIn(f'href="/en/{slug}/"', side)
         self.assertIn('hreflang="nb" href="https://exday.no/artikler/"', side)
-        self.assertIn('href="/en/articles/"', fs._site_nav_html("artikler", "en"))
+        self.assertIn('href="/en/articles/"', fs._site_nav_html("/en/articles/", "en"))
         with open(os.path.join(en.ROT, "artikler", "index.html"), encoding="utf-8") as f:
             self.assertIn('hreflang="en" href="https://exday.no/en/articles/"', f.read())
 

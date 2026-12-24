@@ -3887,50 +3887,57 @@ class TestSidemeny(unittest.TestCase):
     """Menyen står kopiert inn i hver håndskrevne side og i malen.
 
     17.10.2026: /avnoteringer/ fantes ikke i menyen, undermenyene var skjult
-    på mobil, «Åpne app» gikk til forsiden på 203 sider, og /avnoteringer/
-    manglet skriptet som åpner menyen. Ingenting målte at kopiene var like.
+    på mobil, og «Åpne app» gikk til forsiden på 203 sider. 24.12.2026: på
+    /vilkaar/ åpnet ikke mobilmenyen seg, og /utbyttekalkulator/ markerte en
+    annen side. Kopiene skrives nå av synk_meny.py, og er lik malen tegn for tegn.
     """
 
     ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    @staticmethod
-    def _lenker(tekst):
-        m = re.search(r'<ul class="site-nav-menu">(.*?)</ul>\s*<div class="site-nav-actions">',
-                      tekst, re.S)
-        return re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', m.group(1)) if m else None
-
-    def _haandskrevne(self):
-        for mappe, undermapper, filer in os.walk(self.ROT):
-            rel = os.path.relpath(mappe, self.ROT).replace(os.sep, "/")
-            undermapper[:] = [d for d in undermapper
-                              if not d.startswith(".") and d != "node_modules"
-                              and not (rel == "." and d in ("aksjer", "rapportkalender", "en"))]
-            for f in filer:
-                if f.endswith(".html"):
-                    sti = os.path.join(mappe, f)
-                    with open(sti, encoding="utf-8") as fh:
-                        tekst = fh.read()
-                    if 'class="site-nav"' in tekst:
-                        yield os.path.relpath(sti, self.ROT), tekst
-
     def test_malen_har_avnoteringer_og_appen(self):
         mal = fs._site_nav_html()
-        self.assertIn(("/avnoteringer/", "Avnoterte aksjer"), self._lenker(mal))
+        self.assertIn('<a href="/avnoteringer/">Avnoterte aksjer</a>', mal)
         self.assertIn('href="/app/" class="site-app-btn"', mal)
+        self.assertIn('<script src="/assets/meny.js" defer></script>', mal)
 
-    def test_haandskrevne_sider_har_samme_meny_som_malen(self):
-        mal = self._lenker(fs._site_nav_html())
-        sider = list(self._haandskrevne())
-        self.assertGreater(len(sider), 20)
-        for sti, tekst in sider:
+    def test_haandskrevne_sider_er_lik_malen(self):
+        import synk_meny
+        sider = list(synk_meny.haandskrevne_sider())
+        self.assertGreater(len(sider), 30)
+        for fil, tekst in sider:
+            with self.subTest(side=fil):
+                self.assertIn(fs._site_nav_html(synk_meny.sti_for(fil)), tekst,
+                              "kjør python scripts/synk_meny.py")
+                self.assertNotRegex(tekst, r"querySelector\(['\"]\.site-nav-burger",
+                                    "siden har sitt eget menyskript i tillegg til meny.js")
+                self.assertNotRegex(tekst, r"getElementById\(['\"](site-)?dark-toggle")
+
+    def _merket(self, sti, sprak="nb"):
+        nav = fs._site_nav_html(sti, sprak)
+        aktive = re.findall(r'<a href="([^"]+)" class="active"', nav)
+        her = re.findall(r'<a href="([^"]+)"[^>]*aria-current="page"', nav)
+        return aktive, her
+
+    def test_menyen_viser_hvor_leseren_er(self):
+        # (sti, markerte lenker, siden selv)
+        for sti, aktive, her in (
+                ("/", [], []),
+                ("/aksjer/", ["/aksjer/", "/aksjer/"], ["/aksjer/"]),
+                ("/aksjer/EQNR/", ["/aksjer/"], []),
+                ("/aksjer/sektor/energi/", ["/aksjer/sektor/"], []),
+                ("/avnoteringer/", ["/aksjer/", "/avnoteringer/"], ["/avnoteringer/"]),
+                ("/rapportkalender/", ["/utbyttekalender/", "/rapportkalender/"], ["/rapportkalender/"]),
+                ("/verktoy/", ["/verktoy/"], ["/verktoy/"]),
+                ("/verktoy/utbytteskatt/", ["/verktoy/", "/verktoy/utbytteskatt/"], ["/verktoy/utbytteskatt/"]),
+                ("/utbyttekalkulator/", ["/verktoy/"], []),
+                ("/artikler/hva-er-ex-dato/", ["/artikler/"], []),
+                ("/metode/", [], [])):
             with self.subTest(side=sti):
-                self.assertEqual(self._lenker(tekst), mal)
-                self.assertIn('href="/app/" class="site-app-btn"', tekst)
-                self.assertIn("toggle('open')", tekst, "menyknappen gjør ingenting uten skriptet")
-                knapp = re.search(r'<button id="([^"]+)" class="site-dark-btn"', tekst)
-                self.assertTrue(knapp, "ingen temaknapp")
-                self.assertRegex(tekst, r"getElementById\(['\"]%s['\"]\)" % re.escape(knapp.group(1)),
-                                 "ingen skript leser temaknappens id")
+                self.assertEqual(self._merket(sti), (aktive, her))
+        self.assertEqual(self._merket("/en/report-calendar/", "en"),
+                         (["/en/dividend-calendar/", "/en/report-calendar/"], ["/en/report-calendar/"]))
+        self.assertEqual(self._merket("/en/stocks/EQNR/", "en"), (["/en/stocks/"], []))
+        self.assertEqual(self._merket("/en/how-to-calculate-dividends/", "en"), (["/en/tools/"], []))
 
     def test_undermenyen_ligger_inntil_forelderen(self):
         # Med luft imellom lukket den seg når musa ble ført rolig ned (24.12.2026).
@@ -7187,8 +7194,7 @@ class TestIngenDobbelTopplinje(unittest.TestCase):
                 t = f.read()
             with self.subTest(side=s):
                 self.assertNotIn('<header class="bg-white', t)
-                self.assertNotIn('id="dark-toggle"', t)
-                self.assertNotIn("getElementById('dark-toggle')", t)
+                self.assertEqual(t.count('class="site-dark-btn"'), 1)
                 self.assertEqual(len(re.findall(r"<h1\b", t)), 1)
                 self.assertRegex(t, r'<h1[^>]*class="side-h1"')
                 self.assertIn('<nav class="brodsmule"', t)
