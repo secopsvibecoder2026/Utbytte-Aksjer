@@ -8775,3 +8775,10 @@ One PR each:
   marks the groups on wide screens.
 - `norsk_side_kilde()` drops `#etter-menyen`. The anchor had marked five
   translations as stale.
+- **Search in the menu.** Every page has a magnifier in the bar, and «/» opens it
+  too. `meny.js` builds the field on first use and fetches `data/sok.json` or
+  `data/sok-en.json` (2,5 kB compressed), written by `oppdater_sokefiler()` in
+  both scripts with the rows of the front page search. The search itself is
+  `kobleSok()` in `forside-sok.js`, shared with the front pages. Without
+  JavaScript the button is a link to the list of stocks. On phones up to 400 px
+  «Åpne app» reads «App», so five buttons and the logo fit from 360 px.

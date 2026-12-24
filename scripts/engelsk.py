@@ -1960,6 +1960,16 @@ def _osebx_en(osebx, hentet=None):
             f'<span>{naar}</span></p>')
 
 
+def sokerader_en(aksjer):
+    """Radene i søket: som fs.sokerader(), med engelsk sektor og lenken til
+    den engelske siden, eller den norske der den engelske ikke finnes."""
+    return [[a["ticker"], kort_navn(a), SEKTOR_EN.get(a.get("sektor"), ""),
+             round(a.get("utbytte_yield") or 0, 2),
+             url_en(a["ticker"]) if fs.har_engelsk_side(a) else url_nb(a["ticker"])]
+            for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0))
+            if fs._TICKER_RE.match(a.get("ticker") or "")]
+
+
 def _topp_en(aksjer, today, osebx):
     t = fs.forside_tall(aksjer, today)
     median = pst(t["median_yield"], 1) if t["median_yield"] is not None else "—"
@@ -1968,14 +1978,7 @@ def _topp_en(aksjer, today, osebx):
             f'    <div><dt>Median yield</dt><dd>{median}</dd><small>{t["betalere"]} pay a dividend</small></div>\n'
             f'    <div><dt>Ex-dates</dt><dd>{t["ex_dager"]}</dd><small>announced, next {fs.FORSIDE_EX_DAGER} days</small></div>\n'
             '  </dl>')
-    rader = []
-    for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0)):
-        if not fs._TICKER_RE.match(a.get("ticker") or ""):
-            continue
-        href = url_en(a["ticker"]) if fs.har_engelsk_side(a) else url_nb(a["ticker"])
-        rader.append([a["ticker"], kort_navn(a), SEKTOR_EN.get(a.get("sektor"), ""),
-                      round(a.get("utbytte_yield") or 0, 2), href])
-    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(sokerader_en(aksjer), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     marked = _osebx_en(osebx)
     return (tall + ("\n  " + marked if marked else "")
             + f'\n  <script type="application/json" id="sok-data">{data}</script>')

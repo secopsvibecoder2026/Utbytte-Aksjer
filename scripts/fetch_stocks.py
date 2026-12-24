@@ -10382,6 +10382,12 @@ _SPRAK_SKRIPT = ('<script>(function(){var l=document.querySelector(\'link[rel="a
                  'if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>')
 
 
+# Søket i menyen. En lenke til listen, så den virker også uten JavaScript;
+# meny.js åpner søkefeltet i stedet.
+_SOK_KNAPP = ('        <a href="%s" class="site-sok-btn" aria-label="%s">'
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+              'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>\n')
+
 # Sider som hører til et menypunkt uten selv å stå i menyen. Den lengste stien
 # først, siden den første som passer vinner.
 _MENY_OMRAADE = (
@@ -10441,10 +10447,12 @@ def _site_nav_html(sti="", sprak="nb"):
             punkter.append(f"        <li>{topp}</li>")
     meny = "\n".join(punkter)
     if en:
-        handlinger = ('        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>'
+        handlinger = (_SOK_KNAPP % ("/en/stocks/", "Search for a stock") +
+                      '        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>'
                       + _SPRAK_SKRIPT % "nb")
     else:
-        handlinger = ('        <a href="/app/" class="site-app-btn">Åpne app</a>\n'
+        handlinger = (_SOK_KNAPP % ("/aksjer/", "Søk etter aksje") +
+                      '        <a href="/app/" class="site-app-btn" aria-label="Åpne app"><span>Åpne&nbsp;</span>app</a>\n'
                       '        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a>'
                       + _SPRAK_SKRIPT % "en")
     return f"""  <nav class="site-nav" aria-label="{'Main menu' if en else 'Hovedmeny'}">
@@ -13713,6 +13721,7 @@ def main():
     oppdater_forside_uka(resultater, root_dir)
     oppdater_forside_liste(resultater, root_dir)
     oppdater_forside_topp(resultater, root_dir, osebx=output.get("osebx_historikk"))
+    oppdater_sokefiler(resultater, root_dir)
     oppdater_utbytteskatt(resultater, root_dir)
     oppdater_bygg_utbytteaar(resultater, root_dir)
     oppdater_forside_artikler(root_dir)
@@ -15241,6 +15250,26 @@ def _osebx_linje(osebx, hentet=None):
             f'<span>{naar}</span></p>')
 
 
+def sokerader(aksjer):
+    """[ticker, kortnavn, sektor, yield] for søket, største selskap først."""
+    return [[a["ticker"], _kort_selskapsnavn(a.get("navn") or "") or a["ticker"],
+             a.get("sektor") or "", round(a.get("utbytte_yield") or 0, 2)]
+            for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0))
+            if _TICKER_RE.match(a.get("ticker") or "")]
+
+
+def oppdater_sokefiler(aksjer, root_dir: str):
+    """Skriver data/sok.json og data/sok-en.json, som søket i menyen
+    (assets/meny.js) henter når leseren åpner det. Samme rader som i søket på de
+    to forsidene, omtrent 3 kB komprimert mot 1 MB for aksjer.json."""
+    if not aksjer:
+        return
+    import engelsk
+    for navn, rader in (("sok", sokerader(aksjer)), ("sok-en", engelsk.sokerader_en(aksjer))):
+        with open(os.path.join(root_dir, "data", f"{navn}.json"), "w", encoding="utf-8") as f:
+            json.dump(rader, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def lag_forside_topp(aksjer, i_dag, osebx=None):
     """HTML-en mellom TOPP-markørene: tallene, OSEBX-linjen og søkedataene."""
     import html as _html
@@ -15253,12 +15282,8 @@ def lag_forside_topp(aksjer, i_dag, osebx=None):
         f'    <div><dt>Ex-datoer</dt><dd>{t["ex_dager"]}</dd><small>kunngjort, neste {FORSIDE_EX_DAGER} dager</small></div>\n'
         '  </dl>'
     )
-    rader = [[a["ticker"], _kort_selskapsnavn(a.get("navn") or "") or a["ticker"],
-              a.get("sektor") or "", round(a.get("utbytte_yield") or 0, 2)]
-             for a in sorted(aksjer, key=lambda a: -(a.get("markedsverdi_mrd") or 0))
-             if _TICKER_RE.match(a.get("ticker") or "")]
     # «</» i JSON-en kunne avsluttet script-blokken; escapes som JSON-strengen «<\/».
-    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(sokerader(aksjer), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     marked = _osebx_linje(osebx)
     return (tall + ("\n  " + marked if marked else "")
             + f'\n  <script type="application/json" id="sok-data">{data}</script>')
