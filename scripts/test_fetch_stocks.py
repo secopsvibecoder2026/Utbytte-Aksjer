@@ -3932,6 +3932,13 @@ class TestSidemeny(unittest.TestCase):
                 self.assertRegex(tekst, r"getElementById\(['\"]%s['\"]\)" % re.escape(knapp.group(1)),
                                  "ingen skript leser temaknappens id")
 
+    def test_undermenyen_ligger_inntil_forelderen(self):
+        # Med luft imellom lukket den seg når musa ble ført rolig ned (24.12.2026).
+        with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
+            regel = re.search(r"(?s)\n\.site-nav-menu \.nav-dropdown \{(.*?)\}", f.read()).group(1)
+        self.assertRegex(regel, r"top: 100%;")
+        self.assertNotRegex(regel, r"margin-top|calc\(100% \+")
+
 
 class TestTallkontroll1910(unittest.TestCase):
     """Malfunnene fra tallkontrollen 19.10.2026, hvert med sin motsigelse."""
