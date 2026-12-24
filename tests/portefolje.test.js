@@ -35,7 +35,7 @@ global.visModal = () => {};
 global.SEKTOR_FARGE = {};
 global.FARGE_FALLBACK = '#9ca3af';
 
-const { beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
+const { skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
 
 // ── beregnKostbasis ─────────────────────────────────────────────────────────
 
@@ -675,18 +675,106 @@ test('beregnedeUtbytter: uten «utbetalinger» brukes de siste 12 månedene', ()
     ['2026-07-17', '2026-11-06']);
 });
 
-test('beregnedeUtbytter: tilbakebetalt kapital bare for utbetalingen meldingen gjelder', () => {
+test('beregnedeUtbytter: meldingen gjelder alle utbetalingene etter den, ikke bare den siste', () => {
   global.kapitalAndel = a => (a.kapital_tilbake ? a.kapital_tilbake.andel : 0);
+  const typer = (a, idag) => beregnedeUtbytter(a, [kjop('2025-01-15', 100)], idag).map(x => [x.dato, x.type]);
   try {
+    // Ateas melding 31. mars 2026 dekker både mai og november.
+    const atea = { ticker: 'ATEA', kapital_tilbake: { andel: 1, melding_dato: '2026-03-31' },
+      utbetalinger: [['2025-11-19', 3.5], ['2026-05-20', 3.75], ['2026-11-18', 3.75]] };
+    assert.deepEqual(typer(atea, '2026-12-24'),
+      [['2025-11-19', 'utbytte'], ['2026-05-20', 'kapital'], ['2026-11-18', 'kapital']]);
+    // Pexip: 67 dager fra melding til ex-dato.
+    const pexip = { ticker: 'PEXIP', kapital_tilbake: { andel: 1, melding_dato: '2026-02-12' }, utbetalinger: [['2026-04-20', 4]] };
+    assert.deepEqual(typer(pexip, '2026-12-24'), [['2026-04-20', 'kapital']]);
+    // Stainless Tankers fastsatte kronebeløpet en uke etter ex-datoen.
+    const stst = { ticker: 'STST', kapital_tilbake: { andel: 1, melding_dato: '2026-11-23' },
+      utbetalinger: [['2026-08-07', 1.3], ['2026-11-16', 1.3]] };
+    assert.deepEqual(typer(stst, '2026-12-24'), [['2026-08-07', 'utbytte'], ['2026-11-16', 'kapital']]);
     const bor = { ticker: 'BOR', kapital_tilbake: { andel: 1, melding_dato: '2026-10-30' },
       utbetalinger: [['2026-03-02', 0.5], ['2026-11-03', 1.5]] };
-    assert.deepEqual(beregnedeUtbytter(bor, [kjop('2026-01-15', 100)], '2026-11-10').map(x => [x.dato, x.type]),
-      [['2026-03-02', 'utbytte'], ['2026-11-03', 'kapital']]);
-    const gammel = { ...bor, kapital_tilbake: { andel: 1, melding_dato: '2026-02-20' } };
-    assert.equal(beregnedeUtbytter(gammel, [kjop('2026-01-15', 100)], '2026-11-10')[1].type, 'utbytte');
-    const delvis = { ...bor, kapital_tilbake: { andel: 0.86, melding_dato: '2026-10-30' } };
-    assert.equal(beregnedeUtbytter(delvis, [kjop('2026-01-15', 100)], '2026-11-10')[1].type, 'utbytte');
+    assert.deepEqual(typer(bor, '2026-11-10'), [['2026-03-02', 'utbytte'], ['2026-11-03', 'kapital']]);
+    // Uten dato på meldingen vet vi ikke hvilke den gjelder.
+    assert.equal(typer({ ...bor, kapital_tilbake: { andel: 1 } }, '2026-11-10')[1][1], 'utbytte');
   } finally { delete global.kapitalAndel; }
+});
+
+test('regelen for tilbakebetalt kapital er den samme som i fetch_stocks.py', () => {
+  const les = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  const dager = f => les(f).match(/KAPITAL_ETTER_EX_DAGER = (\d+)/)[1];
+  assert.equal(dager('assets/portefolje.js'), dager('scripts/fetch_stocks.py'));
+});
+
+test('beregnedeUtbytter: en delvis tilbakebetaling deles i utbytte og kapital', () => {
+  global.kapitalAndel = a => (a.kapital_tilbake ? a.kapital_tilbake.andel : 0);
+  try {
+    const cmbto = { ticker: 'CMBTO', kapital_tilbake: { andel: 0.75, melding_dato: '2026-12-08' },
+      utbetalinger: [['2026-10-15', 6], ['2026-12-08', 8]] };
+    const r = beregnedeUtbytter(cmbto, [kjop('2026-01-15', 100)], '2026-12-24');
+    assert.deepEqual(r.map(x => [x.dato, x.type, x.kurs]),
+      [['2026-10-15', 'utbytte', 6], ['2026-12-08', 'utbytte', 2], ['2026-12-08', 'kapital', 6]]);
+    assert.equal(new Set(r.map(x => x.id)).size, 3);
+    // Én egen registrering dekker hele utbetalingen.
+    const egen = [kjop('2026-01-15', 100), { id: 'e', type: 'utbytte', dato: '2026-12-08', antall: 100, kurs: 7 }];
+    assert.deepEqual(beregnedeUtbytter(cmbto, egen, '2026-12-24').map(x => x.dato), ['2026-10-15']);
+  } finally { delete global.kapitalAndel; }
+});
+
+// ── Hvilket skatteår et utbytte hører til ───────────────────────────────────
+
+test('skatteaarFor: samme regel som skattekalkulatoren', () => {
+  const { usSkatteaar } = require('../assets/utbytteskatt.js');
+  assert.equal(skatteaarFor('EQNR', '2026-02-16'), 2025);   // vedtatt i oktober 2025
+  assert.equal(skatteaarFor('PUBLI', '2026-01-02'), 2025);
+  assert.equal(skatteaarFor('AKRBP', '2026-02-16'), 2026);
+  assert.equal(skatteaarFor('EQNR', '2026-05-18'), 2026);
+  for (const t of ['EQNR', 'DNB', 'HSHP']) {
+    for (const d of ['2025-12-31', '2026-01-01', '2026-01-09', '2026-01-10', '2026-02-27', '2026-02-28', '2026-03-01', '2026-06-30']) {
+      assert.equal(skatteaarFor(t, d), usSkatteaar(t, d), `${t} ${d}`);
+    }
+  }
+});
+
+test('beregnSkatteaar: Equinors utbytte i februar hører til året før', () => {
+  const tx = { EQNR: [kjop('2024-06-03', 100, 300),
+    { type: 'utbytte', dato: '2025-02-14', antall: 100, kurs: 4 },
+    { type: 'utbytte', dato: '2025-05-15', antall: 100, kurs: 3 },
+    { type: 'utbytte', dato: '2026-02-16', antall: 100, kurs: 5 },
+    { type: 'utbytte', dato: '2026-05-18', antall: 100, kurs: 6 }] };
+  assert.equal(beregnSkatteaar(tx, 2024, 0.039, 0.3784).utbytte, 400);
+  assert.equal(beregnSkatteaar(tx, 2025, 0.036, 0.3784).utbytte, 800);
+  const i26 = beregnSkatteaar(tx, 2026, 0.036, 0.3784);
+  assert.equal(i26.utbytte, 600);
+  assert.deepEqual(i26.flyttet, [{ ticker: 'EQNR', dato: '2026-02-16', aar: 2025, delt: false }]);
+  assert.deepEqual(skatteaarListe(tx), [2024, 2025, 2026]);
+});
+
+test('beregnSkatteaar: aksjer kjøpt etter vedtaket skattlegges i ex-året', () => {
+  // 100 eid ved nyttår og 50 kjøpt i januar: bare de første hører til 2025.
+  const feb = { type: 'utbytte', dato: '2026-02-16', antall: 150, kurs: 5 };
+  const tx = { EQNR: [kjop('2025-06-02', 100, 300), kjop('2026-01-12', 50, 300), feb] };
+  assert.equal(beregnSkatteaar(tx, 2025, 0.036, 0.3784).utbytte, 500);
+  assert.equal(beregnSkatteaar(tx, 2025, 0.036, 0.3784).flyttet[0].delt, true);
+  assert.equal(beregnSkatteaar(tx, 2026, 0.036, 0.3784).utbytte, 250);
+  const nytt = { EQNR: [kjop('2026-01-12', 50, 300), { ...feb, antall: 50 }] };
+  assert.equal(beregnSkatteaar(nytt, 2025, 0.036, 0.3784).utbytte, 0);
+  assert.equal(beregnSkatteaar(nytt, 2026, 0.036, 0.3784).utbytte, 250);
+  assert.deepEqual(skatteaarListe(nytt), [2026]);
+  // Et registrert utbytte uten kjøp forsvinner ikke mellom to år.
+  const uten = { EQNR: [{ ...feb, antall: 50 }] };
+  assert.equal(beregnSkatteaar(uten, 2025, 0.036, 0.3784).utbytte, 250);
+  assert.equal(beregnSkatteaar(uten, 2026, 0.036, 0.3784).utbytte, 0);
+  assert.deepEqual(skatteaarListe(uten), [2025, 2026]);
+});
+
+test('kommendeUtbytteIAaret: et kunngjort utbytte som hører til året, men ikke er med', () => {
+  const eqnr = { ticker: 'EQNR', ex_dato: '2027-02-15' }, dnb = { ticker: 'DNB', ex_dato: '2027-04-28' };
+  const tx = { EQNR: [kjop('2026-06-01', 10)], DNB: [kjop('2026-06-01', 10)] };
+  assert.deepEqual(kommendeUtbytteIAaret(tx, [eqnr, dnb], 2026, '2026-12-24'), [{ ticker: 'EQNR', dato: '2027-02-15' }]);
+  assert.deepEqual(kommendeUtbytteIAaret(tx, [eqnr, dnb], 2027, '2026-12-24'), []);
+  assert.deepEqual(kommendeUtbytteIAaret(tx, [eqnr, dnb], 2026, '2027-02-15'), []);   // er med fra ex-datoen
+  const solgt = { EQNR: [kjop('2026-06-01', 10), { type: 'salg', dato: '2026-11-02', antall: 10, kurs: 300 }] };
+  assert.deepEqual(kommendeUtbytteIAaret(solgt, [eqnr], 2026, '2026-12-24'), []);
 });
 
 test('medBeregnetUtbytte: inn i kostbasis og skatteår, uten å røre de lagrede transaksjonene', () => {

@@ -83,11 +83,13 @@ function beregnUtbytteaar(txMap, aksjer, aar, ekstra = []) {
   const poster = iAar(aar);
   const sum = poster.reduce((s, t) => s + belop(t), 0);
 
+  // En utbetaling som er delt i utbytte og kapital, er to rader og én utbetaling.
+  const sett = new Set();
   const perMnd = Array(12).fill(0), antallMnd = Array(12).fill(0), perAksje = {};
   poster.forEach(t => {
     const m = Number(t.dato.slice(5, 7)) - 1;
     perMnd[m] += belop(t);
-    antallMnd[m] += 1;
+    if (!sett.has(t.ticker + t.dato)) { sett.add(t.ticker + t.dato); antallMnd[m] += 1; }
     perAksje[t.ticker] = (perAksje[t.ticker] || 0) + belop(t);
   });
   const beste = perMnd.indexOf(Math.max(...perMnd));
@@ -112,7 +114,7 @@ function beregnUtbytteaar(txMap, aksjer, aar, ekstra = []) {
   const fjor = iAar(aar - 1).reduce((s, t) => s + belop(t), 0);
   const kanMales = !ekstra.length && fjor > 0 && forsteKjop && forsteKjop < `${aar - 1}-01-01`;
   return {
-    aar, sum, antall: poster.length, betalere, perMnd, antallMnd, beste, fjor,
+    aar, sum, antall: sett.size, betalere, perMnd, antallMnd, beste, fjor,
     mndMedUtbytte: perMnd.filter(v => v > 0).length,
     kapital: poster.filter(t => t.type === 'kapital').reduce((s, t) => s + belop(t), 0),
     endring: kanMales ? (sum / fjor - 1) * 100 : null, mot,

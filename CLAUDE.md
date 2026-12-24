@@ -2815,7 +2815,8 @@ avkastning» and the tax year. `beregnedeUtbytter()` is pure and tested.
   transaction dated from five days before the ex-date to 45 days after
   covers the payment, never past the next one. That is how an amount after
   withholding tax is corrected.
-- **Capital** is set only on the payment the company's newest notice is about.
+- **Capital** is set on every payment the company's newest notice covers, from
+  ten days before it (since 2026-12-24; before that only the last payment).
   Older payments count as dividend, and the tax card names the stocks where
   that may be wrong (`_kapitalUsikker()`).
 - **Never stored.** `medBeregnetUtbytte()` / `hentTransaksjonerMedUtbytte()`
@@ -8606,12 +8607,12 @@ order and with the post numbers of Skatteetaten's «aksjeoppgave». Norwegian on
 - **A dividend is taxed in the year it is decided** (Skatte-ABC T-4-4.6.1), not
   the year it is paid. `usSkatteaar()` moves Equinor's February ex-dates (decided
   in October) and any ex-date before 10 January to the year before. Every
-  January and February payment has a year selector. The app's tax year still
-  goes by ex-date.
+  January and February payment has a year selector. The app follows the
+  same rule, see «The app's tax year agrees with the calculator».
 - **Paid-in capital** is ticked for the payments the newest notice covers
   (`kapital_per_utbetaling()`): every payment from ten days before the notice.
-  Atea's notice of 31 March covers both May and November. The app marks only
-  the last payment, within 60 days of the notice, so it taxes Atea.
+  Atea's notice of 31 March covers both May and November. The app does
+  the same.
 - **Stock pages link with the ticker as anchor** (`#EQNR`), which gives no new
   URL for Google.
 - **In January:** add the new rate in `SKJERMINGSRENTER` (`storage.js`),
@@ -8642,3 +8643,29 @@ then, longest streak first, as a fact about history.
   like plain text. `style.css` sets it with `:where()`, so a page's own rule wins.
 
 Tests: `tests/bygg-utbytteaar.test.js` (5) and `TestByggUtbytteaar` (5).
+
+## The app's tax year agrees with the calculator (2026-12-24)
+
+Statistikk → Skatt had two faults that the new calculator showed:
+
+- **Paid-in capital was set on the last payment only, within 60 days of the
+  notice.** Atea's November payment and Pexip's (67 days after the notice) were
+  taxed as dividends. `_kapitalAndelFor()` in `portefolje.js` now uses the rule
+  of `kapital_per_utbetaling()`, and `KAPITAL_ETTER_EX_DAGER` stands in both
+  files with a test that compares them. A partial share (CMB.TECH, 68 %) gives
+  two rows, one dividend and one capital. «Ditt utbytteår» counts them as one
+  payment.
+- **The tax year went by ex-date.** `skatteaarFor()` is the rule of
+  `usSkatteaar()` (a test compares them), so Equinor's February dividend belongs
+  to the year before. Only the shares held at 31 December count there; shares
+  bought in January are taxed in the ex-year. The card says which dividends
+  have moved, and names an announced one that belongs to the year but has not
+  gone ex (`kommendeUtbytteIAaret()`).
+- Paid-in capital is still shown in its ex-year. It is not taxed when paid, and
+  no payment known today falls in early January.
+- **Checked in Chromium** with ATEA, EQNR, PEXIP, CMBTO and DNB for 2025 and
+  2026: dividend and capital are the same as in the calculator. The shield
+  differs where unused shield is carried forward, which the app does not do and
+  says so.
+
+Tests: `portefolje.test.js` (+6, one replaced) and `utbytteaar.test.js` (+1).
