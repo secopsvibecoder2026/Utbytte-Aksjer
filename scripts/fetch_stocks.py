@@ -9304,24 +9304,6 @@ AKSJE_SIDE_CSS = AKSJE_SIDE_CSS.strip("\n")
 
 AKSJE_SIDE_SKRIPT = r"""<script>
   (function() {
-    // Mørk/lys modus
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }
-    syncIcons();
-    btn.addEventListener('click', function() {
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    });
-
     // Tab-navigasjon: smooth scroll med offset for sticky header
     var seksjoner = ['oversikt','utbytte','nokkeltall','faq']
       .map(function(id) { return document.getElementById(id); })
@@ -9845,7 +9827,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
 </head>
 <body>
 
-{_site_nav_html('aksjer')}
+{_site_nav_html(f"/aksjer/{ticker}/")}
 
 <div class="wrap">
 
@@ -10239,7 +10221,7 @@ def generer_aksjesider(aksjer, root_dir):
   </style>
 </head>
 <body>
-{_site_nav_html('aksjer')}
+{_site_nav_html("/aksjer/")}
 <div class="wrap">
 
   {brod_html}
@@ -10348,22 +10330,6 @@ def generer_aksjesider(aksjer, root_dir):
 {sist_oppdatert_html()}
 {STANDARD_FOOTER}
 </div>
-<script>
-  (function(){{
-    var root = document.documentElement;
-    var btn  = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var sun  = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function sync(){{ var d=root.classList.contains('dark'); if(sun) sun.style.display=d?'none':''; if(moon) moon.style.display=d?'':'none'; }}
-    sync();
-    btn.addEventListener('click', function(){{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      sync();
-    }});
-  }})();
-</script>
 <script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
@@ -10413,29 +10379,57 @@ _SPRAK_SKRIPT = ('<script>(function(){var l=document.querySelector(\'link[rel="a
                  'if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>')
 
 
-def _meny_lenke(sprak, nb_navn, nb_url, en_navn, en_url, klasse="", under=False):
-    if sprak != "en":
-        k = f' class="{klasse}"' if klasse else ""
-        return f'<a href="{nb_url}"{k}>{nb_navn}</a>'
-    k = f' class="{klasse}"' if klasse else ""
-    if en_url:
-        return f'<a href="{en_url}"{k}>{en_navn}</a>'
-    merke = " (Norwegian)" if under else ""
-    return f'<a href="{nb_url}"{k} hreflang="nb">{en_navn}{merke}</a>'
+# Sider som hører til et menypunkt uten selv å stå i menyen. Den lengste stien
+# først, siden den første som passer vinner.
+_MENY_OMRAADE = (
+    ("/aksjer/sektor/", "sektor"), ("/aksjer/", "aksjer"), ("/bevegelser/", "aksjer"),
+    ("/uke/", "kalender"), ("/verktoy/", "verktoy"), ("/utbyttekalkulator/", "verktoy"),
+    ("/artikler/", "artikler"),
+    ("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"), ("/en/movers/", "aksjer"),
+    ("/en/this-week/", "kalender"), ("/en/tools/", "verktoy"),
+    ("/en/how-to-calculate-dividends/", "verktoy"), ("/en/articles/", "artikler"),
+)
 
 
-def _site_nav_html(active="", sprak="nb"):
-    """Den sitewide menyen med aktiv-markering. `sprak="en"` gir samme meny
-    med engelske navn og lenker (MENY), uten app-knapp og med «NO» der den
-    norske har «EN»."""
+def meny_nokkel(sti):
+    """Hvilket menypunkt siden på `sti` hører under, eller ""."""
+    for nokkel, _nb, nb_url, _en, en_url, under in MENY:
+        if sti in (nb_url, en_url) or any(sti in (u[1], u[3]) for u in under):
+            return nokkel
+    return next((n for start, n in _MENY_OMRAADE if sti.startswith(start)), "")
+
+
+def _meny_lenke(sprak, punkt, aktiv, her, under=False):
+    """Én lenke. `aktiv` er området leseren er i, `her` siden selv."""
+    nb_navn, nb_url, en_navn, en_url = punkt
+    norsk_side = sprak == "en" and not en_url
+    url, navn = (en_url or nb_url, en_navn) if sprak == "en" else (nb_url, nb_navn)
+    attr = (' class="active"' if aktiv else "") + (' aria-current="page"' if her else "")
+    if norsk_side:
+        attr += ' hreflang="nb"'
+        navn += " (Norwegian)" if under else ""
+    return f'<a href="{url}"{attr}>{navn}</a>'
+
+
+def _site_nav_html(sti="", sprak="nb"):
+    """Menyen på siden med adressen `sti`. `sprak="en"` gir samme meny med
+    engelske navn og lenker (MENY), uten app-knapp og med «NO» der den norske
+    har «EN».
+
+    De håndskrevne sidene har en kopi, og `scripts/synk_meny.py` skriver den.
+    Knappene virker gjennom /assets/meny.js på alle sider."""
     en = sprak == "en"
+    aktiv = meny_nokkel(sti)
     punkter = []
     for nokkel, nb_navn, nb_url, en_navn, en_url, under in MENY:
-        klasse = "active" if active == nokkel else ""
-        topp = _meny_lenke(sprak, nb_navn, nb_url, en_navn, en_url, klasse)
+        barn = [((u[3] or u[1]) if en else u[1]) for u in under]
+        topp_url = (en_url or nb_url) if en else nb_url
+        topp = _meny_lenke(sprak, (nb_navn, nb_url, en_navn, en_url), aktiv == nokkel,
+                           topp_url == sti and sti not in barn)
         if under:
             rader = "\n".join(
-                f"            <li>{_meny_lenke(sprak, *u, under=True)}</li>" for u in under)
+                f"            <li>{_meny_lenke(sprak, u, url == sti, url == sti, under=True)}</li>"
+                for u, url in zip(under, barn))
             punkter.append(f"""        <li class="has-dropdown">
           {topp}
           <ul class="nav-dropdown">
@@ -10453,11 +10447,12 @@ def _site_nav_html(active="", sprak="nb"):
                       '        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a>'
                       + _SPRAK_SKRIPT % "en")
     return f"""  <nav class="site-nav" aria-label="{'Main menu' if en else 'Hovedmeny'}">
+    <a href="#etter-menyen" class="hopp-lenke">{'Skip to content' if en else 'Hopp til innholdet'}</a>
     <div class="site-nav-inner">
       <a href="{'/en/' if en else '/'}" class="site-logo" aria-label="{'exday.no home' if en else 'exday.no - hjem'}">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
 {meny}
       </ul>
       <div class="site-nav-actions">
@@ -10466,23 +10461,13 @@ def _site_nav_html(active="", sprak="nb"):
 {_SOL_MAANE}
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="{'Show menu' if en else 'Vis meny'}" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="{'Menu' if en else 'Meny'}" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <script>
-    (function() {{
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {{
-        burger.addEventListener('click', function() {{
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        }});
-      }}
-    }})();
-  </script>"""
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>"""
 
 # Datoen dataene faktisk ble hentet, ikke datoen sidene ble bygget. De to er
 # ikke det samme: en deploy uten datahenting bygger sidene på nytt fra gamle
@@ -11078,7 +11063,7 @@ def generer_sektorsider(aksjer, root_dir):
   </style>
 </head>
 <body>
-{_site_nav_html('sektor')}
+{_site_nav_html(f"/aksjer/sektor/{slug}/")}
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{sektor}-aksjer med utbytte</h1>
@@ -11096,26 +11081,6 @@ def generer_sektorsider(aksjer, root_dir):
 {sist_oppdatert_html()}
 {STANDARD_FOOTER}
 </div>
-<script>
-  (function() {{
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-  }})();
-</script>
 <script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
@@ -11269,7 +11234,7 @@ def generer_sektorsider(aksjer, root_dir):
 </head>
 <body>
 
-{_site_nav_html('sektor')}
+{_site_nav_html("/aksjer/sektor/")}
 
 <div class="wrap">
   {brod_html}
@@ -11304,26 +11269,6 @@ def generer_sektorsider(aksjer, root_dir):
 {STANDARD_FOOTER}
 </div>
 
-<script>
-  (function() {{
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-  }})();
-</script>
 </body>
 </html>"""
 
@@ -11694,7 +11639,7 @@ def generer_topplistesider(aksjer, root_dir):
   <style>{CSS}</style>
 </head>
 <body>
-{_site_nav_html('aksjer')}
+{_site_nav_html(f"/aksjer/{cfg['slug']}/")}
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">{cfg['h1']}</h1>
@@ -11718,26 +11663,6 @@ def generer_topplistesider(aksjer, root_dir):
 {sist_oppdatert_html()}
 {STANDARD_FOOTER}
 </div>
-<script>
-  (function() {{
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-  }})();
-</script>
 <script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>"""
@@ -12126,7 +12051,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
   <style>{CSS}</style>
 </head>
 <body>
-{_site_nav_html('kalender')}
+{_site_nav_html("/rapportkalender/")}
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">Rapportkalender {aar} — kvartalsrapporter på Oslo Børs</h1>
@@ -12154,26 +12079,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
 {sist_oppdatert_html()}
 {STANDARD_FOOTER}
 </div>
-<script>
-  (function() {{
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-  }})();
-</script>
 </body>
 </html>"""
 
@@ -12739,7 +12644,7 @@ def _rapportside_html(a, rapporter, today):
   <style>{CSS}</style>
 </head>
 <body>
-{_site_nav_html('aksjer')}
+{_site_nav_html(f"/aksjer/{ticker}/rapporter/")}
 <div class="wrap">
   {brod_html}
   <h1 class="side-h1">{html.escape(kort)}: kvartalsrapporter og utbytte</h1>
@@ -12764,26 +12669,6 @@ def _rapportside_html(a, rapporter, today):
   </div>
 {STANDARD_FOOTER}
 </div>
-<script>
-  (function() {{
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {{
-      var dark = root.classList.contains('dark');
-      if (sun) sun.style.display = dark ? 'none' : '';
-      if (moon) moon.style.display = dark ? '' : 'none';
-    }}
-    syncIcons();
-    btn.addEventListener('click', function() {{
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    }});
-  }})();
-</script>
 </body>
 </html>"""
 

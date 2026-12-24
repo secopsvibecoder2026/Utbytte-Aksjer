@@ -275,11 +275,12 @@
 
   <!-- ── SITEWIDE NAVBAR ─────────────────────────────────────────────── -->
   <nav class="site-nav" aria-label="Hovedmeny">
+    <a href="#etter-menyen" class="hopp-lenke">Hopp til innholdet</a>
     <div class="site-nav-inner">
       <a href="/" class="site-logo" aria-label="exday.no - hjem">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
         <li class="has-dropdown">
           <a href="/aksjer/">Aksjer</a>
           <ul class="nav-dropdown">
@@ -289,7 +290,7 @@
         </li>
         <li><a href="/aksjer/sektor/">Sektorer</a></li>
         <li class="has-dropdown">
-          <a href="/utbyttekalender/" class="">Kalender</a>
+          <a href="/utbyttekalender/">Kalender</a>
           <ul class="nav-dropdown">
             <li><a href="/utbyttekalender/">Utbyttekalender</a></li>
             <li><a href="/rapportkalender/">Rapportkalender</a></li>
@@ -318,11 +319,13 @@
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Vis meny" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="Meny" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
 
   <!-- ── HEADER ───────────────────────────────────────────────────── -->
   <section class="forside-topp border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
@@ -810,38 +813,6 @@
     </p>
   </footer>
 
-  <!-- ── MØRK/LYS MODUS + HAMBURGERMENY ────────────────────────────── -->
-  <script>
-    (function() {
-      // Mørk/lys modus toggle
-      var btn = document.getElementById('dark-toggle');
-      if (!btn) return;
-      var root = document.documentElement;
-      var sun = btn.querySelector('.sun-icon');
-      var moon = btn.querySelector('.moon-icon');
-      function syncIkoner() {
-        var mork = root.classList.contains('dark');
-        sun.style.display = mork ? 'none' : '';
-        moon.style.display = mork ? '' : 'none';
-      }
-      syncIkoner();
-      btn.addEventListener('click', function() {
-        var erMork = root.classList.toggle('dark');
-        localStorage.setItem('tema', erMork ? 'dark' : 'light');
-        syncIkoner();
-      });
-
-      // Hamburgermeny
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {
-        burger.addEventListener('click', function() {
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        });
-      }
-    })();
-  </script>
 
   <script src="/assets/forside-sok.js" defer></script>
   <script src="/assets/kurstabell.js" defer></script>

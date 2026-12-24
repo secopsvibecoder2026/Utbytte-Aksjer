@@ -570,22 +570,6 @@ CSS = """
     .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
 """
 
-TEMA_SKRIPT = """<script>
-  (function() {
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
-    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
-    sync();
-    btn.addEventListener('click', function() {
-      var d = root.classList.toggle('dark');
-      localStorage.setItem('tema', d ? 'dark' : 'light');
-      sync();
-    });
-  })();
-</script>"""
-
 def _footer():
     """Bunnteksten. Lenkene går til de engelske faste sidene der de finnes,
     ellers til de norske, merket «(Norwegian)»."""
@@ -695,22 +679,10 @@ def _smule(ledd):
     return '<nav class="brodsmule" aria-label="Breadcrumb">' + skille.join(deler) + '</nav>', ld
 
 
-def _aktiv_meny(sti):
-    """Menypunktet som markeres som aktivt, ut fra den engelske stien."""
-    for prefiks, nokkel in (("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"),
-                            ("/en/dividend-calendar/", "kalender"), ("/en/report-calendar/", "kalender"),
-                            ("/en/tools/", "verktoy"), ("/en/how-to-calculate-dividends/", "verktoy"),
-                            ("/en/articles/", "artikler"),
-                            ("/en/faq/", "faq"), ("/en/about/", "om")):
-        if sti.startswith(prefiks):
-            return nokkel
-    return ""
-
-
 def _kropp(sti_en, innhold, ramme=True):
     """<body> med menyen, innholdet og bunnteksten. Uten `ramme` står
     innholdet som sidebrede seksjoner, slik den norske forsiden er bygget."""
-    meny = fs._site_nav_html(_aktiv_meny(sti_en), "en")
+    meny = fs._site_nav_html(sti_en, "en")
     if ramme:
         return "<body>\n" + meny + '\n<div class="wrap">\n' + innhold + "\n" + _footer() + "\n</div>"
     return ('<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">\n'
@@ -754,7 +726,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}  </style>
 </head>
 {_kropp(sti_en, innhold, ramme)}
-{TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else TEMA_SKRIPT}{ekstra_skript}
+{TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else ''}{ekstra_skript}
 </body>
 </html>
 """

@@ -28,6 +28,7 @@ const PRECACHE = [
   '/assets/style.css',
   '/assets/fonts/inter-latin-wght-normal.woff2',
   '/assets/consent.js',
+  '/assets/meny.js',
   '/assets/icon.svg',
   '/data/aksjer.json',
 ];
