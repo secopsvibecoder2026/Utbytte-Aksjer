@@ -7245,6 +7245,36 @@ class TestToppenAvAppen(unittest.TestCase):
         self.assertIn("/logo/exday_logo_inverse.svg", topp.group(0))
 
 
+class TestMenylogo(unittest.TestCase):
+    """Appens logo på hele nettsiden, og den gamle tatt vare på (24.12.2026)."""
+
+    ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def test_samme_logo_i_menyen_overalt(self):
+        def logo(html):
+            treff = re.findall(r'(?s)<a [^>]*class="site-logo"[^>]*>(.*?)</a>', html)
+            return [re.sub(r"\s+", " ", t).strip() for t in treff]
+        fasit = logo(fs._site_nav_html(""))
+        self.assertEqual(len(fasit), 1)
+        for navn in ("primary", "inverse"):
+            self.assertIn(f"/logo/exday_logo_meny_{navn}.svg", fasit[0])
+        self.assertEqual(logo(fs._site_nav_html("", "en")), fasit)
+        for sti, mapper, filer in os.walk(self.ROT):
+            mapper[:] = [m for m in mapper if m not in (".git", ".claude", "node_modules", "aksjer", "en")]
+            if "index.html" not in filer:
+                continue
+            with open(os.path.join(sti, "index.html"), encoding="utf-8") as f:
+                t = f.read()
+            if 'class="site-nav"' in t:
+                with self.subTest(side=sti):
+                    self.assertEqual(logo(t), fasit)
+
+    def test_den_gamle_logoen_er_tatt_vare_paa(self):
+        for navn in ("primary", "inverse"):
+            with open(os.path.join(self.ROT, "logo", f"exday_menylogo_2026_{navn}.svg"), encoding="utf-8") as f:
+                self.assertIn("<path", f.read())
+
+
 class TestSnittFraAar(unittest.TestCase):
     """HUNT fikk et 5-årssnitt på 61 % da kursen doblet seg: grensen på 2x
     kursen slapp utdelingene fra skipssalget inn igjen (23.12.2026)."""
