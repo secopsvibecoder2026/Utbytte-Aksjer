@@ -35,6 +35,7 @@ let alleHendelser = [];     // Akkumulerte rapport-hendelser fra hendelser.json
 document.addEventListener('DOMContentLoaded', () => {
   initDarkMode();
   initTabs();
+  initFaner();
   initOversiktSubTabs();
   initVerktoySubTabs();
   initSwipe();
@@ -187,6 +188,7 @@ function lastInnData(json) {
   mergPriser();
   sjekkExDatoerDirekte();
 
+  visFanerFraAdressen();
   const urlAksje = new URLSearchParams(location.search).get('aksje');
   if (urlAksje) {
     const treff = alleAksjer.find(a => a.ticker.toUpperCase() === urlAksje.toUpperCase());
