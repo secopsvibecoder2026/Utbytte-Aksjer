@@ -1596,3 +1596,18 @@ test('utbyttePerioder: år før snitt_fra_aar gir ingen direkteavkastning', () =
   assert.deepEqual([r['3'], r['4'], r['5']], [null, null, null]);
   assert.ok(r['12m'] > 13 && r['1'] > 0 && r['2'] > 0);
 });
+
+// Eieren 24.12.2026: med egen portefølje toppet STST (under avvikling) kortet
+// «Høyeste yield», mens resten av appen holdt den utenfor.
+test('hoyestYieldKort: aksjer på vei ut topper ikke kortet for egne aksjer', () => {
+  const { hoyestYieldKort } = require('../assets/ui.js');
+  const stst = { ticker: 'STST', navn: 'Stainless Tankers ASA', utbytte_yield: 11.46, hendelse: { type: 'avvikling', tekst: 'Selger flåten.' } };
+  const akast = { ticker: 'AKAST', navn: 'Akastor ASA', utbytte_yield: 42.21, utenfor_rangering: 'salgsproveny' };
+  const dnb = { ticker: 'DNB', navn: 'DNB Bank ASA', utbytte_yield: 5.6 };
+  const nod = { ticker: 'NOD', navn: 'Nordic Semiconductor ASA', utbytte_yield: 0 };
+  assert.deepEqual(hoyestYieldKort([stst, akast, dnb, nod]), { verdi: '5,60\u00a0%', tekst: 'DNB · DNB Bank ASA' });
+  // Bare slike aksjer: streken får en grunn, ikke «Legg til aksjer».
+  assert.deepEqual(hoyestYieldKort([stst, akast]), { verdi: '—', tekst: 'STST: avvikles, AKAST: utdeling fra salg' });
+  assert.deepEqual(hoyestYieldKort([nod]), { verdi: '—', tekst: 'Ingen med utbytte nå' });
+  assert.deepEqual(hoyestYieldKort([]), { verdi: '—', tekst: 'Legg til aksjer' });
+});
