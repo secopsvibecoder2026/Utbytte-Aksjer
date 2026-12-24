@@ -1210,6 +1210,18 @@ function hendelseMerke(a) {
   return `<span class="text-amber-700 dark:text-amber-400 font-medium whitespace-nowrap" title="${escHtml(HENDELSE_TITTEL[h.type])}">${HENDELSE_KORT[h.type]}</span>`;
 }
 
+// Kortet «Høyeste yield» for egne aksjer. Samme regel som ellers i appen
+// (hoyestYield): en aksje på vei ut topper ikke, STST sto der med 11,46 %
+// mens flåten selges (24.12.2026). Er det bare slike aksjer i porteføljen,
+// sier teksten hvorfor det ikke står noe tall.
+function hoyestYieldKort(mine) {
+  const a = hoyestYield(mine);
+  if (a) return { verdi: fmtPst(a.utbytte_yield, 2), tekst: `${a.ticker} · ${a.navn}` };
+  const utenfor = mine.filter(x => x.utbytte_yield > 0)
+    .map(x => `${x.ticker}: ${hendelseUtenMal(x) ? HENDELSE_KORT[x.hendelse.type] : 'utdeling fra salg'}`);
+  return { verdi: '—', tekst: utenfor.join(', ') || (mine.length ? 'Ingen med utbytte nå' : 'Legg til aksjer') };
+}
+
 // Gamle tall for én aksje (tallUtdatert() i app.js). Merket i lista og
 // boksen i modalen sier fra; uten dem så en rad datajobben ikke fikk hentet
 // like fersk ut som resten.
@@ -1626,17 +1638,10 @@ function oppdaterPersonligSammendrag(pf, fav) {
   }
 
   // Kort 3: Høyeste yield i portefølje
-  const pfMedYield = alleAksjer
-    .filter(a => pf[a.ticker] && a.utbytte_yield > 0)
-    .sort((a, b) => b.utbytte_yield - a.utbytte_yield);
+  const hoyest = hoyestYieldKort(alleAksjer.filter(a => pf[a.ticker]));
   document.getElementById('stat-card3-label').textContent = 'Høyeste yield';
-  if (pfMedYield.length) {
-    document.getElementById('stat-snitt-yield').textContent = fmtPst(pfMedYield[0].utbytte_yield, 2);
-    document.getElementById('stat-snitt-sub').textContent = pfMedYield[0].ticker + ' · ' + pfMedYield[0].navn;
-  } else {
-    document.getElementById('stat-snitt-yield').textContent = '—';
-    document.getElementById('stat-snitt-sub').textContent = 'Legg til aksjer';
-  }
+  document.getElementById('stat-snitt-yield').textContent = hoyest.verdi;
+  document.getElementById('stat-snitt-sub').textContent = hoyest.tekst;
 
   // Kort 4: Neste ex-dato (generisk, uendret)
   document.getElementById('stat-card4-label').textContent = 'Neste ex-dato, børsen';
@@ -6459,4 +6464,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { nesteFokus, visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { hoyestYieldKort, nesteFokus, visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };

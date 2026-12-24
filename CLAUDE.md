@@ -8717,3 +8717,15 @@ The second of the two: Verktøy → Kalkulator → Utbytteåret, built like Utby
   can name different empty months. Each says what it measures.
 
 Tests: `bygg-utbytteaar.test.js` (+3) and `portefolje.test.js` (+1).
+
+## «Høyeste yield» for the reader's own stocks (owner, 2026-12-24)
+
+With a portfolio, the third card at the top of the app shows the highest yield
+among the reader's own stocks. It sorted them by itself, so STST (being wound
+up) stood on top with 11,46 %, while the general card and the toplists leave
+such stocks out. `hoyestYieldKort()` in `ui.js` now uses `hoyestYield()`, the
+same rule as everywhere else. When the portfolio holds only such stocks, the
+card shows a dash and says why («STST: avvikles»), and a portfolio without a
+dividend no longer reads «Legg til aksjer».
+
+Test: `ui.test.js` (+1).
