@@ -107,7 +107,24 @@
 .tab-btn.active { color: #275f45; border-color: #2f7352; }
 .dark .tab-btn.active { color: #6fa98a; border-color: #3f8a63; }
 
-/* ── OVERSIKT SUB-TABS ────────────────────────────────────────────────── */
+/* Hovedfanene ligger rett under toppen og følger med når siden rulles. */
+.app-faner {
+  position: sticky; top: 0; z-index: 30;
+  margin: -1rem -0.75rem 0; padding: 0 0.75rem;
+  background: #f9fafb; border-bottom: 1px solid #e5e7eb; overflow-x: auto;
+}
+.dark .app-faner { background: #030712; border-color: #1f2937; }
+@media (min-width: 640px) { .app-faner { margin: -1.5rem -1rem 0; padding: 0 1rem; } }
+/* Underfanene skal ligge inntil hovedfanene, porteføljevalget ikke. */
+#tab-portfolio { padding-top: 1rem; }
+
+/* ── UNDERFANER ───────────────────────────────────────────────────────────
+   Samme form i hele appen: hovedfaner og underfaner har en strek under,
+   tredje nivå er piller. Kalender og Portefølje hadde grønne knapper, og
+   Statistikk en egen variant av dem (24.12.2026). */
+.underfaner { display: flex; gap: 0.25rem; border-bottom: 1px solid #e5e7eb; overflow-x: auto; }
+.underfaner.hidden { display: none; }
+.dark .underfaner { border-color: #1f2937; }
 .sub-tab-btn {
   /* «Annonsert utbytte» brøt over to linjer på 390 px, og menyen ble bredere
      enn skjermen på smalere telefoner. Menyen ruller heller sidelengs. */

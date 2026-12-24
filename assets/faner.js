@@ -83,6 +83,14 @@ function _skrivFaneadresse() {
   else history.replaceState(history.state, '', url);
 }
 
+/** Sier fra til skjermlesere hvilken fane som er valgt på et nivå. */
+function _merkValgt(nivaa) {
+  document.querySelectorAll(FANENIVAA[nivaa].velger).forEach(b => {
+    if (b.dataset[FANENIVAA[nivaa].felt] === _faneValgt[nivaa]) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+  });
+}
+
 /** Viser fanene adressen peker på. Trykker bare på knapper som gir en endring. */
 function visFanerFraAdressen() {
   for (const [nivaa, verdi] of faneValg(location.hash, (n, v) => !!_faneKnapp(n, v))) {
@@ -112,6 +120,7 @@ function vinduUtAvAdressen() {
 }
 
 function initFaner() {
+  Object.keys(FANENIVAA).forEach(_merkValgt);
   // Fanger både leserens trykk og snarveiene i appen, som trykker på knappene
   // etter hverandre. Adressen skrives én gang, når alle er ferdige.
   document.addEventListener('click', e => {
@@ -119,6 +128,7 @@ function initFaner() {
       const knapp = e.target.closest(x.velger);
       if (!knapp) continue;
       _faneValgt[nivaa] = knapp.dataset[x.felt];
+      _merkValgt(nivaa);
       if (_faneSkriver === null) _faneSkriver = setTimeout(_skrivFaneadresse, 0);
       return;
     }
