@@ -1610,3 +1610,85 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
 @media (max-width: 480px) { .us-betalt th, .us-betalt td { padding-left: 0.35rem; padding-right: 0.35rem; } }
 .us-venter { visibility: hidden; }
 .us-satser { max-width: 26rem; }
+
+/* ── BYGG UTBYTTEÅRET (/verktoy/utbytteaar/) ──────────────────────────────────
+   Båndet og radene deler de samme kolonnene (--by-kol), så hver rute står rett
+   under måneden sin. Utseendet følger årsbåndet på aksjesidene. */
+.by-sok { margin: 0 0 1.5rem; max-width: none; }
+.by-treff button, .by-forslag li button {
+  display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 44px;
+  padding: 0.35rem 0.75rem; border: 0; border-radius: 0.375rem; background: transparent; color: #111827; font: inherit; font-size: 0.875rem; text-align: left; cursor: pointer;
+}
+.by-treff button:hover, .by-treff button:focus-visible, .by-forslag li button:hover { background: #f3f4f6; }
+.dark .by-treff button, .dark .by-forslag li button { color: #f3f4f6; }
+.dark .by-treff button:hover, .dark .by-treff button:focus-visible, .dark .by-forslag li button:hover { background: #1f2937; }
+.by-kort { --by-kol: 3.4rem repeat(12, minmax(0, 1fr)) 44px; padding: 1.25rem; border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; }
+.dark .by-kort { border-color: #1f2937; background: #111827; }
+.by-tall { font-size: 0.95rem; color: #4b5563; }
+.by-tall b { font-size: 1.75rem; font-weight: 700; color: #111827; margin-right: 0.25rem; font-variant-numeric: tabular-nums; }
+.dark .by-tall { color: #9ca3af; }
+.dark .by-tall b { color: #f3f4f6; }
+.by-baand { display: grid; grid-template-columns: var(--by-kol); align-items: end; column-gap: 3px; height: 5.75rem; margin-top: 0.5rem; }
+.by-baand span { text-align: center; font-size: 0.75rem; line-height: 1.2; color: #6b7280; }
+.by-baand span:first-child { grid-column: 2; }
+.by-baand i { display: block; margin-bottom: 0.35rem; border-radius: 3px; background: #e5e7eb; }
+.by-baand small { display: block; min-height: 1.2em; font-size: 0.7rem; font-weight: 400; color: #6b7280; }
+.by-baand .by-ja { font-weight: 600; color: #111827; }
+.by-baand .by-ja i, .by-ruter .by-ja { background: #3f8a63; }
+.dark .by-baand i { background: #374151; }
+.dark .by-ruter i { background: #1f2937; }
+.dark .by-baand .by-ja i, .dark .by-ruter .by-ja { background: #3f8a63; }
+.dark .by-baand span, .dark .by-baand small { color: #9ca3af; }
+.dark .by-baand .by-ja { color: #f3f4f6; }
+@media (prefers-reduced-motion: no-preference) { .by-baand i { transition: height 0.25s ease; } }
+.by-rader { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+.by-rader li { display: grid; grid-template-columns: var(--by-kol); column-gap: 3px; align-items: center; min-height: 44px; border-top: 1px solid #f3f4f6; }
+.dark .by-rader li { border-color: #1f2937; }
+.by-rader a { display: flex; align-items: center; min-height: 44px; font-size: 0.8125rem; font-weight: 600; color: #111827; text-decoration: none; overflow: hidden; }
+.by-rader a:hover { text-decoration: underline; }
+.dark .by-rader a { color: #f3f4f6; }
+.by-ruter { grid-column: 2 / span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 3px; }
+.by-ruter i { height: 0.85rem; border-radius: 3px; background: #f3f4f6; }
+.by-rader button { display: inline-flex; align-items: center; justify-content: flex-end; width: 44px; height: 44px; border: 0; background: transparent; color: #6b7280; cursor: pointer; }
+.by-rader button:hover { color: #111827; }
+.dark .by-rader button { color: #9ca3af; }
+.dark .by-rader button:hover { color: #f3f4f6; }
+.by-rader button svg { width: 1rem; height: 1rem; }
+.by-tekst { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.5; color: #374151; }
+.dark .by-tekst { color: #d1d5db; }
+.by-note { font-size: 0.8rem; line-height: 1.5; color: #6b7280; }
+.dark .by-note { color: #9ca3af; }
+.by-kort .by-note { margin-top: 0.5rem; }
+.by-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.by-kort .by-knapper { margin-top: 1rem; }
+.by-kort .by-knapper .by-note { margin: 0; overflow-wrap: anywhere; }
+.by-knapper .kal-knapp, .by-forslag > .kal-knapp { min-height: 44px; }
+.by-hoved, .dark .by-hoved { background: #2f7352; border-color: #2f7352; color: #fff; }
+.by-hoved:hover, .dark .by-hoved:hover { background: #275f45; border-color: #275f45; color: #fff; }
+.by-forslag p { font-size: 0.875rem; color: #4b5563; margin: 0.5rem 0; }
+.dark .by-forslag p { color: #d1d5db; }
+.by-forslag ul { list-style: none; margin: 0 0 0.5rem; padding: 4px; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; }
+.dark .by-forslag ul { border-color: #1f2937; background: #111827; }
+.by-forslag li button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4b5563; }
+.dark .by-forslag li button span { color: #9ca3af; }
+.by-forslag li button small { font-size: 0.75rem; color: #6b7280; white-space: nowrap; }
+.dark .by-forslag li button small { color: #9ca3af; }
+.by-stolpe { width: 30%; }
+.by-stolpe i { display: block; height: 0.6rem; border-radius: 3px; background: #3f8a63; }
+@media (max-width: 480px) {
+  .by-kort { padding: 1rem 0.75rem; }
+  .by-tabell .by-stolpe { display: none; }
+}
+
+/* Datatabeller i løpende tekst: .prose gir tabellen marg og loddrette streker
+   som ikke hører hjemme inne i en .tett-ramme. */
+.prose .tett-ramme { margin: 1rem 0; }
+.prose .tett-ramme table { margin: 0; border: 0; }
+.prose .tett-ramme th, .prose .tett-ramme td { border-left: 0; border-right: 0; }
+.prose .tett-ramme tbody tr:first-child td { border-top: 0; }
+.prose .tett-ramme tbody tr:last-child td { border-bottom: 0; }
+
+/* Lenker i brødteksten så ut som vanlig tekst på verktøysidene. :where() gir
+   regelen null vekt, så en side med egen lenkefarge beholder den. */
+:where(.prose a:not([class])) { color: #275f45; text-decoration: underline; text-underline-offset: 2px; }
+:where(.dark .prose a:not([class])) { color: #6fa98a; }

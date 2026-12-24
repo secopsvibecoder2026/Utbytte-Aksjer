@@ -9900,5 +9900,63 @@ class TestUtbytteskatt(unittest.TestCase):
         self.assertNotIn("utbytteskatt", fs._lag_kontoer_seksjon({**a, "utbetalinger": []}))
 
 
+class TestByggUtbytteaar(unittest.TestCase):
+    """«Bygg utbytteåret» på /verktoy/utbytteaar/ (24.12.2026)."""
+
+    ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    DAG = datetime.date(2026, 12, 24)
+
+    def _aksje(self, ticker, maaneder, **ekstra):
+        return {"ticker": ticker, "navn": f"{ticker} ASA", "sektor": "Energi", "markedsverdi_mrd": 1,
+                "utbytte_per_aksje": 2.0, "utbytteaar": [2024, 2025, 2026],
+                "utbytte_12m_liste": [{"ex_dato": f"2026-{m:02d}-10", "belop": 1} for m in maaneder], **ekstra}
+
+    def test_maanedene_er_de_som_er_betalt(self):
+        # `utbetalingsmaaneder` er kortere enn frekvensen for mange aksjer.
+        rader = fs.bygg_aar_data([self._aksje("A", [11, 2, 5, 8], utbetalingsmaaneder=[2, 5]),
+                                  self._aksje("B", [4], markedsverdi_mrd=9)], self.DAG)
+        self.assertEqual(rader, [["B", "B", "Energi", [4], 3], ["A", "A", "Energi", [2, 5, 8, 11], 3]])
+
+    def test_uten_lopende_utbytte_er_ikke_med(self):
+        ute = [self._aksje("STANSET", [5], utbytte_per_aksje=0, arsrate_kilde="stoppet"),
+               self._aksje("AHTS", [1, 2], utbytte_per_aksje=0, arsrate_kilde="ingen_lopende"),
+               self._aksje("SALG", [5], utenfor_rangering={"grunn": "salgsproveny", "melding": "686167"}),
+               self._aksje("FUSJON", [5], hendelse={"type": "fusjon", "dato": "2026-10-02", "melding": "1", "tekst": "x"}),
+               self._aksje("ALDRI", [])]
+        self.assertEqual(fs.bygg_aar_data(ute, self.DAG), [])
+
+    def test_maanedstabellen(self):
+        rader = [["HSHP", "Himalaya Shipping", "Shipping", list(range(1, 13)), 3],
+                 ["DNB", "DNB Bank", "Finans", [4], 6], ["TEL", "Telenor", "Telekommunikasjon", [4, 5, 10], 24],
+                 ["NHY", "Hydro", "Materialer", [4, 5], 9]]
+        ut = fs.lag_bygg_maaneder(rader)
+        self.assertIn("Travlest de siste tolv månedene var april (4), mai (3) og oktober (2).", ut)
+        self.assertIn("Roligst var januar (1), februar (1) og mars (1).", ut)
+        self.assertIn('<a href="/aksjer/HSHP/">Himalaya Shipping</a> hadde en ex-dato i alle tolv', ut)
+        self.assertEqual(ut.count("<tr><td>"), 12)
+        self.assertNotIn("alle tolv", fs.lag_bygg_maaneder(rader[1:]))
+
+    def test_generatoren_er_idempotent_og_koblet(self):
+        with tempfile.TemporaryDirectory() as d:
+            sti = os.path.join(d, "verktoy", "utbytteaar")
+            os.makedirs(sti)
+            with open(os.path.join(sti, "index.html"), "w", encoding="utf-8") as f:
+                f.write("<!--BYGGDATA:START--><!--BYGGDATA:SLUTT--><!--BYGGMND:START--><!--BYGGMND:SLUTT-->")
+            self.assertTrue(fs.oppdater_bygg_utbytteaar([self._aksje("A", [4])], d, self.DAG))
+            self.assertFalse(fs.oppdater_bygg_utbytteaar([self._aksje("A", [4])], d, self.DAG))
+        for navn in ("fetch_stocks.py", "regenerer_sider.py"):
+            with open(os.path.join(self.ROT, "scripts", navn), encoding="utf-8") as f:
+                self.assertIn("    oppdater_bygg_utbytteaar(", f.read(), navn)
+
+    def test_verktoyene_tegnes_for_siden_vises(self):
+        """Skriptet i <head> og kallet rett etter dataene; ellers hopper siden."""
+        for side, skript, kall in (("utbytteaar", "bygg-utbytteaar.js", "byStart();"),
+                                   ("utbytteskatt", "utbytteskatt.js", "usStart();")):
+            with open(os.path.join(self.ROT, "verktoy", side, "index.html"), encoding="utf-8") as f:
+                h = f.read()
+            self.assertIn(f'<script src="/assets/{skript}"></script>', h[:h.index("</head>")])
+            self.assertRegex(h, r"SLUTT-->\s*<script>" + re.escape(kall))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

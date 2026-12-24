@@ -98,8 +98,9 @@ function usStartaar(idag, forste) {
   return Math.max(forste, idag.slice(5) < '07-01' ? aar - 1 : aar);
 }
 
-(function () {
-  if (typeof document === 'undefined') return;
+// Skriptet lastes i <head>, og siden kaller denne rett etter dataene. Da er
+// resultatet tegnet før siden vises, også på tregt nett.
+function usStart() {
   var kilde = document.getElementById('us-data');
   if (!kilde) return;
   function el(id) { return document.getElementById(id); }
@@ -304,7 +305,7 @@ function usStartaar(idag, forste) {
   window.addEventListener('hashchange', function () { if (fraAnker()) tegn(); });
   fraAnker();
   tegn();
-})();
+}
 
 if (typeof module !== 'undefined') {
   module.exports = { US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usKursVed, usKr, usPst, usDato, usStartaar };

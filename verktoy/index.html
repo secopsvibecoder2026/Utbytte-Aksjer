@@ -43,6 +43,7 @@
     "hasPart": [
       { "@type": "WebApplication", "name": "Utbyttekalkulator", "url": "https://exday.no/verktoy/kalkulator/" },
       { "@type": "WebApplication", "name": "Skattekalkulator for utbytte", "url": "https://exday.no/verktoy/utbytteskatt/" },
+      { "@type": "WebApplication", "name": "Bygg utbytteåret", "url": "https://exday.no/verktoy/utbytteaar/" },
       { "@type": "WebApplication", "name": "Huslån vs. Investering", "url": "https://exday.no/verktoy/huslan-vs-investering/" },
       { "@type": "WebApplication", "name": "FIRE-kalkulator", "url": "https://exday.no/verktoy/fire-kalkulator/" },
       { "@type": "WebApplication", "name": "Sektorrebalansering", "url": "https://exday.no/verktoy/sektorrebalansering/" }
@@ -85,6 +86,7 @@
             <li><a href="/verktoy/utbytteskatt/">Utbytteskatt</a></li>
             <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
             <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
+            <li><a href="/verktoy/utbytteaar/">Bygg utbytteåret</a></li>
             <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
           </ul>
         </li>
@@ -164,6 +166,21 @@
         </div>
       </a>
 
+      <a href="/verktoy/utbytteaar/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 21h14a1 1 0 001-1V6a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1zM8 17v-2m4 2v-3m4 3v-1"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Bygg utbytteåret</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Legg til aksjer og se hvilke måneder i året som gir utbytte, hvilke som står tomme, og hvem som gikk ex-utbytte da.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400">
+              Bruk verktøy <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
       <a href="/verktoy/huslan-vs-investering/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
         <div class="flex items-start gap-4">
           <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
@@ -230,6 +247,11 @@
         ut skjermingsfradraget år for år og viser de samme postene som aksjeoppgaven.
       </p>
       <p>
+        <strong><a href="/verktoy/utbytteaar/" class="text-green-600 dark:text-green-400 hover:underline">Bygg utbytteåret</a></strong>
+        svarer på «hvilke måneder får jeg utbytte?». Du legger til aksjer, og året fylles måned for måned.
+        Lenken kan deles, og verktøyet viser hvem som gikk ex-utbytte i månedene du mangler.
+      </p>
+      <p>
         <strong><a href="/verktoy/huslan-vs-investering/" class="text-green-600 dark:text-green-400 hover:underline">Huslån vs. investering</a></strong>
         svarer på «bør jeg betale ned ekstra på lånet eller investere pengene?». Nedbetaling gir en
         sikker avkastning lik lånerenten etter skatt; investering gir en usikker, men historisk høyere
@@ -248,7 +270,7 @@
         fordi norske utbytteaksjer er tungt konsentrert i finans og shipping.
       </p>
       <p>
-        Alle finnes også inne i
+        De fleste finnes også inne i
         <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline">appen</a>,
         der de er koblet direkte mot porteføljen din, så du slipper å taste inn tallene manuelt.
       </p>

@@ -627,6 +627,7 @@ listen i generatoren.
 | `pf_rebalansering` | Sector target weights (%) |
 | `profil_navn` / `profil_sparemaal` / `profil_mal_mnd` | User profile / goals |
 | `notif_aksjer` | Tickers with ex-date push notifications enabled |
+| `bygg_utbytteaar` | Tickers picked on `/verktoy/utbytteaar/`, comma-separated |
 | `sist_sett` | Snapshot «Nytt siden sist» compares against: `{tid, aksjer: {TICKER: {r, ex, su, h}}}` |
 | `sortering` | Sort preference |
 | `paginering-per-side` | Stocks per page (25/50/75/100/0=all) |
@@ -8618,3 +8619,26 @@ order and with the post numbers of Skatteetaten's «aksjeoppgave». Norwegian on
   until the first three agree.
 
 Tests: `tests/utbytteskatt.test.js` (11) and `TestUtbytteskatt` (7).
+
+## «Bygg utbytteåret», `/verktoy/utbytteaar/` (2026-12-24)
+
+The reader adds stocks and sees which of the twelve months have an ex-date, in
+the look of the year band. The empty months are buttons that list who went ex
+then, longest streak first, as a fact about history.
+
+- **Data and table:** `oppdater_bygg_utbytteaar()` fills `<!--BYGGDATA:START-->`
+  (118 stocks, 6 kB) and `<!--BYGGMND:START-->` (companies per month) from both
+  scripts. The months are `utbytte_12m_liste`, as in the year band. A stock
+  without a running annual rate is left out (`i_rangering()` and
+  `utbytte_per_aksje` > 0), so AHTS and GSF are not there.
+- **`assets/bygg-utbytteaar.js`**, pure functions tested. The search is
+  `sokTreff()` from `forside-sok.js`. The selection is in the anchor
+  (`#DNB,EQNR`) and in `localStorage` (`bygg_utbytteaar`); «Hent aksjene mine»
+  reads the app's portfolio, or the favourites.
+- **No layout shift:** on both new tools the script is loaded in `<head>`, and
+  the page calls `byStart()` / `usStart()` right after the data. With the script
+  after the content the page moved 0,1 on a slow network.
+- `.prose` had no link colour, so links in the text on the tool pages looked
+  like plain text. `style.css` sets it with `:where()`, so a page's own rule wins.
+
+Tests: `tests/bygg-utbytteaar.test.js` (5) and `TestByggUtbytteaar` (5).
