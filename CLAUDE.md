@@ -8669,3 +8669,29 @@ Statistikk → Skatt had two faults that the new calculator showed:
   says so.
 
 Tests: `portefolje.test.js` (+6, one replaced) and `utbytteaar.test.js` (+1).
+
+## Utbytteskatt in the app (2026-12-24)
+
+The owner asked why the two new tools were not in the app like the others. They
+go in one per PR, and **the app runs the website's own script**, so a rule
+exists once. This is the tax calculator: Verktøy → Kalkulator → Utbytteskatt.
+
+- **Same HTML and script.** The block between `<!--US-KALK:START-->` and
+  `<!--US-KALK:SLUTT-->` is copied into `app/index.html`, and a test fails when
+  the two differ. Change both in the same commit. `usStart(app)` takes the data
+  as an argument in the app and reads `#us-data` on the page.
+- **Data.** `usRader()` builds the rows from `window.alleAksjer`, the form
+  `skattedata()` writes on the page. A test compares the two on the real files.
+- **From the portfolio.** `kjopTilSkatt()` gives what is left of each purchase
+  after sales, before any deduction for paid-in capital, since the calculator
+  deducts it. Own stocks stand first in the list. With several purchases there
+  is a button for each, since the shield belongs to the share. A holding without
+  a purchase date gets the number of shares, and the note asks for the date.
+- **`skatteaarFor` in `portefolje.js` is now `usSkatteaar` itself.**
+  `utbytteskatt.js` must be loaded before `portefolje.js`.
+- **Shortcuts:** the tickers and a link in the Skatt tab open the calculator with
+  the stock chosen, and the calculator links back.
+- **Not taken over:** dividends the user has registered or corrected. The
+  calculator uses the company's payments, with a tick box for paid-in capital.
+
+Tests: `utbytteskatt.test.js` (+2) and `portefolje.test.js` (+1, one rewritten).

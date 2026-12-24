@@ -128,19 +128,13 @@ function beregnKostbasis(ticker, txMap, tilDato) {
 
 // ── Hvilket skatteår et utbytte hører til ─────────────────────────────────
 // Utbytte tas til inntekt det året det vedtas, uansett når det betales
-// (Skatte-ABC T-4-4.6.1). Ex-datoen er i samme år for nesten alle.
-
-/**
- * Skatteåret for et utbytte, ut fra ex-datoen (eller datoen det er registrert).
- * Equinor vedtar utbyttet med ex-dato i februar i oktober året før, og en
- * ex-dato de første dagene i januar er alltid kunngjort før nyttår.
- * Samme regel som usSkatteaar() i utbytteskatt.js; en test holder dem like.
- */
-function skatteaarFor(ticker, dato) {
-  const aar = Number(dato.slice(0, 4)), md = dato.slice(5);
-  if (md < '01-10' || (ticker === 'EQNR' && md < '03-01')) return aar - 1;
-  return aar;
-}
+// (Skatte-ABC T-4-4.6.1). Ex-datoen er i samme år for nesten alle. Regelen står i
+// utbytteskatt.js, som appen laster før denne filen, så kalkulatoren og
+// Skatt-fanen ikke kan gi ulike år. Mangler filen, for eksempel fordi
+// nettleseren har en eldre side liggende, brukes året i ex-datoen.
+const skatteaarFor = typeof usSkatteaar === 'function' ? usSkatteaar
+  : typeof require === 'function' ? require('./utbytteskatt.js').usSkatteaar
+  : (_ticker, dato) => Number(dato.slice(0, 4));
 
 /**
  * Utbyttene for én aksje fordelt på skatteår: [{aar, belop, dato}]. Er
@@ -2205,6 +2199,51 @@ function _skatteaarNote(flyttet, kommende, aar) {
   return ut;
 }
 
+// ── UTBYTTESKATT (Verktøy → Kalkulator) ───────────────────────────────────
+
+/**
+ * Kjøpene til skattekalkulatoren: { TICKER: [{ antall, kurs, dato }] }, det som
+ * er igjen av hvert kjøp etter salg, eldste først. Registrert utbytte og kapital
+ * holdes utenfor: kalkulatoren trekker selv kapitalen fra inngangsverdien.
+ * Aksjer uten registrert kjøp får bare antallet.
+ */
+function kjopTilSkatt(txMap, beholdning) {
+  const ut = {};
+  Object.entries(txMap || {}).forEach(([ticker, liste]) => {
+    const handler = (liste || []).filter(t => t.type === 'kjøp' || t.type === 'salg');
+    const lotter = beregnKostbasis(ticker, { [ticker]: handler }).lotter
+      .filter(l => l.antall > 0 && l.dato).map(l => ({ antall: l.antall, kurs: l.kurs, dato: l.dato }));
+    if (lotter.length) ut[ticker] = lotter;
+  });
+  Object.entries(beholdning || {}).forEach(([ticker, antall]) => {
+    if (!ut[ticker] && Number(antall) > 0) ut[ticker] = [{ antall: Number(antall) }];
+  });
+  return ut;
+}
+
+let _utbytteskatt = null;
+
+/** Åpner skattekalkulatoren med aksjene i porteføljen øverst. */
+function visUtbytteskatt(ticker) {
+  if (typeof usStart !== 'function' || !document.getElementById('us-aksje')) return;
+  const eier = kjopTilSkatt(hentTransaksjoner(), hentPF());
+  if (_utbytteskatt) { _utbytteskatt.oppdater(eier, ticker); return; }
+  const rader = usRader(window.alleAksjer || [], _kapitalAndelFor);
+  if (!rader.length) return;   // dataene er ikke lastet ennå
+  _utbytteskatt = usStart({ rader, eier, ticker });
+  document.getElementById('us-til-skatteaar')?.addEventListener('click', () => {
+    ['[data-tab="portfolio"]', '[data-pf-tab="statistikk"]', '[data-stats-tab="skatt"]'].forEach(v => document.querySelector(v)?.click());
+    window.scrollTo({ top: 0 });
+  });
+}
+
+/** Fra Skatt-fanen til kalkulatoren, med aksjen valgt. */
+function aapneUtbytteskatt(ticker) {
+  ['[data-tab="verktoy"]', '[data-verktoy-subtab="kalkulator"]', '[data-kalk-tab="skatt"]'].forEach(v => document.querySelector(v)?.click());
+  visUtbytteskatt(ticker);
+  window.scrollTo({ top: 0 });
+}
+
 function visSkatteaar() {
   const el = document.getElementById('pf-skatteaar');
   if (!el) return;
@@ -2231,9 +2270,13 @@ function visSkatteaar() {
   const pstSats = v => (v * 100).toLocaleString('nb-NO', { maximumFractionDigits: 2 }) + '\u00a0%';
   const pagaar = aar === iAar;
 
+  // Kalkulatoren har aksjene som har betalt utbytte siden 2023.
+  const kanRegnes = new Set((window.alleAksjer || []).filter(a => (a.utbetalinger || []).some(p => p[0] >= '2023')).map(a => a.ticker));
   const rader = r.rader.map(x => `
       <tr class="border-b border-gray-100 dark:border-gray-800 last:border-0">
-        <td class="py-1.5 font-semibold text-gray-900 dark:text-gray-100">${escHtml(x.ticker)}</td>
+        <td class="font-semibold">${kanRegnes.has(x.ticker)
+          ? `<button type="button" data-us-ticker="${escHtml(x.ticker)}" class="inline-flex items-center min-h-11 min-w-[4.5rem] text-brand-600 dark:text-brand-400 hover:underline">${escHtml(x.ticker)}</button>`
+          : `<span class="inline-flex items-center min-h-11 text-gray-900 dark:text-gray-100">${escHtml(x.ticker)}</span>`}</td>
         <td class="py-1.5 text-right tabular-nums">${x.utbytte ? kr(x.utbytte) : '—'}</td>
         <td class="py-1.5 text-right tabular-nums">${x.kapital ? kr(x.kapital) : '—'}</td>
         <td class="py-1.5 text-right tabular-nums">${x.bruktSkjerming ? '−' + kr(x.bruktSkjerming) : '—'}</td>
@@ -2268,6 +2311,7 @@ function visSkatteaar() {
         </table>
       </div>
     </details>
+    ${r.rader.some(x => kanRegnes.has(x.ticker)) ? `<button type="button" data-us-ticker="${escHtml(r.rader.find(x => kanRegnes.has(x.ticker)).ticker)}" class="inline-flex items-center min-h-11 text-xs text-left font-medium text-brand-600 dark:text-brand-400 hover:underline">Regn ut én aksje, med ubrukt skjerming fra tidligere år</button>` : ''}
     ${_skatteaarNote(r.flyttet, kommende, aar)}
     ${_kapitalUsikker(txMap, aar)}
     ${r.ubruktSkjerming > 0.5 ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-3">${kr(r.ubruktSkjerming)} skjermingsfradrag ble ikke brukt fordi utbyttet på de aksjene var mindre. Ubrukt skjerming framføres på samme aksje og kan trekkes fra senere utbytte eller gevinst ved salg.</p>` : ''}`
@@ -2278,6 +2322,10 @@ function visSkatteaar() {
       Aksjer på aksjesparekonto (ASK) skattlegges først ved uttak og skal ikke regnes med her. Skjermingsrenten fastsettes av Skatteetaten i januar året etter.
     </p>`;
 
+  el.onclick = e => {
+    const knapp = e.target.closest('[data-us-ticker]');
+    if (knapp) aapneUtbytteskatt(knapp.dataset.usTicker);
+  };
   document.getElementById('pf-skatteaar-valg')?.addEventListener('change', e => {
     _valgtSkatteaar = Number(e.target.value);
     visSkatteaar();
@@ -3347,4 +3395,4 @@ function visAnalyse() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
+if (typeof module !== 'undefined') module.exports = { skatteaarFor, kjopTilSkatt, _kapitalAndelFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };

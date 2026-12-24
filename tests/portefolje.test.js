@@ -35,7 +35,7 @@ global.visModal = () => {};
 global.SEKTOR_FARGE = {};
 global.FARGE_FALLBACK = '#9ca3af';
 
-const { skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
+const { kjopTilSkatt, skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
 
 // ── beregnKostbasis ─────────────────────────────────────────────────────────
 
@@ -722,17 +722,28 @@ test('beregnedeUtbytter: en delvis tilbakebetaling deles i utbytte og kapital', 
 
 // ── Hvilket skatteår et utbytte hører til ───────────────────────────────────
 
-test('skatteaarFor: samme regel som skattekalkulatoren', () => {
-  const { usSkatteaar } = require('../assets/utbytteskatt.js');
+test('skatteaarFor: Equinor i februar og de første dagene i januar hører til året før', () => {
+  assert.equal(skatteaarFor, require('../assets/utbytteskatt.js').usSkatteaar);   // én regel, ikke to
   assert.equal(skatteaarFor('EQNR', '2026-02-16'), 2025);   // vedtatt i oktober 2025
   assert.equal(skatteaarFor('PUBLI', '2026-01-02'), 2025);
   assert.equal(skatteaarFor('AKRBP', '2026-02-16'), 2026);
   assert.equal(skatteaarFor('EQNR', '2026-05-18'), 2026);
-  for (const t of ['EQNR', 'DNB', 'HSHP']) {
-    for (const d of ['2025-12-31', '2026-01-01', '2026-01-09', '2026-01-10', '2026-02-27', '2026-02-28', '2026-03-01', '2026-06-30']) {
-      assert.equal(skatteaarFor(t, d), usSkatteaar(t, d), `${t} ${d}`);
-    }
-  }
+});
+
+test('kjopTilSkatt: det som er igjen av hvert kjøp, uten trekk for kapital', () => {
+  const tx = {
+    EQNR: [kjop('2024-06-03', 100, 300), kjop('2025-03-03', 50, 280),
+      { type: 'salg', dato: '2025-06-02', antall: 40, kurs: 320 }],
+    ATEA: [kjop('2025-01-15', 100, 140), { type: 'kapital', dato: '2026-05-20', antall: 100, kurs: 3.75 }],
+    SOLGT: [kjop('2025-01-15', 10), { type: 'salg', dato: '2025-06-02', antall: 10, kurs: 50 }],
+    BARE_UTBYTTE: [{ type: 'utbytte', dato: '2026-05-20', antall: 5, kurs: 1 }],
+  };
+  assert.deepEqual(kjopTilSkatt(tx, { EQNR: 110, DNB: 25, TEL: 0 }), {
+    EQNR: [{ antall: 60, kurs: 300, dato: '2024-06-03' }, { antall: 50, kurs: 280, dato: '2025-03-03' }],
+    // Kalkulatoren trekker kapitalen selv; trukket her også ville den telt to ganger.
+    ATEA: [{ antall: 100, kurs: 140, dato: '2025-01-15' }],
+    DNB: [{ antall: 25 }],
+  });
 });
 
 test('beregnSkatteaar: Equinors utbytte i februar hører til året før', () => {

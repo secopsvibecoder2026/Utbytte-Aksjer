@@ -783,11 +783,10 @@ function initVerktoySubTabs() {
     if (!btn) return;
     kalkNav.querySelectorAll('[data-kalk-tab]').forEach(b => b.classList.toggle('active', b === btn));
     const kalkTab = btn.dataset.kalkTab;
-    document.getElementById('kalk-tab-utbytte').classList.toggle('hidden', kalkTab !== 'utbytte');
-    document.getElementById('kalk-tab-huslan').classList.toggle('hidden', kalkTab !== 'huslan');
-    document.getElementById('kalk-tab-fire').classList.toggle('hidden', kalkTab !== 'fire');
-    document.getElementById('kalk-tab-hvis')?.classList.toggle('hidden', kalkTab !== 'hvis');
-    document.getElementById('kalk-tab-ask')?.classList.toggle('hidden', kalkTab !== 'ask');
+    kalkNav.querySelectorAll('[data-kalk-tab]').forEach(b => {
+      document.getElementById('kalk-tab-' + b.dataset.kalkTab)?.classList.toggle('hidden', b !== btn);
+    });
+    if (kalkTab === 'skatt' && typeof visUtbytteskatt === 'function') visUtbytteskatt();
     if (kalkTab === 'ask') initAskMotVanlig();
     if (kalkTab === 'fire') beregnFire();
     if (kalkTab === 'hvis') initHvisKjopt();

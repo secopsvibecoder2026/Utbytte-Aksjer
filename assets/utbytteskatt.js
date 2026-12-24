@@ -98,40 +98,74 @@ function usStartaar(idag, forste) {
   return Math.max(forste, idag.slice(5) < '07-01' ? aar - 1 : aar);
 }
 
-// Skriptet lastes i <head>, og siden kaller denne rett etter dataene. Da er
-// resultatet tegnet før siden vises, også på tregt nett.
-function usStart() {
+// Trekker ikke kildeskatt på utbytte til aksjonærer i Norge. Samme liste som
+// UTEN_KILDESKATT i fetch_stocks.py.
+var US_UTEN_KILDESKATT = ['Norge', 'Bermuda', 'Singapore', 'Kypros'];
+var US_LAND_MED_PAA = ['Bermuda', 'Marshalløyene', 'Kypros', 'Færøyene', 'Caymanøyene', 'Jersey', 'Guernsey', 'Isle of Man', 'Island', 'Malta', 'Jomfruøyene'];
+
+/**
+ * Radene kalkulatoren trenger, bygget av aksjelisten i appen:
+ * [ticker, navn, [[ex-dato, beløp, (kapitalandel)]], ({l, n})]. Det er samme form
+ * som skattedata() i fetch_stocks.py skriver på siden, og en test holder dem like.
+ * `andelFor(aksje, exDato)` gir andelen som er tilbakebetalt kapital.
+ */
+function usRader(aksjer, andelFor) {
+  return (aksjer || []).map(function (a) {
+    var betalt = (a.utbetalinger || []).filter(function (p) { return p[0] >= String(US_FORSTE_AAR); }).map(function (p) {
+      var andel = andelFor(a, p[0]);
+      return andel ? [p[0], p[1], Math.round(andel * 1e4) / 1e4] : [p[0], p[1]];
+    });
+    if (!betalt.length) return null;
+    var land = a.inkorporeringsland || 'Norge', neste = a.ex_dato || '', ekstra = {};
+    if (US_UTEN_KILDESKATT.indexOf(land) < 0) ekstra.l = (US_LAND_MED_PAA.indexOf(land) >= 0 ? 'på ' : 'i ') + land;
+    if (usKanFlyttes(neste) && neste > betalt[betalt.length - 1][0]) ekstra.n = neste;
+    return [a.ticker, a.navn || a.ticker, betalt].concat(Object.keys(ekstra).length ? [ekstra] : []);
+  }).filter(Boolean);
+}
+
+/**
+ * Starter kalkulatoren. På nettsiden lastes skriptet i <head> og kalles rett
+ * etter dataene (#us-data), så resultatet er tegnet før siden vises, også på
+ * tregt nett. I appen gir `app` dataene selv:
+ *
+ * { rader, eier: { TICKER: [{ antall, kurs, dato }] }, ticker }
+ *
+ * `eier` er kjøpene i porteføljen, eldste først. De fylles inn når aksjen
+ * velges, og med flere kjøp får brukeren velge mellom dem: skjermingen gjelder
+ * den enkelte aksjen, så ett kjøp regnes om gangen.
+ */
+function usStart(app) {
   var kilde = document.getElementById('us-data');
-  if (!kilde) return;
+  if (!kilde && !app) return null;
   function el(id) { return document.getElementById(id); }
   function rens(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
   }
   var aksjer = {};
-  JSON.parse(kilde.textContent).forEach(function (r) {
+  var eier = (app && app.eier) || {};
+  (app ? app.rader : JSON.parse(kilde.textContent)).forEach(function (r) {
     aksjer[r[0]] = { ticker: r[0], navn: r[1], betalt: r[2], land: (r[3] || {}).l || '', neste: (r[3] || {}).n || '' };
   });
   var naa = new Date();
   var idag = naa.getFullYear() + '-' + ('0' + (naa.getMonth() + 1)).slice(-2) + '-' + ('0' + naa.getDate()).slice(-2);
-  var valgtAar = null, valg = {}, egenKurs = false, venter = false;
+  var valgtAar = null, valg = {}, egenKurs = false, venter = false, valgtKjop = 0, utenDato = false, fylt = false;
 
+  // DNB står i HTML-en fra før, så feltet har innhold uten skript. Aksjene
+  // brukeren eier, står øverst.
   var velger = el('us-aksje');
-  Object.keys(aksjer).map(function (t) { return aksjer[t]; })
-    .sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); })
-    .forEach(function (a) {
-      if (a.ticker === velger.value) return;
-      var o = document.createElement('option');
-      o.value = a.ticker; o.textContent = a.navn + ' (' + a.ticker + ')';
-      velger.appendChild(o);
-    });
-  // DNB står i HTML-en fra før, så feltet har innhold uten skript. Den flyttes
-  // til plassen sin i alfabetet.
-  var dnb = velger.options[0], etter = null;
-  for (var i = 1; i < velger.options.length; i++) {
-    if (velger.options[i].textContent.localeCompare(dnb.textContent, 'nb') > 0) { etter = velger.options[i]; break; }
+  function fyllVelger() {
+    var valgt = velger.value, mine = [], andre = [];
+    Object.keys(aksjer).map(function (t) { return aksjer[t]; })
+      .sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); })
+      .forEach(function (a) {
+        (eier[a.ticker] ? mine : andre).push('<option value="' + rens(a.ticker) + '">' + rens(a.navn) + ' (' + rens(a.ticker) + ')</option>');
+      });
+    velger.innerHTML = mine.length
+      ? '<optgroup label="Aksjene dine">' + mine.join('') + '</optgroup><optgroup label="Andre aksjer">' + andre.join('') + '</optgroup>'
+      : andre.join('');
+    if (aksjer[valgt]) velger.value = valgt;
   }
-  velger.insertBefore(dnb, etter);
-  velger.value = dnb.value;
+  fyllVelger();
   el('us-dato').max = idag;
 
   function tall(id) { return parseFloat(String(el(id).value).replace(',', '.')) || 0; }
@@ -146,6 +180,36 @@ function usStart() {
       };
       // Kjøper man på ex-datoen eller senere, går utbyttet til den som solgte.
     }).filter(function (b) { return b.ex > dato && b.ex <= idag; });
+  }
+
+  // Kjøpet i porteføljen fylles inn. Uten registrert kjøpsdato har vi bare
+  // antallet, og da må brukeren rette datoen før svaret betyr noe. Velges en
+  // aksje brukeren ikke eier, skal ikke tallene fra den forrige bli stående.
+  function fyllKjop(nr) {
+    var mine = eier[velger.value] || [], k = mine[nr];
+    valgtKjop = nr; utenDato = !!k && !k.dato;
+    el('us-kjop').hidden = mine.length < 2;
+    el('us-kjop').innerHTML = mine.length < 2 ? '' : mine.map(function (m, i) {
+      return '<button type="button" class="kal-knapp" data-kjop="' + i + '" aria-pressed="' + (i === nr) + '">' +
+        usKr(m.antall) + ' stk. ' + usDato(m.dato) + '</button>';
+    }).join('');
+    if (fylt) ['us-antall', 'us-dato'].forEach(function (id) { el(id).value = el(id).defaultValue; });
+    fylt = !!k;
+    if (!k) return;
+    el('us-antall').value = k.antall;
+    if (utenDato) return;
+    el('us-dato').value = k.dato;
+    el('us-kurs').value = String(Math.round(k.kurs * 100) / 100);
+    egenKurs = true; venter = false;
+    el('us-kurs-note').textContent = mine.length > 1
+      ? 'Du har kjøpt ' + mine.length + ' ganger. Her regnes ett kjøp om gangen, fordi skjermingen følger hver aksje.'
+      : 'Fylt ut fra porteføljen din. Kursen skal være det du betalte, med kurtasje.';
+  }
+
+  function velgAksje(t) {
+    velger.value = t; egenKurs = false; venter = false; valgtAar = null; el('us-kurs').value = '';
+    fyllKjop(0);
+    hentKurs();
   }
 
   function rad(post, navn, verdi) {
@@ -257,14 +321,20 @@ function usStart() {
         if (egenKurs) { tegn(); return; }
         var p = usKursVed(serie, dato);
         el('us-kurs').value = p ? String(Math.round(p.k * 100) / 100) : '';
-        note.textContent = p ? 'Sluttkursen ' + usDato(p.d) + '. Rett den til det du betalte, med kurtasje.'
-          : 'Vi har ikke kursen for denne datoen. Skriv inn det du betalte, med kurtasje.';
+        note.textContent = (utenDato ? 'Porteføljen mangler kjøpsdatoen, så rett den først. ' : '') + (p ? 'Sluttkursen ' + usDato(p.d) + '. Rett den til det du betalte, med kurtasje.'
+          : 'Vi har ikke kursen for denne datoen. Skriv inn det du betalte, med kurtasje.');
         tegn();
       });
   }
 
-  velger.addEventListener('change', function () { egenKurs = false; valgtAar = null; el('us-kurs').value = ''; hentKurs(); tegn(); });
-  el('us-dato').addEventListener('change', function () { valgtAar = null; hentKurs(); tegn(); });
+  velger.addEventListener('change', function () { velgAksje(velger.value); tegn(); });
+  el('us-kjop').addEventListener('click', function (e) {
+    var k = e.target.closest('[data-kjop]');
+    if (!k) return;
+    valgtAar = null; fyllKjop(Number(k.dataset.kjop)); tegn();
+    el('us-kjop').querySelector('[data-kjop="' + valgtKjop + '"]').focus();
+  });
+  el('us-dato').addEventListener('change', function () { valgtAar = null; utenDato = false; hentKurs(); tegn(); });
   el('us-kurs').addEventListener('input', function () { egenKurs = true; venter = false; tegn(); });
   el('us-antall').addEventListener('input', tegn);
   el('us-ubrukt').addEventListener('input', tegn);
@@ -286,6 +356,24 @@ function usStart() {
     if (igjen) igjen.focus();
   });
 
+  // Appen kaller denne hver gang verktøyet åpnes. Feltene står som brukeren
+  // forlot dem, med mindre kjøpene i aksjen er endret eller en annen er valgt.
+  if (app) {
+    var forste = velger.querySelector('optgroup option') || velger.querySelector('option[value="DNB"]') || velger.options[0];
+    velgAksje(aksjer[app.ticker] ? app.ticker : forste.value);
+    tegn();
+    return {
+      oppdater: function (nyeKjop, t) {
+        var naa = velger.value, foer = JSON.stringify(eier[naa] || null);
+        eier = nyeKjop;
+        fyllVelger();
+        if (aksjer[t] && t !== naa) velgAksje(t);
+        else if (JSON.stringify(eier[naa] || null) !== foer) velgAksje(naa);
+        tegn();
+      }
+    };
+  }
+
   // Knappen «til toppen» står etter skriptet og kobles når siden er lest.
   document.addEventListener('DOMContentLoaded', function () {
     var topp = el('tilbake-topp');
@@ -298,15 +386,15 @@ function usStart() {
   function fraAnker() {
     var t = location.hash.slice(1).toUpperCase();
     if (!Object.prototype.hasOwnProperty.call(aksjer, t) || t === velger.value) return false;
-    velger.value = t; egenKurs = false; valgtAar = null; el('us-kurs').value = '';
-    hentKurs();
+    velgAksje(t);
     return true;
   }
   window.addEventListener('hashchange', function () { if (fraAnker()) tegn(); });
   fraAnker();
   tegn();
+  return null;
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usKursVed, usKr, usPst, usDato, usStartaar };
+  module.exports = { US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usRader, usKursVed, usKr, usPst, usDato, usStartaar };
 }

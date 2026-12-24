@@ -1091,6 +1091,7 @@
            verktoy-sub-nav. Annonsert utbytte har egen sub-tab (se over). -->
       <nav id="kalk-sub-nav" class="flex flex-wrap gap-2 mb-1">
         <button class="toppliste-pill active" data-kalk-tab="utbytte">Utbyttekalkulator</button>
+        <button class="toppliste-pill" data-kalk-tab="skatt">Utbytteskatt</button>
         <button class="toppliste-pill" data-kalk-tab="huslan">Huslån vs. investering</button>
         <button class="toppliste-pill" data-kalk-tab="fire">FIRE</button>
         <button class="toppliste-pill" data-kalk-tab="hvis">Hva om jeg hadde kjøpt?</button>
@@ -1397,6 +1398,100 @@
       </div>
       </div><!-- /kalk-tab-fire -->
 
+      <!-- UTBYTTESKATT: samme skript og HTML som /verktoy/utbytteskatt/ -->
+      <div id="kalk-tab-skatt" class="hidden pt-4 space-y-6">
+        <div>
+          <h2 class="font-semibold text-base">Utbytteskatt</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Skjermingsfradrag og skatt år for år for ett kjøp av én aksje, med skjermingen du ikke fikk brukt før. Gjelder vanlig konto når du bor i Norge.</p>
+        </div>
+    <!--US-KALK:START-->
+    <!-- INNDATA -->
+    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 space-y-4">
+      <div>
+        <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-aksje">Aksje</label>
+        <select id="us-aksje" class="filter-input w-full"><option value="DNB">DNB Bank (DNB)</option></select>
+      </div>
+      <div id="us-kjop" class="us-aar" role="group" aria-label="Kjøpene dine" hidden></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-antall">Antall aksjer</label>
+          <input id="us-antall" type="number" inputmode="numeric" value="100" min="1" step="1" class="filter-input w-full" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-dato">Kjøpt</label>
+          <input id="us-dato" type="date" value="2024-01-02" min="2000-01-01" class="filter-input w-full min-w-0" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-kurs">Betalt per aksje (kr)</label>
+          <input id="us-kurs" type="number" inputmode="decimal" value="215.5" min="0" step="any" class="filter-input w-full" aria-describedby="us-kurs-note" />
+        </div>
+        <div id="us-for" class="min-w-0" hidden>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-ubrukt">Ubrukt skjerming (kr)</label>
+          <input id="us-ubrukt" type="number" inputmode="decimal" value="0" min="0" step="any" class="filter-input w-full" aria-describedby="us-ubrukt-note" />
+        </div>
+      </div>
+      <div class="space-y-1">
+      <p id="us-kurs-note" class="text-xs text-gray-500 dark:text-gray-400" aria-live="polite">Sluttkursen 5. jan 2024. Rett den til det du betalte, med kurtasje.</p>
+      <p id="us-ubrukt-note" class="us-for-note text-xs text-gray-500 dark:text-gray-400">Vi regner fra 2023. Kjøpte du før det, finner du ubrukt skjerming per aksje i post 311 på aksjeoppgaven for 2023.</p>
+      </div>
+    </div>
+    <p id="us-mangler" class="text-sm text-gray-600 dark:text-gray-400" hidden>Fyll inn antall aksjer, dato og hva du betalte per aksje.</p>
+
+    <!-- RESULTAT -->
+    <section id="us-ut" class="us-ut space-y-6" aria-label="Resultat">
+      <div class="space-y-3">
+        <div id="us-aar" class="us-aar" role="group" aria-label="Inntektsår"></div>
+        <dl class="tallruter tallruter-n4 us-tall" aria-label="Skatten for året">
+          <div class="tallrute"><dt>Skatt</dt><dd><span id="us-skatt">–</span><span class="tallrute-note" id="us-skatt-note"></span></dd></div>
+          <div class="tallrute"><dt>Utbytte</dt><dd><span id="us-utbytte">–</span><span class="tallrute-note" id="us-utbytte-note"></span></dd></div>
+          <div class="tallrute"><dt>Skjerming</dt><dd><span id="us-fradrag">–</span><span class="tallrute-note" id="us-fradrag-note"></span></dd></div>
+          <div class="tallrute"><dt>Ubrukt</dt><dd><span id="us-ubrukt-ut">–</span><span class="tallrute-note">føres til neste år</span></dd></div>
+        </dl>
+        <div id="us-merk" class="us-merk les"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold">Utbetalingene</h2>
+        <p id="us-tom" class="text-sm text-gray-600 dark:text-gray-400" hidden></p>
+        <div id="us-betalt-ramme" class="space-y-2">
+          <div class="tett-ramme">
+            <table class="data-tabell tall-kolonner us-betalt">
+              <thead><tr><th scope="col">Ex-dato</th><th scope="col">Per aksje</th><th scope="col">Kroner</th><th scope="col">År</th><th scope="col">Kapital</th></tr></thead>
+              <tbody id="us-betalt"></tbody>
+            </table>
+          </div>
+          <p class="les text-xs text-gray-500 dark:text-gray-400">Kryss av under «Kapital» når selskapet har meldt at utbetalingen er tilbakebetaling av innbetalt kapital. Den skattlegges ikke når den kommer, men trekkes fra det du betalte for aksjen. Den nyeste er krysset av når vi har funnet det i børsmeldingen.</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold" id="us-poster-tittel">Per aksje</h2>
+        <div class="tett-ramme">
+          <table class="data-tabell tall-kolonner" aria-labelledby="us-poster-tittel">
+            <thead><tr><th scope="col">Som på aksjeoppgaven</th><th scope="col">Kroner</th></tr></thead>
+            <tbody id="us-poster"></tbody>
+          </table>
+        </div>
+        <p id="us-regnestykke" class="les text-sm text-gray-600 dark:text-gray-400"></p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold">År for år</h2>
+        <div class="tett-ramme">
+          <table class="data-tabell tall-kolonner">
+            <thead><tr><th scope="col">År</th><th scope="col">Utbytte</th><th scope="col">Skjerming</th><th scope="col">Skatte&shy;pliktig</th><th scope="col">Skatt</th></tr></thead>
+            <tbody id="us-alle"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!--US-KALK:SLUTT-->
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          Har du flere kjøp eller har solgt, regner <button type="button" id="us-til-skatteaar" class="font-medium text-brand-600 dark:text-brand-400 hover:underline">Skatt-fanen i porteføljen</button> med alt samlet.
+          Reglene og det som ikke er med, står på <a href="/verktoy/utbytteskatt/" target="_blank" rel="noopener" class="font-medium text-brand-600 dark:text-brand-400 hover:underline">siden om utbytteskatt</a>.
+        </p>
+      </div><!-- /kalk-tab-skatt -->
+
       <!-- HVA OM JEG HADDE KJØPT? -->
       <div id="kalk-tab-hvis" class="hidden space-y-5">
         <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm space-y-4">
@@ -1699,6 +1794,7 @@
   <script src="/assets/qrcode.min.js"></script>
   <script src="/assets/storage.js"></script>
   <script src="/assets/ui.js"></script>
+  <script src="/assets/utbytteskatt.js"></script>
   <script src="/assets/portefolje.js"></script>
   <script src="/assets/utbytteaar.js"></script>
   <script src="/assets/app.js"></script>

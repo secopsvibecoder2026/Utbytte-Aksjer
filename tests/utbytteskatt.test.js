@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const {
-  US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usKursVed, usKr, usPst, usDato, usStartaar,
+  US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usRader, usKursVed, usKr, usPst, usDato, usStartaar,
 } = require('../assets/utbytteskatt.js');
 
 global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -108,4 +108,29 @@ test('fjoråret er valgt i skattesesongen', () => {
   assert.strictEqual(usStartaar('2027-03-20', 2024), 2026);
   assert.strictEqual(usStartaar('2026-12-24', 2024), 2026);
   assert.strictEqual(usStartaar('2027-03-20', 2027), 2027);
+});
+
+// ── Verktøyet i appen ───────────────────────────────────────────────────────
+
+const lesFil = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+
+test('usRader: appen gir kalkulatoren samme data som siden har', () => {
+  // Siden fylles av skattedata() i fetch_stocks.py i samme kjøring som aksjer.json.
+  global.localStorage = { getItem: () => null, setItem: () => {} };
+  global.window = global.window || {};
+  global.kapitalAndel = a => (a.kapital_tilbake && a.kapital_tilbake.andel) || 0;
+  const { _kapitalAndelFor } = require('../assets/portefolje.js');
+  const side = JSON.parse(lesFil('verktoy/utbytteskatt/index.html').match(/id="us-data">(.*?)<\/script>/s)[1]);
+  const app = usRader(JSON.parse(lesFil('data/aksjer.json')).aksjer, _kapitalAndelFor);
+  const form = rader => Object.fromEntries(rader.map(r => [r[0], [r[2], r[3] || {}]]));
+  assert.ok(app.length > 100);
+  assert.deepEqual(form(app), form(side));
+});
+
+test('kalkulatoren har samme HTML på siden og i appen', () => {
+  const blokk = f => lesFil(f).match(/<!--US-KALK:START-->.*?<!--US-KALK:SLUTT-->/s)[0];
+  assert.equal(blokk('app/index.html'), blokk('verktoy/utbytteskatt/index.html'));
+  const app = lesFil('app/index.html');
+  assert.ok(app.indexOf('/assets/utbytteskatt.js') < app.indexOf('/assets/portefolje.js'));   // skatteaarFor leser regelen derfra
+  assert.match(app, /data-kalk-tab="skatt"/);
 });
