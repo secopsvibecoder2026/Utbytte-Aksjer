@@ -8753,6 +8753,10 @@ One PR each:
   `MENY` or `_site_nav_html()`, run `synk_meny.py`, commit both.**
 - **The hamburger closes** on Escape, on a tap outside, when focus leaves it and
   when the window gets wide. The page behind is dimmed and does not scroll.
+  The lock is `overflow: hidden` on `<html>` only. The first version put it on
+  `<body>` too, which took `sticky` from the menu, so it opened above the screen
+  when the reader was down the page (live for a few minutes, #349). Test an open
+  menu from a scrolled page, not only from the top.
   Opened from the keyboard, focus goes to the first link. `.hopp-lenke` is the
   first stop on every page. On a wide touch screen the first tap on a parent
   opens its submenu, the second follows the link.

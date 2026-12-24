@@ -619,7 +619,9 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
     content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh;
     background: rgba(3, 7, 18, 0.55);
   }
-  .meny-aapen, .meny-aapen body { overflow: hidden; }
+  /* Bare på <html>. Også på <body> ble body rulleflaten, og menyen, som er
+     sticky, sto igjen øverst på siden når leseren var et stykke ned. */
+  .meny-aapen { overflow: hidden; }
   .site-nav-menu a { padding: 0.7rem 0.85rem; }
   .site-nav-menu { flex: 0 0 auto; }
   .site-nav-actions { margin-left: auto; }
