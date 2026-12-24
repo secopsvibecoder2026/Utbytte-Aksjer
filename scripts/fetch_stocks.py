@@ -10349,21 +10349,24 @@ def generer_aksjesider(aksjer, root_dir):
 MENY = (
     ("aksjer", "Aksjer", "/aksjer/", "Stocks", "/en/stocks/", (
         ("Alle aksjer", "/aksjer/", "All stocks", "/en/stocks/"),
+        ("Topplister", "/aksjer/hoyest-utbytte/", "Top lists", "/en/stocks/highest-yield/"),
+        ("Kursbevegelser", "/bevegelser/", "Price movers", "/en/movers/"),
         ("Avnoterte aksjer", "/avnoteringer/", "Delisted stocks", None),
     )),
-    ("sektor", "Sektorer", "/aksjer/sektor/", "Sectors", "/en/stocks/sectors/", ()),
     ("kalender", "Kalender", "/utbyttekalender/", "Calendar", "/en/dividend-calendar/", (
         ("Utbyttekalender", "/utbyttekalender/", "Dividend calendar", "/en/dividend-calendar/"),
+        ("Denne uka", "/uke/", "This week", "/en/this-week/"),
         ("Rapportkalender", "/rapportkalender/", "Report calendar", "/en/report-calendar/"),
     )),
     ("verktoy", "Verktøy", "/verktoy/", "Tools", "/en/tools/", (
         ("Kalkulator", "/verktoy/kalkulator/", "Dividend calculator", "/en/tools/dividend-calculator/"),
         ("Utbytteskatt", "/verktoy/utbytteskatt/", "Dividend tax calculator", None),
-        ("Huslån vs. Investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
+        ("Huslån vs. investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
         ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
         ("Bygg utbytteåret", "/verktoy/utbytteaar/", "Build your dividend year", None),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),
     )),
+    ("sektor", "Sektorer", "/aksjer/sektor/", "Sectors", "/en/stocks/sectors/", ()),
     ("artikler", "Artikler", "/artikler/", "Articles", "/en/articles/", ()),
     ("faq", "FAQ", "/faq/", "FAQ", "/en/faq/", ()),
     ("om", "Om", "/om/", "About", "/en/about/", ()),
@@ -10382,11 +10385,9 @@ _SPRAK_SKRIPT = ('<script>(function(){var l=document.querySelector(\'link[rel="a
 # Sider som hører til et menypunkt uten selv å stå i menyen. Den lengste stien
 # først, siden den første som passer vinner.
 _MENY_OMRAADE = (
-    ("/aksjer/sektor/", "sektor"), ("/aksjer/", "aksjer"), ("/bevegelser/", "aksjer"),
-    ("/uke/", "kalender"), ("/verktoy/", "verktoy"), ("/utbyttekalkulator/", "verktoy"),
-    ("/artikler/", "artikler"),
-    ("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"), ("/en/movers/", "aksjer"),
-    ("/en/this-week/", "kalender"), ("/en/tools/", "verktoy"),
+    ("/aksjer/sektor/", "sektor"), ("/aksjer/", "aksjer"),
+    ("/verktoy/", "verktoy"), ("/utbyttekalkulator/", "verktoy"), ("/artikler/", "artikler"),
+    ("/en/stocks/sectors/", "sektor"), ("/en/stocks/", "aksjer"), ("/en/tools/", "verktoy"),
     ("/en/how-to-calculate-dividends/", "verktoy"), ("/en/articles/", "artikler"),
 )
 

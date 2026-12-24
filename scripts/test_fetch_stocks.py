@@ -3912,6 +3912,18 @@ class TestSidemeny(unittest.TestCase):
                                     "siden har sitt eget menyskript i tillegg til meny.js")
                 self.assertNotRegex(tekst, r"getElementById\(['\"](site-)?dark-toggle")
 
+    def test_sidene_som_manglet_staar_i_menyen(self):
+        # Topplistene, Denne uka og Kursbevegelser fantes ikke i menyen (24.12.2026).
+        nb, en_ = fs._site_nav_html(), fs._site_nav_html(sprak="en")
+        for sti in ("/aksjer/hoyest-utbytte/", "/bevegelser/", "/uke/"):
+            self.assertIn(f'<a href="{sti}">', nb)
+        for sti in ("/en/stocks/highest-yield/", "/en/movers/", "/en/this-week/"):
+            self.assertIn(f'<a href="{sti}">', en_)
+        for _n, _nb, nb_url, _en, en_url, under in fs.MENY:
+            for url in [nb_url, en_url] + [u for p in under for u in (p[1], p[3])]:
+                if url:
+                    self.assertTrue(os.path.exists(os.path.join(self.ROT, url.strip("/"), "index.html")), url)
+
     def _merket(self, sti, sprak="nb"):
         nav = fs._site_nav_html(sti, sprak)
         aktive = re.findall(r'<a href="([^"]+)" class="active"', nav)
@@ -3927,6 +3939,8 @@ class TestSidemeny(unittest.TestCase):
                 ("/aksjer/sektor/energi/", ["/aksjer/sektor/"], []),
                 ("/avnoteringer/", ["/aksjer/", "/avnoteringer/"], ["/avnoteringer/"]),
                 ("/rapportkalender/", ["/utbyttekalender/", "/rapportkalender/"], ["/rapportkalender/"]),
+                ("/uke/", ["/utbyttekalender/", "/uke/"], ["/uke/"]),
+                ("/bevegelser/", ["/aksjer/", "/bevegelser/"], ["/bevegelser/"]),
                 ("/verktoy/", ["/verktoy/"], ["/verktoy/"]),
                 ("/verktoy/utbytteskatt/", ["/verktoy/", "/verktoy/utbytteskatt/"], ["/verktoy/utbytteskatt/"]),
                 ("/utbyttekalkulator/", ["/verktoy/"], []),
@@ -6683,7 +6697,7 @@ class TestSidetopp(unittest.TestCase):
         "artikler/index.html": ["Artikler"],
         "verktoy/index.html": ["Verktøy"],
         "verktoy/kalkulator/index.html": ["Verktøy", "Kalkulator"],
-        "verktoy/huslan-vs-investering/index.html": ["Verktøy", "Huslån vs. Investering"],
+        "verktoy/huslan-vs-investering/index.html": ["Verktøy", "Huslån vs. investering"],
         "verktoy/fire-kalkulator/index.html": ["Verktøy", "FIRE-kalkulator"],
         "verktoy/sektorrebalansering/index.html": ["Verktøy", "Sektorrebalansering"],
     }

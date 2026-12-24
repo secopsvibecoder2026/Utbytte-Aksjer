@@ -2401,6 +2401,8 @@ def norsk_side_kilde(slug):
         t = t.split("<body", 1)[-1].split(">", 1)[-1]
         t = re.split(r"<footer\b", t, 1)[0]
     t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", t, flags=re.S)
+    # Hoppankeret hører til menyen (`_site_nav_html()`), ikke til teksten.
+    t = re.sub(r'\s*<span id="etter-menyen"[^>]*></span>', "", t)
     t = re.sub(r'<nav class="site-nav".*?</nav>\s*(?:</div>\s*)?', "", t, flags=re.S)
     t = re.sub(r'<nav class="brodsmule".*?</nav>', "", t, flags=re.S)
     # Lenken «In English» på den norske siden hører ikke til teksten som oversettes.

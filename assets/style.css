@@ -36,18 +36,14 @@
 .dark .site-nav-menu .nav-dropdown a { color: #d1d5db; }
 .site-nav-menu .nav-dropdown a:hover { background: #f3f4f6; color: #111827; }
 .dark .site-nav-menu .nav-dropdown a:hover { background: #1f2937; color: #f9fafb; }
-/* I hamburgermenyen ligger undermenyene alltid åpne, rykket inn under
-   forelderen. Før 17.10.2026 var de skjult til man holdt pekeren over dem,
-   og det kan man ikke på en telefon: et trykk på «Kalender» åpnet
-   utbyttekalenderen, og Rapportkalender, kalkulatorene og Avnoterte aksjer
-   fantes ikke i menyen. Grensen må være den samme som for hamburgeren. */
-@media (max-width: 860px) {
-  .site-nav-menu .nav-dropdown,
-  .dark .site-nav-menu .nav-dropdown {
-    display: flex; position: static; box-shadow: none; border: none;
-    background: transparent; padding: 0 0 0.25rem 1rem; min-width: 0;
+/* Liten pil på punktene som har en undermeny, bare på bred skjerm. */
+@media (min-width: 861px) {
+  .site-nav-menu .has-dropdown > a::after {
+    content: ""; display: inline-block; width: 0.3rem; height: 0.3rem;
+    margin-left: 0.35rem; vertical-align: 0.2em;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg); opacity: 0.7;
   }
-  .site-nav-menu .nav-dropdown a { padding: 0.5rem 0.85rem; }
 }
 
 /* ── BASE ─────────────────────────────────────────────────────────────── */
@@ -599,21 +595,18 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   .site-nav-menu {
     display: none;
     position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column;
     background: #fff;
     border-bottom: 1px solid #e5e7eb;
-    padding: 0.5rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     z-index: 51;
   }
   .dark .site-nav-menu { background: #030712; border-color: #1f2937; }
-  .site-nav.open .site-nav-menu { display: flex; }
   /* Stående liste: streken står til venstre i stedet for under. */
   .site-nav-menu a.active { box-shadow: inset 2px 0 0 #2f7352; }
   .dark .site-nav-menu a.active { box-shadow: inset 2px 0 0 #6fa98a; }
   /* Med undermenyene åpne er lista høyere enn en liten skjerm. dvh regner med
      adressefeltet i mobilnettleseren; med vh lå de siste punktene bak det. */
-  .site-nav-menu { max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; flex-wrap: nowrap; }
+  .site-nav-menu { max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; }
   /* Siden bak dempes og står stille mens menyen er åpen. Trykk der lukker. */
   .site-nav.open::after {
     content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh;
@@ -622,10 +615,38 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   /* Bare på <html>. Også på <body> ble body rulleflaten, og menyen, som er
      sticky, sto igjen øverst på siden når leseren var et stykke ned. */
   .meny-aapen { overflow: hidden; }
-  .site-nav-menu a { padding: 0.7rem 0.85rem; }
   .site-nav-menu { flex: 0 0 auto; }
   .site-nav-actions { margin-left: auto; }
   .site-app-btn { padding: 0.4rem 0.65rem; font-size: 0.72rem; }
+}
+/* I hamburgermenyen ligger undermenyene alltid åpne under forelderen. Før
+   17.10.2026 var de skjult til man holdt pekeren over dem, og det kan man ikke
+   på en telefon. To kolonner og 44 px per lenke: alt får plass på én skjerm
+   (24.12.2026; før var lenkene 36 og 43 px, og lista lengre enn skjermen).
+   Grensen må være den samme som for hamburgeren. */
+@media (max-width: 860px) {
+  .site-nav.open .site-nav-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 0.75rem 0.75rem; }
+  .site-nav-menu .has-dropdown { grid-column: 1 / -1; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.25rem; }
+  .dark .site-nav-menu .has-dropdown { border-color: #1f2937; }
+  .site-nav-menu a, .site-nav-menu .nav-dropdown a {
+    display: flex; align-items: center; min-height: 44px; padding: 0.25rem 0.6rem;
+    font-size: 0.9375rem; line-height: 1.25; white-space: normal;
+  }
+  /* Overskriften i gruppen og enkeltpunktene er tydeligst, undermenyen dempet. */
+  .site-nav-menu > li > a { font-weight: 600; color: #111827; }
+  .dark .site-nav-menu > li > a { color: #f3f4f6; }
+  .site-nav-menu .nav-dropdown a { color: #4b5563; }
+  .dark .site-nav-menu .nav-dropdown a { color: #9ca3af; }
+  .site-nav-menu .nav-dropdown a.active { color: #111827; }
+  .dark .site-nav-menu .nav-dropdown a.active { color: #f3f4f6; }
+  .site-nav-menu .nav-dropdown,
+  .dark .site-nav-menu .nav-dropdown {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: static; box-shadow: none; border: none;
+    background: transparent; padding: 0; min-width: 0;
+  }
+}
+@media (max-width: 23rem) {
+  .site-nav-menu a, .site-nav-menu .nav-dropdown a { font-size: 0.875rem; padding-right: 0.25rem; }
 }
 @media (max-width: 480px) {
   .site-nav-inner { padding: 0.55rem 0.75rem; gap: 0.5rem; }

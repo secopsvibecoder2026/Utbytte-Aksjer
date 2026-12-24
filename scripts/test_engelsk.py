@@ -346,6 +346,13 @@ class TestFasteSiderEn(unittest.TestCase):
         data = _data()
         return {s: en.fast_side_en(s, data) for s in en.FASTE_SIDER}
 
+    def test_menyen_er_ikke_kilde(self):
+        # Hoppankeret etter menyen gjorde fem oversettelser utdaterte (24.12.2026).
+        for slug in en.FASTE_SIDER:
+            kilde = en.norsk_side_kilde(slug)
+            self.assertNotIn("etter-menyen", kilde, slug)
+            self.assertNotIn("site-nav", kilde, slug)
+
     def test_alle_fem_er_oversatt_og_bygges(self):
         for slug, side in self._sider().items():
             self.assertTrue(side, slug)
