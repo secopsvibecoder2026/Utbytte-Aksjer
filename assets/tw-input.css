@@ -21,8 +21,7 @@
    eksisterende klasser som text-green-700 og bg-amber-50 får de nye
    verdiene uten at markupen endres. Grønn er en dempet skogsgrønn
    (kulør ca. 150°), oker varsler, murstein betyr nedgang. Logoen har egne
-   farger i style.css (.site-logo-x, .site-logo-dot) og SVG-filene, og
-   følger ikke denne skalaen. Se «Project Color Palette» i CLAUDE.md.
+   farger i SVG-filene i logo/, og følger ikke denne skalaen. Se «Project Color Palette» i CLAUDE.md.
    brand-* er samme skala som green-*. Hele skalaen må være definert:
    brand-200/300/400/800/950 var en gang i bruk 71 steder uten å finnes. */
 @theme {

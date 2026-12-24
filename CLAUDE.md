@@ -78,9 +78,8 @@ decoration; a new colour has to mean something.
 `CHART_FARGER` in `assets/ui.js`, `farger` in `visMiniSektorChart()` in
 `assets/portefolje.js`.
 
-**The logo keeps its own colours.** `.site-logo-x` and `.site-logo-dot` in
-`assets/style.css` stay `#16a34a` / `#4ade80`, as do the SVG files in `logo/`
-and the favicon. They are not part of the palette above; do not «fix» them.
+**The logo keeps its own colours**, in the SVG files in `logo/` and the favicon.
+They are not part of the palette above; do not «fix» them.
 
 Gray scale (UI chrome, text, borders) uses standard Tailwind gray: `gray-50`→`gray-950`.
 
@@ -8570,4 +8569,21 @@ The theme icon follows `.dark` in `style.css`, as on every other page, so
 `initDarkMode()` no longer swaps it.
 
 **The app keeps its own logo** (`exday_logo_*.svg`); the owner prefers it to the
-one on the website. Test: `TestToppenAvAppen`.
+one the website had. Test: `TestToppenAvAppen`.
+
+## The app's logo on the whole website (owner, 2026-12-24)
+
+The menu carried the icon beside «exday.no» written in Inter. Every page in both
+languages now shows the app's logo, from `_site_nav_html()` and the hand-written
+pages.
+
+- **`logo/exday_logo_meny_*.svg`** is the app's logo with the empty field to the
+  right cropped away, 98 × 25 px. Under 21.5rem (320 px phones) the image is
+  cropped to the icon, since the menu has no room for the word. 360 px has.
+- **The old menu logo is kept** (owner: «ta vare på den andre logoen») as
+  `logo/exday_menylogo_2026_*.svg`, with the letters as outlines. No page uses
+  it. Do not delete it as unused.
+- The generated pages were changed in the same commit with the string the
+  template writes, so the old markup never met the new stylesheet.
+
+Test: `TestMenylogo`.
