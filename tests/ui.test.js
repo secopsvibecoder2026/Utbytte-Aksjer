@@ -1611,3 +1611,12 @@ test('hoyestYieldKort: aksjer på vei ut topper ikke kortet for egne aksjer', ()
   assert.deepEqual(hoyestYieldKort([nod]), { verdi: '—', tekst: 'Ingen med utbytte nå' });
   assert.deepEqual(hoyestYieldKort([]), { verdi: '—', tekst: 'Legg til aksjer' });
 });
+
+test('besteYieldTekst: Porteføljeprofil viser samme aksje som kortet', () => {
+  const { besteYieldTekst, hoyestYieldKort } = require('../assets/ui.js');
+  const stst = { ticker: 'STST', navn: 'Stainless Tankers ASA', utbytte_yield: 11.46, hendelse: { type: 'avvikling', tekst: 'Selger flåten.' } };
+  const dnb = { ticker: 'DNB', navn: 'DNB Bank ASA', utbytte_yield: 5.6 };
+  assert.equal(besteYieldTekst([stst, dnb]), 'DNB — 5,60\u00a0%');
+  assert.ok(hoyestYieldKort([stst, dnb]).tekst.startsWith('DNB'));
+  assert.equal(besteYieldTekst([stst]), 'STST: avvikles');
+});

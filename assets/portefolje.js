@@ -1436,9 +1436,8 @@ function visPortefolje() {
 
     // Porteføljeprofil: beste/laveste yield, største posisjon, sektorer
     const sortYield = [...alleBeholdning].sort((a, b) => b.utbytte_yield - a.utbytte_yield);
-    const best = sortYield[0];
     const lav  = sortYield[sortYield.length - 1];
-    document.getElementById('pf-profil-best-yield').textContent  = `${best.ticker} — ${fmtPst(best.utbytte_yield, 2)}`;
+    document.getElementById('pf-profil-best-yield').textContent  = besteYieldTekst(alleBeholdning);
     document.getElementById('pf-profil-lav-yield').textContent   = `${lav.ticker} — ${fmtPst(lav.utbytte_yield, 2)}`;
 
     const storst = [...alleBeholdning].sort((a, b) => (b.antall * (b.pris||0)) - (a.antall * (a.pris||0)))[0];
