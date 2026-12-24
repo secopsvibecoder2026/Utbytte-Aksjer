@@ -3036,7 +3036,8 @@ def verktoy_side_en():
     <p>To see which yields the companies actually pay today, go to the
     <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a> or the
     <a href="/en/stocks/highest-yield/" class="{_LENKE}">highest-yield list</a>.</p>
-    <p>Two more tools assume Norwegian tax rules and are only in Norwegian: a
+    <p>Three more tools assume Norwegian tax rules and are only in Norwegian: a
+    <a href="/verktoy/utbytteskatt/" hreflang="nb" class="{_LENKE}">dividend tax calculator</a>, a
     <a href="/verktoy/fire-kalkulator/" hreflang="nb" class="{_LENKE}">FIRE calculator</a> and a
     comparison of <a href="/verktoy/huslan-vs-investering/" hreflang="nb" class="{_LENKE}">paying down
     a mortgage against investing</a>.</p>

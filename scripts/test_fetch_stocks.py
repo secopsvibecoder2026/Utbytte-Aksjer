@@ -9827,5 +9827,78 @@ class TestSprakknapp(unittest.TestCase):
         self.assertIn('href="/en/" class="site-sprak-btn"', nav)
         self.assertIn('link[rel="alternate"][hreflang="en"]', nav)
 
+class TestUtbytteskatt(unittest.TestCase):
+    """Skattekalkulatoren på /verktoy/utbytteskatt/ (24.12.2026)."""
+
+    ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+    def _les(self, *sti):
+        with open(os.path.join(self.ROT, *sti), encoding="utf-8") as f:
+            return f.read()
+
+    def test_en_melding_kan_gjelde_flere_utbetalinger(self):
+        # Ateas melding fra 31. mars 2026 gjelder både mai og november.
+        a = {"kapital_tilbake": {"andel": 1.0, "melding_dato": "2026-03-31"},
+             "utbetalinger": [["2025-11-19", 3.5], ["2026-05-20", 3.75], ["2026-11-18", 3.75]]}
+        self.assertEqual(fs.kapital_per_utbetaling(a), {"2026-05-20": 1.0, "2026-11-18": 1.0})
+
+    def test_melding_etter_ex_datoen_gjelder_den(self):
+        # Stainless Tankers fastsatte kronebeløpet en uke etter ex-datoen.
+        a = {"kapital_tilbake": {"andel": 1.0, "melding_dato": "2026-11-23"},
+             "utbetalinger": [["2026-08-07", 1.3], ["2026-11-16", 1.309]]}
+        self.assertEqual(list(fs.kapital_per_utbetaling(a)), ["2026-11-16"])
+        self.assertEqual(fs.kapital_per_utbetaling({"utbetalinger": [["2026-05-20", 1]]}), {})
+
+    def test_data_til_kalkulatoren(self):
+        rader = fs.skattedata([
+            {"ticker": "EQNR", "navn": "Equinor ASA", "inkorporeringsland": "Norge", "ex_dato": "2027-02-15",
+             "utbetalinger": [["2022-11-11", 8.0], ["2026-11-13", 3.7448]]},
+            {"ticker": "BWLPG", "navn": "BW LPG Ltd", "inkorporeringsland": "Singapore",
+             "utbetalinger": [["2026-12-03", 12.7189]]},
+            {"ticker": "PUBLI", "navn": "Public Property Invest AB", "inkorporeringsland": "Sverige",
+             "utbetalinger": [["2026-01-02", 0.1]]},
+            {"ticker": "GAMMEL", "navn": "Gammel ASA", "utbetalinger": [["2021-05-05", 1.0]]},
+        ])
+        self.assertEqual([r[0] for r in rader], ["BWLPG", "EQNR", "PUBLI"])
+        self.assertEqual(rader[1], ["EQNR", "Equinor", [["2026-11-13", 3.7448]], {"n": "2027-02-15"}])
+        self.assertEqual(len(rader[0]), 3)  # Singapore trekker ikke kildeskatt
+        self.assertEqual(rader[2][3], {"l": "i Sverige"})
+
+    def test_generatoren_fyller_siden_og_er_idempotent(self):
+        katalog = [{"ticker": "DNB", "navn": "DNB Bank ASA</script>", "utbetalinger": [["2026-04-22", 18.0]]}]
+        with tempfile.TemporaryDirectory() as d:
+            sti = os.path.join(d, "verktoy", "utbytteskatt")
+            os.makedirs(sti)
+            with open(os.path.join(sti, "index.html"), "w", encoding="utf-8") as f:
+                f.write("før<!--SKATTEDATA:START--><!--SKATTEDATA:SLUTT-->etter")
+            self.assertTrue(fs.oppdater_utbytteskatt(katalog, d))
+            self.assertFalse(fs.oppdater_utbytteskatt(katalog, d))
+            with open(os.path.join(sti, "index.html"), encoding="utf-8") as f:
+                ut = f.read()
+        self.assertEqual(ut.count("</script>"), 1)
+        self.assertTrue(ut.startswith("før") and ut.endswith("etter"))
+
+    def test_begge_skriptene_fyller_siden(self):
+        for navn in ("fetch_stocks.py", "regenerer_sider.py"):
+            self.assertIn("    oppdater_utbytteskatt(", self._les("scripts", navn), navn)
+
+    def test_satstabellen_paa_siden_folger_appen(self):
+        """Når den nye satsen legges inn i januar, må tabellen på siden med."""
+        satser = dict(re.findall(r"(\d{4}): (0\.\d+)", re.search(
+            r"const SKJERMINGSRENTER = \{([^}]*)\}", self._les("assets", "storage.js")).group(1)))
+        side = self._les("verktoy", "utbytteskatt", "index.html")
+        for aar, sats in satser.items():
+            if int(aar) >= fs.SKATT_FORSTE_AAR:
+                pst = f"{float(sats) * 100:.1f}".replace(".", ",")
+                self.assertIn(f"<tr><td>{aar}</td><td>{pst}&nbsp;%</td></tr>", side)
+        neste = int(max(satser)) + 1
+        self.assertIn(f"<tr><td>{neste}</td><td>fastsettes i januar {neste + 1}</td></tr>", side)
+
+    def test_aksjesiden_lenker_med_tickeren(self):
+        a = {"ticker": "EQNR", "ask_egnet": True, "bors": "Oslo Børs", "utbetalinger": [["2026-11-13", 3.7]]}
+        self.assertIn('href="/verktoy/utbytteskatt/#EQNR"', fs._lag_kontoer_seksjon(a))
+        self.assertNotIn("utbytteskatt", fs._lag_kontoer_seksjon({**a, "utbetalinger": []}))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -8587,3 +8587,34 @@ pages.
   template writes, so the old markup never met the new stylesheet.
 
 Test: `TestMenylogo`.
+
+## The dividend tax calculator, `/verktoy/utbytteskatt/` (2026-12-24)
+
+The reader picks a stock, the number of shares, the purchase date and what they
+paid, and gets the shield deduction and the tax for every year since 2023, in the
+order and with the post numbers of Skatteetaten's «aksjeoppgave». Norwegian only.
+
+- **Calculation:** `usBeregn()` in `assets/utbytteskatt.js`, pure. The tests
+  redo Skatteetaten's own examples for 2025 and the one in the tax article. It
+  starts in 2023, the first year with the factor 1,72; an earlier purchase takes
+  the unused shield from post 311.
+- **Data:** `oppdater_utbytteskatt()` writes the payments since 2023 into the
+  page (`<!--SKATTEDATA:START-->`, about 25 kB) from both `fetch_stocks.py` and
+  `regenerer_sider.py`. The price for the purchase week comes from
+  `data/kurs/{TICKER}.json` and the reader corrects it.
+- **A dividend is taxed in the year it is decided** (Skatte-ABC T-4-4.6.1), not
+  the year it is paid. `usSkatteaar()` moves Equinor's February ex-dates (decided
+  in October) and any ex-date before 10 January to the year before. Every
+  January and February payment has a year selector. The app's tax year still
+  goes by ex-date.
+- **Paid-in capital** is ticked for the payments the newest notice covers
+  (`kapital_per_utbetaling()`): every payment from ten days before the notice.
+  Atea's notice of 31 March covers both May and November. The app marks only
+  the last payment, within 60 days of the notice, so it taxes Atea.
+- **Stock pages link with the ticker as anchor** (`#EQNR`), which gives no new
+  URL for Google.
+- **In January:** add the new rate in `SKJERMINGSRENTER` (`storage.js`),
+  `US_RENTER` and the rate table on the page and in the tax article. Tests fail
+  until the first three agree.
+
+Tests: `tests/utbytteskatt.test.js` (11) and `TestUtbytteskatt` (7).

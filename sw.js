@@ -12,6 +12,7 @@ const PRECACHE = [
   '/verktoy/kalkulator/',
   '/verktoy/fire-kalkulator/',
   '/verktoy/sektorrebalansering/',
+  '/verktoy/utbytteskatt/',
   '/verktoy/huslan-vs-investering/',
   '/utbyttekalender/',
   '/assets/storage.js',

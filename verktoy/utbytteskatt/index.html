@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>Skatt på utbytte: kalkulator med skjermingsfradrag</title>
+  <meta name="description" content="Velg aksjen og hva du betalte. Kalkulatoren henter utbyttet og regner ut skjermingsfradrag og skatt, post for post som på aksjeoppgaven." />
+  <link rel="canonical" href="https://exday.no/verktoy/utbytteskatt/" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg">
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2f7352" />
+
+  <meta property="og:title" content="Skatt på utbytte: kalkulator med skjermingsfradrag" />
+  <meta property="og:description" content="Velg aksjen og hva du betalte. Kalkulatoren henter utbyttet og regner ut skjermingsfradrag og skatt, post for post som på aksjeoppgaven." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://exday.no/verktoy/utbytteskatt/" />
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png" />
+  <meta property="og:locale" content="nb_NO" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Skattekalkulator for utbytte",
+    "url": "https://exday.no/verktoy/utbytteskatt/",
+    "description": "Regner ut skjermingsfradrag og skatt på utbytte fra aksjer på Oslo Børs, for personlige aksjonærer i Norge.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NOK" },
+    "publisher": { "@type": "Organization", "name": "exday.no", "url": "https://exday.no" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/"}, {"@type": "ListItem", "position": 2, "name": "Verktøy", "item": "https://exday.no/verktoy/"}, {"@type": "ListItem", "position": 3, "name": "Utbytteskatt", "item": "https://exday.no/verktoy/utbytteskatt/"}]}</script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+  <nav class="site-nav" aria-label="Hovedmeny">
+    <div class="site-nav-inner">
+      <a href="/" class="site-logo" aria-label="exday.no - hjem">
+        <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
+      </a>
+      <ul class="site-nav-menu">
+        <li class="has-dropdown">
+          <a href="/aksjer/">Aksjer</a>
+          <ul class="nav-dropdown">
+            <li><a href="/aksjer/">Alle aksjer</a></li>
+            <li><a href="/avnoteringer/">Avnoterte aksjer</a></li>
+          </ul>
+        </li>
+        <li><a href="/aksjer/sektor/">Sektorer</a></li>
+        <li class="has-dropdown">
+          <a href="/utbyttekalender/" class="">Kalender</a>
+          <ul class="nav-dropdown">
+            <li><a href="/utbyttekalender/">Utbyttekalender</a></li>
+            <li><a href="/rapportkalender/">Rapportkalender</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/verktoy/" class="active">Verktøy</a>
+          <ul class="nav-dropdown">
+            <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
+            <li><a href="/verktoy/utbytteskatt/" class="active">Utbytteskatt</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
+            <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
+            <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
+          </ul>
+        </li>
+        <li><a href="/artikler/">Artikler</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/om/">Om</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/app/" class="site-app-btn">Åpne app</a>
+        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="site-dark-toggle" class="site-dark-btn" aria-label="Bytt fargemodus">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Vis meny" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      var burger = nav && nav.querySelector('.site-nav-burger');
+      if (burger) {
+        burger.addEventListener('click', function() {
+          nav.classList.toggle('open');
+          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+      }
+      var darkToggle = document.getElementById('site-dark-toggle');
+      if (darkToggle) {
+        darkToggle.addEventListener('click', function() {
+          var isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('tema', isDark ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-6">
+
+    <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/verktoy/">Verktøy</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Utbytteskatt</span></nav>
+
+    <div>
+      <h1 class="side-h1">Skattekalkulator for utbytte</h1>
+      <p class="les text-sm text-gray-500 dark:text-gray-400 mt-1">Velg aksjen du eier, så henter vi utbyttet og regner ut skjermingsfradraget og skatten. Bruk svaret til å kontrollere skattemeldingen.</p>
+    </div>
+
+    <!-- INNDATA -->
+    <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 space-y-4">
+      <div>
+        <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-aksje">Aksje</label>
+        <select id="us-aksje" class="filter-input w-full"><option value="DNB">DNB Bank (DNB)</option></select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-antall">Antall aksjer</label>
+          <input id="us-antall" type="number" inputmode="numeric" value="100" min="1" step="1" class="filter-input w-full" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-dato">Kjøpt</label>
+          <input id="us-dato" type="date" value="2024-01-02" min="2000-01-01" class="filter-input w-full min-w-0" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-kurs">Betalt per aksje (kr)</label>
+          <input id="us-kurs" type="number" inputmode="decimal" value="215.5" min="0" step="any" class="filter-input w-full" aria-describedby="us-kurs-note" />
+        </div>
+        <div id="us-for" class="min-w-0" hidden>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="us-ubrukt">Ubrukt skjerming (kr)</label>
+          <input id="us-ubrukt" type="number" inputmode="decimal" value="0" min="0" step="any" class="filter-input w-full" aria-describedby="us-ubrukt-note" />
+        </div>
+      </div>
+      <div class="space-y-1">
+      <p id="us-kurs-note" class="text-xs text-gray-500 dark:text-gray-400" aria-live="polite">Sluttkursen 5. jan 2024. Rett den til det du betalte, med kurtasje.</p>
+      <p id="us-ubrukt-note" class="us-for-note text-xs text-gray-500 dark:text-gray-400">Vi regner fra 2023. Kjøpte du før det, finner du ubrukt skjerming per aksje i post 311 på aksjeoppgaven for 2023.</p>
+      </div>
+    </div>
+    <p id="us-mangler" class="text-sm text-gray-600 dark:text-gray-400" hidden>Fyll inn antall aksjer, dato og hva du betalte per aksje.</p>
+
+    <!-- RESULTAT -->
+    <section id="us-ut" class="us-ut space-y-6" aria-label="Resultat">
+      <div class="space-y-3">
+        <div id="us-aar" class="us-aar" role="group" aria-label="Inntektsår"></div>
+        <dl class="tallruter tallruter-n4 us-tall" aria-label="Skatten for året">
+          <div class="tallrute"><dt>Skatt</dt><dd><span id="us-skatt">–</span><span class="tallrute-note" id="us-skatt-note"></span></dd></div>
+          <div class="tallrute"><dt>Utbytte</dt><dd><span id="us-utbytte">–</span><span class="tallrute-note" id="us-utbytte-note"></span></dd></div>
+          <div class="tallrute"><dt>Skjerming</dt><dd><span id="us-fradrag">–</span><span class="tallrute-note" id="us-fradrag-note"></span></dd></div>
+          <div class="tallrute"><dt>Ubrukt</dt><dd><span id="us-ubrukt-ut">–</span><span class="tallrute-note">føres til neste år</span></dd></div>
+        </dl>
+        <div id="us-merk" class="us-merk les"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold">Utbetalingene</h2>
+        <p id="us-tom" class="text-sm text-gray-600 dark:text-gray-400" hidden></p>
+        <div id="us-betalt-ramme" class="space-y-2">
+          <div class="tett-ramme">
+            <table class="data-tabell tall-kolonner us-betalt">
+              <thead><tr><th scope="col">Ex-dato</th><th scope="col">Per aksje</th><th scope="col">Kroner</th><th scope="col">År</th><th scope="col">Kapital</th></tr></thead>
+              <tbody id="us-betalt"></tbody>
+            </table>
+          </div>
+          <p class="les text-xs text-gray-500 dark:text-gray-400">Kryss av under «Kapital» når selskapet har meldt at utbetalingen er tilbakebetaling av innbetalt kapital. Den skattlegges ikke når den kommer, men trekkes fra det du betalte for aksjen. Den nyeste er krysset av når vi har funnet det i børsmeldingen.</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold" id="us-poster-tittel">Per aksje</h2>
+        <div class="tett-ramme">
+          <table class="data-tabell tall-kolonner" aria-labelledby="us-poster-tittel">
+            <thead><tr><th scope="col">Som på aksjeoppgaven</th><th scope="col">Kroner</th></tr></thead>
+            <tbody id="us-poster"></tbody>
+          </table>
+        </div>
+        <p id="us-regnestykke" class="les text-sm text-gray-600 dark:text-gray-400"></p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-base font-semibold">År for år</h2>
+        <div class="tett-ramme">
+          <table class="data-tabell tall-kolonner">
+            <thead><tr><th scope="col">År</th><th scope="col">Utbytte</th><th scope="col">Skjerming</th><th scope="col">Skatte&shy;pliktig</th><th scope="col">Skatt</th></tr></thead>
+            <tbody id="us-alle"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!--SKATTEDATA:START--><script type="application/json" id="us-data">[["AASB","Aasen Sparebank",[["2023-03-17",6.5],["2024-03-22",9.0],["2025-03-21",9.0],["2026-03-20",10.0]]],["ABG","ABG Sundal Collier",[["2023-04-27",0.5],["2024-04-19",0.5],["2025-04-25",0.5],["2026-04-17",0.55]]],["AFG","AF Gruppen",[["2023-05-15",6.5],["2024-05-16",3.5],["2025-05-16",5.0],["2025-11-18",4.0],["2026-05-15",6.5],["2026-11-17",4.5]]],["AFK","Arendals Fossekompani B",[["2023-02-14",0.95],["2023-05-09",1.0],["2023-08-22",1.0],["2023-11-14",1.0],["2024-02-13",1.0],["2024-05-22",1.0],["2024-08-27",1.0],["2024-11-12",1.0],["2025-02-18",1.0],["2025-05-20",1.0],["2026-05-13",3.0]]],["AHTS","AHTS",[["2023-01-20",0.8952],["2023-02-20",0.0995],["2023-03-21",0.0995],["2023-04-20",0.1989],["2023-05-23",0.6962],["2023-06-22",0.7957],["2023-07-21",0.3979],["2023-08-22",0.3979],["2023-09-20",0.2984],["2023-10-24",0.4973],["2023-11-21",1.9893],["2023-12-21",1.7903],["2024-01-23",2.0887],["2024-02-21",0.9946],["2024-03-19",0.9946],["2024-04-16",17.8039],["2024-05-15",1.3925],["2024-06-18",1.7903],["2024-07-16",1.9893],["2024-08-20",1.9893],["2024-09-17",1.6909],["2024-10-17",1.9893],["2024-11-19",1.4919],["2024-12-12",1.3925],["2025-01-16",0.4973],["2025-02-18",0.2984],["2025-03-20",0.0995],["2025-04-15",0.5968],["2025-05-15",0.9946],["2025-06-17",1.0941],["2025-07-15",1.5914],["2025-08-21",1.4919],["2025-09-16",1.9893],["2025-10-16",1.8898],["2025-11-20",1.8898],["2025-12-18",2.0887],["2026-01-15",2.2877],["2026-02-18",1.4919],["2026-03-17",0.9946],["2026-04-29",137.2592]]],["AKAST","Akastor",[["2025-07-14",0.35],["2025-10-31",0.4],["2026-02-16",0.4],["2026-05-18",1.5],["2026-08-25",0.5],["2026-11-13",2.5,1.0]]],["AKER","Aker",[["2023-04-24",15.0],["2023-11-07",15.0],["2024-04-18",15.5],["2025-05-02",26.5],["2025-11-06",26.5],["2026-04-23",29.0],["2026-11-06",29.0]]],["AKRBP","Aker BP",[["2023-02-15",5.5722],["2023-05-03",5.8351],["2023-07-18",5.6578],["2023-11-01",6.1882],["2024-02-13",6.3355],["2024-04-29",6.592],["2024-07-17",6.4562],["2024-11-04",6.5946],["2025-02-17",7.0638],["2025-05-12",6.5174],["2025-07-18",6.3619],["2025-10-27",6.3319],["2026-02-16",6.2942],["2026-05-12",6.1285],["2026-07-20",6.4259],["2026-11-03",6.1464]]],["AKSO","Aker Solutions",[["2023-04-14",1.0],["2024-04-12",2.0],["2025-04-29",3.3],["2026-04-17",8.6]]],["ALNG","ALNG",[["2023-02-23",0.4584],["2023-05-31",0.4584],["2023-08-30",0.2292],["2023-11-27",0.3209],["2024-03-18",0.9168],["2024-06-19",0.6876],["2024-09-02",0.2292]]],["AQUA","Aqualis",[["2023-06-01",0.35],["2023-10-30",0.35],["2024-05-30",0.4],["2024-11-04",0.4],["2025-05-30",0.45],["2025-11-03",0.45],["2026-05-28",0.45],["2026-11-02",0.45,1.0]]],["ARCH","Archer",[["2025-05-19",0.63],["2025-08-18",0.62],["2025-11-06",0.62],["2026-02-04",0.62],["2026-05-20",0.62],["2026-08-18",0.62,1.0]]],["ATEA","Atea",[["2023-04-28",3.125],["2023-11-20",3.125],["2024-05-22",3.5],["2024-11-20",3.5],["2025-05-21",3.5],["2025-11-19",3.5],["2026-05-20",3.75,1.0],["2026-11-18",3.75,1.0]]],["AURG","Aurskog Sparebank",[["2023-03-09",10.0],["2024-03-21",15.0],["2025-03-27",15.0],["2026-03-26",17.0]]],["AUSS","Austevoll Seafood",[["2023-05-26",5.5],["2024-05-30",4.5],["2025-05-30",6.5],["2026-05-29",6.5]]],["B2I","B2 Impact",[["2023-05-26",0.2],["2024-05-24",0.7],["2024-10-23",0.6],["2025-05-23",1.5],["2026-05-26",1.9]]],["BAKKA","Bakkafrost",[["2023-05-02",15.6274],["2024-05-02",13.6878],["2025-05-02",13.3735],["2026-05-04",5.0564]],{"l":"på Færøyene"}],["BEWI","BEWI",[["2026-12-02",1.15]]],["BIEN","Bien Sparebank",[["2024-03-22",4.92],["2025-03-28",5.349],["2026-04-09",5.738]]],["BNOR","BlueNord",[["2025-07-28",19.49],["2025-11-21",34.75],["2026-03-24",42.84],["2026-05-22",36.17],["2026-07-17",66.82]]],["BONHR","Bonheur",[["2023-05-26",5.0],["2024-05-24",6.0],["2025-05-23",6.75],["2026-05-28",7.3]]],["BOR","Borgestad",[["2025-05-30",0.8],["2026-03-02",0.5],["2026-11-03",1.5,1.0]]],["BORR","Borr Drilling",[["2024-01-02",0.524],["2024-03-01",0.4974],["2024-05-31",0.9947],["2024-08-21",0.9947],["2024-11-28",0.1989]]],["BOUV","Bouvet",[["2023-05-24",2.5],["2023-11-13",0.55],["2024-05-23",2.6],["2024-11-14",1.0],["2025-05-08",3.0],["2025-11-13",0.7],["2026-05-15",3.0],["2026-11-06",0.7]]],["BRG","Borregaard",[["2023-04-19",3.25],["2024-04-12",3.75],["2025-04-11",4.25],["2026-04-17",4.75]]],["BWLPG","BW LPG",[["2023-03-03",5.1722],["2023-05-26",9.4492],["2023-09-01",8.0567],["2023-11-17",7.9572],["2024-03-05",8.9519],["2024-06-07",9.9465],["2024-09-09",5.769],["2024-12-11",4.1775],["2025-03-07",4.1775],["2025-05-28",2.785],["2025-09-04",2.1882],["2025-12-11",3.9786],["2026-03-12",5.6695],["2026-06-11",6.6642],["2026-09-07",8.8914],["2026-12-03",12.7189]]],["BWO","BW Offshore",[["2023-03-02",0.3481],["2023-05-26",0.3481],["2023-08-30",0.3481],["2023-11-20",0.3481],["2024-03-04",0.8753],["2024-05-28",0.6217],["2024-09-03",0.6217],["2024-11-19",0.6217],["2025-03-03",1.3926],["2025-06-04",0.6217],["2025-09-02",0.6217],["2025-11-19",0.6217],["2026-03-04",1.8203],["2026-05-21",0.6217],["2026-08-27",0.6217],["2026-11-30",0.6217]]],["CAMBI","Cambi",[["2023-05-11",0.15],["2023-10-02",0.6],["2024-05-03",1.0],["2025-05-12",0.3],["2025-11-10",0.45],["2026-05-11",0.3],["2026-11-06",0.45]]],["CAPT","Capital Tankers",[["2026-06-04",0.5],["2026-09-10",3.0],["2026-12-09",3.5,1.0]],{"l":"på Marshalløyene"}],["CMBTO","CMB.TECH",[["2025-10-01",0.4974],["2026-01-06",0.4974],["2026-04-14",1.5916],["2026-06-02",6.3664],["2026-10-15",6.3664],["2026-12-08",6.4658,0.6769]],{"l":"i Belgia"}],["DELIA","Dellia",[["2026-03-16",0.575]]],["DNB","DNB Bank",[["2023-04-26",12.5],["2024-04-30",16.0],["2025-04-30",16.75],["2026-04-22",18.0]]],["DNO","DNO",[["2023-02-14",0.25],["2023-05-24",0.25],["2023-08-24",0.25],["2023-11-16",0.25],["2024-02-15",0.25],["2024-05-16",0.25],["2024-08-22",0.3125],["2024-11-14",0.3125],["2025-02-13",0.3125],["2025-05-22",0.3125],["2025-08-28",0.375],["2025-11-13",0.375],["2026-02-13",0.375],["2026-05-15",0.375],["2026-08-21",0.375],["2026-11-06",0.375]]],["DOF","DOF",[["2025-05-21",3.0945],["2025-08-27",3.0431],["2025-11-19",3.5376],["2026-02-25",3.3446],["2026-05-28",3.4314],["2026-08-27",3.5478],["2026-11-20",3.8725]]],["EIOF","Eidesvik Offshore",[["2024-05-31",0.25],["2025-08-28",0.3],["2026-04-24",0.2],["2026-12-09",0.5]]],["ELK","Elkem",[["2023-05-02",5.9829],["2025-05-02",0.2991]]],["ELO","Elopak",[["2023-05-12",0.86],["2024-05-14",1.46],["2025-05-15",0.9269],["2025-10-16",0.9373],["2026-05-15",1.0986],["2026-10-15",0.6884]]],["ENDUR","Endúr",[["2026-05-21",0.8]]],["ENH","SED Energy",[["2024-06-10",0.25],["2024-10-30",0.25],["2025-02-11",0.4],["2025-09-29",0.5481],["2026-02-18",0.2631],["2026-05-18",0.2858],["2026-08-17",0.3231],["2026-12-07",0.339,1.0]]],["ENTR","Entra",[["2023-04-26",2.5],["2025-10-20",1.1],["2026-04-22",1.1]]],["EPR","Europris",[["2023-04-21",3.75],["2024-05-02",3.25],["2025-04-25",3.5],["2026-04-30",3.75]]],["EQNR","Equinor",[["2023-01-09",9.0159],["2023-05-11",9.5753],["2023-08-14",9.4091],["2023-11-14",9.8519],["2024-02-14",9.4706],["2024-05-15",7.5078],["2024-08-16",7.4343],["2024-11-18",7.7519],["2025-02-13",7.8274],["2025-05-15",3.8215],["2025-08-18",3.774],["2025-11-13",3.7324],["2026-02-16",3.5249],["2026-05-13",3.6041],["2026-08-13",3.6882],["2026-11-13",3.7448]],{"n":"2027-02-15"}],["EQVA","EQVA",[["2024-04-16",0.2]]],["FFSB","Flekkefjord Sparebank",[["2025-04-01",4.6],["2026-03-27",6.4]]],["FRO","Frontline",[["2023-03-15",10.645],["2023-06-15",6.964],["2023-09-14",7.9589],["2023-12-14",2.9846],["2024-03-14",3.681],["2024-06-13",6.1682],["2024-09-12",6.1682],["2024-12-10",3.3825],["2025-03-13",1.9897],["2025-06-11",1.7908],["2025-09-11",3.5815],["2025-12-11",1.8902],["2026-03-11",10.2471],["2026-06-11",15.4204],["2026-09-17",33.9248],["2026-12-08",23.6777]]],["GENT","Gentian Diagnostics",[["2025-05-07",0.4],["2026-05-06",0.6]]],["GJF","Gjensidige Forsikring",[["2023-03-24",8.25],["2024-03-21",8.75],["2025-03-21",10.0],["2026-03-27",14.5]]],["GOD","Goodtech",[["2026-05-04",0.5],["2026-10-16",2.0]]],["GRONG","Grong Sparebank",[["2023-03-15",9.0],["2024-04-04",10.0],["2025-04-10",10.5],["2026-04-09",11.0]]],["GSF","Grieg Seafood",[["2023-06-28",4.5],["2024-06-20",1.75],["2026-04-20",35.6371]]],["GYL","Gyldendal",[["2023-06-28",7.0],["2025-06-18",3.5],["2026-06-19",8.0]]],["HAFNI","Hafnia",[["2023-03-03",3.1405],["2023-05-25",3.0281],["2023-08-31",2.5148],["2023-11-23",2.0214],["2024-03-11",2.4183],["2024-05-22",3.425],["2024-09-02",4.0279],["2024-12-05",3.7702],["2025-03-06",0.2925],["2025-05-22",1.0097],["2025-09-03",1.2037],["2025-12-08",1.4623],["2026-03-05",1.7528],["2026-06-03",2.862],["2026-09-07",4.9769]]],["HAUTO","Höegh Autoliners",[["2023-02-15",2.369],["2023-05-08",3.385],["2023-08-21",3.6848],["2023-10-30",4.1072],["2024-02-21",19.9216],["2024-04-29",6.2795],["2024-08-19",7.1846],["2024-12-09",14.2664],["2025-02-24",5.3191],["2025-05-05",8.6117],["2025-09-01",7.3119],["2025-11-10",1.5729],["2026-03-02",4.9606],["2026-05-18",4.5496],["2026-08-24",0.7885],["2026-11-23",5.0461]]],["HELG","SpareBank 1 Helgeland",[["2023-03-30",10.26],["2024-03-21",10.77],["2025-03-27",8.43],["2026-03-25",7.67]]],["HGSB","Haugesund Sparebank",[["2025-03-21",12.5],["2026-04-23",10.1]]],["HSHP","Himalaya Shipping",[["2024-02-21",0.0995],["2024-03-18",0.2984],["2024-04-18",0.2984],["2024-05-22",0.3979],["2024-06-14",0.3979],["2024-07-18",0.4973],["2024-08-16",0.5968],["2024-09-16",0.6963],["2024-10-17",0.9947],["2024-11-15",0.3979],["2024-12-13",0.0995],["2025-01-20",0.0497],["2025-02-20",0.0497],["2025-03-18",0.0497],["2025-04-14",0.3979],["2025-05-19",0.2487],["2025-06-17",0.2984],["2025-07-18",0.4973],["2025-08-18",0.3979],["2025-09-15",0.9947],["2025-10-17",0.9947],["2025-11-14",0.6963],["2025-12-12",0.9947],["2026-01-19",1.2931],["2026-02-19",0.5968],["2026-03-16",0.5968],["2026-04-17",0.5968],["2026-05-18",1.492],["2026-06-19",2.1883],["2026-07-17",2.1883],["2026-08-20",2.1883],["2026-09-17",2.4867],["2026-10-16",2.7851],["2026-11-20",1.9894],["2026-12-18",1.9894]]],["HSPG","Høland og Setskog Sparebank",[["2023-03-10",7.0],["2024-03-15",7.0],["2025-03-20",9.0],["2026-03-20",5.0]]],["HUNT","Hunter",[["2023-01-23",9.0184],["2023-01-30",31.8297],["2025-12-01",0.3],["2026-03-02",0.4],["2026-03-26",0.58],["2026-06-30",1.25],["2026-09-29",1.5]],{"n":"2027-01-05"}],["ITERA","Itera",[["2023-05-25",0.3],["2023-10-31",0.4],["2024-05-23",0.4],["2025-05-27",0.2],["2025-10-28",0.1],["2026-05-28",0.2],["2026-11-30",0.1]]],["IWS","Integrated Wind Solutions",[["2026-03-02",3.0],["2026-06-01",1.0],["2026-09-07",1.0],["2026-11-25",1.0,1.0]]],["JAREN","Jæren Sparebank",[["2023-03-31",12.5],["2024-04-05",16.0],["2025-04-11",20.0],["2026-03-27",20.0]]],["JIN","Jinhui Shipping and Transportation",[["2023-05-25",0.3979],["2025-05-30",0.2984],["2026-05-28",0.1791]]],["KCC","Klaveness Combination Carriers",[["2023-02-21",3.095],["2023-05-10",4.245],["2023-08-29",2.662],["2023-11-03",2.785],["2024-02-21",3.69],["2024-05-13",3.786],["2024-08-28",3.182],["2024-11-05",2.9841],["2025-02-19",1.113],["2025-05-13",1.113],["2025-08-26",0.5088],["2025-10-31",1.199],["2026-02-18",0.763],["2026-05-07",2.328],["2026-09-01",2.794],["2026-11-02",3.581]]],["KID","Kid",[["2023-05-12",3.0],["2023-11-16",2.75],["2024-05-21",3.5],["2024-11-19",3.0],["2025-05-13",5.0],["2025-11-18",2.5],["2026-05-12",2.5],["2026-11-17",2.75]]],["KIT","Kitron",[["2023-05-02",0.5],["2024-04-26",0.75],["2025-04-25",0.35],["2026-04-27",0.7]]],["KOG","Kongsberg Gruppen",[["2023-05-12",2.4],["2024-05-08",1.4],["2024-10-09",1.4],["2025-05-08",2.0],["2025-10-09",2.4],["2026-04-14",5.7]]],["LSG","Lerøy Seafood",[["2023-05-24",2.5],["2024-05-29",2.5],["2025-05-28",2.5],["2026-05-28",2.5]]],["MAS","Måsøval",[["2023-06-15",0.5],["2024-06-05",0.5]]],["MEDI","Medistim",[["2023-04-25",4.5],["2024-04-25",4.5],["2025-05-09",6.0],["2026-05-07",8.0],["2026-10-27",2.5]]],["MELG","Melhus Sparebank",[["2023-03-17",11.0],["2024-03-22",12.5],["2025-03-21",13.5],["2026-03-20",13.5]]],["MGN","Magnora",[["2023-08-17",0.187],["2023-10-26",0.187],["2024-03-01",0.187],["2024-08-13",4.187],["2024-10-18",0.187],["2025-03-04",0.187],["2025-04-29",0.187],["2025-07-22",0.187]]],["MING","SpareBank 1 SMN",[["2023-03-29",6.5],["2024-03-22",12.0],["2025-03-21",12.5],["2026-03-27",13.5]]],["MORLD","Moreld",[["2025-05-21",0.42],["2025-08-18",0.42],["2025-11-18",0.42],["2026-02-16",0.42],["2026-05-11",0.5],["2026-08-17",0.5],["2026-11-09",0.5,1.0]]],["MOWI","Mowi",[["2023-02-24",1.7],["2023-05-19",2.0],["2023-09-01",2.0],["2023-11-17",1.5],["2024-02-23",1.9],["2024-05-16",1.5],["2024-08-30",1.7],["2024-11-15",1.5],["2025-02-21",2.0],["2025-05-23",1.7],["2025-08-29",1.45],["2025-11-14",1.5],["2026-02-20",1.5],["2026-05-22",2.3],["2026-08-28",2.3],["2026-11-13",2.3]]],["MPCC","MPC Container Ships",[["2023-02-20",0.7238],["2023-03-23",1.5765],["2023-06-21",1.5956],["2023-09-20",1.6118],["2023-12-13",1.5224],["2024-03-19",1.3734],["2024-06-20",1.3729],["2024-09-17",1.0583],["2024-12-12",1.1147],["2025-03-20",0.9478],["2025-06-20",0.8031],["2025-09-22",0.4946],["2025-12-11",0.5067],["2026-03-20",0.4788],["2026-06-19",0.3862],["2026-09-21",0.3768],["2026-12-10",0.3935]]],["MULTI","Multiconsult",[["2023-04-14",9.0],["2024-04-12",8.0],["2025-04-11",10.0],["2026-04-17",5.0]]],["NHY","Norsk Hydro",[["2023-05-11",5.65],["2024-05-08",2.5],["2025-05-12",2.25],["2026-05-08",3.0]]],["NISB","Nidaros Sparebank",[["2023-03-24",8.6],["2024-03-22",5.67],["2025-03-21",5.87],["2026-03-20",5.75]]],["NONG","SpareBank 1 Nord-Norge",[["2023-03-31",8.2],["2024-03-15",7.0],["2025-04-09",8.75],["2026-03-27",8.5]]],["NORAM","NorAm Drilling",[["2023-01-13",1.0],["2023-02-13",1.05],["2023-03-13",1.1],["2023-04-17",1.1414],["2023-05-12",1.1745],["2023-06-13",1.187],["2023-07-14",0.9],["2023-08-14",0.936],["2023-09-18",0.5375],["2023-10-16",0.4384],["2023-11-14",0.444],["2023-12-12",0.4384],["2024-01-16",0.517],["2024-02-13",0.525],["2024-03-12",0.524],["2024-04-16",0.438],["2024-05-14",0.433],["2024-06-14",0.425],["2024-07-16",0.432],["2024-08-16",0.428],["2024-09-16",0.426],["2024-10-15",0.431],["2024-11-14",0.446],["2024-12-16",0.445],["2025-01-14",0.46],["2025-02-17",0.444],["2025-03-14",0.427],["2025-04-15",0.422],["2025-05-13",0.417],["2025-06-16",0.397],["2025-07-22",0.356],["2025-08-14",0.306],["2025-09-16",0.295],["2025-10-16",0.303],["2025-11-18",0.303],["2025-12-16",0.304],["2026-01-16",0.303],["2026-02-17",0.285],["2026-03-17",0.291],["2026-04-14",0.332],["2026-05-15",0.367],["2026-06-16",0.381],["2026-07-15",0.436],["2026-08-18",0.424],["2026-09-18",0.424],["2026-10-16",0.426],["2026-11-18",0.433],["2026-12-16",0.455]]],["NORBT","NORBIT",[["2023-05-05",0.7],["2024-05-07",2.55],["2025-05-07",3.0],["2025-11-18",3.0],["2026-05-21",5.0],["2026-11-17",2.0]]],["NORCO","Norconsult",[["2024-05-14",1.2],["2025-05-06",1.7],["2026-05-05",1.8]]],["NSKOG","Norske Skog",[["2023-11-20",0.67]]],["ODF","Odfjell A",[["2023-02-13",6.17],["2023-08-21",6.58],["2024-02-13",6.67],["2024-08-26",10.51],["2025-02-12",8.74],["2025-08-25",4.93],["2026-02-16",4.74],["2026-08-26",4.87]]],["ODFB","Odfjell B",[["2023-02-13",6.17],["2023-08-21",6.58],["2024-02-13",6.67],["2024-08-26",10.51],["2025-02-12",8.74],["2025-08-25",4.93],["2026-02-16",4.74],["2026-08-26",4.87]]],["ODL","Odfjell Drilling",[["2023-09-01",0.5968],["2023-11-10",0.5968],["2024-03-01",0.6369],["2024-05-24",0.6366],["2024-08-30",0.6299],["2024-11-15",0.6698],["2025-02-28",1.3961],["2025-06-03",1.6128],["2025-09-03",1.8043],["2025-11-12",2.0148],["2026-03-04",2.2292],["2026-05-27",2.3148],["2026-09-03",2.334],["2026-11-12",2.5756]]],["OET","Okeanis Eco Tankers",[["2023-03-10",13.46],["2023-06-01",17.53],["2023-08-31",16.01],["2023-11-14",6.4],["2024-03-08",7.27],["2024-06-04",10.9418],["2024-08-20",10.9418],["2024-11-15",4.4762],["2025-02-28",3.4815],["2025-06-02",3.1831],["2025-08-21",6.9629],["2025-12-01",7.4603],["2026-03-02",15.4179],["2026-05-27",19.8941],["2026-08-13",52.222],["2026-11-20",69.6294]],{"l":"på Marshalløyene"}],["OKEA","OKEA",[["2023-03-02",1.0],["2023-06-02",1.0],["2023-09-01",1.0],["2023-12-01",1.0],["2026-12-02",2.0]]],["ORK","Orkla",[["2023-04-14",3.0],["2024-04-19",6.0],["2025-04-25",10.0],["2026-04-24",6.0]]],["OTL","Odfjell Technology",[["2023-05-23",1.267],["2023-09-04",0.633],["2023-11-13",0.633],["2024-02-23",0.633],["2024-05-24",0.89],["2024-08-29",1.14],["2024-11-20",1.52],["2025-02-25",1.52],["2025-05-26",1.52],["2025-08-29",1.52],["2025-11-14",1.52],["2026-03-10",1.52],["2026-11-10",1.52]]],["PARB","Pareto Bank",[["2023-03-31",3.86],["2024-04-05",3.9],["2025-04-04",4.15],["2026-04-10",8.0]]],["PEN","Panoro Energy",[["2023-03-08",0.2639],["2023-06-02",0.2658],["2023-09-12",0.342],["2023-12-07",0.342],["2024-03-08",0.427],["2024-06-04",0.427],["2024-09-04",0.427],["2024-12-03",0.427],["2025-03-05",0.684],["2025-06-02",0.684],["2025-08-28",0.705],["2025-11-28",0.705],["2026-02-27",0.44],["2026-06-01",0.374],["2026-09-02",0.374],["2026-12-01",0.356,1.0]]],["PEXIP","Pexip",[["2024-04-15",1.1],["2025-04-28",2.5],["2026-04-20",4.0,1.0]]],["PLSV","Paratus Energy Services",[["2024-09-12",2.1884],["2024-12-03",2.1884],["2025-03-11",2.1884],["2025-06-03",2.1884],["2025-09-02",2.1884],["2025-12-02",2.1884],["2026-03-05",2.1],["2026-06-04",2.03],["2026-09-03",2.05],["2026-12-02",2.15]]],["POL","Polaris Media",[["2023-05-05",1.5],["2024-05-08",1.0],["2025-05-14",22.4],["2026-05-12",3.3]]],["PROT","Protector Forsikring",[["2023-02-08",6.0],["2023-05-03",2.0],["2023-07-13",2.0],["2024-02-07",5.0],["2024-05-02",2.0],["2024-07-17",2.0],["2025-02-06",4.0],["2025-04-30",3.0],["2025-07-16",2.0],["2025-10-28",3.0],["2026-02-03",6.0],["2026-04-28",8.0],["2026-07-14",3.0],["2026-10-27",5.0]]],["PUBLI","PPI Public Property Invest",[["2025-07-01",0.1],["2025-10-01",0.1],["2026-01-02",0.15],["2026-04-01",0.15],["2026-06-29",0.2366],["2026-09-29",0.2366]],{"l":"i Sverige"}],["REACH","Reach Subsea",[["2023-06-01",0.18],["2024-06-03",0.36],["2025-05-30",0.42]]],["ROGS","Rogaland Sparebank",[["2023-03-29",6.05],["2024-04-11",7.5],["2025-04-01",9.5],["2026-03-26",11.7]]],["ROMER","Romerike Sparebank",[["2023-03-30",6.7],["2024-03-21",9.5],["2025-03-27",10.5],["2026-03-27",10.5]]],["SALM","SalMar",[["2023-06-09",20.0],["2024-06-07",35.0],["2025-06-19",22.0],["2026-06-23",10.0]]],["SATS","SATS",[["2025-09-01",0.63],["2026-03-04",0.67],["2026-08-24",0.72,1.0]]],["SB1NO","SpareBank 1 Sør-Norge",[["2023-04-14",7.0],["2024-04-19",7.5],["2025-04-25",8.5],["2026-04-24",12.0]]],["SB68","SpareBank 68° Nord",[["2023-03-31",9.5],["2024-03-22",12.0],["2025-03-28",12.0],["2025-10-21",3.0],["2026-03-27",13.5]]],["SBMO","Sparebanken Møre",[["2023-03-30",4.0],["2024-04-04",7.5],["2025-04-10",6.25],["2026-04-09",7.0]]],["SBNOR","Sparebanken Norge",[["2023-03-23",5.5],["2023-10-26",3.0],["2024-03-22",7.5],["2025-03-28",8.5],["2026-03-27",12.0]]],["SBO","Selvaag Bolig",[["2023-04-27",2.0],["2023-08-15",1.0],["2024-04-26",1.0],["2025-04-25",1.25],["2026-05-04",1.0]]],["SCATC","Scatec",[["2023-04-19",1.94]]],["SKUE","Skue Sparebank",[["2023-03-24",12.5],["2024-03-21",17.0],["2025-03-27",32.52],["2026-03-26",22.27]]],["SMOP","Smartoptics",[["2023-05-12",0.5],["2024-05-10",0.5],["2025-05-09",0.6],["2026-05-08",0.6]]],["SNI","Stolt-Nielsen",[["2023-04-25",12.4349],["2023-11-22",9.9479],["2024-04-24",14.9219],["2024-11-21",12.4349],["2025-04-23",12.4349],["2025-11-19",9.9479],["2026-04-21",9.9479],["2026-11-24",9.9479]]],["SNOR","SpareBank 1 Nordmøre",[["2023-03-30",8.0],["2024-04-04",7.0],["2025-04-09",8.5],["2026-04-16",11.0]]],["SNTIA","Sentia",[["2026-05-13",5.5]]],["SOAG","SpareBank 1 Østfold Akershus",[["2023-03-31",17.8],["2024-03-22",21.5],["2025-03-27",20.1],["2025-12-03",10.0],["2026-03-26",24.5]]],["SOFF","Solstad Offshore",[["2025-11-25",0.5119],["2026-03-10",0.4832],["2026-05-20",0.9169],["2026-07-17",1.4592],["2026-11-06",2.7683]]],["SOGN","Sogn Sparebank",[["2023-04-21",10.0],["2024-04-18",15.0],["2025-04-10",20.0],["2026-04-16",22.0]]],["SOMA","Solstad Maritime",[["2025-05-20",0.7722],["2025-07-16",0.7572],["2025-11-10",0.3254],["2026-02-23",0.3064],["2026-05-18",0.7885],["2026-07-17",0.9728],["2026-11-06",1.1073]]],["SPOG","Sparebanken Øst",[["2023-03-24",3.8],["2024-03-22",5.4],["2025-03-28",6.4],["2026-03-27",6.9]]],["SPOL","SpareBank 1 Østlandet",[["2023-03-31",6.8],["2024-03-22",7.8],["2025-03-28",10.3],["2026-03-27",12.7]]],["SRHA","SpareBank 1 Ringerike Hadeland",[["2023-03-28",13.1],["2024-03-21",20.0],["2025-03-28",30.0],["2026-03-27",44.0]]],["STB","Storebrand",[["2023-04-14",3.7],["2024-04-05",4.1],["2025-04-10",4.7],["2026-04-10",5.4]]],["STRONG","Strongpoint",[["2023-04-28",0.9]]],["STST","Stainless Tankers",[["2024-02-22",2.3628],["2024-06-04",2.6306],["2024-08-09",2.9638],["2024-11-08",3.0262],["2025-02-07",3.0772],["2025-05-12",2.2381],["2025-08-08",2.7878],["2025-09-01",3.3701],["2025-11-07",1.3858],["2026-02-06",1.2843],["2026-05-08",1.2461],["2026-08-07",1.2544],["2026-11-16",1.309,1.0]]],["SUBC","Subsea 7",[["2023-04-20",4.0],["2024-05-06",3.0],["2024-10-30",3.0],["2025-05-14",6.5],["2025-10-29",6.5],["2026-05-20",13.0]],{"l":"i Luxembourg"}],["SWON","SoftwareOne",[["2026-05-27",1.7253]],{"l":"i Sveits"}],["TEL","Telenor",[["2023-05-11",5.0],["2023-10-19",4.4],["2024-05-08",5.0],["2024-10-17",4.5],["2025-05-22",5.0],["2025-10-16",4.6],["2026-05-20",5.0],["2026-10-15",4.7]]],["TGS","TGS",[["2023-02-16",1.46],["2023-05-22",1.48],["2023-07-27",1.41],["2023-11-02",1.56],["2024-02-22",1.47],["2024-05-16",1.52],["2024-07-25",1.51],["2024-10-31",1.53],["2025-02-27",1.73],["2025-05-16",1.59],["2025-07-24",1.58],["2025-10-30",1.56],["2026-02-19",1.47],["2026-05-08",1.44],["2026-07-30",1.49],["2026-10-29",1.45]]],["TINDE","Tinde Sparebank",[["2023-03-30",8.3733],["2024-03-21",7.63],["2025-03-27",9.0],["2026-03-27",4.9]]],["TOM","TOMRA Systems",[["2023-04-28",1.8],["2024-04-26",1.95],["2025-05-07",2.15],["2026-04-24",2.15]]],["TRSB","Trøndelag Sparebank",[["2025-03-28",4.8],["2026-03-27",5.0]]],["VAR","Vår Energi",[["2023-02-24",1.226],["2023-05-03",1.148],["2023-08-04",1.091],["2023-11-03",1.204],["2024-02-19",1.136],["2024-04-29",1.192],["2024-07-29",1.184],["2024-10-28",1.18],["2025-02-17",1.213],["2025-04-29",1.245],["2025-08-18",1.222],["2025-11-17",1.211],["2026-02-03",1.209],["2026-06-03",1.11],["2026-08-21",1.355],["2026-11-17",1.368]]],["VEI","Veidekke",[["2023-05-11",7.75],["2024-05-08",7.9],["2025-05-08",9.0],["2026-05-07",11.25]]],["VEND","Vend Marketplaces",[["2023-05-02",2.0],["2024-04-29",2.0],["2024-05-30",77.1],["2024-09-03",8.56],["2025-05-08",2.25],["2025-06-16",2.22],["2026-05-04",2.5]]],["VISTIN","Vistin Pharma",[["2024-01-23",0.75],["2024-06-05",0.5],["2024-11-06",0.5],["2025-06-04",1.25],["2026-05-22",1.0],["2026-11-24",0.5]]],["VVL","Voss Veksel- og Landmandsbank",[["2023-04-27",10.5],["2024-04-26",14.1],["2025-04-30",16.5],["2026-04-30",18.75]]],["WAWI","Wallenius Wilhelmsen",[["2023-04-27",5.0729],["2023-11-09",3.7952],["2024-05-22",7.4316],["2024-09-25",11.2176],["2025-03-26",13.0566],["2025-08-26",11.2033],["2026-03-10",10.0464],["2026-08-26",6.0676]]],["WEST","Western Bulk Chartering",[["2023-02-14",3.0],["2026-02-16",1.21],["2026-10-15",1.39]]],["WSTEP","Webstep",[["2023-05-05",1.7],["2024-05-21",1.0],["2025-05-19",2.3],["2026-05-20",1.49]]],["WWI","Wilh. Wilhelmsen",[["2023-04-28",6.0],["2024-05-03",10.0],["2024-11-07",8.0],["2025-05-02",12.0],["2025-11-12",8.0],["2026-05-04",20.0],["2026-11-11",8.5]]],["WWIB","Wilh. Wilhelmsen B",[["2023-04-28",6.0],["2024-05-03",10.0],["2024-11-07",8.0],["2025-05-02",12.0],["2025-11-12",8.0],["2026-05-04",20.0],["2026-11-11",8.5]]],["YAR","Yara International",[["2023-06-13",55.0],["2024-05-29",5.0],["2025-05-30",5.0],["2026-05-13",22.0]]]]</script><!--SKATTEDATA:SLUTT-->
+    <script src="/assets/utbytteskatt.js"></script>
+
+    <!-- CTA -->
+    <div class="rounded-xl border border-green-100 dark:border-green-900/40 bg-green-50 dark:bg-green-950/30 p-5 text-center space-y-3">
+      <p class="text-sm font-semibold text-green-900 dark:text-green-100">Eier du flere aksjer, eller har du solgt noen?</p>
+      <p class="text-sm text-green-900 dark:text-green-100">Appen regner ut hele skatteåret for porteføljen din, også gevinst og tap ved salg.</p>
+      <a href="/app/" class="inline-flex items-center min-h-11 gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+        Åpne appen
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- ── INNHOLD ── -->
+    <article class="prose max-w-none space-y-6 mt-10 les">
+
+      <h2>Slik regner kalkulatoren</h2>
+      <p>
+        Bor du i Norge og eier aksjene på en vanlig konto, betaler du 37,84&nbsp;% skatt av utbyttet som er
+        igjen etter skjermingsfradraget. Fradraget er det du betalte for aksjen, pluss skjerming du ikke har
+        fått brukt før, ganget med skjermingsrenten for året. Er utbyttet lavere enn fradraget, betaler du
+        ingen skatt, og det ubrukte føres videre til neste år.
+      </p>
+      <p>Skattedirektoratet fastsetter renten i januar året etter:</p>
+      <div class="tett-ramme us-satser">
+        <table class="data-tabell tall-kolonner">
+          <thead><tr><th scope="col">Inntektsår</th><th scope="col">Skjermingsrente</th></tr></thead>
+          <tbody>
+            <tr><td>2023</td><td>3,2&nbsp;%</td></tr>
+            <tr><td>2024</td><td>3,9&nbsp;%</td></tr>
+            <tr><td>2025</td><td>3,6&nbsp;%</td></tr>
+            <tr><td>2026</td><td>fastsettes i januar 2027</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Et eksempel: Du kjøpte hundre aksjer i DNB for 215,50&nbsp;kr stykket 2. januar 2024. For 2024 var
+        skjermingen 8,40&nbsp;kr per aksje og utbyttet 16&nbsp;kr. Da var 7,60&nbsp;kr per aksje
+        skattepliktig, og skatten ble 287&nbsp;kr. For 2025 var skjermingen 7,76&nbsp;kr og utbyttet
+        16,75&nbsp;kr, og skatten ble 340&nbsp;kr.
+      </p>
+
+      <h2>Slik kontrollerer du skattemeldingen</h2>
+      <p>
+        Tabellen «Per aksje» bruker postnumrene fra
+        <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/skjema/aksjeoppgaven/" target="_blank" rel="noopener noreferrer">aksjeoppgaven</a>
+        for 2025, så du kan legge dem ved siden av hverandre. Begynn med post 310. Står det en annen
+        inngangsverdi der enn det du betalte med kurtasje, blir alle postene under også feil. Inngangsverdien
+        rettes i aksjeoppgaven for det året du kjøpte aksjen, mens feil i utbyttet rettes i skattemeldingen.
+      </p>
+
+      <h2>Hvilket år hører utbyttet til?</h2>
+      <p>
+        Utbytte skattlegges det året det vedtas, også når pengene kommer året etter. Det står i
+        <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/t-4-tidfesting--realisasjonsprinsippet/T-4.010/T-4.018/" target="_blank" rel="noopener noreferrer">Skatte-ABC</a>.
+        For de fleste er det samme år. Equinor er unntaket mange eier: Utbyttet med ex-dato 16. februar 2026
+        ble kunngjort 29. oktober 2025, så kalkulatoren regner det med i 2025. Det samme gjelder utbytte med
+        ex-dato de første dagene i januar. For andre utbetalinger i januar og februar kan du bytte år selv i
+        tabellen.
+      </p>
+
+      <h2>Dette er ikke med</h2>
+      <ul>
+        <li><strong>Aksjesparekonto.</strong> Der skattlegges ikke utbyttet når det kommer, og skjermingen regnes av innskuddet på kontoen. <a href="/artikler/aksjesparekonto-ask/">Slik virker ASK</a>.</li>
+        <li><strong>Flere kjøp.</strong> Skjermingen gjelder den enkelte aksjen. Har du kjøpt til ulik pris, må hvert kjøp regnes for seg.</li>
+        <li><strong>Salg.</strong> Kalkulatoren går ut fra at du fortsatt eier aksjene. Selger du før nyttår, får du ingen skjerming for det året.</li>
+        <li><strong>Kildeskatt.</strong> Noen land trekker skatt før utbyttet når deg. Det du kan kreve tilbake eller trekke fra, er ikke regnet ut.</li>
+        <li><strong>Tiltakssonen.</strong> I tiltakssonen i Troms og Finnmark er satsen på alminnelig inntekt 18,5&nbsp;% og ikke 22&nbsp;%, så skatten blir lavere.</li>
+      </ul>
+      <p>
+        Utbyttet er oppgitt i kroner per aksje på ex-datoen. Betaler selskapet i dollar eller euro, kan
+        beløpet du fikk, avvike litt. Gå alltid ut fra tallene fra megleren og Skatteetaten når de er
+        ulike våre. Kalkulatoren er en kontroll og gir ikke skatteråd.
+      </p>
+
+      <h2>Les videre</h2>
+      <p>
+        <a href="/artikler/utbytte-og-skatt/">Utbytte og skatt i Norge</a> forklarer reglene med flere
+        eksempler, også salg og utenlandske selskaper. Skjermingsrenten står hos
+        <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/" target="_blank" rel="noopener noreferrer">Skatteetaten</a>.
+      </p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Reglene ble sist kontrollert 24. desember 2026.</p>
+
+    </article>
+
+  </main>
+
+  <footer class="mt-8 sm:mt-12 border-t border-gray-200 dark:border-gray-800 py-6 text-center text-xs text-gray-500 dark:text-gray-400 space-y-1 px-4">
+    <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>
+    <p class="max-w-xl mx-auto leading-relaxed">
+      exday.no er ikke et verdipapirforetak og tilbyr ikke finansiell rådgivning.
+      Data kan inneholde feil eller forsinkelser — verifiser alltid mot Oslo Børs eller selskapets egne rapporter.
+      Historisk utbytte er ingen garanti for fremtidig utbytte.
+      Gjør alltid din egen analyse før du tar investeringsbeslutninger.
+    </p>
+    <p class="mt-2">
+    <a href="/om/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Om exday.no</a>
+    <span class="mx-2">·</span>
+    <a href="/metode/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Metode og datakilder</a>
+    <span class="mx-2">·</span>
+    <a href="/personvern/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Personvern og informasjonskapsler</a>
+    <span class="mx-2">·</span>
+    <a href="/vilkaar/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vilkår for bruk</a>
+    <span class="mx-2">·</span>
+    <a href="/faq/" class="underline hover:text-gray-700 dark:hover:text-gray-200 transition-colors">Vanlige spørsmål (FAQ)</a>
+  </p>
+    <p class="mt-3">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-11 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Følg exday.no på Facebook
+      </a>
+    </p>
+  </footer>
+
+  <button id="tilbake-topp" aria-label="Tilbake til toppen"
+    class="fixed bottom-5 right-4 z-50 hidden p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-md text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-all">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+
+</body>
+</html>
