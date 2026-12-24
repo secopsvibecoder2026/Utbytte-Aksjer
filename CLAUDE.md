@@ -8782,3 +8782,16 @@ One PR each:
   `kobleSok()` in `forside-sok.js`, shared with the front pages. Without
   JavaScript the button is a link to the list of stocks. On phones up to 400 px
   «Åpne app» reads «App», so five buttons and the logo fit from 360 px.
+- **The app's tabs are in the address** (`assets/faner.js`):
+  `/app/#portefolje/statistikk/skatt`. A reload keeps the tab, a link can point
+  at one, and the back button goes to the previous tab instead of leaving the
+  app. Main tab and sub-tab are steps, the third level is not. The module only
+  notes which button was pressed; the listeners in `ui.js` and `portefolje.js`
+  still switch. **A new tab level goes in `FANENIVAA`.**
+- **Back closes the stock window.** `visModal()` pushes `?aksje=` as its own step
+  (`vinduIAdressen()`), and `lukkModal()` steps back out of it. A shared link
+  has no step to go back to, so the parameter is removed instead.
+- **Swiping between tabs** followed a hand-written order with Kalender before
+  Portefølje, and a sideways scroll in a table could switch tab. The order is
+  read from the screen, and a swipe that starts in something that scrolls
+  sideways, a field, a chart or a window does nothing.

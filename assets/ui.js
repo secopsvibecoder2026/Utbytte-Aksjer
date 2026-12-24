@@ -286,23 +286,26 @@ function initTilbakeTopp() {
 
 // ── SWIPE-NAVIGASJON ─────────────────────────────────────────────────────────
 function initSwipe() {
-  const FANER = ['oversikt', 'kalender', 'portfolio', 'verktoy'];
-  let startX = 0, startY = 0;
+  let startX = 0, startY = 0, kanBytte = false;
 
   function byttTab(retning) {
-    const idx = FANER.indexOf(aktivTab);
-    const nyIdx = idx + retning;
-    if (nyIdx < 0 || nyIdx >= FANER.length) return;
-    document.querySelector(`.tab-btn[data-tab="${FANER[nyIdx]}"]`)?.click();
+    // Rekkefølgen leses av fanene på skjermen. Den sto som en egen liste her, og
+    // et sveip fra Oversikt gikk til Kalender, forbi Portefølje.
+    const faner = [...document.querySelectorAll('#tab-nav .tab-btn')].map(b => b.dataset.tab);
+    const ny = naboFane(faner, aktivTab, retning);
+    if (!ny) return;
+    document.querySelector(`.tab-btn[data-tab="${ny}"]`)?.click();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.addEventListener('touchstart', e => {
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
+    kanBytte = e.touches.length === 1 && sveipKanBytteFane(e.target);
   }, { passive: true });
 
   document.addEventListener('touchend', e => {
+    if (!kanBytte) return;
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
     // Kun horisontal swipe: dx > 50px og klart mer horisontal enn vertikal
@@ -3807,9 +3810,7 @@ function visModal(a) {
   }
 
   // Sett ?aksje= i URL slik at siden kan deles
-  const _url = new URL(location.href);
-  _url.searchParams.set('aksje', a.ticker);
-  history.replaceState(null, '', _url.toString());
+  vinduIAdressen(a.ticker);
 
   // Notat + målpris: live-lagring
   const _malIn  = document.getElementById('modal-malpris');
@@ -3999,17 +4000,16 @@ function holdFokusIVindu(e) {
   if (maal) { e.preventDefault(); maal.focus(); }
 }
 
-function lukkModal() {
+function skjulModal() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.add('hidden');
   overlay.classList.remove('flex');
   flyttFokusTilbake();
-  // Fjern ?aksje= fra URL uten å laste siden på nytt
-  const url = new URL(location.href);
-  if (url.searchParams.has('aksje')) {
-    url.searchParams.delete('aksje');
-    history.replaceState(null, '', url.pathname + (url.search !== '?' ? url.search : ''));
-  }
+}
+
+function lukkModal() {
+  skjulModal();
+  vinduUtAvAdressen();   // fjerner ?aksje= uten å laste siden på nytt (faner.js)
 }
 
 // ── MODAL INIT (én gang) ───────────────────────────────────────────────────
