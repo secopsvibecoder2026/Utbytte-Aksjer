@@ -10395,6 +10395,7 @@ MENY = (
         ("Utbytteskatt", "/verktoy/utbytteskatt/", "Dividend tax calculator", None),
         ("Huslån vs. Investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
         ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
+        ("Bygg utbytteåret", "/verktoy/utbytteaar/", "Build your dividend year", None),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),
     )),
     ("artikler", "Artikler", "/artikler/", "Articles", "/en/articles/", ()),
@@ -13178,6 +13179,12 @@ def generer_sitemap(aksjer, root_dir, today, alle_tickers=None):
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>""",
+        f"""  <url>
+    <loc>https://exday.no/verktoy/utbytteaar/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>""",
     ]
     for sektor in sorted(sektorer.keys()):
         slug = _sektor_slug(sektor)
@@ -13821,6 +13828,7 @@ def main():
     oppdater_forside_liste(resultater, root_dir)
     oppdater_forside_topp(resultater, root_dir, osebx=output.get("osebx_historikk"))
     oppdater_utbytteskatt(resultater, root_dir)
+    oppdater_bygg_utbytteaar(resultater, root_dir)
     oppdater_forside_artikler(root_dir)
     oppdater_kalender_maaneder(resultater, root_dir)
     oppdater_utbyttekalender(resultater, root_dir)
@@ -13956,7 +13964,8 @@ def lag_exmnd_blokk(aksjer, i_dag):
         '      </div>',
         '      <p class="text-xs text-gray-500 dark:text-gray-400 les">Selskaper der et oppkjøp, en '
         'fusjon eller en avvikling er meldt, er ikke med. Anslaget bygger på historikken og '
-        'er ingen garanti for at selskapet betaler.</p>',
+        'er ingen garanti for at selskapet betaler. Se hvilke måneder dine egne aksjer dekker i '
+        '<a href="/verktoy/utbytteaar/" class="underline">Bygg utbytteåret</a>.</p>',
         '    </section>',
     ])
 
@@ -15474,6 +15483,89 @@ def oppdater_utbytteskatt(aksjer, root_dir: str):
     blokk = ('<!--SKATTEDATA:START--><script type="application/json" id="us-data">' + data
              + "</script><!--SKATTEDATA:SLUTT-->")
     nytt = _SKATTEDATA_MONSTER.sub(lambda m: blokk, innhold, count=1)
+    if nytt == innhold:
+        return False
+    with open(sti, "w", encoding="utf-8") as f:
+        f.write(nytt)
+    return True
+
+
+# ── «Bygg utbytteåret» /verktoy/utbytteaar/ (24.12.2026) ─────────────────────
+# Månedene er de samme som i årsbåndet på aksjesiden: ex-datoene de siste tolv
+# månedene (`utbytte_12m_liste`), ikke mønsteret i `utbetalingsmaaneder`, som er
+# kortere enn frekvensen for mange aksjer.
+
+_BYGG_DATA_MONSTER = re.compile(r"<!--BYGGDATA:START-->.*?<!--BYGGDATA:SLUTT-->", re.S)
+_BYGG_MND_MONSTER = re.compile(r"<!--BYGGMND:START-->.*?<!--BYGGMND:SLUTT-->", re.S)
+
+
+def bygg_aar_data(aksjer, i_dag=None):
+    """[ticker, navn, sektor, [måneder], år på rad], største selskap først.
+
+    Aksjer som er på vei ut av børsen, har stanset utbyttet, bare har betalt
+    engangsutbytte eller deler ut salgsproveny, er ikke med: månedene deres sier
+    ikke noe om året som kommer.
+    """
+    rader = []
+    for a in sorted(aksjer, key=lambda x: -(x.get("markedsverdi_mrd") or 0)):
+        if not _TICKER_RE.match(a.get("ticker") or ""):
+            continue
+        # Uten årsrate har aksjen ikke noe løpende utbytte: stanset, på pause,
+        # bare engangsutbytte, eller fra en virksomhet som er solgt (AHTS, GSF).
+        if not i_rangering(a) or not (a.get("utbytte_per_aksje") or 0) > 0:
+            continue
+        mnd = sorted({int(b["ex_dato"][5:7]) for b in a.get("utbytte_12m_liste") or [] if b.get("ex_dato")})
+        if not mnd:
+            continue
+        rader.append([a["ticker"], _kort_selskapsnavn(a.get("navn") or "") or a["ticker"],
+                      a.get("sektor") or "", mnd, (utbytterekke(a, i_dag) or {}).get("rad") or 0])
+    return rader
+
+
+def lag_bygg_maaneder(rader):
+    """Setningene og tabellen som viser hvor mange selskaper som gikk ex hver måned."""
+    per = [[r for r in rader if m in r[3]] for m in range(1, 13)]
+    antall = [len(p) for p in per]
+    stigende = sorted(range(12), key=lambda i: (antall[i], i))
+
+    def ledd(nr):
+        return _aar_liste([f"{MAANEDSNAVN[i + 1]} ({antall[i]})" for i in sorted(nr)])
+    hver = [f'<a href="/aksjer/{r[0]}/">{html.escape(r[1])}</a>' for r in rader if len(r[3]) == 12]
+    tekst = (f"<p>Travlest de siste tolv månedene var {ledd(stigende[-3:])}. Roligst var {ledd(stigende[:3])}. "
+             "Tallet i parentes er antall selskaper som gikk ex-utbytte.")
+    if hver:
+        tekst += f" {_aar_liste(hver)} hadde en ex-dato i alle tolv månedene."
+    tekst += "</p>"
+    maks = max(antall) or 1
+    linjer = "".join(
+        f'<tr><td>{MAANEDSNAVN[i + 1].capitalize()}</td><td class="tall">{antall[i]}</td>'
+        f'<td class="by-stolpe"><i style="width:{antall[i] / maks * 100:.0f}%"></i></td>'
+        f'<td>{", ".join(f"""<a href="/aksjer/{r[0]}/">{html.escape(r[1])}</a>""" for r in per[i][:3]) or "–"}</td></tr>'
+        for i in range(12))
+    return (tekst + '<div class="tett-ramme"><table class="data-tabell by-tabell"><thead><tr><th scope="col">Måned</th>'
+            '<th scope="col" class="tall">Selskaper</th><th scope="col" class="by-stolpe" aria-label="Andel"></th>'
+            f'<th scope="col">De største</th></tr></thead><tbody>{linjer}</tbody></table></div>')
+
+
+def oppdater_bygg_utbytteaar(aksjer, root_dir: str, i_dag=None):
+    """Fyller dataene og månedstabellen på «Bygg utbytteåret». True når filen ble endret."""
+    sti = os.path.join(root_dir, "verktoy", "utbytteaar", "index.html")
+    try:
+        with open(sti, encoding="utf-8") as f:
+            innhold = f.read()
+    except OSError:
+        return False
+    if not (_BYGG_DATA_MONSTER.search(innhold) and _BYGG_MND_MONSTER.search(innhold)):
+        print("  «Bygg utbytteåret» mangler en markør; siden er ikke oppdatert.")
+        return False
+    rader = bygg_aar_data(aksjer, i_dag)
+    if not rader:
+        return False
+    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    nytt = _BYGG_DATA_MONSTER.sub(lambda m: '<!--BYGGDATA:START--><script type="application/json" id="by-data">'
+                                  + data + "</script><!--BYGGDATA:SLUTT-->", innhold, count=1)
+    nytt = _BYGG_MND_MONSTER.sub(lambda m: "<!--BYGGMND:START-->" + lag_bygg_maaneder(rader)
+                                 + "<!--BYGGMND:SLUTT-->", nytt, count=1)
     if nytt == innhold:
         return False
     with open(sti, "w", encoding="utf-8") as f:
