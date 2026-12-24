@@ -84,3 +84,14 @@ test('teksten om selskapene', () => {
   assert.match(t(0, 0, 1), /1 betalte det samme per aksje som i 2025\.$/);
   assert.match(t(0, 2, 0), /2 betalte mindre per aksje enn i 2025\.$/);
 });
+
+test('en utbetaling delt i utbytte og kapital telles én gang', () => {
+  const tx = { BBB: [kjop('2024-01-02', 100),
+    { type: 'utbytte', dato: '2026-04-10', antall: 100, kurs: 1 },
+    { type: 'kapital', dato: '2026-04-10', antall: 100, kurs: 3 }] };
+  const d = beregnUtbytteaar(tx, aksjer, 2026);
+  assert.strictEqual(d.antall, 1);
+  assert.strictEqual(d.antallMnd[3], 1);
+  assert.strictEqual(d.sum, 400);
+  assert.strictEqual(d.kapital, 300);
+});

@@ -126,6 +126,64 @@ function beregnKostbasis(ticker, txMap, tilDato) {
   return { antall, totalKost, vwap, skjermingsgrunnlag, mottattUtbytte, utbytteEide, mottattKapital, realisert, lotter };
 }
 
+// ── Hvilket skatteår et utbytte hører til ─────────────────────────────────
+// Utbytte tas til inntekt det året det vedtas, uansett når det betales
+// (Skatte-ABC T-4-4.6.1). Ex-datoen er i samme år for nesten alle.
+
+/**
+ * Skatteåret for et utbytte, ut fra ex-datoen (eller datoen det er registrert).
+ * Equinor vedtar utbyttet med ex-dato i februar i oktober året før, og en
+ * ex-dato de første dagene i januar er alltid kunngjort før nyttår.
+ * Samme regel som usSkatteaar() i utbytteskatt.js; en test holder dem like.
+ */
+function skatteaarFor(ticker, dato) {
+  const aar = Number(dato.slice(0, 4)), md = dato.slice(5);
+  if (md < '01-10' || (ticker === 'EQNR' && md < '03-01')) return aar - 1;
+  return aar;
+}
+
+/**
+ * Utbyttene for én aksje fordelt på skatteår: [{aar, belop, dato}]. Er
+ * utbyttet vedtatt året før, hører bare aksjene brukeren eide ved nyttår dit.
+ * De som er kjøpt senere, kan ikke skattlegges før man eide dem.
+ */
+function _utbyttePerSkatteaar(ticker, txMap) {
+  const liste = txMap[ticker] || [], ut = [];
+  liste.filter(t => t.type === 'utbytte' && t.dato).forEach(t => {
+    const exAar = Number(t.dato.slice(0, 4)), vedtatt = skatteaarFor(ticker, t.dato);
+    let tidlig = vedtatt === exAar ? 0 : t.antall;
+    if (tidlig && liste.some(k => k.type === 'kjøp' && (k.dato || '') <= t.dato)) {
+      tidlig = Math.min(t.antall, beregnKostbasis(ticker, txMap, `${vedtatt}-12-31`).antall);
+    }
+    if (tidlig > 0) ut.push({ aar: vedtatt, belop: tidlig * t.kurs, dato: t.dato });
+    if (t.antall > tidlig) ut.push({ aar: exAar, belop: (t.antall - tidlig) * t.kurs, dato: t.dato });
+  });
+  return ut;
+}
+
+/** Årene skattekortet kan vise, fra det første med en transaksjon til det siste. */
+function skatteaarListe(txMap) {
+  const aar = [];
+  Object.entries(txMap || {}).forEach(([ticker, liste]) => {
+    (liste || []).forEach(t => { if (t.dato) aar.push(Number(t.dato.slice(0, 4))); });
+    _utbyttePerSkatteaar(ticker, txMap).forEach(u => aar.push(u.aar));
+  });
+  if (!aar.length) return [];
+  const ut = [];
+  for (let y = Math.min(...aar); y <= Math.max(...aar); y++) ut.push(y);
+  return ut;
+}
+
+/** Kunngjorte utbytter som hører til `aar`, men som ikke har gått ex ennå. */
+function kommendeUtbytteIAaret(txMap, aksjer, aar, idagIso) {
+  return Object.keys(txMap || {}).map(ticker => {
+    const ex = ((aksjer || []).find(a => a.ticker === ticker) || {}).ex_dato || '';
+    if (!(ex > idagIso) || Number(ex.slice(0, 4)) === aar || skatteaarFor(ticker, ex) !== aar) return null;
+    return beregnKostbasis(ticker, txMap, `${aar}-12-31`).antall > 0
+      && beregnKostbasis(ticker, txMap).antall > 0 ? { ticker, dato: ex } : null;
+  }).filter(Boolean);
+}
+
 /**
  * Skatteåret `aar` for en hel portefølje, ut fra registrerte transaksjoner.
  *
@@ -136,18 +194,26 @@ function beregnKostbasis(ticker, txMap, tilDato) {
  *   med årets sats fra skjermingsrenteFor(). Den kan bare brukes mot utbytte på
  *   *samme* aksje; det som ikke brukes, framføres (`ubruktSkjerming`) — det
  *   følger vi ikke over flere år, og det står i kortet.
+ * - **Utbytte hører til året det er vedtatt** (skatteaarFor()). `flyttet` er
+ *   utbyttene som derfor står i et annet år enn ex-datoen, inn i eller ut av `aar`.
  * - **Tap trekkes fra** — netto negativ gir et fradrag, ikke null.
  * - Ingenting gjettes: en aksje uten registrerte transaksjoner er ikke med.
  */
 function beregnSkatteaar(txMap, aar, rente, skattesats) {
   const fra = `${aar}-01-01`, til = `${aar}-12-31`;
   const iAar = d => d >= fra && d <= til;
-  const rader = [];
+  const rader = [], flyttet = [];
   Object.keys(txMap || {}).forEach(ticker => {
     const liste = txMap[ticker] || [];
-    if (!liste.some(t => (t.dato || '') <= til)) return;
     const kb = beregnKostbasis(ticker, txMap, til);
-    const utbytte = liste.filter(t => t.type === 'utbytte' && iAar(t.dato)).reduce((s, t) => s + t.antall * t.kurs, 0);
+    const fordelt = _utbyttePerSkatteaar(ticker, txMap);
+    const utbytte = fordelt.filter(u => u.aar === aar).reduce((s, u) => s + u.belop, 0);
+    fordelt.forEach(u => {
+      const exAar = Number(u.dato.slice(0, 4));
+      if (u.aar === exAar || (u.aar !== aar && exAar !== aar)) return;
+      const delt = fordelt.some(v => v.dato === u.dato && v.aar === exAar);
+      flyttet.push({ ticker, dato: u.dato, aar: u.aar, delt });
+    });
     const kapital = liste.filter(t => t.type === 'kapital' && iAar(t.dato)).reduce((s, t) => s + t.antall * t.kurs, 0);
     const salg = kb.realisert.filter(r => iAar(r.dato));
     const gevinst = salg.reduce((s, r) => s + r.gevinst, 0);
@@ -167,7 +233,7 @@ function beregnSkatteaar(txMap, aar, rente, skattesats) {
   const gevinst = sum('gevinst');
   const grunnlag = skattbartUtbytte + gevinst;
   return {
-    aar, rader,
+    aar, rader, flyttet,
     utbytte: sum('utbytte'), kapital: sum('kapital'),
     skjerming: sum('skjerming'), bruktSkjerming: sum('bruktSkjerming'), ubruktSkjerming: sum('ubruktSkjerming'),
     skattbartUtbytte, gevinst, grunnlag,
@@ -234,14 +300,26 @@ function _skatteposter(beholdning, bruttoPerTicker) {
 //   kapitaltransaksjon fra fem dager før ex-datoen til 45 dager etter dekker
 //   den, men aldri lenger enn til neste utbetaling. Slik retter man et beløp
 //   etter kildeskatt.
-// - Tilbakebetalt kapital settes bare på utbetalingen selskapets melding
-//   gjelder (den nyeste). Eldre utbetalinger regnes som utbytte, og kortet
-//   for skatteåret sier fra når det kan være feil.
+// - Tilbakebetalt kapital settes på utbetalingene selskapets nyeste melding
+//   gjelder: alle etter den, siden én melding kan dekke flere (Atea, mai og
+//   november 2026). Eldre utbetalinger regnes som utbytte, og kortet for
+//   skatteåret sier fra når det kan være feil. Er bare en del kapital
+//   (CMB.TECH), blir utbetalingen to rader.
 // - Beløpet er Yahoos kronebeløp per aksje, før eventuell kildeskatt, og
 //   datoen er ex-datoen.
 
 const BEREGNET_FOR_EX_DAGER = 5;
 const BEREGNET_ETTER_EX_DAGER = 45;
+// Meldingen kan komme noen dager etter ex-datoen når den fastsetter kronebeløpet.
+// Samme tall og regel som kapital_per_utbetaling() i fetch_stocks.py.
+const KAPITAL_ETTER_EX_DAGER = 10;
+
+/** Andelen kapital i utbetalingen med denne ex-datoen, 0 når vi ikke vet. */
+function _kapitalAndelFor(aksje, exDato) {
+  const melding = aksje && aksje.kapital_tilbake && aksje.kapital_tilbake.melding_dato;
+  if (!melding || typeof kapitalAndel !== 'function') return 0;
+  return exDato >= _leggTilDager(melding, -KAPITAL_ETTER_EX_DAGER) ? kapitalAndel(aksje) : 0;
+}
 
 /** Utbetalingene for en aksje som [{ex_dato, belop}], eldste først. */
 function _utbetalingerFor(aksje) {
@@ -272,8 +350,6 @@ function beregnedeUtbytter(aksje, txListe, idagIso) {
   const egne = tx.filter(t => (t.type === 'utbytte' || t.type === 'kapital') && !t.beregnet)
     .map(t => t.dato || '').sort();
   const brukt = new Set();
-  const andelFn = typeof kapitalAndel === 'function' ? kapitalAndel : () => 0;
-  const melding = aksje.kapital_tilbake && aksje.kapital_tilbake.melding_dato;
   const ut = [];
   betalt.forEach((b, i) => {
     const fra = _leggTilDager(b.ex_dato, -BEREGNET_FOR_EX_DAGER);
@@ -287,12 +363,10 @@ function beregnedeUtbytter(aksje, txListe, idagIso) {
     const antall = beregnKostbasis(ticker, { [ticker]: tx.filter(t => !t.beregnet) },
       _leggTilDager(b.ex_dato, -1)).antall;
     if (!(antall > 0)) return;
-    const gjelderMelding = i === betalt.length - 1 && melding
-      && melding >= _leggTilDager(b.ex_dato, -60) && melding <= _leggTilDager(b.ex_dato, 30);
-    ut.push({
-      id: `beregnet-${ticker}-${b.ex_dato}`, dato: b.ex_dato, antall, kurs: b.belop,
-      type: gjelderMelding && andelFn(aksje) >= 0.99 ? 'kapital' : 'utbytte', beregnet: true,
-    });
+    const andel = _kapitalAndelFor(aksje, b.ex_dato), kapital = andel >= 0.99 ? b.belop : b.belop * andel;
+    const rad = { id: `beregnet-${ticker}-${b.ex_dato}`, dato: b.ex_dato, antall, beregnet: true };
+    if (kapital < b.belop) ut.push({ ...rad, kurs: b.belop - kapital, type: 'utbytte' });
+    if (kapital > 0) ut.push({ ...rad, id: rad.id + '-kapital', kurs: kapital, type: 'kapital' });
   });
   return ut;
 }
@@ -382,7 +456,7 @@ function byggDetailHtml(ticker, kb, marked) {
   // brukeren velge type per utbetaling: et selskap kan veksle (BOR, HUNT).
   const aksjen = (window.alleAksjer || []).find(x => x.ticker === ticker);
   const kapitalHint = aksjen && typeof kapitalAndel === 'function' && kapitalAndel(aksjen) > 0
-    ? `<p class="text-xs text-gray-500 dark:text-gray-400 -mt-1">Siste utbyttemelding fra selskapet sier at utbetalingen er tilbakebetaling av innbetalt kapital. Registrer den som «Tilbakebetalt kapital» — den trekkes fra kostprisen i stedet for å skattlegges som utbytte.</p>`
+    ? `<p class="text-xs text-gray-500 dark:text-gray-400 -mt-1">Siste utbyttemelding fra selskapet sier at utbetalingen ${kapitalAndel(aksjen) >= 0.99 ? 'er' : 'delvis er'} tilbakebetaling av innbetalt kapital. Den trekkes fra kostprisen i stedet for å skattlegges som utbytte. Appen gjør det selv når kjøpet er registrert.</p>`
     : '';
   const prefillKurs = kb && kb.vwap > 0 ? kb.vwap.toFixed(2) : '';
 
@@ -2098,18 +2172,37 @@ let _valgtSkatteaar = null;
  */
 /**
  * Aksjer der selskapet har betalt tilbake kapital, og der appen har regnet
- * eldre utbetalinger i året som utbytte. Selskapets melding klassifiserer bare
- * den nyeste utbetalingen, så de andre kan ha vært tilbakebetaling også.
+ * eldre utbetalinger i året som utbytte. Selskapets nyeste melding sier bare
+ * noe om utbetalingene etter den, så de før kan ha vært tilbakebetaling også.
  */
 function _kapitalUsikker(txMap, aar) {
   const andelFn = typeof kapitalAndel === 'function' ? kapitalAndel : () => 0;
   const tickere = Object.entries(txMap || {}).filter(([ticker, liste]) => {
     const aksje = (window.alleAksjer || []).find(a => a.ticker === ticker);
     return aksje && andelFn(aksje) > 0
-      && liste.some(t => t.beregnet && t.type === 'utbytte' && (t.dato || '').startsWith(String(aar)));
+      && liste.some(t => t.beregnet && t.type === 'utbytte' && skatteaarFor(ticker, t.dato || '') === aar
+        && !_kapitalAndelFor(aksje, t.dato));
   }).map(([t]) => t);
   if (!tickere.length) return '';
-  return `<p class="text-xs text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">${tickere.map(escHtml).join(', ')} har i følge selskapets siste melding betalt tilbake innbetalt kapital. Appen vet bare hva den nyeste utbetalingen var, og har regnet de andre som utbytte. Sjekk årsoppgaven fra megleren, og registrer utbetalingen som «Tilbakebetalt kapital» der det stemmer.</p>`;
+  return `<p class="text-xs text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">${tickere.map(escHtml).join(', ').replace(/, ([^,]*)$/, ' og $1')} har ifølge selskapets siste melding betalt tilbake innbetalt kapital. Appen vet bare hva utbetalingene etter den meldingen var, og har regnet de tidligere som utbytte. Sjekk årsoppgaven fra megleren, og registrer utbetalingen som «Tilbakebetalt kapital» der det stemmer.</p>`;
+}
+
+/** Utbytter som står i et annet år enn ex-datoen, og de som ikke er med ennå. */
+function _skatteaarNote(flyttet, kommende, aar) {
+  const p = t => `<p class="text-xs text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">${t}</p>`;
+  const navn = x => `${escHtml(x.ticker)} med ex-dato ${formaterDato(x.dato)}${x.delt ? ' (aksjene du eide ved nyttår)' : ''}`;
+  const liste = l => l.map(navn).join(', ').replace(/, ([^,]*)$/, ' og $1');
+  const inn = flyttet.filter(x => x.aar === aar), bort = flyttet.filter(x => x.aar !== aar);
+  let ut = '';
+  if (flyttet.length) {
+    ut += p('Utbytte skattlegges i året det er vedtatt.'
+      + (inn.length ? ` Med her er derfor utbyttet fra ${liste(inn)}.` : '')
+      + (bort.length ? ` Utbyttet fra ${liste(bort)} hører til ${aar - 1}.` : ''));
+  }
+  if (kommende.length) {
+    ut += p(`Utbyttet fra ${liste(kommende)} hører til ${aar} hvis det er vedtatt før nyttår. Det kommer med her når ex-datoen er passert.`);
+  }
+  return ut;
 }
 
 function visSkatteaar() {
@@ -2123,7 +2216,7 @@ function visSkatteaar() {
     el.innerHTML = '<p class="text-sm text-gray-500 dark:text-gray-400">Oversikten bygger på transaksjonene du har registrert — kjøp, salg, utbytte og tilbakebetalt kapital. Åpne en aksje under Beholdning og legg dem inn der.</p>';
     return;
   }
-  const forste = Number(datoer[0].slice(0, 4));
+  const forste = skatteaarListe(txMap)[0];
   const aarListe = [];
   for (let y = iAar; y >= forste; y--) aarListe.push(y);
   if (!aarListe.includes(_valgtSkatteaar)) {
@@ -2133,6 +2226,7 @@ function visSkatteaar() {
   const aar = _valgtSkatteaar;
   const rente = skjermingsrenteFor(aar);
   const r = beregnSkatteaar(txMap, aar, rente.sats, SKATTESATS);
+  const kommende = kommendeUtbytteIAaret(txMap, window.alleAksjer || [], aar, _idagIso());
   const kr = v => Math.round(v).toLocaleString('nb-NO') + ' kr';
   const pstSats = v => (v * 100).toLocaleString('nb-NO', { maximumFractionDigits: 2 }) + '\u00a0%';
   const pagaar = aar === iAar;
@@ -2160,7 +2254,7 @@ function visSkatteaar() {
     <div class="space-y-1.5 text-sm">
       ${linje('Mottatt utbytte', kr(r.utbytte))}
       ${r.kapital ? linje('Tilbakebetalt kapital <span class="text-xs">(ikke skattepliktig nå, trekkes fra inngangsverdien)</span>', kr(r.kapital)) : ''}
-      ${linje(`Skjermingsfradrag brukt <span class="text-xs">(${pstSats(rente.sats)}${rente.fastsatt ? '' : `, satsen for ${rente.aar} — ${aar} er ikke fastsatt`})</span>`, '−' + kr(r.bruktSkjerming))}
+      ${linje(`Skjermingsfradrag brukt <span class="text-xs">(${pstSats(rente.sats)}${rente.fastsatt ? '' : `, satsen for ${rente.aar}, siden den for ${aar} ikke er fastsatt`})</span>`, '−' + kr(r.bruktSkjerming))}
       ${linje('Skattepliktig utbytte', kr(r.skattbartUtbytte))}
       ${linje(r.gevinst >= 0 ? 'Realisert gevinst' : 'Realisert tap', (r.gevinst < 0 ? '−' : '') + kr(Math.abs(r.gevinst)))}
       ${linje(r.skatt >= 0 ? `Beregnet skatt (${pstSats(SKATTESATS)})` : `Skattefradrag (${pstSats(SKATTESATS)})`, kr(Math.abs(r.skatt)), 'pt-2 mt-1 border-t border-gray-100 dark:border-gray-800')}
@@ -2174,6 +2268,7 @@ function visSkatteaar() {
         </table>
       </div>
     </details>
+    ${_skatteaarNote(r.flyttet, kommende, aar)}
     ${_kapitalUsikker(txMap, aar)}
     ${r.ubruktSkjerming > 0.5 ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-3">${kr(r.ubruktSkjerming)} skjermingsfradrag ble ikke brukt fordi utbyttet på de aksjene var mindre. Ubrukt skjerming framføres på samme aksje og kan trekkes fra senere utbytte eller gevinst ved salg.</p>` : ''}`
     : `<p class="text-sm text-gray-500 dark:text-gray-400">Ingen utbytte, tilbakebetaling eller salg registrert i ${aar}, og ingen aksjer med kjøp registrert ved utgangen av året.</p>`}
@@ -3252,4 +3347,4 @@ function visAnalyse() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
+if (typeof module !== 'undefined') module.exports = { skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
