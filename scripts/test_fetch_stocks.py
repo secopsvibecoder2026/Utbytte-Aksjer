@@ -3939,6 +3939,14 @@ class TestSidemeny(unittest.TestCase):
         self.assertEqual(self._merket("/en/stocks/EQNR/", "en"), (["/en/stocks/"], []))
         self.assertEqual(self._merket("/en/how-to-calculate-dividends/", "en"), (["/en/tools/"], []))
 
+    def test_rullingen_laases_bare_paa_html(self):
+        # overflow: hidden på <body> også tar sticky fra menyen, og den lå over
+        # skjermkanten når den ble åpnet et stykke ned på siden (24.12.2026).
+        with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
+            css = f.read()
+        self.assertRegex(css, r"\n  \.meny-aapen \{ overflow: hidden; \}")
+        self.assertNotRegex(css, r"\.meny-aapen body")
+
     def test_undermenyen_ligger_inntil_forelderen(self):
         # Med luft imellom lukket den seg når musa ble ført rolig ned (24.12.2026).
         with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
