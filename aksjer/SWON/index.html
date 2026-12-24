@@ -405,8 +405,10 @@
           <a href="/verktoy/">Verktøy</a>
           <ul class="nav-dropdown">
             <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
+            <li><a href="/verktoy/utbytteskatt/">Utbytteskatt</a></li>
             <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
             <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
+            <li><a href="/verktoy/utbytteaar/">Bygg utbytteåret</a></li>
             <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
           </ul>
         </li>
@@ -479,7 +481,7 @@
   <p id="kurs-note-SWON" class="kurs-note" hidden></p>
   <script>
   (function() {
-    var UTB = [["2026-05-27", 1.7243]];
+    var UTB = [["2026-05-27", 1.7237]];
     var ALLE = [{"d": "2025-07-04", "k": 100.0}, {"d": "2025-07-11", "k": 93.0}, {"d": "2025-07-18", "k": 88.0}, {"d": "2025-07-25", "k": 87.51}, {"d": "2025-08-01", "k": 80.58}, {"d": "2025-08-08", "k": 83.4}, {"d": "2025-08-15", "k": 80.33}, {"d": "2025-08-22", "k": 84.72}, {"d": "2025-08-29", "k": 86.36}, {"d": "2025-09-05", "k": 92.04}, {"d": "2025-09-12", "k": 99.5}, {"d": "2025-09-19", "k": 109.16}, {"d": "2025-09-26", "k": 102.0}, {"d": "2025-10-03", "k": 103.06}, {"d": "2025-10-10", "k": 106.3}, {"d": "2025-10-17", "k": 102.2}, {"d": "2025-10-24", "k": 103.96}, {"d": "2025-10-31", "k": 102.76}, {"d": "2025-11-07", "k": 93.3}, {"d": "2025-11-14", "k": 109.12}, {"d": "2025-11-21", "k": 107.28}, {"d": "2025-11-28", "k": 112.98}, {"d": "2025-12-05", "k": 112.06}, {"d": "2025-12-12", "k": 113.88}, {"d": "2025-12-19", "k": 114.68}, {"d": "2025-12-23", "k": 112.82}, {"d": "2026-01-02", "k": 113.6}, {"d": "2026-01-09", "k": 110.8}, {"d": "2026-01-16", "k": 103.58}, {"d": "2026-01-23", "k": 102.32}, {"d": "2026-01-30", "k": 99.21}, {"d": "2026-02-06", "k": 86.74}, {"d": "2026-02-13", "k": 87.2}, {"d": "2026-02-20", "k": 84.64}, {"d": "2026-02-27", "k": 83.71}, {"d": "2026-03-06", "k": 86.29}, {"d": "2026-03-13", "k": 85.46}, {"d": "2026-03-20", "k": 79.47}, {"d": "2026-03-27", "k": 82.35}, {"d": "2026-04-01", "k": 77.36}, {"d": "2026-04-10", "k": 71.6}, {"d": "2026-04-17", "k": 84.7}, {"d": "2026-04-24", "k": 82.1}, {"d": "2026-04-30", "k": 82.1}, {"d": "2026-05-08", "k": 83.1}, {"d": "2026-05-15", "k": 95.3}, {"d": "2026-05-22", "k": 97.4}, {"d": "2026-05-29", "k": 98.7}, {"d": "2026-06-05", "k": 102.2}, {"d": "2026-06-12", "k": 94.5}, {"d": "2026-06-19", "k": 96.2}, {"d": "2026-06-26", "k": 94.0}, {"d": "2026-07-03", "k": 102.2}, {"d": "2026-07-10", "k": 101.8}, {"d": "2026-07-17", "k": 98.5}, {"d": "2026-07-24", "k": 98.1}, {"d": "2026-07-31", "k": 103.4}, {"d": "2026-08-07", "k": 111.4}, {"d": "2026-08-14", "k": 105.4}, {"d": "2026-08-21", "k": 95.6}, {"d": "2026-08-28", "k": 113.6}, {"d": "2026-09-04", "k": 110.0}, {"d": "2026-09-11", "k": 106.4}, {"d": "2026-09-18", "k": 105.6}, {"d": "2026-09-25", "k": 99.0}, {"d": "2026-10-02", "k": 102.0}, {"d": "2026-10-09", "k": 103.8}, {"d": "2026-10-16", "k": 109.4}, {"d": "2026-10-23", "k": 105.6}, {"d": "2026-10-30", "k": 104.2}, {"d": "2026-11-06", "k": 101.0}, {"d": "2026-11-13", "k": 99.2}, {"d": "2026-11-20", "k": 96.3}, {"d": "2026-11-27", "k": 97.1}, {"d": "2026-12-04", "k": 97.6}, {"d": "2026-12-11", "k": 91.3}, {"d": "2026-12-18", "k": 95.7}, {"d": "2026-12-23", "k": 99.1}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -641,7 +643,7 @@
 <li>Yielden avhenger sterkt av inngangskursen: samme utbytte gir 1,5 % på 12-månedershøyden (116,20 kr) og 2,5 % på bunnen (70,30 kr)</li>
 <li>Rask teknologiutvikling kan gjøre produkter utdaterte</li></ul></div>
 
-  <div class="kontoer-seksjon"><h2>Hvilke kontoer kan du handle denne aksjen på?</h2><div class="konto-rad"><span class="konto-ok">✓</span><div><strong>Aksje- og fondskonto og Zero</strong><p>Ingen begrensning.</p></div></div><div class="konto-rad konto-ikke"><span class="konto-nei">✗</span><div><strong>Aksjesparekonto (ASK)</strong><p>Selskapet er registrert i Sveits, utenfor EØS, og aksjen kan ikke holdes i ASK. Bruk aksje- og fondskonto.</p></div></div></div>
+  <div class="kontoer-seksjon"><h2>Hvilke kontoer kan du handle denne aksjen på?</h2><div class="konto-rad"><span class="konto-ok">✓</span><div><strong>Aksje- og fondskonto og Zero</strong><p>Ingen begrensning. På aksje- og fondskonto skattlegges utbyttet hvert år. <a href="/verktoy/utbytteskatt/#SWON">Regn ut skatten</a>.</p></div></div><div class="konto-rad konto-ikke"><span class="konto-nei">✗</span><div><strong>Aksjesparekonto (ASK)</strong><p>Selskapet er registrert i Sveits, utenfor EØS, og aksjen kan ikke holdes i ASK. Bruk aksje- og fondskonto.</p></div></div></div>
 
   </section>
 
