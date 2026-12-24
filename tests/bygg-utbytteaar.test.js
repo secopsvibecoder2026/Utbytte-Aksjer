@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { BY_MAKS, byLesUtvalg, byMaaneder, byOppsummering, byForslag, byFraAppen } = require('../assets/bygg-utbytteaar.js');
+const { BY_MAKS, byLesUtvalg, byMaaneder, byOppsummering, byForslag, byFraAppen, byRader, byStartutvalg } = require('../assets/bygg-utbytteaar.js');
 
 const data = [
   ['EQNR', 'Equinor', 'Energi', [2, 5, 8, 11], 25],
@@ -45,4 +45,37 @@ test('porteføljen i appen går foran favorittene', () => {
   assert.deepStrictEqual(byFraAppen(lager({ pf_portefoljer: pf, fav_aksjer: '["EQNR"]' }), kjente), ['DNB']);
   assert.deepStrictEqual(byFraAppen(lager({ fav_aksjer: '["EQNR","TEL"]' }), kjente), ['EQNR', 'TEL']);
   assert.deepStrictEqual(byFraAppen(lager({ pf_portefoljer: 'null', fav_aksjer: '{ugyldig' }), kjente), []);
+});
+
+// ── Verktøyet i appen ───────────────────────────────────────────────────────
+
+const lesFil = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+
+test('byRader: appen gir verktøyet samme data som siden har', () => {
+  // Siden fylles av bygg_aar_data() i fetch_stocks.py i samme kjøring som aksjer.json.
+  global.localStorage = global.localStorage || { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  global.document = global.document || { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {} };
+  global.window = global.window || {};
+  const { iRangering, utbytteRekke } = require('../assets/ui.js');
+  const fil = JSON.parse(lesFil('data/aksjer.json')), dag = new Date(fil.sist_oppdatert);
+  const side = JSON.parse(lesFil('verktoy/utbytteaar/index.html').match(/id="by-data">(.*?)<\/script>/s)[1]);
+  const app = byRader(fil.aksjer, iRangering, a => utbytteRekke(a, dag));
+  const form = rader => rader.map(r => [r[0], r[2], r[3], r[4]]);
+  assert.ok(app.length > 80);
+  assert.deepStrictEqual(form(app), form(side));
+});
+
+test('appen starter med porteføljen, eller det lagrede når det har alle aksjene', () => {
+  assert.deepStrictEqual(byStartutvalg(['DNB', 'EQNR'], ['EQNR', 'TEL']), ['DNB', 'EQNR']);
+  assert.deepStrictEqual(byStartutvalg(['DNB', 'EQNR'], ['EQNR', 'TEL', 'DNB']), ['EQNR', 'TEL', 'DNB']);
+  assert.deepStrictEqual(byStartutvalg([], ['TEL']), ['TEL']);
+  assert.deepStrictEqual(byStartutvalg(['DNB'], []), ['DNB']);
+});
+
+test('verktøyet har samme HTML på siden og i appen', () => {
+  const blokk = f => lesFil(f).match(/<!--BY-VERKTOY:START-->.*?<!--BY-VERKTOY:SLUTT-->/s)[0];
+  assert.strictEqual(blokk('app/index.html'), blokk('verktoy/utbytteaar/index.html'));
+  const app = lesFil('app/index.html');
+  assert.ok(app.includes('/assets/bygg-utbytteaar.js') && app.includes('/assets/forside-sok.js'));   // sokTreff()
+  assert.match(app, /data-kalk-tab="aar"/);
 });

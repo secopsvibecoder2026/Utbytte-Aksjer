@@ -63,30 +63,64 @@ function byFraAppen(lager, kjente) {
   return byLesUtvalg(alle.join(','), kjente);
 }
 
-// Skriptet lastes i <head>, og siden kaller denne rett etter dataene. Da er
-// resultatet tegnet før siden vises, også på tregt nett.
-function byStart() {
+/**
+ * Radene verktøyet trenger, bygget av aksjelisten i appen. Samme form og utvalg
+ * som bygg_aar_data() i fetch_stocks.py skriver på siden; en test holder dem like.
+ * `iRang(a)` og `rekke(a)` er iRangering() og utbytteRekke() i ui.js.
+ */
+function byRader(aksjer, iRang, rekke) {
+  return (aksjer || []).filter(function (a) { return iRang(a) && a.utbytte_per_aksje > 0; })
+    .sort(function (a, b) { return (b.markedsverdi_mrd || 0) - (a.markedsverdi_mrd || 0); })
+    .map(function (a) {
+      var mnd = [];
+      (a.utbytte_12m_liste || []).forEach(function (b) {
+        var m = Number(String(b.ex_dato || '').slice(5, 7));
+        if (m && mnd.indexOf(m) < 0) mnd.push(m);
+      });
+      mnd.sort(function (x, y) { return x - y; });
+      return [a.ticker, a.navn || a.ticker, a.sektor || '', mnd, (rekke(a) || {}).rad || 0];
+    }).filter(function (r) { return r[3].length; });
+}
+
+/** Utvalget appen starter med: det lagrede når det har alle brukerens aksjer, ellers aksjene. */
+function byStartutvalg(mine, lagret) {
+  return mine.length && !mine.every(function (t) { return lagret.indexOf(t) >= 0; }) ? mine.slice() : lagret;
+}
+
+/**
+ * Starter verktøyet. På nettsiden lastes skriptet i <head> og kalles rett etter
+ * dataene (#by-data), så resultatet er tegnet før siden vises, også på tregt
+ * nett. I appen gir `app` dataene selv:
+ *
+ * { rader, mine: [tickere], utenfor: [tickere], rot, aapne(ticker) }
+ *
+ * `mine` er aksjene i porteføljen, `utenfor` de av dem som ikke er i dataene. Porteføljen endres aldri herfra.
+ */
+function byStart(app) {
   var kilde = document.getElementById('by-data');
-  if (!kilde) return;
+  if (!kilde && !app) return null;
   function el(id) { return document.getElementById(id); }
   function rens(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  var data = JSON.parse(kilde.textContent), radFor = {}, kjente = new Set();
+  var data = app ? app.rader : JSON.parse(kilde.textContent), radFor = {}, kjente = new Set();
   data.forEach(function (r) { radFor[r[0]] = r; kjente.add(r[0]); });
   var lager = { getItem: function (n) { try { return localStorage.getItem(n); } catch (e) { return null; } } };
 
-  var valgte = byLesUtvalg(location.hash, kjente), eksempel = false, aapen = null, visAlle = false;
+  var rot = (app && app.rot) || document, maks = app ? data.length : BY_MAKS;
+  var mine = app ? app.mine : byFraAppen(lager, kjente);
+  var valgte = app ? [] : byLesUtvalg(location.hash, kjente), eksempel = false, aapen = null, visAlle = false;
   if (!valgte.length) valgte = byLesUtvalg(lager.getItem('bygg_utbytteaar'), kjente);
+  if (app) valgte = byStartutvalg(mine, valgte);
   if (!valgte.length) { eksempel = true; valgte = data.slice(0, BY_EKSEMPEL).map(function (r) { return r[0]; }); }
 
   function lagre() {
-    history.replaceState(null, '', location.pathname + (valgte.length && !eksempel ? '#' + valgte.join(',') : ''));
+    if (!app) history.replaceState(null, '', location.pathname + (valgte.length && !eksempel ? '#' + valgte.join(',') : ''));
     try { localStorage.setItem('bygg_utbytteaar', eksempel ? '' : valgte.join(',')); } catch (e) { /* privat vindu */ }
   }
 
   function leggTil(t) {
     if (!kjente.has(t) || (valgte.indexOf(t) >= 0 && !eksempel)) return;
     if (eksempel) { valgte = []; eksempel = false; }
-    if (valgte.length < BY_MAKS) valgte.push(t);
+    if (valgte.length < maks) valgte.push(t);
     lagre(); tegn();
   }
 
@@ -129,6 +163,10 @@ function byStart() {
       }).join('') + '</ul>' + (f.length > BY_VIST && !visAlle ? '<button type="button" class="kal-knapp" data-alle>Vis alle ' + f.length + '</button>' : '');
     el('by-tom-knapp').hidden = eksempel || !valgte.length;
     el('by-del').hidden = eksempel || !valgte.length;
+    el('by-mine').hidden = !mine.length || (!eksempel && mine.join() === valgte.join());
+    var utenfor = (app && app.utenfor) || [];
+    el('by-utenfor').hidden = !utenfor.length;
+    el('by-utenfor').textContent = byListe(utenfor) + ' er ikke med. Her står bare selskaper som har et løpende utbytte og ikke er på vei ut av børsen.';
   }
 
   // ── søk ──
@@ -155,7 +193,9 @@ function byStart() {
   document.addEventListener('click', function (e) {
     var k = e.target.closest('button');
     if (!e.target.closest('.by-sok')) treff.hidden = true;
-    if (!k) return;
+    var lenke = app && e.target.closest('#by-rader a');
+    if (lenke) { e.preventDefault(); app.aapne(lenke.textContent); return; }
+    if (!k || !rot.contains(k)) return;
     if (k.dataset.legg) {
       var fraSok = !!k.closest('.by-sok');
       leggTil(k.dataset.legg);
@@ -175,12 +215,10 @@ function byStart() {
   });
 
   el('by-tom-knapp').addEventListener('click', function () { valgte = []; aapen = null; lagre(); tegn(); felt.focus(); });
-  var mine = byFraAppen(lager, kjente);
-  el('by-mine').hidden = !mine.length;
   el('by-mine').addEventListener('click', function () { valgte = mine.slice(); eksempel = false; lagre(); tegn(); });
 
   el('by-del').addEventListener('click', function () {
-    var lenke = location.origin + location.pathname + '#' + valgte.join(','), svar = el('by-svar');
+    var lenke = location.origin + '/verktoy/utbytteaar/#' + valgte.join(','), svar = el('by-svar');
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       navigator.share({ title: 'Utbytteåret mitt på exday.no', url: lenke }).catch(function () { /* avbrutt */ });
       return;
@@ -189,6 +227,21 @@ function byStart() {
       .then(function () { svar.textContent = 'Lenken er kopiert.'; })
       .catch(function () { svar.textContent = lenke; });
   });
+
+  if (app) {
+    tegn();
+    return {
+      // Kalles hver gang verktøyet åpnes. Utvalget står, med mindre porteføljen er endret.
+      oppdater: function (nyeMine, utenfor) {
+        app.utenfor = utenfor;
+        if (nyeMine.join() !== mine.join()) {
+          mine = nyeMine;
+          if (mine.length) { valgte = mine.slice(); eksempel = false; aapen = null; }
+        }
+        tegn();
+      }
+    };
+  }
 
   window.addEventListener('hashchange', function () {
     var ny = byLesUtvalg(location.hash, kjente);
@@ -201,8 +254,9 @@ function byStart() {
     topp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   });
   tegn();
+  return null;
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { BY_MND, BY_MAKS, byLesUtvalg, byMaaneder, byListe, byOppsummering, byForslag, byFraAppen };
+  module.exports = { BY_MND, BY_MAKS, byLesUtvalg, byMaaneder, byListe, byOppsummering, byForslag, byFraAppen, byRader, byStartutvalg };
 }

@@ -1092,6 +1092,7 @@
       <nav id="kalk-sub-nav" class="flex flex-wrap gap-2 mb-1">
         <button class="toppliste-pill active" data-kalk-tab="utbytte">Utbyttekalkulator</button>
         <button class="toppliste-pill" data-kalk-tab="skatt">Utbytteskatt</button>
+        <button class="toppliste-pill" data-kalk-tab="aar">Utbytteåret</button>
         <button class="toppliste-pill" data-kalk-tab="huslan">Huslån vs. investering</button>
         <button class="toppliste-pill" data-kalk-tab="fire">FIRE</button>
         <button class="toppliste-pill" data-kalk-tab="hvis">Hva om jeg hadde kjøpt?</button>
@@ -1492,6 +1493,44 @@
         </p>
       </div><!-- /kalk-tab-skatt -->
 
+      <!-- UTBYTTEÅRET: samme skript og HTML som /verktoy/utbytteaar/ -->
+      <div id="kalk-tab-aar" class="hidden pt-4 space-y-6">
+        <div>
+          <h2 class="font-semibold text-base">Utbytteåret</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Månedene aksjene dine har gått ex-utbytte de siste tolv månedene. Legg til andre for å se hva de fyller. Porteføljen din endres ikke.</p>
+        </div>
+    <!--BY-VERKTOY:START-->
+    <form class="topp-sok by-sok" action="/aksjer/" role="search">
+      <label for="by-felt" class="sr-only">Legg til en aksje</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="by-felt" type="search" autocomplete="off" spellcheck="false" placeholder="Legg til en aksje" />
+      <ul id="by-treff" class="topp-treff by-treff" aria-label="Treff" hidden></ul>
+    </form>
+
+    <section class="by-kort" aria-label="Utbytteåret ditt">
+      <p class="by-tall"><b><span id="by-fylt">–</span> av 12</b> måneder har en ex-dato</p>
+      <div id="by-baand" class="by-baand" role="img" aria-label=""></div>
+      <ul id="by-rader" class="by-rader"></ul>
+      <p id="by-eksempel" class="by-note" hidden>Et eksempel med de tre største selskapene. Det forsvinner når du legger til din første aksje.</p>
+      <p id="by-tekst" class="by-tekst" aria-live="polite"></p>
+      <p id="by-utenfor" class="by-note" hidden></p>
+      <div class="by-knapper">
+        <button type="button" id="by-del" class="kal-knapp by-hoved">Del utbytteåret</button>
+        <button type="button" id="by-mine" class="kal-knapp" hidden>Hent aksjene mine</button>
+        <button type="button" id="by-tom-knapp" class="kal-knapp" hidden>Tøm</button>
+        <span id="by-svar" class="by-note" role="status"></span>
+      </div>
+    </section>
+
+    <section id="by-tomme" class="space-y-2" aria-labelledby="by-tomme-tittel">
+      <h2 class="text-base font-semibold" id="by-tomme-tittel">Hvem går ex i de tomme månedene?</h2>
+      <div id="by-mnd" class="by-knapper"></div>
+      <div id="by-forslag" class="by-forslag"></div>
+      <p class="les by-note">Listene viser hva selskapene har gjort de siste tolv månedene. De sier ikke om en aksje er et godt kjøp.</p>
+    </section>
+    <!--BY-VERKTOY:SLUTT-->
+      </div><!-- /kalk-tab-aar -->
+
       <!-- HVA OM JEG HADDE KJØPT? -->
       <div id="kalk-tab-hvis" class="hidden space-y-5">
         <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm space-y-4">
@@ -1795,6 +1834,8 @@
   <script src="/assets/storage.js"></script>
   <script src="/assets/ui.js"></script>
   <script src="/assets/utbytteskatt.js"></script>
+  <script src="/assets/forside-sok.js"></script>
+  <script src="/assets/bygg-utbytteaar.js"></script>
   <script src="/assets/portefolje.js"></script>
   <script src="/assets/utbytteaar.js"></script>
   <script src="/assets/app.js"></script>

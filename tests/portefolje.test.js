@@ -35,7 +35,7 @@ global.visModal = () => {};
 global.SEKTOR_FARGE = {};
 global.FARGE_FALLBACK = '#9ca3af';
 
-const { kjopTilSkatt, skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
+const { aksjerTilUtbytteaaret, kjopTilSkatt, skatteaarFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, beregnSkatteaar: _skatteaar, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje } = require('../assets/portefolje.js');
 
 // ── beregnKostbasis ─────────────────────────────────────────────────────────
 
@@ -744,6 +744,13 @@ test('kjopTilSkatt: det som er igjen av hvert kjøp, uten trekk for kapital', ()
     ATEA: [{ antall: 100, kurs: 140, dato: '2025-01-15' }],
     DNB: [{ antall: 25 }],
   });
+});
+
+test('aksjerTilUtbytteaaret: porteføljen, ellers favorittene, og de som ikke er i dataene', () => {
+  const rader = [['EQNR'], ['DNB'], ['TEL']];
+  assert.deepEqual(aksjerTilUtbytteaaret({ EQNR: 10, DNB: 5, STST: 3, TEL: 0 }, new Set(['TEL']), rader),
+    { mine: ['DNB', 'EQNR'], utenfor: ['STST'] });
+  assert.deepEqual(aksjerTilUtbytteaaret({}, new Set(['TEL', 'STST']), rader), { mine: ['TEL'], utenfor: [] });
 });
 
 test('beregnSkatteaar: Equinors utbytte i februar hører til året før', () => {

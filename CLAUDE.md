@@ -8695,3 +8695,25 @@ exists once. This is the tax calculator: Verktøy → Kalkulator → Utbytteskat
   calculator uses the company's payments, with a tick box for paid-in capital.
 
 Tests: `utbytteskatt.test.js` (+2) and `portefolje.test.js` (+1, one rewritten).
+
+## Utbytteåret in the app (2026-12-24)
+
+The second of the two: Verktøy → Kalkulator → Utbytteåret, built like Utbytteskatt.
+
+- **Same HTML and script.** The block between `<!--BY-VERKTOY:START-->` and
+  `<!--BY-VERKTOY:SLUTT-->` stands in both files, and `byStart(app)` takes the
+  data as an argument. `byRader()` is the app's copy of `bygg_aar_data()`. Tests
+  compare the block and the data. The search needs `forside-sok.js`, so the app
+  loads it too.
+- **It starts with the active portfolio** (the favourites when it is empty), and
+  names the stocks that are not in the data, such as those leaving the exchange.
+  `byStartutvalg()` keeps the saved selection when it holds every own stock, so
+  the stocks the reader tried are still there next time. **The portfolio is never
+  changed from here.**
+- **In the app** a stock opens its window instead of the stock page, the address
+  is left alone, and the share link points at `/verktoy/utbytteaar/`.
+- **Shortcut** from «Måneder uten ex-dato». That card reads the pattern over
+  three years (`utbetalingsmaaneder`), the tool the last twelve months, so the two
+  can name different empty months. Each says what it measures.
+
+Tests: `bygg-utbytteaar.test.js` (+3) and `portefolje.test.js` (+1).

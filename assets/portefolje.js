@@ -2124,7 +2124,8 @@ function visTommeMaaneder(beholdning) {
       ? `<p class="text-xs text-gray-400 mb-1">${liste.length} ${liste.length === 1 ? 'aksje' : 'aksjer'} med ex-dato i ${MND_LANG[valgt]}, sortert etter hvor lenge utbytterekken har holdt. Yield er det som faktisk er betalt siste 12 måneder.</p>
          <div>${rader}</div>${flere}`
       : `<p class="text-xs text-gray-500 dark:text-gray-400">Ingen aksjer i katalogen har gått ex i ${MND_LANG[valgt]} i minst to av de siste årene og betalt utbytte det siste året.</p>`}
-    <p class="text-[11px] text-gray-400 dark:text-gray-600 mt-3">Et filter på historiske ex-datoer, ikke en anbefaling. Selskaper kan flytte, kutte eller stoppe utbyttet, og pengene kommer som regel én til to uker etter ex-datoen.</p>`;
+    <button type="button" data-bygg-aar class="inline-flex items-center min-h-11 mt-1 text-xs text-left font-medium text-brand-600 dark:text-brand-400 hover:underline">Prøv nye aksjer i Utbytteåret og se hva de fyller</button>
+    <p class="text-[11px] text-gray-400 dark:text-gray-600 mt-1">Et filter på historiske ex-datoer, ikke en anbefaling. Selskaper kan flytte, kutte eller stoppe utbyttet, og pengene kommer som regel én til to uker etter ex-datoen.</p>`;
 
   if (!el.dataset.koblet) {
     el.dataset.koblet = '1';
@@ -2136,6 +2137,7 @@ function visTommeMaaneder(beholdning) {
         visTommeMaaneder((window._pfSisteData || {}).beholdning || []);
         return;
       }
+      if (e.target.closest('[data-bygg-aar]')) { aapneKalkulator('aar'); return; }
       if (e.target.closest('[data-tom-alle]')) {
         _visAlleTomMnd = !_visAlleTomMnd;
         visTommeMaaneder((window._pfSisteData || {}).beholdning || []);
@@ -2237,11 +2239,45 @@ function visUtbytteskatt(ticker) {
   });
 }
 
+/** Åpner et av verktøyene under Verktøy → Kalkulator. */
+function aapneKalkulator(fane) {
+  ['[data-tab="verktoy"]', '[data-verktoy-subtab="kalkulator"]', `[data-kalk-tab="${fane}"]`].forEach(v => document.querySelector(v)?.click());
+  window.scrollTo({ top: 0 });
+}
+
 /** Fra Skatt-fanen til kalkulatoren, med aksjen valgt. */
 function aapneUtbytteskatt(ticker) {
-  ['[data-tab="verktoy"]', '[data-verktoy-subtab="kalkulator"]', '[data-kalk-tab="skatt"]'].forEach(v => document.querySelector(v)?.click());
+  aapneKalkulator('skatt');
   visUtbytteskatt(ticker);
-  window.scrollTo({ top: 0 });
+}
+
+// ── UTBYTTEÅRET (Verktøy → Kalkulator) ────────────────────────────────────
+
+/**
+ * Aksjene verktøyet starter med: { mine, utenfor }. Den aktive porteføljen, og
+ * favorittene når den er tom. `utenfor` er aksjer i porteføljen uten løpende
+ * utbytte; de har ingen måneder å vise, og det må brukeren få vite.
+ */
+function aksjerTilUtbytteaaret(beholdning, favoritter, rader) {
+  const kjente = new Set(rader.map(r => r[0]));
+  const eide = Object.keys(beholdning || {}).filter(t => Number(beholdning[t]) > 0).sort();
+  const alle = eide.length ? eide : [...(favoritter || [])];
+  return { mine: alle.filter(t => kjente.has(t)), utenfor: eide.filter(t => !kjente.has(t)) };
+}
+
+let _byggUtbytteaar = null, _byggRader = null;
+
+function visUtbytteaaret() {
+  if (typeof byStart !== 'function' || !document.getElementById('by-felt')) return;
+  const aksjer = window.alleAksjer || [];
+  if (!_byggRader || !_byggRader.length) _byggRader = byRader(aksjer, iRangering, utbytteRekke);
+  if (!_byggRader.length) return;   // dataene er ikke lastet ennå
+  const { mine, utenfor } = aksjerTilUtbytteaaret(hentPF(), hentFav(), _byggRader);
+  if (_byggUtbytteaar) { _byggUtbytteaar.oppdater(mine, utenfor); return; }
+  _byggUtbytteaar = byStart({
+    rader: _byggRader, mine, utenfor, rot: document.getElementById('kalk-tab-aar'),
+    aapne: ticker => { const a = aksjer.find(x => x.ticker === ticker); if (a) visModal(a); },
+  });
 }
 
 function visSkatteaar() {
@@ -3395,4 +3431,4 @@ function visAnalyse() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { skatteaarFor, kjopTilSkatt, _kapitalAndelFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
+if (typeof module !== 'undefined') module.exports = { skatteaarFor, kjopTilSkatt, aksjerTilUtbytteaaret, _kapitalAndelFor, skatteaarListe, kommendeUtbytteIAaret, beregnedeUtbytter, medBeregnetUtbytte, _kvartalSummer, beregnKostbasis, osebxForSammeKjop, beregnIRR, beregnTWRSerie, beregnUtbyttePrognose, _leggTilMnd, beregnUtbytteskatt, beregnSkatteaar, nesteUtbyttePerAksje };
