@@ -787,6 +787,7 @@ function initVerktoySubTabs() {
       document.getElementById('kalk-tab-' + b.dataset.kalkTab)?.classList.toggle('hidden', b !== btn);
     });
     if (kalkTab === 'skatt' && typeof visUtbytteskatt === 'function') visUtbytteskatt();
+    if (kalkTab === 'aar' && typeof visUtbytteaaret === 'function') visUtbytteaaret();
     if (kalkTab === 'ask') initAskMotVanlig();
     if (kalkTab === 'fire') beregnFire();
     if (kalkTab === 'hvis') initHvisKjopt();
