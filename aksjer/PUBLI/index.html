@@ -381,23 +381,26 @@
 <body>
 
   <nav class="site-nav" aria-label="Hovedmeny">
+    <a href="#etter-menyen" class="hopp-lenke">Hopp til innholdet</a>
     <div class="site-nav-inner">
       <a href="/" class="site-logo" aria-label="exday.no - hjem">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
         <li class="has-dropdown">
           <a href="/aksjer/" class="active">Aksjer</a>
           <ul class="nav-dropdown">
             <li><a href="/aksjer/">Alle aksjer</a></li>
+            <li><a href="/aksjer/hoyest-utbytte/">Topplister</a></li>
+            <li><a href="/bevegelser/">Kursbevegelser</a></li>
             <li><a href="/avnoteringer/">Avnoterte aksjer</a></li>
           </ul>
         </li>
-        <li><a href="/aksjer/sektor/">Sektorer</a></li>
         <li class="has-dropdown">
           <a href="/utbyttekalender/">Kalender</a>
           <ul class="nav-dropdown">
             <li><a href="/utbyttekalender/">Utbyttekalender</a></li>
+            <li><a href="/uke/">Denne uka</a></li>
             <li><a href="/rapportkalender/">Rapportkalender</a></li>
           </ul>
         </li>
@@ -406,41 +409,33 @@
           <ul class="nav-dropdown">
             <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
             <li><a href="/verktoy/utbytteskatt/">Utbytteskatt</a></li>
-            <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
+            <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. investering</a></li>
             <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
             <li><a href="/verktoy/utbytteaar/">Bygg utbytteåret</a></li>
             <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
           </ul>
         </li>
+        <li><a href="/aksjer/sektor/">Sektorer</a></li>
         <li><a href="/artikler/">Artikler</a></li>
         <li><a href="/faq/">FAQ</a></li>
         <li><a href="/om/">Om</a></li>
       </ul>
       <div class="site-nav-actions">
-        <a href="/app/" class="site-app-btn">Åpne app</a>
+        <a href="/aksjer/" class="site-sok-btn" aria-label="Søk etter aksje"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+        <a href="/app/" class="site-app-btn" aria-label="Åpne app"><span>Åpne&nbsp;</span>app</a>
         <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Bytt fargemodus">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Vis meny" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="Meny" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <script>
-    (function() {
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {
-        burger.addEventListener('click', function() {
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        });
-      }
-    })();
-  </script>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
 
 <div class="wrap">
 
@@ -481,7 +476,7 @@
   <p id="kurs-note-PUBLI" class="kurs-note" hidden></p>
   <script>
   (function() {
-    var UTB = [["2025-07-01", 0.1], ["2025-10-01", 0.1], ["2026-01-02", 0.15], ["2026-04-01", 0.15], ["2026-06-29", 0.2369], ["2026-09-29", 0.2369]];
+    var UTB = [["2025-07-01", 0.1], ["2025-10-01", 0.1], ["2026-01-02", 0.15], ["2026-04-01", 0.15], ["2026-06-29", 0.2373], ["2026-09-29", 0.2373]];
     var ALLE = [{"d": "2024-05-03", "k": 14.41}, {"d": "2024-05-10", "k": 14.0}, {"d": "2024-05-16", "k": 14.19}, {"d": "2024-05-24", "k": 14.3}, {"d": "2024-05-31", "k": 13.98}, {"d": "2024-06-07", "k": 14.6}, {"d": "2024-06-14", "k": 15.05}, {"d": "2024-06-21", "k": 14.94}, {"d": "2024-06-28", "k": 14.94}, {"d": "2024-07-05", "k": 16.0}, {"d": "2024-07-12", "k": 16.5}, {"d": "2024-07-19", "k": 16.9}, {"d": "2024-07-26", "k": 16.57}, {"d": "2024-08-02", "k": 16.72}, {"d": "2024-08-09", "k": 17.54}, {"d": "2024-08-16", "k": 17.75}, {"d": "2024-08-23", "k": 18.78}, {"d": "2024-08-30", "k": 19.09}, {"d": "2024-09-06", "k": 19.5}, {"d": "2024-09-13", "k": 19.13}, {"d": "2024-09-20", "k": 18.22}, {"d": "2024-09-27", "k": 18.82}, {"d": "2024-10-04", "k": 18.93}, {"d": "2024-10-11", "k": 18.76}, {"d": "2024-10-18", "k": 17.6}, {"d": "2024-10-25", "k": 18.38}, {"d": "2024-11-01", "k": 17.62}, {"d": "2024-11-08", "k": 17.0}, {"d": "2024-11-15", "k": 16.63}, {"d": "2024-11-22", "k": 17.29}, {"d": "2024-11-29", "k": 17.84}, {"d": "2024-12-06", "k": 17.48}, {"d": "2024-12-13", "k": 17.89}, {"d": "2024-12-20", "k": 17.04}, {"d": "2024-12-27", "k": 17.73}, {"d": "2025-01-03", "k": 18.3}, {"d": "2025-01-10", "k": 17.51}, {"d": "2025-01-17", "k": 16.9}, {"d": "2025-01-24", "k": 18.07}, {"d": "2025-01-31", "k": 18.88}, {"d": "2025-02-07", "k": 18.36}, {"d": "2025-02-14", "k": 18.69}, {"d": "2025-02-21", "k": 18.5}, {"d": "2025-02-28", "k": 18.26}, {"d": "2025-03-07", "k": 19.18}, {"d": "2025-03-14", "k": 18.85}, {"d": "2025-03-21", "k": 18.4}, {"d": "2025-03-28", "k": 18.31}, {"d": "2025-04-04", "k": 18.25}, {"d": "2025-04-11", "k": 18.08}, {"d": "2025-04-16", "k": 18.94}, {"d": "2025-04-25", "k": 18.68}, {"d": "2025-05-02", "k": 18.9}, {"d": "2025-05-09", "k": 19.0}, {"d": "2025-05-16", "k": 20.5}, {"d": "2025-05-23", "k": 20.05}, {"d": "2025-05-30", "k": 21.5}, {"d": "2025-06-06", "k": 21.65}, {"d": "2025-06-13", "k": 20.9}, {"d": "2025-06-20", "k": 23.45}, {"d": "2025-06-27", "k": 23.75}, {"d": "2025-07-04", "k": 23.55}, {"d": "2025-07-11", "k": 24.7}, {"d": "2025-07-18", "k": 24.45}, {"d": "2025-07-25", "k": 24.2}, {"d": "2025-08-01", "k": 25.15}, {"d": "2025-08-08", "k": 25.1}, {"d": "2025-08-15", "k": 24.7}, {"d": "2025-08-22", "k": 24.8}, {"d": "2025-08-29", "k": 24.25}, {"d": "2025-09-05", "k": 24.0}, {"d": "2025-09-12", "k": 24.8}, {"d": "2025-09-19", "k": 24.5}, {"d": "2025-09-26", "k": 23.35}, {"d": "2025-10-03", "k": 22.6}, {"d": "2025-10-10", "k": 22.85}, {"d": "2025-10-17", "k": 23.35}, {"d": "2025-10-24", "k": 23.3}, {"d": "2025-10-31", "k": 22.3}, {"d": "2025-11-07", "k": 21.45}, {"d": "2025-11-14", "k": 22.4}, {"d": "2025-11-21", "k": 21.3}, {"d": "2025-11-28", "k": 22.15}, {"d": "2025-12-05", "k": 21.9}, {"d": "2025-12-12", "k": 22.2}, {"d": "2025-12-19", "k": 22.85}, {"d": "2025-12-23", "k": 22.85}, {"d": "2026-01-02", "k": 22.4}, {"d": "2026-01-09", "k": 23.25}, {"d": "2026-01-16", "k": 23.75}, {"d": "2026-01-23", "k": 23.3}, {"d": "2026-01-30", "k": 23.85}, {"d": "2026-02-06", "k": 23.4}, {"d": "2026-02-13", "k": 22.7}, {"d": "2026-02-20", "k": 24.5}, {"d": "2026-02-27", "k": 23.3}, {"d": "2026-03-06", "k": 22.75}, {"d": "2026-03-13", "k": 22.35}, {"d": "2026-03-20", "k": 21.9}, {"d": "2026-03-27", "k": 20.8}, {"d": "2026-04-01", "k": 21.7}, {"d": "2026-04-10", "k": 21.9}, {"d": "2026-04-17", "k": 21.2}, {"d": "2026-04-24", "k": 20.0}, {"d": "2026-04-30", "k": 19.64}, {"d": "2026-05-08", "k": 17.6}, {"d": "2026-05-15", "k": 17.7}, {"d": "2026-05-22", "k": 19.3}, {"d": "2026-05-29", "k": 20.5}, {"d": "2026-06-05", "k": 19.24}, {"d": "2026-06-12", "k": 19.6}, {"d": "2026-06-19", "k": 19.98}, {"d": "2026-06-26", "k": 19.43}, {"d": "2026-07-03", "k": 19.78}, {"d": "2026-07-10", "k": 20.23}, {"d": "2026-07-17", "k": 19.8}, {"d": "2026-07-24", "k": 19.53}, {"d": "2026-07-31", "k": 19.25}, {"d": "2026-08-07", "k": 19.02}, {"d": "2026-08-14", "k": 18.65}, {"d": "2026-08-21", "k": 18.83}, {"d": "2026-08-28", "k": 18.12}, {"d": "2026-09-04", "k": 18.25}, {"d": "2026-09-11", "k": 18.31}, {"d": "2026-09-18", "k": 17.45}, {"d": "2026-09-25", "k": 17.07}, {"d": "2026-10-02", "k": 15.72}, {"d": "2026-10-09", "k": 15.84}, {"d": "2026-10-16", "k": 16.18}, {"d": "2026-10-23", "k": 16.5}, {"d": "2026-10-30", "k": 16.89}, {"d": "2026-11-06", "k": 17.5}, {"d": "2026-11-13", "k": 17.63}, {"d": "2026-11-20", "k": 17.29}, {"d": "2026-11-27", "k": 17.87}, {"d": "2026-12-04", "k": 19.59}, {"d": "2026-12-11", "k": 18.94}, {"d": "2026-12-18", "k": 18.3}, {"d": "2026-12-23", "k": 18.9}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -606,7 +601,7 @@
 
   
 
-  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>0,77 kr</td><td>4,09 %</td></tr><tr><td>2025</td><td>0,20 kr</td><td>1,06 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2025.</p></div>
+  <div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2><div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner"><thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead><tbody><tr><td>Siste 12 mnd</td><td>0,77 kr</td><td>4,10 %</td></tr><tr><td>2025</td><td>0,20 kr</td><td>1,06 %</td></tr></tbody></table></div><p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære utbytter. Yield regnet mot dagens kurs. Utbytte i vår historikk fra 2025.</p></div>
 
   <div class="desc"><h2>Om selskapet</h2><p>Public Property Invest ble grunnlagt i 2021 av det svenske eiendomsselskapet SBB og meglerhuset Arctic Securities. Da aksjen ble tatt opp til handel i Oslo i april 2024, eide selskapet bare norske bygg: politistasjoner, tinghus, lokaler for helseforetak og kontorer for statlige etater, nesten alt leid ut til staten eller kommuner.</p><p>Siden har selskapet endret seg mye. I desember 2025 overtok det SBBs portefølje av samfunnseiendom, rundt 740 eiendommer i Sverige, Norge, Danmark og Finland, betalt i hovedsak med nye aksjer. SBB ble med det største eier, og samme person er styreleder i begge selskapene. I mai 2026 flyttet selskapet til Sverige gjennom en fusjon. Det heter nå PPI Public Property Invest AB, har hovednotering på Nasdaq Stockholm og en sekundærnotering på Oslo Børs, og regnskapet føres i svenske kroner. Porteføljen består i dag av sykehjem, skoler, politistasjoner, domstoler og helsebygg i hele Norden. Oppkjøpene fortsetter, blant annet av pleiebygg i Finland, flere eiendommer fra SBB og bud på svenske selskaper som Preservium Property.</p><p>Utbyttepolitikken er å dele ut inntil tre femdeler av kontantresultatet, fordelt på fire utbetalinger i året, men bare så langt veksten og den finansielle stillingen tillater det. Utbyttet vedtas i svenske kroner. Aksjer som ligger i den norske verdipapirsentralen, får beløpet vekslet til norske kroner to virkedager før utbetaling, så det norske beløpet følger kronekursen mellom landene. Mye av veksten er betalt med nye aksjer, og det som teller for utbyttet, er derfor kontantresultatet per aksje, ikke hvor stor porteføljen blir. Leiekontraktene med det offentlige er lange, mens gjelden må refinansieres jevnlig, og rentene tar en stor del av driftsoverskuddet før noe kan deles ut.</p></div>
 
@@ -630,7 +625,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
         <tr>
           <td>2026 <span class="hist-paagaar">hittil i år</span></td>
           <td>0,77 NOK</td>
-          <td>4,09 %</td>
+          <td>4,10 %</td>
         </tr>
         <tr>
           <td>2025</td>
@@ -726,24 +721,6 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
 
 <script>
   (function() {
-    // Mørk/lys modus
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }
-    syncIcons();
-    btn.addEventListener('click', function() {
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    });
-
     // Tab-navigasjon: smooth scroll med offset for sticky header
     var seksjoner = ['oversikt','utbytte','nokkeltall','faq']
       .map(function(id) { return document.getElementById(id); })

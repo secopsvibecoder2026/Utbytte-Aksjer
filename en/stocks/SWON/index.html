@@ -353,23 +353,26 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="Main menu">
+    <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
       <a href="/en/" class="site-logo" aria-label="exday.no home">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
         <li class="has-dropdown">
           <a href="/en/stocks/" class="active">Stocks</a>
           <ul class="nav-dropdown">
             <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
+            <li><a href="/en/movers/">Price movers</a></li>
             <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
           </ul>
         </li>
-        <li><a href="/en/stocks/sectors/">Sectors</a></li>
         <li class="has-dropdown">
           <a href="/en/dividend-calendar/">Calendar</a>
           <ul class="nav-dropdown">
             <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/this-week/">This week</a></li>
             <li><a href="/en/report-calendar/">Report calendar</a></li>
           </ul>
         </li>
@@ -384,34 +387,26 @@
             <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
           </ul>
         </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
         <li><a href="/en/articles/">Articles</a></li>
         <li><a href="/en/faq/">FAQ</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
       <div class="site-nav-actions">
+        <a href="/en/stocks/" class="site-sok-btn" aria-label="Search for a stock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
         <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <script>
-    (function() {
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {
-        burger.addEventListener('click', function() {
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        });
-      }
-    })();
-  </script>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
 <div class="wrap">
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/">Sectors</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/information-technology/">Information technology</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">SWON</span></nav>
   <h1 class="side-h1">SoftwareOne dividend 2026: NOK 1.77 per share</h1>
@@ -439,7 +434,7 @@
   <p id="kurs-note-SWON" class="kurs-note" hidden></p>
   <script>
   (function() {
-    var UTB = [["2026-05-27", 1.7291]];
+    var UTB = [["2026-05-27", 1.7317]];
     var ALLE = [{"d": "2025-07-04", "k": 100.0}, {"d": "2025-07-11", "k": 93.0}, {"d": "2025-07-18", "k": 88.0}, {"d": "2025-07-25", "k": 87.51}, {"d": "2025-08-01", "k": 80.58}, {"d": "2025-08-08", "k": 83.4}, {"d": "2025-08-15", "k": 80.33}, {"d": "2025-08-22", "k": 84.72}, {"d": "2025-08-29", "k": 86.36}, {"d": "2025-09-05", "k": 92.04}, {"d": "2025-09-12", "k": 99.5}, {"d": "2025-09-19", "k": 109.16}, {"d": "2025-09-26", "k": 102.0}, {"d": "2025-10-03", "k": 103.06}, {"d": "2025-10-10", "k": 106.3}, {"d": "2025-10-17", "k": 102.2}, {"d": "2025-10-24", "k": 103.96}, {"d": "2025-10-31", "k": 102.76}, {"d": "2025-11-07", "k": 93.3}, {"d": "2025-11-14", "k": 109.12}, {"d": "2025-11-21", "k": 107.28}, {"d": "2025-11-28", "k": 112.98}, {"d": "2025-12-05", "k": 112.06}, {"d": "2025-12-12", "k": 113.88}, {"d": "2025-12-19", "k": 114.68}, {"d": "2025-12-23", "k": 112.82}, {"d": "2026-01-02", "k": 113.6}, {"d": "2026-01-09", "k": 110.8}, {"d": "2026-01-16", "k": 103.58}, {"d": "2026-01-23", "k": 102.32}, {"d": "2026-01-30", "k": 99.21}, {"d": "2026-02-06", "k": 86.74}, {"d": "2026-02-13", "k": 87.2}, {"d": "2026-02-20", "k": 84.64}, {"d": "2026-02-27", "k": 83.71}, {"d": "2026-03-06", "k": 86.29}, {"d": "2026-03-13", "k": 85.46}, {"d": "2026-03-20", "k": 79.47}, {"d": "2026-03-27", "k": 82.35}, {"d": "2026-04-01", "k": 77.36}, {"d": "2026-04-10", "k": 71.6}, {"d": "2026-04-17", "k": 84.7}, {"d": "2026-04-24", "k": 82.1}, {"d": "2026-04-30", "k": 82.1}, {"d": "2026-05-08", "k": 83.1}, {"d": "2026-05-15", "k": 95.3}, {"d": "2026-05-22", "k": 97.4}, {"d": "2026-05-29", "k": 98.7}, {"d": "2026-06-05", "k": 102.2}, {"d": "2026-06-12", "k": 94.5}, {"d": "2026-06-19", "k": 96.2}, {"d": "2026-06-26", "k": 94.0}, {"d": "2026-07-03", "k": 102.2}, {"d": "2026-07-10", "k": 101.8}, {"d": "2026-07-17", "k": 98.5}, {"d": "2026-07-24", "k": 98.1}, {"d": "2026-07-31", "k": 103.4}, {"d": "2026-08-07", "k": 111.4}, {"d": "2026-08-14", "k": 105.4}, {"d": "2026-08-21", "k": 95.6}, {"d": "2026-08-28", "k": 113.6}, {"d": "2026-09-04", "k": 110.0}, {"d": "2026-09-11", "k": 106.4}, {"d": "2026-09-18", "k": 105.6}, {"d": "2026-09-25", "k": 99.0}, {"d": "2026-10-02", "k": 102.0}, {"d": "2026-10-09", "k": 103.8}, {"d": "2026-10-16", "k": 109.4}, {"d": "2026-10-23", "k": 105.6}, {"d": "2026-10-30", "k": 104.2}, {"d": "2026-11-06", "k": 101.0}, {"d": "2026-11-13", "k": 99.2}, {"d": "2026-11-20", "k": 96.3}, {"d": "2026-11-27", "k": 97.1}, {"d": "2026-12-04", "k": 97.6}, {"d": "2026-12-11", "k": 91.3}, {"d": "2026-12-18", "k": 95.7}, {"d": "2026-12-23", "k": 99.1}];
     var VAL = 'NOK';
     function filtrer(p) {
@@ -561,14 +556,14 @@
 </div>
   <dl class="korttall"><div><dt>Next quarterly report</dt><dd>17 Mar 2027</dd></div><div><dt>Usual ex-months</dt><dd>May</dd></div><div><dt>Years with dividend</dt><dd>1</dd></div><div><dt>P/E</dt><dd>44.4</dd></div><div><dt>Payout ratio</dt><dd>79%</dd></div><div><dt>Market cap</dt><dd>NOK 21.3 bn</dd></div></dl>
   <p class="note">Figures fetched 24 Dec 2026.</p>
-  <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 1.73</td><td class="tall">1.74%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
+  <h2 id="paid">Dividends paid</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th><th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody><tr><td>Last 12 months</td><td class="tall">NOK 1.73</td><td class="tall">1.75%</td></tr></tbody></table></div><p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured against today's share price, so it shows what the payments would be worth to a buyer today.</p>
   <h2 id="about">About the company</h2><div class="om les"><p>SoftwareOne came to Oslo Børs through an acquisition. The company is Swiss, registered in Stans in the canton of Nidwalden, and has had its primary listing on the SIX Swiss Exchange since 2019. Its purchase of the Oslo-listed IT company Crayon was completed in July 2025. Crayon&#x27;s shareholders received cash and new SoftwareOne shares, and since 3 July 2025 the share has also been listed in Oslo, where it trades in kroner, while in Switzerland it trades in Swiss francs. The founders of SoftwareOne are still large owners, and founders from both companies sit on the board.</p><p>The company helps large organisations buy, manage and get more out of software and cloud services. Income comes from three areas: direct sales of licences and cloud subscriptions, services around them, and sales through partners. The relationship with the big vendors is decisive. SoftwareOne has close ties to Microsoft, Amazon Web Services and Google Cloud, and in 2025 direct sales fell because Microsoft changed how its partners are paid. That shows how much decisions at a few large vendors matter for earnings.</p><p>The dividend is approved in Switzerland and set in Swiss francs, so what Norwegian shareholders receive in kroner depends on the exchange rate. The policy is to pay out between three tenths and half of adjusted profit after tax. The distribution for 2025 was taken from a capital contribution reserve created by the Crayon acquisition, and was therefore exempt from Swiss withholding tax. That does not necessarily apply to later distributions. Because the company is domiciled outside the EEA, the share cannot be held in a share savings account, the Norwegian account that defers tax on shares until money is withdrawn.</p></div>
   <div class="rapport-seksjon" id="kvartalsrapport"><h2>Latest quarterly report: Q3 2026</h2><p class="rapport-meta">Presented 11 Nov 2026</p><p>SoftwareOne presents a short trading update for the third quarter, not full accounts, so the result after tax is not given. Revenue was 377.3 million Swiss francs, against 343.2 million in the same quarter last year. That is an increase of 7.4% at constant exchange rates. Adjusted operating profit before depreciation (adjusted EBITDA) was 79.5 million francs, against 65.2 million, and the margin rose from 19.0 to 21.1%. The company calls the quarter solid, with growth in all three business areas.</p><p class="rapport-lenke"><a href="/en/stocks/SWON/reports/#2026-q3">Read the full summary</a></p></div>
   </section>
 
   <section id="utbytte" class="les">
   <div class="analyse"><h2>Yield against the sector</h2><p>At 1.79% the yield is below the average for Information technology, 4.48%, counted over the companies that pay a dividend. No ex-dividend date has been announced yet.</p></div><p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the <a href="/en/dividend-calendar/">dividend calendar</a>.</p>
-  <h2 id="history">Dividend history</h2><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody><tr><td>2026 <span class="hist-paagaar">so far this year</span></td><td>NOK 1.73</td><td>1.74%</td></tr></tbody></table></div>
+  <h2 id="history">Dividend history</h2><div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr><th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody><tr><td>2026 <span class="hist-paagaar">so far this year</span></td><td>NOK 1.73</td><td>1.75%</td></tr></tbody></table></div>
   
   
   <h2 id="tax">Tax for investors outside Norway</h2><p class="les">SoftwareOne is registered in Switzerland. Norwegian withholding tax is deducted by Norwegian companies, so the rules of Switzerland apply instead. Your own country may also tax the dividend.</p>
@@ -617,24 +612,6 @@
 <button class="til-toppen" id="til-toppen" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
 <script>
   (function() {
-    // Mørk/lys modus
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon');
-    var moon = btn.querySelector('.moon-icon');
-    function syncIcons() {
-      var dark = root.classList.contains('dark');
-      sun.style.display = dark ? 'none' : '';
-      moon.style.display = dark ? '' : 'none';
-    }
-    syncIcons();
-    btn.addEventListener('click', function() {
-      var isDark = root.classList.toggle('dark');
-      localStorage.setItem('tema', isDark ? 'dark' : 'light');
-      syncIcons();
-    });
-
     // Tab-navigasjon: smooth scroll med offset for sticky header
     var seksjoner = ['oversikt','utbytte','nokkeltall','faq']
       .map(function(id) { return document.getElementById(id); })

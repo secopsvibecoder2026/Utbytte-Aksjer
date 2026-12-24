@@ -102,23 +102,26 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="Main menu">
+    <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
       <a href="/en/" class="site-logo" aria-label="exday.no home">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
         <li class="has-dropdown">
           <a href="/en/stocks/">Stocks</a>
           <ul class="nav-dropdown">
             <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
+            <li><a href="/en/movers/">Price movers</a></li>
             <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
           </ul>
         </li>
-        <li><a href="/en/stocks/sectors/" class="active">Sectors</a></li>
         <li class="has-dropdown">
           <a href="/en/dividend-calendar/">Calendar</a>
           <ul class="nav-dropdown">
             <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/this-week/">This week</a></li>
             <li><a href="/en/report-calendar/">Report calendar</a></li>
           </ul>
         </li>
@@ -133,34 +136,26 @@
             <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
           </ul>
         </li>
+        <li><a href="/en/stocks/sectors/" class="active">Sectors</a></li>
         <li><a href="/en/articles/">Articles</a></li>
         <li><a href="/en/faq/">FAQ</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
       <div class="site-nav-actions">
+        <a href="/en/stocks/" class="site-sok-btn" aria-label="Search for a stock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
         <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <script>
-    (function() {
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {
-        burger.addEventListener('click', function() {
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        });
-      }
-    })();
-  </script>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
 <div class="wrap">
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/">Sectors</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Shipping</span></nav>
   <h1 class="side-h1">Shipping dividend stocks on Oslo Børs</h1>
@@ -170,7 +165,7 @@
   aria-label="Shipping stocks"><thead><tr><th scope="col">Stock</th>
   <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
   <th scope="col" class="en-ex k-ex">Ex-dividend</th></tr></thead><tbody>
-  <tr><td><a href="/en/stocks/OET/"><span class="tett-ticker">OET</span><span class="tett-navn">Okeanis Eco Tankers</span></a></td><td class="tall">NOK 157.07</td><td class="tall tett-yield">18.14%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/FRO/"><span class="tett-ticker">FRO</span><span class="tett-navn">Frontline</span></a></td><td class="tall">NOK 75.25</td><td class="tall tett-yield">15.17%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/BWLPG/"><span class="tett-ticker">BWLPG</span><span class="tett-navn">BW LPG</span></a></td><td class="tall">NOK 33.94</td><td class="tall tett-yield">14.88%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/HUNT/"><span class="tett-ticker">HUNT</span><span class="tett-navn">Hunter</span></a></td><td class="tall">NOK 4.03</td><td class="tall tett-yield">13.04%</td><td class="en-ex">5 Jan 2027</td></tr><tr><td><a href="/en/stocks/HSHP/"><span class="tett-ticker">HSHP</span><span class="tett-navn">Himalaya Shipping</span></a></td><td class="tall">NOK 20.38</td><td class="tall tett-yield">12.19%</td><td class="en-ex">Every month</td></tr><tr><td><a href="/aksjer/STST/" hreflang="nb"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers (Norwegian page)</span></a></td><td class="tall">NOK 5.09 <span class="tett-merk tett-varsel">wind-down</span></td><td class="tall tett-yield">11.46%</td><td class="en-ex"><span class="note">usually</span> Feb, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/HAFNI/"><span class="tett-ticker">HAFNI</span><span class="tett-navn">Hafnia</span></a></td><td class="tall">NOK 9.58</td><td class="tall tett-yield">11.17%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Sep, Dec</td></tr><tr><td><a href="/en/stocks/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td><td class="tall">NOK 2.60</td><td class="tall tett-yield">10.24%</td><td class="en-ex"><span class="note">usually</span> Feb, Oct</td></tr><tr><td><a href="/en/stocks/CMBTO/"><span class="tett-ticker">CMBTO</span><span class="tett-navn">CMB.TECH</span></a></td><td class="tall">NOK 20.44</td><td class="tall tett-yield">10.17%</td><td class="en-ex"><span class="note">usually</span> Oct</td></tr><tr><td><a href="/en/stocks/HAUTO/"><span class="tett-ticker">HAUTO</span><span class="tett-navn">Höegh Autoliners</span></a></td><td class="tall">NOK 15.34</td><td class="tall tett-yield">9.20%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/KCC/"><span class="tett-ticker">KCC</span><span class="tett-navn">Klaveness Combination Carriers</span></a></td><td class="tall">NOK 9.46</td><td class="tall tett-yield">8.42%</td><td class="en-ex"><span class="note">usually</span> Feb, May, Sep, Nov</td></tr><tr><td><a href="/aksjer/ODFB/" hreflang="nb"><span class="tett-ticker">ODFB</span><span class="tett-navn">Odfjell (B shares) (Norwegian page)</span></a></td><td class="tall">NOK 9.74</td><td class="tall tett-yield">7.53%</td><td class="en-ex"><span class="note">usually</span> Feb, Aug</td></tr><tr><td><a href="/en/stocks/ODF/"><span class="tett-ticker">ODF</span><span class="tett-navn">Odfjell (A shares)</span></a></td><td class="tall">NOK 9.74</td><td class="tall tett-yield">7.45%</td><td class="en-ex"><span class="note">usually</span> Feb, Aug</td></tr><tr><td><a href="/en/stocks/MPCC/"><span class="tett-ticker">MPCC</span><span class="tett-navn">MPC Container Ships</span></a></td><td class="tall">NOK 1.57</td><td class="tall tett-yield">6.90%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/SNI/"><span class="tett-ticker">SNI</span><span class="tett-navn">Stolt-Nielsen</span></a></td><td class="tall">NOK 19.65</td><td class="tall tett-yield">5.77%</td><td class="en-ex"><span class="note">usually</span> Apr, Nov</td></tr><tr><td><a href="/en/stocks/WAWI/"><span class="tett-ticker">WAWI</span><span class="tett-navn">Wallenius Wilhelmsen</span></a></td><td class="tall">NOK 9.05</td><td class="tall tett-yield">5.27%</td><td class="en-ex"><span class="note">usually</span> Mar, Aug</td></tr><tr><td><a href="/en/stocks/CAPT/"><span class="tett-ticker">CAPT</span><span class="tett-navn">Capital Tankers</span></a></td><td class="tall">NOK 7.00</td><td class="tall tett-yield">3.69%</td><td class="en-ex"><span class="note">usually</span> Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/JIN/"><span class="tett-ticker">JIN</span><span class="tett-navn">Jinhui Shipping and Transportation</span></a></td><td class="tall">NOK 0.17</td><td class="tall tett-yield">2.50%</td><td class="en-ex"><span class="note">usually</span> May</td></tr><tr><td><a href="/en/stocks/ALNG/"><span class="tett-ticker">ALNG</span><span class="tett-navn">ALNG</span></a></td><td class="tall">—</td><td class="tall tett-yield">—</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep</td></tr>
+  <tr><td><a href="/en/stocks/OET/"><span class="tett-ticker">OET</span><span class="tett-navn">Okeanis Eco Tankers</span></a></td><td class="tall">NOK 156.93</td><td class="tall tett-yield">18.12%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/FRO/"><span class="tett-ticker">FRO</span><span class="tett-navn">Frontline</span></a></td><td class="tall">NOK 75.19</td><td class="tall tett-yield">15.16%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/BWLPG/"><span class="tett-ticker">BWLPG</span><span class="tett-navn">BW LPG</span></a></td><td class="tall">NOK 33.93</td><td class="tall tett-yield">14.88%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/HUNT/"><span class="tett-ticker">HUNT</span><span class="tett-navn">Hunter</span></a></td><td class="tall">NOK 4.03</td><td class="tall tett-yield">13.04%</td><td class="en-ex">5 Jan 2027</td></tr><tr><td><a href="/en/stocks/HSHP/"><span class="tett-ticker">HSHP</span><span class="tett-navn">Himalaya Shipping</span></a></td><td class="tall">NOK 20.36</td><td class="tall tett-yield">12.18%</td><td class="en-ex">Every month</td></tr><tr><td><a href="/aksjer/STST/" hreflang="nb"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers (Norwegian page)</span></a></td><td class="tall">NOK 5.09 <span class="tett-merk tett-varsel">wind-down</span></td><td class="tall tett-yield">11.46%</td><td class="en-ex"><span class="note">usually</span> Feb, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/HAFNI/"><span class="tett-ticker">HAFNI</span><span class="tett-navn">Hafnia</span></a></td><td class="tall">NOK 9.58</td><td class="tall tett-yield">11.16%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Sep, Dec</td></tr><tr><td><a href="/en/stocks/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td><td class="tall">NOK 2.60</td><td class="tall tett-yield">10.24%</td><td class="en-ex"><span class="note">usually</span> Feb, Oct</td></tr><tr><td><a href="/en/stocks/CMBTO/"><span class="tett-ticker">CMBTO</span><span class="tett-navn">CMB.TECH</span></a></td><td class="tall">NOK 20.44</td><td class="tall tett-yield">10.17%</td><td class="en-ex"><span class="note">usually</span> Oct</td></tr><tr><td><a href="/en/stocks/HAUTO/"><span class="tett-ticker">HAUTO</span><span class="tett-navn">Höegh Autoliners</span></a></td><td class="tall">NOK 15.34</td><td class="tall tett-yield">9.20%</td><td class="en-ex"><span class="note">usually</span> Mar, May, Aug, Nov</td></tr><tr><td><a href="/en/stocks/KCC/"><span class="tett-ticker">KCC</span><span class="tett-navn">Klaveness Combination Carriers</span></a></td><td class="tall">NOK 9.46</td><td class="tall tett-yield">8.42%</td><td class="en-ex"><span class="note">usually</span> Feb, May, Sep, Nov</td></tr><tr><td><a href="/aksjer/ODFB/" hreflang="nb"><span class="tett-ticker">ODFB</span><span class="tett-navn">Odfjell (B shares) (Norwegian page)</span></a></td><td class="tall">NOK 9.74</td><td class="tall tett-yield">7.53%</td><td class="en-ex"><span class="note">usually</span> Feb, Aug</td></tr><tr><td><a href="/en/stocks/ODF/"><span class="tett-ticker">ODF</span><span class="tett-navn">Odfjell (A shares)</span></a></td><td class="tall">NOK 9.74</td><td class="tall tett-yield">7.45%</td><td class="en-ex"><span class="note">usually</span> Feb, Aug</td></tr><tr><td><a href="/en/stocks/MPCC/"><span class="tett-ticker">MPCC</span><span class="tett-navn">MPC Container Ships</span></a></td><td class="tall">NOK 1.57</td><td class="tall tett-yield">6.90%</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/SNI/"><span class="tett-ticker">SNI</span><span class="tett-navn">Stolt-Nielsen</span></a></td><td class="tall">NOK 19.65</td><td class="tall tett-yield">5.77%</td><td class="en-ex"><span class="note">usually</span> Apr, Nov</td></tr><tr><td><a href="/en/stocks/WAWI/"><span class="tett-ticker">WAWI</span><span class="tett-navn">Wallenius Wilhelmsen</span></a></td><td class="tall">NOK 9.04</td><td class="tall tett-yield">5.26%</td><td class="en-ex"><span class="note">usually</span> Mar, Aug</td></tr><tr><td><a href="/en/stocks/CAPT/"><span class="tett-ticker">CAPT</span><span class="tett-navn">Capital Tankers</span></a></td><td class="tall">NOK 7.00</td><td class="tall tett-yield">3.69%</td><td class="en-ex"><span class="note">usually</span> Jun, Sep, Dec</td></tr><tr><td><a href="/en/stocks/JIN/"><span class="tett-ticker">JIN</span><span class="tett-navn">Jinhui Shipping and Transportation</span></a></td><td class="tall">NOK 0.17</td><td class="tall tett-yield">2.50%</td><td class="en-ex"><span class="note">usually</span> May</td></tr><tr><td><a href="/en/stocks/ALNG/"><span class="tett-ticker">ALNG</span><span class="tett-navn">ALNG</span></a></td><td class="tall">—</td><td class="tall tett-yield">—</td><td class="en-ex"><span class="note">usually</span> Mar, Jun, Sep</td></tr>
   </tbody></table></div>
   <p class="note les">The average yield counts the companies that pay a dividend and leaves out those
   on their way off the exchange. The yield is the annual dividend measured against today's share price.</p>
@@ -273,20 +268,6 @@ or from a sale.</p>
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
-<script>
-  (function() {
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
-    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
-    sync();
-    btn.addEventListener('click', function() {
-      var d = root.classList.toggle('dark');
-      localStorage.setItem('tema', d ? 'dark' : 'light');
-      sync();
-    });
-  })();
-</script>
+
 </body>
 </html>

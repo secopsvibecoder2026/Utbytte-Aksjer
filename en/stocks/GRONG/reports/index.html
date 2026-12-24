@@ -123,23 +123,26 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="Main menu">
+    <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
       <a href="/en/" class="site-logo" aria-label="exday.no home">
         <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
       </a>
-      <ul class="site-nav-menu">
+      <ul class="site-nav-menu" id="hovedmeny">
         <li class="has-dropdown">
           <a href="/en/stocks/" class="active">Stocks</a>
           <ul class="nav-dropdown">
             <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
+            <li><a href="/en/movers/">Price movers</a></li>
             <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
           </ul>
         </li>
-        <li><a href="/en/stocks/sectors/">Sectors</a></li>
         <li class="has-dropdown">
           <a href="/en/dividend-calendar/">Calendar</a>
           <ul class="nav-dropdown">
             <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/this-week/">This week</a></li>
             <li><a href="/en/report-calendar/">Report calendar</a></li>
           </ul>
         </li>
@@ -154,34 +157,26 @@
             <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
           </ul>
         </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
         <li><a href="/en/articles/">Articles</a></li>
         <li><a href="/en/faq/">FAQ</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
       <div class="site-nav-actions">
+        <a href="/en/stocks/" class="site-sok-btn" aria-label="Search for a stock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
         <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
       </div>
-      <button class="site-nav-burger" aria-label="Show menu" aria-expanded="false">
+      <button class="site-nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="hovedmeny">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <script>
-    (function() {
-      var nav = document.querySelector('.site-nav');
-      var burger = nav && nav.querySelector('.site-nav-burger');
-      if (burger) {
-        burger.addEventListener('click', function() {
-          nav.classList.toggle('open');
-          burger.setAttribute('aria-expanded', nav.classList.contains('open'));
-        });
-      }
-    })();
-  </script>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
 <div class="wrap">
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/">Sectors</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/financials/">Financials</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/GRONG/">GRONG</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Reports</span></nav>
   <h1 class="side-h1">Grong Sparebank: quarterly reports and dividend</h1>
@@ -240,20 +235,6 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
-<script>
-  (function() {
-    var btn = document.getElementById('dark-toggle');
-    if (!btn) return;
-    var root = document.documentElement;
-    var sun = btn.querySelector('.sun-icon'), moon = btn.querySelector('.moon-icon');
-    function sync() { var d = root.classList.contains('dark'); sun.style.display = d ? 'none' : ''; moon.style.display = d ? '' : 'none'; }
-    sync();
-    btn.addEventListener('click', function() {
-      var d = root.classList.toggle('dark');
-      localStorage.setItem('tema', d ? 'dark' : 'light');
-      sync();
-    });
-  })();
-</script>
+
 </body>
 </html>
