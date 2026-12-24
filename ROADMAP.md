@@ -53,9 +53,9 @@ står ikke i veien for AdSense (se «Breaking the template» i CLAUDE.md).
 7. **«Når betaler Oslo Børs utbytte?»** Årshjul over hvilke måneder hver aksje går
    ex, fra `utbetalingsmaaneder`. Er steg 2 i N11b i ROADMAP_NYE_IDEER.md. Unikt og
    delbart. *Middels.*
-8. **Tre verktøy som egne sider.** «Hva om jeg hadde kjøpt?» og «ASK eller vanlig
-   konto?» finnes bare i appen; en kalkulator for skjermingsfradrag og utbytteskatt
-   finnes ikke. Skattesesongen er januar–mai. *Middels.*
+8. **To verktøy som egne sider.** «Hva om jeg hadde kjøpt?» og «ASK eller vanlig
+   konto?» finnes bare i appen. Kalkulatoren for skjermingsfradrag og utbytteskatt
+   ble bygget 24. desember 2026 (`/verktoy/utbytteskatt/`). *Middels.*
 9. **Betingede seksjoner på aksjesidene med egne data.** «Siste utbyttemelding»
    (dato, beløp, lenke) og «Kursfallet på ex-dagen» (hvor mye kursen pleier å falle
    mot utbyttet, fra ujusterte kurser). Bare der det finnes data. *Middels.*

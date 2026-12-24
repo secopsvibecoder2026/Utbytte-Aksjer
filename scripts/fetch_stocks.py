@@ -7622,6 +7622,11 @@ _LAND_MED_PAA = {"Bermuda", "Marshalløyene", "Kypros", "Færøyene", "Caymanøy
                  "Jersey", "Guernsey", "Isle of Man", "Island", "Malta", "Jomfruøyene"}
 
 
+# Trekker ikke kildeskatt på utbytte til aksjonærer i Norge (PwC Worldwide Tax
+# Summaries, kontrollert 2026-10-10).
+UTEN_KILDESKATT = ("Norge", "Bermuda", "Singapore", "Kypros")
+
+
 def _registrert_i(land):
     return f"{'på' if land in _LAND_MED_PAA else 'i'} {land}"
 
@@ -7711,11 +7716,16 @@ def _lag_kontoer_seksjon(a):
     # aksjer. Slått sammen til én linje: informasjonen er beholdt, gjentakelsen
     # er borte. ASK-raden står igjen som egen rad, for den er den eneste som
     # faktisk varierer og den eneste leseren lurer på.
+    # Lenken åpner kalkulatoren med denne aksjen valgt. Ankeret gir ingen ny adresse.
+    skatt = ""
+    if any(ex >= str(SKATT_FORSTE_AAR) for ex, _ in a.get("utbetalinger") or []):
+        skatt = (' På aksje- og fondskonto skattlegges utbyttet hvert år. '
+                 f'<a href="/verktoy/utbytteskatt/#{html.escape(a.get("ticker") or "")}">Regn ut skatten</a>.')
     af_badge = (
         '<div class="konto-rad">'
         '<span class="konto-ok">✓</span>'
         '<div><strong>Aksje- og fondskonto og Zero</strong>'
-        '<p>Ingen begrensning.</p></div>'
+        f'<p>Ingen begrensning.{skatt}</p></div>'
         '</div>'
     )
 
@@ -7950,7 +7960,7 @@ def _lag_faq_seksjon(a, today):
             f"Selskapet er registrert {_registrert_i(land)}, som kan trekke kildeskatt på "
             f"utbyttet. Den kan gi fradrag i norsk skatt opp til satsen i skatteavtalen, "
             f"og det som er trukket for mye, må søkes tilbake. "
-            if land not in ("Norge", "Bermuda", "Singapore", "Kypros") else ""
+            if land not in UTEN_KILDESKATT else ""
         )
         svar = (
             f"Utbytte fra {navn} beskattes med 37,84 % av det som overstiger "
@@ -10382,6 +10392,7 @@ MENY = (
     )),
     ("verktoy", "Verktøy", "/verktoy/", "Tools", "/en/tools/", (
         ("Kalkulator", "/verktoy/kalkulator/", "Dividend calculator", "/en/tools/dividend-calculator/"),
+        ("Utbytteskatt", "/verktoy/utbytteskatt/", "Dividend tax calculator", None),
         ("Huslån vs. Investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
         ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),
@@ -13161,6 +13172,12 @@ def generer_sitemap(aksjer, root_dir, today, alle_tickers=None):
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>""",
+        f"""  <url>
+    <loc>https://exday.no/verktoy/utbytteskatt/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>""",
     ]
     for sektor in sorted(sektorer.keys()):
         slug = _sektor_slug(sektor)
@@ -13803,6 +13820,7 @@ def main():
     oppdater_forside_uka(resultater, root_dir)
     oppdater_forside_liste(resultater, root_dir)
     oppdater_forside_topp(resultater, root_dir, osebx=output.get("osebx_historikk"))
+    oppdater_utbytteskatt(resultater, root_dir)
     oppdater_forside_artikler(root_dir)
     oppdater_kalender_maaneder(resultater, root_dir)
     oppdater_utbyttekalender(resultater, root_dir)
@@ -15372,6 +15390,90 @@ def oppdater_forside_topp(aksjer, root_dir: str, i_dag=None, osebx=None):
         return False
     blokk = lag_forside_topp(aksjer, i_dag, osebx)
     nytt = _TOPP_MONSTER.sub(lambda m: "<!--TOPP:START-->\n" + blokk + "\n  <!--TOPP:SLUTT-->", innhold, count=1)
+    if nytt == innhold:
+        return False
+    with open(sti, "w", encoding="utf-8") as f:
+        f.write(nytt)
+    return True
+
+
+# ── Skattekalkulatoren /verktoy/utbytteskatt/ (24.12.2026) ────────────────────
+# Siden bærer med seg utbyttene kalkulatoren trenger, så leseren slipper å laste
+# hele aksjer.json på 1 MB. Regnestykket ligger i assets/utbytteskatt.js.
+
+# Oppjusteringsfaktoren har vært 1,72 fra og med 2023. Tidligere år regnes ikke.
+SKATT_FORSTE_AAR = 2023
+# Meldingen kan komme noen dager etter ex-datoen når den fastsetter kronebeløpet
+# (STST: ex 16.11, melding 23.11.2026).
+KAPITAL_ETTER_EX_DAGER = 10
+_SKATTEDATA_MONSTER = re.compile(r"<!--SKATTEDATA:START-->.*?<!--SKATTEDATA:SLUTT-->", re.S)
+
+
+def kapital_per_utbetaling(a):
+    """{ex-dato: andel} for utbetalingene den nyeste utbyttemeldingen gjelder.
+
+    `kapital_tilbake` leses fra selskapets nyeste melding. Den gjelder derfor
+    utbetalingene som kom etter den, og en melding kan dekke flere: Ateas fra
+    31. mars 2026 gjelder både mai og november. Eldre utbetalinger vet vi ikke
+    noe om, og de får ingen andel.
+    """
+    k = a.get("kapital_tilbake")
+    if not isinstance(k, dict) or not k.get("andel") or not k.get("melding_dato"):
+        return {}
+    try:
+        fra = datetime.date.fromisoformat(k["melding_dato"]) - datetime.timedelta(days=KAPITAL_ETTER_EX_DAGER)
+    except ValueError:
+        return {}
+    return {ex: k["andel"] for ex, _ in a.get("utbetalinger") or [] if ex >= fra.isoformat()}
+
+
+def skattedata(aksjer):
+    """[ticker, navn, [[ex-dato, beløp, (kapitalandel)]], ({l, n})] for hver
+    aksje som har betalt utbytte siden SKATT_FORSTE_AAR.
+
+    `l` er landet når det kan trekke kildeskatt, og `n` er en kunngjort ex-dato
+    i januar eller februar: den kan høre til året før (se usSkatteaar() i
+    utbytteskatt.js), og da må kalkulatoren si at den mangler.
+    """
+    rader = []
+    for a in sorted(aksjer, key=lambda x: x.get("ticker") or ""):
+        if not _TICKER_RE.match(a.get("ticker") or ""):
+            continue
+        kapital = kapital_per_utbetaling(a)
+        betalt = [[ex, belop] + ([round(kapital[ex], 4)] if kapital.get(ex) else [])
+                  for ex, belop in a.get("utbetalinger") or [] if ex >= str(SKATT_FORSTE_AAR)]
+        if not betalt:
+            continue
+        rad = [a["ticker"], _kort_selskapsnavn(a.get("navn") or "") or a["ticker"], betalt]
+        ekstra = {}
+        land = a.get("inkorporeringsland") or "Norge"
+        if land not in UTEN_KILDESKATT:
+            ekstra["l"] = _registrert_i(land)
+        neste = a.get("ex_dato") or ""
+        if neste[5:7] in ("01", "02") and neste > betalt[-1][0]:
+            ekstra["n"] = neste
+        rader.append(rad + ([ekstra] if ekstra else []))
+    return rader
+
+
+def oppdater_utbytteskatt(aksjer, root_dir: str):
+    """Fyller utbyttene inn i skattekalkulatoren. True når filen ble endret."""
+    sti = os.path.join(root_dir, "verktoy", "utbytteskatt", "index.html")
+    try:
+        with open(sti, encoding="utf-8") as f:
+            innhold = f.read()
+    except OSError:
+        return False
+    if not _SKATTEDATA_MONSTER.search(innhold):
+        print("  Skattekalkulatoren mangler <!--SKATTEDATA:START-->; dataene er ikke oppdatert.")
+        return False
+    rader = skattedata(aksjer)
+    if not rader:
+        return False
+    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    blokk = ('<!--SKATTEDATA:START--><script type="application/json" id="us-data">' + data
+             + "</script><!--SKATTEDATA:SLUTT-->")
+    nytt = _SKATTEDATA_MONSTER.sub(lambda m: blokk, innhold, count=1)
     if nytt == innhold:
         return False
     with open(sti, "w", encoding="utf-8") as f:

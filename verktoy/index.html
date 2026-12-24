@@ -42,6 +42,7 @@
     "publisher": { "@type": "Organization", "name": "exday.no", "url": "https://exday.no" },
     "hasPart": [
       { "@type": "WebApplication", "name": "Utbyttekalkulator", "url": "https://exday.no/verktoy/kalkulator/" },
+      { "@type": "WebApplication", "name": "Skattekalkulator for utbytte", "url": "https://exday.no/verktoy/utbytteskatt/" },
       { "@type": "WebApplication", "name": "Huslån vs. Investering", "url": "https://exday.no/verktoy/huslan-vs-investering/" },
       { "@type": "WebApplication", "name": "FIRE-kalkulator", "url": "https://exday.no/verktoy/fire-kalkulator/" },
       { "@type": "WebApplication", "name": "Sektorrebalansering", "url": "https://exday.no/verktoy/sektorrebalansering/" }
@@ -81,6 +82,7 @@
           <a href="/verktoy/" class="active">Verktøy</a>
           <ul class="nav-dropdown">
             <li><a href="/verktoy/kalkulator/">Kalkulator</a></li>
+            <li><a href="/verktoy/utbytteskatt/">Utbytteskatt</a></li>
             <li><a href="/verktoy/huslan-vs-investering/">Huslån vs. Investering</a></li>
             <li><a href="/verktoy/fire-kalkulator/">FIRE-kalkulator</a></li>
             <li><a href="/verktoy/sektorrebalansering/">Sektorrebalansering</a></li>
@@ -126,7 +128,7 @@
     <header class="mb-8">
       <h1 class="side-h1 mb-3">Verktøy for investering og utbytte</h1>
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed les">
-        Gratis kalkulatorer og analyseverktøy tilpasset norske investorer på Oslo Børs. Beregn utbytteinntekt, planlegg FIRE, finn ut om det lønner seg å betale ned huslånet eller investere, og rebalanser porteføljen din.
+        Gratis kalkulatorer og analyseverktøy tilpasset norske investorer på Oslo Børs. Beregn utbytteinntekt og skatt, planlegg FIRE, finn ut om det lønner seg å betale ned huslånet eller investere, og rebalanser porteføljen din.
       </p>
     </header>
 
@@ -140,6 +142,21 @@
           <div>
             <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Utbyttekalkulator</h2>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Beregn fremtidig utbytteinntekt med DRIP-reinvestering, skatt og inflasjonsjustering. Se hva porteføljen er verdt om 5, 10 eller 20 år.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400">
+              Bruk kalkulator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/verktoy/utbytteskatt/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Skattekalkulator for utbytte</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Velg aksjen og hva du betalte. Kalkulatoren henter utbyttet og regner ut skjermingsfradrag og skatt, så du kan kontrollere skattemeldingen.</p>
             <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400">
               Bruk kalkulator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
             </span>
@@ -198,8 +215,7 @@
     <section class="mt-10 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400 les">
       <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Hvilket verktøy bør du bruke?</h2>
       <p>
-        De fire verktøyene svarer på hvert sitt spørsmål, og det er sjelden det samme spørsmålet to
-        ganger. Her er en kort veiviser.
+        Verktøyene svarer på hvert sitt spørsmål. Her er en kort veiviser.
       </p>
       <p>
         <strong><a href="/verktoy/kalkulator/" class="text-green-600 dark:text-green-400 hover:underline">Utbyttekalkulatoren</a></strong>
@@ -207,6 +223,11 @@
         utbytteinntekt for et beløp og en gitt direkteavkastning, og viser effekten av å reinvestere
         utbyttet i stedet for å ta det ut. Forskjellen mellom de to alternativene er liten det første
         året og stor etter tjue.
+      </p>
+      <p>
+        <strong><a href="/verktoy/utbytteskatt/" class="text-green-600 dark:text-green-400 hover:underline">Skattekalkulatoren</a></strong>
+        svarer på «hvor mye skatt skal jeg betale av utbyttet, og stemmer skattemeldingen?». Den regner
+        ut skjermingsfradraget år for år og viser de samme postene som aksjeoppgaven.
       </p>
       <p>
         <strong><a href="/verktoy/huslan-vs-investering/" class="text-green-600 dark:text-green-400 hover:underline">Huslån vs. investering</a></strong>
@@ -227,7 +248,7 @@
         fordi norske utbytteaksjer er tungt konsentrert i finans og shipping.
       </p>
       <p>
-        Alle fire finnes også inne i
+        Alle finnes også inne i
         <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline">appen</a>,
         der de er koblet direkte mot porteføljen din, så du slipper å taste inn tallene manuelt.
       </p>

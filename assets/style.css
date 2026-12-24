@@ -1586,3 +1586,27 @@ html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }
   .ua-kort > * { animation: ua-inn 260ms ease-out both; }
   @keyframes ua-inn { from { opacity: 0; transform: translateY(8px); } }
 }
+
+/* ── SKATTEKALKULATOREN (/verktoy/utbytteskatt/) ──────────────────────────── */
+.us-aar { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 44px; }
+.us-aar .kal-knapp { min-height: 44px; min-width: 4rem; justify-content: center; }
+.us-tall { margin: 0 0 0.75rem; }
+.us-merk { font-size: 0.8125rem; line-height: 1.5; color: #4b5563; }
+.us-merk p + p { margin-top: 0.35rem; }
+.dark .us-merk { color: #9ca3af; }
+.us-post { display: block; font-size: 0.7rem; color: #6b7280; }
+.dark .us-post { color: #9ca3af; }
+.us-annet td { color: #6b7280; }
+.dark .us-annet td { color: #9ca3af; }
+.us-hake { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.35rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+.us-hake input { width: 1.1rem; height: 1.1rem; accent-color: #2f7352; }
+/* Uten dette er kalenderikonet svart på mørk bunn. */
+.dark input[type="date"], .dark .us-hake input { color-scheme: dark; }
+.us-flytt { min-height: 44px; font-size: 1rem; background: transparent; color: inherit; border: 0; border-bottom: 1px solid #9ca3af; font-weight: 600; }
+.dark .us-flytt option { background: #111827; }
+.us-for-note { display: none; }
+div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
+.us-betalt td:first-child { white-space: nowrap; }
+@media (max-width: 480px) { .us-betalt th, .us-betalt td { padding-left: 0.35rem; padding-right: 0.35rem; } }
+.us-venter { visibility: hidden; }
+.us-satser { max-width: 26rem; }
