@@ -94,7 +94,7 @@ self.addEventListener('fetch', event => {
   //    data/kurs/{TICKER}.json lastes etterspørselsdrevet når en aksjemodal
   //    åpnes. Uten denne grenen falt de i cache-first under, som aldri
   //    populerer cachen — grafene ville dermed aldri fungert offline.
-  if (url.pathname === '/data/aksjer.json' || url.pathname.startsWith('/data/kurs/')) {
+  if (url.pathname === '/data/aksjer.json' || url.pathname.startsWith('/data/sok') || url.pathname.startsWith('/data/kurs/')) {
     networkFirstMedBakgrunnsCache(event);
     return;
   }

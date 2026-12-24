@@ -3961,6 +3961,33 @@ class TestSidemeny(unittest.TestCase):
         self.assertRegex(css, r"\n  \.meny-aapen \{ overflow: hidden; \}")
         self.assertNotRegex(css, r"\.meny-aapen body")
 
+    def test_soket_i_menyen(self):
+        import tempfile
+        for sprak, url in (("nb", "/aksjer/"), ("en", "/en/stocks/")):
+            # En lenke til listen, så knappen virker uten JavaScript.
+            self.assertIn(f'<a href="{url}" class="site-sok-btn"', fs._site_nav_html(sprak=sprak))
+        with open(os.path.join(self.ROT, "data", "aksjer.json"), encoding="utf-8") as f:
+            aksjer = json.load(f)["aksjer"]
+        with tempfile.TemporaryDirectory() as d:
+            os.mkdir(os.path.join(d, "data"))
+            fs.oppdater_sokefiler(aksjer, d)
+            filer = {}
+            for navn in ("sok", "sok-en"):
+                with open(os.path.join(d, "data", navn + ".json"), encoding="utf-8") as f:
+                    filer[navn] = json.load(f)
+        self.assertEqual(filer["sok"], fs.sokerader(aksjer))
+        self.assertEqual([r[0] for r in filer["sok"]], [r[0] for r in filer["sok-en"]])
+        self.assertEqual(len(filer["sok"]), len(aksjer))
+        eqnr = next(r for r in filer["sok-en"] if r[0] == "EQNR")
+        self.assertEqual((eqnr[2], eqnr[4]), ("Energy", "/en/stocks/EQNR/"))
+        # Uten disse ville filene stått stille, og yielden i søket med dem.
+        with open(os.path.join(self.ROT, ".github", "workflows", "update-og-deploy.yml"), encoding="utf-8") as f:
+            jobb = f.read()
+        self.assertIn("data/sok.json data/sok-en.json", jobb)
+        for skript in ("fetch_stocks.py", "regenerer_sider.py"):
+            with open(os.path.join(self.ROT, "scripts", skript), encoding="utf-8") as f:
+                self.assertRegex(f.read(), r"\n    oppdater_sokefiler\(")
+
     def test_undermenyen_ligger_inntil_forelderen(self):
         # Med luft imellom lukket den seg når musa ble ført rolig ned (24.12.2026).
         with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
