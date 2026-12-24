@@ -8734,3 +8734,13 @@ name the same stock. «Laveste yield» beside it still covers every stock the
 reader owns.
 
 Tests: `ui.test.js` (+2).
+
+## Menu review (owner, 2026-12-24)
+
+The owner asked for a review of the menu and said to fix all eight findings.
+One PR each:
+
+- **The submenu lost the mouse.** `.nav-dropdown` stood 4 px below its parent, and
+  a slow mouse left the `<li>` in that gap and closed the menu. `top` is `100%`
+  now. Never put air between a hover menu and its parent
+  (`TestSidemeny.test_undermenyen_ligger_inntil_forelderen`).
