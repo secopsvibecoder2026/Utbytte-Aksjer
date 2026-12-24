@@ -5390,7 +5390,7 @@ function initKalkulator() {
     .forEach(id => document.getElementById(id).addEventListener('input', beregnKalkulator));
   beregnKalkulator();
 
-  // Huslån vs. Investering
+  // Huslån vs. investering
   document.getElementById('hl-beregn').addEventListener('click', beregnHuslaan);
   ['hl-restgjeld','hl-rente','hl-lopetid','hl-ekstra','hl-avkastning','hl-ar']
     .forEach(id => document.getElementById(id).addEventListener('input', beregnHuslaan));

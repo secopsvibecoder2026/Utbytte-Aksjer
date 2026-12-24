@@ -8764,3 +8764,14 @@ One PR each:
   marks the section (`meny_nokkel()`, both languages) and gives the page itself
   `aria-current="page"`. `/utbyttekalkulator/` marked «Kalkulator», another
   page, and `/rapportkalender/` marked only its parent.
+- **The phone menu fits one screen.** Links were 36 and 43 px and the list was
+  longer than the screen. It is two columns now, 44 px per link, with the group
+  heading strongest: 565 px for 20 links, against 607 px of room at 390 x 664.
+  At 320 x 568 the last row needs a scroll. The rules stand after the base rules
+  for `.site-nav-menu` in `style.css`, or the base rules win.
+- **New in the menu:** Topplister (the highest-yield list, which links to the
+  other three), Kursbevegelser and Denne uka. Sektorer stands after the three
+  groups, so the order is the same in the HTML and on the phone. A small arrow
+  marks the groups on wide screens.
+- `norsk_side_kilde()` drops `#etter-menyen`. The anchor had marked five
+  translations as stale.
