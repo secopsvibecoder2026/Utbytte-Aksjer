@@ -8728,4 +8728,9 @@ same rule as everywhere else. When the portfolio holds only such stocks, the
 card shows a dash and says why («STST: avvikles»), and a portfolio without a
 dividend no longer reads «Legg til aksjer».
 
-Test: `ui.test.js` (+1).
+**«Beste yield» in Porteføljeprofil** (Portefølje → Statistikk) had the same
+fault and uses the same rule through `besteYieldTekst()`, so the two places
+name the same stock. «Laveste yield» beside it still covers every stock the
+reader owns.
+
+Tests: `ui.test.js` (+2).
