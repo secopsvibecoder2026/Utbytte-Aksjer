@@ -184,6 +184,7 @@ function lastInnData(json) {
   visOversikt();
   if (typeof visNyttSidenSist === 'function') visNyttSidenSist();
   if (typeof visUtbytteaarInngang === 'function') visUtbytteaarInngang();
+  if (typeof slippKortplass === 'function') slippKortplass(true);
   visKalender();
   mergPriser();
   sjekkExDatoerDirekte();
@@ -412,6 +413,7 @@ async function lastData() {
       visFeilBanner('Kunne ikke hente nye data. Viser siste lagrede versjon.');
     } else {
       // Ingen cache — vis tom tilstand og feilmelding
+      slippKortplass(false);
       document.getElementById('tabell-body').innerHTML =
         '<tr><td colspan="9" class="px-4 py-12 text-center text-gray-400 text-sm">Ingen data tilgjengelig</td></tr>';
       document.getElementById('kort-body').innerHTML = '';

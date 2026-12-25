@@ -629,6 +629,7 @@ listen i generatoren.
 | `notif_aksjer` | Tickers with ex-date push notifications enabled |
 | `bygg_utbytteaar` | Tickers picked on `/verktoy/utbytteaar/`, comma-separated |
 | `sist_sett` | Snapshot «Nytt siden sist» compares against: `{tid, aksjer: {TICKER: {r, ex, su, h}}}` |
+| `kort_plass` | Heights of the cards at the top of the app: `{bredde, h: {id: px}}` |
 | `sortering` | Sort preference |
 | `paginering-per-side` | Stocks per page (25/50/75/100/0=all) |
 | `tema` | Dark/light theme |
@@ -8826,3 +8827,23 @@ from 23 December made Google choose the spot is not known.
   element with `elementFromPoint()`.**
 
 Tests: `TestAnnonseITopplinja` (2).
+
+## The cards at the top of the app no longer push the page down (2026-12-25)
+
+With a portfolio, everything under the top cards jumped 100 to 280 px on every
+visit. «Nytt siden sist» and «Ditt utbytteår» can only be drawn when
+`aksjer.json` has been read, and the stat cards grow when their labels change
+to the portfolio's.
+
+- **The app remembers the heights.** `huskKortplass()` in `ui.js` stores the
+  height of each element in `KORT_PLASS` with the window width (`kort_plass`).
+  A script in `<head>` of `app/index.html` holds that space from the first
+  paint, and `slippKortplass()` releases it when the cards are drawn.
+- **Not measured** on another tab (the top is hidden, heights are 0) or with
+  «Vis N til» open.
+- **A new kind of card in `#oversikt-topp`** goes in `KORT_PLASS`.
+- The first visit, a new width and the first time a new card appears still
+  jump once: the app cannot know the height before it has drawn the card.
+- Measured with a portfolio at 390 px: layout shift 0,25 → 0,001.
+
+Tests: `tests/kortplass.test.js` (3).
