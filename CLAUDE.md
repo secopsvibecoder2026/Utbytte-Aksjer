@@ -8804,3 +8804,25 @@ One PR each:
   `#oversikt-topp`, shown only on Oversikt → Aksjer. Short names on phones
   («Huslån», «Hva om?») keep the full name in `aria-label`. On a 390 px phone the
   content under Verktøy starts at 294 px instead of 580.
+
+## An ad inside the top bar (2026-12-25)
+
+The owner saw a 300 x 250 ad beside the logo in the app on 24 December. Google's
+Auto ads choose the place, and the row could not wrap, so the gear and the theme
+button stood outside the screen and the page was 198 px too wide. The menu on
+the website breaks the same way when a box is put there. Whether the new top bar
+from 23 December made Google choose the spot is not known.
+
+- **The place is excluded in AdSense, by the owner:** Ads → Edit beside the site →
+  Ad settings → Excluded areas, pick the area in the preview, Apply to site. It
+  follows the CSS selectors, so **renaming `.app-topp` or `.site-nav` brings the
+  ads back.** A whole path can be left out under Page exclusions.
+- **The guard in `style.css`** («ANNONSE I TOPPLINJA») gives such an ad its own row
+  under the buttons, and the menu stops being sticky while it holds one. It does
+  not hide the ad. Checked with a dummy box, not with a real ad.
+- **The app's tabs were behind the header** when the page was scrolled, since #355:
+  both were sticky at `top: 0`. The check measured the position of the tabs, not
+  whether they could be pressed. Only the tabs are sticky now. **Test a sticky
+  element with `elementFromPoint()`.**
+
+Tests: `TestAnnonseITopplinja` (2).
