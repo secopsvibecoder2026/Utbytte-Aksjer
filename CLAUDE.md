@@ -8846,4 +8846,8 @@ to the portfolio's.
   jump once: the app cannot know the height before it has drawn the card.
 - Measured with a portfolio at 390 px: layout shift 0,25 → 0,001.
 
-Tests: `tests/kortplass.test.js` (3).
+- **«Til toppen» is hidden from the start** (same day). The button had no
+  `hidden` in the HTML and was visible until the first scroll check, up to a
+  second after every opening of the app.
+
+Tests: `tests/kortplass.test.js` (4).
