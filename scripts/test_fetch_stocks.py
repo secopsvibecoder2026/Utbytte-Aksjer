@@ -7307,6 +7307,31 @@ class TestToppenAvAppen(unittest.TestCase):
         self.assertIn("/logo/exday_logo_inverse.svg", topp.group(0))
 
 
+class TestAnnonseITopplinja(unittest.TestCase):
+    """Google la en annonse i raden med logoen i appen (24.12.2026). Knappene
+    havnet utenfor skjermen, og de festede fanene lå bak den festede toppen."""
+
+    def setUp(self):
+        rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(rot, "assets", "style.css"), encoding="utf-8") as f:
+            self.css = f.read()
+
+    def test_annonsen_faar_egen_linje(self):
+        for rad in (r"\.app-topp > div:has\(> \.google-auto-placed\)",
+                    r"\.site-nav-inner:has\(> \.google-auto-placed\)"):
+            self.assertRegex(self.css, rad + r"[^{]*\{ flex-wrap: wrap; \}")
+        regel = re.search(r"\.site-nav \.google-auto-placed \{([^}]*)\}", self.css).group(1)
+        self.assertIn("flex: 0 0 100%", regel)
+        # Å skjule en annonse som er vist, er ikke vår avgjørelse å ta i CSS.
+        self.assertNotRegex(self.css, r"google-auto-placed[^{]*\{[^}]*display: none")
+
+    def test_bare_fanene_er_festet_i_appen(self):
+        topp = re.search(r"\n\.app-topp \{([^}]*)\}", self.css).group(1)
+        self.assertNotIn("sticky", topp)
+        faner = re.search(r"\n\.app-faner \{([^}]*)\}", self.css).group(1)
+        self.assertRegex(faner, r"position: sticky; top: 0;")
+
+
 class TestMenylogo(unittest.TestCase):
     """Appens logo på hele nettsiden, og den gamle tatt vare på (24.12.2026)."""
 

@@ -1601,7 +1601,9 @@ html:not(.dark) .moon-icon, .dark .sun-icon { display: none !important; }
    Samme linje som .site-nav på nettsiden: sidens egen flate, tynn strek
    under, ingen skygge. Knappene bruker menyens egne klasser og står samlet
    til høyre. */
-.app-topp { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e5e7eb; }
+/* Ikke festet: fanene under er det (.app-faner). Med begge på top: 0 lå fanene
+   bak denne når siden ble rullet (25.12.2026). */
+.app-topp { background: #fff; border-bottom: 1px solid #e5e7eb; }
 .dark .app-topp { background: #030712; border-color: #1f2937; }
 .app-topp .site-nav-actions { margin-right: -0.75rem; gap: 0; }
 
@@ -1784,3 +1786,16 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
    regelen null vekt, så en side med egen lenkefarge beholder den. */
 :where(.prose a:not([class])) { color: #275f45; text-decoration: underline; text-underline-offset: 2px; }
 :where(.dark .prose a:not([class])) { color: #6fa98a; }
+
+/* ── ANNONSE I TOPPLINJA ───────────────────────────────────────────────────
+   Google plasserer annonsene selv, og 24.12.2026 lå en på 300 x 250 px i
+   raden med logoen i appen. Raden kunne ikke brytes, så tannhjulet og
+   temaknappen lå utenfor skjermen, og siden ble 198 px for bred. Stedet
+   utelukkes i AdSense («Excluded areas»). Dette er sikringen: kommer det en
+   annonse likevel, får den sin egen linje under knappene, og linja følger
+   ikke med når siden rulles. Annonsen skjules ikke. */
+.app-topp > div:has(> .google-auto-placed),
+.site-nav-inner:has(> .google-auto-placed) { flex-wrap: wrap; }
+.app-topp .google-auto-placed,
+.site-nav .google-auto-placed { flex: 0 0 100%; order: 99; min-width: 0; max-width: 100%; }
+.site-nav:has(.google-auto-placed) { position: static; }
