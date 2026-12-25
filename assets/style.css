@@ -1197,6 +1197,9 @@ button.kal-dag:hover, .kal-dag-valgt { background: #f3f7f5; }
 #velk-lukk { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -10px; }
 #velk-nordnet, #velk-importer, #kal-bruk-pf { min-height: 44px; }
 .velk-lukket #velkommen-banner { display: none; }
+/* Tomme kort synes bare mens plassen holdes av (huskKortplass() i ui.js). */
+#nytt-siden-sist:empty, #utbytteaar-kort:empty { border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #fff; }
+.dark #nytt-siden-sist:empty, .dark #utbytteaar-kort:empty { border-color: #1f2937; background: #111827; }
 #dark-toggle, .kal-ics-btn { min-width: 44px; min-height: 44px; }
 #profil-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .tab-btn, .sub-tab-btn, .modal-tab, .filter-input, .sammenlign-btn { min-height: 44px; }

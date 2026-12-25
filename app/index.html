@@ -123,6 +123,8 @@
        sett det. Tegnet av JavaScript etter første maling dyttet det hele
        oversikten 164 px ned (layoutforskyvning 0,18, designrunden 22.11.2026). -->
   <script>(function(){try{if(localStorage.getItem('velkommen_vist'))document.documentElement.classList.add('velk-lukket');}catch(e){}})()</script>
+  <!-- Plassen til kortene øverst, etter hvor høye de var sist (huskKortplass() i ui.js) -->
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('kort_plass'));if(!p||p.bredde!==innerWidth)return;var css='';for(var id in p.h){var h=Math.round(p.h[id]);if(h>0&&/^[a-z-]+$/.test(id))css+='#'+id+'{min-height:'+h+'px'+(id==='tallkort'?'':';display:block')+'}';}var s=document.createElement('style');s.id='kort-plass';s.textContent=css;document.head.appendChild(s);}catch(e){}})()</script>
 </head>
 <body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
 
@@ -241,7 +243,7 @@
     <div id="utbytteaar-kort" class="hidden"></div>
 
     <!-- SAMMENDRAGSKORT -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+    <section id="tallkort" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <div class="stat-card">
         <p id="stat-card1-label" class="stat-label">Aksjer sporet</p>
         <p id="stat-antall" class="stat-value"><span class="skeleton block h-6 rounded" style="width:2.5rem"></span></p>

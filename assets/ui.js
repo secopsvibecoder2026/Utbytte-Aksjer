@@ -4817,6 +4817,32 @@ function visNyttSidenSist() {
   };
 }
 
+// ── PLASSEN TIL KORTENE ØVERST ─────────────────────────────────────────────
+// «Nytt siden sist» og «Ditt utbytteår» kan først tegnes når dataene er lest,
+// og tallkortene blir høyere med en portefølje. Alt under hoppet ned på hvert
+// besøk. Appen husker derfor høydene, og skriptet i <head> på app/index.html
+// holder av plassen fra første bilde.
+const KORT_PLASS = ['nytt-siden-sist', 'utbytteaar-kort', 'tallkort', 'sparemaal-bar-wrapper'];
+let _kortplassVakt = null;
+
+function huskKortplass() {
+  // På en annen fane er toppen skjult og alle høyder 0, og med «Vis N til» åpen
+  // er kortet høyere enn det er neste gang. Ingen av delene er et mål.
+  const topp = document.getElementById('oversikt-topp');
+  if (!topp?.offsetHeight || topp.querySelector('details[open]')) return;
+  const h = {};
+  KORT_PLASS.forEach(id => { h[id] = document.getElementById(id)?.offsetHeight || 0; });
+  try { localStorage.setItem('kort_plass', JSON.stringify({ bredde: innerWidth, h })); } catch { /* privat vindu */ }
+}
+
+/** Kortene er tegnet: slipp plassen, og følg med på høydene til neste besøk. */
+function slippKortplass(tegnet) {
+  document.getElementById('kort-plass')?.remove();
+  if (!tegnet || _kortplassVakt || typeof ResizeObserver !== 'function') return;
+  _kortplassVakt = new ResizeObserver(huskKortplass);
+  KORT_PLASS.forEach(id => { const el = document.getElementById(id); if (el) _kortplassVakt.observe(el); });
+}
+
 const ANTALL_ORD = { 1: 'én', 2: 'to', 3: 'tre', 4: 'fire', 5: 'fem', 6: 'seks', 7: 'sju', 8: 'åtte', 9: 'ni', 10: 'ti' };
 
 /**
@@ -6470,4 +6496,4 @@ function _annBygTopp() {
 }
 
 // Node.js test export
-if (typeof module !== 'undefined') module.exports = { hoyestYieldKort, besteYieldTekst, nesteFokus, visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
+if (typeof module !== 'undefined') module.exports = { KORT_PLASS, hoyestYieldKort, besteYieldTekst, nesteFokus, visVarsel, gruppeTelling, oppdaterModalEndring, initVarsler, sisteUtbytteKort, annonsertTopp, utdelingerPaaPause, vekst5arVist, vekstTekst, utenUtbyttebevis, frekvensTekst, frekvensBadge, modalEndring, sektorSnittYield, utdatertMerke, modalUtdatert, hendelseUtenMal, iRangering, hoyestYield, saerutbytteFotnote, aaretsArsutbytte, aaretsNedgang, ordinaerPerAr, ordinaerHistorikk, markedsplassTekst, hendelseMerke, nyMilepel, delLenkeData, pentAkse, fmtPst, fmtTall, dagerTil, dagerTilTekst, datoKort, aksjerTekst, snittNavn, utbytteKutt, modalHendelse, beregnRisiko, forklarRisiko, vekstFraTopp, beregnMal, forklarMal, bevegelserOverskrift, utbytteRekke, stabileAr, exForbeholdGjelder, utbyttePerioder, vistOverBetalt, arsrateMerke, oyeblikksbilde, forsteBilde, finnEndringer, nyttSidenSistHtml, modalBetaltBoks, supplertFotnote, csvFelt, delCSVLinje, parseCSV, lokalIsoDato, fmt, formaterDato, yieldKlasse, payoutKlasse, vekstKlasse, beregnScore, beregnBaerekraft, beregnYtdInntekt, yieldErDelaar, utbetaltHittil, utbyttesplittStemmer, delaarMotbevist, maanederTekst, modalEkstraordinaerNote, kapitalAndel, modalKapitalNote, kapitalSkattTekst, aksjerMedExIMaaned, beregnHvisKjopt, hvisStartAar, beregnAskMotVanlig, fmtUtbytte, sisteUtbytteTekst, modalOmSelskapet, vekslOmSelskapet, dripGevinst, _simulerKalkulator, askStatus, askTekst, modalKontoer };
