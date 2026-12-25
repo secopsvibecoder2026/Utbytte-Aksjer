@@ -161,6 +161,17 @@
 
   <main class="max-w-screen-2xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
+    <!-- HOVEDFANER: rett under toppen og festet der, så de aldri er mer enn ett
+         trykk unna. Sto før under fire tallkort, 309 px ned (24.12.2026). -->
+    <div class="app-faner">
+      <nav class="flex gap-1 min-w-max" id="tab-nav" aria-label="Hovedfaner">
+        <button class="tab-btn active" data-tab="oversikt">Oversikt</button>
+        <button class="tab-btn" data-tab="portfolio">Portefølje</button>
+        <button class="tab-btn" data-tab="kalender">Kalender</button>
+        <button class="tab-btn" data-tab="verktoy">Verktøy</button>
+      </nav>
+    </div>
+
     <!-- DATAFEIL-BANNER -->
     <div id="data-feil-banner" class="hidden rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 px-4 py-3 flex items-start gap-3">
       <svg class="w-5 h-5 text-red-500 shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
@@ -182,6 +193,25 @@
       </button>
     </div>
 
+    <!-- OVERSIKT SUB-FANE NAVIGASJON (vises kun når Oversikt-fanen er aktiv) -->
+    <nav id="oversikt-sub-nav" class="underfaner" aria-label="Oversikt">
+      <button class="sub-tab-btn active" data-subtab="aksjer">Aksjer</button>
+      <button class="sub-tab-btn" data-subtab="bevegelser">Bevegelser</button>
+      <button class="sub-tab-btn" data-subtab="sektor">Sektorer</button>
+      <button class="sub-tab-btn" data-subtab="topplistor">Topplister</button>
+    </nav>
+
+    <!-- VERKTØY SUB-FANE NAVIGASJON (vises kun når Verktøy-fanen er aktiv) -->
+    <nav id="verktoy-sub-nav" class="hidden underfaner" aria-label="Verktøy">
+      <button class="sub-tab-btn active" data-verktoy-subtab="kalkulator">Kalkulator</button>
+      <button class="sub-tab-btn" data-verktoy-subtab="annonsert">Annonsert<span class="hidden sm:inline"> utbytte</span></button>
+      <button class="sub-tab-btn" data-verktoy-subtab="rebalansering">Rebalansering</button>
+      <button class="sub-tab-btn" data-verktoy-subtab="laer">Lær</button>
+    </nav>
+
+    <!-- Det som hører til Oversikt → Aksjer: velkomst, nytt siden sist og
+         tallkortene. Skjules på de andre fanene, så innholdet der kommer først. -->
+    <div id="oversikt-topp" class="space-y-4 sm:space-y-6">
     <!-- VELKOMST (første besøk). Var et vindu over dataene med spørsmål om
          navn; nå en stripe som kan lukkes, så tallene vises først (STYLE.md,
          tiltak 4). Navnet settes i Innstillinger. -->
@@ -245,31 +275,7 @@
       </div>
     </div>
 
-    <!-- TABS -->
-    <div class="border-b border-gray-200 dark:border-gray-800 overflow-x-auto">
-      <nav class="flex gap-1 min-w-max" id="tab-nav">
-        <button class="tab-btn active" data-tab="oversikt">Oversikt</button>
-        <button class="tab-btn" data-tab="portfolio">Portefølje</button>
-        <button class="tab-btn" data-tab="kalender">Kalender</button>
-        <button class="tab-btn" data-tab="verktoy">Verktøy</button>
-      </nav>
-    </div>
-
-    <!-- OVERSIKT SUB-FANE NAVIGASJON (vises kun når Oversikt-fanen er aktiv) -->
-    <nav id="oversikt-sub-nav" class="flex gap-1 border-b border-gray-200 dark:border-gray-800 overflow-x-auto">
-      <button class="sub-tab-btn active" data-subtab="aksjer">Aksjer</button>
-      <button class="sub-tab-btn" data-subtab="bevegelser">Bevegelser</button>
-      <button class="sub-tab-btn" data-subtab="sektor">Sektorer</button>
-      <button class="sub-tab-btn" data-subtab="topplistor">Topplister</button>
-    </nav>
-
-    <!-- VERKTØY SUB-FANE NAVIGASJON (vises kun når Verktøy-fanen er aktiv) -->
-    <nav id="verktoy-sub-nav" class="hidden flex gap-1 border-b border-gray-200 dark:border-gray-800 overflow-x-auto">
-      <button class="sub-tab-btn active" data-verktoy-subtab="kalkulator">Kalkulator</button>
-      <button class="sub-tab-btn" data-verktoy-subtab="annonsert">Annonsert<span class="hidden sm:inline"> utbytte</span></button>
-      <button class="sub-tab-btn" data-verktoy-subtab="rebalansering">Rebalansering</button>
-      <button class="sub-tab-btn" data-verktoy-subtab="laer">Lær</button>
-    </nav>
+    </div><!-- /oversikt-topp -->
 
     <!-- FILTER BAR -->
     <section id="filter-bar" class="space-y-2">
@@ -485,10 +491,10 @@
 
     <!-- KALENDER-FANE -->
     <div id="tab-kalender" class="hidden space-y-4">
-      <nav class="flex gap-1 flex-wrap">
-        <button class="kal-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg bg-brand-600 text-white transition-colors" data-kal-tab="alle">Alle hendelser</button>
-        <button class="kal-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-kal-tab="mine">Mine utbetalinger</button>
-        <button class="kal-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-kal-tab="sesong">Utbyttesesongen</button>
+      <nav class="underfaner" aria-label="Kalender">
+        <button class="kal-sub-btn sub-tab-btn active" data-kal-tab="alle">Alle hendelser</button>
+        <button class="kal-sub-btn sub-tab-btn" data-kal-tab="mine">Mine utbetalinger</button>
+        <button class="kal-sub-btn sub-tab-btn" data-kal-tab="sesong" aria-label="Utbyttesesongen"><span class="sm:hidden">Sesongen</span><span class="hidden sm:inline">Utbyttesesongen</span></button>
       </nav>
       <div id="kalender-innhold"></div>
     </div>
@@ -500,16 +506,16 @@
       <div class="flex items-center gap-2">
         <select id="pf-portefolje-velg" class="filter-input flex-1 min-w-0 max-w-xs text-sm"></select>
         <a href="/innstillinger/" class="inline-flex items-center min-h-11 text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-medium whitespace-nowrap transition-colors">Administrer →</a>
+        <button id="pf-del-btn" class="ml-auto shrink-0 text-xs text-brand-600 dark:text-brand-400 border border-brand-300 dark:border-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/20 px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap" aria-label="Del portefølje">Del</button>
       </div>
 
       <!-- Sub-tab nav -->
-      <div class="flex gap-1 flex-wrap items-center">
-        <button class="pf-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg bg-brand-600 text-white transition-colors" data-pf-tab="beholdning">Beholdning</button>
-        <button class="pf-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-pf-tab="statistikk">Statistikk</button>
-        <button class="pf-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-pf-tab="watchlister">Watchlister</button>
-        <button class="pf-sub-btn px-4 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" data-pf-tab="analyse">Analyse</button>
-        <button id="pf-del-btn" class="ml-auto text-xs text-brand-600 dark:text-brand-400 border border-brand-300 dark:border-brand-700 hover:bg-brand-50 dark:hover:bg-brand-900/20 px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap">Del portefølje</button>
-      </div>
+      <nav class="underfaner" aria-label="Portefølje">
+        <button class="pf-sub-btn sub-tab-btn active" data-pf-tab="beholdning">Beholdning</button>
+        <button class="pf-sub-btn sub-tab-btn" data-pf-tab="statistikk">Statistikk</button>
+        <button class="pf-sub-btn sub-tab-btn" data-pf-tab="watchlister">Watchlister</button>
+        <button class="pf-sub-btn sub-tab-btn" data-pf-tab="analyse">Analyse</button>
+      </nav>
 
       <!-- ── BEHOLDNING ─────────────────────────────────────────────────────── -->
       <div id="pf-sub-beholdning" class="space-y-4">
@@ -753,12 +759,12 @@
       <div id="pf-sub-statistikk" class="hidden space-y-4">
 
         <!-- Stats under-tab nav -->
-        <div class="flex gap-1 overflow-x-auto pb-0.5 scrollbar-hide">
-          <button class="stats-sub-btn px-3 py-1.5 text-sm font-medium rounded-lg bg-brand-600 text-white transition-colors whitespace-nowrap" data-stats-tab="oversikt">Oversikt</button>
-          <button class="stats-sub-btn px-3 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap" data-stats-tab="inntekt">Inntekt</button>
-          <button class="stats-sub-btn px-3 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap" data-stats-tab="beholdning">Beholdning</button>
-          <button class="stats-sub-btn px-3 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap" data-stats-tab="sektorer">Sektorer</button>
-          <button class="stats-sub-btn px-3 py-1.5 text-sm font-medium rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors whitespace-nowrap" data-stats-tab="skatt">Skatt</button>
+        <div class="flex flex-wrap gap-2">
+          <button class="stats-sub-btn toppliste-pill active" data-stats-tab="oversikt">Oversikt</button>
+          <button class="stats-sub-btn toppliste-pill" data-stats-tab="inntekt">Inntekt</button>
+          <button class="stats-sub-btn toppliste-pill" data-stats-tab="beholdning">Beholdning</button>
+          <button class="stats-sub-btn toppliste-pill" data-stats-tab="sektorer">Sektorer</button>
+          <button class="stats-sub-btn toppliste-pill" data-stats-tab="skatt">Skatt</button>
         </div>
 
         <!-- Tom tilstand Statistikk -->
@@ -1089,14 +1095,14 @@
       <!-- KALKULATOR-UNDERMENY: samler utbyttekalkulator, huslån og FIRE
            under én fane i stedet for at hver har sin egen sub-tab i
            verktoy-sub-nav. Annonsert utbytte har egen sub-tab (se over). -->
-      <nav id="kalk-sub-nav" class="flex flex-wrap gap-2 mb-1">
-        <button class="toppliste-pill active" data-kalk-tab="utbytte">Utbyttekalkulator</button>
-        <button class="toppliste-pill" data-kalk-tab="skatt">Utbytteskatt</button>
+      <nav id="kalk-sub-nav" class="flex flex-wrap gap-2" aria-label="Kalkulatorer">
+        <button class="toppliste-pill active" data-kalk-tab="utbytte" aria-label="Utbyttekalkulator"><span class="sm:hidden">Utbytte</span><span class="hidden sm:inline">Utbyttekalkulator</span></button>
+        <button class="toppliste-pill" data-kalk-tab="skatt" aria-label="Utbytteskatt"><span class="sm:hidden">Skatt</span><span class="hidden sm:inline">Utbytteskatt</span></button>
         <button class="toppliste-pill" data-kalk-tab="aar">Utbytteåret</button>
-        <button class="toppliste-pill" data-kalk-tab="huslan">Huslån vs. investering</button>
+        <button class="toppliste-pill" data-kalk-tab="huslan" aria-label="Huslån vs. investering"><span class="sm:hidden">Huslån</span><span class="hidden sm:inline">Huslån vs. investering</span></button>
         <button class="toppliste-pill" data-kalk-tab="fire">FIRE</button>
-        <button class="toppliste-pill" data-kalk-tab="hvis">Hva om jeg hadde kjøpt?</button>
-        <button class="toppliste-pill" data-kalk-tab="ask">ASK eller vanlig konto?</button>
+        <button class="toppliste-pill" data-kalk-tab="hvis" aria-label="Hva om jeg hadde kjøpt?"><span class="sm:hidden">Hva om?</span><span class="hidden sm:inline">Hva om jeg hadde kjøpt?</span></button>
+        <button class="toppliste-pill" data-kalk-tab="ask" aria-label="ASK eller vanlig konto?"><span class="sm:hidden">ASK</span><span class="hidden sm:inline">ASK eller vanlig konto?</span></button>
       </nav>
 
       <div id="kalk-tab-utbytte" class="space-y-6">

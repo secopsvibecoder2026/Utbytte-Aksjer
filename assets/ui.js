@@ -329,6 +329,10 @@ function initTabs() {
     const erAksjerSubtab = aktivTab === 'oversikt' && aktivOversiktSubTab === 'aksjer';
     document.getElementById('filter-bar').classList.toggle('hidden', aktivTab === 'verktoy' || !erAksjerSubtab);
     document.getElementById('filter-ekstra').classList.toggle('hidden', !erAksjerSubtab);
+    document.getElementById('oversikt-topp').classList.toggle('hidden', !erAksjerSubtab);
+    // Er leseren et stykke nede, begynner den nye fanen rett under fanelinja.
+    const linje = document.querySelector('.app-topp').offsetHeight;
+    if (window.scrollY > linje) window.scrollTo({ top: linje });
     if (aktivTab === 'portfolio') visPortefolje();
     if (aktivTab === 'kalender') visKalender();
     if (aktivTab === 'oversikt') visOversikt();
@@ -353,6 +357,7 @@ function initOversiktSubTabs() {
     const erAksjer = aktivOversiktSubTab === 'aksjer';
     document.getElementById('filter-bar').classList.toggle('hidden', !erAksjer);
     document.getElementById('filter-ekstra').classList.toggle('hidden', !erAksjer);
+    document.getElementById('oversikt-topp').classList.toggle('hidden', !erAksjer);
     if (aktivOversiktSubTab === 'sektor') visSektorer();
     if (aktivOversiktSubTab === 'bevegelser') visDagensBevegelser();
     if (aktivOversiktSubTab === 'topplistor') visTopplistor();
@@ -2386,13 +2391,7 @@ function initKalSubTabs() {
   function byttKalTab(tab) {
     _kalAktivTab = tab;
     document.querySelectorAll('.kal-sub-btn').forEach(b => {
-      const aktiv = b.dataset.kalTab === tab;
-      b.classList.toggle('bg-brand-600', aktiv);
-      b.classList.toggle('text-white', aktiv);
-      b.classList.toggle('text-gray-500', !aktiv);
-      b.classList.toggle('dark:text-gray-400', !aktiv);
-      b.classList.toggle('hover:bg-gray-100', !aktiv);
-      b.classList.toggle('dark:hover:bg-gray-800', !aktiv);
+      b.classList.toggle('active', b.dataset.kalTab === tab);
     });
     visKalender();
   }

@@ -8795,3 +8795,12 @@ One PR each:
   Portefølje, and a sideways scroll in a table could switch tab. The order is
   read from the screen, and a swipe that starts in something that scrolls
   sideways, a field, a chart or a window does nothing.
+- **The app's tabs stand first and look the same at each level.** The main tabs
+  (`.app-faner`) come right under the header and stick there. They stood below
+  four number cards, 309 px down. Main tabs and sub-tabs (`.underfaner` with
+  `.sub-tab-btn`) have a line under the chosen one, and the third level is pills
+  (`.toppliste-pill`). The green filled buttons in Kalender, Portefølje and
+  Statistikk are gone. The cards, the welcome banner and «Nytt siden sist» sit in
+  `#oversikt-topp`, shown only on Oversikt → Aksjer. Short names on phones
+  («Huslån», «Hva om?») keep the full name in `aria-label`. On a 390 px phone the
+  content under Verktøy starts at 294 px instead of 580.

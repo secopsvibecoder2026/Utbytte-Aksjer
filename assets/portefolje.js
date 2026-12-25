@@ -517,13 +517,7 @@ let aktivStatsTab = 'oversikt';
 function byttStatsSubTab(tab) {
   aktivStatsTab = tab;
   document.querySelectorAll('.stats-sub-btn').forEach(b => {
-    const aktiv = b.dataset.statsTab === tab;
-    b.classList.toggle('bg-brand-600', aktiv);
-    b.classList.toggle('text-white', aktiv);
-    b.classList.toggle('text-gray-500', !aktiv);
-    b.classList.toggle('dark:text-gray-400', !aktiv);
-    b.classList.toggle('hover:bg-gray-100', !aktiv);
-    b.classList.toggle('dark:hover:bg-gray-800', !aktiv);
+    b.classList.toggle('active', b.dataset.statsTab === tab);
   });
   STATS_TABS.forEach(t => {
     const el = document.getElementById('stats-sub-' + t);
@@ -543,13 +537,7 @@ function byttStatsSubTab(tab) {
 function initPFSubTabs() {
   function byttSubTab(tab) {
     document.querySelectorAll('.pf-sub-btn').forEach(b => {
-      const aktiv = b.dataset.pfTab === tab;
-      b.classList.toggle('bg-brand-600', aktiv);
-      b.classList.toggle('text-white', aktiv);
-      b.classList.toggle('text-gray-500', !aktiv);
-      b.classList.toggle('dark:text-gray-400', !aktiv);
-      b.classList.toggle('hover:bg-gray-100', !aktiv);
-      b.classList.toggle('dark:hover:bg-gray-800', !aktiv);
+      b.classList.toggle('active', b.dataset.pfTab === tab);
     });
     document.getElementById('pf-sub-beholdning').classList.toggle('hidden', tab !== 'beholdning');
     document.getElementById('pf-sub-statistikk').classList.toggle('hidden', tab !== 'statistikk');

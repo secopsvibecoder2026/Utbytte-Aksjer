@@ -64,3 +64,20 @@ test('sveip følger rekkefølgen på fanene på skjermen', () => {
   assert.strictEqual(naboFane(faner, 'oversikt', -1), null);
   assert.strictEqual(naboFane(faner, 'verktoy', 1), null);
 });
+
+test('fanene ligger over kortene, og hvert nivå har samme form overalt', () => {
+  const plass = t => { const i = APP.indexOf(t); assert.ok(i > 0, t); return i; };
+  // Hovedfanene sto under fire tallkort, 309 px ned på en telefon (24.12.2026).
+  assert.ok(plass('id="tab-nav"') < plass('id="oversikt-sub-nav"'));
+  assert.ok(plass('id="oversikt-sub-nav"') < plass('id="oversikt-topp"'));
+  assert.ok(plass('id="oversikt-topp"') < plass('id="stat-antall"'));
+  const klasser = felt => [...APP.matchAll(new RegExp('<button class="([^"]*)" data-' + felt + '="', 'g'))].map(m => m[1]);
+  for (const felt of ['subtab', 'pf-tab', 'kal-tab', 'verktoy-subtab']) {
+    for (const k of klasser(felt)) if (!k.includes('mt-3')) assert.ok(k.split(' ').includes('sub-tab-btn'), felt + ': ' + k);
+  }
+  for (const felt of ['stats-tab', 'kalk-tab', 'liste']) {
+    const alle = klasser(felt);
+    assert.ok(alle.length > 3, felt);
+    for (const k of alle) assert.ok(k.split(' ').includes('toppliste-pill'), felt + ': ' + k);
+  }
+});
