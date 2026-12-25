@@ -45,3 +45,8 @@ test('kortene som måles, finnes i toppen av appen', () => {
   const topp = APP.slice(APP.indexOf('id="oversikt-topp"'), APP.indexOf('/oversikt-topp'));
   KORT_PLASS.forEach(id => assert.ok(topp.includes(`id="${id}"`), id));
 });
+
+test('«til toppen»-knappen er skjult til leseren har rullet', () => {
+  const knapp = APP.match(/<button id="tilbake-topp"[\s\S]*?>/)[0];
+  assert.match(knapp, /class="hidden /);
+});
