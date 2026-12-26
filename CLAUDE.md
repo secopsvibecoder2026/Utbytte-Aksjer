@@ -9044,3 +9044,16 @@ cleans the series the app compares with. `osebx_siste()` gives both languages
 the last two trading days and rounds before the sign is chosen.
 
 Tests: `TestForsideTopp` (+2).
+
+## The website no longer sends readers to the app (2026-12-26)
+
+With «Åpne appen direkte» on, the front page moved the reader to `/app/` every
+time, also from the logo on a stock page, and the logo in the app was not a link.
+
+- `<script id="startside">` in `index.html` moves only a reader who comes from
+  another site or types the address (`document.referrer`).
+- The logo in the app links to the front page.
+- Buttons that belong to the app («Start guiden på nytt», restoring a backup,
+  «Opprett din egen portefølje») go to `/app/`, not `/`.
+
+Tests: `tests/startside.test.js` (3).

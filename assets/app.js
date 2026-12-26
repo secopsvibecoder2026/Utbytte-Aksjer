@@ -477,7 +477,7 @@ function sjekkStartsideForslag() {
     toast.dataset.forslag = 'startside';
     toast.style.cssText = 'position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:9999;background:#1f2937;color:#f3f4f6;border-radius:0.75rem;box-shadow:0 8px 24px rgba(0,0,0,0.4);padding:1rem 1.25rem;max-width:22rem;width:calc(100% - 2rem);display:flex;flex-direction:column;gap:0.75rem;';
     toast.innerHTML = '<div style="font-size:0.875rem;font-weight:600;">Vil du åpne appen direkte?</div>'
-      + '<div style="font-size:0.8rem;color:#9ca3af;line-height:1.4;">Hopp over landingssiden og gå rett hit når du besøker exday.no</div>'
+      + '<div style="font-size:0.8rem;color:#9ca3af;line-height:1.4;">Gå rett hit når du åpner exday.no. Logoen tar deg fortsatt til nettsiden.</div>'
       + '<div style="display:flex;gap:0.5rem;">'
       + '<button id="startside-forslag-ja" style="flex:1;background:#2f7352;color:#fff;border:none;border-radius:0.5rem;padding:0.5rem;font-size:0.8rem;font-weight:600;cursor:pointer;">Ja, aktiver</button>'
       + '<button id="startside-forslag-nei" style="flex:1;background:#374151;color:#d1d5db;border:none;border-radius:0.5rem;padding:0.5rem;font-size:0.8rem;cursor:pointer;">Nei takk</button>'
