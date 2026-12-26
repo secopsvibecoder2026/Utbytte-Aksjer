@@ -6552,6 +6552,39 @@ class TestInterOveralt(unittest.TestCase):
             self.assertNotIn("fonts.googleapis.com", tekst, sti)
 
 
+class TestKursdagPaaFridag(unittest.TestCase):
+    """25.12.2026 viste 153 av 155 aksjer 0,00 % «i dag», med «Kurs 25. des 2026».
+
+    Datajobben hadde hentet sluttkursene fra 23. desember, og _kursdag() hoppet
+    bare over helger. Da ble 23. desember målt mot seg selv. Samme regel og
+    samme datoer som i tests/app.test.js.
+    """
+
+    D = datetime.date
+
+    def test_fridager_2027(self):
+        hverdager = sorted(d for d in fs.borsfridager(2027) if d.weekday() < 5)
+        self.assertEqual(hverdager, [self.D(2027, 1, 1), self.D(2027, 3, 25), self.D(2027, 3, 26),
+                                     self.D(2027, 3, 29), self.D(2027, 5, 6), self.D(2027, 5, 17),
+                                     self.D(2027, 12, 24), self.D(2027, 12, 31)])
+
+    def test_hentet_paa_en_fridag_gjelder_siste_borsdag(self):
+        self.assertEqual(fs._kursdag("2026-12-25T21:36:07Z"), self.D(2026, 12, 23))
+        self.assertEqual(fs._kursdag("2026-12-26T12:00:00Z"), self.D(2026, 12, 23))
+        self.assertEqual(fs._kursdag("2026-12-28T07:30:00Z"), self.D(2026, 12, 23))
+        self.assertEqual(fs._kursdag("2027-01-01T12:00:00Z"), self.D(2026, 12, 30))
+
+    def test_endringen_er_fra_siste_borsdag(self):
+        p = {"pris": 384.1, "forrige_kurs": 387.8, "endring_krs": -3.7, "endring_pct": -0.9541,
+             "dato": "2026-12-23", "forrige_dato": "2026-12-22"}
+        e = fs.dagsendring(384.1, fs._kursdag("2026-12-25T21:36:07Z"), p)
+        self.assertAlmostEqual(e["krs"], -3.7)
+
+    def test_juledagene_gjor_ikke_tallene_gamle(self):
+        # Fra 23. til 28. desember er det én børsdag, ikke tre.
+        self.assertIsNone(fs.tall_utdatert({"hentet": "2026-12-23T16:41:00Z"}, "2026-12-28T10:41:00Z"))
+
+
 class TestDagsendring(unittest.TestCase):
     """Dagens endring i kurshodet på aksjesiden (designrunden 22.11.2026).
 
