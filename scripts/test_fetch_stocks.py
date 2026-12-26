@@ -7611,16 +7611,70 @@ class TestTabellerHaandskrevneSider(unittest.TestCase):
         self.assertNotRegex(css, r"\.avn-tabell th")
         self.assertNotIn("monospace", css)
 
-    def test_bevegelser_og_uke_bygger_tette_rader(self):
-        for rel, antall in (("bevegelser/index.html", 3), ("uke/index.html", 3)):
+    def test_bevegelser_og_uke_er_ferdige_tabeller(self):
+        """Til 26.12.2026 tegnet JavaScript listene fra /data/, som robots.txt
+        stenger. Google så «Laster data…» over tomme tabeller."""
+        for rel, merke in (("bevegelser/index.html", "BEV-LISTE"), ("uke/index.html", "UKE-LISTE")):
             side = self._les(rel)
-            self.assertEqual(side.count('<table class="tett-tabell tabell-fast tett-stablet'), antall, rel)
-            self.assertIn('<span class="tett-ticker">${t}</span>', side, rel)
+            self.assertIn(f"<!--{merke}:START-->", side)
+            self.assertNotIn("Laster", side, rel)
+            self.assertNotRegex(side, r"fetch\(", rel)
+            blokk = side.split(f"<!--{merke}:START-->")[1].split(f"<!--{merke}:SLUTT-->")[0]
+            self.assertIn("text-sm", blokk, rel)
             for gammelt in ("font-mono", "uke-rad", "uke-badge", "yieldKlasse", "yieldCls"):
                 self.assertNotIn(gammelt, side, f"{rel}: {gammelt}")
-            # Radene bygges inn i <tbody>, ikke i en <div>-liste.
-            for idn in re.findall(r'<tbody id="([a-z-]+)"', side):
-                self.assertIn(f"getElementById('{idn}')", side, rel)
+        self.assertIn('<script src="/assets/bevegelser.js" defer></script>', self._les("bevegelser/index.html"))
+
+
+class TestUkeOgBevegelser(unittest.TestCase):
+    """/uke/ og /bevegelser/ som ferdig HTML fra datajobben (26.12.2026)."""
+
+    DAG = datetime.date(2026, 12, 7)
+
+    def _aksje(self, t, **k):
+        return dict({"ticker": t, "navn": f"{t} ASA", "pris": 100.0, "utbytte_per_aksje": 5.0, "utbytte_yield": 5.0,
+                     "frekvens": "Årlig", "markedsverdi_mrd": 1, "historiske_utbytter": []}, **k)
+
+    def test_uke_viser_alle_tre_listene(self):
+        html_ = fs.lag_uke_liste([
+            self._aksje("AAA", ex_dato="2026-12-14", annonsert_ex="2026-12-14", annonsert_utbytte=2.5),
+            self._aksje("BBB", betaling_dato="2026-12-10"),
+            self._aksje("CCC", rapport_dato="2026-12-21"),
+            self._aksje("DDD", ex_dato="2026-12-22", rapport_dato="2026-12-22")], self.DAG, "")
+        self.assertIn("Fra 7. desember til 21. desember: én ex-dato, én utbetaling og én rapport", html_)
+        self.assertIn("man. 14. des", html_)
+        self.assertIn("kjøp senest 11. des", html_)
+        self.assertEqual(html_.count("<h2"), 3)
+        self.assertNotIn("DDD", html_)
+
+    def test_uke_uten_hendelser(self):
+        html_ = fs.lag_uke_liste([self._aksje("AAA")], self.DAG, "")
+        self.assertIn("ingen ex-datoer, ingen utbetalinger og ingen rapporter", html_)
+        self.assertIn("/utbyttekalender/", html_)
+        self.assertNotIn("<table", html_)
+
+    PRISER = {"AAA": {"pris": 1434.5, "endring_pct": 2.345, "dato": "2026-12-04"},
+              "BBB": {"pris": 50.0, "endring_pct": -1.004, "dato": "2026-12-04"},
+              "CCC": {"pris": 20.0, "endring_pct": 0.001, "dato": "2026-12-04"},
+              "DDD": {"pris": 10.0, "endring_pct": 9.9, "dato": "2026-12-03"},
+              "UKJENT": {"pris": 10.0, "endring_pct": 9.9, "dato": "2026-12-04"}}
+
+    def test_bevegelser_tar_bare_nyeste_borsdag(self):
+        aksjer = [self._aksje(t) for t in ("AAA", "BBB", "CCC", "DDD")]
+        dag, rader, opp, ned, flat = fs.bevegelser_utvalg(aksjer, self.PRISER)
+        self.assertEqual(dag, "2026-12-04")
+        self.assertEqual([a["ticker"] for a, _ in rader], ["AAA", "CCC", "BBB"])
+        self.assertEqual(([a["ticker"] for a, _ in opp], [a["ticker"] for a, _ in ned], flat), (["AAA"], ["BBB"], 1))
+        html_ = fs.lag_bevegelser(aksjer, self.PRISER, "2026-12-04T16:00:00Z")
+        self.assertIn("fredag 4. desember", html_)
+        # Den samme raden står i tests/bevegelser.test.js. Endres den ene, må den andre følge.
+        self.assertIn('<tr><td><a href="/aksjer/BBB/"><span class="tett-ticker">BBB</span><span class="tett-navn">BBB</span></a></td>'
+                      '<td class="tall tett-idag"><span class="tett-ned">−1,00\xa0%</span></td><td class="tall">50,00</td>'
+                      '<td class="tall tett-yield">10,00\xa0%</td></tr>', html_)
+        self.assertIn("1\xa0434,50", html_)
+
+    def test_uten_kurser(self):
+        self.assertIn("ikke hentet ennå", fs.lag_bevegelser([self._aksje("AAA")], {}, ""))
 
 
 class TestTabellForst(unittest.TestCase):

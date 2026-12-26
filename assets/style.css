@@ -1808,6 +1808,10 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
 .site-nav .google-auto-placed { flex: 0 0 100%; order: 99; min-width: 0; max-width: 100%; }
 .site-nav:has(.google-auto-placed) { position: static; }
 
+/* Celler med flere linjer (ex-dato, siste kjøpsdag, beløp) på /uke/ og
+   /en/this-week/: teksten lå helt inntil strekene. */
+.tett-auto td.tall:has(br) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+
 /* ── ANNONSEPLASS UTEN ANNONSE ─────────────────────────────────────────────
    Google holder av plass før den vet om det finnes en annonse. Uten annonse
    ble plassen stående tom: 280 px midt i kursfeltet på PC og over 400 px

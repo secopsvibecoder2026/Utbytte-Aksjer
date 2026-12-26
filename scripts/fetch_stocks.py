@@ -13719,6 +13719,8 @@ def main():
     oppdater_rundet_antall_i_sider(resultater, root_dir)
     oppdater_aarstall_i_sider(root_dir)
     oppdater_forside_uka(resultater, root_dir)
+    oppdater_uke_side(resultater, root_dir)
+    oppdater_bevegelser(resultater, root_dir)
     oppdater_forside_liste(resultater, root_dir)
     oppdater_forside_topp(resultater, root_dir, osebx=output.get("osebx_historikk"))
     oppdater_sokefiler(resultater, root_dir)
@@ -14847,6 +14849,196 @@ def oppdater_forside_uka(aksjer, root_dir: str, i_dag=None, hentet=None):
     with open(sti, "w", encoding="utf-8") as f:
         f.write(nytt)
     return True
+
+
+# ── /uke/ og /bevegelser/ som ferdig HTML (26.12.2026) ───────────────────────
+# Begge sidene tegnet listene med JavaScript fra /data/. robots.txt stenger
+# /data/, og Google bruker den lengste regelen som treffer, så søkemotoren så
+# «Laster data…» over tomme tabeller. De engelske utgavene var ferdige tabeller
+# fra dag én. Nå skriver datajobben de norske også. Bare /bevegelser/ har et
+# skript igjen (assets/bevegelser.js), som bytter tabellene når prisjobben har
+# en nyere børsdag eller nyere kurser enn siden.
+
+UKE_DAGER = 14
+BEVEGELSER_TOPP = 10
+_MND_LANG = ["januar", "februar", "mars", "april", "mai", "juni", "juli",
+             "august", "september", "oktober", "november", "desember"]
+_UKEDAG_LANG = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"]
+_GRAA_LITEN = "text-xs text-gray-500 dark:text-gray-400"
+
+
+def _fyll_side(root_dir, rel, navn, blokk):
+    """Bytter det som står mellom <!--NAVN:START--> og <!--NAVN:SLUTT-->. True ved endring."""
+    sti = os.path.join(root_dir, rel)
+    monster = re.compile(rf"<!--{navn}:START-->.*?<!--{navn}:SLUTT-->", re.S)
+    try:
+        with open(sti, encoding="utf-8") as f:
+            innhold = f.read()
+    except OSError:
+        return False
+    if not monster.search(innhold):
+        print(f"  {rel} mangler <!--{navn}:START-->-markøren; siden er ikke oppdatert.")
+        return False
+    nytt = monster.sub(lambda m: f"<!--{navn}:START-->\n{blokk}\n    <!--{navn}:SLUTT-->", innhold, count=1)
+    if nytt == innhold:
+        return False
+    with open(sti, "w", encoding="utf-8") as f:
+        f.write(nytt)
+    return True
+
+
+def _liten_aksjecelle(ticker, navn):
+    import html as _html
+    return (f'<td><a href="/aksjer/{ticker}/"><span class="tett-ticker">{ticker}</span>'
+            f'<span class="tett-navn">{_html.escape(_kort_selskapsnavn(navn) or ticker)}</span></a></td>')
+
+
+def _liten_yield(a, pris=None):
+    rate = _arsrate_til_liste(a) if a else None
+    pris = pris or (a or {}).get("pris") or 0
+    return _pst(rate / pris * 100, 2) if rate and pris > 0 else "–"
+
+
+def _liten_tabell(etikett, hode, rader, idn=""):
+    th = "".join(f'<th scope="col"{" class=" + chr(34) + "tall" + chr(34) if i else ""}>{h}</th>'
+                 for i, h in enumerate(hode))
+    attr = f' id="{idn}"' if idn else ""
+    return "\n".join([
+        f'      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" '
+        f'aria-label="{etikett}">', f"        <thead><tr>{th}</tr></thead>", f"        <tbody{attr}>",
+        *rader, "        </tbody>", "      </table></div>"])
+
+
+def lag_uke_liste(aksjer, i_dag, hentet=None):
+    """Listene på /uke/: de neste to ukene, samme utvalg som /en/this-week/."""
+    h = uka_hendelser(aksjer, i_dag, dager=UKE_DAGER)
+    per = {a.get("ticker"): a for a in aksjer}
+    slutt = i_dag + datetime.timedelta(days=UKE_DAGER)
+
+    def dag(d):
+        return f"{d.day}. {_MND_LANG[d.month - 1]}"
+
+    def antall(n, en, flere):
+        return f"{ {0: 'ingen', 1: 'én'}.get(n, n) } {en if n == 1 else flere}"
+
+    tid = _hentet_oslo(hentet)
+    deler = [
+        f'    <p class="text-sm text-gray-600 dark:text-gray-400 les">Fra {dag(i_dag)} til {dag(slutt)}: '
+        f"{antall(len(h['ex']), 'ex-dato', 'ex-datoer')}, "
+        f"{antall(len(h['utbetaling']), 'utbetaling', 'utbetalinger')} og "
+        f"{antall(len(h['rapport']), 'rapport', 'rapporter')} hos de norske utbytteaksjene."
+        + (f" Tallene er hentet {tid}." if tid else "") + "</p>"]
+
+    def merk(s):
+        return f'<br><span class="tett-merk">{s}</span>'
+
+    def ex_dato(r):
+        k = r["kjop_senest"]
+        s = _kort_dato(r["dato"]) + merk(f"kjøp senest {k.day}. {_MND_KORT[k.month - 1]}")
+        if r.get("belop"):
+            s += merk(_belop_tekst(r["belop"]))
+        return s + (merk("foreslått, ikke vedtatt") if r.get("forslag") else "")
+
+    def seksjon(idn, tittel, forklaring, rader, celle):
+        if not rader:
+            return
+        linjer = [f'          <tr>{_liten_aksjecelle(r["ticker"], r["navn"])}'
+                  f'<td class="tall"><time datetime="{r["dato"].isoformat()}">{celle(r)}</time></td>'
+                  f'<td class="tall tett-yield">{_liten_yield(per.get(r["ticker"]))}</td></tr>' for r in rader]
+        deler.extend([
+            f'    <section id="{idn}" class="space-y-2">',
+            f'      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">{tittel}</h2>',
+            f'      <p class="{_GRAA_LITEN}">{forklaring}</p>',
+            _liten_tabell(tittel, ["Aksje", "Dato", "Yield"], linjer), "    </section>"])
+
+    seksjon("seksjon-ex", "Ex-datoer", "Kjøp senest børsdagen før for å få utbyttet.", h["ex"], ex_dato)
+    seksjon("seksjon-bet", "Utbetalinger", "Pengene kommer på kontoen denne dagen.", h["utbetaling"],
+            lambda r: _kort_dato(r["dato"]) + (merk(_belop_tekst(r["belop"])) if r.get("belop") else ""))
+    seksjon("seksjon-rap", "Kvartalsrapporter", "Utbyttet meldes som regel sammen med rapporten.",
+            h["rapport"], lambda r: _kort_dato(r["dato"]))
+    if len(deler) == 1:
+        deler.append('    <p class="text-sm text-gray-600 dark:text-gray-400 les">Hele året står i '
+                     '<a href="/utbyttekalender/" class="text-green-700 dark:text-green-400 underline">utbyttekalenderen</a>.</p>')
+    return "\n".join(deler)
+
+
+def oppdater_uke_side(aksjer, root_dir, i_dag=None, hentet=None):
+    return _fyll_side(root_dir, os.path.join("uke", "index.html"), "UKE-LISTE",
+                      lag_uke_liste(aksjer, i_dag or datetime.date.today(),
+                                    hentet if hentet is not None else DATA_SIST_OPPDATERT))
+
+
+def bevegelser_utvalg(aksjer, priser):
+    """(børsdag, rader, opp, ned, uendret). Bare den nyeste børsdagen i priser.json.
+
+    En aksje Yahoo ikke har oppdatert, har gårsdagens endring og hører ikke
+    hjemme blant dagens. Samme regel som bevGrupper() i assets/bevegelser.js.
+    """
+    per = {a["ticker"]: a for a in aksjer if _TICKER_RE.match(a.get("ticker") or "")}
+    rader = [(per[t], p) for t, p in (priser or {}).items()
+             if t in per and isinstance(p, dict) and p.get("dato") and (p.get("pris") or 0) > 0]
+    dag = max((p["dato"] for _, p in rader), default="")
+    rader = sorted(((a, p) for a, p in rader if p["dato"] == dag and p.get("endring_pct") is not None),
+                   key=lambda x: (-x[1]["endring_pct"], x[0]["ticker"]))
+    opp = [x for x in rader if round(x[1]["endring_pct"], 2) > 0]
+    ned = [x for x in rader if round(x[1]["endring_pct"], 2) < 0][::-1]
+    return dag, rader, opp, ned, len(rader) - len(opp) - len(ned)
+
+
+def lag_bevegelser(aksjer, priser, oppdatert=""):
+    """Listene på /bevegelser/, ferdig utfylt. `oppdatert` er tiden i priser.json."""
+    dag, rader, opp, ned, flat = bevegelser_utvalg(aksjer, priser)
+    d = _iso_dato(dag)
+    if not rader or not d:
+        return ('    <p id="undertittel" class="text-sm text-gray-600 dark:text-gray-400">'
+                "Kursene er ikke hentet ennå. Prøv igjen etter børsåpning.</p>")
+    naar = f"{_UKEDAG_LANG[d.weekday()]} {d.day}. {_MND_LANG[d.month - 1]}"
+
+    def rute(idn, tall, tekst, farge):
+        return (f'      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center">'
+                f'<div class="text-2xl font-bold {farge}" id="{idn}">{tall}</div>'
+                f'<div class="{_GRAA_LITEN} mt-0.5">{tekst}</div></div>')
+
+    def linjer(utvalg):
+        return [f"          <tr>{_liten_aksjecelle(a['ticker'], a.get('navn') or '')}"
+                f'<td class="tall tett-idag">{tett_endring_celle({"pct": p["endring_pct"]})}</td>'
+                f'<td class="tall">{_nf_tusen(p["pris"], 2)}</td>'
+                f'<td class="tall tett-yield">{_liten_yield(a, p["pris"])}</td></tr>' for a, p in utvalg]
+
+    def seksjon(idn, liste, tittel, utvalg):
+        skjult = "" if utvalg else " hidden"
+        return [f'    <section id="{idn}" class="space-y-3"{skjult}>',
+                f'      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">{tittel}</h2>',
+                _liten_tabell(tittel, ["Aksje", "Endring", "Kurs", "Yield"], linjer(utvalg), liste), "    </section>"]
+
+    # Navn og årsrate til skriptet, så det slipper å hente hele aksjer.json.
+    info = {a["ticker"]: [_kort_selskapsnavn(a.get("navn") or "") or a["ticker"], round(_arsrate_til_liste(a) or 0, 4)]
+            for a in aksjer if _TICKER_RE.match(a.get("ticker") or "")}
+    data = json.dumps(info, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return "\n".join([
+        f'    <p id="undertittel" class="text-sm text-gray-600 dark:text-gray-400" data-oppdatert="{oppdatert}" data-dag="{dag}">'
+        f"Endring fra forrige sluttkurs, {naar}.</p>",
+        '    <div class="grid grid-cols-3 gap-3">',
+        rute("stat-vinnere", len(opp), "Stiger", "text-green-700 dark:text-green-400"),
+        rute("stat-uendret", flat, "Uendret", "text-gray-600 dark:text-gray-300"),
+        rute("stat-tapere", len(ned), "Faller", "text-red-600 dark:text-red-400"), "    </div>",
+        *seksjon("seksjon-vinnere", "vinnere-liste", "Steg mest", opp[:BEVEGELSER_TOPP]),
+        *seksjon("seksjon-tapere", "tapere-liste", "Falt mest", ned[:BEVEGELSER_TOPP]),
+        *seksjon("seksjon-alle", "alle-liste", "Alle bevegelser", rader),
+        f'    <script type="application/json" id="bev-data">{data}</script>'])
+
+
+def oppdater_bevegelser(aksjer, root_dir):
+    try:
+        with open(os.path.join(root_dir, "data", "priser.json"), encoding="utf-8") as f:
+            data = json.load(f) or {}
+    except (OSError, ValueError):
+        return False
+    oppdatert = str(data.get("oppdatert") or "")
+    if not re.fullmatch(r"[0-9T:.Z+-]*", oppdatert):
+        oppdatert = ""
+    return _fyll_side(root_dir, os.path.join("bevegelser", "index.html"), "BEV-LISTE",
+                      lag_bevegelser(aksjer, data.get("aksjer"), oppdatert))
 
 
 # ── Utbytteaksjene på forsiden (SEO 26.11.2026) ──────────────────────────────
