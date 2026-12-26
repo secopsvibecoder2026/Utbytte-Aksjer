@@ -9116,3 +9116,24 @@ limit is 4,5:1. Now there are none.
   translations, whose checksums were set again in the same run.
 
 Test: `TestGraaTekst`.
+
+## One share image per stock (2026-12-26)
+
+682 pages had the same `og:image`. The data job now draws `deling.png` beside
+each stock page in both languages (`scripts/delingsbilder.py`), and the report
+page uses the same one. Other pages keep `assets/og-bilde.png`.
+
+- **No price and no yield.** Facebook keeps the image for a long time. It holds
+  the name, the next ex-date with the announced amount and the last day to buy,
+  or the usual ex-months, and the year band. Without a running dividend it says
+  «Se hva selskapet har betalt».
+- **Drawn only when the content is new.** `innhold()` is pure, its checksum is
+  stored in the PNG and in the address (`?v=`). First run 294 files, 5,3 MB, about
+  half a minute; after that only what has changed. Raise `MAL` when the drawing
+  changes.
+- Needs Pillow (`requirements.txt`). Without it, or on an error, the job goes on
+  and the page uses the shared image.
+- `scripts/deling/Inter-latin.ttf` is our own woff2 unpacked, since Pillow cannot
+  read woff2.
+
+Tests: `scripts/test_delingsbilder.py` (7).

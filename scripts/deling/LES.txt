@@ -1,0 +1,3 @@
+Inter-latin.ttf er assets/fonts/inter-latin-wght-normal.woff2 pakket ut til TTF,
+siden Pillow ikke leser woff2. Samme tegnutvalg og samme lisens (SIL OFL, se
+assets/fonts/LICENSE-Inter.txt). Brukes bare av scripts/delingsbilder.py.

@@ -9515,6 +9515,8 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb", utbetalinger=None):
 
 
 def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None):
+    import delingsbilder
+    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
     ticker  = a["ticker"]
     navn    = a["navn"]
     sektor  = a.get("sektor") or "—"
@@ -9801,15 +9803,13 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   <meta property="og:description" content="{meta_desc}"/>
   <meta property="og:url" content="https://exday.no/aksjer/{ticker}/"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  {bilde_meta}
   <meta property="og:locale" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="{sidetittel}"/>
   <meta name="twitter:description" content="{meta_desc}"/>
-  <meta name="twitter:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta name="twitter:image" content="{bilde_url}"/>
   <script type="application/ld+json">{json_ld}</script>
   {faq_jsonld}
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -9962,6 +9962,10 @@ def generer_aksjesider(aksjer, root_dir):
     sektor_snitt = sektorsnitt_per_sektor(sektor_map)
     import kvartalsrapport as kr
     rapporter = kr.les_rapporter(root_dir)
+    # Før sidene, siden de lenker til bildet bare når det finnes.
+    import delingsbilder
+    n = delingsbilder.lag_bilder(aksjer, root_dir)
+    print(f"Delingsbilder: {n} nye")
 
     for a in aksjer:
         ticker = a["ticker"]
@@ -12534,7 +12538,9 @@ def _rapport_utbytte_naa(a, today):
 
 
 def _rapportside_html(a, rapporter, today):
+    import delingsbilder
     import kvartalsrapport as kr
+    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
     ticker = a["ticker"]
     kort = _kort_selskapsnavn(a["navn"])
     nyeste = rapporter[0]
@@ -12657,15 +12663,13 @@ def _rapportside_html(a, rapporter, today):
   <meta property="og:description" content="{html.escape(desc, quote=True)}"/>
   <meta property="og:url" content="{url}"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  {bilde_meta}
   <meta property="og:locale" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="{html.escape(tittel, quote=True)}"/>
   <meta name="twitter:description" content="{html.escape(desc, quote=True)}"/>
-  <meta name="twitter:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta name="twitter:image" content="{bilde_url}"/>
   <script type="application/ld+json">{json_ld}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
