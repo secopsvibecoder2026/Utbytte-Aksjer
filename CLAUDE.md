@@ -9213,6 +9213,18 @@ never as an English copy: the copies are what drifted.
   are read from the rows in the page's language. The explanation, the planning
   text and the FAQ are the Norwegian page's own HTML, translated as `side
   kalender` (`DELTEKSTER`). English CSV uses commas and decimal points.
+- **The stock pages (2026-12-26)** are built by `aksjeside_innhold(…, o)`. `o` is a
+  `Sprak`: `fs.NB` for Norwegian, `engelsk.EN` for English. A sentence is written
+  `o("Yielden på {yield_} er …", yield_=o.pst(yield_, 1))`; the Norwegian sentence is
+  the key, and the English one stands in `scripts/aksjetekster_en.py`. The rules for
+  when a sentence shows therefore exist once. **Change or add a sentence, and change
+  the English one in the same commit**: `TestAksjetekster` fails on a missing, unused
+  or mismatched one. Numbers, dates and names go through the methods on `o`, never
+  `_pst()` or `_nf()` directly. Only «Tax for investors outside Norway» exists on the
+  English page alone. The event texts in `tickers.json` are translated as
+  `oversett.py --skriv hendelse TICKER`; an untranslated one points to the notice.
+- «Les mer» with links to the articles stands on both, and `kursferskhet.js` warns
+  about an old price in both languages.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by

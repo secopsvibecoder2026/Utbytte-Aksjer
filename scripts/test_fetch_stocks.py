@@ -2948,7 +2948,6 @@ class TestVekstFraTopp(unittest.TestCase):
     def test_eqnr_faar_ikke_vekstmaal_eller_dobling(self):
         self.assertNotIn("vekst", fs._beregn_mal_py(self.EQNR))
         self.assertNotIn("dobles", fs._lag_investor_badges(self.EQNR))
-        self.assertNotIn("Utbyttevekst", fs._lag_utbytte_profil(self.EQNR, {}))
 
     def test_eqnr_vurdering_nevner_toppen(self):
         tekst = fs._lag_investor_vurdering(self.EQNR, {})

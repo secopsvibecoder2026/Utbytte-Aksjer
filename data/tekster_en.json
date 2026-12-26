@@ -1298,5 +1298,27 @@
       "tekst": "{\n \"resultat\": \"Yara's EBITDA before special items, that is operating profit before depreciation, was 675 million dollars in the third quarter, against 804 million in the same quarter last year. The company explains the fall of 16% with higher gas costs in Europe and lower deliveries, which more than outweighed higher prices. Total deliveries were 4% lower than last year. Net profit was 199 million dollars, against 320 million. The company calls the result solid.\",\n \"nokkeltall\": [\n  {\n   \"navn\": \"EBITDA before special items\",\n   \"naa\": \"675 million USD\",\n   \"forrige\": \"804 million USD\"\n  },\n  {\n   \"navn\": \"Net profit\",\n   \"naa\": \"199 million USD\",\n   \"forrige\": \"320 million USD\"\n  },\n  {\n   \"navn\": \"Earnings per share\",\n   \"naa\": \"0.78 USD\",\n   \"forrige\": \"1.25 USD\"\n  },\n  {\n   \"navn\": \"Cash flow from operations\",\n   \"naa\": \"365 million USD\",\n   \"forrige\": \"343 million USD\"\n  },\n  {\n   \"navn\": \"Deliveries\",\n   \"naa\": \"7,839 thousand tonnes\",\n   \"forrige\": \"8,173 thousand tonnes\"\n  }\n ],\n \"utbytte\": \"Yara pays a dividend once a year. The third quarter report says nothing about the dividend for 2026. The dividend for 2025 was 22 kroner per share and was paid in May.\",\n \"plan\": \"The report says nothing about the dividend policy. The capital policy is to create as much value as possible for shareholders and to keep net debt at 1.5 to 2.0 times EBITDA before special items in the medium to long term. At the end of the quarter the ratio was 0.93.\",\n \"ellers\": [\n  \"Yara is buying the Gulf Coast Ammonia plant in the United States and expects the deal to be completed by the end of 2026. The company says it will then be as exposed to American as to European gas prices.\",\n  \"Based on forward prices as of 13 October, the company estimates that the gas cost in the fourth quarter will be 450 million dollars higher than a year earlier.\"\n ]\n}",
       "kilde": "2664814a10cdb861"
     }
+  },
+  "hendelse": {
+    "ENH": {
+      "tekst": "SED Energy Holdings and Ventura Offshore have entered into a letter of intent to merge through a share exchange. SED Energy Holdings is to be the listed parent company afterwards. There is no final agreement yet. In its report for the third quarter the company writes that the distributions for the second half of 2026 are deferred until the merger is completed, because the agreements do not permit distributions before that. The distribution for the second quarter stands.",
+      "kilde": "8baf4fb9b07e82a4"
+    },
+    "HAFNI": {
+      "tekst": "The board has decided to pay the dividend for the third quarter of 2026 in TORM shares, not in cash: about 0.0380 TORM shares per Hafnia share, or one TORM share for every 26.3 Hafnia shares. The company says that the distribution covers the regular dividend for both the third and the fourth quarter. The ex-dividend date on Oslo Børs is 17 December 2026, and the shares are delivered around 5 January 2027 through DTC, the American securities depository. Fractions of a share are paid in cash, and anyone who cannot receive shares there should read the company's information document. The annual rate on this page is the cash dividend paid over the last twelve months, and it falls as the old payments drop out, until the company pays in cash again.",
+      "kilde": "4182162d4bada4d8"
+    },
+    "NISB": {
+      "tekst": "The boards of Nidaros Sparebank and Stadsbygd Sparebank have adopted a plan to merge the banks. Nidaros Sparebank will be the acquiring bank, and the name of the merged bank has not been decided. The bank converts its primary capital into equity certificates for a new savings bank foundation, and after the merger today's holders of equity certificates in Nidaros will own about 22 percent of the equity share capital. The board of trustees in Nidaros and the general meeting in Stadsbygd approved the merger on 15 December 2026. The Financial Supervisory Authority must approve it, and the banks aim to complete the merger around 2 August 2027.",
+      "kilde": "5ce1260cf96a6831"
+    },
+    "SKUE": {
+      "tekst": "The boards of the savings banks Skue Sparebank and Romerike Sparebank adopted a plan to merge the banks on 29 October. Skue Sparebank will be the acquiring bank and continue under its own name, and holders of equity certificates in Romerike Sparebank will receive new equity certificates in Skue Sparebank. The exchange ratio is 61.95 percent to Skue Sparebank and 38.05 percent to Romerike Sparebank. The general meeting and the board of representatives in both banks approved the merger on 8 December 2026. It still requires permission from the Financial Supervisory Authority and clearance from the Competition Authority, and it is planned to be completed on 1 September 2027.",
+      "kilde": "6bcb38e9b62c91fa"
+    },
+    "TRSB": {
+      "tekst": "The general meetings of the savings banks Trøndelag Sparebank and Ørland Sparebank have approved the merger of the banks. Ørland Sparebank is transferred to Trøndelag Sparebank, which continues under its own name, and holders of equity certificates in Ørland Sparebank will receive new equity certificates in Trøndelag Sparebank. The Competition Authority has cleared the merger, and the banks aim to complete it around 4 May 2027. The Financial Supervisory Authority must still approve it.",
+      "kilde": "d74ba5cfbbf084c6"
+    }
   }
 }

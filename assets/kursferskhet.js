@@ -13,8 +13,12 @@
    kan ikke være uenige om påske og jul. */
 
 const KURS_MAKS_BORSDAGER = 1;
-const KF_MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
-  'august', 'september', 'oktober', 'november', 'desember'];
+const KF_MND = {
+  nb: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
+    'august', 'september', 'oktober', 'november', 'desember'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'],
+};
 
 function kfOsloNaa(naa) {
   const deler = new Intl.DateTimeFormat('en-CA', {
@@ -61,9 +65,20 @@ function kursEtterslep(kursdag, naa, fridager) {
   return n > KURS_MAKS_BORSDAGER ? n : 0;
 }
 
-function kfDatoLang(iso) {
+function kfDatoLang(iso, sprak) {
   const [a, m, d] = iso.split('-').map(Number);
-  return `${d}. ${KF_MND[m - 1]} ${a}`;
+  return sprak === 'en' ? `${d} ${KF_MND.en[m - 1]} ${a}` : `${d}. ${KF_MND.nb[m - 1]} ${a}`;
+}
+
+/** Teksten i varselet, på språket siden har (<html lang>). */
+function kfTekst(kursdag, sprak) {
+  return sprak === 'en'
+    ? `The price on this page is from ${kfDatoLang(kursdag, 'en')}, and the page has not been `
+      + 'updated since. The price and the dividend yield may have changed. '
+      + 'Check the latest price with your broker.'
+    : `Kursen på denne siden er fra ${kfDatoLang(kursdag)}, og siden er ikke `
+      + 'oppdatert siden da. Kurs og direkteavkastning kan ha endret seg. '
+      + 'Sjekk siste kurs i appen eller hos megleren din.';
 }
 
 function kfVis() {
@@ -72,9 +87,7 @@ function kfVis() {
   const kursdag = el.dataset.kursdag;
   const fridager = new Set((el.dataset.fridager || '').split(',').filter(Boolean));
   if (!kursEtterslep(kursdag, new Date(), fridager)) return;
-  el.textContent = `Kursen på denne siden er fra ${kfDatoLang(kursdag)}, og siden er ikke `
-    + 'oppdatert siden da. Kurs og direkteavkastning kan ha endret seg. '
-    + 'Sjekk siste kurs i appen eller hos megleren din.';
+  el.textContent = kfTekst(kursdag, document.documentElement.lang === 'en' ? 'en' : 'nb');
   el.hidden = false;
 }
 
@@ -84,5 +97,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { kursEtterslep, kfGjeldendeBorsdag, kfBorsdagerEtter, kfErBorsdag, kfOsloNaa, KURS_MAKS_BORSDAGER };
+  module.exports = { kursEtterslep, kfGjeldendeBorsdag, kfBorsdagerEtter, kfErBorsdag, kfOsloNaa, kfTekst, KURS_MAKS_BORSDAGER };
 }

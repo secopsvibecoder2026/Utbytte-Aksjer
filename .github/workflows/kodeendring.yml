@@ -35,6 +35,7 @@ on:
       # Engelske sider (2026-12-12): en flettet bunke oversettelser gir nye
       # sider under /en/stocks/, og de bygges bare av datajobben.
       - "scripts/engelsk.py"
+      - "scripts/aksjetekster_en.py"
       - "scripts/oversett.py"
       - "data/tekster_en.json"
       - "data/ordliste_en.json"

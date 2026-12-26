@@ -18,7 +18,8 @@ grunnrenteskatt.
   med én blank linje). Behold avsnittene.
 - **Ikke** tall, nøkkeltall, datoer, FAQ eller rapporter. Det som har tall,
   bygges av `scripts/engelsk.py` fra dataene, med de samme reglene som den
-  norske siden. Rapportene skrives senere rett fra kilden på engelsk.
+  norske siden. Setningene på aksjesiden står i `scripts/aksjetekster_en.py`,
+  med den norske som nøkkel. Rapportene oversettes med `rapport EQNR/2026-Q3`.
 
 ## Regler
 
@@ -53,7 +54,8 @@ grunnrenteskatt.
    norske kilden er endret («utdatert») før en ny. Ta det eieren ber om,
    ellers køen. Høyst ti selskapstekster eller fem sektortekster per bunke.
 2. **Les kilden.** `python scripts/oversett.py --kilde selskap EQNR` (eller
-   `sektor Finans`) skriver den norske teksten og ordlistetermene som må med.
+   `sektor Finans`, eller `hendelse SKUE` for boksen om en fusjon, et bud
+   eller en pause) skriver den norske teksten og ordlistetermene som må med.
 3. **Skriv oversettelsen** til en fil i scratchpad-katalogen, og lagre:
    `python scripts/oversett.py --skriv selskap EQNR fil.txt`. Den lagrer bare
    når alt er i orden: lengde, ingen tall eller årstall som ikke står i
