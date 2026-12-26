@@ -2130,7 +2130,8 @@ FORSIDE_BESKR = ("Free overview of dividend stocks on Oslo Børs: yield, dividen
 # Samme seksjoner i samme rekkefølge og med samme klasser som index.html:
 # toppen med søk, tre tall og OSEBX, de to listene, «This week» og sektorene.
 # Stilene leses fra den norske forsidens egen <style>, så de to ikke kan gli
-# fra hverandre. Verktøy og artikler finnes bare på norsk og står ikke her.
+# fra hverandre. Delene etter «This week» er den norske HTML-en med engelsk
+# tekst (_forside_tekst_en(), 26.12.2026).
 
 def _forside_stil(root_dir):
     """Den første <style>-blokken i den norske forsiden, eller ""."""
@@ -2278,15 +2279,33 @@ def _uka_en(aksjer, today):
         '  <section class="side-bred py-8 sm:py-10" aria-labelledby="uka-tittel">',
         '    <div class="flex items-center justify-between mb-2">',
         '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">This week on Oslo Børs</h2>',
-        '      <a href="/en/this-week/" class="inline-flex items-center min-h-11 text-sm text-green-700 dark:text-green-400 hover:underline">Next two weeks</a>',
+        '      <a href="/en/this-week/" class="inline-flex items-center min-h-11 text-sm hover:underline font-medium text-green-700 dark:text-green-400">The whole week →</a>',
         "    </div>",
-        f'    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">The next seven days from {dato(today.isoformat())}.</p>',
+        f'    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">The next seven days from {dato(today.isoformat())}.'
+        + (f" The figures were fetched on {hentet_dato(fs.DATA_SIST_OPPDATERT)}." if fs.DATA_SIST_OPPDATERT else "") + '</p>',
         '    <div class="grid gap-4 sm:grid-cols-3">', *kortene, "    </div>", "  </section>"])
 
 
 _IKONFLATE = ("background:var(--ib);color:var(--ib-c);align-self:flex-start;flex-shrink:0;width:2.25rem;"
               "height:2.25rem;min-width:2.25rem;border-radius:0.5rem;display:flex;align-items:center;"
               "justify-content:center;")
+
+
+def _forside_artikler_en():
+    """De nyeste engelske artiklene som kort, som «Siste artikler» på den norske forsiden."""
+    return fs.lag_artikkel_kort([
+        {"slug": f"/en/{slug}/", "tittel": cfg["artikkel"], "ingress": cfg["beskr"], "meta": dato(pub), "tags": []}
+        for slug, cfg, pub in artikler_en()[:fs.FORSIDE_ARTIKLER]])
+
+
+def _forside_tekst_en(aksjer, today):
+    """Sektorene, verktøyene, artiklene, forklaringen og FAQ: den norske forsidens
+    egen HTML med engelsk tekst, gjennom porten i oversett.py."""
+    import oversett
+    tekst = ((oversett.tekster().get("side") or {}).get("forside") or {}).get("tekst") or ""
+    tekst = _fyll_markorer(tekst, fs.antall_verdier(aksjer))
+    return (tekst.replace("<!--ARTIKLER-->", "\n" + _forside_artikler_en() + "\n")
+            .replace("<!--AAR-->", f" {kalenderaar_en(today)}"))
 
 
 def _sektorkort_en(aksjer, lenke=True):
@@ -2333,15 +2352,15 @@ def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
     today = datetime.date.fromisoformat(str(today)[:10])
     kurs, priser = fs.tett_kursdata(fs.forside_utvalg(aksjer), root_dir)
     _, ld = _smule([("English", FORSIDE_URL)])
+    tekst = _forside_tekst_en(aksjer, today)
     innhold = f"""  <section class="forside-topp border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
     <div class="side-bred py-8 sm:py-10">
       <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-3">
         Norwegian dividend stocks: yield, ex-dates and history
       </h1>
       <p class="topp-ingress text-gray-600 dark:text-gray-400 leading-relaxed text-sm sm:text-base les">
-        A free overview of dividend-paying companies on {_markedsplass_en(aksjer)}: the annual dividend
-        per share, the yield at today's price, when the shares go ex-dividend and what each company has
-        actually paid. Each company page explains the withholding tax for investors outside Norway.
+        See which stocks on Oslo Børs pay a dividend, the last day you can buy, and what the
+        companies have actually paid. Free, with no login.
       </p>
 {_SOK_SKJEMA}
 {_topp_en(aksjer, today, osebx)}
@@ -2352,9 +2371,9 @@ def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
 
 {_uka_en(aksjer, today)}
 
-{_sektorkort_en(aksjer)}"""
+{tekst}"""
     return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold,
-                     ekstra_head=_forside_stil(root_dir), ramme=False,
+                     ekstra_head=_forside_stil(root_dir), ramme=False, ekstra_ld=_faq_ld(tekst),
                      ekstra_skript='\n<script src="/assets/forside-sok.js" defer></script>' + KURSTABELL)
 
 
@@ -2538,11 +2557,17 @@ FASTE_SIDER = {
 _MARKOR = re.compile(r"(<!--N:(\w+)-->)(.*?)(<!--/N-->)", re.S)
 
 
+# Tekst som oversettes gjennom den samme porten, men som ikke er en egen side:
+# forsiden etter «Denne uka», satt inn av forside_side_en() (26.12.2026).
+DELTEKSTER = {"forside": {"nb": "/"}}
+SIDEKILDER = {**FASTE_SIDER, **DELTEKSTER}
+
+
 def norsk_side_kilde(slug):
     """Innholdet i den norske siden som oversettes: <body> uten menyen,
     brødsmulen, skript, stil og bunnteksten, og med tellemarkørene tømt, så et
     nytt antall aksjer ikke gjør oversettelsen utdatert."""
-    nb = FASTE_SIDER[slug]["nb"]
+    nb = SIDEKILDER[slug]["nb"]
     sti = os.path.join(ROT, nb.strip("/"), "index.html")
     try:
         with open(sti, encoding="utf-8") as f:
@@ -2571,7 +2596,12 @@ def norsk_side_kilde(slug):
     # Tallblokkene i kalenderguiden bygges på engelsk (frekvens_blokker_en()), så
     # innholdet er ikke kilde; ellers ble oversettelsen utdatert ved hver kjøring.
     t = fs._FREKV_MONSTER.sub(lambda m: f"<!--FREKV:{m.group(1)}--><!--/FREKV-->", t)
-    t = re.sub(r"<!--(?!N:|/N|FREKV:|/FREKV).*?-->", "", t, flags=re.S)
+    # Artikkelkortene på forsiden bygges av de engelske artiklene, og årstallet i
+    # lenken til kalenderen settes ved hver kjøring.
+    t = re.sub(r"<!--ARTIKLER:START-->.*?<!--ARTIKLER:SLUTT-->", "<!--ARTIKLER-->", t, flags=re.S)
+    if slug == "forside":
+        t = re.sub(r"(utbyttekalender) \d{4}(?: og \d{4})?", r"\1<!--AAR-->", t)
+    t = re.sub(r"<!--(?!N:|/N|FREKV:|/FREKV|ARTIKLER-->|AAR-->).*?-->", "", t, flags=re.S)
     return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
 
 
