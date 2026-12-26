@@ -9676,7 +9676,9 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     # Alle aksjesider lenker til kalenderen med søkeordet som lenketekst.
     analyse_seksjon += (
         '<p class="kalender-lenke">Alle ex-datoene på Oslo Børs står samlet i '
-        f'<a href="/utbyttekalender/">utbyttekalender {kalenderaar_tekst(datetime.date.today())}</a>.</p>'
+        f'<a href="/utbyttekalender/">utbyttekalender {kalenderaar_tekst(datetime.date.today())}</a>.'
+        + (' Du kan også <a href="/utbyttekalender/#abonner">få dem i din egen kalender</a>.'
+           if _har_kommende_ex(a, datetime.date.today()) else "") + '</p>'
     )
 
     nokkeltal_seksjon = (
@@ -14114,6 +14116,48 @@ def kalender_snarveier(lenker, etikett):
             + "</nav>")
 
 
+_ABONNER_TEKST = {
+    "nb": ("Få ex-datoene i kalenderen din",
+           "Nye ex-datoer kommer inn av seg selv når selskapene melder dem.",
+           "iPhone, iPad og Mac", "Google Kalender",
+           "Outlook og andre: velg å abonnere på en kalender fra nettet, og lim inn adressen",
+           "Fila har en påminnelse klokka ni dagen før siste kjøpsdag. Google Kalender hopper "
+           "ofte over slike påminnelser, så legg inn et eget varsel på kalenderen der."),
+    "en": ("Get the ex-dividend dates in your calendar",
+           "New dates come in by themselves when the companies announce them.",
+           "iPhone, iPad and Mac", "Google Calendar",
+           "Outlook and others: choose to subscribe to a calendar from the web, and paste the address",
+           "The feed has a reminder at nine in the morning, the day before the last day to buy. "
+           "Google Calendar often drops such reminders, so set a notification on the calendar there."),
+}
+
+
+def _har_kommende_ex(a, i_dag):
+    """Ex-datoen ligger foran oss, så det er tid til å kjøpe eller bli varslet."""
+    return str(a.get("ex_dato") or "") > i_dag.isoformat()
+
+
+def kalender_abonnement(adresse, sprak="nb"):
+    """Boksen med kalenderabonnementet, på begge språk. Ren funksjon.
+
+    Fila har ligget der siden november uten at den norske kalenderen lenket til
+    den (rettet 26.12.2026). webcal:// åpner kalenderen på Apple-enheter. Google
+    har ingen dokumentert lenke, men denne formen brukes av andre og viser et
+    spørsmål før noe legges til. Resten limer inn adressen.
+    """
+    tittel, hva, apple, google, andre, varsel = _ABONNER_TEKST[sprak]
+    webcal = "webcal://" + adresse.split("://", 1)[1]
+    google_url = ("https://calendar.google.com/calendar/render?cid="
+                  + urllib.parse.quote(webcal, safe=""))
+    return (f'      <details class="kal-abonner"><summary>{tittel}</summary>\n'
+            f'        <div id="abonner" class="les"><p>{hva}</p>\n'
+            f'        <p class="kal-abonner-valg"><a href="{webcal}">{apple}</a>'
+            f'<a href="{google_url}" target="_blank" rel="noopener">{google}</a></p>\n'
+            f'        <p>{andre} <code>{adresse}</code></p>\n'
+            f'        <p>{varsel}</p></div>\n'
+            '      </details>')
+
+
 def lag_kalender_fjoraar(fjor, i_dag):
     """Fjorårets ex-datoer i sin egen tabell under årets. Tom uten rader. Ren funksjon."""
     if not fjor:
@@ -14207,6 +14251,7 @@ def lag_kalender_kropp(rader, i_dag, hentet=None, fjor=()):
         'Du må eie aksjen før ex-datoen for å få utbyttet, så siste dag å kjøpe er børsdagen før. '
         'Her er alle ex-datoene på Oslo Børs og Euronext Growth i år, med beløp, kjøpsfrist og '
         'betalingsdato.</p>',
+        kalender_abonnement("https://exday.no/utbyttekalender/exday.ics"),
         *snarvei,
         '    </div>',
         '    <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">',

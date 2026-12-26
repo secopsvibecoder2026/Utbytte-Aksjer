@@ -7350,6 +7350,35 @@ class TestToppenAvAppen(unittest.TestCase):
         self.assertIn("/logo/exday_logo_inverse.svg", topp.group(0))
 
 
+class TestKalenderabonnement(unittest.TestCase):
+    """Kalenderfila oppdateres av datajobben, men den norske kalenderen lenket
+    ikke til den (26.12.2026)."""
+
+    def test_boksen_paa_begge_spraak(self):
+        for sprak, adresse in (("nb", "https://exday.no/utbyttekalender/exday.ics"),
+                               ("en", "https://exday.no/en/dividend-calendar/exday.ics")):
+            boks = fs.kalender_abonnement(adresse, sprak)
+            sti = adresse.split("://")[1]
+            self.assertIn(f'href="webcal://{sti}"', boks)
+            self.assertIn("render?cid=webcal%3A%2F%2F" + sti.replace("/", "%2F"), boks)
+            self.assertIn(f"<code>{adresse}</code>", boks)
+        self.assertNotIn("kalender", fs.kalender_abonnement("https://exday.no/x.ics", "en"))
+
+    def test_staar_over_tabellen(self):
+        rader = fs.kalender_rader(TestSidetopp.AKSJER, TestSidetopp.I_DAG)
+        kropp = fs.lag_kalender_kropp(rader, TestSidetopp.I_DAG)
+        self.assertLess(kropp.index('class="kal-abonner"'), kropp.index("<table"))
+        self.assertEqual(kropp.count('id="abonner"'), 1)
+
+    def test_aksjesiden_lenker_bare_naar_en_ex_dato_er_foran(self):
+        i_dag = datetime.date.today()
+        lenke = 'href="/utbyttekalender/#abonner"'
+        for dager, venter in ((10, True), (0, False), (-10, False), (None, False)):
+            a = dict(TestSidetopp.AKSJER[0])
+            a["ex_dato"] = (i_dag + datetime.timedelta(days=dager)).isoformat() if dager is not None else None
+            self.assertEqual(lenke in fs._aksje_side_html(a, str(i_dag)), venter, dager)
+
+
 class TestTomAnnonseplass(unittest.TestCase):
     """26.12.2026 sto det tomme annonseplasser midt i kursfeltet og over
     overskriften på forsiden. Google merker dem selv som «unfilled»."""
