@@ -687,6 +687,38 @@ class TestListeneMatcherNorsk(unittest.TestCase):
         self.assertIn("data-kurstid", side)
         self.assertIn('src="/assets/kurstabell.js"', side)
 
+    def _samme_oppbygning(self, nb, side):
+        """Taggene med klasser i <main>, uten attributter: teksten er det
+        eneste som får skille de to."""
+        def skjelett(x):
+            x = x[x.index("<main>"):x.index("</main>")]
+            x = re.sub(r"<svg.*?</svg>", "", x, flags=re.S)
+            return re.findall(r'<(?:/?(?:section|nav|h[1-6]|dl|dt|table|div)\b)(?: class="[^"]*")?', x)
+        self.assertEqual(skjelett(nb), skjelett(side))
+
+    def test_oversikten_er_bygget_likt(self):
+        """/en/stocks/ manglet hero, tallruter, snarveier, kortene og sektorene."""
+        import tempfile
+        rot = tempfile.mkdtemp()
+        with unittest.mock.patch.object(fs, "_aksje_side_html", return_value=""):
+            fs.generer_aksjesider(self.data, rot)
+        with open(os.path.join(rot, "aksjer", "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        side = en.oversikt_side_en(self.data, DAG)
+        self._samme_oppbygning(nb, side)
+        self.assertEqual(set(fs.OVERSIKT_NB), set(en.OVERSIKT_EN))
+        self.assertIn(fs.OVERSIKT_CSS, side)
+        self.assertIn(fs.OVERSIKT_CSS, nb)
+
+    def test_sektoroversikten_er_bygget_likt(self):
+        sektorer = {}
+        for a in self.data:
+            sektorer.setdefault(a["sektor"], []).append(a)
+        side = en.sektorer_side_en(sektorer, DAG)
+        self._samme_oppbygning(self._nb("sektor"), side)
+        self.assertEqual(set(fs.SEKTOROVERSIKT_NB), set(en.SEKTOROVERSIKT_EN))
+        self.assertIn(fs.SEKTOROVERSIKT_CSS, side)
+
     def test_forsiden(self):
         with open(os.path.join(ROT, "index.html"), encoding="utf-8") as f:
             nb = f.read()
