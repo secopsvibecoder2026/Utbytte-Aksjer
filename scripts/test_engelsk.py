@@ -606,7 +606,7 @@ class TestFellesRamme(unittest.TestCase):
 
     def test_sprakknapp_og_ingen_app_paa_engelsk(self):
         en_ = fs._site_nav_html(sprak="en")
-        self.assertIn('class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>', en_)
+        self.assertIn('class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="NO, norsk versjon">NO</a>', en_)
         self.assertNotIn("site-app-btn", en_)
         self.assertIn('class="site-app-btn"', fs._site_nav_html())
 

@@ -14,6 +14,7 @@ import importlib.util
 import inspect
 import json
 import os
+import subprocess
 import re
 import shutil
 import sys
@@ -7379,6 +7380,53 @@ class TestKalenderabonnement(unittest.TestCase):
             self.assertEqual(lenke in fs._aksje_side_html(a, str(i_dag)), venter, dager)
 
 
+class TestTastaturOgSkjermleser(unittest.TestCase):
+    """Sak 14 i revisjonen 26.12.2026: fokus havnet bak menyen, to felt manglet
+    navn, og nesten ingen side hadde <main>."""
+
+    def test_hver_side_har_en_main_uten_bunnteksten(self):
+        filer = subprocess.check_output(["git", "ls-files", "*.html"], cwd=_REPO, text=True).split()
+        sider = {f: open(os.path.join(_REPO, f), encoding="utf-8").read() for f in filer
+                 if not f.startswith(("aksjer/", "en/", "rapportkalender/", "promo/")) and f != "404.html"}
+        sider = {f: t for f, t in sider.items() if 'class="site-nav"' in t or f == "app/index.html"}
+        sider.update(TestSidetopp._lag_malene(self))
+        sider.pop("utbyttekalender")   # bare den genererte blokken; siden er håndskrevet
+        self.assertGreater(len(sider), 35)
+        for navn, tekst in sider.items():
+            with self.subTest(side=navn):
+                self.assertEqual(len(re.findall(r"<main\b", tekst)), 1)
+                self.assertEqual(tekst.count("</main>"), 1)
+                if "<footer" in tekst:
+                    self.assertLess(tekst.index("</main>"), tekst.rindex("<footer"))
+
+    AKSJER = TestSidetopp.AKSJER
+    I_DAG = TestSidetopp.I_DAG
+
+    def test_menyen_dekker_ikke_det_som_faar_fokus(self):
+        with open(os.path.join(_REPO, "assets", "style.css"), encoding="utf-8") as f:
+            css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+        self.assertIn("html { scroll-padding-top: 4.75rem; }", css)
+        # Legges til scroll-padding, så et anker havner for langt ned.
+        self.assertNotIn("scroll-margin-top", css)
+
+    def test_feltene_har_navn(self):
+        def les(*sti):
+            with open(os.path.join(_REPO, *sti), encoding="utf-8") as f:
+                return f.read()
+        self.assertRegex(les("verktoy", "fire-kalkulator", "index.html"), r'<input id="f-yield-slider"[^>]*aria-label="')
+        self.assertIn('<label for="mobil-sort"', les("app", "index.html"))
+
+    def test_navnet_paa_spraakknappen_begynner_med_teksten(self):
+        # Den som styrer med stemmen, sier det som står på knappen (WCAG 2.5.3).
+        self.assertIn('aria-label="EN, English version">EN</a>', fs._site_nav_html("/", "nb"))
+        self.assertIn('aria-label="NO, norsk versjon">NO</a>', fs._site_nav_html("/en/", "en"))
+
+    def test_tallene_i_en_dl_staar_i_dd(self):
+        for html_ in (fs.lag_forside_topp(self.AKSJER, self.I_DAG), fs._lag_kurshode(self.AKSJER[0], "NOK", "annualisert")):
+            for dl in re.findall(r"(?s)<dl\b.*?</dl>", html_):
+                self.assertNotRegex(dl, r"</dd>\s*<(?!/div>|dd\b)")
+
+
 class TestTomAnnonseplass(unittest.TestCase):
     """26.12.2026 sto det tomme annonseplasser midt i kursfeltet og over
     overskriften på forsiden. Google merker dem selv som «unfilled»."""
@@ -8442,10 +8490,11 @@ class TestRapportsideDesign2511(unittest.TestCase):
     _css = staticmethod(TestRapportUtvikling._css)
 
     def test_hopp_til_rapport_havner_under_menyen(self):
-        css = self._css(self._side([self._q3()]))
-        regel = re.search(r"\n    \.rapport \{([^{}]*)\}", css)
-        self.assertIsNotNone(regel)
-        self.assertRegex(regel.group(1), r"scroll-margin-top:\s*7rem")
+        # Siden 26.12.2026 holder én regel i style.css av plassen til menyen og fanene.
+        with open(os.path.join(_REPO, "assets", "style.css"), encoding="utf-8") as f:
+            css = f.read()
+        self.assertIn("html:has(.ak-tabnav) { scroll-padding-top: 7.5rem; }", css)
+        self.assertNotIn("scroll-margin-top", self._css(self._side([self._q3()])))
 
     def test_forklaringen_er_en_kort_fotnote_rett_under_tabellen(self):
         """Over tabellen var den 254 px grå tekst før første tall ved 390 px (designsjekk 26.11.2026)."""
@@ -9492,7 +9541,7 @@ class TestForsideTopp(unittest.TestCase):
 
     def test_uten_betalere_gir_strek(self):
         blokk = fs.lag_forside_topp([self._a("EEE", 1, 0)], self.I_DAG)
-        self.assertIn("<dd>—</dd>", blokk)
+        self.assertIn("<dd>—<small>", blokk)
 
     def test_sokedata_er_gyldig_json_storst_forst(self):
         k = self._katalog() + [self._a("ZZZ", 1, 3.0, navn="Ond </script> ASA")]

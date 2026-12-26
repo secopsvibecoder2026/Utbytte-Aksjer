@@ -8905,7 +8905,7 @@ def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
         f'</div>'
         f'<dl class="kh-tall">'
         f'<div><dt>Yield{delaar_note}</dt><dd>{_pst(yield_) if yield_ else "—"}</dd></div>'
-        f'<div><dt>Utbytte/aksje{delaar_note}</dt><dd>{_nf(upa, 2)} {valuta}</dd>{upa_note}</div>'
+        f'<div><dt>Utbytte/aksje{delaar_note}</dt><dd>{_nf(upa, 2)} {valuta}{upa_note}</dd></div>'
         f'<div><dt>Ex-dato{forbehold}</dt><dd>{ex_verdi}</dd></div>'
         f'</dl>'
         f'{lag_aarsband(a)}'
@@ -9064,7 +9064,7 @@ AKSJE_SIDE_CSS = r"""
     .kh-tall > div + div { border-left: 1px solid #e5e7eb; }
     .kh-tall dt { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
     .kh-tall dd { font-size: 1.15rem; font-weight: 600; color: #111827; margin-top: 0.15rem; white-space: nowrap; }
-    .kh-note { display: block; font-size: 0.72rem; color: #6b7280; margin-top: 0.1rem; }
+    .kh-note { display: block; font-size: 0.72rem; font-weight: 400; white-space: normal; color: #6b7280; margin-top: 0.1rem; }
     .kh-ukjent { font-weight: 500; color: #6b7280; }
     .kcard-note { font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; }
     .kh-note .kcard-note { opacity: 1; }
@@ -9831,6 +9831,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
 {_site_nav_html(f"/aksjer/{ticker}/")}
 
 <div class="wrap">
+<main>
 
   {brod_html}
 
@@ -9917,6 +9918,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   </div>
 
 {sist_oppdatert_html(a)}
+</main>
 {STANDARD_FOOTER}
 </div>
 
@@ -10224,6 +10226,7 @@ def generer_aksjesider(aksjer, root_dir):
 <body>
 {_site_nav_html("/aksjer/")}
 <div class="wrap">
+<main>
 
   {brod_html}
 
@@ -10338,6 +10341,7 @@ def generer_aksjesider(aksjer, root_dir):
   </section>
 
 {sist_oppdatert_html()}
+</main>
 {STANDARD_FOOTER}
 </div>
 <script src="/assets/kurstabell.js" defer></script>
@@ -10458,12 +10462,12 @@ def _site_nav_html(sti="", sprak="nb"):
     meny = "\n".join(punkter)
     if en:
         handlinger = (_SOK_KNAPP % ("/en/stocks/", "Search for a stock") +
-                      '        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a>'
+                      '        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="NO, norsk versjon">NO</a>'
                       + _SPRAK_SKRIPT % "nb")
     else:
         handlinger = (_SOK_KNAPP % ("/aksjer/", "Søk etter aksje") +
                       '        <a href="/app/" class="site-app-btn" aria-label="Åpne app"><span>Åpne&nbsp;</span>app</a>\n'
-                      '        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a>'
+                      '        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="EN, English version">EN</a>'
                       + _SPRAK_SKRIPT % "en")
     return f"""  <nav class="site-nav" aria-label="{'Main menu' if en else 'Hovedmeny'}">
     <a href="#etter-menyen" class="hopp-lenke">{'Skip to content' if en else 'Hopp til innholdet'}</a>
@@ -11083,6 +11087,7 @@ def generer_sektorsider(aksjer, root_dir):
 <body>
 {_site_nav_html(f"/aksjer/sektor/{slug}/")}
 <div class="wrap">
+<main>
   {brod_html}
   <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{sektor}-aksjer med utbytte</h1>
   <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>
@@ -11097,6 +11102,7 @@ def generer_sektorsider(aksjer, root_dir):
 {analyse_html}
   <div class="cta"><a href="/app/">Åpne full app med filtrering og porteføljekalkulator →</a></div>
 {sist_oppdatert_html()}
+</main>
 {STANDARD_FOOTER}
 </div>
 <script src="/assets/kurstabell.js" defer></script>
@@ -11254,6 +11260,7 @@ def generer_sektorsider(aksjer, root_dir):
 {_site_nav_html("/aksjer/sektor/")}
 
 <div class="wrap">
+<main>
   {brod_html}
 
   <section class="hero">
@@ -11283,6 +11290,7 @@ def generer_sektorsider(aksjer, root_dir):
     ex-datoer der de er kjent, og hva som driver utbyttet i akkurat den sektoren.</p>
   </section>
 {sist_oppdatert_html()}
+</main>
 {STANDARD_FOOTER}
 </div>
 
@@ -11657,6 +11665,7 @@ def generer_topplistesider(aksjer, root_dir):
 <body>
 {_site_nav_html(f"/aksjer/{cfg['slug']}/")}
 <div class="wrap">
+<main>
   {brod_html}
   <h1 class="side-h1">{cfg['h1']}</h1>
   <p class="sub">{cfg['sub']}</p>
@@ -11677,6 +11686,7 @@ def generer_topplistesider(aksjer, root_dir):
     <ul>{relatert_lenker}</ul>
   </div>
 {sist_oppdatert_html()}
+</main>
 {STANDARD_FOOTER}
 </div>
 <script src="/assets/kurstabell.js" defer></script>
@@ -12068,6 +12078,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
 <body>
 {_site_nav_html("/rapportkalender/")}
 <div class="wrap">
+<main>
   {brod_html}
   <h1 class="side-h1">Rapportkalender {aar} — kvartalsrapporter på Oslo Børs</h1>
   <p class="sub les">
@@ -12092,6 +12103,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     <a href="https://exday.no/">Åpne exday.no →</a>
   </div>
 {sist_oppdatert_html()}
+</main>
 {STANDARD_FOOTER}
 </div>
 </body>
@@ -12570,7 +12582,7 @@ def _rapportside_html(a, rapporter, today):
     .sub { color:#4b5563; font-size:0.95rem; margin:0 0 1.25rem; }
     .hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 1.25rem; }
     .hopp a { font-size:0.8rem; border:1px solid #e5e7eb; background:#fff; border-radius:9999px; padding:0.25rem 0.75rem; text-decoration:none; color:#374151; }
-    .rapport { background:#fff; border:1px solid #e5e7eb; border-radius:0.75rem; padding:1.1rem 1.25rem; margin-bottom:1.25rem; scroll-margin-top:7rem; }
+    .rapport { background:#fff; border:1px solid #e5e7eb; border-radius:0.75rem; padding:1.1rem 1.25rem; margin-bottom:1.25rem; }
     .rapport h2 { font-size:1.25rem; margin:0 0 0.15rem; }
     .rapport h2 a { color:inherit; text-decoration:none; }
     .rapport h3 { font-size:0.95rem; margin:1.1rem 0 0.35rem; color:#374151; }
@@ -12660,6 +12672,7 @@ def _rapportside_html(a, rapporter, today):
 <body>
 {_site_nav_html(f"/aksjer/{ticker}/rapporter/")}
 <div class="wrap">
+<main>
   {brod_html}
   <h1 class="side-h1">{html.escape(kort)}: kvartalsrapporter og utbytte</h1>
   <p class="sub les">Det viktigste fra rapportene {html.escape(a["navn"])} ({ticker}) har lagt fram:
@@ -12681,6 +12694,7 @@ def _rapportside_html(a, rapporter, today):
     <p>Utbyttehistorikk, nøkkeltall og ex-datoer for {html.escape(kort)}</p>
     <a href="/aksjer/{ticker}/">Gå til aksjesiden for {ticker}</a>
   </div>
+</main>
 {STANDARD_FOOTER}
 </div>
 </body>
@@ -15529,9 +15543,9 @@ def lag_forside_topp(aksjer, i_dag, osebx=None):
     median = _pst(t["median_yield"], 1) if t["median_yield"] is not None else "—"
     tall = (
         '  <dl class="topp-tall">\n'
-        f'    <div><dt>Aksjer</dt><dd>{t["aksjer"]}</dd><small>{markedsplass_tekst(aksjer)}</small></div>\n'
-        f'    <div><dt>Median yield</dt><dd>{median}</dd><small>{t["betalere"]} betaler utbytte</small></div>\n'
-        f'    <div><dt>Ex-datoer</dt><dd>{t["ex_dager"]}</dd><small>kunngjort, neste {FORSIDE_EX_DAGER} dager</small></div>\n'
+        f'    <div><dt>Aksjer</dt><dd>{t["aksjer"]}<small>{markedsplass_tekst(aksjer)}</small></dd></div>\n'
+        f'    <div><dt>Median yield</dt><dd>{median}<small>{t["betalere"]} betaler utbytte</small></dd></div>\n'
+        f'    <div><dt>Ex-datoer</dt><dd>{t["ex_dager"]}<small>kunngjort, neste {FORSIDE_EX_DAGER} dager</small></dd></div>\n'
         '  </dl>'
     )
     # «</» i JSON-en kunne avsluttet script-blokken; escapes som JSON-strengen «<\/».

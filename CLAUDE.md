@@ -9084,3 +9084,22 @@ writes the box at the top of both calendars: `webcal://` for Apple, a
   `<details>` for an anchor inside it).
 
 Tests: `TestKalenderabonnement` (3).
+
+## Keyboard and screen reader (2026-12-26)
+
+- **Focus and anchors never land behind the menu.** One rule in `style.css`:
+  `html { scroll-padding-top: 4.75rem }`, 7.5rem on pages with the tab menu.
+  Going backwards from the footer, 69 of 351 stops on `/aksjer/` and 28 of 167 in
+  the calendar were hidden before, 0 after. Do not add `scroll-margin-top` to a
+  section: it comes on top of the padding, and a test stops it.
+- **Every page has one `<main>`** that ends before the footer. Hand-written pages
+  use `<main id="innhold">` … `</main><!--/innhold-->`, which
+  `norsk_side_kilde()` removes, so no translation goes stale.
+- **Tables wider than the screen** get focus and a name from `meny.js`
+  (`gjorTabellerRullbare()`), only when they scroll and hold no link.
+- `aria-label` on a button with visible text starts with that text («EN, English
+  version»).
+- axe on 22 pages at 390 px: what is left is links in running text that only
+  differ by colour, and two empty table headers.
+
+Tests: `TestTastaturOgSkjermleser` (5) and `tests/meny.test.js` (2).

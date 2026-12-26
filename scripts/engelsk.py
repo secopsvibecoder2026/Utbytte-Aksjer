@@ -307,7 +307,7 @@ def kurshode_en(a, today, priser=None):
             f'<div class="kh-meta">{meta}</div></div>{spenn}</div>'
             f'<dl class="kh-tall">'
             f'<div><dt>Yield</dt><dd>{pst(yield_) if yield_ else "—"}</dd></div>'
-            f'<div><dt>Dividend/share</dt><dd>{nf(upa)} {valuta}</dd>{upa_note}</div>'
+            f'<div><dt>Dividend/share</dt><dd>{nf(upa)} {valuta}{upa_note}</dd></div>'
             f'<div><dt>Ex-date{forbehold}</dt><dd>{ex_verdi}</dd></div>'
             f'</dl>{band}</div>')
 
@@ -682,6 +682,8 @@ def _kropp(sti_en, innhold, ramme=True):
     """<body> med menyen, innholdet og bunnteksten. Uten `ramme` står
     innholdet som sidebrede seksjoner, slik den norske forsiden er bygget."""
     meny = fs._site_nav_html(sti_en, "en")
+    if "<main" not in innhold:
+        innhold = "<main>\n" + innhold + "\n</main>"
     if ramme:
         return "<body>\n" + meny + '\n<div class="wrap">\n' + innhold + "\n" + _footer() + "\n</div>"
     return ('<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">\n'
@@ -977,7 +979,7 @@ def _rapport_artikkel_en(r, e):
 
 RAPPORT_STIL_EN = """
   <style>
-    .rapport { background:#fff; border:1px solid #e5e7eb; border-radius:0.75rem; padding:1.1rem 1.25rem; margin-bottom:1.25rem; scroll-margin-top:7rem; }
+    .rapport { background:#fff; border:1px solid #e5e7eb; border-radius:0.75rem; padding:1.1rem 1.25rem; margin-bottom:1.25rem; }
     .rapport h2 { font-size:1.25rem; margin:0 0 0.15rem; }
     .rapport h2 a { color:inherit; text-decoration:none; }
     .rapport h3 { font-size:0.95rem; font-weight:600; margin:1.1rem 0 0.35rem; color:#374151; }
@@ -1971,9 +1973,9 @@ def _topp_en(aksjer, today, osebx):
     t = fs.forside_tall(aksjer, today)
     median = pst(t["median_yield"], 1) if t["median_yield"] is not None else "—"
     tall = ('  <dl class="topp-tall">\n'
-            f'    <div><dt>Stocks</dt><dd>{t["aksjer"]}</dd><small>{_markedsplass_en(aksjer)}</small></div>\n'
-            f'    <div><dt>Median yield</dt><dd>{median}</dd><small>{t["betalere"]} pay a dividend</small></div>\n'
-            f'    <div><dt>Ex-dates</dt><dd>{t["ex_dager"]}</dd><small>announced, next {fs.FORSIDE_EX_DAGER} days</small></div>\n'
+            f'    <div><dt>Stocks</dt><dd>{t["aksjer"]}<small>{_markedsplass_en(aksjer)}</small></dd></div>\n'
+            f'    <div><dt>Median yield</dt><dd>{median}<small>{t["betalere"]} pay a dividend</small></dd></div>\n'
+            f'    <div><dt>Ex-dates</dt><dd>{t["ex_dager"]}<small>announced, next {fs.FORSIDE_EX_DAGER} days</small></dd></div>\n'
             '  </dl>')
     data = json.dumps(sokerader_en(aksjer), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     marked = _osebx_en(osebx)
@@ -2405,6 +2407,8 @@ def norsk_side_kilde(slug):
     t = re.sub(r'\s*<span id="etter-menyen"[^>]*></span>', "", t)
     t = re.sub(r'<nav class="site-nav".*?</nav>\s*(?:</div>\s*)?', "", t, flags=re.S)
     t = re.sub(r'<nav class="brodsmule".*?</nav>', "", t, flags=re.S)
+    # <main> rundt hele siden er ramme, ikke tekst; den engelske får sin i _kropp().
+    t = re.sub(r'\s*<main id="innhold">|\s*</main><!--/innhold-->', "", t)
     # Lenken «In English» på den norske siden hører ikke til teksten som oversettes.
     t = re.sub(r'\s*<p class="til-engelsk".*?</p>', "", t, flags=re.S)
     t = re.sub(r'<nav\b[^>]*aria-label="(?:Main menu|Hovedmeny)".*?</nav>', "", t, flags=re.S)
