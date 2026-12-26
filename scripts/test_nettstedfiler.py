@@ -96,6 +96,19 @@ class TestMotRepoet(unittest.TestCase):
 
 
 class TestKopier(unittest.TestCase):
+    def test_bare_data_nettleseren_henter_er_med(self):
+        """Hentelogg, tickerstatus og oversettelseskildene lå åpent (26.12.2026)."""
+        import re
+        brukt = set()
+        for mappe, _, filer in os.walk(os.path.join(ROT, "assets")):
+            for navn in filer:
+                if navn.endswith(".js"):
+                    with open(os.path.join(mappe, navn), encoding="utf-8") as f:
+                        brukt.update(re.findall(r"/(data/(?:kurs/|[a-z-]+\.json))", f.read()))
+        self.assertIn("data/aksjer.json", brukt)
+        apne = {f for f in nf.sporede_filer() if f.startswith("data/") and not nf.er_unntatt(f, UNNTAK)}
+        self.assertEqual({f if not f.startswith("data/kurs/") else "data/kurs/" for f in apne}, brukt)
+
     def test_kopierer_med_mapper_og_hopper_over_manglende(self):
         with tempfile.TemporaryDirectory() as kilde, \
                 tempfile.TemporaryDirectory() as maal:

@@ -1028,6 +1028,16 @@ class TestRapporterEn(unittest.TestCase):
         self.assertEqual(en.periode_en("2026-AR"), "Full year 2026")
 
 
+class TestValutaForan(unittest.TestCase):
+    """Kurshodet skrev «15.49 NOK» og ingressen «NOK 15.49» (26.12.2026)."""
+
+    def test_kurshodet_har_valutaen_foran(self):
+        a = next(x for x in _data() if x["ticker"] == "EQNR")
+        hode = re.sub(r"<[^>]+>", "", en.kurshode_en(a, datetime.date(2026, 12, 26)))
+        self.assertIn("NOK" + en.nf(a["pris"]), hode)
+        self.assertNotRegex(hode, r"\d ?NOK\b(?! ?\d)")
+
+
 class TestDekning(unittest.TestCase):
     """oversett.py --dekning til statussiden (2026-12-20): teller det som
     mangler eller er utdatert på engelsk, og bare det som kan få en side."""

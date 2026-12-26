@@ -9137,3 +9137,17 @@ page uses the same one. Other pages keep `assets/og-bilde.png`.
   read woff2.
 
 Tests: `scripts/test_delingsbilder.py` (7).
+
+## Small technical fixes (2026-12-26)
+
+- `<html lang="nb">` on every Norwegian page (41 had `no`), the same code as
+  `hreflang`.
+- `favicon.ico` in the root, made from `favicon.png`.
+- **Only the data the browser fetches is public:** aksjer, priser, hendelser,
+  `kurs/` and `sok*.json`. The rest of `data/` is in `exclude` in `_config.yml`,
+  and `TestMotRepoet.test_bare_data_nettleseren_henter_er_med` compares the two.
+  A new file the pages fetch must therefore be used from `assets/*.js`.
+- The English price header writes «NOK 15.49», like the rest of the page.
+- **Left as they are:** the canonical of `/app/` points at the front page, so the
+  menu button on every page counts for the front page; titles over 60 characters
+  are long company names (see «Amount per share in the title»).
