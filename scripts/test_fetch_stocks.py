@@ -7769,6 +7769,21 @@ class TestTabellForst(unittest.TestCase):
     I_DAG = TestSidetopp.I_DAG
     _lag_malene = TestSidetopp._lag_malene
 
+    def test_listen_staar_foerst_paa_aksjer(self):
+        """/aksjer/ heter «alle aksjer», og første rad lå 3 999 px ned på mobil,
+        under topplister, kort og sektorer (26.12.2026)."""
+        side = self._lag_malene()["oversikt"]
+        kropp = side[side.index("<body"):]
+        liste = kropp.index('id="alle-tittel"')
+        for etter in ("<h2>Topplister</h2>", 'class="ak-grid"', 'class="verktoy-bar"', 'id="sektorer"'):
+            self.assertLess(liste, kropp.index(etter), etter)
+        snarveier = re.search(r'(?s)<nav class="snarveier".*?</nav>', kropp)
+        self.assertIsNotNone(snarveier)
+        self.assertLess(snarveier.start(), liste)
+        for mal in ("/aksjer/hoyest-utbytte/", "/aksjer/utbyttevekst/",
+                    "/aksjer/konsistente-utbytteaksjer/", "/aksjer/lavest-payout/", "#sektorer"):
+            self.assertIn(f'href="{mal}"', snarveier.group(0))
+
     @staticmethod
     def _css():
         css = open(os.path.join(_REPO, "assets", "style.css"), encoding="utf-8").read()

@@ -1813,6 +1813,18 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
    /en/this-week/: teksten lå helt inntil strekene. */
 .tett-auto td.tall:has(br) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 
+/* ── SNARVEIER ────────────────────────────────────────────────────────────
+   Raden med lenker over listen på /aksjer/. */
+.snarveier { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.snarveier a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem;
+  border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151;
+  font-size: 0.85rem; text-decoration: none;
+}
+.snarveier a:hover { border-color: #2f7352; color: #275f45; text-decoration: none; }
+.dark .snarveier a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+.dark .snarveier a:hover { border-color: #6fa98a; color: #6fa98a; }
+
 /* ── ANNONSEPLASS UTEN ANNONSE ─────────────────────────────────────────────
    Google holder av plass før den vet om det finnes en annonse. Uten annonse
    ble plassen stående tom: 280 px midt i kursfeltet på PC og over 400 px

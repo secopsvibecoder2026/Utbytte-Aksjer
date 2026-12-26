@@ -9057,3 +9057,14 @@ time, also from the logo on a stock page, and the logo in the app was not a link
   «Opprett din egen portefølje») go to `/app/`, not `/`.
 
 Tests: `tests/startside.test.js` (3).
+
+## The list comes first on `/aksjer/` (2026-12-26)
+
+The first row stood 3 999 px down at 390 px, under toplists, cards and sectors.
+It is at 670 px now (2 123 → 541 at 1280 px).
+
+- Hero, then `.snarveier` (the four toplists and «Sektorer»), then the whole
+  table, then the cards in the same order as before. Nothing was removed.
+- The shortcuts stand above the list because it is 7 000 px high.
+
+Test: `TestTabellForst.test_listen_staar_foerst_paa_aksjer`.
