@@ -7454,6 +7454,27 @@ class TestGraaTekst(unittest.TestCase):
         self.assertEqual(feil, [])
 
 
+class TestBredder(unittest.TestCase):
+    """Innholdet begynte på åtte ulike steder fra venstre på PC (sak 22 i
+    revisjonen, 26.12.2026). Nå finnes fire bredder; de står i style.css."""
+
+    def test_malene_bruker_de_faste_breddene(self):
+        with open(os.path.join(_REPO, "scripts", "fetch_stocks.py"), encoding="utf-8") as f:
+            bredder = set(re.findall(r"\.wrap \{+ max-width: ([\d.]+\w+);", f.read()))
+        self.assertEqual(bredder, {"1100px", "56rem", "48rem"})
+
+    def test_de_haandskrevne_sidene_bruker_de_faste_breddene(self):
+        filer = subprocess.check_output(["git", "ls-files", "*index.html"], cwd=_REPO, text=True).split()
+        for fil in filer:
+            if fil.startswith(("aksjer/", "en/", "rapportkalender/", "app/", "promo/")):
+                continue
+            with open(os.path.join(_REPO, fil), encoding="utf-8") as f:
+                side = f.read()
+            for klasser in re.findall(r'class="([^"]*max-w-\w+ mx-auto px-[^"]*)"', side):
+                with self.subTest(side=fil):
+                    self.assertRegex(klasser, r"max-w-2xl mx-auto px-4 sm:px-6|max-w-[34]xl mx-auto px-4(?! sm)|max-w-(?:xl|lg|md|sm)")
+
+
 class TestTomAnnonseplass(unittest.TestCase):
     """26.12.2026 sto det tomme annonseplasser midt i kursfeltet og over
     overskriften på forsiden. Google merker dem selv som «unfilled»."""

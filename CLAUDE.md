@@ -9151,3 +9151,14 @@ Tests: `scripts/test_delingsbilder.py` (7).
 - **Left as they are:** the canonical of `/app/` points at the front page, so the
   menu button on every page counts for the front page; titles over 60 characters
   are long company names (see «Amount per share in the title»).
+
+## Four page widths (2026-12-26)
+
+Content started at eight different places from the left on a wide screen. Now
+there are four, and `TestBredder` stops a fifth:
+
+- `.side-bred` (1100 px, in line with the logo): front page, `/aksjer/`, sector
+  index, toplists and the calendars in both languages
+- 56rem: sector pages, report calendar, `/verktoy/`, the English `.wrap`
+- 48rem: stock and report pages, FIRE, mortgage, price movers, delisted stocks
+- 42rem (`max-w-2xl px-4 sm:px-6`): pages to read, and the smaller tools

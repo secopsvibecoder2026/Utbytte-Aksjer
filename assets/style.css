@@ -1101,6 +1101,8 @@ html:has(.ak-tabnav) { scroll-padding-top: 7.5rem; }
 .kal-tabell td.kal-handling { padding: 0; }
 @media (min-width: 64rem) {
   .kal-tabell.tett-tabell { table-layout: auto; }
+  /* Ti kolonner på linje med logoen: overskriftene brytes, så tabellen får plass. */
+  .kal-tabell.tett-tabell th { white-space: normal; line-height: 1.25; }
   /* Tabeller med få kolonner og store tall (/bevegelser/) trenger ikke de faste breddene. */
   .tett-tabell.tett-auto { table-layout: auto; }
 }
@@ -1839,6 +1841,12 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
 /* Celler med flere linjer (ex-dato, siste kjøpsdag, beløp) på /uke/ og
    /en/this-week/: teksten lå helt inntil strekene. */
 .tett-auto td.tall:has(br) { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+
+/* ── BREDDER ───────────────────────────────────────────────────────────────
+   Fire kolonner på nettsiden: .side-bred (på linje med logoen), 56rem (.wrap på
+   sektor- og oversiktssidene), 48rem (aksjesiden, rapportene og noen verktøy)
+   og 42rem (lesesider). Åtte ulike venstrekanter før 26.12.2026. */
+.side-bred { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
 
 /* ── SNARVEIER ────────────────────────────────────────────────────────────
    Raden med lenker over listen på /aksjer/. */

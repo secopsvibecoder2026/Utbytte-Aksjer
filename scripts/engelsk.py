@@ -687,7 +687,7 @@ def _kropp(sti_en, innhold, ramme=True):
     if ramme:
         return "<body>\n" + meny + '\n<div class="wrap">\n' + innhold + "\n" + _footer() + "\n</div>"
     return ('<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">\n'
-            + meny + "\n" + innhold + '\n<div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">\n'
+            + meny + "\n" + innhold + '\n<div class="side-bred py-8">\n'
             + _footer() + "\n</div>")
 
 
@@ -2056,7 +2056,7 @@ def _liste_en(aksjer, today, kurs, priser):
     hentet = hentet_dato(fs.DATA_SIST_OPPDATERT)
     gronn = "text-green-700 dark:text-green-400 hover:underline font-medium"
     return "\n".join([
-        '  <section class="forside-liste max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="liste-tittel">',
+        '  <section class="forside-liste side-bred py-8 sm:py-10" aria-labelledby="liste-tittel">',
         '    <h2 id="liste-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Dividend stocks on Oslo Børs</h2>',
         '    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 les">The largest companies that pay a dividend, '
         "and those with the highest yield among the rest. The yield is the annual dividend measured against "
@@ -2124,7 +2124,7 @@ def _uka_en(aksjer, today):
              RAPPORTKALENDER_URL),
     ]
     return "\n".join([
-        '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="uka-tittel">',
+        '  <section class="side-bred py-8 sm:py-10" aria-labelledby="uka-tittel">',
         '    <div class="flex items-center justify-between mb-2">',
         '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">This week on Oslo Børs</h2>',
         '      <a href="/en/this-week/" class="inline-flex items-center min-h-11 text-sm text-green-700 dark:text-green-400 hover:underline">Next two weeks</a>',
@@ -2161,7 +2161,7 @@ def _sektorkort_en(aksjer, lenke=True):
     if not kort:
         return ""
     return "\n".join([
-        '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">',
+        '  <section class="side-bred py-8 sm:py-10">',
         '    <div class="flex items-center justify-between mb-6">',
         '      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Explore by sector</h2>',
         *(['      <a href="/en/explore/" class="inline-flex items-center min-h-11 text-sm text-green-700 dark:text-green-400 hover:underline">'
@@ -2183,7 +2183,7 @@ def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
     kurs, priser = fs.tett_kursdata(fs.forside_utvalg(aksjer), root_dir)
     _, ld = _smule([("English", FORSIDE_URL)])
     innhold = f"""  <section class="forside-topp border-b border-gray-100 dark:border-gray-900 bg-white dark:bg-gray-950">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div class="side-bred py-8 sm:py-10">
       <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-3">
         Norwegian dividend stocks: yield, ex-dates and history
       </h1>
@@ -2750,7 +2750,7 @@ def _utforsk_blokk(aksjer, today):
                ("/en/this-week/", "Dividends this week"), ("/en/movers/", "Price movers"),
                ("/en/stocks/", "All stocks")]
     liste = "\n".join(f'      <li><a href="{u}" class="{_LENKE}">{t}</a></li>' for u, t in lenker)
-    bunn = "\n".join([_sektorkort_en(aksjer, lenke=False).replace("max-w-5xl mx-auto px-4 sm:px-6 ", ""),
+    bunn = "\n".join([_sektorkort_en(aksjer, lenke=False).replace("side-bred ", ""),
                       '  <section class="mb-10">', _H2.format("Lists and calendars"),
                       f'    <ul class="space-y-2 text-sm">\n{liste}\n    </ul>', "  </section>"])
     return topp, bunn
@@ -3243,7 +3243,7 @@ def kalender_side_en(aksjer, today, hentet=None):
         f'      <p class="text-sm text-gray-600 dark:text-gray-400 les">{t}</p>' for t in ekstra)
     # Samme oppbygging og klasser som lag_kalender_kropp() på /utbyttekalender/
     # (designreviewet 21.12.2026): topp, kort med de neste sju dagene, tabellen.
-    innhold = f"""<main class="max-w-6xl mx-auto px-4 py-6 space-y-8 kal-side">
+    innhold = f"""<main class="side-bred py-6 space-y-8 kal-side">
     <div class="space-y-3 max-w-3xl">
       {smule}
       <h1 class="side-h1">Dividend calendar {aar}</h1>
