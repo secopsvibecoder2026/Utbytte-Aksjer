@@ -8851,3 +8851,19 @@ to the portfolio's.
   second after every opening of the app.
 
 Tests: `tests/kortplass.test.js` (4).
+
+## A tap in the phone menu opened the wrong page (2026-12-26)
+
+The owner tapped «Denne uka» and got the dividend calendar. On phones the
+submenus are always open in two columns (since #351), but the rule that shows a
+submenu on hover (`.has-dropdown:hover .nav-dropdown { display: flex }`) had no
+width limit. The finger counts as hover, so the group went to one column between
+touch and tap, and another link lay under the finger. All five submenu links that
+were tried opened another page.
+
+- The hover, focus and `.lukket` rules stand inside `@media (min-width: 861px)`.
+- **Checking where a link is, is not enough.** The earlier checks measured
+  positions and called `click()` on the element. Test a menu with real touch
+  (`Input.dispatchTouchEvent`), and look at which link the click landed on.
+
+Test: `TestSidemeny.test_hover_endrer_ikke_mobilmenyen`.

@@ -24,10 +24,15 @@
   list-style: none; flex-direction: column; margin: 0;
 }
 .dark .site-nav-menu .nav-dropdown { background: #111827; border-color: #1f2937; }
-.site-nav-menu .has-dropdown:hover .nav-dropdown,
-.site-nav-menu .has-dropdown:focus-within .nav-dropdown { display: flex; }
-/* Escape lukker undermenyen uten å flytte pekeren eller fokus (meny.js). */
-.site-nav-menu .has-dropdown.lukket .nav-dropdown { display: none; }
+/* Bare på bred skjerm. På mobil står undermenyene alltid åpne i to kolonner, og
+   denne regelen gjorde dem til én idet fingeren traff: «Denne uka» flyttet seg,
+   og trykket åpnet Utbyttekalender i stedet (26.12.2026). */
+@media (min-width: 861px) {
+  .site-nav-menu .has-dropdown:hover .nav-dropdown,
+  .site-nav-menu .has-dropdown:focus-within .nav-dropdown { display: flex; }
+  /* Escape lukker undermenyen uten å flytte pekeren eller fokus (meny.js). */
+  .site-nav-menu .has-dropdown.lukket .nav-dropdown { display: none; }
+}
 .site-nav-menu .nav-dropdown a {
   display: block; padding: 0.5rem 1rem;
   font-size: 0.8125rem; color: #374151; white-space: nowrap;
