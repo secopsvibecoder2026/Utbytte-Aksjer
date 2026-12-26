@@ -8929,3 +8929,6 @@ removed from the address in time, but only by luck of the order.
   stopped and read: none contained the portfolio.
 
 Tests: `tests/delelenke.test.js` (5).
+- **The QR import had never worked** (found while testing this): the preview was
+  called with two lists and read the length of a third, so the app stopped with
+  «Feil ved lasting av data» in the console and nothing on screen.
