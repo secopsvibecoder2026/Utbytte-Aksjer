@@ -8,6 +8,38 @@
 // så det er der neste gang. Ingenting sendes noe sted.
 
 var BY_MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+// Ordene på de to sidene. /en/tools/dividend-year/ bruker det samme skriptet;
+// <html lang> avgjør. Appen er på norsk, så «er ikke med» står bare på norsk.
+var BY_ORD = {
+  nb: {
+    mnd: BY_MND, og: ' og ', lenke: '/aksjer/', side: '/verktoy/utbytteaar/',
+    alle: 'Du har en ex-dato i alle tolv månedene.', ingen: 'Legg til en aksje for å begynne.',
+    tomme: function (m) { return 'Ingen ex-dato i ' + m + '.'; },
+    har: function (navn, m) { return navn + ' har ex-dato i ' + m; },
+    baand: function (n, tekst) { return n + ' av 12 måneder har en ex-dato. ' + tekst; },
+    fjern: 'Fjern ', vis: function (n) { return 'Vis alle ' + n; },
+    forslag: function (n, m) {
+      return (n === 1 ? 'Ett selskap' : n + ' selskaper') + ' gikk ex-utbytte i ' + m + '. Trykk på et navn for å legge det til. Lengst utbytterekke står først.';
+    },
+    rad: ' år på rad', lagtTil: 'lagt til', tomt: 'Ingen aksje med utbytte det siste året har det navnet.',
+    tittel: 'Utbytteåret mitt på exday.no', kopiert: 'Lenken er kopiert.'
+  },
+  en: {
+    mnd: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    og: ' and ', lenke: '/en/stocks/', side: '/en/tools/dividend-year/',
+    alle: 'You have an ex-dividend date in all twelve months.', ingen: 'Add a share to get started.',
+    tomme: function (m) { return 'No ex-dividend date in ' + m + '.'; },
+    har: function (navn, m) { return navn + ' has an ex-dividend date in ' + m; },
+    baand: function (n, tekst) { return n + ' of 12 months have an ex-dividend date. ' + tekst; },
+    fjern: 'Remove ', vis: function (n) { return 'Show all ' + n; },
+    forslag: function (n, m) {
+      return (n === 1 ? 'One company' : n + ' companies') + ' went ex-dividend in ' + m + '. Tap a name to add it. The longest dividend streak comes first.';
+    },
+    rad: ' years in a row', lagtTil: 'added', tomt: 'No share with a dividend in the past year has that name.',
+    tittel: 'My dividend year on exday.no', kopiert: 'The link is copied.'
+  }
+};
+function byOrd(sprak) { return /^en/i.test(sprak || '') ? BY_ORD.en : BY_ORD.nb; }
 var BY_MAKS = 25;
 var BY_EKSEMPEL = 3;
 var BY_VIST = 6;
@@ -28,18 +60,17 @@ function byMaaneder(valgte) {
   return n;
 }
 
-function byListe(ord) {
-  return ord.length < 2 ? ord.join('') : ord.slice(0, -1).join(', ') + ' og ' + ord[ord.length - 1];
+function byListe(ord, og) {
+  return ord.length < 2 ? ord.join('') : ord.slice(0, -1).join(', ') + (og || ' og ') + ord[ord.length - 1];
 }
 
-function byOppsummering(antall) {
+function byOppsummering(antall, o) {
+  o = o || BY_ORD.nb;
   var tomme = [], fylt = 0;
-  antall.forEach(function (a, i) { if (a) fylt++; else tomme.push(BY_MND[i]); });
+  antall.forEach(function (a, i) { if (a) fylt++; else tomme.push(o.mnd[i]); });
   return {
     fylt: fylt, tomme: tomme,
-    tekst: fylt === 12 ? 'Du har en ex-dato i alle tolv månedene.'
-      : fylt === 0 ? 'Legg til en aksje for å begynne.'
-      : 'Ingen ex-dato i ' + byListe(tomme) + '.'
+    tekst: fylt === 12 ? o.alle : fylt === 0 ? o.ingen : o.tomme(byListe(tomme, o.og))
   };
 }
 
@@ -100,6 +131,7 @@ function byStart(app) {
   var kilde = document.getElementById('by-data');
   if (!kilde && !app) return null;
   function el(id) { return document.getElementById(id); }
+  var o = byOrd(document.documentElement.lang);
   function rens(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   var data = app ? app.rader : JSON.parse(kilde.textContent), radFor = {}, kjente = new Set();
   data.forEach(function (r) { radFor[r[0]] = r; kjente.add(r[0]); });
@@ -127,24 +159,24 @@ function byStart(app) {
   function ruter(maaneder, navn) {
     var ut = '';
     for (var m = 1; m <= 12; m++) ut += '<i' + (maaneder.indexOf(m) >= 0 ? ' class="by-ja"' : '') + '></i>';
-    return '<span class="by-ruter" role="img" aria-label="' + rens(navn) + ' har ex-dato i ' +
-      byListe(maaneder.map(function (x) { return BY_MND[x - 1]; })) + '">' + ut + '</span>';
+    return '<span class="by-ruter" role="img" aria-label="' +
+      o.har(rens(navn), byListe(maaneder.map(function (x) { return o.mnd[x - 1]; }), o.og)) + '">' + ut + '</span>';
   }
 
   function tegn() {
     var rader = valgte.map(function (t) { return radFor[t]; });
-    var antall = byMaaneder(rader), o = byOppsummering(antall);
-    el('by-fylt').textContent = o.fylt;
-    el('by-tekst').textContent = o.tekst;
+    var antall = byMaaneder(rader), sum = byOppsummering(antall, o);
+    el('by-fylt').textContent = sum.fylt;
+    el('by-tekst').textContent = sum.tekst;
     el('by-baand').innerHTML = antall.map(function (a, i) {
       return '<span' + (a ? ' class="by-ja"' : '') + '><i style="height:' + (a ? Math.min(2.75, 0.9 + a * 0.35).toFixed(2) + 'rem' : '4px') +
-        '"></i>' + BY_MND[i].charAt(0).toUpperCase() + '<small>' + (a || '') + '</small></span>';
+        '"></i>' + o.mnd[i].charAt(0).toUpperCase() + '<small>' + (a || '') + '</small></span>';
     }).join('');
-    el('by-baand').setAttribute('aria-label', o.fylt + ' av 12 måneder har en ex-dato. ' + o.tekst);
+    el('by-baand').setAttribute('aria-label', o.baand(sum.fylt, sum.tekst));
     el('by-eksempel').hidden = !eksempel;
     el('by-rader').innerHTML = rader.map(function (r) {
-      return '<li><a href="/aksjer/' + encodeURIComponent(r[0]) + '/" title="' + rens(r[1]) + '">' + rens(r[0]) + '</a>' + ruter(r[3], r[1]) +
-        '<button type="button" data-fjern="' + rens(r[0]) + '" aria-label="Fjern ' + rens(r[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>';
+      return '<li><a href="' + (r[5] || o.lenke + encodeURIComponent(r[0]) + '/') + '" title="' + rens(r[1]) + '">' + rens(r[0]) + '</a>' + ruter(r[3], r[1]) +
+        '<button type="button" data-fjern="' + rens(r[0]) + '" aria-label="' + o.fjern + rens(r[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>';
     }).join('');
 
     var tomme = [];
@@ -152,15 +184,15 @@ function byStart(app) {
     if (aapen && tomme.indexOf(aapen) < 0) { aapen = null; visAlle = false; }
     el('by-tomme').hidden = !tomme.length || !valgte.length;
     el('by-mnd').innerHTML = tomme.map(function (m) {
-      return '<button type="button" class="kal-knapp" data-mnd="' + m + '" aria-pressed="' + (m === aapen) + '">' + BY_MND[m - 1] + '</button>';
+      return '<button type="button" class="kal-knapp" data-mnd="' + m + '" aria-pressed="' + (m === aapen) + '">' + o.mnd[m - 1] + '</button>';
     }).join('');
     var f = aapen ? byForslag(data, valgte, aapen) : [];
     el('by-forslag').innerHTML = !aapen ? '' :
-      '<p>' + (f.length === 1 ? 'Ett selskap' : f.length + ' selskaper') + ' gikk ex-utbytte i ' + BY_MND[aapen - 1] + '. Trykk på et navn for å legge det til. Lengst utbytterekke står først.</p><ul>' +
+      '<p>' + o.forslag(f.length, o.mnd[aapen - 1]) + '</p><ul>' +
       f.slice(0, visAlle ? f.length : BY_VIST).map(function (r) {
         return '<li><button type="button" data-legg="' + rens(r[0]) + '"><b>' + rens(r[0]) + '</b><span>' + rens(r[1]) + ' · ' + rens(r[2]) + '</span><small>' +
-          (r[4] > 1 ? r[4] + ' år på rad' : '') + '</small></button></li>';
-      }).join('') + '</ul>' + (f.length > BY_VIST && !visAlle ? '<button type="button" class="kal-knapp" data-alle>Vis alle ' + f.length + '</button>' : '');
+          (r[4] > 1 ? r[4] + o.rad : '') + '</small></button></li>';
+      }).join('') + '</ul>' + (f.length > BY_VIST && !visAlle ? '<button type="button" class="kal-knapp" data-alle>' + o.vis(f.length) + '</button>' : '');
     el('by-tom-knapp').hidden = eksempel || !valgte.length;
     el('by-del').hidden = eksempel || !valgte.length;
     el('by-mine').hidden = !mine.length || (!eksempel && mine.join() === valgte.join());
@@ -178,8 +210,8 @@ function byStart(app) {
     var t = sokTreff(data, q, 6);
     treff.innerHTML = t.length ? t.map(function (r) {
       return '<li><button type="button" data-legg="' + rens(r[0]) + '"><b>' + rens(r[0]) + '</b><span class="topp-treff-navn">' + rens(r[1]) + ' · ' + rens(r[2]) +
-        '</span><span>' + (valgte.indexOf(r[0]) >= 0 && !eksempel ? 'lagt til' : '+') + '</span></button></li>';
-    }).join('') : '<li class="topp-treff-tom">Ingen aksje med utbytte det siste året har det navnet.</li>';
+        '</span><span>' + (valgte.indexOf(r[0]) >= 0 && !eksempel ? o.lagtTil : '+') + '</span></button></li>';
+    }).join('') : '<li class="topp-treff-tom">' + o.tomt + '</li>';
   }
   felt.addEventListener('input', visTreff);
   felt.addEventListener('focus', visTreff);
@@ -218,13 +250,13 @@ function byStart(app) {
   el('by-mine').addEventListener('click', function () { valgte = mine.slice(); eksempel = false; lagre(); tegn(); });
 
   el('by-del').addEventListener('click', function () {
-    var lenke = location.origin + '/verktoy/utbytteaar/#' + valgte.join(','), svar = el('by-svar');
+    var lenke = location.origin + o.side + '#' + valgte.join(','), svar = el('by-svar');
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      navigator.share({ title: 'Utbytteåret mitt på exday.no', url: lenke }).catch(function () { /* avbrutt */ });
+      navigator.share({ title: o.tittel, url: lenke }).catch(function () { /* avbrutt */ });
       return;
     }
     (navigator.clipboard ? navigator.clipboard.writeText(lenke) : Promise.reject())
-      .then(function () { svar.textContent = 'Lenken er kopiert.'; })
+      .then(function () { svar.textContent = o.kopiert; })
       .catch(function () { svar.textContent = lenke; });
   });
 
@@ -258,5 +290,5 @@ function byStart(app) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { BY_MND, BY_MAKS, byLesUtvalg, byMaaneder, byListe, byOppsummering, byForslag, byFraAppen, byRader, byStartutvalg };
+  module.exports = { BY_MND, BY_MAKS, BY_ORD, byOrd, byLesUtvalg, byMaaneder, byListe, byOppsummering, byForslag, byFraAppen, byRader, byStartutvalg };
 }

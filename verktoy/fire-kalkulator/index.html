@@ -14,15 +14,18 @@
   <script src="/assets/consent.js" defer></script>
 
   <title>FIRE-kalkulator for utbytteinvestorer – år til økonomisk frihet | exday.no</title>
-  <meta name="description" content="Beregn kapitalen og antall år til du kan leve av utbytteinntekten. FIRE-kalkulator for norske investorer med ASK-skatt og yield-vekst. Gratis." />
+  <meta name="description" content="Beregn kapitalen og antall år til du kan leve av utbytteinntekten. FIRE-kalkulator for norske investorer med skatt på ASK eller vanlig konto. Gratis." />
   <link rel="canonical" href="https://exday.no/verktoy/fire-kalkulator/" />
+  <link rel="alternate" hreflang="nb" href="https://exday.no/verktoy/fire-kalkulator/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/tools/fire-calculator/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/verktoy/fire-kalkulator/"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg">
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#2f7352" />
 
   <meta property="og:title" content="FIRE-kalkulator for utbytteinvestorer – år til økonomisk frihet | exday.no" />
-  <meta property="og:description" content="Beregn nødvendig kapital og antall år til du kan leve av utbytteinntekten. FIRE-kalkulator tilpasset norske investorer med ASK-skatt og yield-vekst. Gratis." />
+  <meta property="og:description" content="Beregn nødvendig kapital og antall år til du kan leve av utbytteinntekten. FIRE-kalkulator tilpasset norske investorer med skatt på ASK eller vanlig konto. Gratis." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://exday.no/verktoy/fire-kalkulator/" />
   <meta property="og:image" content="https://exday.no/assets/og-bilde.png" />
@@ -342,7 +345,7 @@ Kapital = utbytte før skatt / yield</code></pre>
     <div class="mt-10 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-5">
       <p class="text-sm font-semibold mb-1">Følg med på utbytteaksjer på Oslo Børs</p>
       <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">exday.no-appen gir deg oversikt over <!--N:aksjer-->155<!--/N--> norske utbytteaksjer med yield, ex-dato og utbyttehistorikk. Gratis og uten registrering.</p>
-      <a href="https://exday.no/" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors text-sm">
+      <a href="/app/" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors text-sm">
         Åpne gratis app
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
       </a>
@@ -383,78 +386,6 @@ Kapital = utbytte før skatt / yield</code></pre>
   </button>
 
   <script src="/assets/fire.js"></script>
-  <script>
-    (function() {
-      'use strict';
-
-      var btn = document.getElementById('tilbake-topp');
-      window.addEventListener('scroll', function() { btn.classList.toggle('hidden', window.scrollY < 400); }, {passive: true});
-      btn.addEventListener('click', function() { window.scrollTo({top: 0, behavior: 'smooth'}); });
-
-      function beregn() {
-        var maaned = parseFloat(document.getElementById('f-maaned').value) || 0;
-        var yieldPct = parseFloat(document.getElementById('f-yield').value) || 5;
-        var pf = parseFloat(document.getElementById('f-portefolje').value) || 0;
-        var sparing = parseFloat(document.getElementById('f-sparing').value) || 0;
-        var konto = document.querySelector('input[name="f-konto"]:checked').value;
-
-        var r = fireBeregn({ maaned: maaned, yieldPct: yieldPct, portefolje: pf, sparing: sparing, konto: konto });
-        var ar = r.aar, halvveis = r.halvveis, kapital = r.kapital, bruttoAar = r.brutto, prosent = r.prosent;
-        var fireAar = ar !== null ? new Date().getFullYear() + ar : null;
-
-        function fmt(v) {
-          if (v >= 1e6) return (v / 1e6).toLocaleString('nb', {maximumFractionDigits: 2}) + ' mill. kr';
-          return Math.round(v).toLocaleString('nb') + ' kr';
-        }
-
-        document.getElementById('f-ut-kapital').textContent = fmt(kapital);
-        document.getElementById('f-ut-brutto').textContent  = fmt(bruttoAar);
-        document.getElementById('f-ut-ar').textContent      = ar === null ? '> 100 år' : ar === 0 ? 'Allerede FIRE!' : ar + ' år';
-        document.getElementById('f-ut-prosent').textContent = prosent.toFixed(1).replace('.', ',') + '\u00a0%';
-        document.getElementById('f-ut-bar').style.width     = prosent.toFixed(1) + '%';
-
-        var tl = document.getElementById('f-ut-tidslinje');
-        if (ar !== null && ar > 0) {
-          tl.innerHTML =
-            (halvveis ? '<p>📍 Halvveis om ' + halvveis + ' år (' + (new Date().getFullYear() + halvveis) + ')</p>' : '') +
-            '<p>🏁 FIRE-dato: ' + fireAar + '</p>' +
-            '<p>💡 Netto månedlig utbytte ved FIRE: ' + Math.round(maaned).toLocaleString('nb') + ' kr</p>';
-        } else if (ar === 0) {
-          tl.innerHTML = '<p>🎉 Porteføljen din dekker allerede målet ditt!</p>';
-        } else {
-          tl.innerHTML = '<p>Fyll inn månedlig sparing eller nåværende portefølje for å beregne tid til FIRE.</p>';
-        }
-      }
-
-      document.getElementById('f-maaned').addEventListener('input', beregn);
-      document.getElementById('f-yield').addEventListener('input', beregn);
-      document.getElementById('f-portefolje').addEventListener('input', beregn);
-      document.getElementById('f-sparing').addEventListener('input', beregn);
-
-      var yieldInput  = document.getElementById('f-yield');
-      var yieldSlider = document.getElementById('f-yield-slider');
-      yieldSlider.addEventListener('input', function() { yieldInput.value = yieldSlider.value; beregn(); });
-      yieldInput.addEventListener('input', function() { yieldSlider.value = yieldInput.value; });
-
-      var presets = document.querySelectorAll('.yield-preset');
-      for (var p = 0; p < presets.length; p++) {
-        presets[p].addEventListener('click', (function(preset) {
-          return function() {
-            var v = preset.getAttribute('data-yield');
-            yieldInput.value = v;
-            yieldSlider.value = v;
-            beregn();
-          };
-        })(presets[p]));
-      }
-
-      var radioButtons = document.querySelectorAll('input[name="f-konto"]');
-      for (var r = 0; r < radioButtons.length; r++) {
-        radioButtons[r].addEventListener('change', beregn);
-      }
-
-      beregn();
-    })();
-  </script>
+  <script>fireSide();</script>
 </body>
 </html>

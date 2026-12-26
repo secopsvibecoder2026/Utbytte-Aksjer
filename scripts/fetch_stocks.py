@@ -10454,10 +10454,10 @@ MENY = (
     )),
     ("verktoy", "Verktøy", "/verktoy/", "Tools", "/en/tools/", (
         ("Kalkulator", "/verktoy/kalkulator/", "Dividend calculator", "/en/tools/dividend-calculator/"),
-        ("Utbytteskatt", "/verktoy/utbytteskatt/", "Dividend tax calculator", None),
-        ("Huslån vs. investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", None),
-        ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", None),
-        ("Bygg utbytteåret", "/verktoy/utbytteaar/", "Build your dividend year", None),
+        ("Utbytteskatt", "/verktoy/utbytteskatt/", "Dividend tax calculator", "/en/tools/dividend-tax/"),
+        ("Huslån vs. investering", "/verktoy/huslan-vs-investering/", "Mortgage vs. investing", "/en/tools/mortgage-vs-investing/"),
+        ("FIRE-kalkulator", "/verktoy/fire-kalkulator/", "FIRE calculator", "/en/tools/fire-calculator/"),
+        ("Bygg utbytteåret", "/verktoy/utbytteaar/", "Build your dividend year", "/en/tools/dividend-year/"),
         ("Sektorrebalansering", "/verktoy/sektorrebalansering/", "Sector rebalancing", "/en/tools/sector-rebalancing/"),
     )),
     ("sektor", "Sektorer", "/aksjer/sektor/", "Sectors", "/en/stocks/sectors/", ()),
@@ -15952,7 +15952,7 @@ def kapital_per_utbetaling(a):
     return {ex: k["andel"] for ex, _ in a.get("utbetalinger") or [] if ex >= fra.isoformat()}
 
 
-def skattedata(aksjer):
+def skattedata(aksjer, registrert_i=None):
     """[ticker, navn, [[ex-dato, beløp, (kapitalandel)]], ({l, n})] for hver
     aksje som har betalt utbytte siden SKATT_FORSTE_AAR.
 
@@ -15973,7 +15973,7 @@ def skattedata(aksjer):
         ekstra = {}
         land = a.get("inkorporeringsland") or "Norge"
         if land not in UTEN_KILDESKATT:
-            ekstra["l"] = _registrert_i(land)
+            ekstra["l"] = (registrert_i or _registrert_i)(land)
         neste = a.get("ex_dato") or ""
         if neste[5:7] in ("01", "02") and neste > betalt[-1][0]:
             ekstra["n"] = neste
@@ -16038,29 +16038,40 @@ def bygg_aar_data(aksjer, i_dag=None):
     return rader
 
 
-def lag_bygg_maaneder(rader):
+# Ordene i avsnittet og tabellen. engelsk.BYGG_EN har de samme nøklene.
+BYGG_NB = {
+    "maaned": lambda m: MAANEDSNAVN[m], "liste": lambda deler: _aar_liste(deler),
+    "lenke": lambda r: f'<a href="/aksjer/{r[0]}/">{html.escape(r[1])}</a>',
+    "tekst": "Travlest de siste tolv månedene var {travlest}. Roligst var {roligst}. "
+             "Tallet i parentes er antall selskaper som gikk ex-utbytte.",
+    "hver": " {navn} hadde en ex-dato i alle tolv månedene.",
+    "hode": ("Måned", "Selskaper", "Andel", "De største"),
+}
+
+
+def lag_bygg_maaneder(rader, o=BYGG_NB):
     """Setningene og tabellen som viser hvor mange selskaper som gikk ex hver måned."""
     per = [[r for r in rader if m in r[3]] for m in range(1, 13)]
     antall = [len(p) for p in per]
     stigende = sorted(range(12), key=lambda i: (antall[i], i))
 
     def ledd(nr):
-        return _aar_liste([f"{MAANEDSNAVN[i + 1]} ({antall[i]})" for i in sorted(nr)])
-    hver = [f'<a href="/aksjer/{r[0]}/">{html.escape(r[1])}</a>' for r in rader if len(r[3]) == 12]
-    tekst = (f"<p>Travlest de siste tolv månedene var {ledd(stigende[-3:])}. Roligst var {ledd(stigende[:3])}. "
-             "Tallet i parentes er antall selskaper som gikk ex-utbytte.")
+        return o["liste"]([f"{o['maaned'](i + 1)} ({antall[i]})" for i in sorted(nr)])
+    hver = [o["lenke"](r) for r in rader if len(r[3]) == 12]
+    tekst = "<p>" + o["tekst"].format(travlest=ledd(stigende[-3:]), roligst=ledd(stigende[:3]))
     if hver:
-        tekst += f" {_aar_liste(hver)} hadde en ex-dato i alle tolv månedene."
+        tekst += o["hver"].format(navn=o["liste"](hver))
     tekst += "</p>"
     maks = max(antall) or 1
     linjer = "".join(
-        f'<tr><td>{MAANEDSNAVN[i + 1].capitalize()}</td><td class="tall">{antall[i]}</td>'
+        f'<tr><td>{o["maaned"](i + 1).capitalize()}</td><td class="tall">{antall[i]}</td>'
         f'<td class="by-stolpe"><i style="width:{antall[i] / maks * 100:.0f}%"></i></td>'
-        f'<td>{", ".join(f"""<a href="/aksjer/{r[0]}/">{html.escape(r[1])}</a>""" for r in per[i][:3]) or "–"}</td></tr>'
+        f'<td>{", ".join(o["lenke"](r) for r in per[i][:3]) or "–"}</td></tr>'
         for i in range(12))
-    return (tekst + '<div class="tett-ramme"><table class="data-tabell by-tabell"><thead><tr><th scope="col">Måned</th>'
-            '<th scope="col" class="tall">Selskaper</th><th scope="col" class="by-stolpe" aria-label="Andel"></th>'
-            f'<th scope="col">De største</th></tr></thead><tbody>{linjer}</tbody></table></div>')
+    maaned, selskaper, andel, storst = o["hode"]
+    return (tekst + f'<div class="tett-ramme"><table class="data-tabell by-tabell"><thead><tr><th scope="col">{maaned}</th>'
+            f'<th scope="col" class="tall">{selskaper}</th><th scope="col" class="by-stolpe" aria-label="{andel}"></th>'
+            f'<th scope="col">{storst}</th></tr></thead><tbody>{linjer}</tbody></table></div>')
 
 
 def oppdater_bygg_utbytteaar(aksjer, root_dir: str, i_dag=None):

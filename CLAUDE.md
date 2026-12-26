@@ -9223,6 +9223,17 @@ never as an English copy: the copies are what drifted.
   `_pst()` or `_nf()` directly. Only «Tax for investors outside Norway» exists on the
   English page alone. The event texts in `tickers.json` are translated as
   `oversett.py --skriv hendelse TICKER`; an untranslated one points to the notice.
+- **The tools (2026-12-26)** are the Norwegian page translated in one piece. `hel: True`
+  in `FASTE_SIDER` makes everything inside the Norwegian `<main>` the source, forms and
+  table heads included, and the English page takes the same `<main>` classes, `<style>`
+  and script files (`_hel_deler()`, `_hel_side()`). In the translation a block the data
+  job fills stands as `<!--BLOKK:NAME-->` (built by `HEL_BLOKKER`) and a script as
+  `<!--SKRIPT-->`. **Use `hel` for every new hand-written page.** A script shared by both
+  languages keeps its words in one object with `nb` and `en` (`US_ORD`, `BY_ORD`,
+  `FIRE_ORD`, `HL_ORD`), picked by `<html lang>`; a script typed into a page may only be a
+  call. The tax, FIRE and mortgage tools calculate with Norwegian rules in English too, and
+  say so. The only value that differs is the tax rate in the dividend calculator (25 %
+  against 37,84 %).
 - «Les mer» with links to the articles stands on both, and `kursferskhet.js` warns
   about an old price in both languages.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two

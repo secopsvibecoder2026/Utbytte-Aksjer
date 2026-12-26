@@ -21,15 +21,8 @@
     gtag('config', 'G-X6C9PERKMB');
   </script>
   <script src="/assets/consent.js" defer></script>
-  <style>
-    a.verktoy-kort { color: inherit; text-decoration: none; }
-    a.verktoy-kort h2 { font-size: 1rem; font-weight: 600; margin: 0; color: #111827; }
-    .dark a.verktoy-kort h2 { color: #f3f4f6; }
-    a.verktoy-kort:hover h2 { color: #275f45; }
-    .dark a.verktoy-kort:hover h2 { color: #6fa98a; }
-  </style>
   <title>Dividend calculators and tools | exday.no</title>
-  <meta name="description" content="Free tools for Norwegian dividend stocks: a dividend calculator with reinvestment and your own tax rate, and a sector rebalancing calculator."/>
+  <meta name="description" content="Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, the dividend year, FIRE, mortgage or investing, and sector weigh"/>
   <link rel="canonical" href="https://exday.no/en/tools/"/>
   <link rel="alternate" hreflang="nb" href="https://exday.no/verktoy/"/>
   <link rel="alternate" hreflang="en" href="https://exday.no/en/tools/"/>
@@ -39,7 +32,7 @@
   <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
   <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
   <meta property="og:title" content="Dividend calculators and tools | exday.no"/>
-  <meta property="og:description" content="Free tools for Norwegian dividend stocks: a dividend calculator with reinvestment and your own tax rate, and a sector rebalancing calculator."/>
+  <meta property="og:description" content="Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, the dividend year, FIRE, mortgage or investing, and sector weigh"/>
   <meta property="og:url" content="https://exday.no/en/tools/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
@@ -47,61 +40,13 @@
   <meta property="og:locale" content="en_GB"/>
   <meta property="og:locale:alternate" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/tools/", "url": "https://exday.no/en/tools/", "name": "Dividend calculators and tools | exday.no", "description": "Free tools for Norwegian dividend stocks: a dividend calculator with reinvestment and your own tax rate, and a sector rebalancing calculator.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://exday.no/en/tools/"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/tools/", "url": "https://exday.no/en/tools/", "name": "Dividend calculators and tools | exday.no", "description": "Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, the dividend year, FIRE, mortgage or investing, and sector weigh", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://exday.no/en/tools/"}]}, {"@type": "WebApplication", "name": "Tools", "url": "https://exday.no/en/tools/", "description": "Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, the dividend year, FIRE, mortgage or investing, and sector weights.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "publisher": {"@id": "https://exday.no/#organisasjon"}}]}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -130,10 +75,10 @@
           <a href="/en/tools/" class="active" aria-current="page">Tools</a>
           <ul class="nav-dropdown">
             <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
-            <li><a href="/verktoy/utbytteskatt/" hreflang="nb">Dividend tax calculator (Norwegian)</a></li>
-            <li><a href="/verktoy/huslan-vs-investering/" hreflang="nb">Mortgage vs. investing (Norwegian)</a></li>
-            <li><a href="/verktoy/fire-kalkulator/" hreflang="nb">FIRE calculator (Norwegian)</a></li>
-            <li><a href="/verktoy/utbytteaar/" hreflang="nb">Build your dividend year (Norwegian)</a></li>
+            <li><a href="/en/tools/dividend-tax/">Dividend tax calculator</a></li>
+            <li><a href="/en/tools/mortgage-vs-investing/">Mortgage vs. investing</a></li>
+            <li><a href="/en/tools/fire-calculator/">FIRE calculator</a></li>
+            <li><a href="/en/tools/dividend-year/">Build your dividend year</a></li>
             <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
           </ul>
         </li>
@@ -157,67 +102,142 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Tools</span></nav>
-  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">Tools for dividend investors</h1>
-  <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 les">Free calculators for investors in Norwegian dividend stocks on Oslo Børs. They run in your browser, and nothing you enter is sent anywhere.</p>
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-    <a href="/en/tools/dividend-calculator/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <div class="flex items-start gap-4">
-        <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+<main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+<nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Tools</span></nav>
+<header class="mb-8">
+      <h1 class="side-h1 mb-3">Tools for investing and dividends</h1>
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed les">
+        Free calculators for investors in Norwegian dividend stocks on Oslo Børs. Work out dividend income and tax, plan for FIRE, see whether to pay down the mortgage or invest, and rebalance your portfolio.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+
+      <a href="/en/tools/dividend-calculator/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Dividend calculator</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Work out future dividend income with DRIP reinvestment, tax and inflation. See what the portfolio is worth in 5, 10 or 20 years.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the calculator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-        <div>
-          <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Dividend calculator</h2>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Project dividend income and portfolio value year by year, with or without reinvesting the dividend, with your own tax rate and adjusted for inflation.</p>
-          <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-700 dark:text-green-400">Open <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="/en/tools/dividend-tax/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Norwegian dividend tax calculator</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Pick the share and what you paid. The calculator fetches the dividends and works out the shielding deduction and the tax, so you can check a Norwegian tax return.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the calculator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a href="/en/tools/sector-rebalancing/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <div class="flex items-start gap-4">
-        <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+      </a>
+
+      <a href="/en/tools/dividend-year/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 21h14a1 1 0 001-1V6a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1zM8 17v-2m4 2v-3m4 3v-1"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Build your dividend year</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Add shares and see which months of the year give a dividend, which are empty, and who went ex-dividend then.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the tool <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-        <div>
-          <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Sector rebalancing</h2>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Compare the sector weights in your portfolio with the weights you want, and see how much to buy or sell in each sector.</p>
-          <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-700 dark:text-green-400">Open <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="/en/tools/mortgage-vs-investing/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Mortgage or investing</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">What is best with an extra amount every month: paying down the mortgage faster or investing in shares? Calculated with the Norwegian interest deduction (22%) and share tax (37.84%).</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the calculator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-      </div>
-    </a>
-    <a href="/en/how-to-calculate-dividends/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <div class="flex items-start gap-4">
-        <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      </a>
+
+      <a href="/en/tools/fire-calculator/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 21V3M5 3h13l-2.5 4.5L18 12H5"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">FIRE calculator</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Work out the capital you need and how many years it takes before you can live off the dividends. Takes account of monthly saving and tax in an ASK or an ordinary account.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the calculator <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-        <div>
-          <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">How to calculate dividends</h2>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">The formulas behind the calculator, worked through by hand: annual dividend, tax in Norway and abroad, and what reinvesting does over 20 years.</p>
-          <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-700 dark:text-green-400">Open <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="/en/tools/sector-rebalancing/" class="group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Sector rebalancing</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Compare the actual and the target sector weights in your portfolio. See how much to buy or sell in each sector.</p>
+            <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-600 dark:text-green-400"> Use the tool <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
         </div>
-      </div>
-    </a>
-  </div>
-  <section class="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400 les mb-8">
-    <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Which tool answers which question?</h2>
-    <p>The <a href="/en/tools/dividend-calculator/" class="text-green-700 dark:text-green-400 hover:underline">dividend calculator</a> answers
-    «what will I be paid, and what does it grow into?». It shows the difference between taking the
-    dividend out and reinvesting it, which is small in the first year and large after twenty.</p>
-    <p><a href="/en/tools/sector-rebalancing/" class="text-green-700 dark:text-green-400 hover:underline">Sector rebalancing</a> answers «is my
-    portfolio as spread as I think?». Norwegian dividend stocks are heavily weighted towards a few
-    sectors, so the answer is often a surprise.</p>
-    <p>To see which yields the companies actually pay today, go to the
-    <a href="/en/stocks/" class="text-green-700 dark:text-green-400 hover:underline">Norwegian dividend stocks</a> or the
-    <a href="/en/stocks/highest-yield/" class="text-green-700 dark:text-green-400 hover:underline">highest-yield list</a>.</p>
-    <p>Three more tools assume Norwegian tax rules and are only in Norwegian: a
-    <a href="/verktoy/utbytteskatt/" hreflang="nb" class="text-green-700 dark:text-green-400 hover:underline">dividend tax calculator</a>, a
-    <a href="/verktoy/fire-kalkulator/" hreflang="nb" class="text-green-700 dark:text-green-400 hover:underline">FIRE calculator</a> and a
-    comparison of <a href="/verktoy/huslan-vs-investering/" hreflang="nb" class="text-green-700 dark:text-green-400 hover:underline">paying down
-    a mortgage against investing</a>.</p>
-  </section>
+      </a>
+
+    </div>
+
+    <section class="mt-10 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400 les">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Which tool should you use?</h2>
+      <p>
+        Each tool answers its own question. Here is a short guide.
+      </p>
+      <p>
+        <strong><a href="/en/tools/dividend-calculator/" class="text-green-600 dark:text-green-400 hover:underline">The dividend calculator</a></strong> answers "what will I be paid, and what does it become over time?". It works out the expected dividend income for an amount and a given dividend yield, and shows the effect of reinvesting the dividend instead of taking it out. The difference between the two is small in the first year and large after twenty.
+      </p>
+      <p>
+        <strong><a href="/en/tools/dividend-tax/" class="text-green-600 dark:text-green-400 hover:underline">The tax calculator</a></strong> answers "how much Norwegian tax do I pay on the dividend, and is the tax return right?". It works out the shielding deduction year by year and shows the same items as the share statement.
+      </p>
+      <p>
+        <strong><a href="/en/tools/dividend-year/" class="text-green-600 dark:text-green-400 hover:underline">Build your dividend year</a></strong> answers "which months do I get a dividend?". You add shares, and the year fills up month by month. The link can be shared, and the tool shows who went ex-dividend in the months you are missing.
+      </p>
+      <p>
+        <strong><a href="/en/tools/mortgage-vs-investing/" class="text-green-600 dark:text-green-400 hover:underline">Mortgage or investing</a></strong> answers "should I pay extra on the loan or invest the money?". Paying down gives a certain return equal to the mortgage rate after tax; investing gives an uncertain but historically higher return. The calculator sets the two against each other with your own figures.
+      </p>
+      <p>
+        <strong><a href="/en/tools/fire-calculator/" class="text-green-600 dark:text-green-400 hover:underline">The FIRE calculator</a></strong> answers "how long do I have to save before the dividends cover my expenses?". It calculates with your saving, the yield and the amount you need, and shows how much the result moves when the saving changes a little.
+      </p>
+      <p>
+        <strong><a href="/en/tools/sector-rebalancing/" class="text-green-600 dark:text-green-400 hover:underline">Sector rebalancing</a></strong> answers "is my portfolio as spread as I think?". You set the weight you want per sector, and get the amount to buy or sell to get there. It is the tool that most often surprises, because Norwegian dividend stocks are heavily concentrated in financials and shipping.
+      </p>
+      <p>
+        Most of them are also in <a href="/app/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">the app</a>, where they are connected directly to your portfolio, so you do not have to type in the figures. The app is in Norwegian.
+      </p>
+    </section>
+
+    <div class="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-6 text-center">
+      <h2 class="font-semibold text-lg mb-2">All the tools in one app</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 max-w-lg mx-auto">
+        In the exday.no app you find all the tools connected directly to your portfolio and <!--N:aksjer-->155<!--/N--> Norwegian dividend stocks on Oslo Børs and Euronext Growth. Free and without registration.
+      </p>
+      <a href="/app/" hreflang="nb" class="inline-flex items-center min-h-11 gap-2 px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors text-sm"> Open the free app
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -246,5 +266,13 @@
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
 
+<button id="tilbake-topp" aria-label="Back to top" class="fixed bottom-5 right-4 z-50 hidden p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-md text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
+  <script>
+    (function() {
+      var btn = document.getElementById('tilbake-topp');
+      window.addEventListener('scroll', function() { btn.classList.toggle('hidden', window.scrollY < 400); }, {passive:true});
+      btn.addEventListener('click', function() { window.scrollTo({top:0,behavior:'smooth'}); });
+    })();
+  </script>
 </body>
 </html>

@@ -92,6 +92,84 @@ function usDato(iso) {
   return Number(iso.slice(8, 10)) + '. ' + m[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
 }
 
+// Ordene og tallformatet på de to sidene. /en/tools/dividend-tax/ bruker det samme
+// skriptet; <html lang> avgjør. Appen er på norsk, så tekster som bare vises der
+// (kjøpene i porteføljen), står på norsk i usStart().
+var US_ORD = {
+  nb: {
+    tall: usKr, pst: usPst, dato: usDato,
+    kr: function (v) { return usKr(v) + ' kr'; },
+    dine: 'Aksjene dine', andre: 'Andre aksjer',
+    av: function (sats, belop) { return sats + ' av ' + belop; },
+    medKapital: function (belop) { return 'og ' + belop + ' i tilbakebetalt kapital'; },
+    forSkatt: 'før skatt',
+    sparer: function (belop) { return 'sparer ' + belop + ' skatt'; },
+    anslagRente: function (aar, fra, sats) {
+      return 'Skjermingsrenten for ' + aar + ' fastsettes i januar ' + (aar + 1) + '. Til da bruker vi satsen for ' + fra + ', ' + sats + ', så tallene er et anslag.';
+    },
+    eier3112: 'Fradraget forutsetter at du eier aksjene 31. desember.',
+    kommer: function (dato, aar) {
+      return 'Utbyttet med ex-dato ' + dato + ' hører til ' + aar + ' hvis det er vedtatt før nyttår. Det kommer med her når ex-datoen er passert.';
+    },
+    land: function (navn, land) {
+      return navn + ' er registrert ' + land + '. Der kan det være trukket kildeskatt. Den er ikke med her, men kan gi kreditfradrag i Norge.';
+    },
+    ingen: function (navn, aar, dato) {
+      return navn + ' har ingen utbetaling i ' + aar + ' for aksjer kjøpt ' + dato + '. Skjermingen for året føres videre.';
+    },
+    flytt: 'Skatteår for utbyttet med ex-dato ', kapital: 'Tilbakebetalt kapital, ex-dato ',
+    perAksje: 'Per aksje i ', post: 'post ', anslag: 'anslag',
+    poster: ['Inngangsverdi', 'Ubenyttet skjerming fra før', 'Skjermingsgrunnlag', 'Årets skjerming', 'Samlet skjerming',
+      'Mottatt utbytte', 'Skjerming du får brukt', 'Skattepliktig utbytte', 'Ubenyttet skjerming til neste år'],
+    ingenSkatt: 'Utbyttet er ikke høyere enn skjermingen, så du betaler ingen skatt av det.',
+    ingenPliktig: function (aar) { return 'Ingen skattepliktig utbytte i ' + aar + '.'; },
+    regnestykke: function (per, antall, sum, skatt) {
+      return per + ' kr × ' + antall + ' aksjer = ' + sum + ' kr skattepliktig. Ganget med 1,72 og 22\u00a0% blir det ' + skatt + ' kr i skatt.';
+    },
+    kursen: function (dato) { return 'Sluttkursen ' + dato + '. Rett den til det du betalte, med kurtasje.'; },
+    ukjentKurs: 'Vi har ikke kursen for denne datoen. Skriv inn det du betalte, med kurtasje.'
+  },
+  en: {
+    tall: function (v, d) { return usKr(v, d).replace(',', '.').replace(/\u00a0/g, ','); },
+    pst: function (sats) { return String(Math.round(sats * 10000) / 100) + '%'; },
+    dato: function (iso) {
+      var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return Number(iso.slice(8, 10)) + ' ' + m[Number(iso.slice(5, 7)) - 1] + ' ' + iso.slice(0, 4);
+    },
+    kr: function (v) { return 'NOK\u00a0' + US_ORD.en.tall(v); },
+    dine: 'Your shares', andre: 'Other shares',
+    av: function (sats, belop) { return sats + ' of ' + belop; },
+    medKapital: function (belop) { return 'plus ' + belop + ' in returned capital'; },
+    forSkatt: 'before tax',
+    sparer: function (belop) { return 'saves ' + belop + ' in tax'; },
+    anslagRente: function (aar, fra, sats) {
+      return 'The shielding rate for ' + aar + ' is set in January ' + (aar + 1) + '. Until then we use the rate for ' + fra + ', ' + sats + ', so the figures are an estimate.';
+    },
+    eier3112: 'The deduction assumes that you own the shares on 31 December.',
+    kommer: function (dato, aar) {
+      return 'The dividend with ex-dividend date ' + dato + ' belongs to ' + aar + ' if it is approved before the new year. It is included here once the ex-dividend date has passed.';
+    },
+    land: function (navn, land) {
+      return navn + ' is registered ' + land + '. Withholding tax may have been deducted there. It is not included here, but may give a tax credit in Norway.';
+    },
+    ingen: function (navn, aar, dato) {
+      return navn + ' has no payment in ' + aar + ' for shares bought on ' + dato + '. The shielding for the year is carried forward.';
+    },
+    flytt: 'Tax year for the dividend with ex-dividend date ', kapital: 'Returned capital, ex-dividend date ',
+    perAksje: 'Per share in ', post: 'item ', anslag: 'estimate',
+    poster: ['Cost basis', 'Unused shielding from before', 'Shielding basis', 'Shielding for the year', 'Total shielding',
+      'Dividend received', 'Shielding you can use', 'Taxable dividend', 'Unused shielding for next year'],
+    ingenSkatt: 'The dividend is not higher than the shielding, so you pay no tax on it.',
+    ingenPliktig: function (aar) { return 'No taxable dividend in ' + aar + '.'; },
+    regnestykke: function (per, antall, sum, skatt) {
+      return 'NOK ' + per + ' × ' + antall + ' shares = NOK ' + sum + ' taxable. Multiplied by 1.72 and 22%, that is NOK ' + skatt + ' in tax.';
+    },
+    kursen: function (dato) { return 'The closing price on ' + dato + '. Change it to what you paid, including brokerage.'; },
+    ukjentKurs: 'We do not have the price for this date. Enter what you paid, including brokerage.'
+  }
+};
+function usOrd(sprak) { return /^en/i.test(sprak || '') ? US_ORD.en : US_ORD.nb; }
+
 // I skattesesongen er det fjoråret leseren skal kontrollere.
 function usStartaar(idag, forste) {
   var aar = Number(idag.slice(0, 4));
@@ -138,6 +216,7 @@ function usStart(app) {
   var kilde = document.getElementById('us-data');
   if (!kilde && !app) return null;
   function el(id) { return document.getElementById(id); }
+  var o = usOrd(document.documentElement.lang);
   function rens(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
   }
@@ -161,7 +240,7 @@ function usStart(app) {
         (eier[a.ticker] ? mine : andre).push('<option value="' + rens(a.ticker) + '">' + rens(a.navn) + ' (' + rens(a.ticker) + ')</option>');
       });
     velger.innerHTML = mine.length
-      ? '<optgroup label="Aksjene dine">' + mine.join('') + '</optgroup><optgroup label="Andre aksjer">' + andre.join('') + '</optgroup>'
+      ? '<optgroup label="' + o.dine + '">' + mine.join('') + '</optgroup><optgroup label="' + o.andre + '">' + andre.join('') + '</optgroup>'
       : andre.join('');
     if (aksjer[valgt]) velger.value = valgt;
   }
@@ -213,7 +292,7 @@ function usStart(app) {
   }
 
   function rad(post, navn, verdi) {
-    return '<tr><td>' + navn + (post ? '<span class="us-post">post ' + post + '</span>' : '') +
+    return '<tr><td>' + navn + (post ? '<span class="us-post">' + o.post + post + '</span>' : '') +
       '</td><td class="tall">' + verdi + '</td></tr>';
   }
 
@@ -244,27 +323,19 @@ function usStart(app) {
       return '<button type="button" class="kal-knapp" data-aar="' + x.aar + '" aria-pressed="' + (x.aar === valgtAar) + '">' + x.aar + '</button>';
     }).join('');
 
-    el('us-skatt').textContent = usKr(r.skatt * antall) + ' kr';
-    el('us-skatt-note').textContent = usPst(US_SATS) + ' av ' + usKr(r.skattbart * antall) + ' kr';
-    el('us-utbytte').textContent = usKr(r.utbytte * antall) + ' kr';
-    el('us-utbytte-note').textContent = r.kapital ? 'og ' + usKr(r.kapital * antall) + ' kr i tilbakebetalt kapital' : 'før skatt';
-    el('us-fradrag').textContent = usKr(r.brukt * antall) + ' kr';
-    el('us-fradrag-note').textContent = 'sparer ' + usKr(r.brukt * antall * US_SATS) + ' kr skatt';
-    el('us-ubrukt-ut').textContent = usKr(r.ubrukt * antall) + ' kr';
+    el('us-skatt').textContent = o.kr(r.skatt * antall);
+    el('us-skatt-note').textContent = o.av(o.pst(US_SATS), o.kr(r.skattbart * antall));
+    el('us-utbytte').textContent = o.kr(r.utbytte * antall);
+    el('us-utbytte-note').textContent = r.kapital ? o.medKapital(o.kr(r.kapital * antall)) : o.forSkatt;
+    el('us-fradrag').textContent = o.kr(r.brukt * antall);
+    el('us-fradrag-note').textContent = o.sparer(o.kr(r.brukt * antall * US_SATS));
+    el('us-ubrukt-ut').textContent = o.kr(r.ubrukt * antall);
 
     var merk = [];
-    if (!r.rente.fastsatt) {
-      merk.push('Skjermingsrenten for ' + r.aar + ' fastsettes i januar ' + (r.aar + 1) + '. Til da bruker vi satsen for ' +
-        r.rente.fra + ', ' + usPst(r.rente.sats) + ', så tallene er et anslag.');
-    }
-    if (r.aar === tilAar) merk.push('Fradraget forutsetter at du eier aksjene 31. desember.');
-    if (a.neste > idag && usSkatteaar(a.ticker, a.neste) === r.aar) {
-      merk.push('Utbyttet med ex-dato ' + usDato(a.neste) + ' hører til ' + r.aar +
-        ' hvis det er vedtatt før nyttår. Det kommer med her når ex-datoen er passert.');
-    }
-    if (a.land) {
-      merk.push(rens(a.navn) + ' er registrert ' + rens(a.land) + '. Der kan det være trukket kildeskatt. Den er ikke med her, men kan gi kreditfradrag i Norge.');
-    }
+    if (!r.rente.fastsatt) merk.push(o.anslagRente(r.aar, r.rente.fra, o.pst(r.rente.sats)));
+    if (r.aar === tilAar) merk.push(o.eier3112);
+    if (a.neste > idag && usSkatteaar(a.ticker, a.neste) === r.aar) merk.push(o.kommer(o.dato(a.neste), r.aar));
+    if (a.land) merk.push(o.land(rens(a.navn), rens(a.land)));
     el('us-merk').innerHTML = merk.map(function (m) { return '<p>' + m + '</p>'; }).join('');
 
     var iAar = betalt.filter(function (b) {
@@ -272,40 +343,34 @@ function usStart(app) {
     });
     el('us-tom').hidden = iAar.length > 0;
     el('us-betalt-ramme').hidden = !iAar.length;
-    el('us-tom').textContent = a.navn + ' har ingen utbetaling i ' + valgtAar + ' for aksjer kjøpt ' + usDato(dato) +
-      '. Skjermingen for året føres videre.';
+    el('us-tom').textContent = o.ingen(a.navn, valgtAar, o.dato(dato));
     el('us-betalt').innerHTML = iAar.map(function (b) {
       var exAar = Number(b.ex.slice(0, 4)), aar = String(Math.max(b.aar, forste));
       if (usKanFlyttes(b.ex) && exAar > forste) {
-        aar = '<select class="us-flytt" data-nokkel="' + b.nokkel + '" aria-label="Skatteår for utbyttet med ex-dato ' + usDato(b.ex) + '">' +
+        aar = '<select class="us-flytt" data-nokkel="' + b.nokkel + '" aria-label="' + o.flytt + o.dato(b.ex) + '">' +
           [exAar - 1, exAar].map(function (y) { return '<option' + (y === b.aar ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>';
       }
-      return '<tr' + (Math.max(b.aar, forste) !== valgtAar ? ' class="us-annet"' : '') + '><td>' + usDato(b.ex) + '</td><td class="tall">' +
-        usKr(b.belop, 2) + '</td><td class="tall">' + usKr(b.belop * antall) + '</td><td class="tall">' + aar +
+      return '<tr' + (Math.max(b.aar, forste) !== valgtAar ? ' class="us-annet"' : '') + '><td>' + o.dato(b.ex) + '</td><td class="tall">' +
+        o.tall(b.belop, 2) + '</td><td class="tall">' + o.tall(b.belop * antall) + '</td><td class="tall">' + aar +
         '</td><td class="tall"><label class="us-hake"><input type="checkbox" class="us-kapital" data-nokkel="' + b.nokkel + '"' +
-        (b.kapital > 0 ? ' checked' : '') + ' aria-label="Tilbakebetalt kapital, ex-dato ' + usDato(b.ex) + '">' +
-        (b.kapital > 0 && b.kapital < 1 ? '<span>' + Math.round(b.kapital * 100) + '\u00a0%</span>' : '') + '</label></td></tr>';
+        (b.kapital > 0 ? ' checked' : '') + ' aria-label="' + o.kapital + o.dato(b.ex) + '">' +
+        (b.kapital > 0 && b.kapital < 1 ? '<span>' + o.pst(Math.round(b.kapital * 100) / 100) + '</span>' : '') + '</label></td></tr>';
     }).join('');
 
-    el('us-poster-tittel').textContent = 'Per aksje i ' + r.aar;
-    el('us-poster').innerHTML =
-      rad(310, 'Inngangsverdi', usKr(r.inngang, 2)) +
-      rad(311, 'Ubenyttet skjerming fra før', usKr(r.fraFor, 2)) +
-      rad(312, 'Skjermingsgrunnlag', usKr(r.grunnlag, 2)) +
-      rad(313, 'Årets skjerming (' + usPst(r.rente.sats) + ')', usKr(r.aarets, 2)) +
-      rad(314, 'Samlet skjerming', usKr(r.samlet, 2)) +
-      rad(320, 'Mottatt utbytte', usKr(r.utbytte, 2)) +
-      rad(321, 'Skjerming du får brukt', usKr(r.brukt, 2)) +
-      rad(322, 'Skattepliktig utbytte', usKr(r.skattbart, 2)) +
-      rad(316, 'Ubenyttet skjerming til neste år', usKr(r.ubrukt, 2));
+    el('us-poster-tittel').textContent = o.perAksje + r.aar;
+    el('us-poster').innerHTML = [
+      [310, r.inngang], [311, r.fraFor], [312, r.grunnlag], [313, r.aarets], [314, r.samlet],
+      [320, r.utbytte], [321, r.brukt], [322, r.skattbart], [316, r.ubrukt]
+    ].map(function (p, i) {
+      return rad(p[0], o.poster[i] + (p[0] === 313 ? ' (' + o.pst(r.rente.sats) + ')' : ''), o.tall(p[1], 2));
+    }).join('');
     el('us-regnestykke').textContent = r.skattbart < 0.005
-      ? (r.utbytte ? 'Utbyttet er ikke høyere enn skjermingen, så du betaler ingen skatt av det.' : 'Ingen skattepliktig utbytte i ' + r.aar + '.')
-      : usKr(r.skattbart, 2) + ' kr × ' + usKr(antall) + ' aksjer = ' + usKr(r.skattbart * antall) +
-      ' kr skattepliktig. Ganget med 1,72 og 22\u00a0% blir det ' + usKr(r.skatt * antall) + ' kr i skatt.';
+      ? (r.utbytte ? o.ingenSkatt : o.ingenPliktig(r.aar))
+      : o.regnestykke(o.tall(r.skattbart, 2), o.tall(antall), o.tall(r.skattbart * antall), o.tall(r.skatt * antall));
 
     el('us-alle').innerHTML = rader.map(function (x) {
-      return '<tr><td>' + x.aar + (x.rente.fastsatt ? '' : ' <span class="us-post">anslag</span>') + '</td>' +
-        [x.utbytte, x.brukt, x.skattbart, x.skatt].map(function (v) { return '<td class="tall">' + usKr(v * antall) + '</td>'; }).join('') + '</tr>';
+      return '<tr><td>' + x.aar + (x.rente.fastsatt ? '' : ' <span class="us-post">' + o.anslag + '</span>') + '</td>' +
+        [x.utbytte, x.brukt, x.skattbart, x.skatt].map(function (v) { return '<td class="tall">' + o.tall(v * antall) + '</td>'; }).join('') + '</tr>';
     }).join('');
   }
 
@@ -321,8 +386,7 @@ function usStart(app) {
         if (egenKurs) { tegn(); return; }
         var p = usKursVed(serie, dato);
         el('us-kurs').value = p ? String(Math.round(p.k * 100) / 100) : '';
-        note.textContent = (utenDato ? 'Porteføljen mangler kjøpsdatoen, så rett den først. ' : '') + (p ? 'Sluttkursen ' + usDato(p.d) + '. Rett den til det du betalte, med kurtasje.'
-          : 'Vi har ikke kursen for denne datoen. Skriv inn det du betalte, med kurtasje.');
+        note.textContent = (utenDato ? 'Porteføljen mangler kjøpsdatoen, så rett den først. ' : '') + (p ? o.kursen(o.dato(p.d)) : o.ukjentKurs);
         tegn();
       });
   }
@@ -396,5 +460,5 @@ function usStart(app) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usRader, usKursVed, usKr, usPst, usDato, usStartaar };
+  module.exports = { US_RENTER, US_SATS, usRente, usSkatteaar, usKanFlyttes, usBeregn, usRader, usKursVed, usKr, usPst, usDato, usStartaar, US_ORD, usOrd };
 }

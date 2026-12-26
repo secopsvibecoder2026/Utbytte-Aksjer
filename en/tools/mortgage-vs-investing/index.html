@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script>(function(){if(localStorage.getItem('tema')!=='light')document.documentElement.classList.add('dark');})()</script>
+  <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
+     crossorigin="anonymous"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-X6C9PERKMB');
+  </script>
+  <script src="/assets/consent.js" defer></script>
+  <title>Pay down the mortgage or invest? Calculator for Norway</title>
+  <meta name="description" content="Compare paying down a Norwegian mortgage with investing the same amount in shares, with the interest deduction and share tax included."/>
+  <link rel="canonical" href="https://exday.no/en/tools/mortgage-vs-investing/"/>
+  <link rel="alternate" hreflang="nb" href="https://exday.no/verktoy/huslan-vs-investering/"/>
+  <link rel="alternate" hreflang="en" href="https://exday.no/en/tools/mortgage-vs-investing/"/>
+  <link rel="alternate" hreflang="x-default" href="https://exday.no/verktoy/huslan-vs-investering/"/>
+  <meta name="theme-color" content="#2f7352"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg"/>
+  <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
+  <meta property="og:title" content="Pay down the mortgage or invest? Calculator for Norway"/>
+  <meta property="og:description" content="Compare paying down a Norwegian mortgage with investing the same amount in shares, with the interest deduction and share tax included."/>
+  <meta property="og:url" content="https://exday.no/en/tools/mortgage-vs-investing/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:locale:alternate" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/tools/mortgage-vs-investing/", "url": "https://exday.no/en/tools/mortgage-vs-investing/", "name": "Pay down the mortgage or invest? Calculator for Norway", "description": "Compare paying down a Norwegian mortgage with investing the same amount in shares, with the interest deduction and share tax included.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://exday.no/en/tools/"}, {"@type": "ListItem", "position": 3, "name": "Mortgage vs investing", "item": "https://exday.no/en/tools/mortgage-vs-investing/"}]}, {"@type": "WebApplication", "name": "Mortgage vs investing", "url": "https://exday.no/en/tools/mortgage-vs-investing/", "description": "Compare paying down a Norwegian mortgage with investing the same amount in shares, with the interest deduction and share tax included.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "publisher": {"@id": "https://exday.no/#organisasjon"}}]}</script>
+  <link rel="stylesheet" href="/assets/tailwind.css"/>
+  <link rel="stylesheet" href="/assets/style.css"/>
+  <style>
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
+    <div class="site-nav-inner">
+      <a href="/en/" class="site-logo" aria-label="exday.no home">
+        <img src="/logo/exday_logo_meny_primary.svg" class="site-logo-bilde site-logo-lys" alt="" width="98" height="25"><img src="/logo/exday_logo_meny_inverse.svg" class="site-logo-bilde site-logo-mork" alt="" width="98" height="25">
+      </a>
+      <ul class="site-nav-menu" id="hovedmeny">
+        <li class="has-dropdown">
+          <a href="/en/stocks/">Stocks</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/stocks/">All stocks</a></li>
+            <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
+            <li><a href="/en/movers/">Price movers</a></li>
+            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/dividend-calendar/">Calendar</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/dividend-calendar/">Dividend calendar</a></li>
+            <li><a href="/en/this-week/">This week</a></li>
+            <li><a href="/en/report-calendar/">Report calendar</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="/en/tools/" class="active">Tools</a>
+          <ul class="nav-dropdown">
+            <li><a href="/en/tools/dividend-calculator/">Dividend calculator</a></li>
+            <li><a href="/en/tools/dividend-tax/">Dividend tax calculator</a></li>
+            <li><a href="/en/tools/mortgage-vs-investing/" class="active" aria-current="page">Mortgage vs. investing</a></li>
+            <li><a href="/en/tools/fire-calculator/">FIRE calculator</a></li>
+            <li><a href="/en/tools/dividend-year/">Build your dividend year</a></li>
+            <li><a href="/en/tools/sector-rebalancing/">Sector rebalancing</a></li>
+          </ul>
+        </li>
+        <li><a href="/en/stocks/sectors/">Sectors</a></li>
+        <li><a href="/en/articles/">Articles</a></li>
+        <li><a href="/en/faq/">FAQ</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+      <div class="site-nav-actions">
+        <a href="/en/stocks/" class="site-sok-btn" aria-label="Search for a stock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="NO, norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
+          <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+      <button class="site-nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="hovedmeny">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <span id="etter-menyen" tabindex="-1"></span>
+  <script src="/assets/meny.js" defer></script>
+<main class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+<nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/tools/">Tools</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Mortgage vs investing</span></nav>
+<header class="mb-8">
+      <h1 class="side-h1 mb-3">Pay down the mortgage or invest?</h1>
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed les">
+        Do you have an extra amount you can set aside every month? Use the calculator below to see whether it pays to pay down the mortgage faster or to invest the money in shares, with the Norwegian interest deduction and share tax included.
+      </p>
+    </header>
+
+    <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 shadow-sm space-y-5 mb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-restgjeld">Remaining debt (NOK)</label>
+          <input id="hl-restgjeld" type="number" min="100000" step="50000" value="3000000" class="filter-input w-full" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-rente">Mortgage rate (%)</label>
+          <div class="flex items-center gap-3">
+            <input id="hl-rente" type="number" min="0.5" max="20" step="0.1" value="5.5" class="filter-input w-24 shrink-0" />
+            <input id="hl-rente-slider" type="range" min="0.5" max="20" step="0.1" value="5.5" class="flex-1 accent-green-500" />
+          </div>
+          <div class="flex gap-1.5 mt-2 flex-wrap">
+            <button type="button" data-rente="3.5" class="rente-preset text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">3.5%</button>
+            <button type="button" data-rente="4.5" class="rente-preset text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">4.5%</button>
+            <button type="button" data-rente="5.5" class="rente-preset text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">5.5%</button>
+            <button type="button" data-rente="6.5" class="rente-preset text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">6.5%</button>
+            <button type="button" data-rente="7.5" class="rente-preset text-xs px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">7.5%</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-lopetid">Remaining term (years)</label>
+          <input id="hl-lopetid" type="number" min="1" max="40" step="1" value="25" class="filter-input w-full" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-ekstra">Extra amount per month (NOK)</label>
+          <input id="hl-ekstra" type="number" min="500" step="500" value="5000" class="filter-input w-full" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-avkastning">Expected return on the investment (% a year)</label>
+          <div class="flex items-center gap-3">
+            <input id="hl-avkastning" type="number" min="1" max="30" step="0.5" value="8" class="filter-input w-24 shrink-0" />
+            <input id="hl-avkastning-slider" type="range" min="1" max="30" step="0.5" value="8" class="flex-1 accent-green-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="hl-ar">Period to calculate (years)</label>
+          <input id="hl-ar" type="number" min="1" max="40" step="1" value="10" class="filter-input w-full" />
+        </div>
+      </div>
+      <button id="hl-beregn" class="w-full py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-lg transition-colors">Calculate</button>
+
+      <div id="hl-resultat" class="hidden space-y-4">
+        <div id="hl-verdict" class="rounded-xl p-4 text-center space-y-1"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border hl-card-laan p-4 space-y-2">
+            <p class="text-xs font-semibold text-slate-700 dark:text-slate-400 uppercase tracking-wide">Paying down the loan</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Interest saved (net of the deduction)</p>
+            <p id="hl-A-rente" class="text-lg font-bold tabular-nums text-gray-800 dark:text-gray-200">—</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Reduction in debt</p>
+            <p id="hl-A-gjeld" class="text-base font-semibold tabular-nums text-gray-800 dark:text-gray-200">—</p>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
+              <p class="text-xs text-gray-600 dark:text-gray-400">Total net benefit</p>
+              <p id="hl-A-total" class="text-xl font-bold text-slate-700 dark:text-slate-400 tabular-nums">—</p>
+              <p id="hl-A-eff" class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">—</p>
+            </div>
+          </div>
+          <div class="rounded-xl border hl-card-invest p-4 space-y-2">
+            <p class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide">Investing</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Portfolio value after tax</p>
+            <p id="hl-B-verdi" class="text-lg font-bold tabular-nums text-gray-800 dark:text-gray-200">—</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Gain after tax</p>
+            <p id="hl-B-gevinst" class="text-base font-semibold tabular-nums text-gray-800 dark:text-gray-200">—</p>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
+              <p class="text-xs text-gray-600 dark:text-gray-400">Total net benefit</p>
+              <p id="hl-B-total" class="text-xl font-bold text-green-700 dark:text-green-400 tabular-nums">—</p>
+              <p id="hl-B-eff" class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">—</p>
+            </div>
+          </div>
+        </div>
+        <div id="hl-detaljer" class="rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800 p-4 text-xs text-gray-500 dark:text-gray-400 space-y-1"></div>
+      </div>
+    </div>
+
+    <article class="prose max-w-none space-y-6 les">
+
+      <h2>How the calculator works</h2>
+      <p>
+        You have a fixed amount to spare every month. The calculator works out what it gives over the period if you pay extra on the mortgage, and what it gives if you buy shares.
+      </p>
+
+      <h3>Paying down</h3>
+      <p>
+        Every extra krone lowers the loan, and you avoid interest on it for the rest of the period. In Norway interest gives a 22% deduction in the tax, so a krone saved in interest is worth 78 øre. The calculator therefore uses <strong>interest saved × 0.78</strong>. The gain is certain.
+      </p>
+
+      <h3>Investing</h3>
+      <p>
+        The amount is invested every month at the return you enter. At the end, 37.84% tax is deducted from the gain. That fits a share savings account (ASK), where the tax waits until you withdraw the money. The shielding deduction is not included, so the tax may be a little lower. The gain is uncertain, and that is the biggest difference between the two.
+      </p>
+
+      <h2>When are they equal?</h2>
+      <p>
+        With an 8% return they are equal over ten years when the mortgage rate is <strong><span data-hl="5.5,8,10" data-felt="grense">6.8%</span></strong>. With a lower rate, investing comes out best in the calculation. With a higher one, paying down wins. With a 6% return the limit is <span data-hl="5.5,6,10" data-felt="grense">5.0%</span>. The calculator shows the limit for your own figures.
+      </p>
+      <p>
+        You can also compare the two annual rates after tax. A loan at 5.5% costs <span data-hl="5.5,8,10" data-felt="effRente">4.29%</span> after the deduction, and an 8% return becomes <span data-hl="5.5,8,10" data-felt="effAvk">4.97%</span> after tax. That gives a slightly lower limit than the calculator, because the tax on the shares is paid only at the end and the money can work in the meantime.
+      </p>
+
+      <h2>Two examples</h2>
+      <p>
+        Both have a loan of NOK 3 million, 25 years left and NOK 5,000 extra a month for ten years. The expected return is 8%.
+      </p>
+      <ul>
+        <li><strong>Rate of 5.5%:</strong> Investing gives <strong>NOK <span data-hl="5.5,8,10" data-felt="fordel">45,347</span></strong> more than paying down.</li>
+        <li><strong>Rate of 7%:</strong> Paying down gives <strong>NOK <span data-hl="7,8,10" data-felt="fordel">7,604</span></strong> more than investing.</li>
+      </ul>
+      <p>
+        The amounts are small compared with the loan, and they rest on a return no one can promise. If the return is 6% in the first example, paying down is NOK <span data-hl="5.5,6,10" data-felt="fordel">15,156</span> better.
+      </p>
+
+      <h2>What the calculator does not see</h2>
+      <ul>
+        <li><strong>Risk:</strong> Paying down gives the same whatever the stock market does. Shares can be down when you need the money.</li>
+        <li><strong>Access:</strong> Shares can be sold when the exchange is open, and the money is available two trading days later. Money paid into the loan you only get back by borrowing again.</li>
+        <li><strong>The rate:</strong> A floating rate changes. If it goes above the limit, the answer turns.</li>
+        <li><strong>Peace of mind:</strong> Many people sleep better with less debt. That is worth something too.</li>
+        <li><strong>The time after the loan:</strong> If the loan is paid off before the period is over, the calculator does not count what you do with the money you then have to spare. Paying down is then better than the figure shows.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Why is the tax on shares 37.84%?</h3>
+      <p>
+        In Norway gains and dividends on shares are multiplied by 1.72 before they are taxed at 22%. That is 37.84% of the part above the shielding deduction. The rules are in <a href="/en/articles/dividends-and-tax-norway/">the article on dividends and tax</a>.
+      </p>
+
+      <h3>What should I choose when the rate is close to the limit?</h3>
+      <p>
+        Then the difference in kroner is small, and what separates them is the risk. You can also split the amount. More about the trade-off is in <a href="/en/articles/pay-down-mortgage-or-invest/">the article on the mortgage or investing</a>.
+      </p>
+
+      <h3>Can I use the calculator for a loan with equal principal payments?</h3>
+      <p>
+        It calculates an annuity loan, where the instalment is the same all the way. A loan with equal principal payments (serielån) gives roughly the same answer, since the extra payment saves the same interest.
+      </p>
+
+    </article>
+
+    <div class="mt-10 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-5">
+      <p class="text-sm font-semibold mb-1">Do you want to follow the dividend stocks on Oslo Børs?</p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">The exday.no app gives you an overview of <!--N:aksjer-->155<!--/N--> Norwegian dividend stocks with yield, ex-dividend date and dividend history. Free and without registration. The app is in Norwegian.</p>
+      <a href="/app/" hreflang="nb" class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors text-sm"> Open the free app
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+</main>
+<div class="side-bred py-8">
+  <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
+    <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
+    <p style="max-width:36rem;margin:0.4rem auto;">
+      exday.no is not an investment firm and does not give financial advice.
+      The data may contain errors or delays, so check against Oslo B&#248;rs or the company's own reports.
+      Past dividends are no guarantee of future dividends.
+    </p>
+    <p style="margin-top:0.5rem;">
+      <a href="/en/about/" style="color:#6b7280;text-decoration:underline;">About exday.no</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/method/" style="color:#6b7280;text-decoration:underline;">Method and data sources</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/privacy/" style="color:#6b7280;text-decoration:underline;">Privacy</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/terms/" style="color:#6b7280;text-decoration:underline;">Terms of use</a>
+      <span style="margin:0 0.4rem;">&#183;</span>
+      <a href="/en/faq/" style="color:#6b7280;text-decoration:underline;">Frequently asked questions</a>
+    </p>
+    <p style="margin-top:0.75rem;">
+      <a href="https://www.facebook.com/share/17rMp8o9yF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;min-height:44px;color:#6b7280;">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Follow exday.no on Facebook
+      </a>
+    </p>
+  </footer>
+  <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
+</div>
+
+<button id="tilbake-topp" aria-label="Back to top" class="fixed bottom-5 right-4 z-50 hidden p-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-md text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
+  <script src="/assets/huslan.js"></script>
+  <script>huslanSide();</script>
+</body>
+</html>
