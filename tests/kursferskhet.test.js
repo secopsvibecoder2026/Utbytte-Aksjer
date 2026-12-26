@@ -30,3 +30,11 @@ test('ugyldig eller manglende dato gir ikke varsel', () => {
   assert.equal(k.kursEtterslep('', oslo('2026-11-18', '15:00'), FRI), 0);
   assert.equal(k.kursEtterslep(undefined, oslo('2026-11-18', '15:00'), FRI), 0);
 });
+
+test('varselet står på språket siden har', () => {
+  const { kfTekst } = require('../assets/kursferskhet.js');
+  assert.match(kfTekst('2026-12-23', 'nb'), /^Kursen på denne siden er fra 23\. desember 2026/);
+  const en = kfTekst('2026-12-23', 'en');
+  assert.match(en, /^The price on this page is from 23 December 2026/);
+  assert.doesNotMatch(en, /[æøå]|kurs/i);
+});

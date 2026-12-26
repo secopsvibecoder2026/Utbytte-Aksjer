@@ -2490,66 +2490,64 @@ def hendelse_uten_mal(a):
     return gyldig_hendelse(h) and h["type"] in HENDELSE_UTEN_MAL
 
 
-def lag_hendelse_boks(a):
+def lag_hendelse_boks(a, o=None):
     """Gul boks øverst på aksjesiden når en selskapshendelse er meldt."""
+    o = o or NB
     h = a.get("hendelse") if isinstance(a, dict) else None
     if not gyldig_hendelse(h):
         return ""
     import html as _html
     kilde = []
     if h.get("dato"):
-        kilde.append(f"meldt {_fmt_dato(h['dato'])}")
+        kilde.append(o("meldt {dato}", dato=o.dato(h['dato'])))
     melding = str(h.get("melding") or "")
     if melding.isdigit():
-        kilde.append(f'<a href="https://newsweb.oslobors.no/message/{melding}" '
-                     f'target="_blank" rel="noopener">børsmeldingen</a>')
-    kilde_html = f'<p class="hendelse-kilde">Kilde: {", ".join(kilde)}.</p>' if kilde else ""
+        kilde.append(o('<a href="https://newsweb.oslobors.no/message/{melding}" target="_blank" '
+                       'rel="noopener">børsmeldingen</a>', melding=melding))
+    kilde_html = o('<p class="hendelse-kilde">Kilde: {x}.</p>', x=", ".join(kilde)) if kilde else ""
     return (
         '<div class="delaar-seksjon hendelse-seksjon">'
-        f'<h2>{HENDELSE_TITTEL[h["type"]]}</h2>'
-        f'<p>{_html.escape(h["tekst"].strip())}</p>'
+        f'<h2>{o(HENDELSE_TITTEL[h["type"]])}</h2>'
+        f'<p>{_html.escape(o.hendelse(a))}</p>'
         f'{kilde_html}'
         '</div>'
     )
 
 
-def lag_kapital_note(a, nf):
+def lag_kapital_note(a, nf, o=None):
     """Sier fra når utbetalingene ikke er utbytte i skattemessig forstand.
 
     Vises bare for aksjer der siste børsmelding sier det — åtte i dag — så
     seksjonen er fraværende på resten av sidene, slik «Breaking the template»
     krever.
     """
+    o = o or NB
     andel = kapital_andel(a)
     if not andel:
         return ""
     k = a["kapital_tilbake"]
-    dato = _fmt_dato(k.get("melding_dato")) if k.get("melding_dato") else ""
+    dato = o.dato(k.get("melding_dato")) if k.get("melding_dato") else ""
     kilde = f" ({dato})" if dato else ""
     if andel >= 0.999 and a.get("arsrate_kilde") == "pause":
         # Utdelingene er satt på pause, så «betaler ut» sier at det pågår.
-        hva = ("var den siste utbetalingen <strong>tilbakebetaling av innbetalt "
-               "kapital</strong>, ikke utbytte i skattemessig forstand")
+        hva = (o("var den siste utbetalingen <strong>tilbakebetaling av innbetalt "
+                 "kapital</strong>, ikke utbytte i skattemessig forstand"))
     elif andel >= 0.999:
-        hva = ("betaler selskapet ut <strong>tilbakebetaling av innbetalt "
-               "kapital</strong>, ikke utbytte i skattemessig forstand")
+        hva = (o("betaler selskapet ut <strong>tilbakebetaling av innbetalt kapital</strong>, "
+                 "ikke utbytte i skattemessig forstand"))
     else:
-        hva = (f"var <strong>om lag {nf(andel * 100, 0)} % av siste utbetaling "
-               "tilbakebetaling av innbetalt kapital</strong>, og resten ordinært utbytte")
+        hva = (o("var <strong>om lag {andel}\u00a0% av siste utbetaling tilbakebetaling av innbetalt "
+                 "kapital</strong>, og resten ordinært utbytte", andel=o.nf(andel * 100, 0)))
     return (
-        '<div class="delaar-seksjon delaar-noytral">'
-        '<h2>Utbetalingen er tilbakebetaling av kapital</h2>'
-        f'<p>Ifølge selskapets siste utbyttemelding til Oslo Børs{kilde} {hva}.</p>'
-        '<p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke '
-        'skattepliktig når den utbetales. Den trekkes i stedet fra '
-        'inngangsverdien din, slik at gevinsten blir tilsvarende større — og '
-        'skatten kommer når du selger. Det gjelder også når tilbakebetalingen '
-        'overstiger det du betalte for aksjen: inngangsverdien blir da negativ, '
-        'og alt kommer med i gevinsten ved salg.</p>'
-        '<p>Klassifiseringen gjelder hver utbetaling for seg, og et selskap kan '
-        'veksle mellom utbytte og tilbakebetaling. Den står i hver '
-        'utbyttemelding.</p>'
-        '</div>'
+        o('<div class="delaar-seksjon delaar-noytral"><h2>Utbetalingen er tilbakebetaling av '
+          'kapital</h2><p>Ifølge selskapets siste utbyttemelding til Oslo Børs{kilde} '
+          '{hva}.</p><p>For en personlig aksjonær i Norge er en slik tilbakebetaling ikke '
+          'skattepliktig når den utbetales. Den trekkes i stedet fra inngangsverdien din, slik '
+          'at gevinsten blir tilsvarende større — og skatten kommer når du selger. Det gjelder '
+          'også når tilbakebetalingen overstiger det du betalte for aksjen: inngangsverdien blir '
+          'da negativ, og alt kommer med i gevinsten ved salg.</p><p>Klassifiseringen gjelder '
+          'hver utbetaling for seg, og et selskap kan veksle mellom utbytte og tilbakebetaling. '
+          'Den står i hver utbyttemelding.</p></div>', kilde=kilde, hva=hva)
     )
 
 
@@ -2752,45 +2750,52 @@ def bor_hente_utbyttesplitt(a):
         return False
 
 
-def saerutbytte_fotnote(a, i_dag_ar=None):
+def saerutbytte_fotnote(a, i_dag_ar=None, o=None):
     """Sier at tabellens år inneholder særutbytte, og at snittet i
     nøkkeltallene er regnet uten. Tom når ingen av årene har særutbytte."""
+    o = o or NB
     iaar = i_dag_ar or datetime.date.today().year
     saer = {y: v for y, v in saerutbytte_per_ar(a).items() if iaar - 5 <= y < iaar}
     if not saer:
         return ""
-    ledd = [f"{_nf(v, 2)} kr i {y}" for y, v in sorted(saer.items())]
-    liste = ledd[0] if len(ledd) == 1 else ", ".join(ledd[:-1]) + f" og {ledd[-1]}"
-    return (f"Snittene her inkluderer særutbytte på {liste}. "
-            f"{snitt_navn(a).capitalize()} i nøkkeltallene er regnet uten.")
+    ledd = [o("{v} kr i {y}", v=o.nf(v, 2), y=y) for y, v in sorted(saer.items())]
+    liste = ledd[0] if len(ledd) == 1 else ", ".join(ledd[:-1]) + o(" og {ledd}", ledd=ledd[-1])
+    return (o("Snittene her inkluderer særutbytte på {liste}. {a} i nøkkeltallene er regnet uten.",
+              liste=liste, a=o.snitt(a).capitalize()))
 
 
-def supplert_fotnote(a):
+def supplert_fotnote(a, o=None):
     """Sier hvilke utbetalinger som er hentet fra børsmeldingen, ikke fra Yahoo.
 
     Står bare på sidene der suppler_utbytteserie() har lagt noe til, eller der
     korriger_med_nok_omregning() har byttet ut Yahoos beløp.
     """
+    o = o or NB
     def liste(rader):
-        datoer = [_fmt_dato(s["ex_dato"]) for s in sorted(rader, key=lambda s: s["ex_dato"])]
-        tekst = datoer[0] if len(datoer) == 1 else ", ".join(datoer[:-1]) + " og " + datoer[-1]
-        return tekst, "ene" if len(datoer) > 1 else "en"
+        datoer = [o.dato(s["ex_dato"]) for s in sorted(rader, key=lambda s: s["ex_dato"])]
+        return (datoer[0] if len(datoer) == 1 else ", ".join(datoer[:-1]) + o(" og ") + datoer[-1]), len(datoer) > 1
 
     setninger = []
     lagt = [s for s in a.get("utbytte_supplert") or [] if s.get("ex_dato")]
     if lagt:
-        datoer, endelse = liste(lagt)
-        setninger.append(f"Utbetaling{endelse} med ex-dato {datoer} mangler i Yahoos "
-                         f"utbytteserie og er hentet fra selskapets melding til Oslo Børs.")
+        datoer, flere = liste(lagt)
+        setninger.append(
+            o("Utbetalingene med ex-dato {datoer} mangler i Yahoos utbytteserie og er hentet fra "
+              "selskapets melding til Oslo Børs.", datoer=datoer) if flere else
+            o("Utbetalingen med ex-dato {datoer} mangler i Yahoos utbytteserie og er hentet fra "
+              "selskapets melding til Oslo Børs.", datoer=datoer))
     rettet = [s for s in a.get("utbytte_korrigert") or [] if s.get("ex_dato")]
     if rettet:
-        datoer, endelse = liste(rettet)
-        setninger.append(f"For utbetaling{endelse} med ex-dato {datoer} brukes kronebeløpet "
-                         f"selskapet meldte til Oslo Børs. Yahoo hadde et foreløpig beløp.")
+        datoer, flere = liste(rettet)
+        setninger.append(
+            o("For utbetalingene med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo "
+              "Børs. Yahoo hadde et foreløpig beløp.", datoer=datoer) if flere else
+            o("For utbetalingen med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo "
+              "Børs. Yahoo hadde et foreløpig beløp.", datoer=datoer))
     return " ".join(setninger)
 
 
-def lag_betalt_boks(a, nf):
+def lag_betalt_boks(a, nf, o=None):
     """«Faktisk betalt» — det selskapet har betalt, ved siden av hovedtallet.
 
     Tabellen står på alle sider med utbyttehistorikk. Setningen under den står
@@ -2801,6 +2806,7 @@ def lag_betalt_boks(a, nf):
     Snitt for flere år enn selskapet har betalt i vises ikke som egne rader;
     de ville gjentatt samme tall. En fotnote sier i stedet fra hvilket år.
     """
+    o = o or NB
     rader = utbytte_perioder(a)
     if not rader:
         return ""
@@ -2809,13 +2815,13 @@ def lag_betalt_boks(a, nf):
 
     def periode_tekst(r):
         if r["periode"] == "12m":
-            return "Siste 12 mnd"
+            return o("Siste 12 mnd")
         if r["periode"] == "1":
             return f"{r['til']}"
         # Kort med vilje: med «Snitt 5 år (2021–2025)» ble tabellen for bred
         # for 390 px, og yield-kolonnen — den viktigste — havnet utenfor skjermen.
         # Årsspennet holdes samlet: uten det brøt «2024–25» etter tankestreken.
-        return f'Snitt <span class="nowrap">{r["fra"]}–{str(r["til"])[2:]}</span>'
+        return o('Snitt <span class="nowrap">{fra}–{til}</span>', fra=r["fra"], til=str(r["til"])[2:])
 
     html_rader, avkortet, over_kurs, solgt = [], None, False, False
     for r in rader:
@@ -2827,68 +2833,68 @@ def lag_betalt_boks(a, nf):
                 solgt = True
             else:
                 over_kurs = True
-        y = f"{nf(r['yield'], 2)} %" if r["yield"] is not None else "—"
+        y = o.pst(r['yield'], 2) if r["yield"] is not None else "—"
         html_rader.append(
-            f"<tr><td>{periode_tekst(r)}</td><td>{nf(r['belop'], 2)} kr</td><td>{y}</td></tr>")
+            o("<tr><td>{periode_tekst}</td><td>{belop} kr</td><td>{y}</td></tr>",
+              periode_tekst=periode_tekst(r), belop=o.nf(r['belop'], 2), y=y))
 
     fotnoter = []
     if avkortet:
-        fotnoter.append(f"Utbytte i vår historikk fra {avkortet}.")
-    supplert = supplert_fotnote(a)
+        fotnoter.append(o("Utbytte i vår historikk fra {avkortet}.", avkortet=avkortet))
+    supplert = supplert_fotnote(a, o)
     if supplert:
         fotnoter.append(supplert)
-    saer = saerutbytte_fotnote(a)
+    saer = saerutbytte_fotnote(a, o=o)
     if saer:
         fotnoter.append(saer)
     if solgt:
-        fotnoter.append(f"Årene før {a['snitt_fra_aar']} er fra en virksomhet selskapet har solgt, "
-                        "så snitt med dem vises ikke som yield.")
+        fotnoter.append(o("Årene før {snitt_fra_aar} er fra en virksomhet selskapet har solgt, "
+                          "så snitt med dem vises ikke som yield.", snitt_fra_aar=a['snitt_fra_aar']))
     if over_kurs:
-        fotnoter.append("— betyr at beløpet, eller ett av årene i snittet, er over to "
-                        "ganger dagens kurs. Det er som regel en engangsutdeling eller "
-                        "et beløp fra før en spleis, og vises ikke som yield.")
+        fotnoter.append(o("— betyr at beløpet, eller ett av årene i snittet, er over to ganger "
+                          "dagens kurs. Det er som regel en engangsutdeling eller et beløp fra "
+                          "før en spleis, og vises ikke som yield."))
 
     forklaring = ""
     ovb = vist_over_betalt(a)
     if ovb:
         vist, betalt = ovb
         if not a.get("utbytte_12m"):
-            forklaring = (f"<p>Direkteavkastningen over er {nf(vist, 2)} %, men "
-                          "selskapet har ikke hatt noe utbytte med ex-dato de siste "
-                          "12 månedene.</p>")
+            forklaring = (o("<p>Direkteavkastningen over er {vist}\u00a0%, men selskapet har ikke "
+                            "hatt noe utbytte med ex-dato de siste 12 månedene.</p>",
+                            vist=o.nf(vist, 2)))
         elif a.get("arsrate_kilde") == "betalt_og_kunngjort":
             # Raten er det som er betalt siden pluss den kunngjorte utbetalingen
             # som ennå ikke har gått ex (Vistin, se delt_arsutbytte()).
-            forklaring = (f"<p>Direkteavkastningen over er {nf(vist, 2)} %. Den teller med "
-                          "utbetalingen som er kunngjort, men ennå ikke har gått ex. Det som "
-                          f"er betalt de siste 12 månedene, tilsvarer {nf(betalt, 2)} % av "
-                          "dagens kurs.</p>")
+            forklaring = (o("<p>Direkteavkastningen over er {vist}\u00a0%. Den teller med "
+                            "utbetalingen som er kunngjort, men ennå ikke har gått ex. Det som "
+                            "er betalt de siste 12 månedene, tilsvarer {betalt}\u00a0% av dagens "
+                            "kurs.</p>", vist=o.nf(vist, 2), betalt=o.nf(betalt, 2)))
         elif a.get("arsrate_kilde") == "siste_utbetalinger":
             # Raten er de siste utbetalingene, og den eldste ligger like utenfor
             # vinduet. Uten forklaringen ser de to tallene ut til å motsi hverandre.
-            forklaring = (f"<p>Direkteavkastningen over er {nf(vist, 2)} % og bygger på "
-                          f"{_siste_utbetalinger_ledd(a)}. Den eldste av dem har ex-dato "
-                          "rett før tolvmånedersvinduet, så det som er betalt de siste "
-                          f"12 månedene, er lavere: {nf(betalt, 2)} % av dagens kurs.</p>")
+            forklaring = (o("<p>Direkteavkastningen over er {vist}\u00a0% og bygger på {a}. Den "
+                            "eldste av dem har ex-dato rett før tolvmånedersvinduet, så det som "
+                            "er betalt de siste 12 månedene, er lavere: {betalt}\u00a0% av dagens "
+                            "kurs.</p>",
+                            vist=o.nf(vist, 2), a=o.siste_utbetalinger(a), betalt=o.nf(betalt, 2)))
         else:
-            forklaring = (f"<p>Direkteavkastningen over er {nf(vist, 2)} %. Det som faktisk "
-                          f"er betalt de siste 12 månedene, tilsvarer {nf(betalt, 2)} % av "
-                          "dagens kurs.</p>")
+            forklaring = (o("<p>Direkteavkastningen over er {vist}\u00a0%. Det som faktisk er betalt "
+                            "de siste 12 månedene, tilsvarer {betalt}\u00a0% av dagens kurs.</p>",
+                            vist=o.nf(vist, 2), betalt=o.nf(betalt, 2)))
 
     return (
-        '<div class="betalt-seksjon">'
-        '<h2>Faktisk betalt utbytte</h2>'
-        f'{forklaring}'
-        '<div class="tett-ramme"><table class="betalt-tabell data-tabell tall-kolonner">'
-        '<thead><tr><th>Periode</th><th>Per aksje/år</th><th>Yield</th></tr></thead>'
-        f'<tbody>{"".join(html_rader)}</tbody></table></div>'
-        '<p class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle '
-        'ekstraordinære utbytter. Yield regnet mot dagens kurs. ' + " ".join(fotnoter) + '</p>'
+        o('<div class="betalt-seksjon"><h2>Faktisk betalt utbytte</h2>{forklaring}<div '
+          'class="tett-ramme"><table class="betalt-tabell data-tabell '
+          'tall-kolonner"><thead><tr><th>Periode</th><th>Per '
+          'aksje/år</th><th>Yield</th></tr></thead><tbody>{x}</tbody></table></div><p '
+          'class="betalt-fotnote">Summert etter ex-dato, inkludert eventuelle ekstraordinære '
+          'utbytter. Yield regnet mot dagens kurs. ', forklaring=forklaring, x="".join(html_rader)) + " ".join(fotnoter) + '</p>'
         '</div>'
     )
 
 
-def lag_ekstraordinaer_note(a, nf):
+def lag_ekstraordinaer_note(a, nf, o=None):
     """Sier fra når en høy direkteavkastning inneholder et ekstraordinært utbytte.
 
     `lag_delaar_varsel()` dekker aksjer der årsraten er for *lav*. Dette dekker
@@ -2903,6 +2909,7 @@ def lag_ekstraordinaer_note(a, nf):
     Returnerer tom streng når aksjen alt har delårsvarselet — to bokser om
     samme utbetaling på samme side ville vært støy.
     """
+    o = o or NB
     if yield_er_delaar(a):
         return ""
     splitt = utbyttesplitt_stemmer(a)
@@ -2918,33 +2925,32 @@ def lag_ekstraordinaer_note(a, nf):
         # Utbyttet er erklært i en annen valuta enn vi lagrer. Vi regner ikke
         # om — forholdet mellom delene er valutauavhengig, og er det vi kan si.
         andel = round(ekstra / sum_ * 100)
-        hva = (f'<strong>om lag {nf(andel, 0)} % av siste utbetaling var '
-               f'ekstraordinært utbytte</strong>')
+        hva = (o("<strong>om lag {andel}\u00a0% av siste utbetaling var ekstraordinært "
+                 "utbytte</strong>", andel=o.nf(andel, 0)))
     else:
         valuta = splitt.get("valuta") or a.get("valuta") or "NOK"
-        hva = (f'<strong>{nf(ekstra, 2)} {valuta} av siste utbetaling var '
-               f'ekstraordinært utbytte</strong>, og {nf(ordi, 2)} {valuta} ordinært')
+        hva = (o("<strong>{ekstra} {valuta} av siste utbetaling var ekstraordinært "
+                 "utbytte</strong>, og {ordi} {valuta} ordinært",
+                 ekstra=o.nf(ekstra, 2), valuta=valuta, ordi=o.nf(ordi, 2)))
 
     if a.get("arsrate_ekstra_trukket"):
         # Engangsutbyttet er alt trukket ut av årsraten (ekstra_i_kroner()).
         # Den gamle setningen ville sagt det motsatte om samme tall.
-        om_yield = (f'Direkteavkastningen på {nf(y, 2)} % bygger på det ordinære '
-                    'utbyttet de siste 12 månedene, med engangsutbyttet holdt utenfor.')
+        om_yield = (o("Direkteavkastningen på {y}\u00a0% bygger på det ordinære utbyttet de siste 12 "
+                      "månedene, med engangsutbyttet holdt utenfor.", y=o.nf(y, 2)))
     else:
-        om_yield = (f'Direkteavkastningen på {nf(y, 2)} % bygger på en periode som '
-                    'inneholder den, så den sier mindre om hva selskapet betaler til '
-                    'vanlig enn tallet alene antyder.')
+        om_yield = (o("Direkteavkastningen på {y}\u00a0% bygger på en periode som inneholder den, så "
+                      "den sier mindre om hva selskapet betaler til vanlig enn tallet alene "
+                      "antyder.", y=o.nf(y, 2)))
     return (
-        '<div class="delaar-seksjon delaar-noytral">'
-        '<h2>Deler av utbyttet var ekstraordinært</h2>'
-        f'<p>Ifølge selskapets børsmelding {hva}.</p>'
-        '<p>Et ekstraordinært utbytte er en engangsutdeling og gjentas ikke '
-        f'nødvendigvis. {om_yield}</p>'
-        '</div>'
+        o('<div class="delaar-seksjon delaar-noytral"><h2>Deler av utbyttet var '
+          'ekstraordinært</h2><p>Ifølge selskapets børsmelding {hva}.</p><p>Et ekstraordinært '
+          'utbytte er en engangsutdeling og gjentas ikke nødvendigvis. {om_yield}</p></div>',
+          hva=hva, om_yield=om_yield)
     )
 
 
-def lag_delaar_varsel(a, nf):
+def lag_delaar_varsel(a, nf, o=None):
     """Synlig forbehold når årsraten er et delår. Tom streng ellers.
 
     Sier tre ting, i den rekkefølgen: hva som er observert (siste utbetaling
@@ -2962,13 +2968,14 @@ def lag_delaar_varsel(a, nf):
     se `delaar_motbevist()`. Leseren får i stedet en nøytral forklaring på
     hvorfor én utbetaling er større enn årsraten.
     """
+    o = o or NB
     if not yield_er_delaar(a):
         return ""
     upa = float(a.get("utbytte_per_aksje") or 0)
     siste = float(a.get("siste_utbytte") or 0)
     y = float(a.get("utbytte_yield") or 0)
     valuta = a.get("valuta") or "NOK"
-    frek = (a.get("frekvens") or "").lower()
+    frek = o.frekvens_adj((a.get("frekvens") or "").lower())
 
     # Børsmeldingen kan motbevise premisset helt. Da er ikke yielden for lav,
     # og en advarsel om at den er det ville vært usann. Boksen byttes ut med en
@@ -2977,61 +2984,54 @@ def lag_delaar_varsel(a, nf):
     if splitt and delaar_motbevist(a):
         if splitt["ordinaert"] > 0:
             hva = (
-                f'<strong>{nf(splitt["ekstraordinaert"], 2)} {splitt["valuta"]} '
-                f'av den var ekstraordinært utbytte</strong>, og '
-                f'{nf(splitt["ordinaert"], 2)} {splitt["valuta"]} ordinært'
+                o("<strong>{ekstraordinaert} {valuta} av den var ekstraordinært "
+                  "utbytte</strong>, og {ordinaert} {valuta} ordinært",
+                  ekstraordinaert=o.nf(splitt["ekstraordinaert"], 2), valuta=splitt["valuta"], ordinaert=o.nf(splitt["ordinaert"], 2))
             )
         else:
-            hva = '<strong>hele beløpet var et ekstraordinært utbytte</strong>'
+            hva = o("<strong>hele beløpet var et ekstraordinært utbytte</strong>")
         return (
-            '<div class="delaar-seksjon delaar-noytral">'
-            '<h2>Siste utbetaling var større enn årsraten</h2>'
-            f'<p>Siste enkeltutbetaling på {nf(siste, 2)} {valuta} er større '
-            f'enn årsraten vi viser ({nf(upa, 2)} {valuta}). Forklaringen står '
-            f'i selskapets børsmelding: {hva}.</p>'
-            '<p>Et ekstraordinært utbytte er en engangsutdeling og sier lite '
-            'om hva selskapet betaler til vanlig, så den kan godt overstige et '
-            'helt års ordinære utbytte. Den store enkeltutbetalingen er derfor '
-            f'ikke i seg selv et tegn på at direkteavkastningen på {nf(y, 2)} % '
-            'er for lav.</p>'
-            '</div>'
+            o('<div class="delaar-seksjon delaar-noytral"><h2>Siste utbetaling var større enn '
+              'årsraten</h2><p>Siste enkeltutbetaling på {siste} {valuta} er større enn årsraten '
+              'vi viser ({upa} {valuta}). Forklaringen står i selskapets børsmelding: '
+              '{hva}.</p><p>Et ekstraordinært utbytte er en engangsutdeling og sier lite om hva '
+              'selskapet betaler til vanlig, så den kan godt overstige et helt års ordinære '
+              'utbytte. Den store enkeltutbetalingen er derfor ikke i seg selv et tegn på at '
+              'direkteavkastningen på {y}\u00a0% er for lav.</p></div>',
+              siste=o.nf(siste, 2), valuta=valuta, upa=o.nf(upa, 2), hva=hva, y=o.nf(y, 2))
         )
 
     fakta = utbetalt_hittil(a)
     if fakta and fakta["yield"] > y:
         if fakta["antall"] == 1:
-            fordelt = ", i én utbetaling"
+            fordelt = o(", i én utbetaling")
         elif fakta["antall"] > 1:
-            fordelt = f', fordelt på {fakta["antall"]} utbetalinger'
+            fordelt = o(", fordelt på {antall} utbetalinger", antall=fakta["antall"])
         else:
             fordelt = ""
         sluttavsnitt = (
-            '<p>Det vi vet sikkert, er hva selskapet allerede har betalt: '
-            f'<strong>{nf(fakta["belop"], 2)} {valuta} per aksje hittil i '
-            f'{fakta["ar"]}</strong>{fordelt}. Målt mot dagens kurs er det '
-            f'{nf(fakta["yield"], 2)} %. Det er en måling av året så langt, '
-            'ikke et anslag for hele året — vi viser ikke et korrigert '
-            'årstall, fordi et delår ikke sier noe om hva resten av året '
-            'bringer.</p>'
+            o("<p>Det vi vet sikkert, er hva selskapet allerede har betalt: <strong>{belop} "
+              "{valuta} per aksje hittil i {ar}</strong>{fordelt}. Målt mot dagens kurs er det "
+              "{yld}\u00a0%. Det er en måling av året så langt, ikke et anslag for hele året — vi "
+              "viser ikke et korrigert årstall, fordi et delår ikke sier noe om hva resten av "
+              "året bringer.</p>",
+              belop=o.nf(fakta["belop"], 2), valuta=valuta, ar=fakta["ar"], fordelt=fordelt, yld=o.nf(fakta["yield"], 2))
         )
     else:
         sluttavsnitt = (
-            '<p>Vi viser ikke et korrigert tall, fordi vi ikke kan utlede det '
-            'pålitelig — se utbyttehistorikken under for hva selskapet '
-            'faktisk har betalt.</p>'
+            o("<p>Vi viser ikke et korrigert tall, fordi vi ikke kan utlede det pålitelig — se "
+              "utbyttehistorikken under for hva selskapet faktisk har betalt.</p>")
         )
 
     return (
-        '<div class="delaar-seksjon">'
-        '<h2>Direkteavkastningen kan være for lav</h2>'
-        f'<p>Siste enkeltutbetaling var <strong>{nf(siste, 2)} {valuta}</strong> — '
-        f'mer enn hele årsraten vi viser ({nf(upa, 2)} {valuta}). For en '
-        f'{frek} betaler er det ikke mulig, så tallet er trolig en delsum '
-        'av et år.</p>'
-        '<p>Det skjer når et selskap nylig har startet eller trappet opp '
-        'utbyttet: datakilden oppgir da fjorårets total, og for et år som '
-        'ikke var fullt blir den for lav. Den reelle direkteavkastningen er '
-        f'derfor sannsynligvis høyere enn {nf(y, 2)} %.</p>'
+        o('<div class="delaar-seksjon"><h2>Direkteavkastningen kan være for lav</h2><p>Siste '
+          'enkeltutbetaling var <strong>{siste} {valuta}</strong> — mer enn hele årsraten vi '
+          'viser ({upa} {valuta}). For en {frek} betaler er det ikke mulig, så tallet er trolig '
+          'en delsum av et år.</p><p>Det skjer når et selskap nylig har startet eller trappet '
+          'opp utbyttet: datakilden oppgir da fjorårets total, og for et år som ikke var fullt '
+          'blir den for lav. Den reelle direkteavkastningen er derfor sannsynligvis høyere enn '
+          '{y}\u00a0%.</p>',
+          siste=o.nf(siste, 2), valuta=valuta, upa=o.nf(upa, 2), frek=frek, y=o.nf(y, 2))
         + sluttavsnitt +
         '</div>'
     )
@@ -4230,49 +4230,51 @@ def _siste_utbetalinger_ledd(a):
     return f"de {_antall_ord(n)} siste utbetalingene" if n > 1 else "den siste utbetalingen"
 
 
-def arsrate_merke(a):
+def arsrate_merke(a, o=None):
     """Merkelappen ved «Utbytte/aksje» når raten er det som er betalt. Ellers «».
 
     «siste 12 mnd» når runden er lik 12-månedersvinduet, «siste fire
     utbetalinger» når den ikke er det. Samme regel som arsrateMerke() i ui.js.
     """
+    o = o or NB
     kilde = a.get("arsrate_kilde")
     if kilde == "betalt_12m":
-        merke = "siste 12 mnd"
+        merke = o("siste 12 mnd")
     elif kilde == "siste_utbetalinger":
         n = a.get("arsrate_antall") or 0
-        merke = f"siste {_antall_ord(n)} utbetalinger" if n > 1 else "siste utbetaling"
+        merke = o("siste {n} utbetalinger", n=o.antall(n)) if n > 1 else o("siste utbetaling")
     elif kilde == "kunngjort":
-        return "kunngjort utbetaling"
+        return o("kunngjort utbetaling")
     elif kilde == "betalt_og_kunngjort":
-        return "betalt og kunngjort"
+        return o("betalt og kunngjort")
     elif kilde == "pause":
         # Uten merket sto «annualisert» ved siden av 0,00 NOK for en kvartalsvis betaler.
-        return "utdelinger på pause"
+        return o("utdelinger på pause")
     elif kilde == "kun_engangs":
         # Borgestad (22.11.2026): alt betalt siste 12 mnd var engangsutbytte.
-        return "bare engangsutbytte siste 12 mnd"
+        return o("bare engangsutbytte siste 12 mnd")
     else:
         return ""
-    return merke + (", uten engangsutbytte" if a.get("arsrate_ekstra_trukket") else "")
+    return merke + (o(", uten engangsutbytte") if a.get("arsrate_ekstra_trukket") else "")
 
 
-def _faq_arsrate_ledd(a):
+def _faq_arsrate_ledd(a, o=None):
     """«utbytte utbetalt de siste 12 månedene» og variantene, til FAQ-svaret."""
+    o = o or NB
     kilde = a.get("arsrate_kilde")
     if kilde == "betalt_12m":
-        ledd = "utbetalt de siste 12 månedene"
+        ledd = o("utbetalt de siste 12 månedene")
     elif kilde == "siste_utbetalinger":
-        ledd = "fra " + _siste_utbetalinger_ledd(a)
+        ledd = o("fra ") + o.siste_utbetalinger(a)
     elif kilde == "kunngjort":
-        return "den kunngjorte utbetalingen"
+        return o("den kunngjorte utbetalingen")
     elif kilde == "betalt_og_kunngjort":
-        return "utbytte betalt siste 12 måneder pluss den kunngjorte utbetalingen"
+        return o("utbytte betalt siste 12 måneder pluss den kunngjorte utbetalingen")
     else:
-        return "annualisert utbytte"
+        return o("annualisert utbytte")
     if a.get("arsrate_ekstra_trukket"):
-        return f"ordinært utbytte {ledd}, uten engangsutbytte,"
-    return f"utbytte {ledd}"
+        return o("ordinært utbytte {ledd}, uten engangsutbytte,", ledd=ledd)
+    return o("utbytte {ledd}", ledd=ledd)
 
 
 # Siste utbetaling for mer enn 15 måneder siden: utbyttet har stoppet. Femten,
@@ -5521,14 +5523,15 @@ def ex_forbehold_gjelder(a, i_dag=None):
     return g
 
 
-def _forbehold_tekst(a):
+def _forbehold_tekst(a, o=None):
     """«forutsatt at generalforsamlingen 15. okt 2026 godkjenner det», eller ''."""
+    o = o or NB
     g = ex_forbehold_gjelder(a)
     if not g:
         return ""
     if g == "ukjent":
-        return "forutsatt at generalforsamlingen godkjenner det"
-    return f"forutsatt at generalforsamlingen {_fmt_dato(g)} godkjenner det"
+        return o("forutsatt at generalforsamlingen godkjenner det")
+    return o("forutsatt at generalforsamlingen {g} godkjenner det", g=o.dato(g))
 
 
 def _fmt_dato(iso):
@@ -5541,6 +5544,162 @@ def _fmt_dato(iso):
         return f"{d.day}. {mnd[d.month-1]} {d.year}"
     except Exception:
         return iso
+
+
+# ── Språket på aksjesiden (26.12.2026) ───────────────────────────────────────
+class Sprak:
+    """Ordene og tallformatet på aksjesiden. NB er norsk, engelsk.EN er engelsk.
+
+    Funksjonene som skriver aksjesiden, tar `o` og skriver teksten slik:
+
+        o("Yielden på {yield_} er nær sektorsnittet.", yield_=o.pst(yield_, 1))
+
+    Den norske setningen er nøkkelen. På norsk brukes den som den er, og på
+    engelsk slås den opp i scripts/aksjetekster_en.py. Reglene for hva siden
+    sier, finnes dermed bare ett sted, og de to språkene kan ikke si ulike ting
+    (eieren 26.12.2026: den engelske siden er bare en oversettelse).
+
+    TestAksjetekster feiler når en setning her mangler på engelsk. Endrer du en
+    norsk setning, må den engelske endres i samme commit.
+    """
+
+    kode = "nb"
+
+    def mal(self, norsk):
+        return norsk
+
+    def __call__(self, norsk, **verdier):
+        t = self.mal(norsk)
+        return t.format(**verdier) if verdier else t
+
+    def pst(self, x, d=2):
+        return _pst(x, d)
+
+    def nf(self, x, d=2):
+        return _nf(x, d)
+
+    def tusen(self, x, d=0):
+        return _nf_tusen(x, d)
+
+    def dato(self, iso):
+        return _fmt_dato(iso)
+
+    def dato_lang(self, d):
+        return _dato_lang(d)
+
+    def kort_dag(self, d):
+        """«12. feb»"""
+        return _fmt_dato(d.isoformat()).rsplit(" ", 1)[0]
+
+    def lang_dag(self, d):
+        """«12. februar»"""
+        return f"{d.day}. {MAANEDSNAVN[d.month]}"
+
+    def maaned(self, m):
+        return MAANEDSNAVN[m]
+
+    def maaneder(self, liste):
+        return _maaneder_tekst(liste)
+
+    def ganger(self, n):
+        return _ganger(n)
+
+    def antall(self, n):
+        return _antall_ord(n)
+
+    def snitt(self, a):
+        return snitt_navn(a)
+
+    def siste_utbetalinger(self, a):
+        return _siste_utbetalinger_ledd(a)
+
+    def registrert(self, land):
+        return _registrert_i(land)
+
+    def navn(self, a):
+        return a.get("navn") or a.get("ticker") or ""
+
+    def sektor(self, s):
+        return s
+
+    def frekvens(self, f):
+        return f
+
+    def frekvens_adj(self, f):
+        return f
+
+    def land(self, land):
+        return land
+
+    def hendelse(self, a):
+        return a["hendelse"]["tekst"].strip()
+
+    def belop(self, x, valuta="NOK"):
+        return f"{_nf(x, 2)} {valuta}"
+
+    def spenn(self, fra, til, valuta):
+        return f"{_nf(fra, 2)} – {_nf(til, 2)} {valuta}"
+
+    def kurs(self, pris, valuta):
+        return (f'{_nf_kurs(pris) if pris else "—"}'
+                f'<span class="kh-valuta">{valuta if pris else ""}</span>')
+
+    def endring(self, e):
+        return _endring_html(e)
+
+    def aarsband(self, a, today=None):
+        return lag_aarsband(a)
+
+    def kalenderaar(self):
+        return kalenderaar_tekst(datetime.date.today())
+
+    def brodsmule(self, a):
+        return brodsmule(sti_aksje(a.get("sektor") or "—", a["ticker"]))[0]
+
+    def h1(self, a, today):
+        return lag_aksje_h1(a, today)
+
+    def ingress(self, a, today):
+        return lag_aksje_ingress(a, today)
+
+    def rapport(self, a, rapporter):
+        """(boksen, tickeren rapportsiden ligger under)."""
+        if not rapporter:
+            return "", None
+        return lag_rapport_boks(a, rapporter), _rapport_side_ticker(a["ticker"], rapporter)
+
+    def faner(self, a, rapportside):
+        return lag_aksje_faner(a["ticker"], rapportside)
+
+    def om_selskapet(self, a):
+        return _om_selskapet_html(a)
+
+    def skatt_utenfor_norge(self, a):
+        """Bare på engelsk: skatteråd til lesere i utlandet."""
+        return ""
+
+    def lenke(self, a):
+        """(adresse, ekstra attributt, navn) for en aksje i «Andre aksjer»."""
+        return f'/aksjer/{a["ticker"]}/', "", a["navn"]
+
+    def artikkel(self, slug):
+        """Adressen til en artikkel, eller None når den ikke finnes på språket."""
+        return slug
+
+    def mininav(self, a):
+        sektor = a.get("sektor") or "—"
+        skille = '\n    <span style="color:#9ca3af;">·</span>\n    '
+        return skille.join([
+            f'<a href="/aksjer/sektor/{_sektor_slug(sektor)}/">← Alle {sektor}-aksjer</a>',
+            '<a href="/utbyttekalender/">Utbyttekalender</a>',
+            '<a href="/verktoy/kalkulator/">Kalkulator</a>',
+            '<a href="/aksjer/hoyest-utbytte/">Høyest yield</a>'])
+
+    def sist_oppdatert(self, a):
+        return sist_oppdatert_html(a)
+
+
+NB = Sprak()
 
 
 # ── Børsdager på Oslo Børs ───────────────────────────────────────────────────
@@ -5661,20 +5820,20 @@ def _dato_lang(d):
     return f"{d.day}. {MAANEDSNAVN[d.month]} {d.year}"
 
 
-def lag_utdatert_boks(a):
+def lag_utdatert_boks(a, o=None):
     """Gul boks øverst på aksjesiden når tallene for akkurat denne aksjen er gamle."""
+    o = o or NB
     d = tall_utdatert(a)
     if not d:
         return ""
     import html as _html
-    navn = _html.escape(str(a.get("navn") or a.get("ticker") or "aksjen"))
+    navn = _html.escape(o.navn(a) or o("aksjen"))
     return (
-        '<div class="delaar-seksjon utdatert-seksjon">'
-        '<h2>Tallene for denne aksjen er ikke oppdatert</h2>'
-        f'<p>Vi har ikke fått hentet nye tall for {navn} siden {_dato_lang(d)}. '
-        'Kurs, direkteavkastning og nøkkeltall på denne siden er fra den dagen og kan '
-        'være utdatert. Sjekk kursen hos Oslo Børs eller megleren din før du bruker tallene.</p>'
-        '</div>'
+        o('<div class="delaar-seksjon utdatert-seksjon"><h2>Tallene for denne aksjen er ikke '
+          'oppdatert</h2><p>Vi har ikke fått hentet nye tall for {navn} siden {d}. Kurs, '
+          'direkteavkastning og nøkkeltall på denne siden er fra den dagen og kan være utdatert. '
+          'Sjekk kursen hos Oslo Børs eller megleren din før du bruker tallene.</p></div>',
+          navn=navn, d=o.dato_lang(d))
     )
 
 
@@ -5707,7 +5866,7 @@ def _ganger(n):
     return _GANGER_ORD.get(n, f"{n} ganger")
 
 
-def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
+def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None, o=None):
     """Tolker aksjens EGEN utbyttehistorikk — form, stabilitet og yield mot eget snitt.
 
     Erstatter den tidligere «AI-oppsummering», som var frosset prosa med tall
@@ -5719,6 +5878,7 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
     Inneværende år holdes utenfor mønsteranalysen. Raden er hittil-i-år og
     ville fått nesten hver eneste aksje til å se ut som den nettopp kuttet.
     """
+    o = o or NB
     hist = sorted(ordinaer_historikk(a), key=lambda h: h["ar"])
     if i_dag_ar is None:
         i_dag_ar = datetime.date.today().year
@@ -5745,43 +5905,45 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
     # 1) Formen på utviklingen
     if hull:
         hull_tekst = (str(hull[0]) if len(hull) == 1
-                      else ", ".join(str(y) for y in hull[:-1]) + f" og {hull[-1]}")
-        fra, til = _nf(forste["utbytte"], 2), _nf(siste["utbytte"], 2)
+                      else ", ".join(str(y) for y in hull[:-1]) + o(" og {hull}", hull=hull[-1]))
+        fra, til = o.nf(forste["utbytte"], 2), o.nf(siste["utbytte"], 2)
         if siste["utbytte"] > forste["utbytte"] * 1.05:
-            forlop = f"Utbyttet er opp fra {fra} til {til} kroner per aksje i {ar_str}"
+            forlop = o("Utbyttet er opp fra {fra} til {til} kroner per aksje i {ar_str}", fra=fra, til=til, ar_str=ar_str)
         elif siste["utbytte"] < forste["utbytte"] * 0.95:
-            forlop = f"Utbyttet er ned fra {fra} til {til} kroner per aksje i {ar_str}"
+            forlop = o("Utbyttet er ned fra {fra} til {til} kroner per aksje i {ar_str}", fra=fra, til=til, ar_str=ar_str)
         else:
-            forlop = (f"Utbyttet var {fra} kroner per aksje i {forste['ar']} "
-                      f"og {til} i {siste['ar']}")
-        deler.append(f"{forlop}, men for {hull_tekst} har vi ikke registrert noe utbytte.")
+            forlop = (o("Utbyttet var {fra} kroner per aksje i {forste_ar} og {til} i {siste_ar}",
+                        fra=fra, forste_ar=forste['ar'], til=til, siste_ar=siste['ar']))
+        deler.append(o("{forlop}, men for {hull_tekst} har vi ikke registrert noe utbytte.",
+                       forlop=forlop, hull_tekst=hull_tekst))
     elif kutt == 0 and okning >= 2:
         deler.append(
-            f"Utbyttet har steget uten et eneste kutt fra {ar_str}, "
-            f"fra {_nf(forste['utbytte'], 2)} til {_nf(siste['utbytte'], 2)} kroner per aksje."
+            o("Utbyttet har steget uten et eneste kutt fra {ar_str}, fra {forste_utbytte} til "
+              "{siste_utbytte} kroner per aksje.",
+              ar_str=ar_str, forste_utbytte=o.nf(forste['utbytte'], 2), siste_utbytte=o.nf(siste['utbytte'], 2))
         )
     elif kutt == 0:
         deler.append(
-            f"Utbyttet har vært stabilt eller stigende gjennom hele {ar_str}, uten kutt."
+            o("Utbyttet har vært stabilt eller stigende gjennom hele {ar_str}, uten kutt.", ar_str=ar_str)
         )
     elif siste["utbytte"] > forste["utbytte"] * 1.05:
         deler.append(
-            f"Utbyttet har gått opp fra {_nf(forste['utbytte'], 2)} til "
-            f"{_nf(siste['utbytte'], 2)} kroner per aksje i {ar_str}, men det er satt ned "
-            f"{_ganger(kutt)} underveis."
+            o("Utbyttet har gått opp fra {forste_utbytte} til {siste_utbytte} kroner per aksje i "
+              "{ar_str}, men det er satt ned {kutt} underveis.",
+              forste_utbytte=o.nf(forste['utbytte'], 2), siste_utbytte=o.nf(siste['utbytte'], 2), ar_str=ar_str, kutt=o.ganger(kutt))
         )
     elif siste["utbytte"] < forste["utbytte"] * 0.95:
         # Ikke «lavere nå»: for en årlig betaler kan årets utbytte, som står
         # under, være høyere igjen (YAR, tallkontrollen 2026-11-02).
         deler.append(
-            f"Utbyttet gikk ned fra {_nf(forste['utbytte'], 2)} kroner per aksje i "
-            f"{forste['ar']} til {_nf(siste['utbytte'], 2)} i {siste['ar']}, "
-            f"og det er satt ned {_ganger(kutt)} i perioden."
+            o("Utbyttet gikk ned fra {forste_utbytte} kroner per aksje i {forste_ar} til "
+              "{siste_utbytte} i {siste_ar}, og det er satt ned {kutt} i perioden.",
+              forste_utbytte=o.nf(forste['utbytte'], 2), forste_ar=forste['ar'], siste_utbytte=o.nf(siste['utbytte'], 2), siste_ar=siste['ar'], kutt=o.ganger(kutt))
         )
     else:
         deler.append(
-            f"Utbyttet ligger omtrent på samme nivå som i {forste['ar']}, "
-            f"men har svingt underveis og er satt ned {_ganger(kutt)}."
+            o("Utbyttet ligger omtrent på samme nivå som i {forste_ar}, men har svingt underveis "
+              "og er satt ned {kutt}.", forste_ar=forste['ar'], kutt=o.ganger(kutt))
         )
 
     # 2) Hva spennet mellom høyeste og laveste år faktisk betyr.
@@ -5791,22 +5953,22 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
     if kutt == 0 and not hull:
         if spenn >= 3:
             deler.append(
-                f"Veksten er kraftig: siste år er {_nf(spenn, 1)} ganger det første. "
-                f"Så bratte løft holder sjelden samme takt over tid."
+                o("Veksten er kraftig: siste år er {spenn} ganger det første. Så bratte løft "
+                  "holder sjelden samme takt over tid.", spenn=o.nf(spenn, 1))
             )
         elif spenn >= 1.5:
-            deler.append(f"Samlet er utbetalingen {_nf(spenn, 1)}-doblet i perioden.")
+            deler.append(o("Samlet er utbetalingen {spenn}-doblet i perioden.", spenn=o.nf(spenn, 1)))
         elif len(ferdige) >= 4:
-            deler.append("Nivået har holdt seg jevnt fra år til år.")
+            deler.append(o("Nivået har holdt seg jevnt fra år til år."))
     elif spenn >= 3:
         deler.append(
-            f"Spennet er stort: høyeste år er {_nf(spenn, 1)} ganger det laveste, "
-            f"så størrelsen på utbetalingen er lite forutsigbar fra år til år."
+            o("Spennet er stort: høyeste år er {spenn} ganger det laveste, så størrelsen på "
+              "utbetalingen er lite forutsigbar fra år til år.", spenn=o.nf(spenn, 1))
         )
     elif spenn >= 1.8:
         deler.append(
-            f"Høyeste år er {_nf(spenn, 1)} ganger det laveste — merkbare svingninger, "
-            f"men innenfor et gjenkjennelig spenn."
+            o("Høyeste år er {spenn} ganger det laveste — merkbare svingninger, men innenfor et "
+              "gjenkjennelig spenn.", spenn=o.nf(spenn, 1))
         )
 
     # 2b) Årets utbytte for en årlig betaler som har betalt (TINDE 9,00 →
@@ -5817,24 +5979,24 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
     ned = aarets_nedgang(a, _dag) or aarets_oppgang(a, _dag)
     if ned and ned[0] == i_dag_ar:
         deler.append(
-            f"For {ned[0]} er det betalt {_nf(ned[1], 2)} kroner per aksje, "
-            f"mot {_nf(ned[3], 2)} kroner for {ned[2]}."
+            o("For {ned} er det betalt {ned2} kroner per aksje, mot {ned3} kroner for {ned4}.",
+              ned=ned[0], ned2=o.nf(ned[1], 2), ned3=o.nf(ned[3], 2), ned4=ned[2])
         )
 
     # 2c) Tallene over er uten særutbytte; si det, og hvor mye det var.
     saer = {y_: v for y_, v in saerutbytte_per_ar(a).items()
             if forste["ar"] <= y_ < i_dag_ar}
     if saer:
-        ledd = [f"{_nf(v, 2)} kroner i {y_}" for y_, v in sorted(saer.items())]
-        liste = ledd[0] if len(ledd) == 1 else ", ".join(ledd[:-1]) + f" og {ledd[-1]}"
-        deler.append(f"Tallene er uten særutbytte, som var {liste}.")
+        ledd = [o("{v} kroner i {y}", v=o.nf(v, 2), y=y_) for y_, v in sorted(saer.items())]
+        liste = ledd[0] if len(ledd) == 1 else ", ".join(ledd[:-1]) + o(" og {ledd}", ledd=ledd[-1])
+        deler.append(o("Tallene er uten særutbytte, som var {liste}.", liste=liste))
 
     # 3) Dagens yield mot aksjens eget snitt — «Vurdering» måler mot sektoren
     y  = a.get("utbytte_yield") or 0
     s5 = a.get("snitt_yield_5ar") or 0
     if y > 0 and s5 > 0:
         avvik = y - s5
-        navn_s = snitt_navn(a)
+        navn_s = o.snitt(a)
         # Samme relative bånd som FAQ-en. Med et gulv på 1 prosentpoeng het
         # STBs 2,9 % mot 2,0 % «nær» snittet, mens FAQ-en sa «0,8 prosentpoeng
         # over» (tallkontrollen 2026-10-19).
@@ -5844,26 +6006,27 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None):
             # og OET fikk den med kursen nær 52-ukers toppen (2026-10-12).
             # Forklaringen står i FAQ-en på samme side; her bare målingen.
             deler.append(
-                f"Dagens yield på {_pst(y, 1)} ligger over aksjens eget {navn_s} "
-                f"på {_pst(s5, 1)}."
+                o("Dagens yield på {y} ligger over aksjens eget {navn_s} på {s5}.",
+                  y=o.pst(y, 1), navn_s=navn_s, s5=o.pst(s5, 1))
             )
         elif avvik < -s5 * 0.2:
             deler.append(
-                f"Dagens yield på {_pst(y, 1)} er lavere enn aksjens eget {navn_s} "
-                f"på {_pst(s5, 1)}."
+                o("Dagens yield på {y} er lavere enn aksjens eget {navn_s} på {s5}.",
+                  y=o.pst(y, 1), navn_s=navn_s, s5=o.pst(s5, 1))
             )
         else:
             deler.append(
-                f"Dagens yield på {_pst(y, 1)} ligger nær aksjens eget {navn_s} "
-                f"på {_pst(s5, 1)}."
+                o("Dagens yield på {y} ligger nær aksjens eget {navn_s} på {s5}.",
+                  y=o.pst(y, 1), navn_s=navn_s, s5=o.pst(s5, 1))
             )
 
     return " ".join(deler)
 
 
-def _lag_analyse_tekst(a, sektor_snitt=None):
+def _lag_analyse_tekst(a, sektor_snitt=None, o=None):
     """Faktabasert utbyttekontekst: datoer og sektorsammenligning.
     Unngår overlapp med AI-oppsummering som dekker yield/payout/vekst narrativt."""
+    o = o or NB
     deler = []
     ex     = a.get("ex_dato")
     bet    = a.get("betaling_dato")
@@ -5878,131 +6041,57 @@ def _lag_analyse_tekst(a, sektor_snitt=None):
             today = datetime.date.today()
             dager = (ex_d - today).days
             kjop_d = forrige_borsdag(ex_d)
-            mnd = ["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"]
-            kjop_str = f"{kjop_d.day}. {mnd[kjop_d.month-1]}"
+            kjop_str = o.kort_dag(kjop_d)
             if dager > 0:
                 deler.append(
-                    f"Neste ex-dato er {_fmt_dato(ex)}. Kjøp innen {kjop_str} for å motta "
+                    o("Neste ex-dato er {ex}. Kjøp innen {kjop_str} for å motta ", ex=o.dato(ex), kjop_str=kjop_str)
                     # Beløpet bare når DNB eller børsmeldingen oppga det for nettopp
                     # denne ex-datoen — ellers kan det høre til en annen utbetaling
                     # (Telenor har to). Bare når det er erklært i NOK.
-                    + (f"utbyttet på {_nf(a['annonsert_utbytte'], 2)} NOK"
+                    + (o("utbyttet på {annonsert_utbytte} NOK", annonsert_utbytte=o.nf(a['annonsert_utbytte'], 2))
                        if a.get("annonsert_utbytte") and a.get("annonsert_ex") == ex
-                       else "utbytte")
-                    + (f", {_forbehold_tekst(a)}." if _forbehold_tekst(a) else ".")
+                       else o("utbytte"))
+                    + (f", {_forbehold_tekst(a, o)}." if _forbehold_tekst(a, o) else ".")
                 )
             elif dager == 0:
                 # Sto før 19.10.2026 som «du må eie aksjen ved børsslutt for å
                 # motta utbytte», som sier at et kjøp på ex-dagen holder. Det
                 # gjør det ikke: retten ble låst ved forrige børsdags slutt.
                 deler.append(
-                    f"Ex-datoen er {_fmt_dato(ex)}. Aksjen handles uten utbytte fra den dagen, "
-                    f"og utbyttet går til dem som eide den ved børsslutt {kjop_str}."
+                    o("Ex-datoen er {ex}. Aksjen handles uten utbytte fra den dagen, og utbyttet "
+                      "går til dem som eide den ved børsslutt {kjop_str}.",
+                      ex=o.dato(ex), kjop_str=kjop_str)
                 )
             else:
-                deler.append(f"Siste registrerte ex-dato var {_fmt_dato(ex)}.")
+                deler.append(o("Siste registrerte ex-dato var {ex}.", ex=o.dato(ex)))
         except Exception:
             pass
 
     if bet:
-        deler.append(f"Utbetalingsdato er satt til {_fmt_dato(bet)}.")
+        deler.append(o("Utbetalingsdato er satt til {bet}.", bet=o.dato(bet)))
 
     # Sektorsammenligning
     if yield_ > 0 and snitt_s > 0:
         diff = yield_ - snitt_s
         if diff > 1.0:
             deler.append(
-                f"Yielden på {_pst(yield_, 1)} er {_nf(diff, 1)} prosentpoeng over snittet "
-                f"for {sektor}-sektoren ({_pst(snitt_s, 1)})."
+                o("Yielden på {yld} er {diff} prosentpoeng over snittet for {sektor}-sektoren "
+                  "({snitt_s}).",
+                  yld=o.pst(yield_, 1), diff=o.nf(diff, 1), sektor=o.sektor(sektor), snitt_s=o.pst(snitt_s, 1))
             )
         elif diff < -1.0:
             deler.append(
-                f"Yielden på {_pst(yield_, 1)} er {_nf(abs(diff), 1)} prosentpoeng under snittet "
-                f"for {sektor}-sektoren ({_pst(snitt_s, 1)})."
+                o("Yielden på {yld} er {diff} prosentpoeng under snittet for {sektor}-sektoren "
+                  "({snitt_s}).",
+                  yld=o.pst(yield_, 1), diff=o.nf(abs(diff), 1), sektor=o.sektor(sektor), snitt_s=o.pst(snitt_s, 1))
             )
         else:
             deler.append(
-                f"Yielden på {_pst(yield_, 1)} er på linje med snittet for {sektor}-sektoren ({_pst(snitt_s, 1)})."
+                o("Yielden på {yld} er på linje med snittet for {sektor}-sektoren ({snitt_s}).",
+                  yld=o.pst(yield_, 1), sektor=o.sektor(sektor), snitt_s=o.pst(snitt_s, 1))
             )
 
     return " ".join(deler)
-
-
-def _lag_utbytte_profil(a, sektor_snitt):
-    """Investor-profil med badges og sektorsammenligning."""
-    ticker = a["ticker"]
-    navn   = a["navn"]
-    sektor = a.get("sektor") or "Annet"
-    yield_ = a.get("utbytte_yield") or 0
-    snitt5 = a.get("snitt_yield_5ar") or 0
-    ar_med = a.get("ar_med_utbytte") or 0
-    vekst  = vekst_5ar_vist(a)
-    payout = a.get("payout_ratio") or 0
-
-    SYKLISKE  = {"Shipping", "Energi", "Havbruk", "Materialer", "Energitjenester"}
-    DEFENSIVE = {"Finans", "Eiendom", "Telekommunikasjon", "Forsyning", "Helsevern"}
-
-    badges = []
-    if yield_ >= 5 and not a.get("utenfor_rangering"):
-        badges.append(("Høy yield",      "badge-green"))
-    if _stabile_ar(a) >= 10:
-        badges.append(("Stabil betaler",  "badge-blue"))
-    if vekst is not None and vekst > 1 and not vekst_fra_topp(a):
-        badges.append(("Utbyttevekst",    "badge-teal"))
-    if sektor in SYKLISKE:
-        badges.append(("Syklisk",         "badge-orange"))
-    elif sektor in DEFENSIVE:
-        badges.append(("Defensiv",        "badge-gray"))
-
-    badge_html = "".join(
-        f'<span class="profil-badge {cls}">{label}</span>'
-        for label, cls in badges
-    )
-
-    # Sektorsammenligning-tekst
-    sn = sektor_snitt.get(sektor, 0)
-    tekst_deler = []
-    if yield_ > 0 and sn > 0:
-        if yield_ >= sn * 1.1:
-            tekst_deler.append(
-                f"{ticker} gir {_pst(yield_, 1)} direkteavkastning, "
-                f"over sektorsnittet for {sektor} på {_pst(sn, 1)}."
-            )
-        elif yield_ <= sn * 0.9:
-            tekst_deler.append(
-                f"{ticker} gir {_pst(yield_, 1)} direkteavkastning, "
-                f"noe under sektorsnittet for {sektor} på {_pst(sn, 1)}."
-            )
-        else:
-            tekst_deler.append(
-                f"{ticker} gir {_pst(yield_, 1)} direkteavkastning, "
-                f"nær sektorsnittet for {sektor} på {_pst(sn, 1)}."
-            )
-    rekke = utbytterekke(a)
-    rad = rekke["rad"] if rekke else 0
-    if rad >= 15:
-        tekst_deler.append(
-            f"Med {rad} år på rad med utbytte er {navn} "
-            f"blant de mest stabile utbyttebetalerne på Oslo Børs."
-        )
-    elif rad >= 5:
-        tekst_deler.append(
-            f"Selskapet har betalt utbytte {rad} år på rad."
-        )
-    if payout > 0 and payout < 50:
-        tekst_deler.append("Lav utbetalingsgrad gir rom for fremtidige utbytteøkninger.")
-    elif payout >= 100:
-        tekst_deler.append("Utbetalingsgraden er over 100% — utbyttet finansieres delvis av kapital.")
-
-    tekst_html = f'<p class="profil-tekst">{" ".join(tekst_deler)}</p>' if tekst_deler else ""
-
-    return (
-        f'<div class="profil-seksjon">'
-        f'<h2>Utbytteprofil</h2>'
-        f'<div class="profil-badges">{badge_html}</div>'
-        f'{tekst_html}'
-        f'</div>'
-    ) if (badge_html or tekst_html) else ""
 
 
 SEKTOR_RISIKOER = {
@@ -6096,7 +6185,7 @@ STANDARD_RISIKOER = [
 ]
 
 
-def _selskapsrisikoer(a):
+def _selskapsrisikoer(a, o=None):
     """Risikopunkter utledet av selskapets egne tall.
 
     Seksjonen var ren sektortekst: tre punkter hentet fra SEKTOR_RISIKOER, som
@@ -6108,6 +6197,7 @@ def _selskapsrisikoer(a):
     liste når tallene deres faktisk ligner. Alle er formulert fra denne
     kjøringens tall — aldri lagret, jf. regelen om frosne tall i prosa.
     """
+    o = o or NB
     ut = []
     hist = a.get("historiske_utbytter") or []
     payout = a.get("payout_ratio") or 0
@@ -6124,18 +6214,18 @@ def _selskapsrisikoer(a):
         pass
     elif payout >= 100:
         ut.append(
-            f"Payout ratio på {_pst(payout, 0)} betyr at selskapet deler ut mer "
-            f"enn det tjener. Det kan ikke vare uten at inntjeningen tar seg opp"
+            o("Payout ratio på {payout} betyr at selskapet deler ut mer enn det tjener. Det kan "
+              "ikke vare uten at inntjeningen tar seg opp", payout=o.pst(payout, 0))
         )
     elif payout >= 90:
         ut.append(
-            f"Payout ratio på {_pst(payout, 0)} betyr at nesten hele "
-            f"inntjeningen deles ut — det gir lite å gå på om resultatet faller"
+            o("Payout ratio på {payout} betyr at nesten hele inntjeningen deles ut — det gir "
+              "lite å gå på om resultatet faller", payout=o.pst(payout, 0))
         )
     elif payout > 75:
         ut.append(
-            f"Payout ratio på {_pst(payout, 0)} er i øvre sjikt, så utbyttet "
-            f"tåler mindre svikt i inntjeningen enn hos en lavere utdeler"
+            o("Payout ratio på {payout} er i øvre sjikt, så utbyttet tåler mindre svikt i "
+              "inntjeningen enn hos en lavere utdeler", payout=o.pst(payout, 0))
         )
 
     # Kutt i historikken — hopp over inneværende år, som er hittil-i-år.
@@ -6143,8 +6233,9 @@ def _selskapsrisikoer(a):
     if kutt:
         forrige, etter = kutt[-1]
         ut.append(
-            f"Utbyttet er kuttet før — fra {_nf(forrige['utbytte'], 2)} til "
-            f"{_nf(etter['utbytte'], 2)} kroner i {etter['ar']}"
+            o("Utbyttet er kuttet før — fra {forrige_utbytte} til {etter_utbytte} kroner i "
+              "{etter_ar}",
+              forrige_utbytte=o.nf(forrige['utbytte'], 2), etter_utbytte=o.nf(etter['utbytte'], 2), etter_ar=etter['ar'])
         )
 
     # Kort historikk gir tynt grunnlag. Samme grense som merket «Kort
@@ -6152,8 +6243,8 @@ def _selskapsrisikoer(a):
     # «Moderat utbyttehistorikk (3 år)» og «Kort utbyttehistorikk (3 år)».
     if 0 < ar < 3:
         ut.append(
-            f"Kort utbyttehistorikk ({ar} år) gir lite grunnlag for å vurdere "
-            f"hvor stabilt utbyttet er over en konjunktursyklus"
+            o("Kort utbyttehistorikk ({ar} år) gir lite grunnlag for å vurdere hvor stabilt "
+              "utbyttet er over en konjunktursyklus", ar=ar)
         )
 
     # Yield langt over eget snitt. Begge er regnet mot dagens kurs, så det er
@@ -6161,17 +6252,16 @@ def _selskapsrisikoer(a):
     if (yield_ and snitt and yield_ > snitt * 1.8 and not kutt and not snitt_har_nullar(a)
             and not utbytte_hevet_og_betalt(a)):
         ut.append(
-            f"Yielden på {_pst(yield_, 1)} er langt over aksjens eget "
-            f"{snitt_navn(a)} på {_pst(snitt, 1)}, regnet mot samme kurs. Et "
-            f"utbytte så langt over det selskapet pleier å betale, er ikke sikkert "
-            f"å holde"
+            o("Yielden på {yld} er langt over aksjens eget {a} på {snitt}, regnet mot samme "
+              "kurs. Et utbytte så langt over det selskapet pleier å betale, er ikke sikkert å "
+              "holde", yld=o.pst(yield_, 1), a=o.snitt(a), snitt=o.pst(snitt, 1))
         )
 
     # Utbytte fastsatt i USD på en NOK-notert aksje.
     if (a.get("valuta") or "NOK").upper() == "USD":
         ut.append(
-            "Selskapet rapporterer i USD mens aksjen handles i kroner, så "
-            "utbyttet i norske kroner svinger med USDNOK"
+            o("Selskapet rapporterer i USD mens aksjen handles i kroner, så utbyttet i norske "
+              "kroner svinger med USDNOK")
         )
 
     # Ikke på en aksje som aldri har betalt (KMAR, BWE, CDLR, ISLAX, AFISH,
@@ -6180,8 +6270,8 @@ def _selskapsrisikoer(a):
     # (tallkontrollen 30.11.2026).
     if (a.get("frekvens") or "") == "Uregelmessig" and not uten_utbyttebevis(a):
         ut.append(
-            "Utbetalingene har ikke fulgt et fast mønster, så tidspunkt og "
-            "størrelse er vanskelige å planlegge etter"
+            o("Utbetalingene har ikke fulgt et fast mønster, så tidspunkt og størrelse er "
+              "vanskelige å planlegge etter")
         )
 
     # Inngangskurs. Dette er det eneste punktet som lar seg regne ut for
@@ -6196,19 +6286,19 @@ def _selskapsrisikoer(a):
         y_lav, y_hoy = upa / hoy * 100, upa / lav * 100
         if y_hoy - y_lav >= 0.5:
             ut.append(
-                f"Yielden avhenger sterkt av inngangskursen: samme utbytte gir "
-                f"{_pst(y_lav, 1)} på 12-månedershøyden "
-                f"({_nf(hoy, 2)} kr) og {_pst(y_hoy, 1)} på bunnen "
-                f"({_nf(lav, 2)} kr)"
+                o("Yielden avhenger sterkt av inngangskursen: samme utbytte gir {y_lav} på "
+                  "12-månedershøyden ({hoy} kr) og {y_hoy} på bunnen ({lav} kr)",
+                  y_lav=o.pst(y_lav, 1), hoy=o.nf(hoy, 2), y_hoy=o.pst(y_hoy, 1), lav=o.nf(lav, 2))
             )
 
     return ut
 
 
-def _aar_liste(ar):
+def _aar_liste(ar, o=None):
     """«2024», «2024 og 2025», «2021, 2023 og 2025»."""
+    o = o or NB
     ar = [str(y) for y in ar]
-    return ar[0] if len(ar) == 1 else ", ".join(ar[:-1]) + f" og {ar[-1]}"
+    return ar[0] if len(ar) == 1 else ", ".join(ar[:-1]) + o(" og {ar}", ar=ar[-1])
 
 
 def _pauser_etter(a, etter_ar, i_dag_ar=None):
@@ -6225,14 +6315,15 @@ def _pauser_etter(a, etter_ar, i_dag_ar=None):
     return sorted(ut)
 
 
-def _pauser_etter_tekst(a, etter_ar):
+def _pauser_etter_tekst(a, etter_ar, o=None):
     """«, og for 2024 og 2025 har vi ikke registrert noe utbytte» eller tomt.
 
     WEST sto med «satt ned før, sist i 2023» over en tabell med 0,00 kr for
     2024 og 2025 (tallkontrollen 2026-10-26).
     """
+    o = o or NB
     p = _pauser_etter(a, etter_ar)
-    return f", og for {_aar_liste(p)} har vi ikke registrert noe utbytte" if p else ""
+    return o(", og for {aar_liste} har vi ikke registrert noe utbytte", aar_liste=_aar_liste(p, o)) if p else ""
 
 
 # Et kutt er et helt år under 85 % av året før. Delt av risikopunktene,
@@ -6442,7 +6533,7 @@ def rekke_nedganger(a, iaar=None):
     return nedganger, noen_ned
 
 
-def _lag_utbytterekken(a):
+def _lag_utbytterekken(a, o=None):
     """«Utbytterekken» — bare for aksjer med lang, sammenhengende historikk.
 
     Betinget seksjon. Poenget med disse er at sidene skal ha ulik *form*, ikke
@@ -6450,32 +6541,33 @@ def _lag_utbytterekken(a):
     ikke får. Variasjon i data alene flytter ikke inntrykket av at alle sidene
     er samme mal.
     """
+    o = o or NB
     rekke = utbytterekke(a)
     if not rekke or rekke["rad"] < 12:
         return ""
     ar = rekke["rad"]
 
-    navn = a.get("navn") or a.get("ticker") or ""
+    navn = o.navn(a)
     iaar = datetime.date.today().year
     # Første år i rekken. En krise telles bare som «overlevd» når rekken
     # startet før den — da dekker den også året etter, når kuttene kom.
     start = rekke["fra"]
 
-    hendelser = [REKKE_KRISER[k] for k in rekke_kriser(start)]
+    hendelser = [o(REKKE_KRISER[k]) for k in rekke_kriser(start)]
 
     if len(hendelser) >= 2:
-        liste = ", ".join(hendelser[:-1]) + " og " + hendelser[-1]
+        liste = ", ".join(hendelser[:-1]) + o(" og ") + hendelser[-1]
         gjennom = (
-            f"Rekken strekker seg minst tilbake til {start}, og har dermed "
-            f"overlevd {liste}."
+            o("Rekken strekker seg minst tilbake til {start}, og har dermed overlevd {liste}.",
+              start=start, liste=liste)
         )
     elif hendelser:
         gjennom = (
-            f"Rekken går minst tilbake til {start} og har blant annet stått "
-            f"gjennom {hendelser[0]}."
+            o("Rekken går minst tilbake til {start} og har blant annet stått gjennom {hendelser}.",
+              start=start, hendelser=hendelser[0])
         )
     else:
-        gjennom = f"Rekken går minst tilbake til {start}."
+        gjennom = o("Rekken går minst tilbake til {start}.", start=start)
 
     # Har rekken vært jevn, eller har den svingt?
     jevnhet = ""
@@ -6484,43 +6576,42 @@ def _lag_utbytterekken(a):
         nedganger, noen_ned = ned
         if nedganger == 0 and not noen_ned:
             jevnhet = (
-                " I de årene vi har tall for har utbyttet aldri gått ned fra "
-                "ett år til det neste."
+                o(" I de årene vi har tall for har utbyttet aldri gått ned fra ett år til det "
+                  "neste.")
             )
         elif nedganger == 0:
             jevnhet = (
-                " I de årene vi har tall for har utbyttet aldri gått ned med "
-                "mer enn 5 % fra ett år til det neste."
+                o(" I de årene vi har tall for har utbyttet aldri gått ned med mer enn 5\u00a0% fra "
+                  "ett år til det neste.")
             )
         elif nedganger == 1:
             jevnhet = (
-                " Utbyttet har gått ned ett enkelt år i perioden vi har tall "
-                "for — resten av tiden opp eller flatt."
+                o(" Utbyttet har gått ned ett enkelt år i perioden vi har tall for — resten av "
+                  "tiden opp eller flatt.")
             )
         else:
             jevnhet = (
-                f" Lengden betyr ikke at nivået har vært jevnt: utbyttet er "
-                f"satt ned {_ganger(nedganger)} i perioden vi har tall for."
+                o(" Lengden betyr ikke at nivået har vært jevnt: utbyttet er satt ned "
+                  "{nedganger} i perioden vi har tall for.", nedganger=o.ganger(nedganger))
             )
 
     return (
-        f'<div class="rekke-seksjon">'
-        f'<h2>Utbytterekken til {a.get("ticker", "")}</h2>'
-        f'<p>{navn} har betalt utbytte {ar} år på rad. {gjennom}{jevnhet}</p>'
-        f'<p>En lang rekke er ingen garanti, men den sier noe en enkelt '
-        f'yield ikke gjør: at utbyttet har vært prioritert også i år da det '
-        f'kostet noe å opprettholde det.</p>'
-        f'</div>'
+        o('<div class="rekke-seksjon"><h2>Utbytterekken til {ticker}</h2><p>{navn} har betalt '
+          'utbytte {ar} år på rad. {gjennom}{jevnhet}</p><p>En lang rekke er ingen garanti, men '
+          'den sier noe en enkelt yield ikke gjør: at utbyttet har vært prioritert også i år da '
+          'det kostet noe å opprettholde det.</p></div>',
+          ticker=a.get("ticker", ""), navn=navn, ar=ar, gjennom=gjennom, jevnhet=jevnhet)
     )
 
 
-def _lag_nedtur_test(a):
+def _lag_nedtur_test(a, o=None):
     """«Tåler utbyttet en nedtur?» — bare når payout er høy nok til å spørre.
 
     Betinget seksjon, jf. _lag_utbytterekken. Regner ut hvor mye inntjeningen
     kan falle før utbyttet spiser hele overskuddet — et tall leseren ikke
     finner noe annet sted på siden.
     """
+    o = o or NB
     payout = a.get("payout_ratio") or 0
     if not 70 < payout < 500:
         return ""
@@ -6528,24 +6619,23 @@ def _lag_nedtur_test(a):
     if utdelinger_paa_pause(a):
         return ""
 
-    navn = a.get("navn") or a.get("ticker") or ""
+    navn = o.navn(a)
     # Hvor mye kan inntjeningen falle før payout treffer 100 %?
     slark = (1 - payout / 100) * 100
 
     if payout >= 100:
         dom = (
-            f"{navn} deler i dag ut mer enn selskapet tjener "
-            f"({_pst(payout, 0)} av inntjeningen). Det kan finansieres en "
-            f"stund av oppsparte midler eller salg av eiendeler, men det er "
-            f"ikke et nivå som kan holdes år etter år uten at inntjeningen "
-            f"tar seg opp."
+            o("{navn} deler i dag ut mer enn selskapet tjener ({payout} av inntjeningen). Det "
+              "kan finansieres en stund av oppsparte midler eller salg av eiendeler, men det er "
+              "ikke et nivå som kan holdes år etter år uten at inntjeningen tar seg opp.",
+              navn=navn, payout=o.pst(payout, 0))
         )
     else:
         dom = (
-            f"Med en payout ratio på {_pst(payout, 0)} kan inntjeningen falle "
-            f"rundt {_pst(slark, 0)} før utbyttet spiser hele overskuddet. "
-            f"Faller den mer enn det, må selskapet enten tære på kassen, låne, "
-            f"eller sette ned utbyttet."
+            o("Med en payout ratio på {payout} kan inntjeningen falle rundt {slark} før utbyttet "
+              "spiser hele overskuddet. Faller den mer enn det, må selskapet enten tære på "
+              "kassen, låne, eller sette ned utbyttet.",
+              payout=o.pst(payout, 0), slark=o.pst(slark, 0))
         )
 
     # Bare hele år: inneværende år er hittil i år og så ut som et kutt.
@@ -6576,41 +6666,42 @@ def _lag_nedtur_test(a):
         # Årets nedgang først: utbyttekutt() teller også årets utbytte
         # (2026-12-21), og beløpene sier mer enn «satt ned før».
         if ned:
-            kontekst = (f" For {ned[0]} er det betalt {_nf(ned[1], 2)} kroner per aksje, "
-                        f"mot {_nf(ned[3], 2)} kroner for {ned[2]}.")
+            kontekst = (o(" For {ned} er det betalt {ned2} kroner per aksje, mot {ned3} kroner "
+                          "for {ned4}.",
+                          ned=ned[0], ned2=o.nf(ned[1], 2), ned3=o.nf(ned[3], 2), ned4=ned[2]))
         elif utbyttekutt(a):
             kontekst = (
-                " Selskapet har satt ned utbyttet før, så terskelen for å "
-                "gjøre det igjen er neppe høy."
+                o(" Selskapet har satt ned utbyttet før, så terskelen for å gjøre det igjen er "
+                  "neppe høy.")
             )
         elif pauser:
-            kontekst = f" For {_aar_liste(pauser)} har vi ikke registrert noe utbytte."
+            kontekst = o(" For {aar_liste} har vi ikke registrert noe utbytte.", aar_liste=_aar_liste(pauser, o))
         elif smaa:
-            kontekst = (" Utbyttet er satt ned før, men aldri med mer enn 15 % fra "
-                        "ett år til det neste.")
+            kontekst = (o(" Utbyttet er satt ned før, men aldri med mer enn 15\u00a0% fra ett år til "
+                          "det neste."))
         else:
             # Årene står i setningen: SB1NO, DNO og TEL har «med brudd» lenger
             # tilbake, og «i perioden vi har tall for» leste som hele historikken.
             kontekst = (
-                f" Selskapet har ikke kuttet utbyttet i {hele[0]['ar']}–{hele[-1]['ar']}, "
-                "noe som taler for at nivået er villet og ikke tilfeldig."
+                o(" Selskapet har ikke kuttet utbyttet i {hele_ar}–{hele_ar2}, noe som taler for "
+                  "at nivået er villet og ikke tilfeldig.",
+                  hele_ar=hele[0]['ar'], hele_ar2=hele[-1]['ar'])
             )
 
     return (
-        f'<div class="nedtur-seksjon">'
-        f'<h2>Tåler utbyttet en nedtur?</h2>'
-        f'<p>{dom}{kontekst}</p>'
-        f'</div>'
+        o('<div class="nedtur-seksjon"><h2>Tåler utbyttet en '
+          'nedtur?</h2><p>{dom}{kontekst}</p></div>', dom=dom, kontekst=kontekst)
     )
 
 
-def _lag_utbetalingsaar(a):
+def _lag_utbetalingsaar(a, o=None):
     """«Utbyttet gjennom året» — bare for aksjer som betaler flere ganger.
 
     Betinget seksjon. For en årlig betaler sier en månedsoversikt ingenting,
     så den vises ikke der. For en kvartalsvis eller månedlig betaler er det
     nettopp dette som skiller den fra resten av katalogen.
     """
+    o = o or NB
     mnd = a.get("utbetalingsmaaneder") or []
     if len(mnd) < 2:
         return ""
@@ -6619,7 +6710,7 @@ def _lag_utbetalingsaar(a):
     if utdelinger_paa_pause(a):
         return ""
 
-    navn = a.get("navn") or a.get("ticker") or ""
+    navn = o.navn(a)
     upa = a.get("utbytte_per_aksje") or 0
 
     # Månedslisten er observert, frekvensen er utledet et helt annet sted, og
@@ -6632,55 +6723,53 @@ def _lag_utbetalingsaar(a):
 
     if stemmer:
         per_gang = (
-            f" Grovt regnet blir det {_nf(upa / len(mnd), 2)} kroner per aksje "
-            f"hver gang."
+            o(" Grovt regnet blir det {upa} kroner per aksje hver gang.", upa=o.nf(upa / len(mnd), 2))
             if upa
             else ""
         )
         innledning = (
-            f"{navn} betaler ut {_ganger(len(mnd))} i året, med ex-dato i "
-            f"{_maaneder_tekst(mnd)}.{per_gang}"
+            o("{navn} betaler ut {len} i året, med ex-dato i {mnd}.{per_gang}",
+              navn=navn, len=o.ganger(len(mnd)), mnd=o.maaneder(mnd), per_gang=per_gang)
         )
     kilde, kilde_ar, meldt = maaneder_kilde(a, mnd)
     if not stemmer:
         # Kortere liste enn frekvensen: bare noen av månedene går igjen.
-        blant = " blant annet" if forventet and len(mnd) < forventet else ""
+        blant = o(" blant annet") if forventet and len(mnd) < forventet else ""
         if kilde == "aar":
-            innledning = (f"I {kilde_ar} har ex-datoene til {navn}{blant} ligget i "
-                          f"{_maaneder_tekst(mnd)}.")
+            innledning = (o("I {kilde_ar} har ex-datoene til {navn}{blant} ligget i {mnd}.",
+                            kilde_ar=kilde_ar, navn=navn, blant=blant, mnd=o.maaneder(mnd)))
         else:
-            innledning = (f"Ex-datoene til {navn} har de siste årene{blant} ligget i "
-                          f"{_maaneder_tekst(mnd)}.")
+            innledning = (o("Ex-datoene til {navn} har de siste årene{blant} ligget i {mnd}.",
+                            navn=navn, blant=blant, mnd=o.maaneder(mnd)))
 
     if kilde == "aar":
-        hvor = f"Månedene er ex-datoene i {kilde_ar}"
+        hvor = o("Månedene er ex-datoene i {kilde_ar}", kilde_ar=kilde_ar)
         if meldt:
-            hvor += f", der {MAANEDSNAVN[meldt]} er meldt, men ikke passert ennå"
+            hvor += o(", der {meldt} er meldt, men ikke passert ennå", meldt=o.maaned(meldt))
         hvor += "."
     else:
-        hvor = ("Månedene er ex-datoer utledet av hvilke måneder som går igjen "
-                "over flere år, ikke av en enkelt utbetaling.")
+        hvor = (o("Månedene er ex-datoer utledet av hvilke måneder som går igjen over flere år, "
+                  "ikke av en enkelt utbetaling."))
     tekst = (
-        f"{innledning} {hvor} Selve pengene kommer som regel én til to uker etter "
-        f"ex-datoen, så en ex-dato sent i måneden betales ut i den neste."
+        o("{innledning} {hvor} Selve pengene kommer som regel én til to uker etter ex-datoen, så "
+          "en ex-dato sent i måneden betales ut i den neste.", innledning=innledning, hvor=hvor)
     )
 
     return (
-        f'<div class="utbetalingsaar-seksjon">'
-        f'<h2>Utbyttet gjennom året</h2>'
-        f'<p>{tekst}</p>'
-        f'</div>'
+        o('<div class="utbetalingsaar-seksjon"><h2>Utbyttet gjennom året</h2><p>{tekst}</p></div>',
+          tekst=tekst)
     )
 
 
-def _driver_selskapsledd(a, sektor):
+def _driver_selskapsledd(a, sektor, o=None):
     """Andre avsnitt i «Hva driver utbyttet i X?» — bygget av radens egne tall.
 
     Sektoravsnittet over er identisk for alle i sektoren, mens overskriften
     lover noe om denne aksjen. Dette leddet innfrir det løftet, og skiller
     samtidig sider som ellers ville stått med ordrett samme tekst.
     """
-    navn = a.get("navn") or a.get("ticker") or ""
+    o = o or NB
+    navn = o.navn(a)
     vekst = vekst_5ar_vist(a)
     payout = a.get("payout_ratio") or 0
     ar = a.get("ar_med_utbytte") or 0
@@ -6692,33 +6781,34 @@ def _driver_selskapsledd(a, sektor):
     # Hvor lenge, og hvor jevnt. «På rad» krever rekken, ikke antallet.
     if rekke and rekke["rad"] >= 15 and rekke["fra"] <= 2008:
         setninger.append(
-            f"{navn} har betalt utbytte {rekke['rad']} år på rad, altså gjennom både "
-            f"finanskrisen og pandemien — det sier mer om utbyttepolitikken enn "
-            f"noe enkeltår gjør"
+            o("{navn} har betalt utbytte {rad} år på rad, altså gjennom både finanskrisen og "
+              "pandemien — det sier mer om utbyttepolitikken enn noe enkeltår gjør",
+              navn=navn, rad=rekke['rad'])
         )
     elif rekke and rekke["rad"] >= 8:
         # «Nok til å dekke en hel konjunktursyklus» ble skrevet fra 8 år, også
         # for SOGN med brudd før 2019 (tallkontrollen 2026-10-12). Nå bare året.
         setninger.append(
-            f"{navn} har betalt utbytte {rekke['rad']} år på rad, siden {rekke['fra']}"
-            + (", og hadde år uten utbytte før det" if rekke["brutt"] else "")
+            o("{navn} har betalt utbytte {rad} år på rad, siden {fra}",
+              navn=navn, rad=rekke['rad'], fra=rekke['fra'])
+            + (o(", og hadde år uten utbytte før det") if rekke["brutt"] else "")
         )
     elif rekke and rekke["brutt"] and rekke["totalt"] >= 5:
         if rekke["rad"] == 0:
             setninger.append(
-                f"{navn} har betalt utbytte i {rekke['totalt']} av årene vi har tall "
-                f"for, men ikke siden {rekke['siste']}"
+                o("{navn} har betalt utbytte i {totalt} av årene vi har tall for, men ikke siden "
+                  "{siste}", navn=navn, totalt=rekke['totalt'], siste=rekke['siste'])
             )
         else:
             setninger.append(
-                f"{navn} har betalt utbytte i {rekke['totalt']} av årene vi har tall "
-                f"for, men rekken er brutt — den nåværende går tilbake til "
-                f"{rekke['fra']}"
+                o("{navn} har betalt utbytte i {totalt} av årene vi har tall for, men rekken er "
+                  "brutt — den nåværende går tilbake til {fra}",
+                  navn=navn, totalt=rekke['totalt'], fra=rekke['fra'])
             )
     elif 0 < ar < 8:
         setninger.append(
-            f"Med {ar} år med utbytte er historikken hos {navn} fortsatt kort, "
-            f"så utbyttepolitikken er ikke ferdig prøvd"
+            o("Med {ar} år med utbytte er historikken hos {navn} fortsatt kort, så "
+              "utbyttepolitikken er ikke ferdig prøvd", ar=ar, navn=navn)
         )
 
     # Retningen på utbyttet. Femårsveksten kan bare nevnes når det faktisk
@@ -6729,15 +6819,17 @@ def _driver_selskapsledd(a, sektor):
     # Har utbyttet falt fra en topp i perioden, sies det i samme setning, så
     # veksttallet ikke leses som at utbyttet stiger nå (EQNR, se vekst_fra_topp).
     topp = vekst_fra_topp(a)
-    topp_ledd = f", men det høyeste året i perioden var {topp[0]}" if topp else ""
+    topp_ledd = o(", men det høyeste året i perioden var {topp}", topp=topp[0]) if topp else ""
     if vekst is not None and ar >= 5:
         if vekst >= 10:
             setninger.append(
-                f"Utbyttet har vokst {_pst(vekst, 1)} i året de siste fem årene{topp_ledd}"
+                o("Utbyttet har vokst {vekst} i året de siste fem årene{topp_ledd}",
+                  vekst=o.pst(vekst, 1), topp_ledd=topp_ledd)
             )
         elif vekst > 0:
             setninger.append(
-                f"Veksten i utbyttet har ligget på {_pst(vekst, 1)} i året over fem år{topp_ledd}"
+                o("Veksten i utbyttet har ligget på {vekst} i året over fem år{topp_ledd}",
+                  vekst=o.pst(vekst, 1), topp_ledd=topp_ledd)
             )
         elif vekst < 0:
             # En årlig rate er ikke en samlet endring (tallkontrollen
@@ -6745,8 +6837,8 @@ def _driver_selskapsledd(a, sektor):
             periode = vekst_periode(a)
             if periode:
                 setninger.append(
-                    f"Utbyttet for {periode[2]} var "
-                    f"{_pst(abs(_samlet_endring(periode)), 1)} lavere enn for {periode[0]}"
+                    o("Utbyttet for {periode} var {samlet_endring} lavere enn for {periode2}",
+                      periode=periode[2], samlet_endring=o.pst(abs(_samlet_endring(periode)), 1), periode2=periode[0])
                 )
 
     # Hva payout sier om rommet framover. 0 betyr ukjent — ikke lav.
@@ -6756,14 +6848,13 @@ def _driver_selskapsledd(a, sektor):
             # HGSB, tallkontrollen 2026-12-21), samme regel som vurderingen.
             kuttet = utbyttekutt(a) or aarets_nedgang(a, grense=KUTT_ANDEL)
             setninger.append(
-                f"Payout ratio på {_pst(payout, 0)} lar mesteparten av "
-                f"inntjeningen bli igjen i selskapet"
-                + ("" if kuttet else ", så det er rom for å øke")
+                o("Payout ratio på {payout} lar mesteparten av inntjeningen bli igjen i selskapet",
+                  payout=o.pst(payout, 0))
+                + ("" if kuttet else o(", så det er rom for å øke"))
             )
         elif payout <= 75:
             setninger.append(
-                f"Payout ratio på {_pst(payout, 0)} er et nivå som pleier å "
-                f"kunne holdes over tid"
+                o("Payout ratio på {payout} er et nivå som pleier å kunne holdes over tid", payout=o.pst(payout, 0))
             )
 
     # Når pengene faktisk kommer. Månedslisten kan bare stå sammen med
@@ -6774,29 +6865,31 @@ def _driver_selskapsledd(a, sektor):
     _VENTET = {"årlig": 1, "halvårlig": 2, "kvartalsvis": 4, "månedlig": 12}
     if mnd and frekvens and _VENTET.get(frekvens) == len(mnd):
         setninger.append(
-            f"Utbyttet går ex {frekvens}, i {_maaneder_tekst(mnd)}"
+            o("Utbyttet går ex {frekvens}, i {mnd}", frekvens=o.frekvens(frekvens), mnd=o.maaneder(mnd))
         )
     elif mnd and len(mnd) <= 4:
         kilde, kilde_ar, _ = maaneder_kilde(a, mnd)
-        blant = (" blant annet" if _VENTET.get(frekvens) and len(mnd) < _VENTET[frekvens]
+        blant = (o(" blant annet") if _VENTET.get(frekvens) and len(mnd) < _VENTET[frekvens]
                  else "")
         setninger.append(
-            f"I {kilde_ar} har ex-datoene{blant} ligget i {_maaneder_tekst(mnd)}"
+            o("I {kilde_ar} har ex-datoene{blant} ligget i {mnd}",
+              kilde_ar=kilde_ar, blant=blant, mnd=o.maaneder(mnd))
             if kilde == "aar" else
-            f"Ex-datoene har de siste årene{blant} ligget i {_maaneder_tekst(mnd)}"
+            o("Ex-datoene har de siste årene{blant} ligget i {mnd}", blant=blant, mnd=o.maaneder(mnd))
         )
     elif frekvens:
-        setninger.append(f"Utbyttet utbetales {frekvens}")
+        setninger.append(o("Utbyttet utbetales {frekvens}", frekvens=o.frekvens(frekvens)))
 
     if not setninger:
         return ""
     return ". ".join(s.rstrip(".") for s in setninger) + "."
 
 
-def _lag_risikofaktorer(a):
+def _lag_risikofaktorer(a, o=None):
     """Risiko for utbyttet: selskapets egne tall først, sektor som utfylling."""
+    o = o or NB
     sektor = a.get("sektor") or ""
-    egne = _selskapsrisikoer(a)
+    egne = _selskapsrisikoer(a, o)
     sektorrisiko = list(BRANSJE_RISIKOER.get(BRANSJE.get(a.get("ticker")))
                         or SEKTOR_RISIKOER.get(sektor, STANDARD_RISIKOER))
     if a.get("ticker") in EIER_RISIKOER:
@@ -6805,15 +6898,13 @@ def _lag_risikofaktorer(a):
     # Fyll opp til fire punkter med sektorteksten. Har selskapet mange egne,
     # slipper sektorteksten helt til — da er den bare støy ved siden av noe
     # konkret.
-    risikoer = egne + [r for r in sektorrisiko if r not in egne]
+    risikoer = egne + [o(r) for r in sektorrisiko]
     risikoer = risikoer[:4]
 
     punkter = "\n".join(f"<li>{r}</li>" for r in risikoer)
     return (
-        f'<div class="risiko-seksjon">'
-        f'<h2>Risiko for utbyttet</h2>'
-        f'<ul class="risiko-liste">{punkter}</ul>'
-        f'</div>'
+        o('<div class="risiko-seksjon"><h2>Risiko for utbyttet</h2><ul '
+          'class="risiko-liste">{punkter}</ul></div>', punkter=punkter)
     )
 
 
@@ -7091,40 +7182,11 @@ _SEKTOR_DRIVER_UTDYPET = {
     ),
 }
 
-_PASSER_FOR = {
-    "kjerne": [
-        "Investorer som vil ha forutsigbar kontantstrøm år etter år",
-        "Langsiktig sparing med reinvestering av utbytte (DRIP)",
-        "Porteføljer som trenger defensiv stabilitet mot sykliske aksjer",
-        "Pensjonssparing med horisont over 10 år",
-    ],
-    "syklisk_hoy": [
-        "Investorer som tåler store svingninger i utbyttet",
-        "De som prioriterer høyest mulig yield fremfor forutsigbarhet",
-        "Taktiske posisjoner når sektoren er i medvind",
-        "Porteføljer som allerede har stabil kjerneeksponering",
-    ],
-    "vekst": [
-        "Investorer med lang horisont som vil kombinere vekst og løpende inntekt",
-        "De som reinvesterer utbyttet og drar nytte av rentes-rente-effekten",
-        "Porteføljer som ønsker eksponering mot kvalitetsselskaper med voksende utbytte",
-    ],
-    "hoy_payout": [
-        "Investorer som trenger løpende kontantstrøm nå",
-        "De som forstår at høy payout-ratio begrenser bufferkapasitet",
-        "Egnet som supplement, ikke kjerneposisjon i en utbytteportefølje",
-    ],
-    "lav_yield": [
-        "Investorer som kombinerer utbytte med veksteksponering",
-        "De som er villige til å vente på høyere yield over tid",
-        "Porteføljer med primær fokus på kapitalvekst",
-    ],
-}
-
-def _lag_investor_vurdering(a, sektor_snitt):
-    """Tre seksjoner: vurdering som utbytteaksje, hva driver utbyttet, passer for deg."""
+def _lag_investor_vurdering(a, sektor_snitt, o=None):
+    """To seksjoner: vurdering som utbytteaksje, og hva som driver utbyttet."""
+    o = o or NB
     ticker  = a["ticker"]
-    navn    = a["navn"]
+    navn    = o.navn(a)
     sektor  = a.get("sektor") or "Annet"
     yield_  = a.get("utbytte_yield") or 0
     snitt5  = a.get("snitt_yield_5ar") or 0
@@ -7132,9 +7194,6 @@ def _lag_investor_vurdering(a, sektor_snitt):
     payout  = a.get("payout_ratio") or 0
     vekst   = vekst_5ar_vist(a)
     sn      = (sektor_snitt or {}).get(sektor, 0)
-
-    SYKLISKE  = {"Shipping", "Energi", "Havbruk", "Materialer", "Energitjenester", "Sjømat"}
-    DEFENSIVE = {"Finans", "Eiendom", "Telekommunikasjon", "Forsyning", "Helsevern", "Forbruksvarer"}
 
     if not yield_:
         return ""
@@ -7147,78 +7206,75 @@ def _lag_investor_vurdering(a, sektor_snitt):
     rad = rekke["rad"] if rekke else 0
     if rad >= 15:
         vurdering_deler.append(
-            f"{navn} er en av de mest rutinerte utbyttebetalerne på Oslo Børs "
-            f"med {rad} sammenhengende år med utbytte."
+            o("{navn} er en av de mest rutinerte utbyttebetalerne på Oslo Børs med {rad} "
+              "sammenhengende år med utbytte.", navn=navn, rad=rad)
         )
     elif rad >= 7:
         # «Konsistent utbytteevne» sa noe om nivået som rekken ikke viser: OET
         # fikk det med to kutt og åttedobling mellom laveste og høyeste år.
-        vurdering_deler.append(f"{navn} har betalt utbytte {rad} år på rad.")
+        vurdering_deler.append(o("{navn} har betalt utbytte {rad} år på rad.", navn=navn, rad=rad))
     elif rad >= 3 and rekke["brutt"]:
         # «Historikken er begrenset» sto om STB med 17 år og SPOG med 25 år,
         # fordi bare den nåværende rekken ble lest (tallkontrollen 2026-10-19).
         vurdering_deler.append(
-            f"{navn} har betalt utbytte de siste {rad} årene. Medregnet årene "
-            f"før bruddet har selskapet betalt i {rekke['totalt']} av årene vi "
-            f"har tall for."
+            o("{navn} har betalt utbytte de siste {rad} årene. Medregnet årene før bruddet har "
+              "selskapet betalt i {totalt} av årene vi har tall for.",
+              navn=navn, rad=rad, totalt=rekke['totalt'])
         )
     elif rad >= 3:
         # Samme ord som merket «Moderat utbyttehistorikk»; «begrenset» sto
         # ved siden av det på 14 sider (2026-10-19).
         vurdering_deler.append(
-            f"{navn} har betalt utbytte de siste {rad} årene, en kortere rekke "
-            f"enn de mest etablerte utbyttebetalerne på børsen."
+            o("{navn} har betalt utbytte de siste {rad} årene, en kortere rekke enn de mest "
+              "etablerte utbyttebetalerne på børsen.", navn=navn, rad=rad)
         )
 
     # Yield-karakter relativt til sektor
     if sn > 0:
         if yield_ >= sn * 1.2:
             vurdering_deler.append(
-                f"Yielden på {_pst(yield_, 1)} er klart over sektorsnittet for "
-                f"{sektor} ({_pst(sn, 1)}), noe som reflekterer enten "
-                f"høy utbyttekapasitet eller at markedet priser inn høyere risiko."
+                o("Yielden på {yld} er klart over sektorsnittet for {sektor} ({sn}), noe som "
+                  "reflekterer enten høy utbyttekapasitet eller at markedet priser inn høyere "
+                  "risiko.", yld=o.pst(yield_, 1), sektor=o.sektor(sektor), sn=o.pst(sn, 1))
             )
         elif yield_ <= sn * 0.8:
             # «Men X kompenserer typisk med høyere stabilitet eller sterkere
             # vekstutsikter» sto på 50 sider uten at noe i dataene bar den
             # (tallkontrollen 2026-10-12).
             vurdering_deler.append(
-                f"Yielden på {_pst(yield_, 1)} er under sektorsnittet for "
-                f"{sektor} ({_pst(sn, 1)})."
+                o("Yielden på {yld} er under sektorsnittet for {sektor} ({sn}).",
+                  yld=o.pst(yield_, 1), sektor=o.sektor(sektor), sn=o.pst(sn, 1))
             )
         else:
             vurdering_deler.append(
-                f"Yielden på {_pst(yield_, 1)} er nær sektorsnittet for "
-                f"{sektor} ({_pst(sn, 1)})."
+                o("Yielden på {yld} er nær sektorsnittet for {sektor} ({sn}).",
+                  yld=o.pst(yield_, 1), sektor=o.sektor(sektor), sn=o.pst(sn, 1))
             )
     elif yield_ >= 7:
         vurdering_deler.append(
-            f"Med en direkteavkastning på {_pst(yield_, 1)} er {ticker} "
-            f"blant de høyest-yielding aksjene på Oslo Børs."
+            o("Med en direkteavkastning på {yld} er {ticker} blant de høyest-yielding aksjene på "
+              "Oslo Børs.", yld=o.pst(yield_, 1), ticker=ticker)
         )
 
     # Payout-vurdering
     if payout > 0:
         if payout < 45:
             vurdering_deler.append(
-                f"Utbetalingsgraden på {_pst(payout, 0)} er lav, "
-                f"noe som gir solid buffer"
+                o("Utbetalingsgraden på {payout} er lav, noe som gir solid buffer", payout=o.pst(payout, 0))
                 + ("." if utbyttekutt(a) or aarets_nedgang(a, grense=KUTT_ANDEL)
-                   else " og rom for utbytteøkninger fremover.")
+                   else o(" og rom for utbytteøkninger fremover."))
             )
         elif payout >= 100:
             # «De fleste av overskuddskronene deles ut» sto ved 441 % (AKAST),
             # 311 % (PUBLI) og 22 andre (tallkontrollen 2026-12-07).
             vurdering_deler.append(
-                f"Utbetalingsgraden på {_pst(payout, 0)} betyr at selskapet "
-                f"deler ut mer enn det tjener, og utbyttet er dermed "
-                f"sensitivt for inntjeningsfall."
+                o("Utbetalingsgraden på {payout} betyr at selskapet deler ut mer enn det tjener, "
+                  "og utbyttet er dermed sensitivt for inntjeningsfall.", payout=o.pst(payout, 0))
             )
         elif payout > 90:
             vurdering_deler.append(
-                f"Utbetalingsgraden på {_pst(payout, 0)} er høy — "
-                f"de fleste av overskuddskronene deles ut, "
-                f"og utbyttet er dermed sensitivt for inntjeningsfall."
+                o("Utbetalingsgraden på {payout} er høy — de fleste av overskuddskronene deles "
+                  "ut, og utbyttet er dermed sensitivt for inntjeningsfall.", payout=o.pst(payout, 0))
             )
 
     # Veksttendensen
@@ -7226,54 +7282,54 @@ def _lag_investor_vurdering(a, sektor_snitt):
     if vekst is not None and vekst > 3 and topp:
         topp_ar, topp_belop, siste_ar, siste_belop = topp
         vurdering_deler.append(
-            f"Målt fra første til siste hele år har utbyttet vokst med {_pst(vekst, 1)} per år, "
-            f"men toppen var {_nf(topp_belop, 2)} NOK i {topp_ar}, og "
-            + (f"for {siste_ar} er det betalt {_nf(siste_belop, 2)} NOK."
+            o("Målt fra første til siste hele år har utbyttet vokst med {vekst} per år, men "
+              "toppen var {topp_belop} NOK i {topp_ar}, og ",
+              vekst=o.pst(vekst, 1), topp_belop=o.nf(topp_belop, 2), topp_ar=topp_ar)
+            + (o("for {siste_ar} er det betalt {siste_belop} NOK.",
+                 siste_ar=siste_ar, siste_belop=o.nf(siste_belop, 2))
                if siste_ar >= datetime.date.today().year
-               else f"{siste_ar} endte på {_nf(siste_belop, 2)} NOK.")
+               else o("{siste_ar} endte på {siste_belop} NOK.", siste_ar=siste_ar, siste_belop=o.nf(siste_belop, 2)))
         )
     elif vekst is not None and vekst > VEKST_FRAMSKRIV_MAKS:
         # «Attraktivt for langsiktige reinvesteringsstrategier» sto på ti sider
         # der «Passer for» sier at takten ikke kan regnes fram (WWI med
         # 60,7 %, tallkontrollen 2026-11-02).
         vurdering_deler.append(
-            f"Utbyttet har vokst med {_pst(vekst, 1)} per år de siste fem årene, "
-            f"regnet fra et lavt utgangspunkt. Det sier lite om takten framover."
+            o("Utbyttet har vokst med {vekst} per år de siste fem årene, regnet fra et lavt "
+              "utgangspunkt. Det sier lite om takten framover.", vekst=o.pst(vekst, 1))
         )
     elif vekst is not None and vekst > 3:
         vurdering_deler.append(
-            f"Utbyttet har vokst med {_pst(vekst, 1)} per år de siste fem årene, "
-            f"noe som gjør det attraktivt for langsiktige reinvesteringsstrategier."
+            o("Utbyttet har vokst med {vekst} per år de siste fem årene, noe som gjør det "
+              "attraktivt for langsiktige reinvesteringsstrategier.", vekst=o.pst(vekst, 1))
         )
     elif vekst is not None and vekst < -5 and aarets_oppgang(a):
         opp_ar, opp_belop, fjor_ar, fjor_belop = aarets_oppgang(a)
         vurdering_deler.append(
-            f"Målt fra første til siste hele år har utbyttet falt med "
-            f"{_pst(abs(vekst), 1)} per år, men for {opp_ar} er det betalt "
-            f"{_nf(opp_belop, 2)} NOK, mot {_nf(fjor_belop, 2)} NOK for {fjor_ar}."
+            o("Målt fra første til siste hele år har utbyttet falt med {vekst} per år, men for "
+              "{opp_ar} er det betalt {opp_belop} NOK, mot {fjor_belop} NOK for {fjor_ar}.",
+              vekst=o.pst(abs(vekst), 1), opp_ar=opp_ar, opp_belop=o.nf(opp_belop, 2), fjor_belop=o.nf(fjor_belop, 2), fjor_ar=fjor_ar)
         )
     elif vekst is not None and vekst < -5:
         # Vinduet kan være fire år (HUNT 2022–2025), så årene står i setningen.
         periode = vekst_periode(a)
         if periode:
             vurdering_deler.append(
-                f"Fra {periode[0]} til {periode[2]} falt utbyttet med "
-                f"{_pst(abs(vekst), 1)} per år, til sammen "
-                f"{_pst(abs(_samlet_endring(periode)), 1)}. Det krever at investoren "
-                f"setter seg inn i hva som har drevet nedgangen."
+                o("Fra {periode} til {periode2} falt utbyttet med {vekst} per år, til sammen "
+                  "{samlet_endring}. Det krever at investoren setter seg inn i hva som har "
+                  "drevet nedgangen.",
+                  periode=periode[0], periode2=periode[2], vekst=o.pst(abs(vekst), 1), samlet_endring=o.pst(abs(_samlet_endring(periode)), 1))
             )
         else:
             vurdering_deler.append(
-                f"Målt fra første til siste hele år har utbyttet falt med "
-                f"{_pst(abs(vekst), 1)} per år. Det krever at investoren setter "
-                f"seg inn i hva som har drevet nedgangen."
+                o("Målt fra første til siste hele år har utbyttet falt med {vekst} per år. Det "
+                  "krever at investoren setter seg inn i hva som har drevet nedgangen.",
+                  vekst=o.pst(abs(vekst), 1))
             )
 
     vurdering_html = (
-        f'<div class="vurdering-seksjon">'
-        f'<h2>Vurdering som utbytteaksje</h2>'
-        f'<p class="vurdering-tekst">{" ".join(vurdering_deler)}</p>'
-        f'</div>'
+        o('<div class="vurdering-seksjon"><h2>Vurdering som utbytteaksje</h2><p '
+          'class="vurdering-tekst">{x}</p></div>', x=" ".join(vurdering_deler))
     ) if vurdering_deler else ""
 
     # ── Hva driver utbyttet ─────────────────────────────────────────────────
@@ -7282,36 +7338,13 @@ def _lag_investor_vurdering(a, sektor_snitt):
     # Sektorteksten alene ga 16 varianter på 155 sider. Overskriften lover noe
     # om denne aksjen, så avsnittet skal også si noe om den — det andre leddet
     # bygges av selskapets egne tall.
-    eget_ledd = _driver_selskapsledd(a, sektor)
+    eget_ledd = _driver_selskapsledd(a, sektor, o)
     driver_html = (
-        f'<div class="driver-seksjon">'
-        f'<h2>Hva driver utbyttet i {ticker}?</h2>'
-        f'<p class="driver-tekst">{driver_tekst}</p>'
+        o('<div class="driver-seksjon"><h2>Hva driver utbyttet i {ticker}?</h2><p '
+          'class="driver-tekst">{driver_tekst}</p>', ticker=ticker, driver_tekst=o(driver_tekst))
         + (f'<p class="driver-tekst">{eget_ledd}</p>' if eget_ledd else "")
         + f'</div>'
     ) if driver_tekst else ""
-
-    # ── Passer for deg? ─────────────────────────────────────────────────────
-    if sektor in SYKLISKE and yield_ >= 6:
-        profil_key = "syklisk_hoy"
-    elif payout > 85:
-        profil_key = "hoy_payout"
-    elif vekst is not None and vekst > 3 and yield_ < 4:
-        profil_key = "vekst"
-    elif yield_ < 3:
-        profil_key = "lav_yield"
-    else:
-        profil_key = "kjerne"
-
-    punkter = _PASSER_FOR.get(profil_key, _PASSER_FOR["kjerne"])
-    li_html = "\n".join(f"<li>{p}</li>" for p in punkter)
-
-    passer_html = (
-        f'<div class="passer-seksjon">'
-        f'<h2>Passer {ticker} for deg?</h2>'
-        f'<ul class="passer-liste">{li_html}</ul>'
-        f'</div>'
-    )
 
     return vurdering_html + driver_html
 
@@ -7441,8 +7474,9 @@ def _beregn_mal_py(a):
     return mal
 
 
-def _lag_investor_badges(a):
+def _lag_investor_badges(a, o=None):
     """Badges med forklaringer for risikoprofil og investormål."""
+    o = o or NB
     risiko = _beregn_risiko_py(a)
     mal    = _beregn_mal_py(a)
 
@@ -7457,16 +7491,16 @@ def _lag_investor_badges(a):
     frekvens = a.get('frekvens', '')
 
     # --- Risikoforklaring ---
-    risiko_tekst  = {'lav': 'Lav risiko', 'moderat': 'Moderat risiko', 'hoy': 'Høy risiko'}
+    risiko_tekst  = {'lav': o("Lav risiko"), 'moderat': o("Moderat risiko"), 'hoy': o("Høy risiko")}
     risiko_klasse = {'lav': 'investor-risiko-lav', 'moderat': 'investor-risiko-moderat', 'hoy': 'investor-risiko-hoy'}
 
     risiko_punkter = []
     if sektor in _SYKLISKE_SEKTORER_PY:
-        risiko_punkter.append(f'Syklisk sektor ({sektor}) — utbytte svinger med konjunkturer')
+        risiko_punkter.append(o("Syklisk sektor ({sektor}) — utbytte svinger med konjunkturer", sektor=o.sektor(sektor)))
     elif sektor not in _DEFENSIVE_SEKTORER_PY:
-        risiko_punkter.append(f'Sektor ({sektor}) har en viss konjunktureksponering')
+        risiko_punkter.append(o("Sektor ({sektor}) har en viss konjunktureksponering", sektor=o.sektor(sektor)))
     else:
-        risiko_punkter.append(f'Defensiv sektor ({sektor}) — relativt stabile inntekter')
+        risiko_punkter.append(o("Defensiv sektor ({sektor}) — relativt stabile inntekter", sektor=o.sektor(sektor)))
 
     rekke = utbytterekke(a)
     # Et selskap som ikke har betalt på flere år, skal ikke få «Moderat
@@ -7476,46 +7510,49 @@ def _lag_investor_badges(a):
     # rad (tallkontrollen 2026-10-12). Lengden bygger på rekken, ikke antallet.
     lengde = rekke["rad"] if rekke else ar
     if rekke and rekke["brutt"]:
-        naa = (f"ingen utbytte siden {rekke['siste']}" if rekke["rad"] == 0
-               else f"sammenhengende siden {rekke['fra']}")
-        risiko_punkter.append(f'Utbytte i {rekke["totalt"]} år, men med brudd — {naa}')
+        naa = (o("ingen utbytte siden {siste}", siste=rekke['siste']) if rekke["rad"] == 0
+               else o("sammenhengende siden {fra}", fra=rekke['fra']))
+        risiko_punkter.append(o("Utbytte i {totalt} år, men med brudd — {naa}", totalt=rekke["totalt"], naa=naa))
     elif lengde == 0:
-        risiko_punkter.append('Ingen registrert utbyttehistorikk')
+        risiko_punkter.append(o("Ingen registrert utbyttehistorikk"))
     elif lengde < 3:
-        risiko_punkter.append(f'Kort utbyttehistorikk ({lengde} år) — begrenset dokumentasjon')
+        risiko_punkter.append(o("Kort utbyttehistorikk ({lengde} år) — begrenset dokumentasjon", lengde=lengde))
     elif lengde < 7:
-        risiko_punkter.append(f'Moderat utbyttehistorikk ({lengde} år)')
+        risiko_punkter.append(o("Moderat utbyttehistorikk ({lengde} år)", lengde=lengde))
     else:
-        risiko_punkter.append(f'Lang utbyttehistorikk ({lengde} år på rad)')
+        risiko_punkter.append(o("Lang utbyttehistorikk ({lengde} år på rad)", lengde=lengde))
 
     kutt = utbyttekutt(a)
     if kutt:
-        risiko_punkter.append(f'Utbyttet er satt ned før, sist i {kutt[-1][1]["ar"]}'
-                              + _pauser_etter_tekst(a, kutt[-1][1]["ar"]))
+        risiko_punkter.append(o("Utbyttet er satt ned før, sist i {kutt}", kutt=kutt[-1][1]["ar"])
+                              + _pauser_etter_tekst(a, kutt[-1][1]["ar"], o))
 
     if utdelinger_paa_pause(a):
         # HSPG: «lite buffer ved inntjeningsfall» om et utbytte banken ikke betaler.
         pass
     elif payout > 90:
-        risiko_punkter.append(f'Svært høy payout ratio ({_pst(payout, 0)}) — lite buffer ved inntjeningsfall')
+        risiko_punkter.append(o("Svært høy payout ratio ({payout}) — lite buffer ved "
+                                "inntjeningsfall", payout=o.pst(payout, 0)))
     elif payout > 75:
-        risiko_punkter.append(f'Høy payout ratio ({_pst(payout, 0)}) — begrenset reinvesteringsevne')
+        risiko_punkter.append(o("Høy payout ratio ({payout}) — begrenset reinvesteringsevne", payout=o.pst(payout, 0)))
     elif 0 < payout < 50:
-        risiko_punkter.append(f'Sunn payout ratio ({_pst(payout, 0)}) — god buffer')
+        risiko_punkter.append(o("Sunn payout ratio ({payout}) — god buffer", payout=o.pst(payout, 0)))
 
     if 0 < mv < 1e9:
-        risiko_punkter.append(f'Lav markedsverdi ({_nf_tusen(mv/1e9, 1)} mrd NOK) — økt kursvolatilitet')
+        risiko_punkter.append(o("Lav markedsverdi ({mv} mrd NOK) — økt kursvolatilitet", mv=o.tusen(mv/1e9, 1)))
     elif mv > 10e9:
-        risiko_punkter.append(f'Stor markedsverdi ({_nf_tusen(mv/1e9, 0)} mrd NOK) — likvid og stabil')
+        risiko_punkter.append(o("Stor markedsverdi ({mv} mrd NOK) — likvid og stabil", mv=o.tusen(mv/1e9, 0)))
 
     if yield_ > 12 and not a.get('utenfor_rangering'):
-        risiko_punkter.append(f'Svært høy yield ({_pst(yield_, 1)}) — kan indikere markedsskepsis til bærekraft')
+        risiko_punkter.append(o("Svært høy yield ({yld}) — kan indikere markedsskepsis til "
+                                "bærekraft", yld=o.pst(yield_, 1)))
 
-    status = ask_tekst(a)[0]
+    status = ask_tekst(a, o=o)[0]
     if status == 'utenfor_eos':
-        risiko_punkter.append(f'Registrert utenfor EØS ({land}) — kan ikke holdes i ASK')
+        risiko_punkter.append(o("Registrert utenfor EØS ({land}) — kan ikke holdes i ASK", land=o.land(land)))
     elif status == 'growth':
-        risiko_punkter.append('Handles på Euronext Growth og kan først holdes i ASK fra 1. januar 2027')
+        risiko_punkter.append(o("Handles på Euronext Growth og kan først holdes i ASK fra 1. "
+                                "januar 2027"))
 
     li_risiko = ''.join(f'<li>{p}</li>' for p in risiko_punkter)
 
@@ -7530,15 +7567,15 @@ def _lag_investor_badges(a):
 
     # --- Målforklaring ---
     mal_tekst = {
-        'stabil':     'Stabil inntekt',
-        'vekst':      'Utbyttevekst',
-        'hoy_yield':  'Høy yield',
-        'kvartalsvis': frekvens if frekvens in ('Kvartalsvis', 'Månedlig') else 'Kvartalsvis',
+        'stabil':     o("Stabil inntekt"),
+        'vekst':      o('Utbyttevekst'),
+        'hoy_yield':  o("Høy yield"),
+        'kvartalsvis': o.frekvens(frekvens if frekvens in ('Kvartalsvis', 'Månedlig') else 'Kvartalsvis'),
     }
     frekvens_forklaring = (
-        'utbyttet kommer tolv ganger i året, den jevneste profilen som finnes på Oslo Børs'
+        o("utbyttet kommer tolv ganger i året, den jevneste profilen som finnes på Oslo Børs")
         if frekvens == 'Månedlig' else
-        'utbyttet kommer fire ganger i året'
+        o("utbyttet kommer fire ganger i året")
     )
     # Doblingstiden er en framskriving og står derfor som en betingelse. Over
     # VEKST_FRAMSKRIV_MAKS regnes den ikke ut: SUBC fikk «dobles på ca. 1 år»
@@ -7547,31 +7584,35 @@ def _lag_investor_badges(a):
     doblingsar = (round(70 / vekst)
                   if 0 < vekst <= VEKST_FRAMSKRIV_MAKS else None)
     if doblingsar:
-        vekst_suffix = (f' Holder veksten på +{_pst(vekst, 1)} per år seg, dobles utbyttet '
-                        f'på ca. {doblingsar} år.')
+        vekst_suffix = (o(" Holder veksten på +{vekst} per år seg, dobles utbyttet på ca. "
+                          "{doblingsar} år.", vekst=o.pst(vekst, 1), doblingsar=doblingsar))
     elif vekst > VEKST_FRAMSKRIV_MAKS:
-        vekst_suffix = (f' Historisk vekst +{_pst(vekst, 1)} per år. En så høy takt sier mest '
-                        f'om hvor lavt utbyttet startet, så vi regner den ikke fram.')
+        vekst_suffix = (o(" Historisk vekst +{vekst} per år. En så høy takt sier mest om hvor "
+                          "lavt utbyttet startet, så vi regner den ikke fram.", vekst=o.pst(vekst, 1)))
     else:
-        vekst_suffix = f' Historisk vekst +{_pst(vekst, 1)} per år.'
+        vekst_suffix = o(" Historisk vekst +{vekst} per år.", vekst=o.pst(vekst, 1))
     mal_forklaring = {
         'stabil':
-            'Passer investorer som vil ha forutsigbar utbytteinntekt uten store overraskelser. '
-            + (f'{rekke["rad"]} år med sammenhengende utbetaling i defensiv sektor gir god synlighet fremover.'
-             if rekke else 'Lang utbyttehistorikk i defensiv sektor gir god synlighet fremover.'),
+            o("Passer investorer som vil ha forutsigbar utbytteinntekt uten store overraskelser. ")
+            + (o("{rad} år med sammenhengende utbetaling i defensiv sektor gir god synlighet "
+                 "fremover.", rad=rekke["rad"])
+             if rekke else o("Lang utbyttehistorikk i defensiv sektor gir god synlighet fremover.")),
         'vekst':
-            f'Passer investorer med lang horisont som vil at utbyttet skal vokse raskere enn inflasjonen.'
+            o("Passer investorer med lang horisont som vil at utbyttet skal vokse raskere enn "
+              "inflasjonen.")
             + vekst_suffix,
         'hoy_yield':
-            f'Passer investorer som prioriterer løpende inntekt fremfor kursvekst. '
-            f'{_pst(yield_, 1)} direkteavkastning er vesentlig over markedssnittet — '
+            o("Passer investorer som prioriterer løpende inntekt fremfor kursvekst. {yld} "
+              "direkteavkastning er vesentlig over markedssnittet — ", yld=o.pst(yield_, 1))
             # payout == 0 betyr «ukjent», ikke «lav». Uten dette skillet påsto
             # vi at utbyttet var håndterbart for aksjer vi mangler payout for.
-            + ('vurder om utbyttet er bærekraftig på sikt.' if payout > 80
-               else 'payout ratio indikerer at utbyttet er håndterbart.' if payout > 0
-               else 'vi mangler payout ratio for denne aksjen, så utbyttets dekning er ikke vurdert.'),
+            + (o("vurder om utbyttet er bærekraftig på sikt.") if payout > 80
+               else o("payout ratio indikerer at utbyttet er håndterbart.") if payout > 0
+               else o("vi mangler payout ratio for denne aksjen, så utbyttets dekning er ikke "
+                      "vurdert.")),
         'kvartalsvis':
-            f'Passer investorer som trenger jevn kontantstrøm — {frekvens_forklaring}.',
+            o("Passer investorer som trenger jevn kontantstrøm — {frekvens_forklaring}.",
+              frekvens_forklaring=frekvens_forklaring),
     }
 
     if not mal:
@@ -7584,7 +7625,8 @@ def _lag_investor_badges(a):
             f'</div>'
             for m in mal
         )
-        mal_html = f'<div class="investor-mal-seksjon"><p class="investor-mal-header">Passer for</p>{rader}</div>'
+        mal_html = o('<div class="investor-mal-seksjon"><p class="investor-mal-header">Passer '
+                     'for</p>{rader}</div>', rader=rader)
 
     badges_rad = (
         f'<span class="investor-badge {risiko_klasse.get(risiko, "")}">{risiko_tekst.get(risiko)}</span>'
@@ -7640,7 +7682,7 @@ def ask_status(eos, bors, i_dag=None):
     if eos is False:
         return "utenfor_eos"
     if "growth" in (bors or "").lower():
-        dag = (i_dag or datetime.date.today()).isoformat()
+        dag = str(i_dag or datetime.date.today())[:10]
         if dag < ASK_MHF_FRA:
             return "growth"
     if eos is None:
@@ -7660,54 +7702,50 @@ def sett_ask_felter(a, eos, land, i_dag=None):
     a["ask_status"] = ask_status(eos, a.get("bors"), i_dag)
 
 
-def ask_tekst(a, i_dag=None):
+def ask_tekst(a, i_dag=None, o=None):
     """(status, setning) om ASK for aksjesiden. Samme ordlyd som askTekst() i ui.js."""
+    o = o or NB
     land = a.get("inkorporeringsland") or "Norge"
     status = a.get("ask_status") or ask_status(a.get("ask_egnet", True), a.get("bors"), i_dag)
     if status == "utenfor_eos":
-        return status, (f"Selskapet er registrert {_registrert_i(land)}, utenfor EØS, "
-                        f"og aksjen kan ikke holdes i ASK.")
+        return status, (o("Selskapet er registrert {land}, utenfor EØS, og aksjen kan ikke "
+                          "holdes i ASK.", land=o.registrert(land)))
     if status == "growth":
-        return status, ("Aksjen handles på Euronext Growth og kan ikke holdes i ASK i 2026. "
-                        "Fra 1. januar 2027 åpnes ASK for slike aksjer. Det vedtok "
-                        "Stortinget 14. desember 2026.")
+        return status, (o("Aksjen handles på Euronext Growth og kan ikke holdes i ASK i 2026. "
+                          "Fra 1. januar 2027 åpnes ASK for slike aksjer. Det vedtok Stortinget "
+                          "14. desember 2026."))
     if status == "uavklart":
-        return status, (f"Selskapet er registrert {_registrert_i(land)}, utenfor EØS, men "
-                        f"ledes fra et EØS-land. ASK krever at selskapet er skattemessig "
-                        f"hjemmehørende i EØS, og det har vi ikke fått bekreftet. Spør "
-                        f"banken eller megleren din før du kjøper aksjen på ASK.")
-    marked = ("handles på Euronext Growth" if "growth" in (a.get("bors") or "").lower()
-              else "er notert på Oslo Børs")
-    return status, (f"Selskapet er registrert {_registrert_i(land)} og aksjen {marked}, "
-                    f"så den kan holdes i ASK.")
+        return status, (o("Selskapet er registrert {land}, utenfor EØS, men ledes fra et "
+                          "EØS-land. ASK krever at selskapet er skattemessig hjemmehørende i "
+                          "EØS, og det har vi ikke fått bekreftet. Spør banken eller megleren "
+                          "din før du kjøper aksjen på ASK.", land=o.registrert(land)))
+    marked = (o("handles på Euronext Growth") if "growth" in (a.get("bors") or "").lower()
+              else o("er notert på Oslo Børs"))
+    return status, (o("Selskapet er registrert {land} og aksjen {marked}, så den kan holdes i "
+                      "ASK.", land=o.registrert(land), marked=marked))
 
 
-def _lag_kontoer_seksjon(a):
+def _lag_kontoer_seksjon(a, o=None):
     """Viser hvilke kontotyper aksjen kan handles på (ASK-eligibilitet)."""
-    status, tekst = ask_tekst(a)
+    o = o or NB
+    status, tekst = ask_tekst(a, o=o)
     if status == "ja":
         ask_badge = (
-            '<div class="konto-rad">'
-            '<span class="konto-ok">✓</span>'
-            '<div><strong>Aksjesparekonto (ASK)</strong>'
-            f'<p>{tekst}</p></div>'
-            '</div>'
+            o('<div class="konto-rad"><span '
+              'class="konto-ok">✓</span><div><strong>Aksjesparekonto '
+              '(ASK)</strong><p>{tekst}</p></div></div>', tekst=tekst)
         )
     elif status == "uavklart":
         ask_badge = (
-            '<div class="konto-rad konto-uavklart">'
-            '<span class="konto-usikker">?</span>'
-            '<div><strong>Aksjesparekonto (ASK)</strong>'
-            f'<p>{tekst}</p></div>'
-            '</div>'
+            o('<div class="konto-rad konto-uavklart"><span '
+              'class="konto-usikker">?</span><div><strong>Aksjesparekonto '
+              '(ASK)</strong><p>{tekst}</p></div></div>', tekst=tekst)
         )
     else:
         ask_badge = (
-            '<div class="konto-rad konto-ikke">'
-            '<span class="konto-nei">✗</span>'
-            '<div><strong>Aksjesparekonto (ASK)</strong>'
-            f'<p>{tekst} Bruk aksje- og fondskonto.</p></div>'
-            '</div>'
+            o('<div class="konto-rad konto-ikke"><span '
+              'class="konto-nei">✗</span><div><strong>Aksjesparekonto (ASK)</strong><p>{tekst} '
+              'Bruk aksje- og fondskonto.</p></div></div>', tekst=tekst)
         )
 
     # Aksje- og fondskonto og Zero var to egne rader med hver sin
@@ -7719,21 +7757,18 @@ def _lag_kontoer_seksjon(a):
     # Lenken åpner kalkulatoren med denne aksjen valgt. Ankeret gir ingen ny adresse.
     skatt = ""
     if any(ex >= str(SKATT_FORSTE_AAR) for ex, _ in a.get("utbetalinger") or []):
-        skatt = (' På aksje- og fondskonto skattlegges utbyttet hvert år. '
-                 f'<a href="/verktoy/utbytteskatt/#{html.escape(a.get("ticker") or "")}">Regn ut skatten</a>.')
+        skatt = (o(' På aksje- og fondskonto skattlegges utbyttet hvert år. <a '
+                   'href="/verktoy/utbytteskatt/#{html}">Regn ut skatten</a>.',
+                   html=html.escape(a.get("ticker") or "")))
     af_badge = (
-        '<div class="konto-rad">'
-        '<span class="konto-ok">✓</span>'
-        '<div><strong>Aksje- og fondskonto og Zero</strong>'
-        f'<p>Ingen begrensning.{skatt}</p></div>'
-        '</div>'
+        o('<div class="konto-rad"><span class="konto-ok">✓</span><div><strong>Aksje- og '
+          'fondskonto og Zero</strong><p>Ingen begrensning.{skatt}</p></div></div>', skatt=skatt)
     )
 
     zero_badge = ""
 
     return (
-        '<div class="kontoer-seksjon">'
-        '<h2>Hvilke kontoer kan du handle denne aksjen på?</h2>'
+        o('<div class="kontoer-seksjon"><h2>Hvilke kontoer kan du handle denne aksjen på?</h2>')
         + af_badge
         + ask_badge
         + zero_badge +
@@ -7764,10 +7799,11 @@ def _hele_utbytteaar(a, i_aar):
                   if h.get("ar") and h["ar"] < i_aar)
 
 
-def _lag_faq_seksjon(a, today):
+def _lag_faq_seksjon(a, today, o=None):
     """FAQ-seksjon med 5-6 aksje-spesifikke spørsmål og JSON-LD FAQPage-schema."""
+    o = o or NB
     ticker   = a["ticker"]
-    navn     = a["navn"]
+    navn     = o.navn(a)
     sektor   = a.get("sektor") or "Annet"
     yield_   = a.get("utbytte_yield") or 0
     snitt5   = a.get("snitt_yield_5ar") or 0
@@ -7779,8 +7815,6 @@ def _lag_faq_seksjon(a, today):
     payout   = a.get("payout_ratio") or 0
     valuta   = a.get("valuta") or "NOK"
     hist     = a.get("historiske_utbytter") or []
-    mnd_lang = ["januar","februar","mars","april","mai","juni",
-                "juli","august","september","oktober","november","desember"]
 
     qas = []
 
@@ -7791,104 +7825,109 @@ def _lag_faq_seksjon(a, today):
             today_d = datetime.date.fromisoformat(today)
             dager   = (ex_d - today_d).days
             kjop_d  = forrige_borsdag(ex_d)
-            kjop_str = f"{kjop_d.day}. {mnd_lang[kjop_d.month-1]}"
-            ex_str   = f"{ex_d.day}. {mnd_lang[ex_d.month-1]} {ex_d.year}"
+            kjop_str = o.lang_dag(kjop_d)
+            ex_str   = o.dato_lang(ex_d)
             if dager > 0:
                 svar = (
-                    f"Neste ex-dato for {navn} er {ex_str}. "
-                    f"For å ha rett på utbyttet må du kjøpe aksjen senest {kjop_str}, "
-                    f"børsdagen før ex-datoen. Kjøper du på ex-datoen eller senere, "
-                    f"går utbyttet til den som solgte."
+                    o("Neste ex-dato for {navn} er {ex_str}. For å ha rett på utbyttet må du "
+                      "kjøpe aksjen senest {kjop_str}, børsdagen før ex-datoen. Kjøper du på "
+                      "ex-datoen eller senere, går utbyttet til den som solgte.",
+                      navn=navn, ex_str=ex_str, kjop_str=kjop_str)
                 )
-                if _forbehold_tekst(a):
-                    svar += (f" Utbyttet er foreslått, ikke vedtatt — det utbetales "
-                             f"{_forbehold_tekst(a)}.")
+                if _forbehold_tekst(a, o):
+                    svar += (o(" Utbyttet er foreslått, ikke vedtatt — det utbetales "
+                               "{forbehold_tekst}.", forbehold_tekst=_forbehold_tekst(a, o)))
             elif dager == 0:
                 # Uten denne grenen falt selve ex-dagen ned i «else» og siden påsto at
                 # datoen var passert og at neste ikke var bekreftet — samtidig som
                 # analyse-blokken lenger opp på samme side sa «Ex-dato er i dag».
                 # Teksten går også inn i FAQPage-schemaet, så feilen nådde Google.
                 svar = (
-                    f"Ex-dato for {navn} er i dag, {ex_str}. "
-                    f"Aksjen handles fra i dag uten rett til utbyttet — du måtte ha kjøpt "
-                    f"senest {kjop_str} for å motta det. Selger du i dag, beholder du likevel "
-                    f"utbyttet, fordi retten ble låst ved forrige børsdags slutt."
+                    o("Ex-dato for {navn} er i dag, {ex_str}. Aksjen handles fra i dag uten rett "
+                      "til utbyttet — du måtte ha kjøpt senest {kjop_str} for å motta det. "
+                      "Selger du i dag, beholder du likevel utbyttet, fordi retten ble låst ved "
+                      "forrige børsdags slutt.", navn=navn, ex_str=ex_str, kjop_str=kjop_str)
                 )
             else:
                 svar = (
-                    f"Siste registrerte ex-dato for {navn} var {ex_str}. "
-                    f"Neste ex-dato er ennå ikke bekreftet. exday.no oppdateres daglig med nye "
-                    f"utbyttedatoer fra Oslo Børs og DNB Markets så snart de er tilgjengelige."
+                    o("Siste registrerte ex-dato for {navn} var {ex_str}. Neste ex-dato er ennå "
+                      "ikke bekreftet. exday.no oppdateres daglig med nye utbyttedatoer fra Oslo "
+                      "Børs og DNB Markets så snart de er tilgjengelige.", navn=navn, ex_str=ex_str)
                 )
-            qas.append((f"Hva er ex-datoen for {navn} ({ticker})?", svar))
+            qas.append((o("Hva er ex-datoen for {navn} ({ticker})?", navn=navn, ticker=ticker), svar))
         except Exception:
             pass
 
     # 2. Utbyttefrekvens og kontinuitet
     freq_map = {
-        "Kvartalsvis": "fire ganger i året (kvartalsvis)",
-        "Halvårlig":   "to ganger i året (halvårlig)",
-        "Månedlig":    "månedlig — tolv ganger per år",
-        "Årlig":       "én gang i året",
+        "Kvartalsvis": o("fire ganger i året (kvartalsvis)"),
+        "Halvårlig":   o("to ganger i året (halvårlig)"),
+        "Månedlig":    o("månedlig — tolv ganger per år"),
+        "Årlig":       o("én gang i året"),
     }
-    freq_tekst = freq_map.get(frekvens, frekvens.lower() if frekvens else "")
+    freq_tekst = freq_map.get(frekvens, o.frekvens(frekvens.lower()) if frekvens else "")
     rekke = utbytterekke(a)
     if freq_tekst and ar_med > 0:
         rad = rekke["rad"] if rekke else 0
         # Rekken viser at det er betalt hvert år, ikke at nivået er stabilt.
         if rad >= 15:
-            kontinuitet = f"Med {rad} år på rad har {ticker} en av de lengste sammenhengende utbytterekkene på Oslo Børs."
+            kontinuitet = o("Med {rad} år på rad har {ticker} en av de lengste sammenhengende "
+                            "utbytterekkene på Oslo Børs.", rad=rad, ticker=ticker)
         elif rad >= 7:
-            kontinuitet = f"Selskapet har utbetalt utbytte i {rad} år på rad."
+            kontinuitet = o("Selskapet har utbetalt utbytte i {rad} år på rad.", rad=rad)
         elif rekke and rekke["brutt"] and rekke["rad"] == 0:
-            kontinuitet = (f"Selskapet har betalt utbytte i {rekke['totalt']} år, men ikke siden "
-                           f"{rekke['siste']}.")
+            kontinuitet = (o("Selskapet har betalt utbytte i {totalt} år, men ikke siden {siste}.",
+                             totalt=rekke['totalt'], siste=rekke['siste']))
         elif rekke and rekke["brutt"]:
-            kontinuitet = (f"Selskapet har betalt utbytte i {rekke['totalt']} år, men ikke "
-                           f"sammenhengende — nåværende rekke går tilbake til {rekke['fra']}.")
+            kontinuitet = (o("Selskapet har betalt utbytte i {totalt} år, men ikke "
+                             "sammenhengende — nåværende rekke går tilbake til {fra}.",
+                             totalt=rekke['totalt'], fra=rekke['fra']))
         elif rad > 1:
-            kontinuitet = f"Selskapet har betalt utbytte de siste {rad} årene."
+            kontinuitet = o("Selskapet har betalt utbytte de siste {rad} årene.", rad=rad)
         else:
             kontinuitet = ""
-        svar = f"{navn} betaler utbytte {freq_tekst}." + (f" {kontinuitet}" if kontinuitet else "")
+        svar = o("{navn} betaler utbytte {freq_tekst}.", navn=navn, freq_tekst=freq_tekst) + (f" {kontinuitet}" if kontinuitet else "")
         if a.get("arsrate_kilde") == "ingen_lopende":
             # Ny virksomhet bak tickeren (se bruk_lopende_utbytte_fra()). «8 år
             # på rad … konsistent» beskrev selskapet som solgte skipene.
             # Grieg Seafood (2026-10-16) beholdt Rogaland og solgte resten, så
             # «virksomheten selskapet har solgt» passet bare for 2020 Bulkers.
             fra = LOPENDE_UTBYTTE_FRA.get(ticker, "")
-            svar = (f"{navn} har ikke betalt utbytte etter {_fmt_dato(fra) if fra else 'omleggingen'}. "
-                    f"Selskapet hadde da solgt hele eller deler av virksomheten, og utbetalingene "
-                    f"før det sier lite om hva det betaler framover.")
+            svar = (o("{navn} har ikke betalt utbytte etter {fra}. Selskapet hadde da solgt hele "
+                      "eller deler av virksomheten, og utbetalingene før det sier lite om hva "
+                      "det betaler framover.", navn=navn, fra=o.dato(fra) if fra else o("omleggingen")))
         if a.get("arsrate_kilde") == "kun_engangs":
             # Borgestad (22.11.2026): alt som er betalt siste 12 mnd, kaller
             # selskapet selv tilleggs- eller ekstraordinært utbytte.
-            svar = (f"{navn} har ikke betalt ordinært utbytte de siste 12 månedene. Det som er "
-                    f"betalt i perioden, kaller selskapet selv tilleggsutbytte eller ekstraordinært "
-                    f"utbytte, så det er ikke regnet som en årlig rate.")
+            svar = (o("{navn} har ikke betalt ordinært utbytte de siste 12 månedene. Det som er "
+                      "betalt i perioden, kaller selskapet selv tilleggsutbytte eller "
+                      "ekstraordinært utbytte, så det er ikke regnet som en årlig rate.", navn=navn))
         if a.get("arsrate_kilde") == "pause":
             # Selskapet har meldt at utdelingene settes på pause (Archer,
             # 22.11.2026). «Betaler utbytte fire ganger i året» sier at det pågår.
             dato = (a.get("hendelse") or {}).get("dato")
-            meldt = f" ({_fmt_dato(dato)})" if dato else ""
-            svar = (f"{navn} har satt utdelingene til aksjonærene på pause{meldt}, og det er "
-                    f"ikke kunngjort noen ny. Før pausen betalte selskapet ut {freq_tekst}.")
+            meldt = f" ({o.dato(dato)})" if dato else ""
+            svar = (o("{navn} har satt utdelingene til aksjonærene på pause{meldt}, og det er "
+                      "ikke kunngjort noen ny. Før pausen betalte selskapet ut {freq_tekst}.",
+                      navn=navn, meldt=meldt, freq_tekst=freq_tekst))
             if (a.get("hendelse") or {}).get("type") == "mulig_fusjon":
                 # SED Energy Holdings (02.12.2026): utdelingene for andre halvår er
                 # utsatt til sammenslåingen, men den som alt er kunngjort, står.
                 # «Ikke kunngjort noen ny» ville sagt at den også er stanset.
                 ex = a.get("ex_dato") or ""
-                fast = (f" Utdelingen som alt er kunngjort, med ex-dato {_fmt_dato(ex)}, står fast."
+                fast = (o(" Utdelingen som alt er kunngjort, med ex-dato {ex}, står fast.", ex=o.dato(ex))
                         if ex and ex >= str(today)[:10] else "")
-                svar = (f"{navn} har utsatt utdelingene til sammenslåingen er gjennomført.{fast} "
-                        f"Til nå har selskapet betalt ut {freq_tekst}.")
+                svar = (o("{navn} har utsatt utdelingene til sammenslåingen er "
+                          "gjennomført.{fast} Til nå har selskapet betalt ut {freq_tekst}.",
+                          navn=navn, fast=fast, freq_tekst=freq_tekst))
             if (a.get("hendelse") or {}).get("type") == "fusjon":
                 # BlueNord (24.11.2026): datoen er fusjonsvedtaket, ikke en pause.
                 # Selskapet har sagt at det ikke vedtar flere utbytter før
                 # fusjonen er gjennomført (`ingen_utbytte` i tickers.json).
-                svar = (f"{navn} har sagt at selskapet ikke vedtar flere utbytter før fusjonen er "
-                        f"gjennomført. Til nå har selskapet betalt ut {freq_tekst}.")
-        qas.append((f"Betaler {navn} utbytte hvert år, og hvor ofte?", svar))
+                svar = (o("{navn} har sagt at selskapet ikke vedtar flere utbytter før fusjonen "
+                          "er gjennomført. Til nå har selskapet betalt ut {freq_tekst}.",
+                          navn=navn, freq_tekst=freq_tekst))
+        qas.append((o("Betaler {navn} utbytte hvert år, og hvor ofte?", navn=navn), svar))
 
     # 3. Direkteavkastning i kontekst
     if yield_ > 0:
@@ -7897,28 +7936,28 @@ def _lag_faq_seksjon(a, today):
             # 1,99 %. Begge tall er regnet mot dagens kurs, så avviket sier noe
             # om utbyttet, aldri om en «attraktiv inngangskurs» (2026-10-12).
             diff = yield_ - snitt5
-            navn_s = snitt_navn(a)
+            navn_s = o.snitt(a)
             if diff > snitt5 * 0.2:
-                snitt_k = (f"Det er {_nf(diff, 1)} prosentpoeng over {navn_s}et på {_pst(snitt5, 1)}. "
-                           f"Begge er regnet mot dagens kurs, så forskjellen betyr at årsraten nå er "
-                           f"høyere enn det selskapet i snitt har betalt per år.")
+                snitt_k = (o("Det er {diff} prosentpoeng over {navn_s}et på {snitt5}. Begge er "
+                             "regnet mot dagens kurs, så forskjellen betyr at årsraten nå er "
+                             "høyere enn det selskapet i snitt har betalt per år.",
+                             diff=o.nf(diff, 1), navn_s=navn_s, snitt5=o.pst(snitt5, 1)))
             elif diff < -snitt5 * 0.2:
-                snitt_k = (f"Det er {_nf(abs(diff), 1)} prosentpoeng under {navn_s}et på {_pst(snitt5, 1)}. "
-                           f"Begge er regnet mot dagens kurs, så årsraten nå er lavere enn det "
-                           f"selskapet i snitt har betalt per år.")
+                snitt_k = (o("Det er {diff} prosentpoeng under {navn_s}et på {snitt5}. Begge er "
+                             "regnet mot dagens kurs, så årsraten nå er lavere enn det selskapet "
+                             "i snitt har betalt per år.",
+                             diff=o.nf(abs(diff), 1), navn_s=navn_s, snitt5=o.pst(snitt5, 1)))
             else:
-                snitt_k = f"Det er på linje med {navn_s}et på {_pst(snitt5, 1)}."
+                snitt_k = o("Det er på linje med {navn_s}et på {snitt5}.", navn_s=navn_s, snitt5=o.pst(snitt5, 1))
         else:
             snitt_k = ""
         svar = (
-            f"Direkteavkastningen (yield) for {ticker} er {_pst(yield_, 2)}, beregnet som "
-            f"{_nf(upa, 2)} {valuta} i "
-            f"{_faq_arsrate_ledd(a)}"
-            f" per aksje delt på aksjekursen. "
-            f"{snitt_k} "
-            f"Yield endres daglig fordi den er koblet til kursen: stiger kursen, faller yielden."
+            o("Direkteavkastningen (yield) for {ticker} er {yld}, beregnet som {upa} {valuta} i "
+              "{faq_arsrate_ledd} per aksje delt på aksjekursen. {snitt_k} Yield endres daglig "
+              "fordi den er koblet til kursen: stiger kursen, faller yielden.",
+              ticker=ticker, yld=o.pst(yield_, 2), upa=o.nf(upa, 2), valuta=valuta, faq_arsrate_ledd=_faq_arsrate_ledd(a, o), snitt_k=snitt_k)
         ).strip()
-        qas.append((f"Hva er direkteavkastningen (yield) til {ticker}?", svar))
+        qas.append((o("Hva er direkteavkastningen (yield) til {ticker}?", ticker=ticker), svar))
 
     # 4. Skatt og ASK
     kap = kapital_andel(a)
@@ -7927,28 +7966,28 @@ def _lag_faq_seksjon(a, today):
         # forstand. «Beskattes med 37,84 %» ville vært feil — se
         # hent_kapitaltilbake().
         svar = (
-            f"Ifølge siste utbyttemelding fra {navn} til Oslo Børs er utbetalingen "
-            f"tilbakebetaling av innbetalt kapital, ikke utbytte i skattemessig forstand. "
-            f"For personlige aksjonærer er den ikke skattepliktig når den utbetales; "
-            f"den reduserer i stedet inngangsverdien, slik at gevinsten — og skatten — "
-            f"blir tilsvarende høyere når du selger. Det gjelder også om tilbakebetalingen "
-            f"overstiger inngangsverdien, som da blir negativ. "
-            f"Klassifiseringen gjelder hver utbetaling for seg og står i hver utbyttemelding."
+            o("Ifølge siste utbyttemelding fra {navn} til Oslo Børs er utbetalingen "
+              "tilbakebetaling av innbetalt kapital, ikke utbytte i skattemessig forstand. For "
+              "personlige aksjonærer er den ikke skattepliktig når den utbetales; den reduserer "
+              "i stedet inngangsverdien, slik at gevinsten — og skatten — blir tilsvarende "
+              "høyere når du selger. Det gjelder også om tilbakebetalingen overstiger "
+              "inngangsverdien, som da blir negativ. Klassifiseringen gjelder hver utbetaling "
+              "for seg og står i hver utbyttemelding.", navn=navn)
         )
-        qas.append((f"Hva er skatten på utbytte fra {ticker}?", svar))
+        qas.append((o("Hva er skatten på utbytte fra {ticker}?", ticker=ticker), svar))
     elif yield_ > 0:
         netto = yield_ * (1 - 0.3784 * (1 - kap))
         delvis = (
-            f"Ifølge siste utbyttemelding var om lag {_pst(kap * 100, 0)} av utbetalingen "
-            f"tilbakebetaling av innbetalt kapital, som ikke beskattes ved utbetaling men "
-            f"reduserer inngangsverdien. Resten beskattes som utbytte. "
+            o("Ifølge siste utbyttemelding var om lag {kap} av utbetalingen tilbakebetaling av "
+              "innbetalt kapital, som ikke beskattes ved utbetaling men reduserer "
+              "inngangsverdien. Resten beskattes som utbytte. ", kap=o.pst(kap * 100, 0))
         ) if kap else ""
         # Setningen om ASK sto på alle sider, også der aksjen ikke kan stå på
         # ASK (2026-10-09).
-        status, ask_setning = ask_tekst(a, today)
+        status, ask_setning = ask_tekst(a, today, o)
         ask_faq = (
-            "Eier du aksjen via aksjesparekonto (ASK), utsettes skatten til du tar ut midler, "
-            "og utbyttet kan reinvesteres innen kontoen uten skatt underveis."
+            o("Eier du aksjen via aksjesparekonto (ASK), utsettes skatten til du tar ut midler, "
+              "og utbyttet kan reinvesteres innen kontoen uten skatt underveis.")
             if status == "ja" else ask_setning
         )
         # Kildeskatt i hjemlandet kommer i tillegg for utenlandske selskaper.
@@ -7957,38 +7996,41 @@ def _lag_faq_seksjon(a, today):
         # for de andre sier vi bare at landet kan trekke det.
         land = a.get("inkorporeringsland") or "Norge"
         kildeskatt = (
-            f"Selskapet er registrert {_registrert_i(land)}, som kan trekke kildeskatt på "
-            f"utbyttet. Den kan gi fradrag i norsk skatt opp til satsen i skatteavtalen, "
-            f"og det som er trukket for mye, må søkes tilbake. "
+            o("Selskapet er registrert {land}, som kan trekke kildeskatt på utbyttet. Den kan gi "
+              "fradrag i norsk skatt opp til satsen i skatteavtalen, og det som er trukket for "
+              "mye, må søkes tilbake. ", land=o.registrert(land))
             if land not in UTEN_KILDESKATT else ""
         )
         svar = (
-            f"Utbytte fra {navn} beskattes med 37,84 % av det som overstiger "
-            f"skjermingsfradraget, for personlige aksjonærer som eier aksjen på vanlig konto. "
-            f"{delvis}"
-            f"Med en yield på {_pst(yield_, 2)} gir det en nettoyield på ca. {_pst(netto, 2)} "
-            f"etter skatt, før skjermingsfradraget. "
-            f"{kildeskatt}"
-            f"{ask_faq}"
+            o("Utbytte fra {navn} beskattes med 37,84\u00a0% av det som overstiger "
+              "skjermingsfradraget, for personlige aksjonærer som eier aksjen på vanlig konto. "
+              "{delvis}Med en yield på {yld} gir det en nettoyield på ca. {netto} etter skatt, "
+              "før skjermingsfradraget. {kildeskatt}{ask_faq}",
+              navn=navn, delvis=delvis, yld=o.pst(yield_, 2), netto=o.pst(netto, 2), kildeskatt=kildeskatt, ask_faq=ask_faq)
         )
-        qas.append((f"Hva er skatten på utbytte fra {ticker}?", svar))
+        qas.append((o("Hva er skatten på utbytte fra {ticker}?", ticker=ticker), svar))
 
     # 5. Utbyttebærekraft — ikke når det ikke er noe løpende utbytte å bære.
     #    Heller ikke på pause: ENH fikk «anses bærekraftig» med 73 % (02.12.2026).
     if payout > 0 and a.get("arsrate_kilde") not in ("ingen_lopende", "kun_engangs", "pause"):
         if payout < 50:
-            vurd = (f"En payout ratio under 50 % betyr at mer enn halvparten av overskuddet beholdes i selskapet. "
-                    f"Det gir {navn} god buffer til å opprettholde — eller øke — utbyttet selv om inntjeningen svinger.")
+            vurd = (o("En payout ratio under 50\u00a0% betyr at mer enn halvparten av overskuddet "
+                      "beholdes i selskapet. Det gir {navn} god buffer til å opprettholde — "
+                      "eller øke — utbyttet selv om inntjeningen svinger.", navn=navn))
         elif payout < 80:
-            vurd = (f"En payout ratio mellom 50 og 80 % er vanlig for etablerte utbytteaksjer og anses bærekraftig "
-                    f"så lenge inntjeningen er stabil. Sjekk at EPS-trenden er positiv.")
+            vurd = (o("En payout ratio mellom 50 og 80\u00a0% er vanlig for etablerte utbytteaksjer "
+                      "og anses bærekraftig så lenge inntjeningen er stabil. Sjekk at "
+                      "EPS-trenden er positiv."))
         else:
             # Grensen er 80 %, ikke aksjens eget tall: «over 110 %» for en aksje
             # med 110 % (tallkontrollen 2026-10-12).
-            vurd = (f"En payout ratio over 80 % innebærer at {navn} deler ut en svært stor andel av inntjeningen. "
-                    f"Det kan holdes oppe med sterk kontantstrøm, men er mer sårbart ved svakere kvartaler.")
-        svar = f"Payout ratio for {navn} er {_pst(payout, 0)} — det vil si andelen av inntjeningen per aksje som utbetales som utbytte. {vurd}"
-        qas.append((f"Er utbyttet fra {navn} bærekraftig?", svar))
+            vurd = (o("En payout ratio over 80\u00a0% innebærer at {navn} deler ut en svært stor "
+                      "andel av inntjeningen. Det kan holdes oppe med sterk kontantstrøm, men er "
+                      "mer sårbart ved svakere kvartaler.", navn=navn))
+        svar = o("Payout ratio for {navn} er {payout} — det vil si andelen av inntjeningen per "
+                 "aksje som utbetales som utbytte. {vurd}",
+                 navn=navn, payout=o.pst(payout, 0), vurd=vurd)
+        qas.append((o("Er utbyttet fra {navn} bærekraftig?", navn=navn), svar))
 
     # 6. Historikk: bare hele år, de samme som tabellen «Faktisk betalt».
     #    Inneværende år er bare betalt hittil og ble regnet som det laveste
@@ -8005,36 +8047,40 @@ def _lag_faq_seksjon(a, today):
         # 2025 (tallkontrollen 2026-10-26).
         null_ar = [y for y, v in hele if v <= 0]
         saer_ar = saerutbytte_per_ar(a)
-        saer_hoy = (f", hvorav {_nf(saer_ar[hoy[0]], 2)} kroner i særutbytte"
+        saer_hoy = (o(", hvorav {saer_ar} kroner i særutbytte", saer_ar=o.nf(saer_ar[hoy[0]], 2))
                     if saer_ar.get(hoy[0]) else "")
         if hoy[1] == lav[1]:
-            spenn = f"Hvert av årene ga {_nf(hoy[1], 2)} kroner."
+            spenn = o("Hvert av årene ga {hoy} kroner.", hoy=o.nf(hoy[1], 2))
         elif lav[1] <= 0:
-            spenn = (f"Høyest var {hoy[0]} med {_nf(hoy[1], 2)} kroner{saer_hoy}. "
-                     f"I {_aar_liste(null_ar)} har vi ikke registrert noe utbytte.")
+            spenn = (o("Høyest var {hoy} med {hoy2} kroner{saer_hoy}. I {aar_liste} har vi ikke "
+                       "registrert noe utbytte.",
+                       hoy=hoy[0], hoy2=o.nf(hoy[1], 2), saer_hoy=saer_hoy, aar_liste=_aar_liste(null_ar, o)))
         else:
-            spenn = (f"Høyest var {hoy[0]} med {_nf(hoy[1], 2)} kroner{saer_hoy}, lavest "
-                     f"{lav[0]} med {_nf(lav[1], 2)} kroner.")
+            spenn = (o("Høyest var {hoy} med {hoy2} kroner{saer_hoy}, lavest {lav} med {lav2} "
+                       "kroner.",
+                       hoy=hoy[0], hoy2=o.nf(hoy[1], 2), saer_hoy=saer_hoy, lav=lav[0], lav2=o.nf(lav[1], 2)))
         hittil = next((h.get("utbytte") or 0 for h in hist if h.get("ar") == i_aar), 0)
-        hittil_tekst = (f" Hittil i {i_aar} er det betalt {_nf(hittil, 2)} kroner per aksje."
+        hittil_tekst = (o(" Hittil i {i_aar} er det betalt {hittil} kroner per aksje.", i_aar=i_aar, hittil=o.nf(hittil, 2))
                         if hittil > 0 else "")
         if total <= 0:
             # Ingen utbytte i noe av årene: «til sammen 0,00 kroner … Hvert av
             # årene ga 0,00 kroner» sa ingenting (tallkontrollen 2026-12-21).
             tidligere = [y for y in (a.get("utbytteaar") or [])
                          if isinstance(y, int) and y < f_ar]
-            siste_tekst = (f" Det siste utbyttet før det har vi registrert i {max(tidligere)}."
+            siste_tekst = (o(" Det siste utbyttet før det har vi registrert i {max}.", max=max(tidligere))
                            if tidligere else "")
             svar = (
-                f"{navn} betalte ikke utbytte i noen av de hele årene {f_ar}–{s_ar}, "
-                f"regnet etter ex-dato.{siste_tekst}{hittil_tekst}"
+                o("{navn} betalte ikke utbytte i noen av de hele årene {f_ar}–{s_ar}, regnet "
+                  "etter ex-dato.{siste_tekst}{hittil_tekst}",
+                  navn=navn, f_ar=f_ar, s_ar=s_ar, siste_tekst=siste_tekst, hittil_tekst=hittil_tekst)
             )
         else:
             svar = (
-                f"I de hele årene {f_ar}–{s_ar} betalte {navn} til sammen {_nf(total, 2)} "
-                f"kroner per aksje, regnet etter ex-dato. {spenn}{hittil_tekst}"
+                o("I de hele årene {f_ar}–{s_ar} betalte {navn} til sammen {total} kroner per "
+                  "aksje, regnet etter ex-dato. {spenn}{hittil_tekst}",
+                  f_ar=f_ar, s_ar=s_ar, navn=navn, total=o.nf(total, 2), spenn=spenn, hittil_tekst=hittil_tekst)
             )
-        qas.append((f"Hva er utbyttehistorikken til {ticker} de siste årene?", svar))
+        qas.append((o("Hva er utbyttehistorikken til {ticker} de siste årene?", ticker=ticker), svar))
 
     if not qas:
         return "", ""
@@ -8048,7 +8094,8 @@ def _lag_faq_seksjon(a, today):
             f'<div class="faq-svar les">{sv}</div>'
             f'</details></div>\n'
         )
-    faq_html = f'<div class="faq"><h2>Vanlige spørsmål om {ticker}</h2>{items_html}</div>'
+    faq_html = o('<div class="faq"><h2>Vanlige spørsmål om {ticker}</h2>{items_html}</div>',
+                 ticker=ticker, items_html=items_html)
 
     # JSON-LD FAQPage
     entities = [
@@ -8848,7 +8895,7 @@ def lag_aarsband(a, i_dag=None, sprak="nb", fmt_dato=None, maaneder_tekst=None):
             f'<div class="ab-ruter" role="img" aria-label="{skjermleser}">{ruter}</div></div>')
 
 
-def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
+def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None, today=None, o=None):
     """Kurshodet øverst på aksjesiden: kurs, 52-ukers spenn og tre nøkkeltall.
 
     Erstatter de ni kortene som sto under selskapsteksten (STYLE.md, tiltak 3).
@@ -8856,6 +8903,7 @@ def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
     regnet fra priser.json for samme børsdag (dagsendring()), med datoen ved
     siden av (designrunden 22.11.2026).
     """
+    o = o or NB
     pris   = a.get("pris") or 0
     yield_ = a.get("utbytte_yield") or 0
     upa    = a.get("utbytte_per_aksje") or 0
@@ -8867,13 +8915,13 @@ def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
     # en eldre kjøring har den gamle kursen, og sto med kjøringens dato. Samme
     # kilde som kursvarselet (lag_kursvarsel()), så de to ikke kan være uenige.
     kursdag = _kursdag(a.get("hentet") or DATA_SIST_OPPDATERT)
-    dato = _fmt_dato(kursdag.isoformat()) if kursdag else _data_dato_kort()
-    meta = f"Kurs {dato}" if dato else "Kurs"
+    dato = o.dato(kursdag.isoformat()) if kursdag else ""
+    meta = o("Kurs {dato}", dato=dato) if dato else o("Kurs")
     if priser is None:
         priser = _priser_fra_disk()
     endring = dagsendring(pris, kursdag, priser.get(a.get("ticker") or ""))
     if endring and dato:
-        meta = f"{_endring_html(endring)} <span class=\"kh-meta-dato\">{meta}</span>"
+        meta = f"{o.endring(endring)} <span class=\"kh-meta-dato\">{meta}</span>"
 
     # Spennet vises bare når kursen ligger innenfor det, og toppen ikke er
     # mer enn 3× kursen. 2020 Bulkers hadde 52-ukers høy 152,00 på en kurs
@@ -8882,43 +8930,44 @@ def _lag_kurshode(a, valuta, upa_merknad="", delaar_note="", priser=None):
     if 0 < lav52 <= pris <= hoy52 and hoy52 <= 3 * pris and hoy52 > lav52:
         # CSS-verdi: punktum, ikke _nf().
         pos = (pris - lav52) / (hoy52 - lav52) * 100
+        fra, til = o.nf(lav52, 2), o.nf(hoy52, 2)
         spenn = (
-            f'<div class="kh-spenn" aria-label="52 ukers spenn fra {_nf(lav52, 2)} til {_nf(hoy52, 2)}">'
-            f'<span class="kh-spenn-tekst">52 uker</span>'
-            f'<span class="kh-spenn-tall">{_nf(lav52, 2)}</span>'
+            f'<div class="kh-spenn" aria-label="{o("52 ukers spenn fra {fra} til {til}", fra=fra, til=til)}">'
+            f'<span class="kh-spenn-tekst">{o("52 uker")}</span>'
+            f'<span class="kh-spenn-tall">{fra}</span>'
             f'<span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:{pos:.1f}%"></span></span>'
-            f'<span class="kh-spenn-tall">{_nf(hoy52, 2)}</span>'
+            f'<span class="kh-spenn-tall">{til}</span>'
             f'</div>'
         )
 
-    forbehold = " · foreslått" if ex_forbehold_gjelder(a) else ""
-    ex_verdi = _fmt_dato(ex) if ex else '<span class="kh-ukjent">Ikke kjent</span>'
+    forbehold = o(" · foreslått") if ex_forbehold_gjelder(a) else ""
+    ex_verdi = o.dato(ex) if ex else f'<span class="kh-ukjent">{o("Ikke kjent")}</span>'
     upa_note = f'<span class="kh-note">{upa_merknad.strip()}</span>' if upa_merknad else ""
 
     return (
         f'<div class="kurshode">'
         f'<div class="kh-topp">'
-        f'<div><div class="kh-pris">{_nf_kurs(pris) if pris else "—"}'
-        f'<span class="kh-valuta">{valuta if pris else ""}</span></div>'
+        f'<div><div class="kh-pris">{o.kurs(pris, valuta)}</div>'
         f'<div class="kh-meta">{meta}</div></div>'
         f'{spenn}'
         f'</div>'
         f'<dl class="kh-tall">'
-        f'<div><dt>Yield{delaar_note}</dt><dd>{_pst(yield_) if yield_ else "—"}</dd></div>'
-        f'<div><dt>Utbytte/aksje{delaar_note}</dt><dd>{_nf(upa, 2)} {valuta}{upa_note}</dd></div>'
-        f'<div><dt>Ex-dato{forbehold}</dt><dd>{ex_verdi}</dd></div>'
+        f'<div><dt>{o("Yield")}{delaar_note}</dt><dd>{o.pst(yield_) if yield_ else "—"}</dd></div>'
+        f'<div><dt>{o("Utbytte/aksje")}{delaar_note}</dt><dd>{o.belop(upa, valuta)}{upa_note}</dd></div>'
+        f'<div><dt>{o("Ex-dato")}{forbehold}</dt><dd>{ex_verdi}</dd></div>'
         f'</dl>'
-        f'{lag_aarsband(a)}'
+        f'{o.aarsband(a, today)}'
         f'</div>'
     )
 
 
-def _lag_korttall(a, valuta):
+def _lag_korttall(a, valuta, o=None):
     """Resten av de gamle nøkkelkortene som en kompakt tabell. Tomme felt utelates.
 
     Kortet «Kvartalsrapport —» sto tomt på sider uten kjent rapportdato, og
     P/E sto alene på tredje rad (STYLE.md).
     """
+    o = o or NB
     bet     = a.get("betaling_dato") or ""
     rapport = a.get("rapport_dato") or ""
     snitt5  = a.get("snitt_yield_5ar") or 0
@@ -8929,20 +8978,20 @@ def _lag_korttall(a, valuta):
 
     rader = []
     if bet:
-        rader.append(("Utbetalingsdato", _fmt_dato(bet)))
+        rader.append((o("Utbetalingsdato"), o.dato(bet)))
     if rapport:
-        rader.append(("Neste kvartalsrapport", _fmt_dato(rapport)))
+        rader.append((o("Neste kvartalsrapport"), o.dato(rapport)))
     if snitt5:
-        rader.append((f"{snitt_navn(a)} yield", _pst(snitt5)))
+        rader.append((o("{snitt} yield", snitt=o.snitt(a)), o.pst(snitt5)))
     if ar_med:
-        rader.append(("År med utbytte", str(ar_med)))
+        rader.append((o("År med utbytte"), str(ar_med)))
     if pe and pe > 0:
-        rader.append(("P/E", _nf(pe, 1)))
+        rader.append(("P/E", o.nf(pe, 1)))
     # 0 betyr ukjent, ikke lav.
     if payout > 0:
-        rader.append(("Payout ratio", _pst(payout, 0)))
+        rader.append((o("Payout ratio"), o.pst(payout, 0)))
     if mrd > 0:
-        rader.append(("Markedsverdi", f"{_nf_tusen(mrd, 1)} mrd NOK"))
+        rader.append((o("Markedsverdi"), o("{mrd} mrd NOK", mrd=o.tusen(mrd, 1))))
     if not rader:
         return ""
     celler = "".join(f'<div><dt>{n}</dt><dd>{v}</dd></div>' for n, v in rader)
@@ -9515,23 +9564,93 @@ def kursgraf_html(ticker, kurs_hist, valuta, sprak="nb", utbetalinger=None):
 </div>"""
 
 
-def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None):
-    import delingsbilder
-    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
-    ticker  = a["ticker"]
-    navn    = a["navn"]
-    sektor  = a.get("sektor") or "—"
-    pris    = a.get("pris") or 0
-    yield_  = a.get("utbytte_yield") or 0
-    ex      = a.get("ex_dato") or ""
-    bet          = a.get("betaling_dato") or ""
-    rapport_dato = a.get("rapport_dato") or ""
-    frekvens     = a.get("frekvens") or "—"
-    upa          = a.get("utbytte_per_aksje") or 0
-    pe           = a.get("pe_ratio") or 0
-    ar_med       = a.get("ar_med_utbytte") or 0
-    besk         = a.get("beskrivelse_fakta") or a.get("beskrivelse") or ""
-    hist         = a.get("historiske_utbytter") or []
+def _nokkeltall_tabell(a, o=None):
+    """Seksjonen «Nøkkeltall»: tallene fra denne kjøringen i én tabell."""
+    o = o or NB
+    valuta, frekvens = a.get("valuta") or "NOK", a.get("frekvens") or "—"
+    yield_, snitt5 = a.get("utbytte_yield") or 0, a.get("snitt_yield_5ar") or 0
+    payout, mrd = a.get("payout_ratio") or 0, a.get("markedsverdi_mrd") or 0
+    pe, vekst = a.get("pe_ratio") or 0, vekst_5ar_vist(a)
+    hoy52, lav52 = a.get("52u_hoy") or 0, a.get("52u_lav") or 0
+    # Rytmen før pausen står her og i FAQ-svaret om frekvens. En aksje uten et
+    # eneste utbytte har ingen frekvens (tallkontrollen 30.11.2026).
+    if uten_utbyttebevis(a):
+        frekvens_rad = "—"
+    elif utdelinger_paa_pause(a) and frekvens != "—":
+        frekvens_rad = o("{frekvens} før pausen", frekvens=o.frekvens(frekvens))
+    else:
+        frekvens_rad = o.frekvens(frekvens)
+    rader = [
+        (o("Sektor"), o.sektor(a.get("sektor") or "—")),
+        (o("Frekvens"), frekvens_rad),
+        (o("Utbytte per aksje"), o.belop(a.get("utbytte_per_aksje") or 0, valuta)),
+        (o("Direkteavkastning"), o.pst(yield_, 2) if yield_ else "—"),
+        (o("{snitt} yield", snitt=o.snitt(a)), o.pst(snitt5, 2) if snitt5 else "—"),
+        (o("År med utbytte"), a.get("ar_med_utbytte") or 0),
+    ]
+    if pe and pe > 0:
+        rader.append(("P/E", o.nf(pe, 1)))
+    if payout > 0:
+        rader.append((o("Payout ratio"), o.pst(payout, 0)))
+    # 0 betyr «kunne ikke beregnes», som i appen. Med `is not None` sto
+    # «+0,0 % p.a.» på sider for selskaper uten et eneste utbytte på fem år.
+    if vekst:
+        rader.append((o("Utbyttevekst 5 år"), o("{vekst} p.a.", vekst=("+" if vekst >= 0 else "") + o.pst(vekst, 1))))
+    if mrd > 0:
+        rader.append((o("Markedsverdi"), o("{mrd} mrd NOK", mrd=o.tusen(mrd, 1))))
+    if hoy52 > 0 and lav52 > 0:
+        rader.append((o("52-ukers kurs"), o.spenn(lav52, hoy52, valuta)))
+    return (
+        f'<h2>{o("Nøkkeltall")}</h2>'
+        '<div class="tett-ramme"><table class="data-tabell">'
+        f'<thead><tr><th>{o("Nøkkeltall")}</th><th>{o("Verdi")}</th></tr></thead>'
+        "<tbody>" + "".join(f"<tr><td>{n}</td><td>{v}</td></tr>" for n, v in rader)
+        + "</tbody></table></div>"
+    )
+
+
+def _historikk_seksjon(a, today, o=None):
+    """«Historiske utbytter»: diagrammet og tabellen, nyeste år først."""
+    o = o or NB
+    hist, valuta = a.get("historiske_utbytter") or [], a.get("valuta") or "NOK"
+    if not hist:
+        return ""
+    # Inneværende år er ikke ferdig. Uten merking sto «2026 — 3,75 NOK» rett
+    # under stat-kortet «Utbytte/aksje 7,50 NOK» og så ut som en motsigelse:
+    # kortet viser annualisert rate, tabellraden viser det som er utbetalt så
+    # langt i år. Begge er riktige, men de måler ikke det samme.
+    iaar = int(str(today)[:4]) if str(today or "")[:4].isdigit() else None
+    rader = ""
+    for h in sorted(hist, key=lambda x: x["ar"], reverse=True):
+        ar = str(h["ar"])
+        if iaar and h["ar"] == iaar:
+            ar += f' <span class="hist-paagaar">{o("hittil i år")}</span>'
+        rader += f"""
+        <tr>
+          <td>{ar}</td>
+          <td>{o.belop(h["utbytte"], valuta)}</td>
+          <td>{o.pst(h["yield"], 2) if h.get("yield") is not None else "—"}</td>
+        </tr>"""
+    return (
+        f'<h2>{o("Historiske utbytter")}</h2>'
+        + _generer_hist_chart(hist, valuta, o.kode)
+        + '<div class="tett-ramme"><table class="data-tabell tall-kolonner">'
+        f'<thead><tr><th>{o("År")}</th><th>{o("Utbytte")}</th><th>{o("Yield")}</th></tr></thead>'
+        f"<tbody>{rader}</tbody>"
+        "</table></div>"
+    )
+
+
+def aksjeside_innhold(a, today, relaterte=None, sektor_snitt=None, rapporter=None, o=None):
+    """(alt mellom <main> og </main>, FAQPage-skjemaet) på aksjesiden.
+
+    Den norske og den engelske siden bygges her, med ordene i `o` (Sprak), så de
+    har de samme seksjonene i den samme rekkefølgen (eieren 26.12.2026).
+    """
+    import html as _html
+    o = o or NB
+    ticker, navn = a["ticker"], o.navn(a)
+    valuta, frekvens = a.get("valuta") or "NOK", a.get("frekvens") or "—"
     # Betaler selskapet oftere enn årlig, er «Utbytte/aksje» en annualisert
     # rate — ikke det som er utbetalt hittil. Uten dette leste kortet som om
     # det motsa historikktabellen rett under.
@@ -9539,12 +9658,12 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     # begge — det er de to tallene forbeholdet gjelder.
     # Motbevist av børsmeldingen betyr at tallet ikke er usikkert. Å merke
     # det likevel ville motsagt den nøytrale boksen lenger nede på siden.
-    delaar        = yield_er_delaar(a) and not delaar_motbevist(a)
-    delaar_note   = ' <span class="kcard-note">usikker</span>' if delaar else ""
-    delaar_varsel = lag_utdatert_boks(a) + lag_hendelse_boks(a) + lag_delaar_varsel(a, _nf)
-    # Gjensidig utelukkende: noten returnerer tom streng når varselet gjelder.
-    delaar_varsel += lag_ekstraordinaer_note(a, _nf)
-    betalt_boks = lag_betalt_boks(a, _nf) + lag_kapital_note(a, _nf)
+    delaar = yield_er_delaar(a) and not delaar_motbevist(a)
+    delaar_note = f' <span class="kcard-note">{o("usikker")}</span>' if delaar else ""
+    # De to siste er gjensidig utelukkende: noten er tom når varselet gjelder.
+    bokser = (lag_utdatert_boks(a, o) + lag_hendelse_boks(a, o) + lag_delaar_varsel(a, _nf, o)
+              + lag_ekstraordinaer_note(a, _nf, o))
+    betalt_boks = lag_betalt_boks(a, _nf, o) + lag_kapital_note(a, _nf, o)
     # «annualisert» påstår at tallet dekker et helt år. Er det et delår, er
     # nettopp den påstanden gal, så merket erstatter den framfor å stå ved
     # siden av — «annualisert usikker» sa to ting som ikke kan være sanne
@@ -9553,177 +9672,217 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
     # «annualisert» feil ord: ingenting er ganget opp.
     # Med et engangsutbytte trukket fra står det, så tallet ikke ser ut til å
     # motsi «betalt siste 12 mnd» i tabellen lenger ned (FRO, WAWI).
-    upa_merknad  = (f' <span class="kcard-note">{arsrate_merke(a)}</span>'
-                    if arsrate_merke(a) else
-                    "" if delaar else
-                    ' <span class="kcard-note">annualisert</span>'
-                    if frekvens in ("Kvartalsvis", "Halvårlig", "Månedlig") else "")
+    merke = arsrate_merke(a, o) or (
+        "" if delaar or frekvens not in ("Kvartalsvis", "Halvårlig", "Månedlig") else o("annualisert"))
+    upa_merknad = f' <span class="kcard-note">{merke}</span>' if merke else ""
     # «Kvartalsvis utbytte» i undertittelen sa at utbyttet går, på sider der
-    # utdelingene er på pause (ARCH, BNOR, HSPG, ENH, 02.12.2026). Rytmen før
-    # pausen står i nøkkeltallene og i FAQ-svaret om frekvens.
-    pause = utdelinger_paa_pause(a)
-    frekvens_sub = "utdelinger på pause" if pause else f"{frekvens} utbytte"
-    frekvens_rad = f"{frekvens} før pausen" if pause and frekvens != "—" else frekvens
+    # utdelingene er på pause (ARCH, BNOR, HSPG, ENH, 02.12.2026).
     # «Uregelmessig utbytte» sto på seks aksjer som aldri har betalt utbytte,
     # fordi etiketten er standardverdien når utbytteserien er tom
-    # (tallkontrollen 30.11.2026). Samme regel som holder sidene utenfor
-    # indeksen.
+    # (tallkontrollen 30.11.2026).
     if uten_utbyttebevis(a):
-        frekvens_sub, frekvens_rad = "ingen registrert utbytte", "—"
-    snitt5  = a.get("snitt_yield_5ar") or 0
-    valuta  = a.get("valuta") or "NOK"
-    payout  = a.get("payout_ratio") or 0
-    vekst   = vekst_5ar_vist(a)
-    mrd     = a.get("markedsverdi_mrd") or 0
-    hoy52   = a.get("52u_hoy") or 0
-    lav52   = a.get("52u_lav") or 0
-
-    sidetittel = lag_aksje_tittel(a, today)
-    meta_desc = lag_aksje_meta(a, today)
-    h1_tekst = lag_aksje_h1(a, today)
-    ingress_html = lag_aksje_ingress(a, today)
-
-    # Inneværende år er ikke ferdig. Uten merking sto «2026 — 3,75 NOK» rett
-    # under stat-kortet «Utbytte/aksje 7,50 NOK» og så ut som en motsigelse:
-    # kortet viser annualisert rate, tabellraden viser det som er utbetalt så
-    # langt i år. Begge er riktige, men de måler ikke det samme.
-    inneverende_ar = int(today[:4]) if today and today[:4].isdigit() else None
-    hist_rader = ""
-    for h in sorted(hist, key=lambda x: x["ar"], reverse=True):
-        ar_celle = str(h["ar"])
-        if inneverende_ar and h["ar"] == inneverende_ar:
-            ar_celle += ' <span class="hist-paagaar">hittil i år</span>'
-        hist_rader += f"""
-        <tr>
-          <td>{ar_celle}</td>
-          <td>{_nf(h["utbytte"], 2)} {valuta}</td>
-          <td>{f'{_pst(h["yield"], 2)}' if h.get("yield") is not None else "—"}</td>
-        </tr>"""
-
-    pe_rad = f"<tr><td>P/E</td><td>{_nf(pe, 1)}</td></tr>" if pe and pe > 0 else ""
-
-    payout_rad = f"<tr><td>Payout ratio</td><td>{_pst(payout, 0)}</td></tr>" if payout > 0 else ""
-    # 0 betyr «kunne ikke beregnes», som i appen. Med `is not None` sto
-    # «+0,0 % p.a.» på sider for selskaper uten et eneste utbytte på fem år.
-    vekst_rad  = (
-        f"<tr><td>Utbyttevekst 5 år</td><td>{'+' if vekst >= 0 else ''}{_pst(vekst, 1)} p.a.</td></tr>"
-        if vekst else ""
-    )
-    mrd_rad    = f"<tr><td>Markedsverdi</td><td>{_nf_tusen(mrd, 1)} mrd NOK</td></tr>" if mrd > 0 else ""
-    kurs52_rad = (
-        f"<tr><td>52-ukers kurs</td><td>{_nf(lav52, 2)} – {_nf(hoy52, 2)} {valuta}</td></tr>"
-        if hoy52 > 0 and lav52 > 0 else ""
-    )
-
-    # «Om selskapet» viste bare `beskrivelse_fakta or beskrivelse`. 153 av 160
-    # aksjer har et faktasammendrag fra Yahoo, så den redaksjonelle teksten
-    # tapte alltid or-uttrykket og sto usynlig.
-    #
-    # Siden 2026-10-07 vises Yahoos faktaavsnitt bare når selskapet mangler en
-    # egen tekst. Alle 154 har nå en kontrollert tekst på 180–280 ord, og
-    # avsnittet under den var det eneste på siden som ikke var vårt eget:
-    # oversatt Yahoo-tekst, det «Low value content» handler om. Selskapstekst-
-    # agenten fant i tillegg rundt 40 av dem utdaterte eller feil (Gjensidige
-    # med virksomhet i Baltikum, Europris som datterselskap av en tidligere
-    # eier) rett under en tekst som sa det riktige.
-    #
-    # Uten faktasammendrag falt `besk` tilbake til hele `beskrivelse`, som
-    # *begynner* med innledningen — så KMAR, DOF, JAREN og BINT viste den samme
-    # teksten to ganger (2026-10-06). Hele beskrivelsen brukes nå bare når det
-    # ikke finnes noen innledning å vise; avsnitt 2–3 står uansett lenger ned.
-    intro = (a.get("beskrivelse_intro") or "").strip()
-    om_avsnitt = ""
-    if intro:
-        # Selskapsteksten kan ha flere avsnitt, skilt med blank linje.
-        om_avsnitt += "".join(f"<p>{d.strip()}</p>" for d in re.split(r"\n\s*\n", intro) if d.strip())
-    elif besk:
-        om_avsnitt += f'<p class="desc-fakta">{besk}</p>'
-    om_seksjon = f'<div class="desc"><h2>Om selskapet</h2>{om_avsnitt}</div>' if om_avsnitt else ""
-    # Siste kvartalsrapport, når rapport-agenten har oppsummert den.
-    rapport_boks = lag_rapport_boks(a, rapporter) if rapporter else ""
-    fanemeny = lag_aksje_faner(
-        a["ticker"], _rapport_side_ticker(a["ticker"], rapporter) if rapporter else None)
-
-    kurshode_html = _lag_kurshode(a, valuta, upa_merknad, delaar_note)
-    korttall_html = _lag_korttall(a, valuta)
+        frekvens_sub = o("ingen registrert utbytte")
+    elif utdelinger_paa_pause(a):
+        frekvens_sub = o("utdelinger på pause")
+    else:
+        frekvens_sub = o("{frekvens} utbytte", frekvens=o.frekvens(frekvens))
     # Undertittelen sa «Oslo Børs» også om de 14 aksjene på Euronext Growth
     # (vedlikehold 2026-10-24). Markedet avgjør blant annet ASK.
-    import html as _html
-    markedsplass = _html.escape(a.get("bors") or "Oslo Børs")
+    sub = f'{navn} ({ticker}) · {o.sektor(a.get("sektor") or "—")} · {frekvens_sub} · {_html.escape(a.get("bors") or "Oslo Børs")}'
+    rapport_boks, rapport_url = o.rapport(a, rapporter)
 
     # Het tidligere «AI-oppsummering» og viste frosset prosa med tall støpt inn.
-    # Teksten bygges nå fra levende tall ved hver kjøring, så navnet ville vært
-    # direkte feil — dette er ingen AI-generert tekst.
-    # Lest fra aksjer.json når det finnes, ellers bygget her — begge veier
-    # gir samme tekst, og appen viser den samme.
-    hist_tekst = a.get("utbyttehistorikk_tekst") or _lag_utbyttehistorikk_tekst(
-        a, int(today[:4]) if today[:4].isdigit() else None)
-    ai_oppsummering_seksjon = (
+    # Teksten bygges nå fra levende tall ved hver kjøring. Den norske leses fra
+    # aksjer.json når den finnes, siden appen viser den samme.
+    hist_tekst = (a.get("utbyttehistorikk_tekst") if o.kode == "nb" else "") or _lag_utbyttehistorikk_tekst(
+        a, int(str(today)[:4]) if str(today)[:4].isdigit() else None, o)
+    hist_kort = (
         f'<div class="ai-oppsummering">'
-        f'<h2>Utbyttehistorikken kort fortalt</h2>'
+        f'<h2>{o("Utbyttehistorikken kort fortalt")}</h2>'
         f'<p>{hist_tekst}</p>'
         f'</div>'
     ) if hist_tekst else ""
 
-    analyse_tekst = _lag_analyse_tekst(a, sektor_snitt)
     # Overskriften må matche innholdet. Seksjonen inneholder datoer bare når
     # selskapet faktisk har annonsert dem — for 120 av 163 aksjer sto det
     # «Utbyttedatoer» over en ren yield-sammenligning uten en eneste dato.
-    analyse_tittel = (
-        "Utbyttedatoer" if (a.get("ex_dato") or a.get("betaling_dato"))
-        else "Yield mot sektoren"
-    )
-    analyse_seksjon = (
-        f'<div class="analyse"><h2>{analyse_tittel}</h2><p>{analyse_tekst}</p></div>'
-        if analyse_tekst else ""
-    )
+    analyse_tekst = _lag_analyse_tekst(a, sektor_snitt, o)
+    analyse_tittel = (o("Utbyttedatoer") if (a.get("ex_dato") or a.get("betaling_dato"))
+                      else o("Yield mot sektoren"))
+    analyse = (f'<div class="analyse"><h2>{analyse_tittel}</h2><p>{analyse_tekst}</p></div>'
+               if analyse_tekst else "")
     # Alle aksjesider lenker til kalenderen med søkeordet som lenketekst.
-    analyse_seksjon += (
-        '<p class="kalender-lenke">Alle ex-datoene på Oslo Børs står samlet i '
-        f'<a href="/utbyttekalender/">utbyttekalender {kalenderaar_tekst(datetime.date.today())}</a>.'
-        + (' Du kan også <a href="/utbyttekalender/#abonner">få dem i din egen kalender</a>.'
+    analyse += (
+        '<p class="kalender-lenke">'
+        + o('Alle ex-datoene på Oslo Børs står samlet i <a href="/utbyttekalender/">utbyttekalender {aar}</a>.',
+            aar=o.kalenderaar())
+        + (o(' Du kan også <a href="/utbyttekalender/#abonner">få dem i din egen kalender</a>.')
            if _har_kommende_ex(a, datetime.date.today()) else "") + '</p>'
     )
 
-    nokkeltal_seksjon = (
-        "<h2>Nøkkeltall</h2>"
-        '<div class="tett-ramme"><table class="data-tabell">'
-        "<thead><tr><th>Nøkkeltall</th><th>Verdi</th></tr></thead>"
-        "<tbody>"
-        f"<tr><td>Sektor</td><td>{sektor}</td></tr>"
-        f"<tr><td>Frekvens</td><td>{frekvens_rad}</td></tr>"
-        f"<tr><td>Utbytte per aksje</td><td>{_nf(upa, 2)} {valuta}</td></tr>"
-        f"<tr><td>Direkteavkastning</td><td>{f'{_pst(yield_, 2)}' if yield_ else '—'}</td></tr>"
-        f"<tr><td>{snitt_navn(a)} yield</td><td>{_pst(snitt5, 2) if snitt5 else '—'}</td></tr>"
-        f"<tr><td>År med utbytte</td><td>{ar_med}</td></tr>"
-        f"{pe_rad}"
-        f"{payout_rad}"
-        f"{vekst_rad}"
-        f"{mrd_rad}"
-        f"{kurs52_rad}"
-        "</tbody></table></div>"
-    )
+    # Betingede seksjoner vises bare der de har noe å si, slik at sidene får
+    # ulik form og ikke bare ulike tall i samme fjorten bokser.
+    faq_html, faq_jsonld = _lag_faq_seksjon(a, str(today)[:10], o)
 
-    hist_chart = _generer_hist_chart(hist, valuta)
-    hist_seksjon = (
-        "<h2>Historiske utbytter</h2>"
-        + hist_chart
-        + '<div class="tett-ramme"><table class="data-tabell tall-kolonner">'
-        "<thead><tr><th>År</th><th>Utbytte</th><th>Yield</th></tr></thead>"
-        f"<tbody>{hist_rader}</tbody>"
-        "</table></div>"
-    ) if hist_rader else ""
+    relaterte_html = ""
+    if relaterte:
+        kort = []
+        for r in relaterte:
+            href, attr, r_navn = o.lenke(r)
+            kort.append(f'<a href="{href}"{attr} class="rel-kort">'
+                        f'<span class="rel-ticker">{r["ticker"]}</span>'
+                        f'<span class="rel-navn">{r_navn}</span>'
+                        f'<span class="rel-yield">{o.pst(r.get("utbytte_yield") or 0, 1)}</span>'
+                        f'</a>')
+        relaterte_html = (
+            f'<div class="relaterte"><h2>{o("Andre {sektor}-aksjer med utbytte", sektor=o.sektor(a.get("sektor") or "—").lower())}</h2>'
+            f'<div class="rel-grid">{chr(10).join(kort)}</div></div>'
+        )
 
-    # Kursgraf-seksjon med Canvas og periodeknapper
-    kurs_hist = a.get("kurs_historikk") or []
-    kurs_json_str = json.dumps(kurs_hist, ensure_ascii=False)
-    tv_chart_seksjon = kursgraf_html(ticker, kurs_hist, valuta, utbetalinger=a.get("utbetalinger"))
+    innhold = f"""  {o.brodsmule(a)}
 
-    # Nye innholdsseksjoner
-    profil_html          = _lag_utbytte_profil(a, sektor_snitt or {})
-    vurdering_html       = _lag_investor_vurdering(a, sektor_snitt or {})
-    risiko_html          = _lag_risikofaktorer(a)
-    kontoer_html         = _lag_kontoer_seksjon(a)
+  <h1 class="side-h1">{o.h1(a, today)}</h1>
+  <p class="sub">{sub}</p>
+  {o.ingress(a, today)}
+
+  {_lag_kurshode(a, valuta, upa_merknad, delaar_note, today=today, o=o)}
+  {lag_kursvarsel(a)}
+
+  {o.faner(a, rapport_url)}
+
+  <!-- ── OVERSIKT ── -->
+  <!-- Tallene først, så grafen, så teksten (STYLE.md, tiltak 3). Kurshodet
+       over fanene erstatter de ni nøkkelkortene. -->
+  <section id="oversikt" class="les">
+
+  {kursgraf_html(ticker, a.get("kurs_historikk") or [], valuta, o.kode, a.get("utbetalinger"))}
+
+  {_lag_korttall(a, valuta, o)}
+
+  {bokser}
+
+  {betalt_boks}
+
+  {o.om_selskapet(a)}
+
+  {rapport_boks}
+
+  {_lag_investor_badges(a, o)}
+
+  {hist_kort}
+
+  </section>
+
+  <!-- ── UTBYTTE ── -->
+  <section id="utbytte" class="les">
+
+  {analyse}
+
+  {_historikk_seksjon(a, today, o)}
+
+  {_lag_utbytterekken(a, o)}
+
+  {_lag_utbetalingsaar(a, o)}
+
+  {_lag_investor_vurdering(a, sektor_snitt or {}, o)}
+
+  {_lag_nedtur_test(a, o)}
+
+  {_lag_risikofaktorer(a, o)}
+
+  {_lag_kontoer_seksjon(a, o)}{o.skatt_utenfor_norge(a)}
+
+  </section>
+
+  <!-- ── NØKKELTALL ── -->
+  <section id="nokkeltall">
+
+  {_nokkeltall_tabell(a, o)}
+
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section id="faq">
+  {faq_html}
+  </section>
+
+  {lag_les_mer(a, o)}
+
+  {relaterte_html}
+
+  <div class="mini-nav">
+    {o.mininav(a)}
+  </div>
+
+  <div class="cta">
+    <p style="margin-bottom:0.75rem;">{o("Se alle norske utbytteaksjer, bygg portefølje og spor ex-datoer")}</p>
+    <a href="https://exday.no/app/?aksje={ticker}">{o("Åpne {ticker} i exday.no →", ticker=ticker)}</a>
+  </div>
+
+{o.sist_oppdatert(a)}"""
+    return innhold, faq_jsonld
+
+
+def lag_les_mer(a, o=None):
+    """«Les mer»: artiklene som svarer på noe akkurat denne siden viser.
+
+    Sto bare på den engelske siden fra 22.12.2026. Ex-datoen gjelder alle, og
+    resten kommer bare når den passer, så listen er ikke lik på alle sidene.
+    """
+    o = o or NB
+    valg = [("/artikler/hva-er-ex-dato/", o("Hva ex-datoen er, og siste dag å kjøpe"))]
+    if (a.get("payout_ratio") or 0) >= 100 and not utdelinger_paa_pause(a):
+        valg.append(("/artikler/hva-er-payout-ratio/", o("Hva en payout ratio over 100 % betyr")))
+    if a.get("sektor") == "Finans" and "sparebank" in (a.get("navn") or "").lower():
+        valg.append(("/artikler/sparebanker-oslo-bors/", o("Slik virker egenkapitalbevis i norske sparebanker")))
+    if a.get("sektor") == "Shipping":
+        valg.append(("/artikler/norske-shippingaksjer/", o("Hvorfor utbyttet fra rederiene svinger så mye")))
+    if "growth" in (a.get("bors") or "").lower():
+        valg.append(("/artikler/euronext-growth-ask/", o("Euronext Growth og aksjesparekontoen fra 2027")))
+    li = "".join(f'<li><a href="{url}" class="inline-flex items-center min-h-11 py-1.5">{tekst}</a></li>'
+                 for slug, tekst in valg if (url := o.artikkel(slug)))
+    return f'<section id="les-mer" class="les"><h2>{o("Les mer")}</h2><ul>{li}</ul></section>' if li else ""
+
+
+def _om_selskapet_html(a):
+    """«Om selskapet» viste bare `beskrivelse_fakta or beskrivelse`. 153 av 160
+    aksjer har et faktasammendrag fra Yahoo, så den redaksjonelle teksten
+    tapte alltid or-uttrykket og sto usynlig.
+
+    Siden 2026-10-07 vises Yahoos faktaavsnitt bare når selskapet mangler en
+    egen tekst. Alle 154 har nå en kontrollert tekst på 180–280 ord, og
+    avsnittet under den var det eneste på siden som ikke var vårt eget:
+    oversatt Yahoo-tekst, det «Low value content» handler om. Selskapstekst-
+    agenten fant i tillegg rundt 40 av dem utdaterte eller feil (Gjensidige
+    med virksomhet i Baltikum, Europris som datterselskap av en tidligere
+    eier) rett under en tekst som sa det riktige.
+
+    Uten faktasammendrag falt teksten tilbake til hele `beskrivelse`, som
+    *begynner* med innledningen — så KMAR, DOF, JAREN og BINT viste den samme
+    teksten to ganger (2026-10-06). Hele beskrivelsen brukes nå bare når det
+    ikke finnes noen innledning å vise; avsnitt 2–3 står uansett lenger ned.
+    """
+    besk = a.get("beskrivelse_fakta") or a.get("beskrivelse") or ""
+    intro = (a.get("beskrivelse_intro") or "").strip()
+    avsnitt = ""
+    if intro:
+        # Selskapsteksten kan ha flere avsnitt, skilt med blank linje.
+        avsnitt = "".join(f"<p>{d.strip()}</p>" for d in re.split(r"\n\s*\n", intro) if d.strip())
+    elif besk:
+        avsnitt = f'<p class="desc-fakta">{besk}</p>'
+    return f'<div class="desc"><h2>Om selskapet</h2>{avsnitt}</div>' if avsnitt else ""
+
+
+def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None):
+    import delingsbilder
+    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
+    ticker, navn, sektor = a["ticker"], a["navn"], a.get("sektor") or "—"
+    besk = a.get("beskrivelse_fakta") or a.get("beskrivelse") or ""
+    intro = (a.get("beskrivelse_intro") or "").strip()
+
+    sidetittel = lag_aksje_tittel(a, today)
+    meta_desc = lag_aksje_meta(a, today)
+    innhold, faq_jsonld = aksjeside_innhold(a, today, relaterte, sektor_snitt, rapporter)
     # Tomme skall holdes ute av søkeindeksen, men blir liggende for
     # direktebesøk og for appen. «follow» slik at lenkene herfra fortsatt
     # teller — det er innholdet som er tynt, ikke lenkene.
@@ -9731,34 +9890,10 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
         '\n  <meta name="robots" content="noindex,follow"/>'
         if uten_utbyttebevis(a) else ""
     )
-    # Betingede seksjoner: vises bare der de har noe å si, slik at sidene får
-    # ulik form og ikke bare ulike tall i samme fjorten bokser.
-    rekke_html           = _lag_utbytterekken(a)
-    nedtur_html          = _lag_nedtur_test(a)
-    utbetalingsaar_html  = _lag_utbetalingsaar(a)
-    investor_badges_html = _lag_investor_badges(a)
-    faq_html, faq_jsonld = _lag_faq_seksjon(a, today)
-
-    # Relaterte aksjer
-    relaterte_html = ""
-    if relaterte:
-        kort = "\n".join(
-            f'<a href="/aksjer/{r["ticker"]}/" class="rel-kort">'
-            f'<span class="rel-ticker">{r["ticker"]}</span>'
-            f'<span class="rel-navn">{r["navn"]}</span>'
-            f'<span class="rel-yield">{_pst(r.get("utbytte_yield", 0), 1)}</span>'
-            f'</a>'
-            for r in relaterte
-        )
-        relaterte_html = (
-            f'<div class="relaterte"><h2>Andre {sektor.lower()}-aksjer med utbytte</h2>'
-            f'<div class="rel-grid">{kort}</div></div>'
-        )
 
     # Brødsmulen og BreadcrumbList bygges av samme sti (se brodsmule()).
-    brod_html, brod_ld = brodsmule(sti_aksje(sektor, ticker))
     ld_graph = [
-        brod_ld,
+        brodsmule(sti_aksje(sektor, ticker))[1],
         {
             "@type": "FinancialProduct",
             "name": f"{navn} ({ticker})",
@@ -9835,91 +9970,7 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
 <div class="wrap">
 <main>
 
-  {brod_html}
-
-  <h1 class="side-h1">{h1_tekst}</h1>
-  <p class="sub">{navn} ({ticker}) · {sektor} · {frekvens_sub} · {markedsplass}</p>
-  {ingress_html}
-
-  {kurshode_html}
-  {lag_kursvarsel(a)}
-
-  {fanemeny}
-
-  <!-- ── OVERSIKT ── -->
-  <!-- Tallene først, så grafen, så teksten (STYLE.md, tiltak 3). Kurshodet
-       over fanene erstatter de ni nøkkelkortene. -->
-  <section id="oversikt" class="les">
-
-  {tv_chart_seksjon}
-
-  {korttall_html}
-
-  {delaar_varsel}
-
-  {betalt_boks}
-
-  {om_seksjon}
-
-  {rapport_boks}
-
-  {investor_badges_html}
-
-  {ai_oppsummering_seksjon}
-
-  </section>
-
-  <!-- ── UTBYTTE ── -->
-  <section id="utbytte" class="les">
-
-  {analyse_seksjon}
-
-  {hist_seksjon}
-
-  {rekke_html}
-
-  {utbetalingsaar_html}
-
-  {vurdering_html}
-
-  {nedtur_html}
-
-  {risiko_html}
-
-  {kontoer_html}
-
-  </section>
-
-  <!-- ── NØKKELTALL ── -->
-  <section id="nokkeltall">
-
-  {nokkeltal_seksjon}
-
-  </section>
-
-  <!-- ── FAQ ── -->
-  <section id="faq">
-  {faq_html}
-  </section>
-
-  {relaterte_html}
-
-  <div class="mini-nav">
-    <a href="/aksjer/sektor/{_sektor_slug(sektor)}/">← Alle {sektor}-aksjer</a>
-    <span style="color:#9ca3af;">·</span>
-    <a href="/utbyttekalender/">Utbyttekalender</a>
-    <span style="color:#9ca3af;">·</span>
-    <a href="/verktoy/kalkulator/">Kalkulator</a>
-    <span style="color:#9ca3af;">·</span>
-    <a href="/aksjer/hoyest-utbytte/">Høyest yield</a>
-  </div>
-
-  <div class="cta">
-    <p style="margin-bottom:0.75rem;">Se alle norske utbytteaksjer, bygg portefølje og spor ex-datoer</p>
-    <a href="https://exday.no/app/?aksje={ticker}">Åpne {ticker} i exday.no →</a>
-  </div>
-
-{sist_oppdatert_html(a)}
+{innhold}
 </main>
 {STANDARD_FOOTER}
 </div>

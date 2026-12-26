@@ -27,6 +27,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import aksjetekster_en
 import fetch_stocks as fs  # noqa: E402
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,18 +73,6 @@ FREKVENS_EN = {
     "Kvartalsvis": "Quarterly",
     "Månedlig": "Monthly",
     "Uregelmessig": "Irregular",
-}
-
-HENDELSE_EN = {
-    "oppkjop": "Takeover offer",
-    "fusjon": "Merger",
-    "mulig_fusjon": "Possible merger",
-    "fusjon_overtar": "Merger, the company continues",
-    "avvikling": "Wind-down",
-    "bytte_av_marked": "Change of marketplace",
-    "bytte_av_hjemland": "Change of domicile",
-    "utbytte_pause": "Distributions paused",
-    "utdeling_i_aksjer": "Dividend paid in shares of another company",
 }
 
 # Merket i sektortabellen (fs.rangering_merke() på norsk).
@@ -165,30 +154,14 @@ def hentet_dato(hentet):
 # ── Ord som bygges av reglene ───────────────────────────────────────────────
 
 def arsrate_merke_en(a):
-    """Samme regel som arsrate_merke() i fetch_stocks.py, på engelsk."""
-    kilde = a.get("arsrate_kilde")
-    if kilde == "betalt_12m":
-        merke = "last 12 months"
-    elif kilde == "siste_utbetalinger":
-        n = a.get("arsrate_antall") or 0
-        merke = f"last {TALLORD_EN.get(n, n)} payments" if n > 1 else "last payment"
-    elif kilde == "kunngjort":
-        return "announced payment"
-    elif kilde == "betalt_og_kunngjort":
-        return "paid and announced"
-    elif kilde == "pause":
-        return "distributions paused"
-    elif kilde == "kun_engangs":
-        return "only one-off dividends in the last 12 months"
-    else:
-        return ""
-    return merke + (", excluding one-off dividends" if a.get("arsrate_ekstra_trukket") else "")
+    """fs.arsrate_merke() på engelsk."""
+    return fs.arsrate_merke(a, EN)
 
 
 def rate_merke_en(a):
     """Merket ved årsraten: regelens merke, ellers «annualised» for den som
     betaler flere ganger i året. Samme valg som _arsrate_ledd()."""
-    return arsrate_merke_en(a) or (
+    return fs.arsrate_merke(a, EN) or (
         "annualised" if a.get("frekvens") in fs.UTBETALINGER_PR_AAR else "")
 
 
@@ -270,76 +243,6 @@ def _endring_en(e):
             f'{tegn}{nf(abs(krs))} ({tegn}{pst(abs(pct))})</span>')
 
 
-def kurshode_en(a, today, priser=None):
-    """Kurshodet som på den norske siden (_lag_kurshode()), på engelsk:
-    kurs med dagens endring, 52-ukers spenn og tre nøkkeltall."""
-    valuta = a.get("valuta") or "NOK"
-    pris = a.get("pris") or 0
-    yield_ = a.get("utbytte_yield") or 0
-    upa = a.get("utbytte_per_aksje") or 0
-    ex = a.get("ex_dato") or ""
-    hoy52, lav52 = a.get("52u_hoy") or 0, a.get("52u_lav") or 0
-    kursdag = fs._kursdag(a.get("hentet") or fs.DATA_SIST_OPPDATERT)
-    meta = f"Price {dato(kursdag.isoformat())}" if kursdag else "Price"
-    if priser is None:
-        priser = fs._priser_fra_disk()
-    endring = fs.dagsendring(pris, kursdag, priser.get(a.get("ticker") or ""))
-    if endring and kursdag:
-        meta = f'{_endring_en(endring)} <span class="kh-meta-dato">{meta}</span>'
-    spenn = ""
-    # Samme vilkår som den norske siden: kursen innenfor spennet, toppen under 3× kursen.
-    if 0 < lav52 <= pris <= hoy52 and hoy52 <= 3 * pris and hoy52 > lav52:
-        pos = (pris - lav52) / (hoy52 - lav52) * 100
-        spenn = (f'<div class="kh-spenn" aria-label="52-week range from {nf(lav52)} to {nf(hoy52)}">'
-                 f'<span class="kh-spenn-tekst">52 weeks</span>'
-                 f'<span class="kh-spenn-tall">{nf(lav52)}</span>'
-                 f'<span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:{pos:.1f}%"></span></span>'
-                 f'<span class="kh-spenn-tall">{nf(hoy52)}</span></div>')
-    forbehold = " · proposed" if fs.ex_forbehold_gjelder(a) else ""
-    ex_verdi = dato(ex) if ex and ex >= str(today)[:10] else '<span class="kh-ukjent">Not known</span>'
-    merke = rate_merke_en(a)
-    upa_note = f'<span class="kh-note">{html.escape(merke)}</span>' if merke else ""
-    band = fs.lag_aarsband(a, today, "en", dato,
-                           lambda mnd: _og_liste_en(MND_LANG_EN[m - 1] for m in mnd))
-    return (f'<div class="kurshode"><div class="kh-topp">'
-            f'<div><div class="kh-pris">'
-            + (f'<span class="kh-valuta kh-foran">{valuta}</span>{nf(pris)}' if pris else "—") + '</div>'
-            f'<div class="kh-meta">{meta}</div></div>{spenn}</div>'
-            f'<dl class="kh-tall">'
-            f'<div><dt>Yield</dt><dd>{pst(yield_) if yield_ else "—"}</dd></div>'
-            f'<div><dt>Dividend/share</dt><dd>{belop(upa, valuta)}{upa_note}</dd></div>'
-            f'<div><dt>Ex-date{forbehold}</dt><dd>{ex_verdi}</dd></div>'
-            f'</dl>{band}</div>')
-
-
-def korttall_en(a, today):
-    """De samme radene som _lag_korttall() på den norske siden. Tomme utelates."""
-    rader = []
-    bet = a.get("betaling_dato") or ""
-    if bet and bet >= str(today)[:10]:
-        rader.append(("Payment date", dato(bet)))
-    if a.get("rapport_dato"):
-        rader.append(("Next quarterly report", dato(a["rapport_dato"])))
-    ex = a.get("ex_dato") or ""
-    if not (ex and ex >= str(today)[:10]) and a.get("utbetalingsmaaneder"):
-        mnd = a["utbetalingsmaaneder"]
-        rader.append(("Usual ex-months", "Every month" if len(mnd) == 12 else ", ".join(MND_EN[m - 1] for m in mnd)))
-    if (a.get("snitt_yield_5ar") or 0) > 0:
-        rader.append((f"{a.get('snitt_yield_ar') or 5}-year average yield", pst(a["snitt_yield_5ar"])))
-    if a.get("ar_med_utbytte"):
-        rader.append(("Years with dividend", str(a["ar_med_utbytte"])))
-    if (a.get("pe_ratio") or 0) > 0:
-        rader.append(("P/E", nf(a["pe_ratio"], 1)))
-    # 0 betyr ukjent, ikke lav.
-    if (a.get("payout_ratio") or 0) > 0:
-        rader.append(("Payout ratio", pst(a["payout_ratio"], 0)))
-    if (a.get("markedsverdi_mrd") or 0) > 0:
-        rader.append(("Market cap", f"NOK {nf(a['markedsverdi_mrd'], 1)} bn"))
-    if not rader:
-        return ""
-    return '<dl class="korttall">' + "".join(f"<div><dt>{n}</dt><dd>{v}</dd></div>" for n, v in rader) + "</dl>"
-
-
 EN_FANER = (("oversikt", "Overview"), ("utbytte", "Dividends"), ("nokkeltall", "Key figures"))
 
 
@@ -365,73 +268,6 @@ def faner_en(faq=False, rapporter=None):
     return f'<nav class="ak-tabnav" id="ak-tabnav" aria-label="Page sections">{lenker}</nav>'
 
 
-def nokkeltall_tabell(a):
-    """Seksjonen «Key figures»: fakta om selskapet og aksjen i én tabell."""
-    land = a.get("inkorporeringsland") or ""
-    rader = [("Company", html.escape(navn_en(a))), ("Ticker", a["ticker"]),
-             ("Sector", SEKTOR_EN.get(a.get("sektor"), "—")),
-             ("Marketplace", html.escape(a.get("bors") or "Oslo Børs")),
-             ("Registered in", LAND_EN.get(land, land) or "—"),
-             ("Dividend frequency", FREKVENS_EN.get(a.get("frekvens"), "—"))]
-    lav, hoy = a.get("52u_lav") or 0, a.get("52u_hoy") or 0
-    if 0 < lav < hoy:
-        rader.append(("52-week range", f"{nf(lav)} – {nf(hoy)}"))
-    celler = "".join(f'<tr><td>{n}</td><td class="tall">{v}</td></tr>' for n, v in rader)
-    return ('<h2>Key figures</h2><div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell">'
-            f'<tbody>{celler}</tbody></table></div>')
-
-
-def betalt_tabell(a):
-    """«Dividends paid»: siste 12 mnd og snitt per år, fra utbytte_perioder()."""
-    rader = []
-    for p in fs.utbytte_perioder(a):
-        if p["periode"] == "12m":
-            etikett = "Last 12 months"
-        elif p["fra"] == p["til"]:
-            etikett = f"{p['fra']}"
-        else:
-            etikett = f"Average {p['fra']}–{str(p['til'])[2:]}"
-        rader.append(f'<tr><td>{etikett}</td><td class="tall">{html.escape(belop(p["belop"]))}</td>'
-                     f'<td class="tall">{pst(p["yield"])}</td></tr>')
-    if not rader:
-        return ""
-    return ('<h2 id="paid">Dividends paid</h2>'
-            '<div class="tabell-ramme tett-ramme"><table class="en-tabell data-tabell"><thead><tr><th>Period</th>'
-            '<th class="tall">Per share a year</th><th class="tall">Yield today</th></tr></thead><tbody>'
-            + "".join(rader) + '</tbody></table></div>'
-            '<p class="note les">By ex-dividend date. Includes any special dividends. The yield is measured '
-            "against today's share price, so it shows what the payments would be worth to a buyer today.</p>")
-
-
-def historikk(a, today):
-    """Samme seksjon som «Historiske utbytter» på den norske aksjesiden:
-    søylediagram og tabell med år, utbytte og yield fra historiske_utbytter,
-    nyeste først, og inneværende år merket «so far this year»
-    (designreviewet 21.12.2026)."""
-    hist = a.get("historiske_utbytter") or []
-    if not hist:
-        return ""
-    valuta = a.get("valuta") or "NOK"
-    aar = str(today)[:4]
-    rader = []
-    for h in sorted(hist, key=lambda x: x["ar"], reverse=True):
-        celle = str(h["ar"])
-        if str(h["ar"]) == aar:
-            celle += ' <span class="hist-paagaar">so far this year</span>'
-        y = pst(h["yield"]) if h.get("yield") is not None else "—"
-        rader.append(f'<tr><td>{celle}</td><td>{html.escape(belop(h["utbytte"], valuta))}</td>'
-                     f'<td>{y}</td></tr>')
-    # Rekken, ikke antallet år med utbytte («År på rad» i CLAUDE.md).
-    rekke = (fs.utbytterekke(a, today) or {}).get("rad") or 0
-    linje = (f'<p class="les">{kort_navn(a)} has paid a dividend {rekke} years in a row.</p>'
-             if rekke >= 3 else "")
-    return ('<h2 id="history">Dividend history</h2>' + linje +
-            fs._generer_hist_chart(hist, valuta, "en") +
-            '<div class="tett-ramme"><table class="data-tabell tall-kolonner"><thead><tr>'
-            '<th>Year</th><th>Dividend</th><th>Yield</th></tr></thead><tbody>' + "".join(rader) +
-            '</tbody></table></div>')
-
-
 def om_selskapet(a):
     """Den oversatte selskapsteksten, bare når den hører til dagens norske tekst."""
     import oversett
@@ -440,23 +276,8 @@ def om_selskapet(a):
     if not tekst:
         return ""
     avsnitt = [html.escape(re.sub(r"\s+", " ", x).strip()) for x in re.split(r"\n\s*\n", tekst) if x.strip()]
-    return ('<h2 id="about">About the company</h2><div class="om les">'
+    return ('<div class="desc" id="about"><h2>About the company</h2>'
             + "".join(f"<p>{x}</p>" for x in avsnitt) + '</div>')
-
-
-def hendelse_boks(a):
-    h = a.get("hendelse") or {}
-    if not h.get("type"):
-        return ""
-    etikett = HENDELSE_EN.get(h["type"], "Corporate event")
-    tekst = (" The dividend history may say little about future dividends."
-             if fs.hendelse_uten_mal(a) else "")
-    lenke = ""
-    if h.get("melding"):
-        lenke = (f' <a href="https://newsweb.oslobors.no/message/{html.escape(str(h["melding"]))}" '
-                 'rel="noopener">Read the stock exchange notice</a>.')
-    naar = f" ({dato(h['dato'])})" if h.get("dato") else ""
-    return f'<div class="varsel les"><p><strong>{etikett}{naar}.</strong>{tekst}{lenke}</p></div>'
 
 
 # Kildeskatt, kontrollert 28.11.2026 mot Skatteetaten («Reduced withholding tax
@@ -497,7 +318,8 @@ def skatt(a):
                   "Check how your country treats it.")
     if land == "Norge" and har_fast_side_en(SKATT_ARTIKKEL):
         tekst += (f' Read more in <a href="/en/{SKATT_ARTIKKEL}/">dividends and tax in Norway</a>.')
-    return f'<h2 id="tax">Tax for investors outside Norway</h2><p class="les">{tekst}</p>'
+    return ('<div class="kontoer-seksjon" id="tax"><h2>Tax for investors outside Norway</h2>'
+            f'<p class="driver-tekst">{tekst}</p></div>')
 
 
 # ── Siden ───────────────────────────────────────────────────────────────────
@@ -747,163 +569,6 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
 """
 
 
-# ── Delene den norske aksjesiden har, på engelsk (trinn 3 A, 2026-12-13) ────
-#
-# Utbyttedatoer (eller yield mot sektoren), andre aksjer i sektoren, FAQ med
-# FAQPage, og en boks om siste kvartalsrapport som lenker til den norske
-# oppsummeringen. Alt bygges fra dataene ved hver kjøring; ingen lagret tekst.
-
-def _neste_ex(a, today):
-    ex = a.get("ex_dato") or ""
-    try:
-        return datetime.date.fromisoformat(ex) if ex else None
-    except ValueError:
-        return None
-
-
-def datoer_en(a, today, sektor_aksjer=()):
-    """«Dividend dates» når selskapet har kunngjort datoer, ellers «Yield
-    against the sector». Som overskriften på den norske siden følger innholdet."""
-    deler = []
-    ex_d = _neste_ex(a, today)
-    if ex_d:
-        kjop = dato(fs.forrige_borsdag(ex_d).isoformat())
-        if ex_d > today:
-            belop_tekst = (f"the dividend of {belop(a['annonsert_utbytte'])}"
-                           if a.get("annonsert_utbytte") and a.get("annonsert_ex") == a["ex_dato"]
-                           else "the dividend")
-            deler.append(f"The next ex-dividend date is {dato(a['ex_dato'])}. Buy by the close on "
-                         f"{kjop} to receive {belop_tekst}.")
-            if fs.ex_forbehold_gjelder(a, today):
-                deler.append("The dividend is proposed and has not yet been approved by the general meeting.")
-        elif ex_d == today:
-            deler.append(f"The ex-dividend date is {dato(a['ex_dato'])}. The shares trade without the "
-                         f"dividend from today, and it goes to those who owned them at the close on {kjop}.")
-        else:
-            deler.append(f"The last recorded ex-dividend date was {dato(a['ex_dato'])}.")
-    if a.get("betaling_dato"):
-        deler.append(f"The payment date is set to {dato(a['betaling_dato'])}.")
-    if deler:
-        tittel = "Dividend dates"
-    else:
-        yld = a.get("utbytte_yield") or 0
-        snitt = fs.sektor_snitt_yield(list(sektor_aksjer)) if sektor_aksjer else 0
-        sektor = SEKTOR_EN.get(a.get("sektor"), "")
-        if not (yld > 0 and snitt and sektor):
-            return _kalender_lenke(a)
-        if yld > snitt * 1.2:
-            forhold = "above"
-        elif yld < snitt * 0.8:
-            forhold = "below"
-        else:
-            forhold = "in line with"
-        tittel = "Yield against the sector"
-        deler.append(f"At {pst(yld)} the yield is {forhold} the average for {sektor}, "
-                     f"{pst(snitt)}, counted over the companies that pay a dividend. "
-                     "No ex-dividend date has been announced yet.")
-    return (f'<div class="analyse"><h2>{tittel}</h2><p>{" ".join(deler)}</p></div>'
-            + _kalender_lenke(a))
-
-
-def _kalender_lenke(a):
-    egen = (f' You can also <a href="{KALENDER_URL}#abonner">get them in your own calendar</a>.'
-            if fs._har_kommende_ex(a, datetime.date.today()) else "")
-    return ('<p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the '
-            f'<a href="{KALENDER_URL}">dividend calendar</a>.{egen}</p>')
-
-
-def les_mer_en(a):
-    """«Read more»: artiklene som svarer på noe akkurat denne siden viser
-    (22.12.2026). Ex-datoen gjelder alle; resten kommer bare når den passer,
-    så listen er ikke lik på alle sidene."""
-    navn = kort_navn(a)
-    valg = [(EX_ARTIKKEL, "What the ex-dividend date is, and the last day to buy")]
-    if (a.get("payout_ratio") or 0) >= 100 and not fs.utdelinger_paa_pause(a):
-        valg.append((PAYOUT_ARTIKKEL, "What a payout ratio above 100% means"))
-    if a.get("sektor") == "Finans" and "sparebank" in (a.get("navn") or "").lower():
-        valg.append((SPAREBANK_ARTIKKEL, "How equity certificates in Norwegian savings banks work"))
-    if a.get("sektor") == "Shipping":
-        valg.append((SHIPPING_ARTIKKEL, "Why dividends from shipping companies swing so much"))
-    if "growth" in (a.get("bors") or "").lower():
-        valg.append((GROWTH_ARTIKKEL, f"{navn} trades on Euronext Growth: the share savings account from 2027"))
-    li = "".join(f'<li><a href="/en/{slug}/" class="inline-flex items-center min-h-11 py-1.5">{html.escape(t)}</a></li>'
-                 for slug, t in valg if har_fast_side_en(slug))
-    return f'<section id="read-more" class="les"><h2>Read more</h2><ul>{li}</ul></section>' if li else ""
-
-
-def relaterte_en(a, sektor_aksjer):
-    """«Other … stocks with a dividend»: samme utvalg som den norske siden."""
-    rel = fs.velg_relaterte(a, list(sektor_aksjer))
-    sektor = SEKTOR_EN.get(a.get("sektor"), "")
-    if not rel or not sektor:
-        return ""
-    kort = []
-    for r in rel:
-        href, sprak, navn = _lenke_aksje(r)
-        kort.append(f'<a href="{href}"{sprak} class="rel-kort"><span class="rel-ticker">{r["ticker"]}</span>'
-                    f'<span class="rel-navn">{navn}</span>'
-                    f'<span class="rel-yield">{pst(r.get("utbytte_yield") or 0, 1)}</span></a>')
-    return (f'<div class="relaterte"><h2>Other {sektor.lower()} stocks with a dividend</h2>'
-            f'<div class="rel-grid">{"".join(kort)}</div></div>')
-
-
-def faq_par_en(a, today):
-    """Spørsmål og svar som ren tekst, bygget fra tallene i denne kjøringen."""
-    t, navn = a["ticker"], kort_navn(a)
-    qas = []
-    ex_d = _neste_ex(a, today)
-    if ex_d and ex_d > today:
-        kjop = dato(fs.forrige_borsdag(ex_d).isoformat())
-        svar = (f"The next ex-dividend date for {navn} is {dato(a['ex_dato'])}. To receive the dividend "
-                f"you must own the shares at the close on {kjop}, the last trading day before.")
-        if a.get("betaling_dato") and a["betaling_dato"] >= a["ex_dato"]:
-            svar += f" Payment is expected on {dato(a['betaling_dato'])}."
-        if fs.ex_forbehold_gjelder(a, today):
-            svar += " The dividend has not yet been approved by the general meeting."
-        qas.append((f"When is the next ex-dividend date for {t}?", svar))
-    rate = a.get("utbytte_per_aksje") or 0
-    if rate > 0 and (a.get("utbytte_yield") or 0) > 0 and not fs.utdelinger_paa_pause(a):
-        merke = rate_merke_en(a)
-        qas.append((f"How much dividend does {t} pay?",
-                    f"{navn} pays {belop(rate)} per share a year"
-                    + (f" ({merke})" if merke else "")
-                    + f", a yield of {pst(a['utbytte_yield'])} at today's share price."))
-    elif fs.utdelinger_paa_pause(a):
-        qas.append((f"How much dividend does {t} pay?",
-                    f"{navn} has paused its distributions, so the annual rate is shown as zero. "
-                    "The table of past dividends shows what the company has paid."))
-    frek = a.get("frekvens")
-    if frek in FREKVENS_EN and not fs.uten_utbyttebevis(a) and not fs.utdelinger_paa_pause(a):
-        svar = {"Uregelmessig": f"{navn} has paid dividends at irregular intervals, without a fixed rhythm."}.get(
-            frek, f"{navn} pays a {FREKVENS_EN[frek].lower()} dividend.")
-        if a.get("utbetalingsmaaneder") and frek != "Uregelmessig":
-            svar += f" The ex-dividend date has usually been in {maaneder(a['utbetalingsmaaneder'])}."
-        qas.append((f"How often does {t} pay a dividend?", svar))
-    rekke = fs.utbytterekke(a, today) if a.get("utbytteaar") else None
-    if rekke and rekke.get("rad", 0) >= 2:
-        svar = (f"{navn} has paid a dividend {rekke['rad']} years in a row, from {rekke['fra']}, "
-                "counted in calendar years by ex-dividend date.")
-        if rekke.get("brutt"):
-            svar += (f" We have recorded a dividend in {rekke['totalt']} years in all, "
-                     "so the record has been broken before.")
-        qas.append((f"How many years has {t} paid a dividend?", svar))
-    return qas
-
-
-def faq_en(a, today):
-    """(html, FAQPage) for den engelske aksjesiden, eller ("", None)."""
-    qas = faq_par_en(a, today)
-    if not qas:
-        return "", None
-    poster = "".join(
-        f'<div class="faq-item"><details><summary class="faq-q">{html.escape(sp)}</summary>'
-        f'<div class="faq-svar les">{html.escape(sv)}</div></details></div>' for sp, sv in qas)
-    ld = {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": sp, "acceptedAnswer": {"@type": "Answer", "text": sv}}
-        for sp, sv in qas]}
-    return f'<div class="faq"><h2>Frequently asked questions about {a["ticker"]}</h2>{poster}</div>', ld
-
-
 # ── Rapportoppsummeringer på engelsk (2026-12-20) ──────────────────────────
 # Oversatt gjennom porten i oversett.py (art «rapport»), så hvert tall og hver
 # enhet er de samme som i den norske oppsummeringen. Bare tickerens egne
@@ -1065,18 +730,6 @@ def rapport_boks_en(a, alle):
     return boks, url
 
 
-# ── Utbytterekken og året (gruppe B) ────────────────────────────────────────
-# Samme regler som fs._lag_utbytterekken() og fs._lag_utbetalingsaar(), med
-# tekst skrevet på engelsk. Seksjonene vises på de samme sidene som de norske.
-
-REKKE_KRISER_EN = {
-    2008: "the financial crisis of 2008",
-    2014: "the oil price fall of 2014",
-    2020: "the pandemic in 2020",
-    2022: "the rate rises from 2022",
-}
-
-
 def _ganger_en(n):
     """«once», «twice», «three times» … «12 times»."""
     if n == 1:
@@ -1093,147 +746,177 @@ def _og_liste_en(deler):
     return ", ".join(deler[:-1]) + " and " + deler[-1]
 
 
-def utbytterekke_en(a, today=None):
-    """«{TICKER}'s dividend streak», bare med 12 år eller mer på rad."""
-    rekke = fs.utbytterekke(a)
-    if not rekke or rekke["rad"] < 12:
-        return ""
-    iaar = (today or datetime.date.today()).year
-    navn = html.escape(navn_en(a))
-    start = rekke["fra"]
-    kriser = [REKKE_KRISER_EN[k] for k in fs.rekke_kriser(start)]
-    if len(kriser) >= 2:
-        gjennom = (f"The streak goes back at least to {start}, and has come through "
-                   f"{_og_liste_en(kriser)}.")
-    elif kriser:
-        gjennom = f"The streak goes back at least to {start} and has come through {kriser[0]}."
-    else:
-        gjennom = f"The streak goes back at least to {start}."
-    jevnhet = ""
-    ned = fs.rekke_nedganger(a, iaar)
-    if ned:
-        nedganger, noen_ned = ned
-        if nedganger == 0 and not noen_ned:
-            jevnhet = (" In the years we have figures for, the dividend has never fallen "
-                       "from one year to the next.")
-        elif nedganger == 0:
-            jevnhet = (" In the years we have figures for, the dividend has never fallen "
-                       "by more than 5% from one year to the next.")
-        elif nedganger == 1:
-            jevnhet = (" The dividend fell in a single year in the period we have figures "
-                       "for, and rose or held the rest of the time.")
-        else:
-            jevnhet = (f" A long streak does not mean a steady level: the dividend has been "
-                       f"cut {_ganger_en(nedganger)} in the period we have figures for.")
-    return (f'<div class="rekke-seksjon">'
-            f'<h2>{a["ticker"]}\'s dividend streak</h2>'
-            f'<p>{navn} has paid a dividend {rekke["rad"]} years in a row. {gjennom}{jevnhet}</p>'
-            f'<p>A long streak is no guarantee, but it shows something a single yield does '
-            f'not: that the dividend has been a priority also in years when it cost something '
-            f'to keep it up.</p></div>')
+# ── Aksjesiden (lik den norske fra 26.12.2026) ─────────────────────────────
+#
+# Hele siden bygges av fs.aksjeside_innhold(), den samme funksjonen som lager
+# /aksjer/{TICKER}/. EN gir ordene: setningene står i aksjetekster_en.py med den
+# norske som nøkkel, og metodene under gir tallformat, lenker og de delene som
+# er egne på engelsk (selskapsteksten, hendelsen og skatten for lesere utenfor
+# Norge).
+
+_FREKVENS_ADV_EN = {"årlig": "once a year", "halvårlig": "twice a year", "kvartalsvis": "quarterly",
+                    "månedlig": "monthly", "uregelmessig": "at irregular intervals"}
 
 
-def utbetalingsaar_en(a, today=None):
-    """«The dividend through the year», bare for aksjer som betaler flere ganger."""
-    mnd = a.get("utbetalingsmaaneder") or []
-    if len(mnd) < 2 or fs.utdelinger_paa_pause(a):
-        return ""
-    navn = html.escape(navn_en(a))
-    upa = a.get("utbytte_per_aksje") or 0
-    maaneder = _og_liste_en(MND_LANG_EN[m - 1] for m in mnd)
-    forventet = fs.UTBETALINGER_PR_AAR.get(a.get("frekvens"))
-    kilde, kilde_ar, meldt = fs.maaneder_kilde(a, mnd, today)
-    if forventet == len(mnd):
-        per_gang = (f" Roughly, that is {belop(upa / len(mnd))} per share each time."
-                    if upa else "")
-        innledning = (f"{navn} pays a dividend {_ganger_en(len(mnd))} a year, with "
-                      f"ex-dividend dates in {maaneder}.{per_gang}")
-    else:
-        blant = "among others, " if forventet and len(mnd) < forventet else ""
-        if kilde == "aar":
-            innledning = f"In {kilde_ar}, the ex-dividend dates of {navn} fell in {blant}{maaneder}."
-        else:
-            innledning = (f"In recent years, the ex-dividend dates of {navn} have fallen in "
-                          f"{blant}{maaneder}.")
-    if kilde == "aar":
-        hvor = f"The months are the ex-dividend dates in {kilde_ar}"
-        if meldt:
-            hvor += f", where {MND_LANG_EN[meldt - 1]} is announced but has not passed yet"
-        hvor += "."
-    else:
-        hvor = ("The months are ex-dividend dates derived from the months that recur over "
-                "several years, not from a single payment.")
-    tekst = (f"{innledning} {hvor} The money itself usually arrives one to two weeks after "
-             f"the ex-dividend date, so an ex-dividend date late in the month is paid in the next.")
-    return (f'<div class="utbetalingsaar-seksjon"><h2>The dividend through the year</h2>'
-            f'<p>{tekst}</p></div>')
+class Engelsk(fs.Sprak):
+    """Ordene og tallformatet på den engelske aksjesiden. Se fs.Sprak."""
+
+    kode = "en"
+
+    def mal(self, norsk):
+        return SETNINGER_EN[norsk]
+
+    def pst(self, x, d=2):
+        return pst(x, d)
+
+    def nf(self, x, d=2):
+        return nf(x, d)
+
+    def tusen(self, x, d=0):
+        return nf(x, d)
+
+    def dato(self, iso):
+        return dato(iso) or "—"
+
+    def dato_lang(self, d):
+        return f"{d.day} {MND_LANG_EN[d.month - 1]} {d.year}"
+
+    def kort_dag(self, d):
+        return f"{d.day} {MND_EN[d.month - 1]}"
+
+    def lang_dag(self, d):
+        return f"{d.day} {MND_LANG_EN[d.month - 1]}"
+
+    def maaned(self, m):
+        return MND_LANG_EN[m - 1]
+
+    def maaneder(self, liste):
+        return _og_liste_en(MND_LANG_EN[m - 1] for m in liste if 1 <= m <= 12)
+
+    def ganger(self, n):
+        return _ganger_en(n)
+
+    def antall(self, n):
+        return str(TALLORD_EN.get(n, n))
+
+    def snitt(self, a):
+        return fs.snitt_navn(a).replace("-årssnitt", "-year average")
+
+    def siste_utbetalinger(self, a):
+        n = a.get("arsrate_antall") or 0
+        return f"the last {self.antall(n)} payments" if n > 1 else "the last payment"
+
+    def registrert(self, land):
+        return f"in {self.land(land)}"
+
+    def navn(self, a):
+        return navn_en(a)
+
+    def sektor(self, s):
+        return SEKTOR_EN.get(s, s)
+
+    def frekvens(self, f):
+        return FREKVENS_EN.get(f) or _FREKVENS_ADV_EN.get(f, f)
+
+    def frekvens_adj(self, f):
+        return FREKVENS_EN.get(f.capitalize(), f).lower()
+
+    def land(self, land):
+        return LAND_EN.get(land, land)
+
+    def hendelse(self, a):
+        """Den oversatte teksten om hendelsen, eller en kort setning når den
+        norske er endret og ikke oversatt på nytt."""
+        import oversett
+        norsk = a["hendelse"]["tekst"].strip()
+        return (oversett.gjeldende("hendelse", a["ticker"], norsk)
+                or "The company's stock exchange notice has the details.")
+
+    def belop(self, x, valuta="NOK"):
+        return belop(x, valuta)
+
+    def spenn(self, fra, til, valuta):
+        return f"{valuta} {nf(fra)} – {nf(til)}"
+
+    def kurs(self, pris, valuta):
+        return f'<span class="kh-valuta kh-foran">{valuta}</span>{nf(pris)}' if pris else "—"
+
+    def endring(self, e):
+        return _endring_en(e)
+
+    def aarsband(self, a, today=None):
+        return fs.lag_aarsband(a, today, "en", dato, self.maaneder)
+
+    def kalenderaar(self):
+        return kalenderaar_en(datetime.date.today())
+
+    def brodsmule(self, a):
+        return _smule_aksje(a)[0]
+
+    def h1(self, a, today):
+        return html.escape(tittel_og_h1(a, today)[1])
+
+    def ingress(self, a, today):
+        return f'<p class="ingress les">{html.escape(ingress(a, today))}</p>'
+
+    def rapport(self, a, rapporter):
+        return rapport_boks_en(a, rapporter)
+
+    def faner(self, a, rapportside):
+        return faner_en(True, rapportside)
+
+    def om_selskapet(self, a):
+        return om_selskapet(a)
+
+    def skatt_utenfor_norge(self, a):
+        return "\n\n  " + skatt(a)
+
+    def lenke(self, a):
+        return _lenke_aksje(a)
+
+    def artikkel(self, slug_nb):
+        return next((f"/en/{slug}/" for slug, cfg in FASTE_SIDER.items()
+                     if cfg["nb"] == slug_nb and har_fast_side_en(slug)), None)
+
+    def mininav(self, a):
+        s = a.get("sektor")
+        skille = '\n    <span style="color:#9ca3af;">·</span>\n    '
+        lenker = [(KALENDER_URL, "Dividend calendar"), ("/en/tools/dividend-calculator/", "Calculator"),
+                  (url_toppliste_en("hoyest-utbytte"), "Highest yield")]
+        if fs.engelsk_sektorside(s):
+            lenker.insert(0, (url_sektor_en(s), f"← All {self.sektor(s).lower()} stocks"))
+        return skille.join(f'<a href="{u}">{n}</a>' for u, n in lenker)
+
+    def sist_oppdatert(self, a):
+        """fs.sist_oppdatert_html(a): radens egen dato når tallene er gamle."""
+        d = fs.tall_utdatert(a)
+        if d:
+            return f'  <p class="updated">The figures for this stock were fetched on {self.dato_lang(d)}</p>'
+        return sist_oppdatert_en()
 
 
-def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
+EN = Engelsk()
+
+
+def _smule_aksje(a):
+    return _smule(sti_sektor_en(a.get("sektor")) + [(a["ticker"], url_en(a["ticker"]))])
+
+
+def aksje_side_en(a, today, alle=None, sektor_aksjer=None, sektor_snitt=None):
     """Hele den engelske aksjesiden som HTML."""
     today = datetime.date.fromisoformat(str(today)[:10])
     ticker = a["ticker"]
-    tittel, h1 = tittel_og_h1(a, today)
-    beskr = meta_beskrivelse(a, today)
-    sub = " · ".join(x for x in [
-        f"{html.escape(navn_en(a))} ({ticker})",
-        SEKTOR_EN.get(a.get("sektor"), ""),
-        (FREKVENS_EN[a["frekvens"]] + (" dividends" if a["frekvens"] == "Uregelmessig" else " dividend"))
-        if a.get("frekvens") in FREKVENS_EN else "",
-        html.escape(a.get("bors") or "Oslo Børs"),
-    ] if x)
-    smule, ld = _smule(sti_sektor_en(a.get("sektor")) + [(ticker, url_en(ticker))])
-    hentet = hentet_dato(a.get("hentet"))
-    hentet_linje = f'<p class="note">Figures fetched {hentet}.</p>' if hentet else ""
-    om = om_selskapet(a)
-    kurs_hist = a.get("kurs_historikk") or fs._last_kurshistorikk_fra_disk(
-        ticker, os.path.join(ROT, "data", "kurs")) or []
-    graf = fs.kursgraf_html(ticker, kurs_hist, a.get("valuta") or "NOK", "en", a.get("utbetalinger"))
+    if not a.get("kurs_historikk"):
+        a = {**a, "kurs_historikk": fs._last_kurshistorikk_fra_disk(
+            ticker, os.path.join(ROT, "data", "kurs")) or []}
     sektor_aksjer = sektor_aksjer or []
-    faq_html, faq_ld = faq_en(a, today)
-    rapport_html, rapport_url = rapport_boks_en(a, alle)
-    innhold = f"""  {smule}
-  <h1 class="side-h1">{html.escape(h1)}</h1>
-  <p class="sub">{sub}</p>
-  {hendelse_boks(a)}
-  <p class="ingress les">{html.escape(ingress(a, today))}</p>
-
-  {kurshode_en(a, today)}
-
-  {faner_en(bool(faq_html), rapport_url)}
-
-  <section id="oversikt" class="les">
-  {graf}
-  {korttall_en(a, today)}
-  {hentet_linje}
-  {betalt_tabell(a)}
-  {om}
-  {rapport_html}
-  </section>
-
-  <section id="utbytte" class="les">
-  {datoer_en(a, today, sektor_aksjer)}
-  {historikk(a, today)}
-  {utbytterekke_en(a, today)}
-  {utbetalingsaar_en(a, today)}
-  {skatt(a)}
-  </section>
-
-  <section id="nokkeltall">
-  {nokkeltall_tabell(a)}
-  </section>
-{f'<section id="faq">{faq_html}</section>' if faq_html else ''}
-
-  {les_mer_en(a)}
-
-  {relaterte_en(a, sektor_aksjer)}
-
-  <div class="norsk-boks les">
-    <p>{"More" if om else "The company description and more"} analysis of the dividend
-    are on the <a href="{url_nb(ticker)}" hreflang="nb">Norwegian page for {ticker}</a>.</p>
-  </div>"""
-    return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold, aksjeside=True,
-                     ekstra_ld=[faq_ld] if faq_ld else None, aksje=a)
+    if sektor_snitt is None:
+        sektor_snitt = fs.sektorsnitt_per_sektor({a.get("sektor"): sektor_aksjer})
+    innhold, faq_jsonld = fs.aksjeside_innhold(a, today, fs.velg_relaterte(a, sektor_aksjer),
+                                               sektor_snitt, alle, EN)
+    return _dokument(tittel_og_h1(a, today)[0], meta_beskrivelse(a, today), url_en(ticker), url_nb(ticker),
+                     _smule_aksje(a)[1], f"<main>\n{innhold}\n</main>", aksjeside=True,
+                     ekstra_head="\n  " + faq_jsonld if faq_jsonld else "", aksje=a, stil=fs.AKSJE_SIDE_CSS)
 
 
 OVERSIKT_TITTEL = "Norwegian dividend stocks: yields and ex-dates | exday.no"
@@ -1493,6 +1176,11 @@ SEKTOR_DRIVER_EN = {
         "sector is generally less cyclical than energy and shipping, but the dividend is rarely high, because "
         "companies prefer to reinvest in growth."),
 }
+
+# Setningene på aksjesiden, med den norske som nøkkel. Sektortekstene er de samme
+# som på sektorsidene.
+SETNINGER_EN = {**aksjetekster_en.TEKSTER,
+                **{fs._SEKTOR_DRIVER_UTDYPET[s]: t for s, t in SEKTOR_DRIVER_EN.items()}}
 
 
 def sektor_analyse_en(sektor, i_sektor, alle):

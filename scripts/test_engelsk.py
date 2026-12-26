@@ -39,7 +39,7 @@ class TestOrdliste(unittest.TestCase):
             if a.get("inkorporeringsland"):
                 self.assertIn(a["inkorporeringsland"], en.LAND_EN, a["ticker"])
             if (a.get("hendelse") or {}).get("type"):
-                self.assertIn(a["hendelse"]["type"], en.HENDELSE_EN, a["ticker"])
+                self.assertIn(fs.HENDELSE_TITTEL[a["hendelse"]["type"]], en.SETNINGER_EN, a["ticker"])
 
     def test_arsratemerket_finnes_der_det_norske_finnes(self):
         for kilde in ["betalt_12m", "siste_utbetalinger", "kunngjort", "betalt_og_kunngjort",
@@ -856,13 +856,13 @@ class TestSeoEn2212(unittest.TestCase):
 
     def test_les_mer_foelger_siden(self):
         a = {"ticker": "X", "navn": "X Sparebank", "sektor": "Finans", "payout_ratio": 40, "bors": "Oslo Børs"}
-        t = en.les_mer_en(a)
+        t = fs.lag_les_mer(a, en.EN)
         self.assertIn(en.EX_ARTIKKEL, t)
         self.assertIn(en.SPAREBANK_ARTIKKEL, t)
         for slug in (en.PAYOUT_ARTIKKEL, en.SHIPPING_ARTIKKEL, en.GROWTH_ARTIKKEL):
             self.assertNotIn(slug, t)
         b = dict(a, navn="X ASA", sektor="Shipping", payout_ratio=130, bors="Euronext Growth Oslo")
-        t = en.les_mer_en(b)
+        t = fs.lag_les_mer(b, en.EN)
         self.assertNotIn(en.SPAREBANK_ARTIKKEL, t)
         for slug in (en.PAYOUT_ARTIKKEL, en.SHIPPING_ARTIKKEL, en.GROWTH_ARTIKKEL):
             self.assertIn(slug, t)
@@ -896,13 +896,14 @@ class TestAksjesideDelerEn(unittest.TestCase):
         return a, en.aksje_side_en(a, DAG, kr.les_rapporter(ROT), sektor)
 
     def test_faq_og_faqpage_stemmer(self):
-        a, side = self._side("EQNR")
-        qas = en.faq_par_en(a, DAG)
-        self.assertTrue(qas)
+        _, side = self._side("EQNR")
         self.assertIn('<section id="faq">', side)
-        self.assertIn('"@type": "FAQPage"', side)
-        for sp, _ in qas:
-            self.assertIn(html.escape(sp), side)
+        ld = next(json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', side, re.S)
+                  if '"FAQPage"' in x)
+        self.assertGreaterEqual(len(ld["mainEntity"]), 5)
+        for q in ld["mainEntity"]:
+            self.assertIn(q["name"], side)
+            self.assertIn(q["acceptedAnswer"]["text"], side)
         self.assertIn('href="#faq"', side)
 
     def test_andre_aksjer_i_sektoren_i_rangering(self):
@@ -915,14 +916,12 @@ class TestAksjesideDelerEn(unittest.TestCase):
     def test_datoer_eller_sektor(self):
         a = {"ticker": "X", "navn": "X ASA", "ex_dato": "2026-12-20", "betaling_dato": "2026-12-30",
              "annonsert_utbytte": 2.0, "annonsert_ex": "2026-12-20", "sektor": "Energi"}
-        tekst = en.datoer_en(a, datetime.date(2026, 12, 13))
-        self.assertIn("Dividend dates", tekst)
-        self.assertIn("18 Dec 2026", tekst)  # børsdagen før
-        self.assertIn("NOK 2.00", tekst)
-        uten = en.datoer_en({"ticker": "Y", "sektor": "Energi", "utbytte_yield": 9.0},
-                            datetime.date(2026, 12, 13), [{"sektor": "Energi", "utbytte_yield": 4.0}])
-        self.assertIn("Yield against the sector", uten)
-        self.assertIn("above", uten)
+        with unittest.mock.patch.object(fs.datetime, "date", _Dag.paa(2026, 12, 13)):
+            tekst = fs._lag_analyse_tekst(a, {}, en.EN)
+        self.assertIn("The next ex-dividend date is 20 Dec 2026. Buy by the close on 18 Dec to receive "
+                      "the dividend of NOK 2.00.", tekst)  # børsdagen før
+        uten = fs._lag_analyse_tekst({"ticker": "Y", "sektor": "Energi", "utbytte_yield": 9.0}, {"Energi": 4.0}, en.EN)
+        self.assertEqual(uten, "The yield of 9.0% is 5.0 percentage points above the average for the Energy sector (4.0%).")
 
     def test_rapportboks_lenker_til_norsk_oppsummering(self):
         import kvartalsrapport as kr
@@ -939,17 +938,74 @@ class TestAksjesideDelerEn(unittest.TestCase):
         self.assertIn(">Reports</a>", side)
 
 
-class TestRekkeOgAarEn(unittest.TestCase):
-    """Utbytterekken og «The dividend through the year» står på de samme
-    sidene som de norske seksjonene, med de samme reglene (gruppe B,
-    2026-12-13)."""
+class _Dag(datetime.date):
+    """datetime.date med en fast dato for today()."""
 
-    def test_samme_sider_som_norsk(self):
-        for a in _data():
-            self.assertEqual(bool(en.utbytterekke_en(a, DAG)), bool(fs._lag_utbytterekken(a)),
-                             a["ticker"])
-            self.assertEqual(bool(en.utbetalingsaar_en(a, DAG)), bool(fs._lag_utbetalingsaar(a)),
-                             a["ticker"])
+    @classmethod
+    def paa(cls, *ymd):
+        return type("Dag", (cls,), {"today": classmethod(lambda k: datetime.date(*ymd))})
+
+
+class TestAksjetekster(unittest.TestCase):
+    """Aksjesiden skrives av de samme funksjonene på begge språk (26.12.2026).
+    Hver norske setning i o("…") må ha en engelsk i aksjetekster_en.py."""
+
+    @staticmethod
+    def _maler():
+        import ast
+        with open(os.path.join(ROT, "scripts", "fetch_stocks.py"), encoding="utf-8") as f:
+            tre = ast.parse(f.read())
+        ut = {n.args[0].value for n in ast.walk(tre)
+              if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "o"
+              and n.args and isinstance(n.args[0], ast.Constant)}
+        for d in (fs.SEKTOR_RISIKOER, fs.BRANSJE_RISIKOER):
+            ut |= {r for v in d.values() for r in v}
+        for d in (fs.EIER_RISIKOER, fs._BRANSJE_DRIVER_UTDYPET, fs._SEKTOR_DRIVER_UTDYPET, fs.HENDELSE_TITTEL,
+                  fs.REKKE_KRISER):
+            ut |= set(d.values())
+        return ut | set(fs.STANDARD_RISIKOER)
+
+    def test_alle_setningene_er_oversatt_med_de_samme_feltene(self):
+        maler = self._maler()
+        self.assertGreater(len(maler), 400)
+        self.assertEqual(sorted(maler - set(en.SETNINGER_EN)), [], "mangler i scripts/aksjetekster_en.py")
+        self.assertEqual(sorted(set(en.SETNINGER_EN) - maler), [], "ikke lenger i bruk i fetch_stocks.py")
+        for nb in maler:
+            eng = en.SETNINGER_EN[nb]
+            with self.subTest(setning=nb[:60]):
+                felt = lambda t: sorted(set(re.findall(r"\{(\w+)", t)))   # noqa: E731
+                self.assertEqual(felt(nb), felt(eng))
+                self.assertEqual(re.findall(r"</?\w+", nb), re.findall(r"</?\w+", eng))
+                if not eng.startswith("— means"):   # forklarer streken i tabellen
+                    self.assertNotRegex(eng, r"(?<![\d}])[—–](?![\d{])")
+
+    def test_begge_sidene_har_de_samme_delene(self):
+        """Samme overskrifter, tabeller, rader og spørsmål i samme rekkefølge. Bare
+        skatten for lesere utenfor Norge er egen på engelsk."""
+        import kvartalsrapport as kr
+        data, alle = _data(), kr.les_rapporter(ROT)
+        per_sektor = {}
+        for a in data:
+            per_sektor.setdefault(a.get("sektor"), []).append(a)
+        snitt = fs.sektorsnitt_per_sektor(per_sektor)
+
+        def skjelett(side):
+            hoved = side.split("<main>", 1)[1].split("</main>", 1)[0]
+            hoved = re.sub(r'<div class="kontoer-seksjon" id="tax">.*?</div>', "", hoved, flags=re.S)
+            hoved = re.sub(r"<(svg|script|style)\b.*?</\1>", "", hoved, flags=re.S)
+            hoved = re.sub(r'<div class="rapport-seksjon".*?</div>\s*(?=<|$)', "", hoved, flags=re.S)
+            ut = re.findall(r"<(h1|h2|h3|section|table|tr|th|td|details|dt|dd|ul|li)\b", hoved)
+            return ut, re.findall(r'<(?:section|div) (?:id|class)="([\w -]+)"', hoved)
+
+        for a in data:
+            if not fs.har_engelsk_side(a):
+                continue
+            a = {**a, "kurs_historikk": [{"d": "2026-11-20", "p": 1}], "utbyttehistorikk_tekst": ""}
+            rel = fs.velg_relaterte(a, per_sektor[a["sektor"]])
+            nb = fs._aksje_side_html(a, "2026-11-27", rel, snitt, alle)
+            eng = en.aksje_side_en(a, "2026-11-27", alle, per_sektor[a["sektor"]], snitt)
+            with self.subTest(aksje=a["ticker"]):
+                self.assertEqual(skjelett(nb)[0], skjelett(eng)[0])
 
     def test_rekke_og_maaneder(self):
         a = {"ticker": "XX", "navn": "Test ASA", "utbytteaar": list(range(2005, 2027)),
@@ -957,30 +1013,30 @@ class TestRekkeOgAarEn(unittest.TestCase):
                                      for y in range(2005, 2026)],
              "utbetalingsmaaneder": [5, 11], "frekvens": "Halvårlig",
              "utbytte_per_aksje": 4.0}
-        rekke = en.utbytterekke_en(a, DAG)
+        with unittest.mock.patch.object(fs.datetime, "date", _Dag.paa(2026, 11, 27)):
+            rekke = fs._lag_utbytterekken(a, en.EN)
+            aar = fs._lag_utbetalingsaar(a, en.EN)
         self.assertIn("years in a row", rekke)
         self.assertIn("the financial crisis of 2008", rekke)
         self.assertIn("never fallen from one year to the next", rekke)
-        aar = en.utbetalingsaar_en(a, DAG)
-        self.assertIn("pays a dividend twice a year", aar)
+        self.assertIn("Test ASA pays out twice a year", aar)
         self.assertIn("May and November", aar)
         self.assertIn("NOK 2.00 per share each time", aar)
-        band = en.kurshode_en({**a, "ex_dato": "2027-02-15",
-                               "utbytte_12m_liste": [{"ex_dato": "2026-05-13", "belop": 2.0}]},
-                              "2026-12-23", {})
+        band = fs._lag_kurshode({**a, "ex_dato": "2027-02-15",
+                                 "utbytte_12m_liste": [{"ex_dato": "2026-05-13", "belop": 2.0}]},
+                                "NOK", today="2026-12-23", priser={}, o=en.EN)
         self.assertIn('aria-label="Ex-dividend, last 12 months: May. Next: ', band)
 
-    def test_ingen_norsk_og_ingen_tankestrek(self):
-        for a in _data():
-            tekst = (en.utbytterekke_en(a, DAG) + en.utbetalingsaar_en(a, DAG)).replace(
-                html.escape(en.navn_en(a)), "")
-            for ord_ in (" og ", "utbytte", "ganger", " i året", "—", "–"):
-                self.assertNotIn(ord_, tekst, a["ticker"])
+    def test_en_ukjent_setning_feiler(self):
+        with self.assertRaises(KeyError):
+            en.EN("En setning som ikke er oversatt")
 
-    def test_pa_siden(self):
-        a = next(x for x in _data() if x["ticker"] == "EQNR")
-        side = en.aksje_side_en(a, DAG)
-        self.assertIn("The dividend through the year", side)
+    def test_hendelsen_er_oversatt_eller_sier_hvor_den_staar(self):
+        for a in _data():
+            if a.get("hendelse") and fs.har_engelsk_side(a):
+                self.assertGreater(len(en.EN.hendelse(a)), 100, a["ticker"])
+        endret = {"ticker": "SKUE", "hendelse": {"type": "fusjon_overtar", "tekst": "Ny tekst."}}
+        self.assertEqual(en.EN.hendelse(endret), "The company's stock exchange notice has the details.")
 
 
 class TestUtforskUkeBevegelserEn(unittest.TestCase):
@@ -1225,7 +1281,7 @@ class TestValutaForan(unittest.TestCase):
 
     def test_kurshodet_har_valutaen_foran(self):
         a = next(x for x in _data() if x["ticker"] == "EQNR")
-        hode = re.sub(r"<[^>]+>", "", en.kurshode_en(a, datetime.date(2026, 12, 26)))
+        hode = re.sub(r"<[^>]+>", "", fs._lag_kurshode(a, "NOK", today="2026-12-26", o=en.EN))
         self.assertIn("NOK" + en.nf(a["pris"]), hode)
         self.assertNotRegex(hode, r"\d ?NOK\b(?! ?\d)")
 
@@ -1474,7 +1530,7 @@ class TestLikNorsk2112(unittest.TestCase):
         a = next(x for x in data if len(x.get("historiske_utbytter") or []) >= 3
                  and fs.har_engelsk_side(x))
         aar = max(h["ar"] for h in a["historiske_utbytter"])
-        tekst = en.historikk(a, datetime.date(aar, 12, 12))
+        tekst = fs._historikk_seksjon(a, f"{aar}-12-12", en.EN)
         self.assertIn('<svg viewBox="0 0 420 180"', tekst)
         self.assertIn('aria-label="Dividends per share in ', tekst)
         self.assertNotIn("per aksje", tekst)

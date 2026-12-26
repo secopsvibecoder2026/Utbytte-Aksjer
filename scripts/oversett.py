@@ -12,6 +12,7 @@ engelsk.py viser den ikke før den er oversatt på nytt.
     python scripts/oversett.py --kilde selskap EQNR    # kilde og ordlistetreff
     python scripts/oversett.py --skriv selskap EQNR fil.txt
     python scripts/oversett.py --kilde rapport EQNR/2026-Q3
+    python scripts/oversett.py --kilde hendelse SKUE   # boksen om fusjon, bud osv.
     python scripts/oversett.py --sjekk [--streng]
     python scripts/oversett.py --dekning              # hva som mangler på engelsk (for /status)
 
@@ -34,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEKSTER = os.path.join(ROT, "data", "tekster_en.json")
 ORDLISTE = os.path.join(ROT, "data", "ordliste_en.json")
-ARTER = ("sektor", "selskap", "side", "rapport")
+ARTER = ("sektor", "selskap", "side", "rapport", "hendelse")
 
 # Engelsk er lengre enn norsk i ord (sammensatte ord deles), men ikke mye.
 ORD_FORHOLD = (0.85, 1.6)
@@ -60,7 +61,7 @@ def ordliste():
 
 
 def tekster():
-    return _les(TEKSTER, {"sektor": {}, "selskap": {}, "side": {}, "rapport": {}})
+    return _les(TEKSTER, {art: {} for art in ARTER})
 
 
 def kontrollsum(tekst):
@@ -208,6 +209,10 @@ def kilde(art, nokkel, aksjer=None):
     a = (aksjer or _aksjer()).get(nokkel)
     if not a:
         return ""
+    if art == "hendelse":
+        # Teksten om en hendelse i tickers.json (fusjon, bud …), vist i boksen på aksjesiden.
+        h = a.get("hendelse")
+        return h["tekst"].strip() if fs.gyldig_hendelse(h) else ""
     return (fs._redaksjonell_intro(nokkel, a.get("sektor", "")) or "").strip()
 
 
@@ -314,6 +319,8 @@ def ko(antall):
     import fetch_stocks as fs
     kandidater += [("selskap", t, a.get("markedsverdi_mrd") or 0) for t, a in aksjer.items()
                    if fs.kan_faa_engelsk_side(a)]
+    kandidater += [("hendelse", t, 3e9) for t, a in aksjer.items()
+                   if a.get("hendelse") and fs.kan_faa_engelsk_side(a)]
     ut = []
     for art, nokkel, vekt in kandidater:
         norsk = kilde(art, nokkel, aksjer)
@@ -359,6 +366,10 @@ def dekning(aksjer=None, rot=ROT):
             ut["aksjer_uten_side"].append(a["ticker"])
         elif st == "utdatert":
             ut["utdatert"].setdefault("selskap", []).append(a["ticker"])
+        norsk = kilde("hendelse", a["ticker"], aksjer)
+        st = status("hendelse", a["ticker"], norsk) if norsk else "ok"
+        if st != "ok":
+            ut["mangler" if st == "mangler" else "utdatert"].setdefault("hendelse", []).append(a["ticker"])
     i_bruk = {a.get("sektor") for a in aksjer.values()}
     for sektor in sektortekster.SEKTOR_REDAKSJONELL:
         if sektor in i_bruk:
@@ -446,7 +457,7 @@ def main():
         with open(fil, encoding="utf-8") as f:
             engelsk = f.read()
         norsk = kilde(art, n)
-        navn = _aksjer().get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport") else ""
+        navn = _aksjer().get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport", "hendelse") else ""
         if not norsk:
             feil = [f"ingen kilde for {art} {n}"]
         elif art == "rapport":
@@ -471,7 +482,7 @@ def main():
                 if rad.get("kilde") != kontrollsum(norsk):
                     utdatert.append(f"{art} {n}")
                     continue
-                navn = aksjer.get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport") else ""
+                navn = aksjer.get(n.split("/")[0], {}).get("navn", "") if art in ("selskap", "rapport", "hendelse") else ""
                 sjekk = (valider_rapport(rad["tekst"], norsk, navn) if art == "rapport"
                          else valider(art, n, rad["tekst"], norsk, navn))
                 for f_ in sjekk:
