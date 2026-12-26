@@ -134,3 +134,15 @@ test('kalkulatoren har samme HTML på siden og i appen', () => {
   assert.ok(app.indexOf('/assets/utbytteskatt.js') < app.indexOf('/assets/portefolje.js'));   // skatteaarFor leser regelen derfra
   assert.match(app, /data-kalk-tab="skatt"/);
 });
+
+test('de to språkene har de samme tekstene, og engelsk har engelsk tallformat', () => {
+  const { US_ORD, usOrd } = require('../assets/utbytteskatt.js');
+  assert.deepStrictEqual(Object.keys(US_ORD.nb).sort(), Object.keys(US_ORD.en).sort());
+  assert.strictEqual(US_ORD.nb.poster.length, US_ORD.en.poster.length);
+  assert.strictEqual(usOrd('en'), US_ORD.en);
+  assert.strictEqual(usOrd('nb'), US_ORD.nb);
+  assert.strictEqual(US_ORD.en.tall(1234.5, 2), '1,234.50');
+  assert.strictEqual(US_ORD.en.kr(1234567), 'NOK\u00a01,234,567');
+  assert.strictEqual(US_ORD.en.pst(0.3784), '37.84%');
+  assert.strictEqual(US_ORD.en.dato('2026-05-04'), '4 May 2026');
+});

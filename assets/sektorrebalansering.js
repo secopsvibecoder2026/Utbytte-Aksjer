@@ -197,11 +197,13 @@ function sbBeregn(rader) {
   });
   document.getElementById('sb-tilbakestill').addEventListener('click', function () { byggTabell(STANDARD_RADER); });
 
-  var btnTopp = document.getElementById('tilbake-topp');
-  if (btnTopp) {
+  // Skriptet står rett etter tabellen, og knappen lenger ned på siden.
+  document.addEventListener('DOMContentLoaded', function () {
+    var btnTopp = document.getElementById('tilbake-topp');
+    if (!btnTopp) return;
     window.addEventListener('scroll', function () { btnTopp.classList.toggle('hidden', window.scrollY < 400); }, { passive: true });
     btnTopp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  }
+  });
 
   byggTabell(STANDARD_RADER);
 })();

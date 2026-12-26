@@ -51,3 +51,11 @@ test('siden og appen bruker samme fil, og ingen av dem regner selv', () => {
   assert.doesNotMatch(SIDE, /Math\.pow/);
   assert.doesNotMatch(SIDE, /legge til 2.3 prosentpoeng|Aksjesparkonto|selskapsskatt|\(REIT\)/);
 });
+
+test('FIRE og huslån har de samme tekstene på begge språk', () => {
+  const { FIRE_ORD } = require('../assets/fire.js'), { HL_ORD } = require('../assets/huslan.js');
+  for (const ord of [FIRE_ORD, HL_ORD]) assert.deepStrictEqual(Object.keys(ord.nb).sort(), Object.keys(ord.en).sort());
+  assert.strictEqual(FIRE_ORD.en.kr(7720000), 'NOK\u00a07.72 million');
+  assert.strictEqual(HL_ORD.en.pst(-1.5, 2), '\u22121.50%');
+  assert.strictEqual(FIRE_ORD.en.aar(1), '1 year');
+});

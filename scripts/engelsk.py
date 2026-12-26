@@ -441,6 +441,15 @@ TIL_TOPPEN = ('<button class="til-toppen" id="til-toppen" aria-label="Back to to
               '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>\n')
 
 
+# Knappen på de håndskrevne norske sidene; skriptet på siden kobler den.
+TIL_TOPPEN_HEL = (
+    '<button id="tilbake-topp" aria-label="Back to top" class="fixed bottom-5 right-4 z-50 hidden p-2.5 rounded-full '
+    'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-md text-gray-500 dark:text-gray-400 '
+    'hover:text-green-600 dark:hover:text-green-400 transition-all">'
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">'
+    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>')
+
+
 def url_en(ticker):
     return f"/en/stocks/{ticker}/"
 
@@ -2093,7 +2102,6 @@ def generer_forside_en(aksjer, root_dir, today):
 
 VERKTOY_URL = "/en/tools/"
 ARTIKLER_URL = "/en/articles/"
-VERKTOY_NB = "/verktoy/"
 
 # Stilen fra /utbyttekalkulator/: regnebokser, verktøylenken og tabeller som
 # ruller sidelengs på mobil.
@@ -2146,21 +2154,50 @@ FASTE_SIDER = {
                "beskr": "The day's biggest gainers and losers among Norwegian dividend stocks on "
                         "Oslo Børs, with the price and the yield.",
                "data": "bevegelser"},
+    "tools": {
+        "nb": "/verktoy/", "smule": "Tools", "hel": True,
+        "tittel": "Dividend calculators and tools | exday.no",
+        "beskr": "Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, "
+                 "the dividend year, FIRE, mortgage or investing, and sector weights."},
     "tools/sector-rebalancing": {
         "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/sektorrebalansering/", "smule": "Sector rebalancing",
         "tittel": "Sector rebalancing calculator for a portfolio | exday.no",
+        "hel": True,
         "beskr": "Enter what you hold in each sector and your target weights, and see how much to "
-                 "buy or sell in each sector to get back on target.",
-        "data": "rebalansering",
-        "skript": '\n<script src="/assets/sektorrebalansering.js" defer></script>'},
+                 "buy or sell in each sector to get back on target."},
     "tools/dividend-calculator": {
         "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/kalkulator/", "smule": "Dividend calculator",
         "tittel": "Dividend calculator with reinvestment (DRIP) | exday.no",
         "beskr": "Project dividend income and portfolio value year by year, with or without "
                  "reinvesting the dividend, your own tax rate and inflation.",
-        "data": "kalkulator"},
+        "hel": True},
+    # Regner med norske regler for aksjonærer bosatt i Norge, også på engelsk.
+    "tools/dividend-tax": {
+        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "nb": "/verktoy/utbytteskatt/", "smule": "Dividend tax",
+        "tittel": "Norwegian dividend tax calculator with shielding deduction",
+        "beskr": "Pick a share and what you paid. The calculator fetches the dividends and works out the "
+                 "shielding deduction and the tax for residents of Norway."},
+    "tools/dividend-year": {
+        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "nb": "/verktoy/utbytteaar/", "smule": "Build your dividend year",
+        "tittel": "Build a dividend year: which months pay? | exday.no",
+        "beskr": "Add Norwegian dividend stocks and see which months of the year have an ex-dividend date, "
+                 "and which are empty. Based on the past twelve months."},
+    "tools/fire-calculator": {
+        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "nb": "/verktoy/fire-kalkulator/", "smule": "FIRE calculator",
+        "tittel": "FIRE calculator for dividend investors in Norway",
+        "beskr": "How large a portfolio do you need to live off the dividends, and how many years does it take "
+                 "to save it? Calculated with Norwegian tax."},
+    "tools/mortgage-vs-investing": {
+        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "nb": "/verktoy/huslan-vs-investering/", "smule": "Mortgage vs investing",
+        "tittel": "Pay down the mortgage or invest? Calculator for Norway",
+        "beskr": "Compare paying down a Norwegian mortgage with investing the same amount in shares, with the "
+                 "interest deduction and share tax included."},
     "how-to-calculate-dividends": {
         "forelder": ("Tools", VERKTOY_URL),
         "nb": "/utbyttekalkulator/", "smule": "How to calculate dividends",
@@ -2257,16 +2294,80 @@ DELTEKSTER = {"forside": {"nb": "/"}, "kalender": {"nb": "/utbyttekalender/"}}
 SIDEKILDER = {**FASTE_SIDER, **DELTEKSTER}
 
 
+# ── Sider som er den norske siden, oversatt i ett stykke (26.12.2026) ────────
+# `hel` i FASTE_SIDER: hele <main> fra den norske siden er kilden, også skjemaer og
+# tabellhoder, og den engelske siden får samme <main>, samme <style> og de samme
+# skriptene. Da kan de to ikke gli fra hverandre. Blokkene datajobben fyller,
+# står som <!--BLOKK:NAVN--> i oversettelsen og bygges av HEL_BLOKKER, og skriptene
+# inne i siden står som <!--SKRIPT-->.
+_HEL_BLOKK = re.compile(r"<!--([A-ZÆØÅ-]+):START-->.*?<!--\1:SLUTT-->", re.S)
+_HEL_SKRIPT = re.compile(r"<script\b.*?</script>", re.S)
+
+
+def _norsk_fil(nb):
+    try:
+        with open(os.path.join(ROT, nb.strip("/"), "index.html"), encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def _hel_deler(nb):
+    """Den norske siden delt i det den engelske trenger: klassene på <main>, teksten,
+    skriptene i den, <style>, skriptfilene i <head> og skriptene etter innholdet."""
+    t = _norsk_fil(nb)
+    m = re.search(r"<main\b([^>]*)>(.*?)</main>", t, re.S)
+    if not m:
+        return None
+    tekst = _HEL_BLOKK.sub(lambda b: f"<!--BLOKK:{b.group(1)}-->" if b.group(1) in HEL_BLOKKER else b.group(0),
+                           m.group(2))
+    tekst = re.sub(r'\s*<nav class="brodsmule".*?</nav>', "", tekst, flags=re.S)
+    hode, hale = t.split("</head>", 1)[0], t[m.end():]
+    return {
+        "main": m.group(1), "skript": _HEL_SKRIPT.findall(tekst),
+        "tekst": _HEL_SKRIPT.sub("<!--SKRIPT-->", tekst),
+        "stil": "".join("\n  " + s for s in re.findall(r"<style>.*?</style>", hode, re.S)),
+        "hode": "".join("\n  " + s for s in re.findall(r'<script src="/assets/[^"]+"(?: defer)?></script>', hode)
+                        if "consent.js" not in s),
+        "hale": "".join("\n  " + s for s in _HEL_SKRIPT.findall(hale) if "/assets/meny.js" not in s),
+        "app": '"WebApplication"' in hode, "faq": '"FAQPage"' in hode,
+    }
+
+
+def _hel_side(slug, cfg, tekst, aksjer, today):
+    d = _hel_deler(cfg["nb"])
+    skript = iter(d["skript"])
+    tekst = _fyll_markorer(tekst, fs.antall_verdier(aksjer))
+    tekst = re.sub(r"<!--SKRIPT-->", lambda m: next(skript), tekst)
+    tekst = re.sub(r"<!--BLOKK:([A-ZÆØÅ-]+)-->", lambda m: HEL_BLOKKER[m.group(1)](aksjer, today), tekst)
+    smule, ld = _smule(([cfg["forelder"]] if cfg.get("forelder") else []) + [(cfg["smule"], f"/en/{slug}/")])
+    ekstra_ld = _faq_ld(tekst) if d["faq"] else []
+    if d["app"]:
+        ekstra_ld.append({"@type": "WebApplication", "name": cfg["smule"], "url": f"https://exday.no/en/{slug}/",
+                          "description": cfg["beskr"], "applicationCategory": "FinanceApplication",
+                          "operatingSystem": "Web", "inLanguage": "en",
+                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"},
+                          "publisher": {"@id": "https://exday.no/#organisasjon"}})
+    return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
+                     f'<main{d["main"]}>\n{smule}\n{tekst}\n</main>', ramme=False, stil="\n",
+                     ekstra_head=d["hode"] + d["stil"], ekstra_ld=ekstra_ld,
+                     ekstra_skript="\n" + TIL_TOPPEN_HEL + d["hale"])
+
+
 def norsk_side_kilde(slug):
     """Innholdet i den norske siden som oversettes: <body> uten menyen,
     brødsmulen, skript, stil og bunnteksten, og med tellemarkørene tømt, så et
     nytt antall aksjer ikke gjør oversettelsen utdatert."""
     nb = SIDEKILDER[slug]["nb"]
-    sti = os.path.join(ROT, nb.strip("/"), "index.html")
-    try:
-        with open(sti, encoding="utf-8") as f:
-            t = f.read()
-    except OSError:
+    if SIDEKILDER[slug].get("hel"):
+        d = _hel_deler(nb)
+        if not d:
+            return ""
+        t = _MARKOR.sub(lambda m: m.group(1) + m.group(4), d["tekst"])
+        t = re.sub(r"<!--(?!N:|/N|SKRIPT-->|BLOKK:).*?-->", "", t, flags=re.S)
+        return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
+    t = _norsk_fil(nb)
+    if not t:
         return ""
     deler = re.findall(r"<!--EN-KILDE:START-->(.*?)<!--EN-KILDE:SLUTT-->", t, flags=re.S)
     if deler:
@@ -2460,6 +2561,8 @@ def fast_side_en(slug, aksjer, today=None):
     if not rad.get("tekst"):
         return ""
     cfg = FASTE_SIDER[slug]
+    if cfg.get("hel"):
+        return _hel_side(slug, cfg, rad["tekst"], aksjer, today or datetime.date.today())
     innhold = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
     if "<!--FREKV:" in innhold:
         blokker = frekvens_blokker_en(fs.frekvensfordeling(aksjer, today), _data_dato_en())
@@ -2631,172 +2734,49 @@ def _utforsk_blokk(aksjer, today):
     return topp, bunn
 
 
-_SB_TH = "pb-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400"
+def _json_i_siden(id_, rader):
+    data = json.dumps(rader, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="{id_}">{data}</script>'
 
 
-def _rebalansering_blokk(aksjer, today):
-    """/en/tools/sector-rebalancing/: kalkulatoren på engelsk. Radene fylles av
-    assets/sektorrebalansering.js, som leser språket fra <html lang>."""
-    kolonner = "".join(f'<th class="{_SB_TH}">{t}</th>' for t in
-                       ("Sector", "Current (NOK)", "Now %", "Target %", "Difference", "Buy / sell"))
-    topp = f"""{_H1.format("Sector rebalancing")}
-{_INGRESS.format("Enter the current value of each sector in your portfolio and set the target weights. "
-                 "The calculator shows how much to buy or sell in each sector to reach them, without "
-                 "selling the whole portfolio.")}
-  <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-6 shadow-sm mb-8">
-    <div class="flex items-center justify-between mb-5 pb-4 border-b border-gray-100 dark:border-gray-800">
-      <div>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Total portfolio value</p>
-        <p id="sb-total" class="text-2xl font-bold text-green-600 dark:text-green-400 tabular-nums">NOK 0</p>
-      </div>
-      <div class="text-right">
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-0.5">Sum of targets</p>
-        <p id="sb-total-maal" class="text-2xl font-semibold tabular-nums text-amber-500">100.0%</p>
-      </div>
-    </div>
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <table class="w-full min-w-[520px]">
-        <thead><tr class="border-b border-gray-200 dark:border-gray-700">{kolonner}<th class="pb-2 w-6" aria-label="Remove"></th></tr></thead>
-        <tbody id="sb-tabell"></tbody>
-      </table>
-    </div>
-    <div class="flex items-center gap-3 mt-4 flex-wrap">
-      <label for="sb-legg-til-select" class="sr-only">Add a sector</label>
-      <select id="sb-legg-til-select" class="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-400">
-        <option value="">+ Add a sector...</option>
-      </select>
-      <button id="sb-tilbakestill" class="text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Reset to default</button>
-    </div>
-    <div id="sb-oppsummering" class="hidden mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-4">
-        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1">Most overweight</p>
-        <p id="sb-overvekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
-        <p id="sb-overvekt-kr" class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">–</p>
-      </div>
-      <div class="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4">
-        <p class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide mb-1">Most underweight</p>
-        <p id="sb-undervekt-navn" class="text-sm font-bold text-gray-800 dark:text-gray-200">–</p>
-        <p id="sb-undervekt-kr" class="text-xs text-green-600 dark:text-green-400 mt-0.5">–</p>
-      </div>
-    </div>
-    <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mt-4">The calculator needs JavaScript.</p></noscript>
-  </div>"""
-    return topp, ""
+def _skattedata_blokk(aksjer, today):
+    """fs.skattedata() med landet på engelsk; navn, datoer og beløp er de samme."""
+    return _json_i_siden("us-data", fs.skattedata(
+        aksjer, registrert_i=lambda land: f"in {LAND_EN.get(land, land)}"))
 
 
-def _felt(id_, etikett, verdi, ekstra=""):
-    return (f'<div><label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" '
-            f'for="{id_}">{etikett}</label><input id="{id_}" type="number" value="{verdi}" {ekstra} '
-            'class="filter-input w-full" /></div>')
+def _bygg_rader(aksjer, today):
+    """fs.bygg_aar_data() med sektoren på engelsk. Aksjer uten engelsk side får
+    adressen til den norske som sjette felt; skriptet bruker den."""
+    per = {a.get("ticker"): a for a in aksjer}
+    ut = []
+    for t, navn, sektor, mnd, rad in fs.bygg_aar_data(aksjer, today):
+        url = _lenke_aksje(per[t])[0]
+        ut.append([t, navn, SEKTOR_EN.get(sektor, sektor), mnd, rad] + ([] if url == url_en(t) else [url]))
+    return ut
 
 
-def _kalkulator_blokk(aksjer, today):
-    """/en/tools/dividend-calculator/: kalkulatoren på engelsk, med de samme id-ene
-    som den norske siden, så assets/kalkulator.js regner likt. Skattesatsen
-    står som 25 %, kildeskatten norske selskaper trekker for aksjonærer bosatt
-    i utlandet (samme regel som skatt()); leseren skriver inn sin egen."""
-    kort = "rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900"
-    th = "px-4 py-2.5"
-    felter = "\n        ".join([
-        _felt("k-start", "Starting amount (NOK)", "100000", 'min="0"'),
-        _felt("k-yield", "Dividend yield (%)", "6", 'min="0" max="100" step="0.1"'),
-        _felt("k-ar", "Number of years", "10", 'min="1" max="50"'),
-        _felt("k-vekst", "Share price growth per year (%)", "3", 'min="-20" max="50" step="0.1"'),
-        _felt("k-sparing", "Monthly saving (NOK)", "0", 'min="0"'),
-    ])
-    topp = f"""{_H1.format("Dividend calculator")}
-{_INGRESS.format("Project dividend income and portfolio value year by year, with or without reinvesting "
-                 "the dividend (DRIP), with your own tax rate and adjusted for inflation.")}
-  <div class="{kort} p-5 space-y-4 mb-6">
-    <p class="text-sm font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">Input</p>
-    <div class="grid grid-cols-2 gap-4">
-        {felter}
-        <div class="flex items-end pb-1">
-          <label class="flex items-center gap-2 cursor-pointer select-none min-h-11">
-            <input id="k-drip" type="checkbox" checked class="w-4 h-4 accent-green-600 rounded" />
-            <span class="text-sm font-medium">DRIP (reinvest the dividend)</span>
-          </label>
-        </div>
-    </div>
-    <div>
-      <button id="avansert-toggle" aria-expanded="false" aria-controls="avansert-panel" class="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors mt-1">
-        <svg id="avansert-chevron" class="w-3.5 h-3.5" style="transition:transform 0.2s ease;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        Tax and inflation
-      </button>
-      <div id="avansert-panel" class="hidden mt-3 space-y-3 pl-1 border-l-2 border-gray-100 dark:border-gray-800">
-        <div class="flex items-center gap-3 flex-wrap">
-          <label class="flex items-center gap-2 cursor-pointer min-h-11">
-            <input id="k-skatt-aktiv" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
-            <span class="text-sm font-medium">Tax on the dividend</span>
-          </label>
-          <div class="flex items-center gap-1">
-            <label for="k-skatt" class="sr-only">Tax rate (%)</label>
-            <input id="k-skatt" type="number" value="25" min="0" max="100" step="0.01" class="filter-input w-24 text-sm" />
-            <span class="text-xs text-gray-500 dark:text-gray-400">%</span>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 dark:text-gray-400">Enter the rate that applies to you. Norwegian companies deduct 25% withholding tax on dividends to shareholders resident abroad, less if a tax treaty gives a lower rate, and your own country may tax the dividend as well. For a Norwegian resident the effective rate is 37.84%.</p>
-        <div class="flex items-center gap-3 flex-wrap">
-          <label class="flex items-center gap-2 cursor-pointer min-h-11">
-            <input id="k-infl-aktiv" type="checkbox" class="w-4 h-4 accent-green-700 rounded" />
-            <span class="text-sm font-medium">Adjust for inflation</span>
-          </label>
-          <div class="flex items-center gap-1">
-            <label for="k-infl" class="sr-only">Inflation per year (%)</label>
-            <input id="k-infl" type="number" value="2.5" min="0" max="20" step="0.1" class="filter-input w-24 text-sm" />
-            <span class="text-xs text-gray-500 dark:text-gray-400">% a year</span>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 dark:text-gray-400">Shows the amounts in current purchasing power.</p>
-      </div>
-    </div>
-    <button id="k-beregn" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 rounded-lg transition-colors text-sm min-h-11">Calculate</button>
-  </div>
-  <div id="k-resultat" class="hidden space-y-4 mb-8">
-    <div class="grid grid-cols-2 gap-3">
-      <div class="stat-card"><div class="stat-label">Portfolio value</div><div class="stat-value" id="k-verdi">–</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-verdi-real"></div></div>
-      <div class="stat-card"><div class="stat-label">Annual dividend</div><div class="stat-value" id="k-utbytte">–</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-utbytte-netto"></div></div>
-      <div class="stat-card"><div class="stat-label">Total paid in</div><div class="stat-value" id="k-innbetalt">–</div></div>
-      <div class="stat-card"><div class="stat-label">Gain from DRIP</div><div class="stat-value" id="k-drip-gevinst">–</div></div>
-    </div>
-    <div id="k-skatt-kort" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4">
-      <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">Estimated tax on the dividend</p>
-      <p class="text-xl font-bold text-amber-700 dark:text-amber-400 mt-0.5" id="k-skatt-total">–</p>
-      <p class="text-xs text-amber-700 dark:text-amber-400 mt-1">In total over the period, at the rate you entered.</p>
-    </div>
-    <div class="{kort} p-4">
-      <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <p class="text-sm font-semibold">Portfolio value over time</p>
-        <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-          <span class="flex items-center gap-1"><span class="inline-block w-5 h-0.5 bg-slate-500"></span>With DRIP</span>
-          <span class="flex items-center gap-1"><span class="inline-block w-5" style="border-top:2px dashed #9ca3af;"></span>Without DRIP</span>
-        </div>
-      </div>
-      <svg id="k-chart" viewBox="0 0 560 180" style="width:100%;height:auto;display:block;" preserveAspectRatio="none" role="img" aria-label="Portfolio value with and without reinvested dividends"></svg>
-    </div>
-    <div class="{kort} overflow-hidden">
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-        <table class="w-full text-sm">
-          <thead class="bg-gray-50 dark:bg-gray-800 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            <tr><th class="text-left {th}">Year</th><th class="text-right {th}">Portfolio value</th><th class="text-right {th}">Annual dividend</th><th class="text-right {th} k-kol-netto hidden">Net dividend</th></tr>
-          </thead>
-          <tbody id="k-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <script src="/assets/kalkulator.js"></script>
-  <noscript><p class="text-sm text-gray-600 dark:text-gray-400 mb-6">The calculator needs JavaScript.</p></noscript>"""
-    bunn = f"""  <p class="text-sm text-gray-600 dark:text-gray-400 mt-8 les">The formulas behind the calculator,
-    with worked examples: <a href="/en/how-to-calculate-dividends/" class="{_LENKE}">how to calculate dividend income yourself</a>.</p>
-  <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 les">More tools:
-    <a href="/en/tools/sector-rebalancing/" class="{_LENKE}">sector rebalancing</a>.
-    To see real yields, go to the <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a>.</p>"""
-    return topp, bunn
+def _bygg_lenke(r):
+    norsk = ' hreflang="nb"' if len(r) > 5 else ""
+    return (f'<a href="{r[5] if norsk else url_en(r[0])}"{norsk}>{html.escape(r[1])}</a>'
+            + (" (in Norwegian)" if norsk else ""))
 
 
-_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk,
-                "rebalansering": _rebalansering_blokk, "kalkulator": _kalkulator_blokk}
+BYGG_EN = {
+    "maaned": lambda m: MND_LANG_EN[m - 1], "liste": _ramse_en, "lenke": _bygg_lenke,
+    "tekst": "The busiest of the past twelve months were {travlest}. The quietest were {roligst}. "
+             "The number in brackets is how many companies went ex-dividend.",
+    "hver": " {navn} had an ex-dividend date in all twelve months.",
+    "hode": ("Month", "Companies", "Share", "The largest"),
+}
+
+HEL_BLOKKER = {
+    "SKATTEDATA": _skattedata_blokk,
+    "BYGGDATA": lambda aksjer, today: _json_i_siden("by-data", _bygg_rader(aksjer, today)),
+    "BYGGMND": lambda aksjer, today: fs.lag_bygg_maaneder(_bygg_rader(aksjer, today), BYGG_EN),
+}
+
+_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk}
 
 
 def generer_faste_sider_en(aksjer, root_dir):
@@ -2818,38 +2798,10 @@ def generer_faste_sider_en(aksjer, root_dir):
     return laget
 
 
-# ── Verktøyoversikten (trinn 7b, 2026-12-19) ───────────────────────────────
-#
-# /en/tools/ viser bare verktøyene som finnes på engelsk. Den norske
-# /verktoy/ går gjennom alle fire, så teksten oversettes ikke; den skrives her,
-# som analyseteksten på topplistene. FIRE- og huslånkalkulatoren regner med
-# norsk skatt og står bare som lenker til de norske sidene.
-
 _KORT = ("group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 "
          "p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all")
-_PIL = ('<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>')
-VERKTOY_EN = [
-    ("/en/tools/dividend-calculator/", "Dividend calculator",
-     "Project dividend income and portfolio value year by year, with or without reinvesting the "
-     "dividend, with your own tax rate and adjusted for inflation.",
-     "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"
-     "m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"),
-    ("/en/tools/sector-rebalancing/", "Sector rebalancing",
-     "Compare the sector weights in your portfolio with the weights you want, and see how much to buy "
-     "or sell in each sector.",
-     "M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"),
-    ("/en/how-to-calculate-dividends/", "How to calculate dividends",
-     "The formulas behind the calculator, worked through by hand: annual dividend, tax in Norway and "
-     "abroad, and what reinvesting does over 20 years.",
-     "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18"
-     "s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13"
-     "C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"),
-]
-
-
 # Sidens egen h2-regel ligger utenfor @layer og slår Tailwind-klassene, og
-# kortet er en lenke. Kortene skal se ut som på /verktoy/.
+# kortet er en lenke. Kortene skal se ut som på /artikler/.
 _VERKTOY_STIL = """
   <style>
     a.verktoy-kort { color: inherit; text-decoration: none; }
@@ -2858,60 +2810,6 @@ _VERKTOY_STIL = """
     a.verktoy-kort:hover h2 { color: #275f45; }
     .dark a.verktoy-kort:hover h2 { color: #6fa98a; }
   </style>"""
-
-
-def verktoy_side_en():
-    """/en/tools/ som HTML."""
-    kort = []
-    for url, navn, tekst, sti in VERKTOY_EN:
-        kort.append(f"""    <a href="{url}" class="verktoy-kort {_KORT}">
-      <div class="flex items-start gap-4">
-        <div class="shrink-0 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{sti}"/></svg>
-        </div>
-        <div>
-          <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">{navn}</h2>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{tekst}</p>
-          <span class="inline-flex items-center gap-1 mt-3 text-xs font-medium text-green-700 dark:text-green-400">Open {_PIL}</span>
-        </div>
-      </div>
-    </a>""")
-    innhold = f"""{_H1.format("Tools for dividend investors")}
-{_INGRESS.format("Free calculators for investors in Norwegian dividend stocks on Oslo Børs. They run in "
-                 "your browser, and nothing you enter is sent anywhere.")}
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-{chr(10).join(kort)}
-  </div>
-  <section class="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400 les mb-8">
-    <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Which tool answers which question?</h2>
-    <p>The <a href="/en/tools/dividend-calculator/" class="{_LENKE}">dividend calculator</a> answers
-    «what will I be paid, and what does it grow into?». It shows the difference between taking the
-    dividend out and reinvesting it, which is small in the first year and large after twenty.</p>
-    <p><a href="/en/tools/sector-rebalancing/" class="{_LENKE}">Sector rebalancing</a> answers «is my
-    portfolio as spread as I think?». Norwegian dividend stocks are heavily weighted towards a few
-    sectors, so the answer is often a surprise.</p>
-    <p>To see which yields the companies actually pay today, go to the
-    <a href="/en/stocks/" class="{_LENKE}">Norwegian dividend stocks</a> or the
-    <a href="/en/stocks/highest-yield/" class="{_LENKE}">highest-yield list</a>.</p>
-    <p>Three more tools assume Norwegian tax rules and are only in Norwegian: a
-    <a href="/verktoy/utbytteskatt/" hreflang="nb" class="{_LENKE}">dividend tax calculator</a>, a
-    <a href="/verktoy/fire-kalkulator/" hreflang="nb" class="{_LENKE}">FIRE calculator</a> and a
-    comparison of <a href="/verktoy/huslan-vs-investering/" hreflang="nb" class="{_LENKE}">paying down
-    a mortgage against investing</a>.</p>
-  </section>"""
-    smule, ld = _smule([("Tools", VERKTOY_URL)])
-    return _dokument("Dividend calculators and tools | exday.no",
-                     "Free tools for Norwegian dividend stocks: a dividend calculator with reinvestment "
-                     "and your own tax rate, and a sector rebalancing calculator.",
-                     VERKTOY_URL, VERKTOY_NB, ld, f"  {smule}\n{innhold}",
-                     ekstra_head=_VERKTOY_STIL)
-
-
-def generer_verktoy_en(root_dir):
-    mappe = os.path.join(root_dir, "en", "tools")
-    os.makedirs(mappe, exist_ok=True)
-    with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
-        f.write(verktoy_side_en())
 
 
 # ── Artikkeloversikten (2026-12-22) ────────────────────────────────────────
@@ -3095,8 +2993,7 @@ EXMND_EN = {
     "vis_alle": lambda n: f"Show all {n}",
     "note": ("Companies with an announced takeover, merger or wind-up are left out. The estimate builds on the history "
              "and is no guarantee that the company will pay. See which months your own stocks cover in "
-             + (f'<a href="/verktoy/utbytteaar/" hreflang="nb" class="underline">Build your dividend year</a> '
-                "(in Norwegian).")),
+             + '<a href="/en/tools/dividend-year/" class="underline">Build your dividend year</a>.'),
 }
 
 
@@ -3197,7 +3094,6 @@ def generer_engelske_sider(aksjer, root_dir, today):
     lister = generer_topplister_en(aksjer, root_dir, today, kurs, priser)
     generer_rapportkalender_en(aksjer, root_dir, today)
     generer_forside_en(aksjer, root_dir, today)
-    generer_verktoy_en(root_dir)
     generer_artikler_en(root_dir)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):

@@ -277,7 +277,8 @@ def valider(art, nokkel, engelsk, norsk, navn=""):
     if norske:
         feil.append(f"norske ord: {sorted(set(norske))[:8]}")
     # Tankestrek: ingen, bortsett fra mellom tall (2021–2025).
-    streker = re.findall(r"(?<!\d)[—–](?!\d)", renset)
+    # En strek alene i et felt («–» til kalkulatoren har svart) er ikke en setning.
+    streker = re.findall(r"(?<!\d)[—–](?!\d)", re.sub(r"<[^>]+>", " ", re.sub(r">\s*[—–]\s*<", "><", engelsk)))
     if streker:
         feil.append(f"{len(streker)} tankestrek(er); skriv om setningen")
     return feil

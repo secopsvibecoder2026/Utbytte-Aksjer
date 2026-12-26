@@ -79,3 +79,11 @@ test('verktøyet har samme HTML på siden og i appen', () => {
   assert.ok(app.includes('/assets/bygg-utbytteaar.js') && app.includes('/assets/forside-sok.js'));   // sokTreff()
   assert.match(app, /data-kalk-tab="aar"/);
 });
+
+test('teksten er på sidens språk', () => {
+  const { BY_ORD, byOrd } = require('../assets/bygg-utbytteaar.js');
+  assert.deepStrictEqual(Object.keys(BY_ORD.nb).sort(), Object.keys(BY_ORD.en).sort());
+  const antall = [1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1];
+  assert.strictEqual(byOppsummering(antall).tekst, 'Ingen ex-dato i juli og oktober.');
+  assert.strictEqual(byOppsummering(antall, byOrd('en')).tekst, 'No ex-dividend date in July and October.');
+});

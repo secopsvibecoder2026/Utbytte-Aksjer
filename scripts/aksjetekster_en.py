@@ -574,8 +574,8 @@ TEKSTER = {
          '(ASK)</strong><p>{tekst} Use an ordinary share account.</p></div></div>'),
     (' På aksje- og fondskonto skattlegges utbyttet hvert år. <a href="/verktoy/utbytteskatt/#{html}">Regn '
      'ut skatten</a>.'):
-        (' In an ordinary account the dividend is taxed every year. <a href="/verktoy/utbytteskatt/#{html}" '
-         'hreflang="nb">Work out the Norwegian tax (in Norwegian)</a>.'),
+        (' In an ordinary account the dividend is taxed every year. <a href="/en/tools/dividend-tax/#{html}">'
+         'Work out the Norwegian tax</a>.'),
     ('<div class="konto-rad"><span class="konto-ok">✓</span><div><strong>Aksje- og fondskonto og '
      'Zero</strong><p>Ingen begrensning.{skatt}</p></div></div>'):
         ('<div class="konto-rad"><span class="konto-ok">✓</span><div><strong>Ordinary share account and Zero '

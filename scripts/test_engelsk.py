@@ -1088,78 +1088,6 @@ class TestUtforskUkeBevegelserEn(unittest.TestCase):
             self.assertEqual(t.count("<!--EN-KILDE:START-->"), 1, nb)
 
 
-class TestSektorrebalanseringEn(unittest.TestCase):
-    """/en/tools/sector-rebalancing/ (2026-12-19): kalkulatoren deler skript med
-    den norske siden, og bare artikkelteksten oversettes."""
-
-    def test_siden_har_kalkulator_skript_og_tekst(self):
-        side = en.fast_side_en("tools/sector-rebalancing", _data(), DAG)
-        self.assertTrue(side)
-        for id_ in ("sb-tabell", "sb-legg-til-select", "sb-tilbakestill", "sb-total", "sb-oppsummering"):
-            self.assertIn(f'id="{id_}"', side)
-        self.assertIn('src="/assets/sektorrebalansering.js"', side)
-        self.assertIn("What is sector rebalancing?", side)
-        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/sector-rebalancing/"/>', side)
-
-    def test_norsk_side_bruker_samme_skript_og_peker_til_engelsk(self):
-        with open(os.path.join(en.ROT, "verktoy", "sektorrebalansering", "index.html"), encoding="utf-8") as f:
-            t = f.read()
-        self.assertIn('src="/assets/sektorrebalansering.js"', t)
-        self.assertNotIn("function lagRadHTML", t)
-        self.assertIn('hreflang="en" href="https://exday.no/en/tools/sector-rebalancing/"', t)
-        kilde = en.norsk_side_kilde("tools/sector-rebalancing")
-        self.assertIn("Hva er sektorrebalansering?", kilde)
-        self.assertNotIn("sb-tabell", kilde)
-
-    def test_menyen_lenker_til_engelsk_side(self):
-        self.assertIn('href="/en/tools/sector-rebalancing/"', fs._site_nav_html("/en/tools/", "en"))
-
-
-class TestKalkulatorEn(unittest.TestCase):
-    """/en/tools/dividend-calculator/ (2026-12-19): kalkulatoren deler skript med
-    den norske siden, skattesatsen er et felt leseren fyller ut, og bare
-    artikkelteksten oversettes."""
-
-    def test_siden_har_kalkulator_skript_og_tekst(self):
-        side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
-        self.assertTrue(side)
-        for id_ in ("k-start", "k-yield", "k-ar", "k-vekst", "k-sparing", "k-drip", "k-skatt-aktiv",
-                    "k-skatt", "k-infl-aktiv", "k-infl", "k-beregn", "k-resultat", "k-tbody", "k-chart"):
-            self.assertIn(f'id="{id_}"', side)
-        self.assertIn('id="k-skatt" type="number" value="25"', side)
-        self.assertIn('src="/assets/kalkulator.js"', side)
-        self.assertIn("How the calculation works", side)
-        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/dividend-calculator/"/>', side)
-        # Et .sr-only-element i en tabellcelle gjorde sektorrebalanseringen for bred.
-        tabell = side.split("<table", 1)[1].split("</table>", 1)[0]
-        self.assertNotIn("sr-only", tabell)
-
-    def test_skriptet_tegner_resultatet_for_siden_vises(self):
-        """Med defer kom resultatet etter første tegning, og siden hoppet
-        (CLS 0,16 på norsk og 0,10 på engelsk ved 390 px, designreview 21.12.2026).
-        Skriptet står uten defer rett etter resultatblokken på begge sider."""
-        with open(os.path.join(en.ROT, "verktoy", "kalkulator", "index.html"), encoding="utf-8") as f:
-            nb = f.read()
-        side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
-        for t in (nb, side):
-            self.assertNotIn('kalkulator.js" defer', t)
-            self.assertLess(t.index('id="k-tbody"'), t.index('src="/assets/kalkulator.js"'))
-            self.assertEqual(t.count('src="/assets/kalkulator.js"'), 1)
-
-    def test_norsk_side_bruker_samme_skript_og_peker_til_engelsk(self):
-        with open(os.path.join(en.ROT, "verktoy", "kalkulator", "index.html"), encoding="utf-8") as f:
-            t = f.read()
-        self.assertIn('src="/assets/kalkulator.js"', t)
-        self.assertNotIn("function sim(", t)
-        self.assertIn('hreflang="en" href="https://exday.no/en/tools/dividend-calculator/"', t)
-        kilde = en.norsk_side_kilde("tools/dividend-calculator")
-        self.assertIn("Slik fungerer beregningen", kilde)
-        self.assertNotIn("k-beregn", kilde)
-
-    def test_menyen_lenker_til_engelsk_side(self):
-        self.assertIn('href="/en/tools/dividend-calculator/"', fs._site_nav_html("/en/tools/", "en"))
-
-
 class TestForklaringEn(unittest.TestCase):
     """/en/how-to-calculate-dividends/ (2026-12-19): forklaringssiden på engelsk,
     med skattedelen for lesere i utlandet."""
@@ -1185,30 +1113,95 @@ class TestForklaringEn(unittest.TestCase):
 
 
 class TestVerktoyEn(unittest.TestCase):
-    """/en/tools/ (2026-12-19): oversikten lenker bare til verktøy som finnes
-    på engelsk, og verktøysidene har «Tools» i brødsmulen."""
+    """De engelske verktøyene er de norske sidene oversatt i ett stykke (26.12.2026).
+    Før sto de som egne, kortere sider, og fire av dem fantes bare på norsk."""
 
-    def test_oversikten_lenker_til_de_engelske_verktoyene(self):
-        side = en.verktoy_side_en()
-        for url in ("/en/tools/dividend-calculator/", "/en/tools/sector-rebalancing/",
-                    "/en/how-to-calculate-dividends/"):
-            self.assertIn(f'href="{url}"', side)
-        self.assertIn('<link rel="canonical" href="https://exday.no/en/tools/"/>', side)
-        self.assertIn('hreflang="nb" href="https://exday.no/verktoy/"', side)
-        # FIRE og huslån står bare som norske lenker
-        self.assertIn('href="/verktoy/fire-kalkulator/" hreflang="nb"', side)
-        self.assertNotIn("/en/tools/fire", side)
+    SLUGS = [s for s, c in en.FASTE_SIDER.items() if c.get("hel")]
 
-    def test_verktoysidene_har_tools_i_brodsmulen(self):
+    @staticmethod
+    def _skjelett(t):
+        t = t[t.index("<main"):t.index("</main>")]
+        t = re.sub(r"<script\b.*?</script>|<svg\b.*?</svg>|<!--.*?-->", "", t, flags=re.S)
+        return [m[0] + (" " + m[1] if m[1] else "")
+                for m in re.findall(r"<([a-z0-9]+)\b(?:[^>]*?\bid=\"([^\"]+)\")?", t)
+                if m[0] not in ("strong", "b", "em", "a", "i", "small", "td", "tr", "code", "br", "option")]
+
+    def test_alle_norske_verktoy_har_en_engelsk_side(self):
+        mapper = {f"/verktoy/{d}/" for d in os.listdir(os.path.join(en.ROT, "verktoy"))
+                  if os.path.isdir(os.path.join(en.ROT, "verktoy", d))} | {"/verktoy/"}
+        self.assertEqual(mapper - {en.FASTE_SIDER[s]["nb"] for s in self.SLUGS}, set())
+
+    def test_samme_skjelett_stil_og_skript(self):
+        for slug in self.SLUGS:
+            with self.subTest(slug=slug):
+                nb, side = en._norsk_fil(en.FASTE_SIDER[slug]["nb"]), en.fast_side_en(slug, _data(), DAG)
+                self.assertTrue(side)
+                self.assertEqual(self._skjelett(nb), self._skjelett(side))
+                self.assertNotRegex(side, r"<!--(SKRIPT|BLOKK)")
+                skript = [set(re.findall(r'<script src="(/assets/[^"]+)"', t)) - {"/assets/consent.js"}
+                          for t in (nb, side)]
+                self.assertEqual(*skript)
+                self.assertIn(f'<link rel="canonical" href="https://exday.no/en/{slug}/"/>', side)
+                self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', nb)
+
+    def test_ingen_norsk_i_skjult_tekst_eller_skript(self):
+        """Porten leser teksten mellom taggene. aria-label og placeholder leses her,
+        og skript skrevet inn på siden kan bare være kall."""
+        import oversett
+        for slug in self.SLUGS:
+            side = en.fast_side_en(slug, _data(), DAG)
+            kropp = side[side.index("<main"):side.index("</main>")]
+            for navn, verdi in re.findall(r'(aria-label|placeholder|title)="([^"]*)"', kropp):
+                self.assertFalse(oversett.NORSK_RE.findall(verdi), (slug, navn, verdi))
+            for s in re.findall(r"<script>(.*?)</script>", kropp, re.S):
+                self.assertRegex(s.strip(), r"^\w+\(\);$")
+
+    def test_menyen_og_brodsmulen(self):
+        meny = fs._site_nav_html("/en/tools/", "en")
+        for slug in self.SLUGS:
+            self.assertIn(f'href="/en/{slug}/"', meny)
+        smule = en.fast_side_en("tools/fire-calculator", _data(), DAG).split('<nav class="brodsmule"', 1)[1]
+        self.assertIn('<a href="/en/tools/">Tools</a>', smule.split("</nav>", 1)[0])
+
+    def test_datablokkene_er_de_samme_paa_engelsk(self):
+        aksjer = _data()
+        def rader(slug, id_):
+            return json.loads(re.search(rf'id="{id_}">(.*?)</script>', en.fast_side_en(slug, aksjer, DAG), re.S)[1])
+        nb = fs.skattedata(aksjer)
+        self.assertEqual([r[:3] for r in rader("tools/dividend-tax", "us-data")], [r[:3] for r in nb])
+        land = {r[3]["l"] for r in rader("tools/dividend-tax", "us-data") if len(r) > 3 and "l" in r[3]}
+        self.assertIn("in the Marshall Islands", land)
+        bygg = rader("tools/dividend-year", "by-data")
+        self.assertEqual([(r[0], r[3], r[4]) for r in bygg],
+                         [(r[0], r[3], r[4]) for r in fs.bygg_aar_data(aksjer, DAG)])
+        self.assertLessEqual({r[2] for r in bygg}, set(en.SEKTOR_EN.values()))
+
+    def test_tallene_i_teksten_er_de_samme(self):
+        """Tallene i FIRE- og huslånsteksten regnes om av JS-testene på norsk. Den
+        engelske må ha de samme, i samme rekkefølge."""
+        def tall(t, attr):
+            ut = re.findall(rf'<span {attr}="([^"]+)" data-felt="(\w+)">([^<]+)<', t)
+            return [(a, f, re.sub(r"&nbsp;|[ ,.%\u00a0]", "", v)) for a, f, v in ut]
+        for slug, attr in (("tools/fire-calculator", "data-fire"), ("tools/mortgage-vs-investing", "data-hl")):
+            nb = tall(en._norsk_fil(en.FASTE_SIDER[slug]["nb"]), attr)
+            self.assertGreater(len(nb), 5)
+            self.assertEqual(sorted(nb), sorted(tall(en.fast_side_en(slug, _data(), DAG), attr)))
+
+    def test_kalkulatoren_har_satsen_for_lesere_i_utlandet(self):
         side = en.fast_side_en("tools/dividend-calculator", _data(), DAG)
-        smule = side.split('<nav class="brodsmule"', 1)[1].split("</nav>", 1)[0]
-        self.assertIn('<a href="/en/tools/">Tools</a>', smule)
+        self.assertIn('id="k-skatt" type="number" value="25"', side)
+        self.assertIn("25% withholding tax", side)
 
-    def test_menyen_og_norsk_side_peker_til_oversikten(self):
-        self.assertIn('href="/en/tools/"', fs._site_nav_html("/en/tools/", "en"))
-        with open(os.path.join(en.ROT, "verktoy", "index.html"), encoding="utf-8") as f:
-            self.assertIn('hreflang="en" href="https://exday.no/en/tools/"', f.read())
-
+    def test_skriptet_tegner_resultatet_for_siden_vises(self):
+        """Med defer kom resultatet etter første tegning, og siden hoppet (CLS 0,16
+        i kalkulatoren og 0,29 i sektorrebalanseringen på 320 px)."""
+        for slug, id_, skript in (("tools/dividend-calculator", "k-tbody", "kalkulator.js"),
+                                  ("tools/sector-rebalancing", "sb-tabell", "sektorrebalansering.js")):
+            for t in (en._norsk_fil(en.FASTE_SIDER[slug]["nb"]), en.fast_side_en(slug, _data(), DAG)):
+                self.assertNotIn(f'{skript}" defer', t)
+                self.assertLess(t.index(f'id="{id_}"'), t.index(f'src="/assets/{skript}"'))
+                self.assertLess(t.index(f'src="/assets/{skript}"'), t.index("</main>"))
+                self.assertEqual(t.count(f'src="/assets/{skript}"'), 1)
 
 
 class TestRapporterEn(unittest.TestCase):
