@@ -13171,6 +13171,8 @@ def hent_osebx_historikk():
         if serie is None or serie.empty:
             print("  OSEBX: Ingen data returnert")
             return {}, []
+        # Yahoo har av og til et punkt på en dag børsen er stengt (24.12.2026).
+        serie = serie[[er_borsdag(d.date()) for d in serie.index]]
         grense = serie.index.max() - pd.Timedelta(days=731)
         daglig = {str(d.date()): round(float(v), 2) for d, v in serie.items() if d >= grense}
         iso = serie.index.isocalendar()
@@ -15410,24 +15412,34 @@ def osebx_hentet_underveis(dag, hentet=None):
     return t if t and t.date() == dag and t.time() < SLUTTKURS_FRA else None
 
 
+def osebx_siste(osebx):
+    """(dag, siste verdi, endring i prosent) fra de to siste børsdagene, ellers None.
+
+    Endringen er rundet til to desimaler før fortegnet velges. 26.12.2026 sto det
+    «−0,00 %» i rødt med «Sluttkurs tor. 24. des», en dag børsen var stengt.
+    """
+    try:
+        punkter = sorted((_iso_dato(k), float(v)) for k, v in (osebx or {}).items()
+                         if v and _iso_dato(k) and er_borsdag(_iso_dato(k)))
+    except (TypeError, ValueError, AttributeError):
+        return None
+    if len(punkter) < 2 or punkter[-2][1] <= 0:
+        return None
+    dag, naa = punkter[-1]
+    return dag, naa, round((naa / punkter[-2][1] - 1) * 100, 2) + 0.0
+
+
 def _osebx_linje(osebx, hentet=None):
     """«OSEBX 2 127,27 +0,09 % · Sluttkurs fre. 4. des», eller "" uten to punkter.
 
     Datajobben går også mens børsen er åpen. Da står det «Hentet … kl. 14.47».
     """
-    try:
-        punkter = sorted((k, float(v)) for k, v in (osebx or {}).items() if v)
-    except (TypeError, ValueError):
+    siste = osebx_siste(osebx)
+    if not siste:
         return ""
-    if len(punkter) < 2 or punkter[-2][1] <= 0:
-        return ""
-    d = _iso_dato(punkter[-1][0])
-    if not d:
-        return ""
+    d, naa, pst = siste
     t = osebx_hentet_underveis(d, hentet)
     naar = f"Hentet {_kort_dato(d)} kl. {t:%H.%M}" if t else f"Sluttkurs {_kort_dato(d)}"
-    naa, for_ = punkter[-1][1], punkter[-2][1]
-    pst = (naa / for_ - 1) * 100
     retning = "opp" if pst > 0 else ("ned" if pst < 0 else "flat")
     fortegn = "+" if pst > 0 else ("−" if pst < 0 else "")
     return (f'<p class="topp-marked"><span>OSEBX <b>{_nf_tusen(naa, 2)}</b> '

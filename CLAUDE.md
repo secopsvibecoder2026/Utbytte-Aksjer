@@ -9026,3 +9026,13 @@ portfolio link.
 - **Still open, the owner's choice:** a name and an e-mail address for the person
   responsible (GDPR article 13). The page says one private individual, reached
   through Facebook.
+
+## OSEBX has trading days only (2026-12-26)
+
+Yahoo returned a point for Christmas Eve, when the exchange was closed, so both
+front pages read «OSEBX 2 154,97 −0,00 %, Sluttkurs tor. 24. des» in red.
+`hent_osebx_historikk()` drops days that are not trading days, which also
+cleans the series the app compares with. `osebx_siste()` gives both languages
+the last two trading days and rounds before the sign is chosen.
+
+Tests: `TestForsideTopp` (+2).

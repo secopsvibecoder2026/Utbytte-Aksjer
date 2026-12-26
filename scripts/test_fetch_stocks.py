@@ -9470,6 +9470,20 @@ class TestForsideTopp(unittest.TestCase):
         ned = fs._osebx_linje({"2026-12-03": 2000, "2026-12-04": 1980})
         self.assertIn('class="topp-ned">\u22121,00\u00a0%', ned)
 
+    def test_osebx_hopper_over_dager_borsen_er_stengt(self):
+        """Yahoo hadde et punkt for julaften, og siden viste «−0,00 %» i rødt."""
+        serie = {"2026-12-22": 2145.06, "2026-12-23": 2154.98, "2026-12-24": 2154.97}
+        html_ = fs._osebx_linje(serie)
+        self.assertIn("Sluttkurs ons. 23. des", html_)
+        self.assertIn("+0,46\xa0%", html_)
+        import engelsk
+        self.assertIn("23 Dec", engelsk._osebx_en(serie))
+        self.assertIn("+0.46%", engelsk._osebx_en(serie))
+
+    def test_osebx_uten_endring_har_ikke_fortegn(self):
+        html_ = fs._osebx_linje({"2026-12-22": 2154.98, "2026-12-23": 2154.97})
+        self.assertIn('class="topp-flat">0,00\xa0%', html_)
+
     def test_osebx_er_sluttkurs_forst_etter_stengetid(self):
         # 23.12.2026: siden sa «Sluttkurs» om et tall hentet kl. 11.50.
         o = {"2026-12-22": 2121.0, "2026-12-23": 2153.87}

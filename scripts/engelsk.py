@@ -1941,17 +1941,13 @@ def _lenke_aksje(a):
 
 
 def _osebx_en(osebx, hentet=None):
-    try:
-        punkter = sorted((k, float(v)) for k, v in (osebx or {}).items() if v)
-    except (TypeError, ValueError, AttributeError):
+    siste = fs.osebx_siste(osebx)
+    if not siste:
         return ""
-    if len(punkter) < 2 or punkter[-2][1] <= 0:
-        return ""
-    t = fs.osebx_hentet_underveis(datetime.date.fromisoformat(punkter[-1][0][:10]), hentet)
-    naar = (f"Fetched {dato(punkter[-1][0])}, {t:%H:%M} Oslo time" if t
-            else f"Close {dato(punkter[-1][0])}")
-    naa, for_ = punkter[-1][1], punkter[-2][1]
-    p = (naa / for_ - 1) * 100
+    dag, naa, p = siste
+    t = fs.osebx_hentet_underveis(dag, hentet)
+    naar = (f"Fetched {dato(dag.isoformat())}, {t:%H:%M} Oslo time" if t
+            else f"Close {dato(dag.isoformat())}")
     retning = "opp" if p > 0 else ("ned" if p < 0 else "flat")
     fortegn = "+" if p > 0 else ("−" if p < 0 else "")
     return (f'<p class="topp-marked"><span>OSEBX <b>{naa:,.2f}</b> '
