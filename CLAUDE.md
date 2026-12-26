@@ -9068,3 +9068,19 @@ It is at 670 px now (2 123 → 541 at 1280 px).
 - The shortcuts stand above the list because it is 7 000 px high.
 
 Test: `TestTabellForst.test_listen_staar_foerst_paa_aksjer`.
+
+## The calendar feed has a button (2026-12-26)
+
+`/utbyttekalender/exday.ics` was linked from two articles and the English
+calendar, but not from the Norwegian one. `kalender_abonnement(adresse, sprak)`
+writes the box at the top of both calendars: `webcal://` for Apple, a
+`render?cid=` link for Google, and the address to paste for the rest.
+
+- Google does not document its link, and it was not tested with an account.
+- Google often drops the reminder in the file when it is added by address, so
+  the box tells the reader to set one there.
+- Stock pages with an ex-date ahead (`_har_kommende_ex()`) link to
+  `/utbyttekalender/#abonner`, which opens the box (Chromium opens a closed
+  `<details>` for an anchor inside it).
+
+Tests: `TestKalenderabonnement` (3).

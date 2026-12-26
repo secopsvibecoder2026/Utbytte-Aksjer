@@ -774,7 +774,7 @@ def datoer_en(a, today, sektor_aksjer=()):
         snitt = fs.sektor_snitt_yield(list(sektor_aksjer)) if sektor_aksjer else 0
         sektor = SEKTOR_EN.get(a.get("sektor"), "")
         if not (yld > 0 and snitt and sektor):
-            return _kalender_lenke()
+            return _kalender_lenke(a)
         if yld > snitt * 1.2:
             forhold = "above"
         elif yld < snitt * 0.8:
@@ -786,12 +786,14 @@ def datoer_en(a, today, sektor_aksjer=()):
                      f"{pst(snitt)}, counted over the companies that pay a dividend. "
                      "No ex-dividend date has been announced yet.")
     return (f'<div class="analyse"><h2>{tittel}</h2><p>{" ".join(deler)}</p></div>'
-            + _kalender_lenke())
+            + _kalender_lenke(a))
 
 
-def _kalender_lenke():
+def _kalender_lenke(a):
+    egen = (f' You can also <a href="{KALENDER_URL}#abonner">get them in your own calendar</a>.'
+            if fs._har_kommende_ex(a, datetime.date.today()) else "")
     return ('<p class="kalender-lenke">All ex-dividend dates on Oslo Børs are in the '
-            f'<a href="{KALENDER_URL}">dividend calendar</a>.</p>')
+            f'<a href="{KALENDER_URL}">dividend calendar</a>.{egen}</p>')
 
 
 def les_mer_en(a):
@@ -3222,8 +3224,6 @@ def kalender_side_en(aksjer, today, hentet=None):
         ekstra.append(f'Why the calendar fills up from February, and what «Proposed» means: '
                       f'<a href="/en/{VEDTAK_ARTIKKEL}/" {lenke}>how dividends are proposed and '
                       'approved</a>.')
-    ekstra.append(f'<a href="{KALENDER_URL}exday.ics" {lenke}>Subscribe in your calendar app '
-                  '(exday.ics)</a>. The feed reminds you the day before the last day to buy.')
     ekstra.append('Most dividends are announced with the quarterly results. See when each company '
                   f'reports in the <a href="{RAPPORTKALENDER_URL}" {lenke}>report calendar</a>.')
     uka_lenke = ""
@@ -3243,7 +3243,8 @@ def kalender_side_en(aksjer, today, hentet=None):
       own the shares before the ex-dividend date to receive the dividend, so the last day to buy is
       the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth this
       year, with the amount per share, the last day to buy and the payment date. The money usually
-      reaches the account one to two weeks after the ex-dividend date.</p>{snarvei}
+      reaches the account one to two weeks after the ex-dividend date.</p>
+{fs.kalender_abonnement('https://exday.no' + KALENDER_URL + 'exday.ics', 'en')}{snarvei}
     </div>
     <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">
       <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates in the next seven days</h2>
