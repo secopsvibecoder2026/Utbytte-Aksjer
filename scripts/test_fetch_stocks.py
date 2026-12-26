@@ -7350,6 +7350,32 @@ class TestToppenAvAppen(unittest.TestCase):
         self.assertIn("/logo/exday_logo_inverse.svg", topp.group(0))
 
 
+class TestTomAnnonseplass(unittest.TestCase):
+    """26.12.2026 sto det tomme annonseplasser midt i kursfeltet og over
+    overskriften på forsiden. Google merker dem selv som «unfilled»."""
+
+    ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+    def test_tom_plass_skjules_og_annonser_roeres_ikke(self):
+        with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
+            css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+        self.assertRegex(css, r'ins\.adsbygoogle\[data-ad-status="unfilled"\]\s*\{\s*display:\s*none\s*!important')
+        skjuler = re.findall(r"([^{}]*(?:adsbygoogle|google-auto-placed)[^{}]*)\{[^}]*(?:display:\s*none|visibility:\s*hidden|opacity:\s*0)", css)
+        self.assertEqual([s.strip() for s in skjuler], ['ins.adsbygoogle[data-ad-status="unfilled"]'])
+
+    def test_alle_sider_med_annonser_laster_stilarket(self):
+        import glob
+        mangler = []
+        for sti in glob.glob(os.path.join(self.ROT, "**", "index.html"), recursive=True):
+            if os.sep + ".claude" + os.sep in sti or os.sep + "node_modules" + os.sep in sti:
+                continue
+            with open(sti, encoding="utf-8") as f:
+                side = f.read()
+            if "pagead2.googlesyndication.com" in side and "/assets/style.css" not in side:
+                mangler.append(sti)
+        self.assertEqual(mangler, [])
+
+
 class TestAnnonseITopplinja(unittest.TestCase):
     """Google la en annonse i raden med logoen i appen (24.12.2026). Knappene
     havnet utenfor skjermen, og de festede fanene lå bak den festede toppen."""

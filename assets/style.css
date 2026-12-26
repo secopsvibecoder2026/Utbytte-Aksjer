@@ -1807,3 +1807,11 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
 .app-topp .google-auto-placed,
 .site-nav .google-auto-placed { flex: 0 0 100%; order: 99; min-width: 0; max-width: 100%; }
 .site-nav:has(.google-auto-placed) { position: static; }
+
+/* ── ANNONSEPLASS UTEN ANNONSE ─────────────────────────────────────────────
+   Google holder av plass før den vet om det finnes en annonse. Uten annonse
+   ble plassen stående tom: 280 px midt i kursfeltet på PC og over 400 px
+   over overskriften på forsiden på mobil (målt 26.12.2026). Regelen er
+   Googles egen (support.google.com/adsense/answer/10762946). Den rører bare
+   plasser Google selv har merket som ikke fylt, aldri en annonse. */
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
