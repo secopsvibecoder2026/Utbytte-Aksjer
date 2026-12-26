@@ -5617,23 +5617,23 @@ def _oslo_tidspunkt(tid):
 def _kursdag(tid):
     """Børsdagen et tidsstempel gjelder, som kursdag() i app.js.
 
-    Før kl. 09 i Oslo gjelder tallene forrige dag, og en helg er fredagens.
+    Før kl. 09 i Oslo gjelder tallene forrige dag. En helg eller en fridag er
+    siste børsdags: 25.12.2026 ble sluttkursene fra 23. desember ellers målt mot
+    seg selv, og 153 av 155 aksjer viste 0,00 %.
     """
     t = _oslo_tidspunkt(tid)
     if t is None:
         return None
     d = t.date() - datetime.timedelta(days=1) if t.hour < 9 else t.date()
-    while d.weekday() >= 5:
-        d -= datetime.timedelta(days=1)
-    return d
+    return d if er_borsdag(d) else forrige_borsdag(d)
 
 
-def _hverdager_mellom(fra, til):
-    """Hverdager etter `fra`, til og med `til`, som borsdagerMellom() i app.js."""
+def _borsdager_mellom(fra, til):
+    """Børsdager etter `fra`, til og med `til`, som borsdagerMellom() i app.js."""
     n, d = 0, fra
     while d < til:
         d += datetime.timedelta(days=1)
-        if d.weekday() < 5:
+        if er_borsdag(d):
             n += 1
     return n
 
@@ -5652,7 +5652,7 @@ def tall_utdatert(a, data_tid=None):
     fra, til = _kursdag(a.get("hentet")), _kursdag(ref)
     if fra is None or til is None:
         return None
-    if _hverdager_mellom(fra, til) < UTDATERT_BORSDAGER:
+    if _borsdager_mellom(fra, til) < UTDATERT_BORSDAGER:
         return None
     return _oslo_tidspunkt(a.get("hentet")).date()
 

@@ -5903,8 +5903,8 @@ fresh as the rest.
 - **The rule.** The numbers count as old when `hentet` lies at least
   `UTDATERT_BORSDAGER` (2) trading days behind the dataset's `sist_oppdatert`.
   Both sides are counted from their trading day, where before 09:00 in Oslo
-  means the previous day. Weekends are skipped, holidays are not, so the rule
-  matches `borsdagerMellom()`. One failed run, or a whole weekend, is not
+  means the previous day. Weekends and holidays are skipped (holidays since
+  2026-12-26). One failed run, or a whole weekend, is not
   enough. It is written twice, kept in step by the same test cases:
   - `tall_utdatert()` in `fetch_stocks.py`;
   - `tallUtdatert()` in `app.js`.
@@ -8867,3 +8867,23 @@ were tried opened another page.
   (`Input.dispatchTouchEvent`), and look at which link the click landed on.
 
 Test: `TestSidemeny.test_hover_endrer_ikke_mobilmenyen`.
+
+## «I dag» read 0,00 % on a holiday (2026-12-26)
+
+On 25 December 153 of 155 stocks showed 0,00 % and «Kurs 25. des 2026» on
+`/aksjer/`, the front page, the toplists and the stock pages, in both languages.
+The data job runs on every weekday. That day it fetched the closing prices of 23
+December, and `_kursdag()` stepped back over weekends only, so it called them the
+prices of the 25th and measured them against the same closes in `priser.json`.
+The app had the same gap, but showed no change at all.
+
+- `_kursdag()` uses `er_borsdag()`, and `borsdag()` in `app.js` uses the new
+  `borsfridager()`, a copy of the Python one (compared for 2020 to 2060).
+- The count of trading days (`_borsdager_mellom()`, `borsdagerMellom()`) skips
+  holidays too. From 23 to 28 December is one trading day. Counted by weekday it
+  is three, and the figures would have been marked as old on the 28th.
+- `kursferskhet.js` and `sjekk_kursferskhet.py` already knew the holidays.
+- **A new rule about a trading day** goes through `er_borsdag()` / `borsdag()`,
+  never through the weekday alone.
+
+Tests: `TestKursdagPaaFridag` (4) and `app.test.js` (+3).

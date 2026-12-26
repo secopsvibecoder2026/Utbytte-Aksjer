@@ -251,12 +251,36 @@ function _isoPluss(iso, dager) {
   return d.toISOString().slice(0, 10);
 }
 
-// Børsdagen en dato hører til: lørdag og søndag er fredagens. Helligdager
-// kjenner funksjonen ikke, og der blir svaret bare mer forsiktig (se under).
+// Dagene Oslo Børs er stengt, som borsfridager() i fetch_stocks.py: faste
+// datoer, og dagene som følger påsken (Meeus/Jones/Butcher).
+const _fridager = {};
+function borsfridager(aar) {
+  if (_fridager[aar]) return _fridager[aar];
+  const del = (x, y) => Math.floor(x / y);
+  const a = aar % 19, b = del(aar, 100), c = aar % 100, d = del(b, 4), e = b % 4;
+  const g = del(b - del(b + 8, 25) + 1, 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const l = (32 + 2 * e + 2 * del(c, 4) - h - c % 4) % 7;
+  const n = h + l - 7 * del(a + 11 * h + 22 * l, 451) + 114;
+  const paaske = `${aar}-${String(del(n, 31)).padStart(2, '0')}-${String(n % 31 + 1).padStart(2, '0')}`;
+  return (_fridager[aar] = new Set([
+    ...['01-01', '05-01', '05-17', '12-24', '12-25', '12-26', '12-31'].map(x => `${aar}-${x}`),
+    ...[-3, -2, 1, 39, 50].map(x => _isoPluss(paaske, x)),
+  ]));
+}
+
+function _erBorsdag(iso) {
+  const ukedag = new Date(iso + 'T12:00:00Z').getUTCDay();
+  return ukedag !== 0 && ukedag !== 6 && !borsfridager(Number(iso.slice(0, 4))).has(iso);
+}
+
+// Børsdagen en dato hører til: en helg eller en fridag er siste børsdags.
+// Regelen kjente bare helger, så 25.12.2026 fikk sluttkursene fra 23. desember
+// feil dato, og appen viste ingen endring for noen aksje.
 function borsdag(iso) {
   if (!iso) return '';
-  const ukedag = new Date(iso + 'T12:00:00Z').getUTCDay();
-  return ukedag === 6 ? _isoPluss(iso, -1) : ukedag === 0 ? _isoPluss(iso, -2) : iso;
+  while (!_erBorsdag(iso)) iso = _isoPluss(iso, -1);
+  return iso;
 }
 
 function forrigeBorsdag(iso) {
@@ -285,15 +309,14 @@ function kursdag(tid) {
   return borsdag(_osloTime(tid) < BORS_APNER_TIME ? _isoPluss(dato, -1) : dato);
 }
 
-// Antall børsdager etter `fra`, til og med `til`. Helligdager telles med.
+// Antall børsdager etter `fra`, til og med `til`.
 function borsdagerMellom(fra, til) {
   if (!fra || !til || til <= fra) return 0;
   let n = 0;
   let d = fra;
   for (let i = 0; i < 400 && d < til; i++) {
     d = _isoPluss(d, 1);
-    const ukedag = new Date(d + 'T12:00:00Z').getUTCDay();
-    if (ukedag !== 0 && ukedag !== 6) n++;
+    if (_erBorsdag(d)) n++;
   }
   return n;
 }
@@ -474,5 +497,5 @@ function sjekkStartsideForslag() {
 // Eksport for testene. Samme mønster som storage.js/ui.js/portefolje.js:
 // nettleseren ser ingen `module`, så dette er en no-op der.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { escHtml, visDataFerskhet, osloDato, borsdag, forrigeBorsdag, kursdag, borsdagerMellom, slaaSammenKurs, tallUtdatert };
+  module.exports = { escHtml, visDataFerskhet, osloDato, borsfridager, borsdag, forrigeBorsdag, kursdag, borsdagerMellom, slaaSammenKurs, tallUtdatert };
 }

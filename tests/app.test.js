@@ -42,7 +42,7 @@ global.window = {
 // Node og kaster «Cannot set property navigator». app.js rører den ikke ved
 // import — bare inne i funksjoner som testene ikke kaller.
 
-const { visDataFerskhet, escHtml, osloDato, borsdag, forrigeBorsdag, kursdag, borsdagerMellom, slaaSammenKurs } = require('../assets/app.js');
+const { visDataFerskhet, escHtml, osloDato, borsfridager, borsdag, forrigeBorsdag, kursdag, borsdagerMellom, slaaSammenKurs } = require('../assets/app.js');
 
 // Alderen telles i børsdager, så testene må ha en fast «nå». Med Date.now()
 // ville utfallet avhengt av hvilken ukedag testene kjøres. Onsdag 14.10.2026
@@ -261,6 +261,38 @@ test('børsdager mellom to datoer hopper over helgen', () => {
   assert.equal(borsdagerMellom('2026-10-16', '2026-10-16'), 0);
   assert.equal(borsdagerMellom('2026-10-19', '2026-10-16'), 0);
   assert.equal(borsdagerMellom('2026-10-12', '2026-10-23'), 9);
+});
+
+// ── Børsens fridager (26.12.2026) ───────────────────────────────────────────
+// 25.12.2026 hadde datajobben hentet sluttkursene fra 23. desember, og regelen
+// kjente bare helger. Nettsiden viste 0,00 % for 153 av 155 aksjer, og appen
+// viste ingen endring i det hele tatt.
+
+test('børsens fridager er de samme som i fetch_stocks.py', () => {
+  // De samme datoene står i TestBorsdager i scripts/test_fetch_stocks.py.
+  const hverdager = aar => [...borsfridager(aar)].sort()
+    .filter(d => ![0, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()));
+  assert.deepEqual(hverdager(2026), ['2026-01-01', '2026-04-02', '2026-04-03', '2026-04-06', '2026-05-01',
+    '2026-05-14', '2026-05-25', '2026-12-24', '2026-12-25', '2026-12-31']);
+  assert.deepEqual(hverdager(2027), ['2027-01-01', '2027-03-25', '2027-03-26', '2027-03-29', '2027-05-06',
+    '2027-05-17', '2027-12-24', '2027-12-31']);
+});
+
+test('kursen hentet på en fridag gjelder siste børsdag', () => {
+  assert.equal(kursdag('2026-12-25T21:41:56Z'), '2026-12-23');
+  assert.equal(kursdag('2026-12-26T12:00:00Z'), '2026-12-23');
+  assert.equal(kursdag('2026-12-28T07:30:00Z'), '2026-12-23');  // mandag 08:30, før åpning
+  assert.equal(kursdag('2027-01-01T12:00:00Z'), '2026-12-30');
+  assert.equal(forrigeBorsdag('2026-12-28'), '2026-12-23');
+  assert.equal(borsdagerMellom('2026-12-23', '2026-12-28'), 1);
+});
+
+test('dagens endring på en fridag er den fra siste børsdag', () => {
+  const p = { pris: 384.1, forrige_kurs: 387.8, endring_pct: -0.9541, endring_krs: -3.7,
+              dato: '2026-12-23', forrige_dato: '2026-12-22' };
+  const k = slaaSammenKurs(384.1, p, '2026-12-25T21:54:28Z', '2026-12-25T21:41:56Z');
+  assert.equal(k.endringKrs, -3.7);
+  assert.equal(k.kursDato, '2026-12-23');
 });
 
 test('uten dato i priser.json eller tidsstempel i aksjer.json: som før', () => {
