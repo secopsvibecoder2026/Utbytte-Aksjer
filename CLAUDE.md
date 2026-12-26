@@ -8887,3 +8887,27 @@ The app had the same gap, but showed no change at all.
   never through the weekday alone.
 
 Tests: `TestKursdagPaaFridag` (4) and `app.test.js` (+3).
+
+## An ad slot without an ad is hidden (2026-12-26)
+
+Found in the full audit of 26 December, the first time a session could load the
+live site with real ads (Playwright through the proxy, certificate check on).
+Auto ads reserve the height before Google knows whether there is an ad. The
+slot stayed empty: 280 px inside `.kurshode` on EQNR and DNB at 1280 px, about
+470 px between the price and the tiles on EQNR on a phone, and above the H1 on
+the front page. Lighthouse mobile on the live site gave a layout shift of 0,389
+on the front page and 0,125 on EQNR; the limit is 0,1. It does not happen on
+every load.
+
+- `style.css` hides `ins.adsbygoogle[data-ad-status="unfilled"]`, Google's own
+  rule. It never touches a filled ad, and no other rule may hide one.
+- Tried on the live front page, DNB and TEL before it was built: no holes and a
+  layout shift of 0,000, one load each.
+- **A filled ad can still land in the price header.** That place is excluded in
+  AdSense by the owner (Ads → Edit → Ad settings → Excluded areas), like the
+  top bar. Renaming `.kurshode` or `.forside-topp` brings the ads back.
+- The browser here sits in the US, so ads and the consent box differ from what a
+  Norwegian visitor sees. `?fc=alwaysshow&fctype=gdpr` forces Google's consent
+  box. Load live pages sparingly and never click an ad.
+
+Tests: `TestTomAnnonseplass` (2).
