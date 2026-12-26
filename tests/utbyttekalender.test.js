@@ -81,3 +81,27 @@ test('CSV bruker semikolon og desimalkomma', () => {
 test('escaping', () => {
   assert.equal(k.kalEsc('<b a="1">&'), '&lt;b a=&quot;1&quot;&gt;&amp;');
 });
+
+test('engelsk: samme skript, engelske ord, tall og datoer', () => {
+  const r = rad({ ticker: 'BWLPG', navn: 'BW LPG', ex: '2026-12-03', kjop: '2026-12-02', betaling: '2026-12-10',
+    belop: 1234.5, valuta: 'NOK', yield: 4.25, sektor: 'Shipping', frekvens: 'Quarterly', side: '/en/stocks/BWLPG/' });
+  const ics = k.kalIcs([r], '20261116T000000Z', 'en').replace(/\r\n /g, '');
+  assert.match(ics, /UID:BWLPG-20261203-en@exday\.no/);
+  assert.match(ics, /SUMMARY:Ex-dividend BW LPG \(BWLPG\) NOK 1\\,234\.50/);
+  assert.match(ics, /Last day to buy with the right to the dividend: 2 Dec 2026\./);
+  assert.match(ics, /URL:https:\/\/exday\.no\/en\/stocks\/BWLPG\//);
+  assert.doesNotMatch(ics, /[æøå]|utbytte|kjøp/i);
+  const csv = k.kalCsv([r], 'en').split('\r\n');
+  assert.equal(csv[1], 'BW LPG,BWLPG,Shipping,1234.5,NOK,4.25,2026-12-03,2026-12-02,2026-12-10,Quarterly,Approved');
+  // Frekvensene sorteres likt på begge språk.
+  const idag = '2026-11-16';
+  const nb = ['Årlig', 'Månedlig', 'Kvartalsvis'], en = ['Annual', 'Monthly', 'Quarterly'];
+  const orden = (l) => l.map((f, i) => rad({ frekvens: f, i })).sort((a, b) => k.kalSammenlign(a, b, 'frekvens', 'asc', idag)).map(x => x.i);
+  assert.deepEqual(orden(nb), orden(en));
+});
+
+test('ordene finnes på begge språk', () => {
+  const nokler = (o) => Object.entries(o).flatMap(([n, v]) =>
+    (v && typeof v === 'object' && !Array.isArray(v) ? [n, ...nokler(v).map(x => `${n}.${x}`)] : [n])).sort();
+  assert.deepEqual(nokler(k.KAL_ORD.en), nokler(k.KAL_ORD.nb));
+});

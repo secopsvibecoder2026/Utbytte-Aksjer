@@ -14017,42 +14017,59 @@ def ex_maaneder(aksjer):
     return ut
 
 
-def _travleste_maaneder(per_mnd, antall=3):
+def _travleste_maaneder(per_mnd, antall=3, navn=None, og=" og "):
     """«mars (38), april (29) og mai (49)»: de travleste, i kalenderrekkefølge."""
+    navn = navn or MAANEDSNAVN.__getitem__
     topp = sorted(sorted(per_mnd, key=lambda m: -len(per_mnd[m]))[:antall])
-    deler = [f"{MAANEDSNAVN[m]} ({len(per_mnd[m])})" for m in topp if per_mnd[m]]
+    deler = [f"{navn(m)} ({len(per_mnd[m])})" for m in topp if per_mnd[m]]
     if not deler:
         return ""
-    return deler[0] if len(deler) == 1 else ", ".join(deler[:-1]) + " og " + deler[-1]
+    return deler[0] if len(deler) == 1 else ", ".join(deler[:-1]) + og + deler[-1]
 
 
-def lag_exmnd_blokk(aksjer, i_dag):
-    """Statisk månedsoversikt til utbyttekalenderen. Ren funksjon."""
-    import html as _html
-    per_mnd = ex_maaneder(aksjer)
-    # Årstallet i overskriften følger søket: neste år fra november, inneværende
-    # år fram til sommeren. Fra juli er det meste av året passert, og da er
-    # spørsmålet «når i året», ikke «når i år».
+def _exmnd_tittel(i_dag):
+    """Årstallet i overskriften følger søket: neste år fra november, inneværende
+    år fram til sommeren. Fra juli er det meste av året passert, og da er
+    spørsmålet «når i året», ikke «når i år»."""
     if i_dag.month >= EXMND_NESTE_AAR_FRA_MND:
-        tittel = f"Når går aksjene ex-utbytte i {i_dag.year + 1}?"
-        intro = (f"De fleste selskapene har ikke annonsert ex-datoene for {i_dag.year + 1} ennå. "
-                 "Oversikten viser i hvilke måneder hver aksje har gått ex de siste årene, "
-                 "og er det beste anslaget til datoene kommer.")
-    else:
-        tittel = (f"Når går aksjene ex-utbytte i {i_dag.year}?" if i_dag.month <= 6
-                  else "Når i året går aksjene ex-utbytte?")
-        intro = ("Kalenderen over viser bare datoer selskapene har annonsert, og de fleste "
-                 "annonserer først med kvartalsrapporten. Oversikten viser i hvilke måneder "
-                 "hver aksje har gått ex de siste årene.")
-    intro += (" En måned er med når aksjen har gått ex i den i minst to av de siste årene, "
-              "og utbyttet kommer på kontoen én til to uker etter ex-datoen.")
-    travlest = _travleste_maaneder(per_mnd)
-    if travlest:
-        intro += f" Flest går ex i {travlest}."
+        return (f"Når går aksjene ex-utbytte i {i_dag.year + 1}?",
+                f"De fleste selskapene har ikke annonsert ex-datoene for {i_dag.year + 1} ennå. "
+                "Oversikten viser i hvilke måneder hver aksje har gått ex de siste årene, "
+                "og er det beste anslaget til datoene kommer.")
+    return (f"Når går aksjene ex-utbytte i {i_dag.year}?" if i_dag.month <= 6
+            else "Når i året går aksjene ex-utbytte?",
+            "Kalenderen over viser bare datoer selskapene har annonsert, og de fleste "
+            "annonserer først med kvartalsrapporten. Oversikten viser i hvilke måneder "
+            "hver aksje har gått ex de siste årene.")
+
+
+EXMND_NB = {
+    "tittel": _exmnd_tittel,
+    "regel": (" En måned er med når aksjen har gått ex i den i minst to av de siste årene, "
+              "og utbyttet kommer på kontoen én til to uker etter ex-datoen."),
+    "travlest": lambda per_mnd: (f" Flest går ex i {t}." if (t := _travleste_maaneder(per_mnd)) else ""),
+    "lenke": lambda a: _tett_lenke(a),
+    "maaned": lambda m: MAANEDSNAVN[m].capitalize(),
+    "antall": lambda n: f'{n} {"aksje" if n == 1 else "aksjer"}',
+    "ingen": "Ingen aksjer har pleid å gå ex i denne måneden.",
+    "vis_alle": lambda n: f"Vis alle {n}",
+    "note": ("Selskaper der et oppkjøp, en fusjon eller en avvikling er meldt, er ikke med. Anslaget bygger "
+             "på historikken og er ingen garanti for at selskapet betaler. Se hvilke måneder dine egne aksjer "
+             'dekker i <a href="/verktoy/utbytteaar/" class="underline">Bygg utbytteåret</a>.'),
+}
+
+
+def lag_exmnd_blokk(aksjer, i_dag, ordbok=None):
+    """Statisk månedsoversikt til utbyttekalenderen, på språket i `ordbok`
+    (EXMND_NB, engelsk.EXMND_EN). Ren funksjon."""
+    o = ordbok or EXMND_NB
+    per_mnd = ex_maaneder(aksjer)
+    tittel, intro = o["tittel"](i_dag)
+    intro += o["regel"] + o["travlest"](per_mnd)
 
     def _lenke(a):
-        navn = _html.escape(_kort_selskapsnavn(a.get("navn") or a["ticker"]))
-        return (f'<a href="/aksjer/{a["ticker"]}/" class="text-green-700 dark:text-green-400 '
+        href, attr, navn = o["lenke"](a)
+        return (f'<a href="{href}"{attr} class="text-green-700 dark:text-green-400 '
                 f'hover:underline">{navn}</a>')
 
     kort = []
@@ -14060,18 +14077,18 @@ def lag_exmnd_blokk(aksjer, i_dag):
         rader = per_mnd[m]
         n = len(rader)
         hode = (f'        <h3 class="font-semibold text-gray-900 dark:text-gray-100">'
-                f'{MAANEDSNAVN[m].capitalize()} <span class="text-xs font-normal text-gray-500 '
-                f'dark:text-gray-400">· {n} {"aksje" if n == 1 else "aksjer"}</span></h3>')
+                f'{o["maaned"](m)} <span class="text-xs font-normal text-gray-500 '
+                f'dark:text-gray-400">· {o["antall"](n)}</span></h3>')
         if not rader:
             kropp = ('        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">'
-                     'Ingen aksjer har pleid å gå ex i denne måneden.</p>')
+                     f'{o["ingen"]}</p>')
         else:
             kropp = (f'        <p class="text-sm mt-1 leading-relaxed">'
                      f'{", ".join(_lenke(a) for a in rader[:EXMND_VIS])}</p>')
             if n > EXMND_VIS:
                 kropp += (
                     '\n        <details class="text-sm mt-2">'
-                    f'<summary class="cursor-pointer py-3 text-green-700 dark:text-green-400">Vis alle {n}</summary>'
+                    f'<summary class="cursor-pointer py-3 text-green-700 dark:text-green-400">{o["vis_alle"](n)}</summary>'
                     f'<p class="mt-1 leading-relaxed">{", ".join(_lenke(a) for a in rader[EXMND_VIS:])}</p>'
                     '</details>')
         kort.append('      <div class="rounded-xl border border-gray-200 dark:border-gray-800 '
@@ -14083,10 +14100,7 @@ def lag_exmnd_blokk(aksjer, i_dag):
         '      <div class="grid gap-3 sm:grid-cols-2">',
         *kort,
         '      </div>',
-        '      <p class="text-xs text-gray-500 dark:text-gray-400 les">Selskaper der et oppkjøp, en '
-        'fusjon eller en avvikling er meldt, er ikke med. Anslaget bygger på historikken og '
-        'er ingen garanti for at selskapet betaler. Se hvilke måneder dine egne aksjer dekker i '
-        '<a href="/verktoy/utbytteaar/" class="underline">Bygg utbytteåret</a>.</p>',
+        f'      <p class="text-xs text-gray-500 dark:text-gray-400 les">{o["note"]}</p>',
         '    </section>',
     ])
 
@@ -14136,12 +14150,9 @@ def oppdater_kalender_maaneder(aksjer, root_dir: str, i_dag=None):
 
 KAL_BETALT_ETTER_DAGER = 31   # uten kjent betalingsdato: betalt når ex-datoen er så gammel
 KAL_NESTE_DAGER = 7
-_KAL_STATUS_TEKST = {"foreslatt": "Foreslått", "vedtatt": "Vedtatt", "betalt": "Betalt"}
 # Rekkefølgen er det leseren trenger først: ex-datoen og kjøpsfristen synes ved
 # 390 px uten å rulle (designrapporten 6.12.2026). Sektor står sist, som på /aksjer/.
-_KAL_KOLONNER = [("selskap", "Aksje"), ("ex", "Ex-dato"), ("kjop", "Kjøp senest"),
-                 ("utbytte", "Utbytte per aksje"), ("yield", "Yield"), ("betaling", "Betaling"),
-                 ("status", "Status"), ("frekvens", "Frekvens"), ("sektor", "Sektor")]
+_KAL_KOLONNER = ["selskap", "ex", "kjop", "utbytte", "yield", "betaling", "status", "frekvens", "sektor"]
 _KAL_TALLKOLONNER = {"utbytte", "yield"}
 
 
@@ -14160,7 +14171,7 @@ def kalender_rader(aksjer, i_dag, aar=None):
         ticker = a.get("ticker") or ""
         if not _TICKER_RE.match(ticker):
             continue
-        felles = {"ticker": ticker, "navn": _kort_selskapsnavn(a.get("navn") or ticker),
+        felles = {"ticker": ticker, "navn": _kort_selskapsnavn(a.get("navn") or ticker), "aksje": a,
                   "sektor": a.get("sektor") or "", "frekvens": a.get("frekvens") or "",
                   "yield": a.get("utbytte_yield") or 0, "mv": a.get("markedsverdi_mrd") or 0}
         utbetalinger = a.get("utbetalinger")
@@ -14285,41 +14296,99 @@ def lag_kalender_hode(rader, i_dag):
     ])
 
 
-def _kal_rad_html(r, data=True):
+def _kal_oppsummering(antall, kommende):
+    passerte = antall - kommende
+    if passerte:
+        return (f"{antall} ex-datoer: {kommende} kommende, tidligste først, "
+                f"og {passerte} passerte, nyeste først.")
+    # de første dagene i januar
+    return "1 kommende ex-dato." if kommende == 1 else f"{kommende} kommende ex-datoer, tidligste først."
+
+
+# Ordene på /utbyttekalender/. engelsk.KALENDER_EN har de samme nøklene, og
+# funksjonene under bygger begge sidene (eieren 26.12.2026).
+KALENDER_NB = {
+    "kolonner": {"selskap": "Aksje", "ex": "Ex-dato", "kjop": "Kjøp senest", "utbytte": "Utbytte per aksje",
+                 "yield": "Yield", "betaling": "Betaling", "status": "Status", "frekvens": "Frekvens",
+                 "sektor": "Sektor"},
+    "status": {"foreslatt": "Foreslått", "vedtatt": "Vedtatt", "betalt": "Betalt"},
+    "lenke": lambda a: _tett_lenke(a),
+    "sektor": lambda s: s,
+    "frekvens": lambda f: f,
+    "dato": lambda d: _kal_dato(d),
+    "kort_dato": lambda d: _kort_dato(d),
+    "belop": lambda b, v: _kal_belop(b, v),
+    "pst": lambda x: _pst(x, 2),
+    "brodsmule": lambda: brodsmule(KALENDER_STI)[0],
+    "h1": lambda i_dag: f"Utbyttekalender {kalenderaar_tekst(i_dag)}",
+    "ingress": ("Du må eie aksjen før ex-datoen for å få utbyttet, så siste dag å kjøpe er børsdagen før. "
+                "Her er alle ex-datoene på Oslo Børs og Euronext Growth i år, med beløp, kjøpsfrist og "
+                "betalingsdato."),
+    "abonner": lambda: kalender_abonnement("https://exday.no/utbyttekalender/exday.ics"),
+    "snarveier": lambda aar: (["Ex-datoer " + str(aar), "Måned for måned", "Ex-datoer " + str(aar - 1)],
+                              "Snarveier i kalenderen"),
+    "uke_tittel": "Ex-datoer de neste sju dagene",
+    "per_aksje": "per aksje",
+    "uten_belop": "beløpet er ikke meldt i kroner ennå",
+    "forslag": " · foreslått, ikke vedtatt",
+    "uke_rad": lambda ex, kjop: f"ex {ex} · kjøp senest {kjop}",
+    "uke_tom": "Ingen ex-datoer de neste sju dagene.",
+    "uke_neste": lambda lenke, dato: f" Neste er {lenke} {dato}.",
+    "uke_videre": ('Se også <a href="/uke/" class="text-green-700 dark:text-green-400 hover:underline">'
+                   "denne uka på Oslo Børs</a> med utbetalinger og rapporter."),
+    "tabell_tittel": lambda aar: f"Alle ex-datoer {aar}",
+    "tabell_navn": lambda aar: f"Ex-datoer på Oslo Børs {aar}",
+    "og": " og ",
+    "oppsummering": _kal_oppsummering,
+    "hentet": lambda h: f" Tallene er hentet {t}." if (t := _hentet_oslo(h)) else "",
+    "note": ("Beløpet er per aksje og står i valutaen selskapet har meldt. Passerte beløp er i kroner, slik de "
+             "ble utbetalt. Yield er aksjens direkteavkastning på dagens kurs, ikke for den enkelte utbetalingen. "
+             f"«Betalt» uten kjent betalingsdato betyr at ex-datoen er mer enn {KAL_BETALT_ETTER_DAGER} dager gammel."),
+    "fjor_tittel": lambda aar: f"Ex-datoer og utbytte i {aar}",
+    "fjor_intro": lambda aar: (f"Utbyttene som gikk ex i fjor. Datoene for {aar} kommer ofte på omtrent samme tid av "
+                               "året, men beløpene kan bli andre. Yield er dagens direkteavkastning, ikke fjorårets."),
+    "fjor_vis": lambda n, aar: f"Vis alle {n} ex-datoene i {aar}",
+}
+
+
+def _kal_rad_html(r, data=True, ordbok=None):
     """Én rad. `data` er attributtene assets/utbyttekalender.js leser; fjorårets
     tabell har ingen filtre og klarer seg uten."""
     import html as _html
-    navn = _html.escape(r["navn"])
+    o = ordbok or KALENDER_NB
+    href, hl, navn = o["lenke"](r["aksje"])
+    sektor, frekvens = _html.escape(o["sektor"](r["sektor"])), _html.escape(o["frekvens"](r["frekvens"]))
     status = r["status"]
-    attr = (f'data-ticker="{r["ticker"]}" data-navn="{navn}" data-sektor="{_html.escape(r["sektor"])}" '
-            f'data-frekvens="{_html.escape(r["frekvens"])}" data-ex="{r["ex"].isoformat()}" '
+    attr = (f'data-ticker="{r["ticker"]}" data-navn="{_html.escape(r["navn"])}" data-sektor="{sektor}" '
+            f'data-frekvens="{frekvens}" data-ex="{r["ex"].isoformat()}" '
             f'data-kjop="{r["kjop"].isoformat()}" '
             f'data-betaling="{r["betaling"].isoformat() if r["betaling"] else ""}" '
             f'data-belop="{r["belop"] or ""}" data-valuta="{r["valuta"] or ""}" '
             f'data-yield="{round(r["yield"], 2) if r["yield"] else 0}" data-status="{status}"')
-    yield_ = _pst(r["yield"], 2) if r["yield"] else "—"
-    bet = (f'<time datetime="{r["betaling"].isoformat()}">{_kal_dato(r["betaling"])}</time>'
+    yield_ = o["pst"](r["yield"]) if r["yield"] else "—"
+    bet = (f'<time datetime="{r["betaling"].isoformat()}">{o["dato"](r["betaling"])}</time>'
            if r["betaling"] else "—")
     return ((f"<tr {attr}>" if data else "<tr>") +
-            f'<td class="kal-selskap"><a href="/aksjer/{r["ticker"]}/"><span class="tett-ticker">{r["ticker"]}</span>'
+            f'<td class="kal-selskap"><a href="{href}"{hl}><span class="tett-ticker">{r["ticker"]}</span>'
             f'<span class="tett-navn">{navn}</span></a></td>'
-            f'<td><time datetime="{r["ex"].isoformat()}">{_kal_dato(r["ex"])}</time></td>'
-            f'<td><time datetime="{r["kjop"].isoformat()}">{_kal_dato(r["kjop"])}</time></td>'
-            f'<td class="tall">{_kal_belop(r["belop"], r["valuta"])}</td>'
+            f'<td><time datetime="{r["ex"].isoformat()}">{o["dato"](r["ex"])}</time></td>'
+            f'<td><time datetime="{r["kjop"].isoformat()}">{o["dato"](r["kjop"])}</time></td>'
+            f'<td class="tall">{o["belop"](r["belop"], r["valuta"])}</td>'
             f'<td class="tall tett-yield">{yield_}</td>'
             f"<td>{bet}</td>"
-            f'<td class="kal-status kal-status-{status}">{_KAL_STATUS_TEKST[status]}</td>'
-            f'<td>{_html.escape(r["frekvens"]) or "—"}</td>'
-            f'<td class="kal-sektor">{_html.escape(r["sektor"]) or "—"}</td>'
+            f'<td class="kal-status kal-status-{status}">{o["status"][status]}</td>'
+            f'<td>{frekvens or "—"}</td>'
+            f'<td class="kal-sektor">{sektor or "—"}</td>'
             "</tr>")
 
 
-def _kal_hode(sortert=True):
+def _kal_hode(sortert=True, ordbok=None):
+    o = ordbok or KALENDER_NB
     return "".join(
         f'<th scope="col"' + (f' data-kol="{k}"' if sortert else "")
         + (' class="tall"' if k in _KAL_TALLKOLONNER else "")
-        + (' aria-sort="ascending"' if sortert and k == "ex" else "") + f">{tekst}</th>"
-        for k, tekst in _KAL_KOLONNER)
+        + (' aria-sort="ascending"' if sortert and k == "ex" else "") + f">{o['kolonner'][k]}</th>"
+        for k in _KAL_KOLONNER)
 
 
 _KAL_PILLE = ("inline-flex items-center min-h-11 px-4 rounded-full border border-gray-200 dark:border-gray-800 "
@@ -14375,23 +14444,23 @@ def kalender_abonnement(adresse, sprak="nb"):
             '      </details>')
 
 
-def lag_kalender_fjoraar(fjor, i_dag):
+def lag_kalender_fjoraar(fjor, i_dag, ordbok=None):
     """Fjorårets ex-datoer i sin egen tabell under årets. Tom uten rader. Ren funksjon."""
     if not fjor:
         return ""
+    o = ordbok or KALENDER_NB
     aar = i_dag.year - 1
-    rader_html = "\n".join("        " + _kal_rad_html(r, data=False) for r in fjor)
+    rader_html = "\n".join("        " + _kal_rad_html(r, data=False, ordbok=o) for r in fjor)
     return "\n".join([
         '    <section class="space-y-3" aria-labelledby="kal-fjor-tittel">',
-        f'      <h2 id="kal-fjor-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-datoer og utbytte i {aar}</h2>',
-        f'      <p class="text-sm text-gray-600 dark:text-gray-400 les">Utbyttene som gikk ex i fjor. Datoene for '
-        f'{i_dag.year} kommer ofte på omtrent samme tid av året, men beløpene kan bli andre. Yield er dagens direkteavkastning, ikke fjorårets.</p>',
+        f'      <h2 id="kal-fjor-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">{o["fjor_tittel"](aar)}</h2>',
+        f'      <p class="text-sm text-gray-600 dark:text-gray-400 les">{o["fjor_intro"](i_dag.year)}</p>',
         '      <details class="text-sm">'
         '<summary class="cursor-pointer py-3 text-green-700 dark:text-green-400">'
-        f'Vis alle {len(fjor)} ex-datoene i {aar}</summary>',
+        f'{o["fjor_vis"](len(fjor), aar)}</summary>',
         '      <div class="kal-ramme tabell-ramme tett-ramme">',
-        f'      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-datoer på Oslo Børs {aar}">',
-        f"        <thead><tr>{_kal_hode(sortert=False)}</tr></thead>",
+        f'      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="{o["tabell_navn"](aar)}">',
+        f"        <thead><tr>{_kal_hode(sortert=False, ordbok=o)}</tr></thead>",
         "        <tbody>",
         rader_html,
         "        </tbody>",
@@ -14402,99 +14471,78 @@ def lag_kalender_fjoraar(fjor, i_dag):
     ])
 
 
-def lag_kalender_kropp(rader, i_dag, hentet=None, fjor=()):
+def lag_kalender_kropp(rader, i_dag, hentet=None, fjor=(), ordbok=None):
     """Overskrift, forklaring, neste ukes ex-datoer og hele tabellen. Ren funksjon.
 
-    `fjor` er fjorårets rader; de står i en egen blokk, men gir snarveien hit."""
-    import html as _html
-    aar = kalenderaar_tekst(i_dag)
-    tabell_aar = " og ".join(str(a) for a in tabellaar(i_dag))
+    `fjor` er fjorårets rader; de står i en egen blokk, men gir snarveien hit.
+    `ordbok` er ordene på språket siden har (KALENDER_NB, engelsk.KALENDER_EN)."""
+    o = ordbok or KALENDER_NB
+    tabell_aar = o["og"].join(str(a) for a in tabellaar(i_dag))
     slutt = i_dag + datetime.timedelta(days=KAL_NESTE_DAGER)
     uka = [r for r in rader if i_dag < r["ex"] <= slutt]
     kommende = [r for r in rader if r["kommende"]]
-    passerte = len(rader) - len(kommende)
 
     if uka:
         linjer = []
         for r in uka:
-            belop = (f'{_kal_belop(r["belop"], r["valuta"])} per aksje' if r["belop"]
-                     else "beløpet er ikke meldt i kroner ennå")
-            forslag = " · foreslått, ikke vedtatt" if r["status"] == "foreslatt" else ""
+            href, hl, navn = o["lenke"](r["aksje"])
+            belop = (f'{o["belop"](r["belop"], r["valuta"])} {o["per_aksje"]}' if r["belop"]
+                     else o["uten_belop"])
+            forslag = o["forslag"] if r["status"] == "foreslatt" else ""
             linjer.append(
                 '        <li class="kal-uke-rad">'
-                f'<a href="/aksjer/{r["ticker"]}/" class="font-semibold text-gray-900 dark:text-gray-100 hover:underline">'
-                f'{_html.escape(r["navn"])}</a> <span class="text-gray-500 dark:text-gray-400">{r["ticker"]}</span>'
+                f'<a href="{href}"{hl} class="font-semibold text-gray-900 dark:text-gray-100 hover:underline">'
+                f'{navn}</a> <span class="text-gray-500 dark:text-gray-400">{r["ticker"]}</span>'
                 f'<br><span class="text-xs text-gray-600 dark:text-gray-400">{belop} · '
-                f'ex {_kort_dato(r["ex"])} · kjøp senest {_kort_dato(r["kjop"])}{forslag}</span></li>')
+                f'{o["uke_rad"](o["kort_dato"](r["ex"]), o["kort_dato"](r["kjop"]))}{forslag}</span></li>')
         uke_innhold = ('      <ul class="grid gap-3 sm:grid-cols-2 text-sm">\n'
                        + "\n".join(linjer) + "\n      </ul>")
     else:
         neste = next((r for r in rader if r["ex"] > slutt), None)
-        uke_innhold = ('      <p class="text-sm text-gray-600 dark:text-gray-400">Ingen ex-datoer de neste '
-                       'sju dagene.' + (
-                           f' Neste er <a href="/aksjer/{neste["ticker"]}/" class="text-green-700 '
-                           f'dark:text-green-400 hover:underline">{_html.escape(neste["navn"])}</a> '
-                           f'{_kort_dato(neste["ex"])}.' if neste else "") + "</p>")
+        neste_tekst = ""
+        if neste:
+            href, hl, navn = o["lenke"](neste["aksje"])
+            neste_tekst = o["uke_neste"](
+                f'<a href="{href}"{hl} class="text-green-700 dark:text-green-400 hover:underline">{navn}</a>',
+                o["kort_dato"](neste["ex"]))
+        uke_innhold = ('      <p class="text-sm text-gray-600 dark:text-gray-400">'
+                       + o["uke_tom"] + neste_tekst + "</p>")
 
-    hentet_tekst = ""
-    if hentet:
-        try:
-            from zoneinfo import ZoneInfo
-            t = datetime.datetime.fromisoformat(str(hentet).replace("Z", "+00:00"))
-            if t.tzinfo is None:
-                t = t.replace(tzinfo=datetime.timezone.utc)
-            t = t.astimezone(ZoneInfo("Europe/Oslo"))
-            hentet_tekst = f" Tallene er hentet {_kort_dato(t.date())} kl. {t:%H.%M}."
-        except (ValueError, TypeError, ImportError):
-            hentet_tekst = ""
-
-    if passerte:
-        oppsummering = (f"{len(rader)} ex-datoer: {len(kommende)} kommende, tidligste først, "
-                        f"og {passerte} passerte, nyeste først.")
-    else:   # de første dagene i januar
-        n = len(kommende)
-        oppsummering = "1 kommende ex-dato." if n == 1 else f"{n} kommende ex-datoer, tidligste først."
-    hode = _kal_hode()
-    snarvei = ([kalender_snarveier([("kal-tittel", f"Ex-datoer {i_dag.year}"),
-                                    ("exmnd-tittel", "Måned for måned"),
-                                    ("kal-fjor-tittel", f"Ex-datoer {i_dag.year - 1}")],
-                                   "Snarveier i kalenderen")] if fjor else [])
-    rader_html = "\n".join("        " + _kal_rad_html(r) for r in rader)
+    snarvei = []
+    if fjor:
+        tekster, etikett = o["snarveier"](i_dag.year)
+        snarvei = [kalender_snarveier(list(zip(("kal-tittel", "exmnd-tittel", "kal-fjor-tittel"), tekster)),
+                                      etikett)]
+    rader_html = "\n".join("        " + _kal_rad_html(r, ordbok=o) for r in rader)
     return "\n".join([
         '    <div class="space-y-3 max-w-3xl">',
-        '      ' + brodsmule(KALENDER_STI)[0],
-        f'      <h1 class="side-h1">Utbyttekalender {aar}</h1>',
+        '      ' + o["brodsmule"](),
+        f'      <h1 class="side-h1">{o["h1"](i_dag)}</h1>',
         '      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les">'
-        'Du må eie aksjen før ex-datoen for å få utbyttet, så siste dag å kjøpe er børsdagen før. '
-        'Her er alle ex-datoene på Oslo Børs og Euronext Growth i år, med beløp, kjøpsfrist og '
-        'betalingsdato.</p>',
-        kalender_abonnement("https://exday.no/utbyttekalender/exday.ics"),
+        f'{o["ingress"]}</p>',
+        o["abonner"](),
         *snarvei,
         '    </div>',
         '    <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">',
-        '      <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-datoer de neste sju dagene</h2>',
+        f'      <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">{o["uke_tittel"]}</h2>',
         uke_innhold,
-        '      <p class="text-xs text-gray-500 dark:text-gray-400">Se også <a href="/uke/" '
-        'class="text-green-700 dark:text-green-400 hover:underline">denne uka på Oslo Børs</a> med '
-        'utbetalinger og rapporter.</p>',
+        f'      <p class="text-xs text-gray-500 dark:text-gray-400">{o["uke_videre"]}</p>',
         '    </section>',
         '    <section class="space-y-3" aria-labelledby="kal-tittel">',
-        f'      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Alle ex-datoer {tabell_aar}</h2>',
-        f'      <p class="text-sm text-gray-600 dark:text-gray-400 les" id="kal-oppsummering">{oppsummering}{hentet_tekst}</p>',
+        f'      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">{o["tabell_tittel"](tabell_aar)}</h2>',
+        '      <p class="text-sm text-gray-600 dark:text-gray-400 les" id="kal-oppsummering">'
+        f'{o["oppsummering"](len(rader), len(kommende))}{o["hentet"](hentet)}</p>',
         '      <div id="kal-kontroller" class="kal-kontroller" hidden></div>',
         '      <div class="kal-ramme tabell-ramme tett-ramme">',
         '      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" id="kal-tabell">',
-        f'        <caption class="sr-only">Ex-datoer på Oslo Børs {tabell_aar}</caption>',
-        f"        <thead><tr>{hode}</tr></thead>",
+        f'        <caption class="sr-only">{o["tabell_navn"](tabell_aar)}</caption>',
+        f"        <thead><tr>{_kal_hode(ordbok=o)}</tr></thead>",
         '        <tbody id="kal-rader">',
         rader_html,
         "        </tbody>",
         "      </table>",
         "      </div>",
-        '      <p class="text-xs text-gray-500 dark:text-gray-400 les">Beløpet er per aksje og står i '
-        'valutaen selskapet har meldt. Passerte beløp er i kroner, slik de ble utbetalt. Yield er '
-        'aksjens direkteavkastning på dagens kurs, ikke for den enkelte utbetalingen. «Betalt» '
-        f'uten kjent betalingsdato betyr at ex-datoen er mer enn {KAL_BETALT_ETTER_DAGER} dager gammel.</p>',
+        f'      <p class="text-xs text-gray-500 dark:text-gray-400 les">{o["note"]}</p>',
         "    </section>",
     ])
 

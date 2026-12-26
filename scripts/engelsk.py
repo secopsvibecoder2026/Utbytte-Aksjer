@@ -2039,7 +2039,7 @@ def rapportkalender_side_en(aksjer, today, alle=None):
         rader = []
         for h in hs:
             a = h["_aksje"]
-            href, hl, merke = _aksjelenke_en(a["ticker"], a)
+            href, hl, navn = _lenke_aksje(a)
             y_ = a.get("utbytte_yield") or 0
             s = a.get("sektor") or ""
             sektor = (f'<td class="tett-sektor"><a href="{url_sektor_en(s)}">{SEKTOR_EN[s]}</a></td>'
@@ -2048,7 +2048,7 @@ def rapportkalender_side_en(aksjer, today, alle=None):
             ex = a.get("ex_dato") or ""
             rader.append(
                 f'<tr><td><a href="{href}"{hl}><span class="tett-ticker">{a["ticker"]}</span>'
-                f'<span class="tett-navn">{html.escape(kort_navn(a))}{merke}</span></a></td>'
+                f'<span class="tett-navn">{navn}</span></a></td>'
                 f'<td>{_kort_dato_en(datetime.date.fromisoformat(h["dato"]))}</td>'
                 f'<td class="tall tett-yield">{pst(y_) if y_ > 0 else "—"}</td>'
                 f'<td>{dato(ex) if ex >= today.isoformat() else "—"}</td>{sektor}</tr>')
@@ -2298,12 +2298,17 @@ def _forside_artikler_en():
         for slug, cfg, pub in artikler_en()[:fs.FORSIDE_ARTIKLER]])
 
 
+def _deltekst_en(slug, aksjer):
+    """Teksten til en DELTEKSTER-nøkkel, med tellemarkørene fylt."""
+    import oversett
+    tekst = ((oversett.tekster().get("side") or {}).get(slug) or {}).get("tekst") or ""
+    return _fyll_markorer(tekst, fs.antall_verdier(aksjer))
+
+
 def _forside_tekst_en(aksjer, today):
     """Sektorene, verktøyene, artiklene, forklaringen og FAQ: den norske forsidens
     egen HTML med engelsk tekst, gjennom porten i oversett.py."""
-    import oversett
-    tekst = ((oversett.tekster().get("side") or {}).get("forside") or {}).get("tekst") or ""
-    tekst = _fyll_markorer(tekst, fs.antall_verdier(aksjer))
+    tekst = _deltekst_en("forside", aksjer)
     return (tekst.replace("<!--ARTIKLER-->", "\n" + _forside_artikler_en() + "\n")
             .replace("<!--AAR-->", f" {kalenderaar_en(today)}"))
 
@@ -2558,8 +2563,9 @@ _MARKOR = re.compile(r"(<!--N:(\w+)-->)(.*?)(<!--/N-->)", re.S)
 
 
 # Tekst som oversettes gjennom den samme porten, men som ikke er en egen side:
-# forsiden etter «Denne uka», satt inn av forside_side_en() (26.12.2026).
-DELTEKSTER = {"forside": {"nb": "/"}}
+# forsiden etter «Denne uka», satt inn av forside_side_en(), og forklaringen og FAQ
+# under tabellen i kalenderen, satt inn av kalender_side_en() (26.12.2026).
+DELTEKSTER = {"forside": {"nb": "/"}, "kalender": {"nb": "/utbyttekalender/"}}
 SIDEKILDER = {**FASTE_SIDER, **DELTEKSTER}
 
 
@@ -3261,18 +3267,18 @@ def generer_artikler_en(root_dir):
         f.write(artikler_side_en())
 
 
-# ── Utbyttekalenderen (trinn 3, 2026-12-12) ────────────────────────────────
+# ── Utbyttekalenderen (trinn 3, 2026-12-12; lik den norske fra 26.12.2026) ─
 #
-# /en/dividend-calendar/ med de samme radene som /utbyttekalender/
-# (fs.kalender_rader()), som ferdig HTML-tabell uten skript, og en egen
-# abonnerbar .ics-fil på engelsk. Ingenting her trenger oversettelse, så siden
-# finnes alltid. Filter og sortering i assets/utbyttekalender.js er norske og
-# er ikke med.
+# /en/dividend-calendar/ bygges av de samme funksjonene som /utbyttekalender/
+# (fs.lag_kalender_kropp(), fs.lag_exmnd_blokk(), fs.lag_kalender_fjoraar()), med
+# ordene under. Forklaringen, planleggingen og FAQ er den norske sidens egen
+# tekst, oversatt gjennom porten i oversett.py («side kalender»). Søk, filtre og
+# eksport kommer fra det samme skriptet, som leser språket fra <html lang>.
 
 KALENDER_URL = "/en/dividend-calendar/"
 KALENDER_NB = "/utbyttekalender/"
-_KAL_STATUS_EN = {"foreslatt": "Proposed", "vedtatt": "Approved", "betalt": "Paid"}
 _UKEDAG_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+_GRONN_LENKE = 'class="text-green-700 dark:text-green-400 hover:underline"'
 
 
 def kalenderaar_en(today):
@@ -3298,193 +3304,142 @@ def _kort_dato_en(d):
     return f"{_UKEDAG_EN[d.weekday()]} {d.day} {MND_EN[d.month - 1]}"
 
 
-def _kal_tid(d):
-    return f'<time datetime="{d.isoformat()}">{dato(d.isoformat())}</time>' if d else "—"
+def _hentet_oslo_en(hentet):
+    """fs._hentet_oslo() på engelsk: «Sat 26 Dec at 17:18», Oslo-tid."""
+    if not hentet:
+        return ""
+    try:
+        from zoneinfo import ZoneInfo
+        t = datetime.datetime.fromisoformat(str(hentet).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=datetime.timezone.utc)
+        t = t.astimezone(ZoneInfo("Europe/Oslo"))
+        return f"{_kort_dato_en(t.date())} at {t:%H:%M}"
+    except (ValueError, TypeError, ImportError):
+        return ""
 
 
 def _kal_belop_en(r):
     return belop(r["belop"], r["valuta"] or "NOK") if r["belop"] else "—"
 
 
-def _aksjelenke_en(ticker, aksje):
-    """(href, hreflang-attributt, merke) til den engelske siden, ellers den norske."""
-    if aksje and fs.har_engelsk_side(aksje):
-        return url_en(ticker), "", ""
-    return url_nb(ticker), ' hreflang="nb"', " (Norwegian page)"
+def _kal_oppsummering_en(antall, kommende):
+    passerte = antall - kommende
+    if passerte:
+        return (f"{antall} ex-dividend dates: {kommende} upcoming, earliest first, "
+                f"and {passerte} past, most recent first.")
+    return ("1 upcoming ex-dividend date." if kommende == 1
+            else f"{kommende} upcoming ex-dividend dates, earliest first.")
 
 
-def _kal_rad_en(r, aksje):
-    href, hl, merke = _aksjelenke_en(r["ticker"], aksje)
-    sektor = SEKTOR_EN.get(r["sektor"], "")
-    if sektor and fs.engelsk_sektorside(r["sektor"]):
-        sektor = f'<a href="{url_sektor_en(r["sektor"])}">{sektor}</a>'
-    status = r["status"]
-    return (f'<tr><td class="kal-selskap"><a href="{href}"{hl}><span class="tett-ticker">{r["ticker"]}</span>'
-            f'<span class="tett-navn">{html.escape(r["navn"])}{merke}</span></a></td>'
-            f'<td>{_kal_tid(r["ex"])}</td><td>{_kal_tid(r["kjop"])}</td>'
-            f'<td class="tall">{html.escape(_kal_belop_en(r))}</td>'
-            f'<td class="tall tett-yield">{pst(r["yield"]) if r["yield"] else "—"}</td>'
-            f'<td>{_kal_tid(r["betaling"])}</td>'
-            f'<td class="kal-status kal-status-{status}">{_KAL_STATUS_EN[status]}</td>'
-            f'<td>{FREKVENS_EN.get(r["frekvens"], "—")}</td>'
-            f'<td class="kal-sektor tett-sektor">{sektor or "—"}</td></tr>')
+KALENDER_EN = {
+    "kolonner": {"selskap": "Stock", "ex": "Ex-dividend date", "kjop": "Last day to buy",
+                 "utbytte": "Dividend per share", "yield": "Yield", "betaling": "Payment", "status": "Status",
+                 "frekvens": "Frequency", "sektor": "Sector"},
+    "status": {"foreslatt": "Proposed", "vedtatt": "Approved", "betalt": "Paid"},
+    "lenke": _lenke_aksje,
+    "sektor": lambda s: SEKTOR_EN.get(s, ""),
+    "frekvens": lambda f: FREKVENS_EN.get(f, ""),
+    "dato": lambda d: dato(d.isoformat()) if d else "—",
+    "kort_dato": _kort_dato_en,
+    "belop": lambda b, v: html.escape(_kal_belop_en({"belop": b, "valuta": v})),
+    "pst": pst,
+    "brodsmule": lambda: _smule([("Dividend calendar", KALENDER_URL)])[0],
+    "h1": lambda i_dag: f"Dividend calendar {kalenderaar_en(i_dag)}",
+    "ingress": ("You must own the shares before the ex-dividend date to receive the dividend, so the last day to "
+                "buy is the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth "
+                "this year, with the amount, the last day to buy and the payment date."),
+    "abonner": lambda: fs.kalender_abonnement("https://exday.no" + KALENDER_URL + "exday.ics", "en"),
+    "snarveier": lambda aar: ([f"Ex-dividend dates {aar}", "Month by month", f"Ex-dividend dates {aar - 1}"],
+                              "Shortcuts in the calendar"),
+    "uke_tittel": "Ex-dividend dates in the next seven days",
+    "per_aksje": "per share",
+    "uten_belop": "no amount in kroner announced yet",
+    "forslag": " · proposed, not yet approved",
+    "uke_rad": lambda ex, kjop: f"ex {ex} · buy by {kjop}",
+    "uke_tom": "No ex-dividend dates in the next seven days.",
+    "uke_neste": lambda lenke, d: f" The next is {lenke} on {d}.",
+    "uke_videre": (f'See also <a href="/en/this-week/" {_GRONN_LENKE}>this week on Oslo Børs</a> with payments '
+                   "and reports."),
+    "tabell_tittel": lambda aar: f"All ex-dividend dates {aar}",
+    "tabell_navn": lambda aar: f"Ex-dividend dates on Oslo Børs {aar}",
+    "og": " and ",
+    "oppsummering": _kal_oppsummering_en,
+    "hentet": lambda h: f" The figures were fetched on {t}." if (t := _hentet_oslo_en(h)) else "",
+    "note": ("The amount is per share, in the currency the company announced. Past amounts are in Norwegian kroner, "
+             "as they were paid. The yield is the stock's dividend yield at today's price, not the yield of the "
+             "single payment. «Paid» without a known payment date means the ex-dividend date is more than "
+             f"{fs.KAL_BETALT_ETTER_DAGER} days old."),
+    "fjor_tittel": lambda aar: f"Ex-dividend dates and dividends in {aar}",
+    "fjor_intro": lambda aar: (f"The dividends that went ex last year. The dates for {aar} often come at about the "
+                               "same time of year, but the amounts can differ. The yield is today's dividend yield, "
+                               "not last year's."),
+    "fjor_vis": lambda n, aar: f"Show all {n} ex-dividend dates in {aar}",
+}
+
+
+def _exmnd_tittel_en(i_dag):
+    if i_dag.month >= fs.EXMND_NESTE_AAR_FRA_MND:
+        return (f"When do the stocks go ex-dividend in {i_dag.year + 1}?",
+                f"Most companies have not announced their ex-dividend dates for {i_dag.year + 1} yet. The overview "
+                "shows in which months each stock has gone ex in recent years, and is the best estimate until the "
+                "dates come.")
+    return (f"When do the stocks go ex-dividend in {i_dag.year}?" if i_dag.month <= 6
+            else "When in the year do the stocks go ex-dividend?",
+            "The calendar above shows only dates the companies have announced, and most announce them with the "
+            "quarterly report. The overview shows in which months each stock has gone ex in recent years.")
+
+
+def _exmnd_travlest_en(per_mnd):
+    t = fs._travleste_maaneder(per_mnd, navn=lambda m: MND_LANG_EN[m - 1], og=" and ")
+    return f" Most go ex in {t}." if t else ""
+
+
+EXMND_EN = {
+    "tittel": _exmnd_tittel_en,
+    "regel": (" A month is included when the stock has gone ex in it in at least two of the recent years, and the "
+              "dividend reaches the account one to two weeks after the ex-dividend date."),
+    "travlest": _exmnd_travlest_en,
+    "lenke": _lenke_aksje,
+    "maaned": lambda m: MND_LANG_EN[m - 1],
+    "antall": lambda n: f'{n} {"stock" if n == 1 else "stocks"}',
+    "ingen": "No stocks have usually gone ex in this month.",
+    "vis_alle": lambda n: f"Show all {n}",
+    "note": ("Companies with an announced takeover, merger or wind-up are left out. The estimate builds on the history "
+             "and is no guarantee that the company will pay. See which months your own stocks cover in "
+             + (f'<a href="/verktoy/utbytteaar/" hreflang="nb" class="underline">Build your dividend year</a> '
+                "(in Norwegian).")),
+}
 
 
 def kalender_side_en(aksjer, today, hentet=None):
     """Hele /en/dividend-calendar/ som HTML."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    per_ticker = {a.get("ticker"): a for a in aksjer}
-    rader = fs.kalender_rader(aksjer, today)
-    aar = kalenderaar_en(today)
-    tabell_aar = " and ".join(str(a) for a in fs.tabellaar(today))
-    fjor = fs.kalender_fjorrader(aksjer, today)
-    slutt = today + datetime.timedelta(days=fs.KAL_NESTE_DAGER)
-    uka = [r for r in rader if today < r["ex"] <= slutt]
-    kommende = sum(1 for r in rader if r["kommende"])
-
-    if uka:
-        linjer = []
-        for r in uka:
-            href, hl, merke = _aksjelenke_en(r["ticker"], per_ticker.get(r["ticker"]))
-            bel = (f"{html.escape(_kal_belop_en(r))} per share" if r["belop"]
-                   else "no amount in kroner announced yet")
-            forslag = " · proposed, not yet approved" if r["status"] == "foreslatt" else ""
-            linjer.append(
-                '        <li class="kal-uke-rad">'
-                f'<a href="{href}"{hl} class="kal-navn font-semibold text-gray-900 dark:text-gray-100 '
-                f'hover:underline">{html.escape(r["navn"])}</a>{merke} '
-                f'<span class="text-gray-500 dark:text-gray-400">{r["ticker"]}</span>'
-                f'<br><span class="text-xs text-gray-600 dark:text-gray-400">{bel} · '
-                f'ex {_kort_dato_en(r["ex"])} · buy by {_kort_dato_en(r["kjop"])}{forslag}</span></li>')
-        uke = ('      <ul class="grid gap-3 sm:grid-cols-2 text-sm">\n'
-               + "\n".join(linjer) + "\n      </ul>")
-    else:
-        neste = next((r for r in rader if r["ex"] > slutt), None)
-        tekst = ""
-        if neste:
-            href, hl, merke = _aksjelenke_en(neste["ticker"], per_ticker.get(neste["ticker"]))
-            tekst = (f' The next is <a href="{href}"{hl} class="text-green-700 dark:text-green-400 '
-                     f'hover:underline">{html.escape(neste["navn"])}</a>{merke} on '
-                     f'{_kort_dato_en(neste["ex"])}.')
-        uke = ('      <p class="text-sm text-gray-600 dark:text-gray-400">No ex-dividend dates in '
-               'the next seven days.' + tekst + "</p>")
-
-    hentet_tekst = f" Figures fetched {hentet_dato(hentet)}." if hentet_dato(hentet) else ""
-    hode = "".join(
-        '<th scope="col"' + (' class="tall"' if k in ("utbytte", "yield") else "") + f">{t}</th>"
-        for k, t in (("aksje", "Stock"), ("ex", "Ex-dividend date"), ("kjop", "Last day to buy"),
-                     ("utbytte", "Dividend per share"), ("yield", "Yield"), ("betaling", "Payment"),
-                     ("status", "Status"), ("frekvens", "Frequency"), ("sektor", "Sector")))
-    tabell = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in rader)
-    passerte = len(rader) - kommende
-    if passerte:
-        oppsummering = (f"{len(rader)} ex-dividend dates: {kommende} upcoming, earliest first, "
-                        f"and {passerte} past, most recent first.")
-    else:   # de første dagene i januar
-        oppsummering = ("1 upcoming ex-dividend date." if kommende == 1
-                        else f"{kommende} upcoming ex-dividend dates, earliest first.")
-    snarvei = fjor_html = ""
-    if fjor:
-        snarvei = "\n" + fs.kalender_snarveier(
-            [("kal-tittel", f"Ex-dividend dates {today.year}"),
-             ("kal-fjor-tittel", f"Ex-dividend dates {today.year - 1}")], "Shortcuts in the calendar")
-        fjor_rader = "\n".join(_kal_rad_en(r, per_ticker.get(r["ticker"])) for r in fjor)
-        fjor_html = f"""
-    <section class="space-y-3" aria-labelledby="kal-fjor-tittel">
-      <h2 id="kal-fjor-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates and dividends in {today.year - 1}</h2>
-      <p class="text-sm text-gray-600 dark:text-gray-400 les">These dividends went ex last year. The dates
-      for {today.year} often come at about the same time of year, but the amounts can differ. The
-      yield is today's dividend yield, not last year's.</p>
-      <details class="text-sm"><summary class="cursor-pointer py-3 text-green-700 dark:text-green-400">Show all {len(fjor)} ex-dividend dates in {today.year - 1}</summary>
-      <div class="kal-ramme tabell-ramme tett-ramme">
-      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {today.year - 1}">
-      <thead><tr>{hode}</tr></thead>
-      <tbody>
-{fjor_rader}
-      </tbody></table></div></details>
-    </section>"""
-    smule, ld = _smule([("Dividend calendar", KALENDER_URL)])
-    lenke = 'class="text-green-700 dark:text-green-400 hover:underline"'
-    ekstra = []
-    if har_fast_side_en(EX_ARTIKKEL):
-        ekstra.append(f'New to this? Read <a href="/en/{EX_ARTIKKEL}/" {lenke}>what the '
-                      'ex-dividend date is and how T+2 settlement works</a>.')
-    if har_fast_side_en(VEDTAK_ARTIKKEL):
-        ekstra.append(f'Why the calendar fills up from February, and what «Proposed» means: '
-                      f'<a href="/en/{VEDTAK_ARTIKKEL}/" {lenke}>how dividends are proposed and '
-                      'approved</a>.')
-    ekstra.append('Most dividends are announced with the quarterly results. See when each company '
-                  f'reports in the <a href="{RAPPORTKALENDER_URL}" {lenke}>report calendar</a>.')
-    uka_lenke = ""
-    if har_fast_side_en("this-week"):
-        uka_lenke = ('      <p class="text-xs text-gray-500 dark:text-gray-400">See also '
-                     f'<a href="/en/this-week/" {lenke}>this week on Oslo Børs</a> with payments '
-                     'and reports.</p>\n')
-    ekstra_html = "\n".join(
-        f'      <p class="text-sm text-gray-600 dark:text-gray-400 les">{t}</p>' for t in ekstra)
-    # Samme oppbygging og klasser som lag_kalender_kropp() på /utbyttekalender/
-    # (designreviewet 21.12.2026): topp, kort med de neste sju dagene, tabellen.
-    innhold = f"""<main class="side-bred py-6 space-y-8 kal-side">
-    <div class="space-y-3 max-w-3xl">
-      {smule}
-      <h1 class="side-h1">Dividend calendar {aar}</h1>
-      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed les">You must
-      own the shares before the ex-dividend date to receive the dividend, so the last day to buy is
-      the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth this
-      year, with the amount per share, the last day to buy and the payment date. The money usually
-      reaches the account one to two weeks after the ex-dividend date.</p>
-{fs.kalender_abonnement('https://exday.no' + KALENDER_URL + 'exday.ics', 'en')}{snarvei}
-    </div>
-    <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">
-      <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates in the next seven days</h2>
-{uke}
-{uka_lenke}    </section>
-    <section class="space-y-3" aria-labelledby="kal-tittel">
-      <h2 id="kal-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">All ex-dividend dates {tabell_aar}</h2>
-      <p class="text-sm text-gray-600 dark:text-gray-400 les">{oppsummering}{hentet_tekst}</p>
-      <div class="kal-ramme tabell-ramme tett-ramme">
-      <table class="kal-tabell tett-tabell tabell-fast tett-stablet" aria-label="Ex-dividend dates on Oslo Børs {tabell_aar}">
-      <thead><tr>{hode}</tr></thead>
-      <tbody>
-{tabell}
-      </tbody></table></div>
-      <p class="text-xs text-gray-500 dark:text-gray-400 les">The dividend is per share, in the
-      currency the company announced. Past amounts are in Norwegian kroner, as they were paid. The
-      yield is the stock's annual dividend at today's price, not the yield of the single payment.
-      «Paid» without a known payment date means the ex-dividend date is more than
-      {fs.KAL_BETALT_ETTER_DAGER} days old. Investors outside Norway pay withholding tax on the
-      dividend; each company page explains it.</p>
-    </section>{fjor_html}
-    <section class="space-y-3">
-{ekstra_html}
-    </section>
-  </main>"""
+    rader, fjor = fs.kalender_rader(aksjer, today), fs.kalender_fjorrader(aksjer, today)
+    tekst = _deltekst_en("kalender", aksjer)
+    _, ld = _smule([("Dividend calendar", KALENDER_URL)])
+    innhold = "\n".join([
+        '<main class="side-bred py-6 space-y-8">',
+        fs.lag_kalender_kropp(rader, today, hentet, fjor, KALENDER_EN),
+        fs.lag_exmnd_blokk(aksjer, today, EXMND_EN),
+        fs.lag_kalender_fjoraar(fjor, today, KALENDER_EN),
+        tekst,
+        "  </main>"])
     return _dokument(kalender_tittel_en(today), kalender_meta_en(today), KALENDER_URL,
-                     KALENDER_NB, ld, innhold, ramme=False, ekstra_head=_KALENDER_STIL)
-
-
-_KALENDER_STIL = """
-  <style>
-    /* CSS_BASIS og CSS har ulagde regler for h2, p og a som ellers slår
-       Tailwind-klassene og gjør siden ulik /utbyttekalender/. */
-    .kal-side h2 { font-size: 1.125rem; line-height: 1.75rem; margin: 0; }
-    .kal-side p { line-height: revert-layer; }
-    .kal-side a.kal-navn { color: #111827; text-decoration: none; }
-    .dark .kal-side a.kal-navn { color: #f3f4f6; }
-    .kal-side a.kal-navn:hover { text-decoration: underline; }
-  </style>"""
+                     KALENDER_NB, ld, innhold, ramme=False, stil="\n", ekstra_ld=_faq_ld(tekst),
+                     ekstra_head="\n  <script>document.documentElement.classList.add('kal-js')</script>",
+                     ekstra_skript='\n<script src="/assets/utbyttekalender.js" defer></script>')
 
 
 def kalender_ics_en(aksjer, today):
     """Abonnerbar kalender på engelsk, samme form som fs.lag_kalender_ics()."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    per_ticker = {a.get("ticker"): a for a in aksjer}
     linjer = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//exday.no//Dividend calendar//EN",
               "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Dividend calendar exday.no",
               "X-PUBLISHED-TTL:PT12H"]
     for r in sorted(fs.kalender_rader(aksjer, today), key=lambda r: (r["ex"], r["ticker"])):
         ex = r["ex"]
-        href = _aksjelenke_en(r["ticker"], per_ticker.get(r["ticker"]))[0]
+        href = _lenke_aksje(r["aksje"])[0]
         bel = _kal_belop_en(r) if r["belop"] else ""
         beskr = "\n".join(x for x in [
             f"Last day to buy with the right to the dividend: {dato(r['kjop'].isoformat())}.",

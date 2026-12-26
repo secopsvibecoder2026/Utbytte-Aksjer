@@ -1,19 +1,120 @@
 'use strict';
-/* Utbyttekalenderen (/utbyttekalender/), 16.11.2026.
+/* Utbyttekalenderen (/utbyttekalender/ og /en/dividend-calendar/), 16.11.2026.
 
    Tabellen ligger ferdig i HTML-en, skrevet av oppdater_utbyttekalender() i
    fetch_stocks.py. Dette skriptet legger søk, sortering, filtre, favoritter,
    .ics, CSV og månedsvisning oppå radene som finnes. Det henter ingen data og
    bygger aldri tabellen: rader skjules, vises og flyttes, aldri tegnes på nytt.
-   Uten skriptet viser siden hele tabellen. */
+   Uten skriptet viser siden hele tabellen. Språket kommer fra <html lang>, og
+   ordene står i KAL_ORD; sektor og frekvens leses fra radene på sidens språk. */
 
 // ── Rene hjelpere (testes i tests/utbyttekalender.test.js) ──────────────────
 
-const KAL_MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
-  'august', 'september', 'oktober', 'november', 'desember'];
-const KAL_FREKVENS_REKKE = { 'Månedlig': 1, 'Kvartalsvis': 2, 'Halvårlig': 3, 'Årlig': 4, 'Uregelmessig': 5 };
+const KAL_ORD = {
+  nb: {
+    locale: 'nb-NO', sortering: 'nb',
+    mnd: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
+      'august', 'september', 'oktober', 'november', 'desember'],
+    ukedager: ['man', 'tir', 'ons', 'tor', 'fre', 'lør', 'søn'],
+    frekvenser: ['Årlig', 'Halvårlig', 'Kvartalsvis', 'Månedlig', 'Uregelmessig'],
+    status: { foreslatt: 'Foreslått', vedtatt: 'Vedtatt', betalt: 'Betalt' },
+    dato: (iso) => iso.split('-').reverse().join('.'),
+    dag: (d, mnd) => `${d}. ${mnd}`,
+    belop: (n, valuta) => `${kalTall(n, 2, 'nb')} ${valuta}`.trim(),
+    pst: (y) => `${y} %`,
+    exDatoer: (n) => (n === 1 ? 'ex-dato' : 'ex-datoer'),
+    side: (t) => `/aksjer/${t}/`,
+    ics: {
+      prodid: '-//exday.no//Utbyttekalender//NO', navn: 'Utbyttekalender exday.no', uid: '',
+      siste: (d) => `Siste dag å kjøpe med rett på utbyttet: ${d}.`,
+      utbytte: (b) => `Utbytte: ${b} per aksje.`,
+      foreslatt: 'Utbyttet er foreslått, ikke vedtatt.',
+      betaling: (d) => `Betaling: ${d}.`,
+      tittel: (navn, t, b) => `Ex-dato ${navn} (${t})${b ? ` ${b}` : ''}`,
+      varsel: (t) => `Kjøp ${t} senest i morgen for å få utbyttet`,
+      fil: 'utbyttekalender-exday.ics',
+    },
+    csv: {
+      skille: ';', komma: true, fil: 'utbyttekalender',
+      hode: ['Selskap', 'Ticker', 'Sektor', 'Utbytte per aksje', 'Valuta', 'Yield (%)', 'Ex-dato',
+        'Kjøp senest', 'Betaling', 'Frekvens', 'Status'],
+    },
+    ui: {
+      sok: 'Søk etter selskap eller ticker', visning: 'Visning', liste: 'Liste', maaned: 'Måned',
+      filter: 'Filter', periode: 'Periode', aar: 'Hele året', uke: 'Denne uka', nesteuke: 'Neste uke',
+      d30: 'Neste 30 dager', dennemnd: 'Denne måneden', velgmnd: 'Velg måned', vis: 'Vis',
+      kommende: 'Kommende', passerte: 'Passerte', alle: 'Alle', minyield: 'Minste yield',
+      frekvens: 'Frekvens', status: 'Status', sorter: 'Sorter', sKommende: 'Ex-dato, kommende først',
+      sNyeste: 'Ex-dato, nyeste først', sSelskap: 'Selskap A–Å', sUtbytte: 'Høyest utbytte',
+      sYield: 'Høyest yield', sBetaling: 'Betalingsdato', sektor: 'Sektor', mine: 'Bare mine aksjer',
+      mineHint: '(stjernemerket her eller i appen)', nullstill: 'Nullstill filtre',
+      icsAlle: 'Legg visningen i kalenderen (.ics)', csv: 'Last ned CSV', ingen: 'Ingen treff.',
+      ingenNullstill: 'Nullstill søk og filtre', fav: (n) => `Legg ${n} til i mine aksjer`,
+      icsRad: (n) => `Legg ex-datoen for ${n} i kalenderen (.ics)`, icsTittel: 'Legg i kalenderen (.ics)',
+      knapper: 'Mine aksjer og kalender', teller: (a, b, ord) => `Viser ${a} av ${b} ${ord}`,
+      velgdag: 'Velg en dag med ex-datoer for å se dem.', utenBelop: 'beløp ikke meldt',
+      kjopSenest: 'kjøp senest', forrige: 'Forrige måned', neste: 'Neste måned',
+    },
+  },
+  en: {
+    locale: 'en-GB', sortering: 'en',
+    mnd: ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+      'August', 'September', 'October', 'November', 'December'],
+    ukedager: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    frekvenser: ['Annual', 'Semi-annual', 'Quarterly', 'Monthly', 'Irregular'],
+    status: { foreslatt: 'Proposed', vedtatt: 'Approved', betalt: 'Paid' },
+    dato: (iso) => {
+      const [a, m, d] = iso.split('-').map(Number);
+      return `${d} ${KAL_ORD.en.mnd[m - 1].slice(0, 3)} ${a}`;
+    },
+    dag: (d, mnd) => `${d} ${mnd}`,
+    belop: (n, valuta) => `${valuta} ${kalTall(n, 2, 'en')}`.trim(),
+    pst: (y) => `${y}%`,
+    exDatoer: (n) => (n === 1 ? 'ex-dividend date' : 'ex-dividend dates'),
+    side: (t) => `/en/stocks/${t}/`,
+    ics: {
+      prodid: '-//exday.no//Dividend calendar//EN', navn: 'Dividend calendar exday.no', uid: '-en',
+      siste: (d) => `Last day to buy with the right to the dividend: ${d}.`,
+      utbytte: (b) => `Dividend: ${b} per share.`,
+      foreslatt: 'The dividend is proposed, not yet approved.',
+      betaling: (d) => `Payment: ${d}.`,
+      tittel: (navn, t, b) => `Ex-dividend ${navn} (${t})${b ? ` ${b}` : ''}`,
+      varsel: (t) => `Buy ${t} by tomorrow to receive the dividend`,
+      fil: 'dividend-calendar-exday.ics',
+    },
+    csv: {
+      skille: ',', komma: false, fil: 'dividend-calendar',
+      hode: ['Company', 'Ticker', 'Sector', 'Dividend per share', 'Currency', 'Yield (%)', 'Ex-dividend date',
+        'Last day to buy', 'Payment', 'Frequency', 'Status'],
+    },
+    ui: {
+      sok: 'Search by company or ticker', visning: 'View', liste: 'List', maaned: 'Month',
+      filter: 'Filter', periode: 'Period', aar: 'The whole year', uke: 'This week', nesteuke: 'Next week',
+      d30: 'Next 30 days', dennemnd: 'This month', velgmnd: 'Choose a month', vis: 'Show',
+      kommende: 'Upcoming', passerte: 'Past', alle: 'All', minyield: 'Minimum yield',
+      frekvens: 'Frequency', status: 'Status', sorter: 'Sort', sKommende: 'Ex-dividend date, upcoming first',
+      sNyeste: 'Ex-dividend date, latest first', sSelskap: 'Company A–Z', sUtbytte: 'Highest dividend',
+      sYield: 'Highest yield', sBetaling: 'Payment date', sektor: 'Sector', mine: 'Only my stocks',
+      mineHint: '(starred here or in the app)', nullstill: 'Reset filters',
+      icsAlle: 'Add this view to your calendar (.ics)', csv: 'Download CSV', ingen: 'No matches.',
+      ingenNullstill: 'Reset search and filters', fav: (n) => `Add ${n} to my stocks`,
+      icsRad: (n) => `Add the ex-dividend date for ${n} to your calendar (.ics)`, icsTittel: 'Add to calendar (.ics)',
+      knapper: 'My stocks and calendar', teller: (a, b, ord) => `Showing ${a} of ${b} ${ord}`,
+      velgdag: 'Choose a day with ex-dividend dates to see them.', utenBelop: 'no amount announced',
+      kjopSenest: 'buy by', forrige: 'Previous month', neste: 'Next month',
+    },
+  },
+};
+const KAL_FREKVENS_REKKE = {
+  'Månedlig': 1, 'Kvartalsvis': 2, 'Halvårlig': 3, 'Årlig': 4, 'Uregelmessig': 5,
+  'Monthly': 1, 'Quarterly': 2, 'Semi-annual': 3, 'Annual': 4, 'Irregular': 5,
+};
 const KAL_STATUS_REKKE = { foreslatt: 1, vedtatt: 2, betalt: 3 };
-const KAL_STATUS_TEKST = { foreslatt: 'Foreslått', vedtatt: 'Vedtatt', betalt: 'Betalt' };
+
+/** Sidens språk: «en» på de engelske sidene, ellers «nb». */
+function kalSprak() {
+  return typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'nb';
+}
 
 /** Små bokstaver, uten aksenter: «Vår Ærø» → «var aero». */
 function kalNormaliser(s) {
@@ -117,9 +218,9 @@ function kalSammenlign(a, b, kol, retning, idagIso) {
         return 0;
       }
       x = a.ex; y = b.ex; break;
-    case 'selskap': return tegn * a.navn.localeCompare(b.navn, 'nb');
-    case 'ticker': return tegn * a.ticker.localeCompare(b.ticker, 'nb');
-    case 'sektor': return tegn * a.sektor.localeCompare(b.sektor, 'nb');
+    case 'selskap': return tegn * a.navn.localeCompare(b.navn, KAL_ORD[kalSprak()].sortering);
+    case 'ticker': return tegn * a.ticker.localeCompare(b.ticker, KAL_ORD[kalSprak()].sortering);
+    case 'sektor': return tegn * a.sektor.localeCompare(b.sektor, KAL_ORD[kalSprak()].sortering);
     case 'utbytte': x = a.belop; y = b.belop; break;
     case 'yield': x = a.yield; y = b.yield; break;
     case 'kjop': x = a.kjop; y = b.kjop; break;
@@ -143,12 +244,13 @@ function kalIcsTekst(s) {
   return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 }
 
-function kalTall(n, desimaler) {
-  return Number(n).toLocaleString('nb-NO', { minimumFractionDigits: desimaler, maximumFractionDigits: 4 });
+function kalTall(n, desimaler, sprak) {
+  return Number(n).toLocaleString(KAL_ORD[sprak || kalSprak()].locale,
+    { minimumFractionDigits: desimaler, maximumFractionDigits: 4 });
 }
 
-function kalBelopTekst(r) {
-  return r.belop ? `${kalTall(r.belop, 2)} ${r.valuta}`.trim() : '';
+function kalBelopTekst(r, sprak) {
+  return r.belop ? KAL_ORD[sprak || kalSprak()].belop(r.belop, r.valuta) : '';
 }
 
 /** Bretter en linje til høyst 75 byte, som RFC 5545 krever. */
@@ -165,43 +267,45 @@ function kalIcsBrett(linje) {
 }
 
 /** Én heldagshendelse per ex-dato, med påminnelse kl. 09 dagen før siste kjøpsdag. */
-function kalIcs(rader, stempel) {
-  const linjer = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//exday.no//Utbyttekalender//NO',
-    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Utbyttekalender exday.no'];
+function kalIcs(rader, stempel, sprak) {
+  const o = KAL_ORD[sprak || kalSprak()];
+  const linjer = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:${o.ics.prodid}`,
+    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${o.ics.navn}`];
   for (const r of rader) {
     const ex = r.ex.replace(/-/g, '');
     const neste = kalIso(kalLeggTil(new Date(r.ex + 'T00:00:00'), 1)).replace(/-/g, '');
     const dagerFor = Math.round((new Date(r.ex + 'T00:00:00') - new Date(r.kjop + 'T00:00:00')) / 864e5) + 1;
-    const belop = kalBelopTekst(r);
-    const beskr = [`Siste dag å kjøpe med rett på utbyttet: ${r.kjop.split('-').reverse().join('.')}.`,
-      belop ? `Utbytte: ${belop} per aksje.` : '',
-      r.status === 'foreslatt' ? 'Utbyttet er foreslått, ikke vedtatt.' : '',
-      r.betaling ? `Betaling: ${r.betaling.split('-').reverse().join('.')}.` : '',
-      `https://exday.no/aksjer/${r.ticker}/`].filter(Boolean).join('\n');
-    linjer.push('BEGIN:VEVENT', `UID:${r.ticker}-${ex}@exday.no`, `DTSTAMP:${stempel}`,
+    const belop = kalBelopTekst(r, sprak);
+    const side = `https://exday.no${r.side || o.side(r.ticker)}`;
+    const beskr = [o.ics.siste(o.dato(r.kjop)),
+      belop ? o.ics.utbytte(belop) : '',
+      r.status === 'foreslatt' ? o.ics.foreslatt : '',
+      r.betaling ? o.ics.betaling(o.dato(r.betaling)) : '',
+      side].filter(Boolean).join('\n');
+    linjer.push('BEGIN:VEVENT', `UID:${r.ticker}-${ex}${o.ics.uid}@exday.no`, `DTSTAMP:${stempel}`,
       `DTSTART;VALUE=DATE:${ex}`, `DTEND;VALUE=DATE:${neste}`,
-      `SUMMARY:${kalIcsTekst(`Ex-dato ${r.navn} (${r.ticker})${belop ? ` ${belop}` : ''}`)}`,
-      `DESCRIPTION:${kalIcsTekst(beskr)}`, `URL:https://exday.no/aksjer/${r.ticker}/`,
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${kalIcsTekst(`Kjøp ${r.ticker} senest i morgen for å få utbyttet`)}`,
+      `SUMMARY:${kalIcsTekst(o.ics.tittel(r.navn, r.ticker, belop))}`,
+      `DESCRIPTION:${kalIcsTekst(beskr)}`, `URL:${side}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${kalIcsTekst(o.ics.varsel(r.ticker))}`,
       `TRIGGER:-PT${dagerFor * 24 - 9}H`, 'END:VALARM', 'END:VEVENT');
   }
   linjer.push('END:VCALENDAR');
   return linjer.map(kalIcsBrett).join('\r\n') + '\r\n';
 }
 
-/** CSV med semikolon og desimalkomma, som eksporten i appen. */
-function kalCsv(rader) {
+/** CSV med semikolon og desimalkomma på norsk, som eksporten i appen, og med
+    komma og desimalpunktum på engelsk. */
+function kalCsv(rader, sprak) {
+  const o = KAL_ORD[sprak || kalSprak()], skille = o.csv.skille;
   const felt = (s) => {
     const t = String(s ?? '');
-    return /[";\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+    return t.includes(skille) || /["\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
   };
-  const hode = ['Selskap', 'Ticker', 'Sektor', 'Utbytte per aksje', 'Valuta', 'Yield (%)', 'Ex-dato',
-    'Kjøp senest', 'Betaling', 'Frekvens', 'Status'];
-  const linjer = [hode.join(';')];
+  const tall = (x) => (x ? (o.csv.komma ? String(x).replace('.', ',') : String(x)) : '');
+  const linjer = [o.csv.hode.join(skille)];
   for (const r of rader) {
-    linjer.push([r.navn, r.ticker, r.sektor, r.belop ? String(r.belop).replace('.', ',') : '', r.valuta,
-      r.yield ? String(r.yield).replace('.', ',') : '', r.ex, r.kjop, r.betaling, r.frekvens,
-      KAL_STATUS_TEKST[r.status] || r.status].map(felt).join(';'));
+    linjer.push([r.navn, r.ticker, r.sektor, tall(r.belop), r.valuta, tall(r.yield), r.ex, r.kjop,
+      r.betaling, r.frekvens, o.status[r.status] || r.status].map(felt).join(skille));
   }
   return '\ufeff' + linjer.join('\r\n') + '\r\n';
 }
@@ -250,10 +354,11 @@ function kalStart() {
   const kontroller = document.getElementById('kal-kontroller');
   if (!tabell || !tbody || !kontroller) return;
 
+  const o = KAL_ORD[kalSprak()], u = o.ui;
   const idag = new Date();
   const idagIso = kalIso(idag);
   const rader = [...tbody.rows].map((tr, nr) => ({
-    tr, nr, ticker: tr.dataset.ticker, navn: tr.dataset.navn || tr.dataset.ticker,
+    tr, nr, side: tr.querySelector('a')?.getAttribute('href') || '', ticker: tr.dataset.ticker, navn: tr.dataset.navn || tr.dataset.ticker,
     sektor: tr.dataset.sektor || '', frekvens: tr.dataset.frekvens || '', ex: tr.dataset.ex,
     kjop: tr.dataset.kjop, betaling: tr.dataset.betaling || '', belop: tr.dataset.belop ? Number(tr.dataset.belop) : null,
     valuta: tr.dataset.valuta || '', yield: Number(tr.dataset.yield) || 0, status: tr.dataset.status,
@@ -264,7 +369,7 @@ function kalStart() {
       r.status = 'betalt';
       r.tr.dataset.status = 'betalt';
       const celle = r.tr.querySelector('.kal-status');
-      if (celle) { celle.textContent = 'Betalt'; celle.className = 'kal-status kal-status-betalt'; }
+      if (celle) { celle.textContent = o.status.betalt; celle.className = 'kal-status kal-status-betalt'; }
     }
   }
 
@@ -276,64 +381,64 @@ function kalStart() {
   };
 
   let tilstand = kalFraUrl(location.search);
-  const sektorer = [...new Set(rader.map(r => r.sektor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nb'));
+  const sektorer = [...new Set(rader.map(r => r.sektor).filter(Boolean))].sort((a, b) => a.localeCompare(b, o.sortering));
   const maaneder = [...new Set(rader.map(r => r.ex.slice(0, 7)))].sort();
 
   // Kontrollene finnes bare med JavaScript; uten det er tabellen alt som trengs.
   const opt = (v, t, valgt) => `<option value="${v}"${valgt ? ' selected' : ''}>${t}</option>`;
-  const mndNavn = (ym) => { const [a, m] = ym.split('-').map(Number); return `${KAL_MND[m - 1]} ${a}`; };
+  const mndNavn = (ym) => { const [a, m] = ym.split('-').map(Number); return `${o.mnd[m - 1]} ${a}`; };
   kontroller.innerHTML = `
     <div class="kal-sokrad">
-      <label for="kal-sok" class="sr-only">Søk etter selskap eller ticker</label>
-      <input id="kal-sok" type="search" class="kal-felt kal-sokfelt" placeholder="Søk etter selskap eller ticker" autocomplete="off" value="">
-      <div class="kal-visning" role="group" aria-label="Visning">
-        <button type="button" data-visning="liste" class="kal-knapp">Liste</button>
-        <button type="button" data-visning="maaned" class="kal-knapp">Måned</button>
+      <label for="kal-sok" class="sr-only">${u.sok}</label>
+      <input id="kal-sok" type="search" class="kal-felt kal-sokfelt" placeholder="${u.sok}" autocomplete="off" value="">
+      <div class="kal-visning" role="group" aria-label="${u.visning}">
+        <button type="button" data-visning="liste" class="kal-knapp">${u.liste}</button>
+        <button type="button" data-visning="maaned" class="kal-knapp">${u.maaned}</button>
       </div>
     </div>
     <details id="kal-filtre" class="kal-filtre">
-      <summary class="kal-knapp">Filter <span id="kal-filterantall"></span></summary>
+      <summary class="kal-knapp">${u.filter} <span id="kal-filterantall"></span></summary>
       <div class="kal-filtergrid">
-        <label>Periode
+        <label>${u.periode}
           <select id="kal-periode" class="kal-felt">
-            ${opt('aar', 'Hele året')}${opt('uke', 'Denne uka')}${opt('nesteuke', 'Neste uke')}
-            ${opt('30d', 'Neste 30 dager')}${opt('maaned', 'Denne måneden')}${opt('velg', 'Velg måned')}
+            ${opt('aar', u.aar)}${opt('uke', u.uke)}${opt('nesteuke', u.nesteuke)}
+            ${opt('30d', u.d30)}${opt('maaned', u.dennemnd)}${opt('velg', u.velgmnd)}
           </select>
         </label>
-        <label id="kal-mnd-etikett" hidden>Måned
+        <label id="kal-mnd-etikett" hidden>${u.maaned}
           <select id="kal-mnd" class="kal-felt">${maaneder.map(m => opt(m, mndNavn(m))).join('')}</select>
         </label>
-        <label>Vis
-          <select id="kal-tid" class="kal-felt">${opt('kommende', 'Kommende')}${opt('passerte', 'Passerte')}${opt('alle', 'Alle')}</select>
+        <label>${u.vis}
+          <select id="kal-tid" class="kal-felt">${opt('kommende', u.kommende)}${opt('passerte', u.passerte)}${opt('alle', u.alle)}</select>
         </label>
-        <label>Minste yield
-          <select id="kal-yield" class="kal-felt">${[0, 3, 5, 8].map(y => opt(y, y ? `${y} %` : 'Alle')).join('')}</select>
+        <label>${u.minyield}
+          <select id="kal-yield" class="kal-felt">${[0, 3, 5, 8].map(y => opt(y, y ? o.pst(y) : u.alle)).join('')}</select>
         </label>
-        <label>Frekvens
-          <select id="kal-frekvens" class="kal-felt">${opt('', 'Alle')}${['Årlig', 'Halvårlig', 'Kvartalsvis', 'Månedlig', 'Uregelmessig'].map(f => opt(f, f)).join('')}</select>
+        <label>${u.frekvens}
+          <select id="kal-frekvens" class="kal-felt">${opt('', u.alle)}${o.frekvenser.map(f => opt(f, f)).join('')}</select>
         </label>
-        <label>Status
-          <select id="kal-status" class="kal-felt">${opt('', 'Alle')}${opt('foreslatt', 'Foreslått')}${opt('vedtatt', 'Vedtatt')}${opt('betalt', 'Betalt')}</select>
+        <label>${u.status}
+          <select id="kal-status" class="kal-felt">${opt('', u.alle)}${Object.entries(o.status).map(([k, t]) => opt(k, t)).join('')}</select>
         </label>
-        <label>Sorter
+        <label>${u.sorter}
           <select id="kal-sort" class="kal-felt">
-            ${opt('ex:asc', 'Ex-dato, kommende først')}${opt('ex:desc', 'Ex-dato, nyeste først')}
-            ${opt('selskap:asc', 'Selskap A–Å')}${opt('utbytte:desc', 'Høyest utbytte')}
-            ${opt('yield:desc', 'Høyest yield')}${opt('betaling:asc', 'Betalingsdato')}
+            ${opt('ex:asc', u.sKommende)}${opt('ex:desc', u.sNyeste)}
+            ${opt('selskap:asc', u.sSelskap)}${opt('utbytte:desc', u.sUtbytte)}
+            ${opt('yield:desc', u.sYield)}${opt('betaling:asc', u.sBetaling)}
           </select>
         </label>
-        <fieldset class="kal-sektorer"><legend>Sektor</legend>
+        <fieldset class="kal-sektorer"><legend>${u.sektor}</legend>
           ${sektorer.map((s, i) => `<label class="kal-avkrysning"><input type="checkbox" value="${kalEsc(s)}" id="kal-sektor-${i}"> ${kalEsc(s)}</label>`).join('')}
         </fieldset>
-        <label class="kal-avkrysning kal-mine"><input type="checkbox" id="kal-mine"> Bare mine aksjer <span class="kal-hint">(stjernemerket her eller i appen)</span></label>
+        <label class="kal-avkrysning kal-mine"><input type="checkbox" id="kal-mine"> ${u.mine} <span class="kal-hint">${u.mineHint}</span></label>
       </div>
     </details>
     <div class="kal-statuslinje">
       <p id="kal-teller" aria-live="polite"></p>
       <div class="kal-handlinger">
-        <button type="button" id="kal-nullstill" class="kal-knapp">Nullstill filtre</button>
-        <button type="button" id="kal-ics-alle" class="kal-knapp">Legg visningen i kalenderen (.ics)</button>
-        <button type="button" id="kal-csv" class="kal-knapp">Last ned CSV</button>
+        <button type="button" id="kal-nullstill" class="kal-knapp">${u.nullstill}</button>
+        <button type="button" id="kal-ics-alle" class="kal-knapp">${u.icsAlle}</button>
+        <button type="button" id="kal-csv" class="kal-knapp">${u.csv}</button>
       </div>
     </div>`;
   kontroller.hidden = false;
@@ -342,7 +447,7 @@ function kalStart() {
   ingen.id = 'kal-ingen';
   ingen.className = 'kal-ingen';
   ingen.hidden = true;
-  ingen.innerHTML = 'Ingen treff. <button type="button" class="kal-lenkeknapp" id="kal-ingen-nullstill">Nullstill søk og filtre</button>';
+  ingen.innerHTML = `${u.ingen} <button type="button" class="kal-lenkeknapp" id="kal-ingen-nullstill">${u.ingenNullstill}</button>`;
   tabell.parentNode.after(ingen);
 
   const maanedBoks = document.createElement('div');
@@ -360,9 +465,9 @@ function kalStart() {
     const knapper = document.createElement('span');
     knapper.className = 'kal-radknapper';
     knapper.innerHTML =
-      `<button type="button" class="kal-ikon kal-stjerne" data-handling="fav" aria-pressed="false" aria-label="Legg ${kalEsc(r.navn)} til i mine aksjer">` +
+      `<button type="button" class="kal-ikon kal-stjerne" data-handling="fav" aria-pressed="false" aria-label="${kalEsc(u.fav(r.navn))}">` +
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>' +
-      `<button type="button" class="kal-ikon" data-handling="ics" aria-label="Legg ex-datoen for ${kalEsc(r.navn)} i kalenderen (.ics)" title="Legg i kalenderen (.ics)">` +
+      `<button type="button" class="kal-ikon" data-handling="ics" aria-label="${kalEsc(u.icsRad(r.navn))}" title="${u.icsTittel}">` +
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>';
     celle.appendChild(knapper);
   }
@@ -379,7 +484,7 @@ function kalStart() {
   const kolonner = [...tabell.tHead.rows[0].cells];
   const handlingHode = document.createElement('th');
   handlingHode.scope = 'col';
-  handlingHode.setAttribute('aria-label', 'Mine aksjer og kalender');
+  handlingHode.setAttribute('aria-label', u.knapper);
   tabell.tHead.rows[0].appendChild(handlingHode);
   for (const th of kolonner) {
     const knapp = document.createElement('button');
@@ -460,8 +565,7 @@ function kalStart() {
     const aktive = [tilstand.periode !== 'aar', tilstand.tid !== 'kommende', tilstand.sektorer.length > 0,
       tilstand.minYield > 0, !!tilstand.frekvens, !!tilstand.status, tilstand.mine].filter(Boolean).length;
     $('kal-filterantall').textContent = aktive ? `(${aktive})` : '';
-    const ord = rader.length === 1 ? 'ex-dato' : 'ex-datoer';
-    $('kal-teller').textContent = `Viser ${synlige.length} av ${rader.length} ${ord}`;
+    $('kal-teller').textContent = u.teller(synlige.length, rader.length, o.exDatoer(rader.length));
     ingen.hidden = synlige.length > 0;
     $('kal-ics-alle').disabled = synlige.length === 0;
     $('kal-csv').disabled = synlige.length === 0;
@@ -495,19 +599,19 @@ function kalStart() {
       const merker = liste.slice(0, 3).map(r => `<span class="kal-merke">${r.ticker}</span>`).join('') +
         (liste.length > 3 ? `<span class="kal-merke kal-merke-flere">+${liste.length - 3}</span>` : '');
       celler += liste.length
-        ? `<button type="button" class="kal-dag${iso === idagIso ? ' kal-dag-idag' : ''}${iso === valgtDag ? ' kal-dag-valgt' : ''}" data-dag="${iso}" aria-label="${d}. ${KAL_MND[m - 1]}: ${liste.length} ${liste.length === 1 ? 'ex-dato' : 'ex-datoer'}"><span class="kal-dagnr">${d}</span>${merker}</button>`
+        ? `<button type="button" class="kal-dag${iso === idagIso ? ' kal-dag-idag' : ''}${iso === valgtDag ? ' kal-dag-valgt' : ''}" data-dag="${iso}" aria-label="${o.dag(d, o.mnd[m - 1])}: ${liste.length} ${o.exDatoer(liste.length)}"><span class="kal-dagnr">${d}</span>${merker}</button>`
         : `<div class="kal-dag${iso === idagIso ? ' kal-dag-idag' : ''}"><span class="kal-dagnr">${d}</span></div>`;
     }
     const dagListe = valgtDag && perDag[valgtDag]
-      ? `<ul class="kal-dagliste">${perDag[valgtDag].map(r => `<li><a href="/aksjer/${r.ticker}/">${kalEsc(r.navn)}</a> ${r.ticker} · ${kalEsc(kalBelopTekst(r)) || 'beløp ikke meldt'} · kjøp senest ${r.kjop.split('-').reverse().join('.')}</li>`).join('')}</ul>`
-      : '<p class="kal-hint">Velg en dag med ex-datoer for å se dem.</p>';
+      ? `<ul class="kal-dagliste">${perDag[valgtDag].map(r => `<li><a href="${kalEsc(r.side)}">${kalEsc(r.navn)}</a> ${r.ticker} · ${kalEsc(kalBelopTekst(r)) || u.utenBelop} · ${u.kjopSenest} ${o.dato(r.kjop)}</li>`).join('')}</ul>`
+      : `<p class="kal-hint">${u.velgdag}</p>`;
     maanedBoks.innerHTML = `
       <div class="kal-maanedhode">
-        <button type="button" class="kal-knapp" data-mnd="-1" aria-label="Forrige måned">‹</button>
-        <h3>${KAL_MND[m - 1].charAt(0).toUpperCase() + KAL_MND[m - 1].slice(1)} ${aar}</h3>
-        <button type="button" class="kal-knapp" data-mnd="1" aria-label="Neste måned">›</button>
+        <button type="button" class="kal-knapp" data-mnd="-1" aria-label="${u.forrige}">‹</button>
+        <h3>${o.mnd[m - 1].charAt(0).toUpperCase() + o.mnd[m - 1].slice(1)} ${aar}</h3>
+        <button type="button" class="kal-knapp" data-mnd="1" aria-label="${u.neste}">›</button>
       </div>
-      <div class="kal-ukedager" aria-hidden="true"><span>man</span><span>tir</span><span>ons</span><span>tor</span><span>fre</span><span>lør</span><span>søn</span></div>
+      <div class="kal-ukedager" aria-hidden="true">${o.ukedager.map(d => `<span>${d}</span>`).join('')}</div>
       <div class="kal-rutenett">${celler}</div>
       ${dagListe}`;
   }
@@ -578,10 +682,10 @@ function kalStart() {
   $('kal-nullstill').addEventListener('click', nullstill);
   $('kal-ingen-nullstill').addEventListener('click', nullstill);
   $('kal-ics-alle').addEventListener('click', () => {
-    lastNed(kalIcs(synlige, stempel()), 'utbyttekalender-exday.ics', 'text/calendar;charset=utf-8');
+    lastNed(kalIcs(synlige, stempel()), o.ics.fil, 'text/calendar;charset=utf-8');
   });
   $('kal-csv').addEventListener('click', () => {
-    lastNed(kalCsv(synlige), `utbyttekalender-${idagIso}.csv`, 'text/csv;charset=utf-8');
+    lastNed(kalCsv(synlige), `${o.csv.fil}-${idagIso}.csv`, 'text/csv;charset=utf-8');
   });
 
   // Filterpanelet er åpent på store skjermer og lukket på mobil, til brukeren velger selv.
@@ -599,5 +703,5 @@ if (typeof document !== 'undefined') {
 
 if (typeof module !== 'undefined') {
   module.exports = { kalEsc, kalNormaliser, kalAvstand, kalTreffer, kalPeriode, kalPasser, kalSammenlign,
-    kalIcs, kalCsv, kalFraUrl, kalTilUrl, kalIso };
+    kalIcs, kalCsv, kalFraUrl, kalTilUrl, kalIso, KAL_ORD };
 }
