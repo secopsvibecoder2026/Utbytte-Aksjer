@@ -740,6 +740,32 @@ class TestListeneMatcherNorsk(unittest.TestCase):
         self.assertEqual(set(fs.SEKTOROVERSIKT_NB), set(en.SEKTOROVERSIKT_EN))
         self.assertIn(fs.SEKTOROVERSIKT_CSS, side)
 
+    def test_rapportsidene_er_bygget_likt(self):
+        """Den engelske rapportsiden manglet fanene, rutene, «Endring» og «Forrige rapport»."""
+        import kvartalsrapport as kr
+        alle = kr.les_rapporter(ROT)
+        self.assertEqual(set(fs.RAPPORT_NB), set(en.RAPPORT_EN))
+        flere = 0
+        for a in self.data:
+            egne = en.rapporter_en(a["ticker"], alle)
+            if not egne or len(egne) != len(alle[a["ticker"]]):
+                continue
+            nb = fs._rapportside_html(a, alle[a["ticker"]], str(DAG)[:10])
+            side = en.rapport_side_en(a, egne, DAG)
+            self._samme_oppbygning(nb, side)
+            self.assertEqual(nb.count("<th"), side.count("<th"), a["ticker"])
+            punkter = [x[x.index("<main>"):x.index("</main>")].count("<li") for x in (nb, side)]
+            self.assertEqual(*punkter, a["ticker"])
+            if "rapport-flere" in nb:
+                flere += 1
+                self.assertIn("Previous report", side)
+                # Endringen er den samme, bare tallformatet er engelsk.
+                e_nb = re.findall(r'class="endring"><span class="sr-only">[^<]*</span>([^<]+)', nb)
+                e_en = re.findall(r'class="endring"><span class="sr-only">[^<]*</span>([^<]+)', side)
+                rens = lambda x: re.sub(r"[ ,.%\s]", "", x)
+                self.assertEqual([rens(x) for x in e_nb], [rens(x) for x in e_en], a["ticker"])
+        self.assertGreater(flere, 2)
+
     def test_forsiden(self):
         with open(os.path.join(ROT, "index.html"), encoding="utf-8") as f:
             nb = f.read()
