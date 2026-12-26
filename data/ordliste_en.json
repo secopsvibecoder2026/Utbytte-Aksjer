@@ -134,7 +134,9 @@
       "loss provision"
     ],
     "belåningsgrad": [
-      "loan-to-value", "leverage ratio"],
+      "loan-to-value",
+      "leverage ratio"
+    ],
     "ordrereserve": [
       "order backlog",
       "backlog"
@@ -202,7 +204,10 @@
     "Voss Veksel- og Landmandsbank",
     "Bud, Fræna og Hustad Sparebank",
     "Bakke og Gyland Sparebank",
-    "Høland og Setskog Sparebank"
+    "Høland og Setskog Sparebank",
+    "aksje_data",
+    "aksjer_json_cache",
+    "utbytteaar"
   ],
   "tall_unntak": [
     "CET1"
