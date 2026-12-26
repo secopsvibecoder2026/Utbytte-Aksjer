@@ -1011,4 +1011,43 @@ TEKSTER = {
     "Euronext Growth og aksjesparekontoen fra 2027":
         "Euronext Growth and the share savings account from 2027",
     "Les mer": "Read more",
+    # Denne uka og kursbevegelser (lag_uke_liste, lag_bevegelser)
+    "Fra {fra} til {til}: {ex}, {bet} og {rap} hos de norske utbytteaksjene.":
+        "From {fra} to {til}: {ex}, {bet} and {rap} among the Norwegian dividend stocks.",
+    "ingen ex-datoer": "no ex-dividend dates",
+    "én ex-dato": "one ex-dividend date",
+    "{n} ex-datoer": "{n} ex-dividend dates",
+    "ingen utbetalinger": "no payments",
+    "én utbetaling": "one payment",
+    "{n} utbetalinger": "{n} payments",
+    "ingen rapporter": "no reports",
+    "én rapport": "one report",
+    "{n} rapporter": "{n} reports",
+    "Tallene er hentet {tid}.": "Figures fetched {tid}.",
+    "kjøp senest {dag}": "buy by {dag}",
+    "foreslått, ikke vedtatt": "proposed, not approved",
+    "Aksje": "Stock",
+    "Dato": "Date",
+    "Ex-datoer": "Ex-dividend dates",
+    "Kjøp senest børsdagen før for å få utbyttet.":
+        "Buy by the trading day before at the latest to get the dividend.",
+    "Utbetalinger": "Dividend payments",
+    "Pengene kommer på kontoen denne dagen.": "The money reaches your account on this day.",
+    "Kvartalsrapporter": "Quarterly reports",
+    "Utbyttet meldes som regel sammen med rapporten.":
+        "The dividend is usually announced with the report.",
+    'Hele året står i <a href="/utbyttekalender/" class="text-green-700 dark:text-green-400 '
+    'underline">utbyttekalenderen</a>.':
+        'The whole year is in the <a href="/en/dividend-calendar/" class="text-green-700 '
+        'dark:text-green-400 underline">dividend calendar</a>.',
+    "Kursene er ikke hentet ennå. Prøv igjen etter børsåpning.":
+        "The prices have not been fetched yet. Try again after the market opens.",
+    "Endring": "Change",
+    "Endring fra forrige sluttkurs, {naar}.": "Change from the previous close, {naar}.",
+    "Stiger": "Rising",
+    "Uendret": "Unchanged",
+    "Faller": "Falling",
+    "Steg mest": "Biggest gainers",
+    "Falt mest": "Biggest losers",
+    "Alle bevegelser": "All movements",
 }

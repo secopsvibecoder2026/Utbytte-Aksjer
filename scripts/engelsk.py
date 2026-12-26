@@ -883,6 +883,24 @@ class Engelsk(fs.Sprak):
     def lenke(self, a):
         return _lenke_aksje(a)
 
+    def liste_lenke(self, a):
+        return _lenke_aksje(a)
+
+    def ukedag(self, d):
+        return _kort_dato_en(d)
+
+    def lang_ukedag(self, d):
+        return f"{d:%A} {d.day} {MND_LANG_EN[d.month - 1]}"
+
+    def hentet(self, tid):
+        return _hentet_oslo_en(tid)
+
+    def kr(self, x):
+        return belop(x)
+
+    def dagsendring(self, pct):
+        return _endring_celle_en({"pct": pct})
+
     def artikkel(self, slug_nb):
         return next((f"/en/{slug}/" for slug, cfg in FASTE_SIDER.items()
                      if cfg["nb"] == slug_nb and har_fast_side_en(slug)), None)
@@ -2103,23 +2121,6 @@ def generer_forside_en(aksjer, root_dir, today):
 VERKTOY_URL = "/en/tools/"
 ARTIKLER_URL = "/en/articles/"
 
-# Stilen fra /utbyttekalkulator/: regnebokser, verktøylenken og tabeller som
-# ruller sidelengs på mobil.
-_REGNE_STIL = """
-  <style>
-    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .prose th { text-align: left; padding: 0.6rem 0.9rem; background: #f3f4f6; font-weight: 600; border: 1px solid #e5e7eb; }
-    .dark .prose th { background: #1f2937; border-color: #374151; }
-    .prose td { padding: 0.6rem 0.9rem; border: 1px solid #e5e7eb; }
-    .dark .prose td { border-color: #374151; }
-    .regne { border-left: 4px solid #2f7352; background: #f3f7f5; padding: 1rem 1.25rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.7; }
-    .dark .regne { background: #0f251b; border-color: #6fa98a; }
-    .tool-cta { display: flex; align-items: center; gap: 1rem; background: #f3f7f5; border: 1px solid #c6dccf; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.75rem 0; text-decoration: none; color: inherit; }
-    .tool-cta:hover { border-color: #3f8a63; }
-    .dark .tool-cta { background: rgba(27,63,47,0.2); border-color: #214d39; }
-    .tool-cta-icon { width: 2.5rem; height: 2.5rem; background: #3f8a63; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  </style>"""
-
 FASTE_SIDER = {
     "about": {"nb": "/om/", "smule": "About",
               "tittel": "About exday.no: Norwegian dividend stocks | exday.no",
@@ -2142,20 +2143,27 @@ FASTE_SIDER = {
     "explore": {"nb": "/utforsk/", "smule": "Explore",
                 "tittel": "Explore Norwegian dividend stocks | exday.no",
                 "beskr": "Norwegian dividend stocks on Oslo Børs by sector, with the top lists, "
-                         "the dividend calendar and the report calendar.",
-                "data": "utforsk"},
+                         "the dividend calendar and the report calendar."},
     "this-week": {"nb": "/uke/", "smule": "This week",
                   "tittel": "Dividends this week on Oslo Børs | exday.no",
                   "beskr": "Ex-dividend dates, dividend payments and quarterly reports on Oslo Børs "
-                           "in the next two weeks, with the last day to buy.",
-                  "data": "uke"},
+                           "in the next two weeks, with the last day to buy."},
     "movers": {"nb": "/bevegelser/", "smule": "Price movers",
                "tittel": "Price movers among dividend stocks | exday.no",
                "beskr": "The day's biggest gainers and losers among Norwegian dividend stocks on "
-                        "Oslo Børs, with the price and the yield.",
-               "data": "bevegelser"},
+                        "Oslo Børs, with the price and the yield."},
+    "delisted-stocks": {
+        "forelder": ("Stocks", "/en/stocks/"), "nb": "/avnoteringer/", "smule": "Delisted stocks",
+        "tittel": "Delisted dividend stocks on Oslo Børs | exday.no",
+        "beskr": "What happened to the dividend stocks that left Oslo Børs: takeovers, mergers, new tickers "
+                 "and moves to other exchanges, and what a holder should do."},
+    "articles": {
+        "nb": "/artikler/", "smule": "Articles",
+        "tittel": "Articles on dividends and Oslo Børs | exday.no",
+        "beskr": "Guides to Norwegian dividend stocks: ex-dividend dates, yield, tax in Norway, the share "
+                 "savings account, savings banks and shipping."},
     "tools": {
-        "nb": "/verktoy/", "smule": "Tools", "hel": True,
+        "nb": "/verktoy/", "smule": "Tools",
         "tittel": "Dividend calculators and tools | exday.no",
         "beskr": "Free tools for Norwegian dividend stocks: dividend income with reinvestment, dividend tax, "
                  "the dividend year, FIRE, mortgage or investing, and sector weights."},
@@ -2163,7 +2171,6 @@ FASTE_SIDER = {
         "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/sektorrebalansering/", "smule": "Sector rebalancing",
         "tittel": "Sector rebalancing calculator for a portfolio | exday.no",
-        "hel": True,
         "beskr": "Enter what you hold in each sector and your target weights, and see how much to "
                  "buy or sell in each sector to get back on target."},
     "tools/dividend-calculator": {
@@ -2171,40 +2178,38 @@ FASTE_SIDER = {
         "nb": "/verktoy/kalkulator/", "smule": "Dividend calculator",
         "tittel": "Dividend calculator with reinvestment (DRIP) | exday.no",
         "beskr": "Project dividend income and portfolio value year by year, with or without "
-                 "reinvesting the dividend, your own tax rate and inflation.",
-        "hel": True},
+                 "reinvesting the dividend, your own tax rate and inflation."},
     # Regner med norske regler for aksjonærer bosatt i Norge, også på engelsk.
     "tools/dividend-tax": {
-        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/utbytteskatt/", "smule": "Dividend tax",
         "tittel": "Norwegian dividend tax calculator with shielding deduction",
         "beskr": "Pick a share and what you paid. The calculator fetches the dividends and works out the "
                  "shielding deduction and the tax for residents of Norway."},
     "tools/dividend-year": {
-        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/utbytteaar/", "smule": "Build your dividend year",
         "tittel": "Build a dividend year: which months pay? | exday.no",
         "beskr": "Add Norwegian dividend stocks and see which months of the year have an ex-dividend date, "
                  "and which are empty. Based on the past twelve months."},
     "tools/fire-calculator": {
-        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/fire-kalkulator/", "smule": "FIRE calculator",
         "tittel": "FIRE calculator for dividend investors in Norway",
         "beskr": "How large a portfolio do you need to live off the dividends, and how many years does it take "
                  "to save it? Calculated with Norwegian tax."},
     "tools/mortgage-vs-investing": {
-        "forelder": ("Tools", VERKTOY_URL), "hel": True,
+        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/verktoy/huslan-vs-investering/", "smule": "Mortgage vs investing",
         "tittel": "Pay down the mortgage or invest? Calculator for Norway",
         "beskr": "Compare paying down a Norwegian mortgage with investing the same amount in shares, with the "
                  "interest deduction and share tax included."},
     "how-to-calculate-dividends": {
-        "forelder": ("Tools", VERKTOY_URL),
         "nb": "/utbyttekalkulator/", "smule": "How to calculate dividends",
         "tittel": "How to calculate dividend income yourself | exday.no",
         "beskr": "The formulas behind dividend income, with worked examples: annual dividend, "
                  "tax in Norway and abroad, and what reinvesting does over 20 years.",
-        "head": _REGNE_STIL},
+        },
     # Artikler (trinn 6, 2026-12-20): én per PR. Den norske artikkelen markerer
     # teksten som oversettes med EN-KILDE; stilen leses fra den norske siden.
     "articles/what-is-the-ex-dividend-date": {
@@ -2292,12 +2297,15 @@ _MARKOR = re.compile(r"(<!--N:(\w+)-->)(.*?)(<!--/N-->)", re.S)
 # under tabellen i kalenderen, satt inn av kalender_side_en() (26.12.2026).
 DELTEKSTER = {"forside": {"nb": "/"}, "kalender": {"nb": "/utbyttekalender/"}}
 SIDEKILDER = {**FASTE_SIDER, **DELTEKSTER}
+# Det eneste i et skjema som er ulikt: kildeskatten for lesere i utlandet i stedet for
+# satsen for bosatte i Norge.
+VERDIER_EN = {"tools/dividend-calculator": [('id="k-skatt" type="number" value="37.84"',
+                                             'id="k-skatt" type="number" value="25"')]}
 
 
 # ── Sider som er den norske siden, oversatt i ett stykke (26.12.2026) ────────
-# `hel` i FASTE_SIDER: hele <main> fra den norske siden er kilden, også skjemaer og
-# tabellhoder, og den engelske siden får samme <main>, samme <style> og de samme
-# skriptene. Da kan de to ikke gli fra hverandre. Blokkene datajobben fyller,
+# Hele <main> fra den norske siden er kilden, også skjemaer og tabellhoder, og den
+# engelske siden får samme <main>, samme <style> og de samme skriptene. Da kan de to ikke gli fra hverandre. Blokkene datajobben fyller,
 # står som <!--BLOKK:NAVN--> i oversettelsen og bygges av HEL_BLOKKER, og skriptene
 # inne i siden står som <!--SKRIPT-->.
 _HEL_BLOKK = re.compile(r"<!--([A-ZÆØÅ-]+):START-->.*?<!--\1:SLUTT-->", re.S)
@@ -2312,16 +2320,16 @@ def _norsk_fil(nb):
         return ""
 
 
-def _hel_deler(nb):
+def _hel_deler(nb, t=None):
     """Den norske siden delt i det den engelske trenger: klassene på <main>, teksten,
     skriptene i den, <style>, skriptfilene i <head> og skriptene etter innholdet."""
-    t = _norsk_fil(nb)
+    t = _norsk_fil(nb) if t is None else t
     m = re.search(r"<main\b([^>]*)>(.*?)</main>", t, re.S)
     if not m:
         return None
     tekst = _HEL_BLOKK.sub(lambda b: f"<!--BLOKK:{b.group(1)}-->" if b.group(1) in HEL_BLOKKER else b.group(0),
                            m.group(2))
-    tekst = re.sub(r'\s*<nav class="brodsmule".*?</nav>', "", tekst, flags=re.S)
+    tekst = re.sub(r'<nav class="brodsmule".*?</nav>', "<!--SMULE-->", tekst, count=1, flags=re.S)
     hode, hale = t.split("</head>", 1)[0], t[m.end():]
     return {
         "main": m.group(1), "skript": _HEL_SKRIPT.findall(tekst),
@@ -2330,73 +2338,33 @@ def _hel_deler(nb):
         "hode": "".join("\n  " + s for s in re.findall(r'<script src="/assets/[^"]+"(?: defer)?></script>', hode)
                         if "consent.js" not in s),
         "hale": "".join("\n  " + s for s in _HEL_SKRIPT.findall(hale) if "/assets/meny.js" not in s),
-        "app": '"WebApplication"' in hode, "faq": '"FAQPage"' in hode,
+        "topp": 'id="tilbake-topp"' in hale, "app": '"WebApplication"' in hode, "faq": '"FAQPage"' in hode,
     }
 
 
-def _hel_side(slug, cfg, tekst, aksjer, today):
-    d = _hel_deler(cfg["nb"])
-    skript = iter(d["skript"])
-    tekst = _fyll_markorer(tekst, fs.antall_verdier(aksjer))
-    tekst = re.sub(r"<!--SKRIPT-->", lambda m: next(skript), tekst)
-    tekst = re.sub(r"<!--BLOKK:([A-ZÆØÅ-]+)-->", lambda m: HEL_BLOKKER[m.group(1)](aksjer, today), tekst)
-    smule, ld = _smule(([cfg["forelder"]] if cfg.get("forelder") else []) + [(cfg["smule"], f"/en/{slug}/")])
-    ekstra_ld = _faq_ld(tekst) if d["faq"] else []
-    if d["app"]:
-        ekstra_ld.append({"@type": "WebApplication", "name": cfg["smule"], "url": f"https://exday.no/en/{slug}/",
-                          "description": cfg["beskr"], "applicationCategory": "FinanceApplication",
-                          "operatingSystem": "Web", "inLanguage": "en",
-                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"},
-                          "publisher": {"@id": "https://exday.no/#organisasjon"}})
-    return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
-                     f'<main{d["main"]}>\n{smule}\n{tekst}\n</main>', ramme=False, stil="\n",
-                     ekstra_head=d["hode"] + d["stil"], ekstra_ld=ekstra_ld,
-                     ekstra_skript="\n" + TIL_TOPPEN_HEL + d["hale"])
-
-
-def norsk_side_kilde(slug):
-    """Innholdet i den norske siden som oversettes: <body> uten menyen,
-    brødsmulen, skript, stil og bunnteksten, og med tellemarkørene tømt, så et
-    nytt antall aksjer ikke gjør oversettelsen utdatert."""
+def norsk_side_kilde(slug, side=None):
+    """Teksten som oversettes: alt i <main> på den norske siden (eller blokkene mellom
+    EN-KILDE for DELTEKSTER). Det datajobben fyller, og skriptene, står som markører,
+    så et nytt tall ikke gjør oversettelsen utdatert. `side` er en annen utgave av
+    den norske filen enn den på disk (oversett_side.py leser gamle fra git)."""
     nb = SIDEKILDER[slug]["nb"]
-    if SIDEKILDER[slug].get("hel"):
-        d = _hel_deler(nb)
-        if not d:
-            return ""
-        t = _MARKOR.sub(lambda m: m.group(1) + m.group(4), d["tekst"])
-        t = re.sub(r"<!--(?!N:|/N|SKRIPT-->|BLOKK:).*?-->", "", t, flags=re.S)
-        return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
-    t = _norsk_fil(nb)
+    side = _norsk_fil(nb) if side is None else side
+    if slug in DELTEKSTER:
+        t = "\n".join(re.findall(r"<!--EN-KILDE:START-->(.*?)<!--EN-KILDE:SLUTT-->", side, flags=re.S))
+        t = _HEL_SKRIPT.sub("", t)
+    else:
+        t = (_hel_deler(nb, side) or {}).get("tekst", "")
     if not t:
         return ""
-    deler = re.findall(r"<!--EN-KILDE:START-->(.*?)<!--EN-KILDE:SLUTT-->", t, flags=re.S)
-    if deler:
-        # Sider der resten bygges av data (uke, bevegelser, utforsk): bare den
-        # håndskrevne teksten oversettes.
-        t = "\n".join(deler)
-    else:
-        t = t.split("<body", 1)[-1].split(">", 1)[-1]
-        t = re.split(r"<footer\b", t, 1)[0]
-    t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", t, flags=re.S)
-    # Hoppankeret hører til menyen (`_site_nav_html()`), ikke til teksten.
-    t = re.sub(r'\s*<span id="etter-menyen"[^>]*></span>', "", t)
-    t = re.sub(r'<nav class="site-nav".*?</nav>\s*(?:</div>\s*)?', "", t, flags=re.S)
-    t = re.sub(r'<nav class="brodsmule".*?</nav>', "", t, flags=re.S)
-    # <main> rundt hele siden er ramme, ikke tekst; den engelske får sin i _kropp().
-    t = re.sub(r'\s*<main id="innhold">|\s*</main><!--/innhold-->', "", t)
-    # Lenken «In English» på den norske siden hører ikke til teksten som oversettes.
-    t = re.sub(r'\s*<p class="til-engelsk".*?</p>', "", t, flags=re.S)
-    t = re.sub(r'<nav\b[^>]*aria-label="(?:Main menu|Hovedmeny)".*?</nav>', "", t, flags=re.S)
     t = _MARKOR.sub(lambda m: m.group(1) + m.group(4), t)
-    # Tallblokkene i kalenderguiden bygges på engelsk (frekvens_blokker_en()), så
-    # innholdet er ikke kilde; ellers ble oversettelsen utdatert ved hver kjøring.
+    # Tallblokkene i kalenderguiden bygges på engelsk (frekvens_blokker_en()).
     t = fs._FREKV_MONSTER.sub(lambda m: f"<!--FREKV:{m.group(1)}--><!--/FREKV-->", t)
     # Artikkelkortene på forsiden bygges av de engelske artiklene, og årstallet i
     # lenken til kalenderen settes ved hver kjøring.
     t = re.sub(r"<!--ARTIKLER:START-->.*?<!--ARTIKLER:SLUTT-->", "<!--ARTIKLER-->", t, flags=re.S)
     if slug == "forside":
         t = re.sub(r"(utbyttekalender) \d{4}(?: og \d{4})?", r"\1<!--AAR-->", t)
-    t = re.sub(r"<!--(?!N:|/N|FREKV:|/FREKV|ARTIKLER-->|AAR-->).*?-->", "", t, flags=re.S)
+    t = re.sub(r"<!--(?!N:|/N|FREKV:|/FREKV|ARTIKLER-->|AAR-->|SKRIPT-->|BLOKK:|SMULE-->).*?-->", "", t, flags=re.S)
     return re.sub(r"[ \t]+\n", "\n", re.sub(r"\n\s*\n+", "\n\n", t)).strip()
 
 
@@ -2555,183 +2523,57 @@ def frekvens_blokker_en(grupper, dato_tekst=""):
 
 
 def fast_side_en(slug, aksjer, today=None):
-    """Den engelske faste siden som HTML, eller "" uten oversettelse."""
+    """Den engelske faste siden som HTML, eller "" uten oversettelse: den norske siden
+    med teksten byttet ut. Klassene, stilen og skriptene leses fra den norske."""
     import oversett
     rad = (oversett.tekster().get("side") or {}).get(slug) or {}
-    if not rad.get("tekst"):
-        return ""
     cfg = FASTE_SIDER[slug]
-    if cfg.get("hel"):
-        return _hel_side(slug, cfg, rad["tekst"], aksjer, today or datetime.date.today())
-    innhold = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
-    if "<!--FREKV:" in innhold:
+    d = _hel_deler(cfg["nb"])
+    if not rad.get("tekst") or not d:
+        return ""
+    today = today or datetime.date.today()
+    skript = iter(d["skript"])
+    tekst = _fyll_markorer(rad["tekst"], fs.antall_verdier(aksjer))
+    if "<!--FREKV:" in tekst:
         blokker = frekvens_blokker_en(fs.frekvensfordeling(aksjer, today), _data_dato_en())
-        innhold = fs._FREKV_MONSTER.sub(
-            lambda m: f"<!--FREKV:{m.group(1)}-->{blokker.get(m.group(1), '')}<!--/FREKV-->", innhold)
-    if cfg.get("data"):
-        topp, bunn = _DATABLOKKER[cfg["data"]](aksjer, today or datetime.date.today())
-        innhold = f"{topp}\n{innhold}\n{bunn}"
+        tekst = fs._FREKV_MONSTER.sub(
+            lambda m: f"<!--FREKV:{m.group(1)}-->{blokker.get(m.group(1), '')}<!--/FREKV-->", tekst)
+    tekst = re.sub(r"<!--SKRIPT-->", lambda m: next(skript), tekst)
+    tekst = re.sub(r"<!--BLOKK:([A-ZÆØÅ-]+)-->", lambda m: HEL_BLOKKER[m.group(1)](aksjer, today), tekst)
     forelder = cfg.get("forelder") or (("Articles", ARTIKLER_URL) if cfg.get("artikkel") else None)
-    smule, ld = _smule(([forelder] if forelder else [])
-                       + [(cfg["smule"], f"/en/{slug}/")])
-    head, ekstra_ld = cfg.get("head", ""), (_faq_ld(innhold) if slug == "faq" else [])
+    smule, ld = _smule(([forelder] if forelder else []) + [(cfg["smule"], f"/en/{slug}/")])
+    assert tekst.count("<!--SMULE-->") <= 1
+    tekst = tekst.replace("<!--SMULE-->", smule)
+    ekstra_ld = _faq_ld(tekst) if d["faq"] else []
     if cfg.get("artikkel"):
-        stil, artikkel_ld = _artikkel_deler(slug, cfg)
-        head += stil
-        ekstra_ld = ekstra_ld + [artikkel_ld]
+        ekstra_ld.append(_artikkel_ld(slug, cfg))
+    if d["app"]:
+        ekstra_ld.append({"@type": "WebApplication", "name": cfg["smule"], "url": f"https://exday.no/en/{slug}/",
+                          "description": cfg["beskr"], "applicationCategory": "FinanceApplication",
+                          "operatingSystem": "Web", "inLanguage": "en",
+                          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"},
+                          "publisher": {"@id": "https://exday.no/#organisasjon"}})
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
-                     f"  {smule}\n{innhold}", adsense=cfg.get("adsense", True),
-                     ekstra_head=head, ekstra_ld=ekstra_ld or None,
-                     ekstra_skript=cfg.get("skript", ""))
+                     f'<main{d["main"]}>\n{tekst}\n</main>', ramme=False, stil="\n",
+                     adsense=cfg.get("adsense", True),
+                     ekstra_head=cfg.get("head", "") + d["hode"] + d["stil"], ekstra_ld=ekstra_ld,
+                     ekstra_skript="\n" + (TIL_TOPPEN_HEL if d["topp"] else "") + d["hale"])
 
 
-def _artikkel_deler(slug, cfg):
-    """Stilen og Article-JSON-LD for en oversatt artikkel. Stilen er den norske
-    artikkelens egen <style>, så de to ser like ut; datoene leses fra den norske
+def _artikkel_ld(slug, cfg):
+    """Article-JSON-LD for en oversatt artikkel. Datoene leses fra den norske
     artikkelens JSON-LD, så de følger når den norske oppdateres."""
-    sti = os.path.join(ROT, cfg["nb"].strip("/"), "index.html")
-    try:
-        with open(sti, encoding="utf-8") as f:
-            t = f.read()
-    except OSError:
-        t = ""
-    m = re.search(r"<style>.*?</style>", t, flags=re.S)
-    stil = "\n  " + m.group(0) if m else ""
-    datoer = {k: (re.search(rf'"{k}":\s*"([\d-]+)"', t) or [None, None])[1]
-              for k in ("datePublished", "dateModified")}
+    t = _norsk_fil(cfg["nb"])
     url = f"https://exday.no/en/{slug}/"
     ld = {"@type": "Article", "headline": cfg["artikkel"], "description": cfg["beskr"][:155],
           "url": url, "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": url},
           "author": {"@type": "Organization", "name": "exday.no"},
           "publisher": {"@id": "https://exday.no/#organisasjon"}}
-    ld.update({k: v for k, v in datoer.items() if v})
-    return stil, ld
-
-
-_H1 = '  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">{}</h1>'
-_INGRESS = '  <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 les">{}</p>'
-_H2 = '    <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-3">{}</h2>'
-_LENKE = "text-green-700 dark:text-green-400 hover:underline"
-
-
-def _yield_celle(a, pris=None):
-    rate = fs._arsrate_til_liste(a) if a else 0
-    pris = pris or (a or {}).get("pris") or 0
-    return pst(rate / pris * 100) if rate and pris > 0 else "–"
-
-
-def _aksjecelle(a):
-    href, sprak, navn = _lenke_aksje(a)
-    return (f'<td><a href="{href}"{sprak}><span class="tett-ticker">{a["ticker"]}</span>'
-            f'<span class="tett-navn">{navn}</span></a></td>')
-
-
-def _liten_tabell(etikett, hode, rader):
-    tall = ' class="tall"'
-    th = "".join(f'<th scope="col"{tall if i else ""}>{h}</th>' for i, h in enumerate(hode))
-    return "\n".join([
-        f'    <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" '
-        f'aria-label="{html.escape(etikett)}">', f"      <thead><tr>{th}</tr></thead>", "      <tbody>",
-        *rader, "      </tbody>", "    </table></div>"])
-
-
-def _uke_blokk(aksjer, today):
-    """/en/this-week/: de neste to ukene, fra fs.uka_hendelser() som forsiden."""
-    h = fs.uka_hendelser(aksjer, today, dager=14)
-    slutt = today + datetime.timedelta(days=14)
-    deler = [_H1.format("Dividends this week on Oslo Børs"),
-             _INGRESS.format(f"Ex-dividend dates, payments and quarterly reports from {dato(today.isoformat())} "
-                             f"to {dato(slutt.isoformat())}, the earliest first. Built from the same data as "
-                             f'the <a href="{KALENDER_URL}" class="{_LENKE}">dividend calendar</a>.')]
-
-    def seksjon(tittel, forklaring, rader, datocelle):
-        if not rader:
-            return ""
-        linjer = []
-        for r in rader:
-            a = _finn(aksjer, r["ticker"], r["navn"])
-            linjer.append(f"        <tr>{_aksjecelle(a)}"
-                          f'<td class="tall">{datocelle(r)}</td><td class="tall tett-yield">{_yield_celle(a)}</td></tr>')
-        return "\n".join(['  <section class="mb-8">', _H2.format(tittel),
-                          f'    <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">{forklaring}</p>',
-                          _liten_tabell(tittel, ["Stock", "Date", "Yield"], linjer), "  </section>"])
-
-    def ex_dato(r):
-        t = f"{dato(str(r['dato']))}<br><span class=\"tett-merk\">buy by {dato(str(r['kjop_senest']))}</span>"
-        if r.get("belop"):
-            t += f'<br><span class="tett-merk">NOK {nf(r["belop"])}</span>'
-        return t + ('<br><span class="tett-merk">proposed, not approved</span>' if r.get("forslag") else "")
-
-    biter = [
-        seksjon("Ex-dividend dates", "Buy by the trading day before at the latest to get the dividend.",
-                h["ex"], ex_dato),
-        seksjon("Dividend payments", "The money reaches your account on this day.", h["utbetaling"],
-                lambda r: dato(str(r["dato"])) + (f'<br><span class="tett-merk">NOK {nf(r["belop"])}</span>'
-                                                  if r.get("belop") else "")),
-        seksjon("Quarterly reports", "The next dividend is usually announced with the report.", h["rapport"],
-                lambda r: dato(str(r["dato"]))),
-    ]
-    biter = [b for b in biter if b]
-    if not biter:
-        biter = ['  <p class="text-sm text-gray-600 dark:text-gray-400 mb-8">No known ex-dividend dates, '
-                 "payments or reports in the next two weeks.</p>"]
-    return "\n".join(deler + biter), ""
-
-
-def _bevegelser_blokk(aksjer, today):
-    """/en/movers/: dagens endring fra data/priser.json, bare den nyeste børsdagen."""
-    priser = fs._priser_fra_disk() or {}
-    per = {a["ticker"]: a for a in aksjer if a.get("ticker")}
-    rader = [(t, p) for t, p in priser.items()
-             if t in per and isinstance(p, dict) and p.get("dato") and p.get("pris")]
-    nyeste = max((p["dato"] for _, p in rader), default="")
-    rader = sorted(((t, p) for t, p in rader if p["dato"] == nyeste and p.get("endring_pct") is not None),
-                   key=lambda x: -x[1]["endring_pct"])
-    deler = [_H1.format("Price movers among dividend stocks")]
-    if not rader:
-        deler.append(_INGRESS.format("No price data is available yet."))
-        return "\n".join(deler), ""
-    opp = [x for x in rader if round(x[1]["endring_pct"], 2) > 0]
-    ned = [x for x in rader if round(x[1]["endring_pct"], 2) < 0][::-1]
-    flat = len(rader) - len(opp) - len(ned)
-    dag = "today" if nyeste == today.isoformat() else f"on {dato(nyeste)}"
-    deler.append(_INGRESS.format(
-        f"Change in price {dag} for the dividend stocks on exday.no: {len(opp)} rose, {len(ned)} fell and "
-        f"{flat} were unchanged. This page is updated a few times a day, so a stock page "
-        f"can show a newer price. Prices from Yahoo Finance and Euronext."))
-
-    def linjer(utvalg):
-        return [f"        <tr>{_aksjecelle(per[t])}"
-                f'<td class="tall tett-idag">{_endring_celle_en({"pct": p["endring_pct"]})}</td>'
-                f'<td class="tall">{nf(p["pris"])}</td>'
-                f'<td class="tall tett-yield">{_yield_celle(per[t], p["pris"])}</td></tr>' for t, p in utvalg]
-
-    hode = ["Stock", "Change", "Price (NOK)", "Yield"]
-    for tittel, utvalg in ((f"Biggest gainers {dag}", opp[:10]), (f"Biggest losers {dag}", ned[:10]),
-                           ("All movements", rader)):
-        if utvalg:
-            deler += ['  <section class="mb-8">', _H2.format(tittel), _liten_tabell(tittel, hode, linjer(utvalg)),
-                      "  </section>"]
-    return "\n".join(deler), ""
-
-
-def _utforsk_blokk(aksjer, today):
-    """/en/explore/: tittel og ingress over teksten, sektorkortene og listene under."""
-    topp = "\n".join([_H1.format("Explore Norwegian dividend stocks"), _INGRESS.format(
-        f"<!--N:aksjer-->{fs.antall_i_katalog(aksjer)}"
-        f"<!--/N--> Norwegian stocks on {_markedsplass_en(aksjer)} with dividend data, ex-dividend dates "
-        "and history, sorted by sector.")])
-    lenker = [(f"/en/stocks/{s}/", t) for s, t in (
-        ("highest-yield", "Highest dividend yield"), ("dividend-growth", "Dividend growth"),
-        ("consistent-dividends", "Consistent dividends"), ("lowest-payout", "Lowest payout ratio"))]
-    lenker += [(KALENDER_URL, "Dividend calendar"), (RAPPORTKALENDER_URL, "Report calendar"),
-               ("/en/this-week/", "Dividends this week"), ("/en/movers/", "Price movers"),
-               ("/en/stocks/", "All stocks")]
-    liste = "\n".join(f'      <li><a href="{u}" class="{_LENKE}">{t}</a></li>' for u, t in lenker)
-    bunn = "\n".join([_sektorkort_en(aksjer, lenke=False).replace("side-bred ", ""),
-                      '  <section class="mb-10">', _H2.format("Lists and calendars"),
-                      f'    <ul class="space-y-2 text-sm">\n{liste}\n    </ul>', "  </section>"])
-    return topp, bunn
+    for k in ("datePublished", "dateModified"):
+        m = re.search(rf'"{k}":\s*"([\d-]+)"', t)
+        if m:
+            ld[k] = m.group(1)
+    return ld
 
 
 def _json_i_siden(id_, rader):
@@ -2773,10 +2615,11 @@ BYGG_EN = {
 HEL_BLOKKER = {
     "SKATTEDATA": _skattedata_blokk,
     "BYGGDATA": lambda aksjer, today: _json_i_siden("by-data", _bygg_rader(aksjer, today)),
+    "UKE-LISTE": lambda aksjer, today: fs.lag_uke_liste(aksjer, today, fs.DATA_SIST_OPPDATERT, EN),
+    "BEV-LISTE": lambda aksjer, today: fs.lag_bevegelser(aksjer, *fs._priser_med_tid(ROT), EN),
     "BYGGMND": lambda aksjer, today: fs.lag_bygg_maaneder(_bygg_rader(aksjer, today), BYGG_EN),
 }
 
-_DATABLOKKER = {"uke": _uke_blokk, "bevegelser": _bevegelser_blokk, "utforsk": _utforsk_blokk}
 
 
 def generer_faste_sider_en(aksjer, root_dir):
@@ -2798,59 +2641,12 @@ def generer_faste_sider_en(aksjer, root_dir):
     return laget
 
 
-_KORT = ("group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 "
-         "p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all")
-# Sidens egen h2-regel ligger utenfor @layer og slår Tailwind-klassene, og
-# kortet er en lenke. Kortene skal se ut som på /artikler/.
-_VERKTOY_STIL = """
-  <style>
-    a.verktoy-kort { color: inherit; text-decoration: none; }
-    a.verktoy-kort h2 { font-size: 1rem; font-weight: 600; margin: 0; color: #111827; }
-    .dark a.verktoy-kort h2 { color: #f3f4f6; }
-    a.verktoy-kort:hover h2 { color: #275f45; }
-    .dark a.verktoy-kort:hover h2 { color: #6fa98a; }
-  </style>"""
-
-
-# ── Artikkeloversikten (2026-12-22) ────────────────────────────────────────
-#
-# /en/articles/ viser artiklene som finnes på engelsk, nyeste først etter
-# datePublished i den norske. Kortene bygges av FASTE_SIDER, så en ny oversatt
-# artikkel står der av seg selv.
-
 def artikler_en():
-    """[(slug, oppføring, publiseringsdato)] for de oversatte artiklene, nyeste først."""
-    ut = [(slug, cfg, _artikkel_deler(slug, cfg)[1].get("datePublished", ""))
+    """[(slug, oppføring, publiseringsdato)] for de oversatte artiklene, nyeste først.
+    Til kortene på forsiden; oversikten /en/articles/ er den norske oversatt."""
+    ut = [(slug, cfg, _artikkel_ld(slug, cfg).get("datePublished", ""))
           for slug, cfg in FASTE_SIDER.items() if cfg.get("artikkel") and har_fast_side_en(slug)]
     return sorted(ut, key=lambda x: x[2], reverse=True)
-
-
-def artikler_side_en():
-    """/en/articles/ som HTML."""
-    kort = "\n".join(
-        f"""    <a href="/en/{slug}/" class="verktoy-kort {_KORT}">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">{html.escape(cfg["artikkel"])}</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{html.escape(cfg["beskr"])}</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">{dato(pub)}</p>
-    </a>""" for slug, cfg, pub in artikler_en())
-    innhold = f"""{_H1.format("Articles about Norwegian dividend stocks")}
-{_INGRESS.format("Guides to dividends on Oslo Børs: the dates, the tax, the figures and the sectors. "
-                 "They are translated from Norwegian.")}
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-{kort}
-  </div>"""
-    smule, ld = _smule([("Articles", ARTIKLER_URL)])
-    return _dokument("Articles on dividends and Oslo Børs | exday.no",
-                     "Guides to Norwegian dividend stocks: ex-dividend dates, yield, tax in Norway, the share "
-                     "savings account, savings banks and shipping.",
-                     ARTIKLER_URL, "/artikler/", ld, f"  {smule}\n{innhold}", ekstra_head=_VERKTOY_STIL)
-
-
-def generer_artikler_en(root_dir):
-    mappe = os.path.join(root_dir, "en", "articles")
-    os.makedirs(mappe, exist_ok=True)
-    with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
-        f.write(artikler_side_en())
 
 
 # ── Utbyttekalenderen (trinn 3, 2026-12-12; lik den norske fra 26.12.2026) ─
@@ -3094,7 +2890,6 @@ def generer_engelske_sider(aksjer, root_dir, today):
     lister = generer_topplister_en(aksjer, root_dir, today, kurs, priser)
     generer_rapportkalender_en(aksjer, root_dir, today)
     generer_forside_en(aksjer, root_dir, today)
-    generer_artikler_en(root_dir)
     beholdes = {a["ticker"] for a in med} | {"sectors"} | set(lister)
     for navn in os.listdir(ut):
         sti = os.path.join(ut, navn)

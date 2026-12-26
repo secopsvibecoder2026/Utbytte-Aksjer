@@ -34,3 +34,15 @@ test('navn blir tekst, ikke HTML, og ukjent årsrate gir strek', () => {
   assert.match(rad, /&lt;img/);
   assert.match(rad, /tett-yield">–</);
 });
+
+test('raden er på engelsk på den engelske siden, og lenker til norsk når engelsk side mangler', () => {
+  const { bevOrd, BEV_ORD } = require('../assets/bevegelser.js');
+  const o = bevOrd('en');
+  assert.deepEqual(Object.keys(BEV_ORD.nb).sort(), Object.keys(BEV_ORD.en).sort());
+  const g = bevGrupper(PRISER, { ...INFO, BBB: ['BBB (Norwegian page)', 5, '/aksjer/BBB/'] });
+  assert.equal(bevRad(g.opp[0], o), '<tr><td><a href="/en/stocks/AAA/"><span class="tett-ticker">AAA</span><span class="tett-navn">AAA</span></a></td>' +
+    '<td class="tall tett-idag"><span class="tett-opp">+2.35%</span></td><td class="tall">1,434.50</td>' +
+    '<td class="tall tett-yield">0.35%</td></tr>');
+  assert.match(bevRad(g.ned[0], o), /<a href="\/aksjer\/BBB\/" hreflang="nb">/);
+  assert.equal(o.under(new Date(2026, 11, 4), '14:05'), 'Change from the previous close, Friday 4 December. Updated at 14:05.');
+});

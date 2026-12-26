@@ -16,7 +16,12 @@ grunnrenteskatt.
   dem oversettes.
 - **Selskapstekstene** (innledningen i `data/tickers.json`, avsnitt skilt
   med én blank linje). Behold avsnittene.
-- **Ikke** tall, nøkkeltall, datoer, FAQ eller rapporter. Det som har tall,
+- **De faste sidene** (verktøy, artikler, FAQ, om, avnoteringer og resten i
+  `FASTE_SIDER`) er de norske oversatt i ett stykke. `python scripts/oversett_side.py SIDE`
+  skriver bare setningene som er nye eller endret, som «norsk ==> ». Fyll ut det engelske
+  etter pilen og lagre med `--skriv FIL`. Kodene `<a1>`, `<span2>` er lenker og skal stå rundt
+  de samme ordene. Lenkene byttes til de engelske sidene av seg selv.
+- **Ikke** tall, nøkkeltall eller datoer. Det som har tall,
   bygges av `scripts/engelsk.py` fra dataene, med de samme reglene som den
   norske siden. Setningene på aksjesiden står i `scripts/aksjetekster_en.py`,
   med den norske som nøkkel. Rapportene oversettes med `rapport EQNR/2026-Q3`.
