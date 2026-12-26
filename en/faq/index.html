@@ -21,6 +21,32 @@
     gtag('config', 'G-X6C9PERKMB');
   </script>
   <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .dark .section-heading { border-color: #374151; }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::marker { display: none; }
+
+    details summary .chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    details[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
   <title>Dividend stocks on Oslo Børs: frequently asked questions | exday.no</title>
   <meta name="description" content="Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, yield and how exday.no works."/>
   <link rel="canonical" href="https://exday.no/en/faq/"/>
@@ -44,57 +70,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -108,7 +86,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -150,11 +128,11 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">FAQ</span></nav>
-<h1 class="side-h1 mb-2">Frequently asked questions</h1>
+<main id="innhold">
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">FAQ</span></nav>
 
+    <h1 class="side-h1 mb-2">Frequently asked questions</h1>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-12">Answers to the most important questions about dividends, ex-dates, yield, tax and more, written for Norwegian investors. The tax answers apply to people who are tax resident in Norway.</p>
 
     <div class="space-y-3">
@@ -329,32 +307,24 @@
       <h2 class="section-heading">Related pages</h2>
       <ul class="space-y-3">
         <li>
-          <a href="/en/dividend-calendar/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
+          <a href="../utbyttekalender/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Dividend calendar
-          </a>
-          <span class="text-sm text-gray-500 dark:text-gray-400">: upcoming ex-dates and payments</span>
+            Dividend calendar </a> <span class="text-sm text-gray-500 dark:text-gray-400">: upcoming ex-dates and payments</span>
         </li>
         <li>
-          <a href="/en/how-to-calculate-dividends/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
+          <a href="../utbyttekalkulator/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-            Dividend calculator
-          </a>
-          <span class="text-sm text-gray-500 dark:text-gray-400">: estimate the expected dividends from your portfolio</span>
+            Dividend calculator </a> <span class="text-sm text-gray-500 dark:text-gray-400">: estimate the expected dividends from your portfolio</span>
         </li>
         <li>
-          <a href="/en/stocks/highest-yield/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
+          <a href="../aksjer/hoyest-utbytte/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-            Highest dividend yield
-          </a>
-          <span class="text-sm text-gray-500 dark:text-gray-400">: stocks with the highest dividend yield on Oslo Børs</span>
+            Highest dividend yield </a> <span class="text-sm text-gray-500 dark:text-gray-400">: stocks with the highest dividend yield on Oslo Børs</span>
         </li>
         <li>
-          <a href="/en/stocks/consistent-dividends/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
+          <a href="../aksjer/konsistente-utbytteaksjer/" class="inline-flex items-center gap-2 text-sm text-brand-700 dark:text-brand-400 hover:underline font-medium">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-            Consistent dividend stocks
-          </a>
-          <span class="text-sm text-gray-500 dark:text-gray-400">: companies with a long and stable dividend history</span>
+            Consistent dividend stocks </a> <span class="text-sm text-gray-500 dark:text-gray-400">: companies with a long and stable dividend history</span>
         </li>
       </ul>
     </section>
@@ -362,11 +332,13 @@
     <div class="pt-10 mt-10 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-500 dark:text-gray-400 space-y-2">
       <p>The information on this page is intended only as general guidance and is not financial advice. You always invest at your own risk.</p>
       <div class="flex gap-4 pt-1">
-        <a href="/en/explore/" class="hover:text-gray-600 dark:hover:text-gray-400 transition-colors">← Explore</a>
-        <a href="/en/privacy/" class="hover:text-gray-600 dark:hover:text-gray-400 transition-colors">Privacy</a>
+        <a href="/en/explore/" class="hover:text-gray-600 dark:hover:text-gray-400 transition-colors">← Explore</a> <a href="../personvern/" class="hover:text-gray-600 dark:hover:text-gray-400 transition-colors">Privacy</a>
       </div>
     </div>
+
+  </div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -394,6 +366,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>

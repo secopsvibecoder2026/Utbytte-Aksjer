@@ -155,57 +155,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -219,7 +171,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -261,13 +213,14 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Norwegian shipping stocks</span></nav>
-<header class="mb-8">
+<main id="innhold">
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+
+    <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Norwegian shipping stocks</span></nav>
+
+    <header class="mb-8">
       <div class="flex flex-wrap gap-2 mb-3">
-        <span class="sector-badge">Sector</span>
-        <span class="sector-badge badge-strategi">Strategy</span>
+        <span class="sector-badge">Sector</span> <span class="sector-badge badge-strategi">Strategy</span>
       </div>
       <h1 class="side-h1 mb-3">
         Norwegian shipping stocks and dividends: high yields, cycles and risk
@@ -276,8 +229,8 @@
         Oslo Børs has more listed shipping companies than almost any other exchange, and many of them pay out large amounts. The amounts also swing more than in any other sector. Here we look at what the companies have actually paid over the past year, why the dividend from one and the same company can become seven times as large in less than a year or fall by more than 80% from one quarter to the next, and what you can look at instead of P/E.
       </p>
       <p class="text-xs text-gray-500 dark:text-gray-400">6 June 2026 · 13 min read</p>
-      <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-09">9 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
-    </header>
+    <p class="sist-kontrollert text-xs text-gray-500 dark:text-gray-400 mt-1">Facts last checked <time datetime="2026-10-09">9 October 2026</time> · <a href="/en/method/" class="underline hover:no-underline">How the figures are checked</a></p>
+  </header>
 
     <nav class="toc bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 mb-8 text-sm" aria-label="Contents">
       <p class="font-semibold text-gray-700 dark:text-gray-300 mb-2">Contents</p>
@@ -322,7 +275,7 @@
 
       <h3>LNG and LPG</h3>
       <p>
-        Gas carriers transport liquefied natural gas (LNG), which is kept at around minus 162 degrees Celsius, and liquefied petroleum gas (LPG) such as propane and butane. <strong>BW LPG (<a href="/en/stocks/BWLPG/">BWLPG</a>)</strong> describes itself as the world's largest owner and operator of VLGCs, the large LPG ships. <strong>ALNG (<a href="/en/stocks/ALNG/">ALNG</a>)</strong>, formerly Awilco LNG, has two LNG carriers and has not paid a dividend since 2024. Flex LNG was delisted from Oslo Børs in September 2025 and now trades only in New York (see <a href="/avnoteringer/" hreflang="nb">delisted companies</a>, in Norwegian).
+        Gas carriers transport liquefied natural gas (LNG), which is kept at around minus 162 degrees Celsius, and liquefied petroleum gas (LPG) such as propane and butane. <strong>BW LPG (<a href="/en/stocks/BWLPG/">BWLPG</a>)</strong> describes itself as the world's largest owner and operator of VLGCs, the large LPG ships. <strong>ALNG (<a href="/en/stocks/ALNG/">ALNG</a>)</strong>, formerly Awilco LNG, has two LNG carriers and has not paid a dividend since 2024. Flex LNG was delisted from Oslo Børs in September 2025 and now trades only in New York (see <a href="/en/delisted-stocks/">delisted companies</a>, in Norwegian).
       </p>
 
       <h3>Dry bulk</h3>
@@ -353,7 +306,14 @@
 
       <table class="kompakt">
         <thead>
-          <tr><th>Company</th><th class="tall">Yield</th><th class="tall">Paid, 12 months</th><th class="tall">Price 9 Oct</th><th class="tall">Payments</th><th>Segment</th></tr>
+          <tr>
+            <th>Company</th>
+            <th class="tall">Yield</th>
+            <th class="tall">Paid, 12 months</th>
+            <th class="tall">Price 9 Oct</th>
+            <th class="tall">Payments</th>
+            <th>Segment</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>Okeanis (OET)</td><td class="tall">10.2%</td><td class="tall">NOK 91.44</td><td class="tall">NOK 896.00</td><td class="tall">4</td><td>Crude tankers</td></tr>
@@ -383,7 +343,6 @@
         <li><strong>CMB.TECH</strong> has been listed in Oslo only since August 2025. Its distribution in June 2026 was USD 0.20 in dividend and USD 0.44 from the share premium account.</li>
         <li><strong>ALNG</strong> has not paid since 2024, <strong>Jinhui</strong> usually pays once a year, and <strong>Western Bulk</strong> paid nothing for the first and second quarters of 2026.</li>
       </ul>
-
       <p>
         For a private shareholder resident in Norway, repaid capital is normally not taxed when it is paid out. The amount is deducted from the cost basis, and the tax comes as a larger gain when the shares are sold. An ordinary dividend is taxed at an effective 37.84% of the part above the shielding deduction. See <a href="/en/articles/dividends-and-tax-norway/">the article on dividends and tax</a>. If you live elsewhere, your own country's rules decide.
       </p>
@@ -410,7 +369,13 @@
 
       <table class="kompakt">
         <thead>
-          <tr><th>Company</th><th class="tall">3rd qtr<br>2025</th><th class="tall">4th qtr<br>2025</th><th class="tall">1st qtr<br>2026</th><th class="tall">2nd qtr<br>2026</th></tr>
+          <tr>
+            <th>Company</th>
+            <th class="tall">3rd qtr<br>2025</th>
+            <th class="tall">4th qtr<br>2025</th>
+            <th class="tall">1st qtr<br>2026</th>
+            <th class="tall">2nd qtr<br>2026</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>Okeanis</td><td class="tall">0.75</td><td class="tall">1.55</td><td class="tall">2.00</td><td class="tall">5.25</td></tr>
@@ -440,7 +405,10 @@
 
       <table>
         <thead>
-          <tr><th>Year</th><th class="tall">MPCC dividend per share</th></tr>
+          <tr>
+            <th>Year</th>
+            <th class="tall">MPCC dividend per share</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>2021</td><td class="tall">NOK 0.00</td></tr>
@@ -459,6 +427,7 @@
       </p>
 
       <h3>What drives freight rates?</h3>
+
       <p>
         On the <strong>demand side</strong>, both volume and distance count. A detour around Africa ties up a ship for several weeks longer than the voyage through the Suez Canal, and for the market it works as if the fleet had become smaller. On the <strong>supply side</strong>, what matters is the order book, meaning how many ships are under construction, and how many old ships are scrapped. A new ship usually takes two to three years from order to delivery, so supply cannot increase quickly when rates rise.
       </p>
@@ -479,7 +448,11 @@
 
       <table class="kompakt">
         <thead>
-          <tr><th>Period</th><th class="tall">USD/NOK, average</th><th class="tall">USD 1.50 in kroner</th></tr>
+          <tr>
+            <th>Period</th>
+            <th class="tall">USD/NOK, average</th>
+            <th class="tall">USD 1.50 in kroner</th>
+          </tr>
         </thead>
         <tbody>
           <tr><td>2014</td><td class="tall">6.30</td><td class="tall">NOK 9.45</td></tr>
@@ -583,11 +556,9 @@
       <p>
         Many of the companies are registered outside Norway: Stolt-Nielsen, Himalaya Shipping, Jinhui and AHTS Group in Bermuda, Okeanis Eco Tankers and Capital Tankers in the Marshall Islands, Frontline in Cyprus and CMB.TECH in Belgium. Hafnia and BW LPG moved from Bermuda to Singapore in 2024. The company law of the country of registration then applies and not the Norwegian Public Limited Liability Companies Act, so the rules for general meetings and the protection of minority shareholders may differ. Look at who controls the company.
       </p>
-
       <p>
         The home country also decides whether the share can be held in a Norwegian <a href="/en/articles/share-savings-account-ask/">share savings account (ASK)</a>, which private individuals resident in the EEA can open. According to the Norwegian Tax Administration, the account is only for listed shares in companies resident in the EEA. Companies registered in Bermuda or Singapore, such as Stolt-Nielsen, Himalaya Shipping, Jinhui, Hafnia and BW LPG, can therefore not be held there. Shares on Euronext Growth, such as Western Bulk and Stainless Tankers, have not been allowed either. On 14 December 2026 the Norwegian parliament voted to <a href="/en/articles/euronext-growth-share-savings-account/">open the account to such shares</a>, with effect from the 2027 income year. The requirement that the company is resident in the EEA stands.
       </p>
-
       <p>
         The home country may also deduct withholding tax. The Belgian company CMB.TECH stated that its dividend in December 2025 was subject in full to 30% withholding tax unless an exemption or reduction applies, while the part of the June 2026 distribution that came from the share premium account was free of withholding tax. How withholding tax is credited against Norwegian tax is covered in <a href="/en/articles/dividends-and-tax-norway/#utenlandske">the article on dividends and tax</a>.
       </p>
@@ -610,6 +581,7 @@
       <p>
         Shipping is best suited to investors who:
       </p>
+
       <ul>
         <li>understand and accept that the dividend can swing sharply from quarter to quarter and from year to year</li>
         <li>have a <strong>long time horizon</strong> and can sit through weak periods without having to sell</li>
@@ -630,7 +602,52 @@
       </div>
 
     </article>
+
+    <div class="prose text-gray-700 dark:text-gray-300">
+
+      <h2>Read also</h2>
+      <ul class="list-none" style="margin-left:0;padding-left:0;list-style:none;">
+        <li>
+          <a href="/en/articles/dividend-portfolio-sector-weights/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>How to build a dividend portfolio</span> </a>
+        </li>
+        <li>
+          <a href="/en/articles/reinvesting-dividends/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>Reinvesting dividends</span> </a>
+        </li>
+        <li>
+          <a href="/en/articles/dividends-and-tax-norway/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>Dividends and tax in Norway</span> </a>
+        </li>
+        <li>
+          <a href="/en/articles/share-savings-account-ask/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>The share savings account (ASK) for dividend investors</span> </a>
+        </li>
+        <li>
+          <a href="/en/delisted-stocks/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span>Delisted stocks: what happened to the companies?</span> </a>
+        </li>
+      </ul>
+
+      <a href="/en/tools/sector-rebalancing/" class="tool-cta">
+        <div class="tool-cta-icon">
+          <svg width="20" height="20" fill="none" stroke="white" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-700 dark:text-green-400 text-sm">Sector rebalancing tool</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400">Set a target weight for shipping and see what to buy or sell</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -658,6 +675,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>

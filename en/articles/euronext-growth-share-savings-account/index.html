@@ -138,57 +138,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -202,7 +154,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -244,13 +196,14 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
+<main id="innhold">
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Euronext Growth in the ASK account</span></nav>
-<header class="mb-8">
+
+  <header class="mb-8">
     <div class="flex flex-wrap gap-2 mb-4">
-      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span>
-      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">ASK</span>
+      <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span> <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">ASK</span>
     </div>
     <h1 class="side-h1 mb-4">Euronext Growth in the share savings account (ASK) from 2027: what changes</h1>
     <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
@@ -278,7 +231,7 @@
 
     <h2 id="vedtaket">What the Storting decided</h2>
 
-    <p>On 14 December 2026 the Storting, the Norwegian parliament, amended § 10-21 of the Taxation Act (<a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, in Norwegian). In our translation the new sentence reads: "Shares and equity certificates must be listed on a stock exchange or admitted to trading on a multilateral trading facility." It applies from the 2027 income year.</p>
+    <p>On 14 December 2026 the Storting, the Norwegian parliament, amended § 10-21 of the Taxation Act (<a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline">Lovvedtak 20 (2026–2027)</a>, in Norwegian). In our translation the new sentence reads: "Shares and equity certificates must be listed on a stock exchange or admitted to trading on a multilateral trading facility." It applies from the 2027 income year.</p>
 
     <p>A multilateral trading facility is a marketplace with lighter requirements than a stock exchange. Euronext Growth Oslo is one. Oslo Børs and Euronext Expand are regulated markets and count as a stock exchange, so shares there could be held in ASK all along.</p>
 
@@ -326,7 +279,7 @@
           <td>Energy services</td>
         </tr>
         <tr>
-          <td><a href="/aksjer/AFISH/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Arctic Fish</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span></td>
+          <td><a href="/aksjer/AFISH/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">Arctic Fish</a> (NO)</td>
           <td class="tall">None</td>
           <td>None on record</td>
           <td>Aquaculture</td>
@@ -356,13 +309,13 @@
           <td>Financials</td>
         </tr>
         <tr>
-          <td><a href="/aksjer/ISLAX/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Icelandic Salmon</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span></td>
+          <td><a href="/aksjer/ISLAX/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">Icelandic Salmon</a> (NO)</td>
           <td class="tall">None</td>
           <td>None on record</td>
           <td>Aquaculture</td>
         </tr>
         <tr>
-          <td><a href="/aksjer/MAS/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Måsøval</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">SalMar has agreed to buy the main owner's shares</span></td>
+          <td><a href="/aksjer/MAS/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">Måsøval</a> (NO)<br><span class="text-xs text-gray-500 dark:text-gray-400">SalMar has agreed to buy the main owner's shares</span></td>
           <td class="tall">None</td>
           <td>Last in 2024</td>
           <td>Aquaculture</td>
@@ -380,7 +333,7 @@
           <td>Energy services</td>
         </tr>
         <tr>
-          <td><a href="/aksjer/ROMER/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Romerike Sparebank</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">To merge with Skue Sparebank, planned for 1 September 2027</span></td>
+          <td><a href="/aksjer/ROMER/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">Romerike Sparebank</a> (NO)<br><span class="text-xs text-gray-500 dark:text-gray-400">To merge with Skue Sparebank, planned for 1 September 2027</span></td>
           <td class="tall">NOK&nbsp;10.50</td>
           <td>Annual</td>
           <td>Financials</td>
@@ -392,7 +345,7 @@
           <td>Financials</td>
         </tr>
         <tr>
-          <td><a href="/aksjer/STST/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Stainless Tankers</a> <span class="text-xs text-gray-500 dark:text-gray-400">(NO)</span><br><span class="text-xs text-gray-500 dark:text-gray-400">Selling its whole fleet and winding down</span></td>
+          <td><a href="/aksjer/STST/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">Stainless Tankers</a> (NO)<br><span class="text-xs text-gray-500 dark:text-gray-400">Selling its whole fleet and winding down</span></td>
           <td class="tall">NOK&nbsp;5.09</td>
           <td>Quarterly</td>
           <td>Shipping</td>
@@ -503,21 +456,43 @@
 
     <h2 id="kilder">Sources</h2>
 
-    <p>The sources are in Norwegian unless another language is given.</p>
-
     <ul>
-      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
-      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share savings account (ASK)</a>, and Skatte-ABC <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-10</a></li>
-      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2026-09/2026-09-01%20-%20Euronext%20Growth%20Oslo%20Regelbok%20-%20Del%20II%20.pdf" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Euronext Growth Oslo Rule Book, part II</a>, 1 September 2026, sections 2.1.5 and 3.12</li>
+      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
+      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline">share savings account (ASK)</a>, and Skatte-ABC <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline">A-10</a></li>
+      <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2026-09/2026-09-01%20-%20Euronext%20Growth%20Oslo%20Regelbok%20-%20Del%20II%20.pdf" class="text-green-600 dark:text-green-400 hover:underline">Euronext Growth Oslo Rule Book, part II</a>, 1 September 2026, sections 2.1.5 and 3.12</li>
       <li>Euronext: <a href="https://www.euronext.com/sites/default/files/2025-07/Oslo%20Rulebook%20II%20-%20Issuer%20Rules.pdf" class="text-green-600 dark:text-green-400 hover:underline">Oslo Rule Book II</a> (in English), sections 3.1.4 and 4.3.1</li>
-      <li>Taxation Act <a href="https://lovdata.no/lov/1999-03-26-14/§10-21" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§ 10-21</a></li>
-      <li>Securities Trading Act <a href="https://lovdata.no/lov/2007-06-29-75/§4-1" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§§ 4-1 and 4-2</a>, <a href="https://lovdata.no/lov/2007-06-29-75/§5-4" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§§ 5-4 to 5-6</a> and <a href="https://lovdata.no/lov/2007-06-29-75/§6-1" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">§ 6-1</a></li>
-      <li>Nordnet: <a href="https://www.nordnet.no/faq/handel/handelsplassene-vare/euronext-growth" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Euronext Growth</a>, read 22 December 2026</li>
+      <li>Taxation Act <a href="https://lovdata.no/lov/1999-03-26-14/§10-21" class="text-green-600 dark:text-green-400 hover:underline">§ 10-21</a></li>
+      <li>Securities Trading Act <a href="https://lovdata.no/lov/2007-06-29-75/§4-1" class="text-green-600 dark:text-green-400 hover:underline">§§ 4-1 and 4-2</a>, <a href="https://lovdata.no/lov/2007-06-29-75/§5-4" class="text-green-600 dark:text-green-400 hover:underline">§§ 5-4 to 5-6</a> and <a href="https://lovdata.no/lov/2007-06-29-75/§6-1" class="text-green-600 dark:text-green-400 hover:underline">§ 6-1</a></li>
+      <li>Nordnet: <a href="https://www.nordnet.no/faq/handel/handelsplassene-vare/euronext-growth" class="text-green-600 dark:text-green-400 hover:underline">Euronext Growth</a>, read 22 December 2026</li>
       <li>Dividend per share: exday.no, retrieved 21 December 2026</li>
     </ul>
 
   </article>
+
+  <div class="prose">
+    <h2>Read also</h2>
+    <ul class="list-none" style="margin-left:0;padding-left:0;list-style:none;">
+      <li>
+        <a href="/en/articles/share-savings-account-ask/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>The share savings account (ASK) for dividend investors</span> </a>
+      </li>
+      <li>
+        <a href="/en/articles/dividends-and-tax-norway/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Dividends and tax in Norway: 37.84%, the shielding deduction and ASK</span> </a>
+      </li>
+      <li>
+        <a href="/en/articles/savings-banks-oslo-bors/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Savings banks on Oslo Børs</span> </a>
+      </li>
+    </ul>
+  </div>
+
+</div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -545,6 +520,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>

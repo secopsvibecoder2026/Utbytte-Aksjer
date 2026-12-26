@@ -138,57 +138,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -202,7 +154,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -244,10 +196,12 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
+<main id="innhold">
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/articles/">Articles</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Share savings account (ASK)</span></nav>
-<header class="mb-8">
+
+  <header class="mb-8">
     <div class="flex flex-wrap gap-2 mb-4">
       <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#e3eee8;color:#275f45;">Tax</span> <span style="display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;background:#f1f5f9;color:#334155;">Guide</span>
     </div>
@@ -313,11 +267,11 @@
 
     <h3>Dividends from foreign companies</h3>
 
-    <p>If a foreign company deducts withholding tax from the dividend, the Tax Administration treats the tax as withdrawn from the account. If you receive a dividend of NOK 1,000 and NOK 150 is deducted in withholding tax, NOK 850 goes into the account and your deposit falls by NOK 150. You can then withdraw NOK 150 less without tax later. A deduction in Norwegian tax for the withholding tax, called a credit for foreign tax, can become relevant only when you make a taxable withdrawal. How much each country deducts is covered in the article on <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>.</p>
+    <p>If a foreign company deducts withholding tax from the dividend, the Tax Administration treats the tax as withdrawn from the account. If you receive a dividend of NOK 1,000 and NOK 150 is deducted in withholding tax, NOK 850 goes into the account and your deposit falls by NOK 150. You can then withdraw NOK 150 less without tax later. A deduction in Norwegian tax for the withholding tax, called a credit for foreign tax, can become relevant only when you make a taxable withdrawal. How much each country deducts is covered in the article on <a href="/en/articles/dividends-and-tax-norway/#utenlandske" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>.</p>
 
     <h3>When the company returns capital</h3>
 
-    <p>Some companies on Oslo Børs make a return of paid-in capital instead of paying a dividend. In an ordinary account that is free of tax when the money arrives, and the cost basis of the shares falls. In ASK the difference does not matter. The money goes into the account, the deposit does not change, and the amount is taxed like any other return once your withdrawals exceed the deposit. <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">The rules for an ordinary account</a> are explained in the tax article.</p>
+    <p>Some companies on Oslo Børs make a return of paid-in capital instead of paying a dividend. In an ordinary account that is free of tax when the money arrives, and the cost basis of the shares falls. In ASK the difference does not matter. The money goes into the account, the deposit does not change, and the amount is taxed like any other return once your withdrawals exceed the deposit. <a href="/en/articles/dividends-and-tax-norway/#kapital" class="text-green-600 dark:text-green-400 hover:underline">The rules for an ordinary account</a> are explained in the tax article.</p>
 
     <div class="callout-warn callout">
       <p><strong>About dividend yield:</strong> The dividend yield on exday.no and elsewhere is the dividend per share divided by the share price, before tax. In ASK the tax is deferred, not removed. What you are left with after tax depends on when and how much you withdraw.</p>
@@ -541,9 +495,9 @@
 
     <p>The column "ASK before tax" is what you see at your broker, and it makes the difference look larger than it is. After 15 years the ASK account is worth NOK 1,253,174 against NOK 1,068,837 in the ordinary account before the sale, but NOK 281,241 of the ASK account is tax that has not been paid yet. In the ordinary account NOK 105,416 has been paid in tax along the way and NOK 132,327 at the sale, NOK 237,743 in total. The ASK investor therefore pays more tax in kroner, because the account is larger, and still ends up with the most.</p>
 
-    <p>How large the difference becomes depends mostly on how much of the dividend lies above the shielding deduction. With an 8% dividend and 4% price growth, ASK is 3.4% better after ten years. With a 3% dividend and 4% price growth there is no difference after ten years, because the dividend in the first years lies below the deduction and is not taxed in an ordinary account either. For a share without a dividend that you do not sell until the end, there is no difference at all. With NOK 100,000, a 5% dividend and 3% price growth, as in the article on <a href="/en/articles/dividends-and-tax-norway/" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>, the difference is NOK 1,255 after ten years and NOK 11,258 after 20 years.</p>
+    <p>How large the difference becomes depends mostly on how much of the dividend lies above the shielding deduction. With an 8% dividend and 4% price growth, ASK is 3.4% better after ten years. With a 3% dividend and 4% price growth there is no difference after ten years, because the dividend in the first years lies below the deduction and is not taxed in an ordinary account either. For a share without a dividend that you do not sell until the end, there is no difference at all. With NOK 100,000, a 5% dividend and 3% price growth, as in the article on <a href="/en/articles/dividends-and-tax-norway/#eksempler" class="text-green-600 dark:text-green-400 hover:underline">dividends and tax</a>, the difference is NOK 1,255 after ten years and NOK 11,258 after 20 years.</p>
 
-    <p>The figures come from the same model as the calculator that compares ASK with an ordinary account in <a href="/app/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the app</a> (in Norwegian), where you can try your own figures.</p>
+    <p>The figures come from the same model as the calculator that compares ASK with an ordinary account in <a href="/app/" hreflang="nb" class="text-green-600 dark:text-green-400 hover:underline">the app</a> (in Norwegian), where you can try your own figures.</p>
 
     <div class="callout">
       <p><strong>Note:</strong> The example is simplified. Dividends, share prices and the shielding rate vary from year to year, and the model pays everything in at the start and takes everything out at the end. If you buy and sell inside the account there is one more advantage: the gain on each sale is not taxed until you withdraw the money.</p>
@@ -591,23 +545,53 @@
     </ul>
 
     <div class="callout-green callout">
-      <p>On <a href="https://exday.no/" style="color:inherit;text-decoration:underline;" hreflang="nb">exday.no</a> you will find dividend history and upcoming ex-dividend dates for Norwegian dividend stocks. In the app, which is in Norwegian, you can keep your portfolio and see the tax year for shares in an ordinary account.</p>
+      <p>On <a href="https://exday.no/" style="color:inherit;text-decoration:underline;">exday.no</a> you will find dividend history and upcoming ex-dividend dates for Norwegian dividend stocks. In the app, which is in Norwegian, you can keep your portfolio and see the tax year for shares in an ordinary account.</p>
     </div>
 
     <h2 id="kilder">Sources (in Norwegian)</h2>
 
     <ul>
-      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share savings account (ASK)</a>, the rates for <a href="https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">share income</a> and <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">the shielding rate</a></li>
-      <li>Skatte-ABC, the Tax Administration's handbook: <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">A-10</a></li>
+      <li>Norwegian Tax Administration: <a href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/aksjer-og-verdipapirer/om/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline">share savings account (ASK)</a>, the rates for <a href="https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/" class="text-green-600 dark:text-green-400 hover:underline">share income</a> and <a href="https://www.skatteetaten.no/satser/skjermingsrente-for-aksjer-og-enkeltpersonforetak/" class="text-green-600 dark:text-green-400 hover:underline">the shielding rate</a></li>
+      <li>Skatte-ABC, the Tax Administration's handbook: <a href="https://www.skatteetaten.no/rettskilder/type/handboker/skatte-abc/gjeldende/a-10-aksjesparekonto/" class="text-green-600 dark:text-green-400 hover:underline">A-10</a></li>
       <li>Taxation Act § 10-21</li>
-      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
-      <li>The Norwegian government: <a href="https://www.regjeringen.no/no/aktuelt/aksjesparekonto-far-flere-investeringsmuligheter/id3174678/" class="text-green-600 dark:text-green-400 hover:underline" hreflang="nb">more investment choices for the share savings account</a>, 7 October 2026</li>
+      <li>The Storting: <a href="https://www.stortinget.no/no/saker-og-publikasjoner/vedtak/beslutninger/lovvedtak/2026-2027/vedtak-202627-020/" class="text-green-600 dark:text-green-400 hover:underline">Lovvedtak 20 (2026–2027)</a>, 14 December 2026</li>
+      <li>The Norwegian government: <a href="https://www.regjeringen.no/no/aktuelt/aksjesparekonto-far-flere-investeringsmuligheter/id3174678/" class="text-green-600 dark:text-green-400 hover:underline">more investment choices for the share savings account</a>, 7 October 2026</li>
     </ul>
 
     <p class="text-xs text-gray-500 dark:text-gray-400">Rewritten on 10 October 2026. The previous version said that the exchange decides and not the home country, and that companies registered in Bermuda can be held in ASK. That is wrong. It also described the shielding basis and the order of withdrawals incorrectly, and the worked example overstated the difference between ASK and an ordinary account.</p>
 
   </article>
+
+  <div class="prose">
+    <h2>Read also</h2>
+    <ul class="list-none" style="margin-left:0;padding-left:0;list-style:none;">
+      <li>
+        <a href="/en/articles/dividends-and-tax-norway/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Dividends and tax in Norway: 37.84%, the shielding deduction and ASK</span> </a>
+      </li>
+      <li>
+        <a href="/en/articles/what-is-the-ex-dividend-date/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>What is the ex-dividend date? Last day to buy, price drop and T+2</span> </a>
+      </li>
+      <li>
+        <a href="/en/dividend-calendar/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Dividend calendar: upcoming ex-dividend dates on Oslo Børs</span> </a>
+      </li>
+      <li>
+        <a href="/en/tools/dividend-calculator/" class="les-ogsa-lenke text-green-600 dark:text-green-400 hover:underline">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>Dividend calculator: dividend income before and after tax</span> </a>
+      </li>
+    </ul>
+
+  </div>
+
+</div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -635,6 +619,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>

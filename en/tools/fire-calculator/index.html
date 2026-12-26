@@ -60,7 +60,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -104,7 +104,8 @@
   <script src="/assets/meny.js" defer></script>
 <main class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
 <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/tools/">Tools</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">FIRE calculator</span></nav>
-<header class="mb-8">
+
+    <header class="mb-8">
       <h1 class="side-h1 mb-3">FIRE calculator for dividend investors</h1>
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed les">
         How large a portfolio do you need to live off the dividends, and how many years does it take to save it? Work it out with Norwegian tax, in a share savings account or an ordinary account.
@@ -219,8 +220,7 @@
       <p>
         First it finds the dividend you need before tax. Dividends to private individuals in Norway are taxed at 37.84% of the part above the shielding deduction. The calculator leaves the deduction out, so the answer is cautious. If you live outside Norway, other rates apply, and you can choose "No tax" and enter the amount you need before your own tax.
       </p>
-      <pre><code>Dividend before tax = monthly amount × 12 / 0.6216
-Capital = dividend before tax / yield</code></pre>
+      <pre><code>Dividend before tax = monthly amount × 12 / 0.6216 Capital = dividend before tax / yield</code></pre>
       <p>
         With NOK 20,000 a month and a 5% yield, that is NOK <span data-fire="20000,5,0,5000,ask" data-felt="brutto">386,100</span> a year and NOK <span data-fire="20000,5,0,5000,ask" data-felt="mill">7.72</span> million in capital.
       </p>

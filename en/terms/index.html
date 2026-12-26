@@ -21,6 +21,17 @@
     gtag('config', 'G-X6C9PERKMB');
   </script>
   <script src="/assets/consent.js" defer></script>
+  <style>
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .dark .section-heading { border-color: #374151; }
+  </style>
   <title>Terms of use | exday.no</title>
   <meta name="description" content="The terms for using exday.no: no financial advice, no guarantee for the data, and what you may reuse."/>
   <link rel="canonical" href="https://exday.no/en/terms/"/>
@@ -44,57 +55,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -108,7 +71,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -150,10 +113,10 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Terms of use</span></nav>
-<h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">Terms of use</h1>
+<main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+<nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Terms of use</span></nav>
+
+    <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">Terms of use</h1>
     <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: 12 December 2026</p>
 
     <div class="space-y-8 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -161,48 +124,37 @@
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">1. About the service</h2>
         <p>
-          exday.no is a free information service giving an overview of Norwegian dividend stocks listed on Oslo Børs and Euronext Growth.
-          The service is run by a private individual and is not affiliated with any investment firm, brokerage or financial institution.
+          exday.no is a free information service giving an overview of Norwegian dividend stocks listed on Oslo Børs and Euronext Growth. The service is run by a private individual and is not affiliated with any investment firm, brokerage or financial institution.
         </p>
         <p class="mt-3">
-          Among other things, the service offers an overview of dividend dates (ex-date and payment date), dividend yield,
-          dividend history, sector breakdown and a tool for tracking a personal portfolio. All features are free to use.
+          Among other things, the service offers an overview of dividend dates (ex-date and payment date), dividend yield, dividend history, sector breakdown and a tool for tracking a personal portfolio. All features are free to use.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">2. Acceptance of the terms</h2>
         <p>
-          By using exday.no you accept these terms of use. If you do not accept the terms, we ask you to
-          stop using the service. The terms may be changed without notice. The version in force at any time is always
-          available on this page.
+          By using exday.no you accept these terms of use. If you do not accept the terms, we ask you to stop using the service. The terms may be changed without notice. The version in force at any time is always available on this page.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">3. Not financial advice</h2>
         <p>
-          Content on exday.no is intended solely as general information and is <strong>not</strong> financial, tax
-          or legal advice. Nothing on this website should be taken as a recommendation to buy or sell
-          securities.
+          Content on exday.no is intended solely as general information and is <strong>not</strong> financial, tax or legal advice. Nothing on this website should be taken as a recommendation to buy or sell securities.
         </p>
         <p class="mt-3">
-          All investment decisions are made at your own risk. We always recommend consulting an authorised financial adviser
-          or broker before making investment decisions.
+          All investment decisions are made at your own risk. We always recommend consulting an authorised financial adviser or broker before making investment decisions.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">4. Data sources and accuracy</h2>
         <p>
-          Price and dividend data are fetched from Yahoo Finance, Euronext and the companies' own notices on NewsWeb, and are updated automatically on trading days. When the sources disagree, the company's notice takes precedence. See <a href="/en/method/" class="underline">Method and data sources</a>.
-          We do our best to make sure the data is correct, but we cannot guarantee its accuracy, completeness
-          or timeliness.
+          Price and dividend data are fetched from Yahoo Finance, Euronext and the companies' own notices on NewsWeb, and are updated automatically on trading days. When the sources disagree, the company's notice takes precedence. See <a href="/en/method/" class="underline">Method and data sources</a>. We do our best to make sure the data is correct, but we cannot guarantee its accuracy, completeness or timeliness.
         </p>
         <p class="mt-3">
-          Data may contain errors, delays or gaps, especially around ex-dates, extraordinary dividends and
-          currency conversion. Always check important data directly against Oslo Børs, the companies' own reports or your broker
-          before you trade.
+          Data may contain errors, delays or gaps, especially around ex-dates, extraordinary dividends and currency conversion. Always check important data directly against Oslo Børs, the companies' own reports or your broker before you trade.
         </p>
         <p class="mt-3">
           Past dividends are no guarantee of future dividends.
@@ -212,8 +164,7 @@
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">5. Disclaimer</h2>
         <p>
-          exday.no and its operator disclaim all liability for any loss or damage, direct or indirect, that
-          arises from the use of information on this website. This includes, among other things:
+          exday.no and its operator disclaim all liability for any loss or damage, direct or indirect, that arises from the use of information on this website. This includes, among other things:
         </p>
         <ul class="mt-3 space-y-1.5 list-disc pl-5">
           <li>Losses from buying or selling securities based on data from the service</li>
@@ -229,8 +180,7 @@
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">6. Permitted use</h2>
         <p>
-          exday.no is intended for personal, non-commercial use. You are free to use the service to follow
-          Norwegian dividend stocks, plan investments and track your portfolio.
+          exday.no is intended for personal, non-commercial use. You are free to use the service to follow Norwegian dividend stocks, plan investments and track your portfolio.
         </p>
         <p class="mt-3">
           The following is <strong>not</strong> permitted without written permission:
@@ -246,59 +196,51 @@
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">7. Intellectual property</h2>
         <p>
-          The design, code and editorial content of exday.no are protected by copyright. The underlying financial data
-          (prices, dividends and so on) is owned by the respective data providers (Yahoo Finance, Euronext and others) and is subject
-          to their own terms.
+          The design, code and editorial content of exday.no are protected by copyright. The underlying financial data (prices, dividends and so on) is owned by the respective data providers (Yahoo Finance, Euronext and others) and is subject to their own terms.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">8. Links to third parties</h2>
         <p>
-          The service may contain links to external websites. exday.no has no control over, and is not responsible
-          for, the content of such websites. A link does not mean that we endorse or recommend the linked content.
+          The service may contain links to external websites. exday.no has no control over, and is not responsible for, the content of such websites. A link does not mean that we endorse or recommend the linked content.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">9. Changes and availability</h2>
         <p>
-          We reserve the right to change, restrict or discontinue the service, in whole or in part, without notice.
-          Nor can we guarantee continuous availability; downtime may occur during maintenance, updates
-          or technical problems.
+          We reserve the right to change, restrict or discontinue the service, in whole or in part, without notice. Nor can we guarantee continuous availability; downtime may occur during maintenance, updates or technical problems.
         </p>
         <p class="mt-3">
-          These terms may be updated at any time. Continued use of the service after a change means you accept
-          the updated terms.
+          These terms may be updated at any time. Continued use of the service after a change means you accept the updated terms.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">10. Privacy</h2>
         <p>
-          Information on how we process personal data and use cookies is available in our
-          <a href="/en/privacy/" class="text-green-600 dark:text-green-400 underline hover:text-green-700 dark:hover:text-green-300 transition-colors">privacy policy</a>.
+          Information on how we process personal data and use cookies is available in our <a href="/en/privacy/" class="text-green-600 dark:text-green-400 underline hover:text-green-700 dark:hover:text-green-300 transition-colors">privacy policy</a>.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">11. Governing law and jurisdiction</h2>
         <p>
-          These terms are governed by Norwegian law. Any disputes that are not resolved amicably shall be settled by
-          Oslo District Court (Oslo tingrett) as the agreed venue.
+          These terms are governed by Norwegian law. Any disputes that are not resolved amicably shall be settled by Oslo District Court (Oslo tingrett) as the agreed venue.
         </p>
       </section>
 
       <section>
         <h2 class="section-heading text-gray-900 dark:text-gray-100">12. Contact</h2>
         <p>
-          Questions about these terms can be sent to us through the
-          <a href="/en/about/" class="text-green-600 dark:text-green-400 underline hover:text-green-700 dark:hover:text-green-300 transition-colors">About exday.no</a> page.
+          Questions about these terms can be sent to us through the <a href="/en/about/" class="text-green-600 dark:text-green-400 underline hover:text-green-700 dark:hover:text-green-300 transition-colors">About exday.no</a> page.
         </p>
       </section>
 
     </div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -326,6 +268,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>

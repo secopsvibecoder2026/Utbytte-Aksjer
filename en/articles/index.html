@@ -22,11 +22,54 @@
   </script>
   <script src="/assets/consent.js" defer></script>
   <style>
-    a.verktoy-kort { color: inherit; text-decoration: none; }
-    a.verktoy-kort h2 { font-size: 1rem; font-weight: 600; margin: 0; color: #111827; }
-    .dark a.verktoy-kort h2 { color: #f3f4f6; }
-    a.verktoy-kort:hover h2 { color: #275f45; }
-    .dark a.verktoy-kort:hover h2 { color: #6fa98a; }
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .article-card {
+      display: block;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .article-card:hover {
+      border-color: #475569;
+      box-shadow: 0 2px 12px rgba(71,85,105,0.08);
+    }
+    .dark .article-card {
+      background: #111827;
+      border-color: #1f2937;
+    }
+    .dark .article-card:hover {
+      border-color: #64748b;
+    }
+    .soon-card {
+      border: 1px dashed #d1d5db;
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      background: #fff;
+    }
+    .dark .soon-card {
+      border-color: #374151;
+      background: #0d1117;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+    }
+    .tag-guide { background: #f1f5f9; color: #334155; }
+    .dark .tag-guide { background: #1e293b; color: #cbd5e1; }
+    .tag-skatt { background: #e3eee8; color: #275f45; }
+    .dark .tag-skatt { background: #0f251b; color: #9cc2ad; }
+    .tag-strategi { background: #f5edd8; color: #805a22; }
+    .dark .tag-strategi { background: #1c1000; color: #dcc183; }
+    .tag-sektor { background: #f1f5f9; color: #475569; }
+    .dark .tag-sektor { background: #1a0533; color: #cbd5e1; }
   </style>
   <title>Articles on dividends and Oslo Børs | exday.no</title>
   <meta name="description" content="Guides to Norwegian dividend stocks: ex-dividend dates, yield, tax in Norway, the share savings account, savings banks and shipping."/>
@@ -51,57 +94,9 @@
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
   </style>
 </head>
-<body>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
   <nav class="site-nav" aria-label="Main menu">
     <a href="#etter-menyen" class="hopp-lenke">Skip to content</a>
     <div class="site-nav-inner">
@@ -115,7 +110,7 @@
             <li><a href="/en/stocks/">All stocks</a></li>
             <li><a href="/en/stocks/highest-yield/">Top lists</a></li>
             <li><a href="/en/movers/">Price movers</a></li>
-            <li><a href="/avnoteringer/" hreflang="nb">Delisted stocks (Norwegian)</a></li>
+            <li><a href="/en/delisted-stocks/">Delisted stocks</a></li>
           </ul>
         </li>
         <li class="has-dropdown">
@@ -157,79 +152,313 @@
   </nav>
   <span id="etter-menyen" tabindex="-1"></span>
   <script src="/assets/meny.js" defer></script>
-<div class="wrap">
-<main>
-  <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Articles</span></nav>
-  <h1 class="side-h1 text-gray-900 dark:text-gray-100 mb-2">Articles about Norwegian dividend stocks</h1>
-  <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 les">Guides to dividends on Oslo Børs: the dates, the tax, the figures and the sectors. They are translated from Norwegian.</p>
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-    <a href="/en/articles/euronext-growth-share-savings-account/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Euronext Growth in the share savings account (ASK) from 2027: what changes</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">From 2027 shares on Euronext Growth can be held in a Norwegian share savings account (ASK). The requirements, the shares, and what a switch costs.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">22 Dec 2026</p>
-    </a>
-    <a href="/en/articles/how-dividends-are-approved/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Dividends in 2027: when companies propose, approve and pay</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Next year&#x27;s dividend calendar is almost empty in December. How a dividend on Oslo Børs goes from proposal to approval, ex-dividend date and payment.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">17 Nov 2026</p>
-    </a>
-    <a href="/en/articles/what-is-dividend-yield/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">What is dividend yield? How the figure is calculated, and why sites show different answers</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">One stock can have three different dividend yields on the same day. How each is calculated, what makes them differ, and how to check the figure yourself.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">21 Oct 2026</p>
-    </a>
-    <a href="/en/articles/pay-down-mortgage-or-invest/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Pay down the mortgage or invest? The calculation after tax</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Paying down a Norwegian mortgage gives a certain return. How the interest deduction and share tax change the comparison with investing in shares.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">12 Sep 2026</p>
-    </a>
-    <a href="/en/articles/how-to-read-the-dividend-calendar/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">How to read the dividend calendar</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">What the dates in the dividend calendar mean, why it is nearly empty most of the year, and which companies on Oslo Børs pay annually, quarterly or monthly.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">21 Aug 2026</p>
-    </a>
-    <a href="/en/articles/what-is-payout-ratio/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">What is the payout ratio, and what does it say about the dividend?</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">The payout ratio shows how much of its profit a company pays out. How to read it, what lies behind a ratio above 100%, and when it says nothing.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">15 Aug 2026</p>
-    </a>
-    <a href="/en/articles/savings-banks-oslo-bors/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Savings banks on Oslo Børs: why their dividends are steady year after year</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">Most Norwegian savings banks on Oslo Børs issue equity certificates, not shares. What a certificate entitles you to, and why the dividend is so steady.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">8 Aug 2026</p>
-    </a>
-    <a href="/en/articles/norwegian-shipping-stocks/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Norwegian shipping stocks and dividends: high yields, cycles and risk</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">What the shipping companies on Oslo Børs have paid in dividends, why the amounts swing so much from quarter to quarter, and what to look at instead of P/E.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">6 Jun 2026</p>
-    </a>
-    <a href="/en/articles/reinvesting-dividends/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Reinvesting dividends: compounding over 20 years</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">What reinvesting the dividend does over 20 years, before and after Norwegian tax, and how to do it in practice when no plan does it for you.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">24 May 2026</p>
-    </a>
-    <a href="/en/articles/dividend-portfolio-sector-weights/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">How to build a dividend portfolio: sector weights and rebalancing</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">How to spread a dividend portfolio across sectors on Oslo Børs, set target weights and rebalance, with figures for the main sectors.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">8 May 2026</p>
-    </a>
-    <a href="/en/articles/share-savings-account-ask/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">The share savings account (ASK) for dividend investors: a complete guide</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">How the Norwegian share savings account (ASK) works for dividend investors: which shares are allowed, how withdrawals are taxed, what deferral gives.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">3 May 2026</p>
-    </a>
-    <a href="/en/articles/dividends-and-tax-norway/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">Dividends and tax in Norway: 37.84%, the shielding deduction and ASK</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">How dividends are taxed in Norway: 37.84% for residents, the shielding deduction, withholding tax for shareholders abroad and return of capital.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">23 Apr 2026</p>
-    </a>
-    <a href="/en/articles/what-is-the-ex-dividend-date/" class="verktoy-kort group block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:border-green-300 dark:hover:border-green-800 hover:shadow-md transition-all">
-      <h2 class="font-semibold text-base group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">What is the ex-dividend date? Last day to buy, price drop and T+2</h2>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">The ex-dividend date is the first trading day a share trades without the right to the dividend, so buy no later than the trading day before. How T+2 works.</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">19 Apr 2026</p>
-    </a>
-  </div>
+<main id="innhold">
+<div class="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+
+  <header class="mb-10">
+    <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Articles</span></nav>
+    <h1 class="side-h1 mb-3">Articles about dividend investing</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+      Guides, explanations and analyses for investors who want to understand dividend stocks on Oslo Børs, from basic terms to concrete strategies. The articles are translated from Norwegian.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-5">Published</h2>
+    <div class="space-y-4">
+
+      <a href="/en/articles/euronext-growth-share-savings-account/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-skatt">Tax</span> <span class="tag tag-guide">ASK</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Euronext Growth in the share savings account (ASK) from 2027: what changes
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              From 2027 shares and equity certificates on Euronext Growth can be held in a share savings account. What you already own in an ordinary account has to be sold and bought again. The requirements, the shares it applies to, and what the switch costs.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">22 December 2026 · 6 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/how-dividends-are-approved/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-strategi">Calendar</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Dividends in 2027: when companies propose, approve and pay
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              In December, next year's dividend calendar is almost empty. The dates arrive in waves from February, when the boards present their proposals together with the annual reports. Here is the path from proposal to approval and money in the account, and what «proposed» means in the calendar.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">17 November 2026 · 10 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/what-is-dividend-yield/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-guide">Key figures</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              What is dividend yield? How the figure is calculated, and why sites show different answers
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              The same stock can have three different dividend yields on the same day, depending on whether the figure is based on the last payment, the last twelve months or last year. Here is how each is calculated, and how to tell which one you are looking at.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">21 October 2026 · 11 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/pay-down-mortgage-or-invest/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-skatt">Tax</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Pay down the mortgage or invest? How to do the calculation
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              After the interest deduction and share tax the margin is typically below one percentage point. What the calculation does not catch, and why dividend stocks outside ASK come out worst.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">12 September 2026 · 12 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/artikler/beste-utbytteaksjer-2026/" hreflang="nb" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-guide">Oslo Børs</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              The best dividend stocks 2026: a review of Oslo Børs (in Norwegian)
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              Four of the ten highest dividend yields pay out more than they earn, and only two have paid a dividend for more than ten years. What the figures actually show, and how to make your own list.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">30 August 2026 · 13 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/what-is-the-ex-dividend-date/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-guide">Basics</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              What is the ex-dividend date? Last day to buy, price drop and T+2
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              All you need to know: what the ex-dividend date means, T+2 settlement on Oslo Børs, the price drop on the day, the tax rules and common mistakes investors make.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">19 April 2026 · 8 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/dividends-and-tax-norway/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-skatt">Tax</span> <span class="tag tag-guide">Guide</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Dividends and tax in Norway: 37.84%, the shielding deduction and ASK
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              The effective tax rate explained, how the shielding deduction lowers the tax, ASK against an ordinary account for dividend investors, and withholding tax on foreign shares.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">23 April 2026 · 13 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/share-savings-account-ask/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-skatt">Tax</span> <span class="tag tag-guide">Guide</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              The share savings account (ASK) for dividend investors: a complete guide
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              What happens to your dividends in an ASK? The shielding deduction, withdrawals, which Norwegian shares are allowed, and when an ASK actually beats an ordinary account.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">3 May 2026 · 13 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/dividend-portfolio-sector-weights/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-strategi">Strategy</span> <span class="tag tag-guide">Guide</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              How to build a dividend portfolio: sector weights and rebalancing
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              Which sectors on Oslo Børs fit in a dividend portfolio? How to set target weights, diversify and rebalance with discipline over time.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">8 May 2026 · 11 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/reinvesting-dividends/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-strategi">Strategy</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Reinvesting dividends: compounding over 20 years
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              See in plain figures what happens to your portfolio when you reinvest the dividend instead of taking it out. Tables over 5, 10, 15 and 20 years at different yields.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">24 May 2026 · 10 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/norwegian-shipping-stocks/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-sektor">Sector</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Norwegian shipping stocks and dividends: high yields, cycles and risk
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              Oslo Børs is a hub for shipping, with more than 20 listed companies. What drives the high yield, why it swings, and what to look at before you invest.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">6 June 2026 · 13 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/savings-banks-oslo-bors/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-sektor">Sector</span> <span class="tag tag-guide">Guide</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              Savings banks on Oslo Børs: why their dividends are steady year after year
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              Almost 30 savings banks are listed on Oslo Børs and Euronext Growth. How equity certificates, the ownership fraction and the equalisation fund work, why the P/B figure is often wrong, and what can stop the dividend.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">8 August 2026 · 14 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/what-is-payout-ratio/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-guide">Key figures</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              What is the payout ratio, and what does it say about the dividend?
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              About one in five Norwegian dividend stocks pays out more than the company earns. What the figure measures, when it says nothing, and why a blank field does not mean "low".
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">15 August 2026 · 8 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="/en/articles/how-to-read-the-dividend-calendar/" class="article-card group">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap gap-2 mb-2">
+              <span class="tag tag-guide">Guide</span> <span class="tag tag-strategi">Calendar</span>
+            </div>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 group-hover:text-slate-600 dark:group-hover:text-slate-400 transition-colors leading-snug mb-1">
+              How to read the dividend calendar and plan your cash flow
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+              The calendar only shows what the companies have announced, today <!--N:exdato-->3<!--/N--> of <!--N:aksjer-->155<!--/N--> stocks. How to plan anyway, and why most quarterly payers are cyclical companies.
+            </p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">21 August 2026 · 9 min read</p>
+          </div>
+          <svg class="w-5 h-5 text-gray-300 dark:text-gray-700 group-hover:text-slate-500 transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-5">Explore exday.no</h2>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <a href="/en/dividend-calendar/" class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors group">
+        <svg class="w-5 h-5 text-gray-400 group-hover:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Dividend calendar</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Upcoming ex-dividend dates</p>
+        </div>
+      </a>
+      <a href="/en/tools/dividend-calculator/" class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors group">
+        <svg class="w-5 h-5 text-gray-400 group-hover:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Dividend calculator</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Estimate your return</p>
+        </div>
+      </a>
+      <a href="/en/faq/" class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors group">
+        <svg class="w-5 h-5 text-gray-400 group-hover:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Frequently asked questions</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">15 questions and answers</p>
+        </div>
+      </a>
+      <a href="/en/" class="flex items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors group">
+        <svg class="w-5 h-5 text-gray-400 group-hover:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-gray-100">All stocks</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400"><!--N:aksjer-->155<!--/N--> Norwegian dividend stocks</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</div>
 </main>
+<div class="side-bred py-8">
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
@@ -257,6 +486,7 @@
   </footer>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
+
 
 </body>
 </html>
