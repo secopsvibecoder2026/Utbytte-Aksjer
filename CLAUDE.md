@@ -9148,6 +9148,10 @@ Tests: `scripts/test_delingsbilder.py` (7).
   and `TestMotRepoet.test_bare_data_nettleseren_henter_er_med` compares the two.
   A new file the pages fetch must therefore be used from `assets/*.js`.
 - The English price header writes «NOK 15.49», like the rest of the page.
+- **The tool pages and two old articles follow SKRIVESTIL.md** (105 lines
+  rewritten, no change of content). `beste-utbytteaksjer-2026` still breaks it and
+  is replaced in January. One example was wrong: 15 % of a portfolio that rises
+  40 % is 20 % of it, not 22 %.
 - **Left as they are:** the canonical of `/app/` points at the front page, so the
   menu button on every page counts for the front page; titles over 60 characters
   are long company names (see «Amount per share in the title»).
