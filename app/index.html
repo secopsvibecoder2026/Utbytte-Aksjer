@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- FØR alle Google-skript: Analytics og AdSense leser nettadressen. En delt
+       portefølje (#del=, #pf= og de gamle ?del=, ?pf=) tas ut av adressen her,
+       så den aldri følger med dit. app.js og ui.js leser window.fraLenken. -->
+  <script id="delelenke">
+    (function () {
+      'use strict';
+      var NAVN = ['del', 'pf'], u = new URL(location.href), funnet = false;
+      window.fraLenken = {};
+      NAVN.forEach(function (n) {
+        // Ikke URLSearchParams: den gjør «+» i base64 om til mellomrom.
+        var t = new RegExp('[?&#]' + n + '=([^&#]*)').exec(u.search + u.hash);
+        if (!t) return;
+        funnet = true;
+        try { window.fraLenken[n] = decodeURIComponent(t[1]); } catch (e) { /* ødelagt lenke */ }
+        u.searchParams.delete(n);
+        if (u.hash.indexOf('#' + n + '=') === 0) u.hash = '';
+      });
+      if (funnet) history.replaceState(null, '', u.pathname + u.search + u.hash);
+      // Åpnes lenken i en fane der appen alt står, lastes ikke siden på nytt av seg selv.
+      window.addEventListener('hashchange', function () {
+        if (/^#(del|pf)=/.test(location.hash)) location.reload();
+      });
+    })();
+  </script>
+
   <!-- Google AdSense (håndterer også CMP for EØS/UK) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3981936786393038"
      crossorigin="anonymous"></script>

@@ -64,8 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const delBtn = document.getElementById('pf-del-btn');
   if (delBtn) delBtn.addEventListener('click', genererDelLink);
 
-  // Vis delt portefølje hvis ?del= er i URL
-  const delParam = new URLSearchParams(location.search).get('del');
+  // Vis delt portefølje. Lenken er alt tatt ut av adressen i <head>, så
+  // Google-skriptene aldri ser den (26.12.2026).
+  const delParam = window.fraLenken && window.fraLenken.del;
   if (delParam) {
     try { visDeltPortefolje(JSON.parse(decodeURIComponent(atob(delParam)))); } catch(e) { /* ugyldig lenke */ }
   }
