@@ -123,52 +123,35 @@
     <!-- INTRO -->
     <div>
       <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Ukens oversikt</span></nav>
-      <h1 id="uke-tittel" class="side-h1">Ukens utbytteoversikt</h1>
-      <p id="uke-undertittel" class="text-sm text-gray-500 dark:text-gray-400 mt-1">Laster data…</p>
+      <h1 class="side-h1">Ukens utbytteoversikt</h1>
     </div>
 
-    <!-- INTRO-TEKST (Facebook-vennlig) -->
-    <div id="intro-tekst" class="hidden rounded-xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/40 p-4 text-sm text-brand-900 dark:text-brand-200 space-y-1">
-      <p id="intro-linje1" class="font-medium"></p>
-      <p id="intro-linje2" class="text-brand-700 dark:text-brand-300 text-xs"></p>
-    </div>
-
-    <!-- EX-DATOER -->
-    <section id="seksjon-ex" class="hidden space-y-1">
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Ex-datoer
-        <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— kjøp senest børsdagen før for å få utbyttet</span>
-      </h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Ex-datoer"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-ex"></tbody></table></div>
+    <!-- Fylles av oppdater_uke_side() i fetch_stocks.py. Ikke rediger for hånd. -->
+    <!--UKE-LISTE:START-->
+    <p class="text-sm text-gray-600 dark:text-gray-400 les">Fra 26. desember til 9. januar: 2 ex-datoer, én utbetaling og ingen rapporter hos de norske utbytteaksjene. Tallene er hentet lør. 26. des kl. 09.39.</p>
+    <section id="seksjon-ex" class="space-y-2">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-datoer</h2>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Kjøp senest børsdagen før for å få utbyttet.</p>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Ex-datoer">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Dato</th><th scope="col" class="tall">Yield</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/aksjer/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td><td class="tall"><time datetime="2026-12-29">tir. 29. des<br><span class="tett-merk">kjøp senest 28. des</span></time></td><td class="tall tett-yield">4,18 %</td></tr>
+          <tr><td><a href="/aksjer/HUNT/"><span class="tett-ticker">HUNT</span><span class="tett-navn">Hunter</span></a></td><td class="tall"><time datetime="2027-01-05">tir. 5. jan<br><span class="tett-merk">kjøp senest 4. jan</span><br><span class="tett-merk">1,50 kr</span><br><span class="tett-merk">foreslått, ikke vedtatt</span></time></td><td class="tall tett-yield">13,04 %</td></tr>
+        </tbody>
+      </table></div>
     </section>
-
-    <!-- UTBETALINGER -->
-    <section id="seksjon-bet" class="hidden space-y-1">
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg> Utbyttebetalinger
-        <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— pengene settes inn på kontoen din</span>
-      </h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Utbyttebetalinger"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-bet"></tbody></table></div>
+    <section id="seksjon-bet" class="space-y-2">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Utbetalinger</h2>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Pengene kommer på kontoen denne dagen.</p>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Utbetalinger">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Dato</th><th scope="col" class="tall">Yield</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/aksjer/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td><td class="tall"><time datetime="2027-01-07">tor. 7. jan</time></td><td class="tall tett-yield">4,18 %</td></tr>
+        </tbody>
+      </table></div>
     </section>
+    <!--UKE-LISTE:SLUTT-->
 
-    <!-- RAPPORTER -->
-    <section id="seksjon-rap" class="hidden space-y-1">
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Kvartalsrapporter
-        <span class="text-xs font-normal text-gray-400 dark:text-gray-500">— kan påvirke neste utbytte</span>
-      </h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Kvartalsrapporter"><thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Dato</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="liste-rap"></tbody></table></div>
-    </section>
-
-    <!-- TOM TILSTAND -->
-    <div id="ingen" class="hidden text-center py-16 text-gray-400 dark:text-gray-600">
-      <svg class="w-10 h-10 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-      <p class="text-sm">Ingen hendelser de neste to ukene</p>
-    </div>
-
-
-    <!-- Statisk forklaringsinnhold: siden er JS-drevet, så uten dette ser
-         både lesere uten JS og søkemotorer bare «Laster data…». -->
     <!--EN-KILDE:START-->
     <section class="mt-10 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
       <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Slik bruker du ukesoversikten</h2>
@@ -236,136 +219,6 @@
 
   </main>
 
-  <script>
-    // ── Tema ─────────────────────────────────────────────────────────────────
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem('tema');
-    if (savedTheme !== 'light') root.classList.add('dark');
-
-    // ── Hjelp ────────────────────────────────────────────────────────────────
-    function mandagI(d) {
-      const r = new Date(d); r.setHours(0,0,0,0);
-      const day = r.getDay();
-      r.setDate(r.getDate() + (day === 0 ? -6 : 1 - day));
-      return r;
-    }
-    function søndagI(mandag) {
-      const r = new Date(mandag); r.setDate(r.getDate() + 6); r.setHours(23,59,59,999); return r;
-    }
-    // ISO-uke. Dagene telles med Math.round: etter overgangen til vintertid
-    // er det 25 timer i ett av døgnene, og Math.ceil ga da én uke for mye i
-    // år der 1. januar er en fredag (2027).
-    function ukenr(d) {
-      const thu = new Date(d); thu.setDate(d.getDate() + (4 - (d.getDay() || 7)));
-      const dager = Math.round((thu - new Date(thu.getFullYear(), 0, 1)) / 86400000);
-      return Math.floor(dager / 7) + 1;
-    }
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-    function fmtDato(str) {
-      return new Date(str).toLocaleDateString('nb-NO', { weekday: 'short', day: 'numeric', month: 'short' });
-    }
-    function inRange(dateStr, fra, til) {
-      if (!dateStr) return false;
-      const d = new Date(dateStr);
-      return d >= fra && d <= til;
-    }
-
-    // ── Bygg rad ─────────────────────────────────────────────────────────────
-    // Samme rad som de andre aksjetabellene: aksjen fast til venstre med tickeren og
-    // navnet under, så datoen og yielden.
-    function byggRad(a, datoStr) {
-      const t = esc(a.ticker);
-      const y = a.utbytte_yield > 0 ? a.utbytte_yield.toFixed(2).replace('.', ',') + '\u00a0%' : '–';
-      return `<tr><td><a href="/aksjer/${t}/"><span class="tett-ticker">${t}</span><span class="tett-navn">${esc(a.navn)}</span></a></td>` +
-        `<td><time datetime="${esc(datoStr)}">${fmtDato(datoStr)}</time></td>` +
-        `<td class="tall tett-yield">${y}</td></tr>`;
-    }
-
-    function byggSeksjon(containerEl, denneUke) {
-      if (!denneUke.length) return false;
-      containerEl.innerHTML = denneUke.map(([a, dato]) => byggRad(a, dato)).join('');
-      return true;
-    }
-
-    // ── Hent og vis ──────────────────────────────────────────────────────────
-    async function init() {
-      const resp = await fetch('/data/aksjer.json');
-      const data = await resp.json();
-      const aksjer = Array.isArray(data) ? data : (data.aksjer || []);
-
-      const idag     = new Date(); idag.setHours(0,0,0,0);
-      const manDenne = mandagI(idag);
-      const sønDenne = søndagI(manDenne);
-      const manNeste = new Date(manDenne); manNeste.setDate(manDenne.getDate() + 7);
-      const sønNeste = søndagI(manNeste);
-
-      // Bruk denne uke; fall tilbake til neste uke hvis tom
-      let fra = manDenne, til = sønDenne, ukeNr = ukenr(manDenne);
-      const denneTom = !aksjer.some(a =>
-        inRange(a.ex_dato, manDenne, sønDenne) ||
-        inRange(a.betaling_dato, manDenne, sønDenne) ||
-        inRange(a.rapport_dato, manDenne, sønDenne)
-      );
-      if (denneTom) { fra = manNeste; til = sønNeste; ukeNr = ukenr(manNeste); }
-      const erNesteUke = denneTom;
-
-      // Ex-datoer
-      const exListe = aksjer.filter(a => inRange(a.ex_dato, fra, til))
-        .sort((a,b) => a.ex_dato.localeCompare(b.ex_dato)).map(a => [a, a.ex_dato]);
-
-      // Utbetalinger
-      const betListe = aksjer.filter(a => inRange(a.betaling_dato, fra, til))
-        .sort((a,b) => a.betaling_dato.localeCompare(b.betaling_dato)).map(a => [a, a.betaling_dato]);
-
-      // Rapporter
-      const rapListe = aksjer.filter(a => inRange(a.rapport_dato, fra, til))
-        .sort((a,b) => a.rapport_dato.localeCompare(b.rapport_dato)).map(a => [a, a.rapport_dato]);
-
-      const totalt = exListe.length + betListe.length + rapListe.length;
-
-      if (totalt === 0) {
-        document.getElementById('ingen').classList.remove('hidden');
-        document.getElementById('uke-undertittel').textContent = 'Ingen registrerte hendelser de neste to ukene.';
-        return;
-      }
-
-      // Tittel og intro-tekst
-      const ukeLabel = erNesteUke ? `Neste uke (uke ${ukeNr})` : `Uke ${ukeNr}`;
-      document.getElementById('uke-tittel').textContent = `Utbytteoversikt Oslo Børs, ${ukeLabel.toLowerCase()}`;
-      document.getElementById('uke-undertittel').textContent =
-        `Ex-datoer, utbetalinger og rapporter · Oppdatert daglig`;
-
-      // Facebook-vennlig intro
-      const deler = [];
-      if (exListe.length) deler.push(`${exListe.length} ex-dato${exListe.length > 1 ? 'er' : ''}`);
-      if (betListe.length) deler.push(`${betListe.length} utbetaling${betListe.length > 1 ? 'er' : ''}`);
-      if (rapListe.length) deler.push(`${rapListe.length} rapport${rapListe.length > 1 ? 'er' : ''}`);
-      const linje1 = document.getElementById('intro-linje1');
-      const linje2 = document.getElementById('intro-linje2');
-      linje1.textContent = `📌 Oslo Børs, ${ukeLabel.toLowerCase()}: ${deler.join(', ')}.`;
-      linje2.textContent = `Følg med på exday.no for daglig oppdatert oversikt over norske utbytteaksjer.`;
-      document.getElementById('intro-tekst').classList.remove('hidden');
-
-      // Ex-datoer
-      if (byggSeksjon(document.getElementById('liste-ex'), exListe))
-        document.getElementById('seksjon-ex').classList.remove('hidden');
-
-      // Utbetalinger
-      if (byggSeksjon(document.getElementById('liste-bet'), betListe))
-        document.getElementById('seksjon-bet').classList.remove('hidden');
-
-      // Rapporter
-      if (byggSeksjon(document.getElementById('liste-rap'), rapListe))
-        document.getElementById('seksjon-rap').classList.remove('hidden');
-    }
-
-    init().catch(() => {
-      document.getElementById('uke-undertittel').textContent = 'Kunne ikke laste data. Prøv igjen senere.';
-    });
-  </script>
 
   <footer class="mt-8 sm:mt-12 border-t border-gray-200 dark:border-gray-800 py-6 text-center text-xs text-gray-500 dark:text-gray-400 space-y-1 px-4">
     <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>

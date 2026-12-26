@@ -130,53 +130,217 @@
     <div>
       <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Kursbevegelser</span></nav>
       <h1 class="side-h1">Kursbevegelser Oslo Børs</h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" id="undertittel">Laster kursdata…</p>
     </div>
 
-    <!-- STATISTIKK-STRIPE -->
-    <div id="stats-stripe" class="hidden grid grid-cols-3 gap-3">
-      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center">
-        <div class="text-2xl font-bold text-green-600 dark:text-green-400" id="stat-vinnere">—</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Stiger</div>
-      </div>
-      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center">
-        <div class="text-2xl font-bold text-gray-400" id="stat-uendret">—</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Uendret</div>
-      </div>
-      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center">
-        <div class="text-2xl font-bold text-red-500 dark:text-red-400" id="stat-tapere">—</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Faller</div>
-      </div>
+    <!-- Fylles av oppdater_bevegelser() i fetch_stocks.py. Ikke rediger for hånd. -->
+    <!--BEV-LISTE:START-->
+    <p id="undertittel" class="text-sm text-gray-600 dark:text-gray-400" data-oppdatert="2026-12-25T21:54:28Z" data-dag="2026-12-23">Endring fra forrige sluttkurs, onsdag 23. desember.</p>
+    <div class="grid grid-cols-3 gap-3">
+      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center"><div class="text-2xl font-bold text-green-700 dark:text-green-400" id="stat-vinnere">93</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Stiger</div></div>
+      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center"><div class="text-2xl font-bold text-gray-600 dark:text-gray-300" id="stat-uendret">15</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Uendret</div></div>
+      <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-center"><div class="text-2xl font-bold text-red-600 dark:text-red-400" id="stat-tapere">47</div><div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Faller</div></div>
     </div>
-
-    <!-- VINNERE -->
-    <section id="seksjon-vinnere" class="hidden space-y-3">
-      <h3 class="font-semibold text-base flex items-center gap-2">
-        <span class="text-green-600 dark:text-green-400">▲</span> <span id="tittel-vinnere">Dagens vinnere</span>
-      </h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Dagens vinnere"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="vinnere-liste"></tbody></table></div>
+    <section id="seksjon-vinnere" class="space-y-3">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Steg mest</h2>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Steg mest">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Endring</th><th scope="col" class="tall">Kurs</th><th scope="col" class="tall">Yield</th></tr></thead>
+        <tbody id="vinnere-liste">
+          <tr><td><a href="/aksjer/BMA/"><span class="tett-ticker">BMA</span><span class="tett-navn">Byggma</span></a></td><td class="tall tett-idag"><span class="tett-opp">+10,40 %</span></td><td class="tall">27,60</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/REACH/"><span class="tett-ticker">REACH</span><span class="tett-navn">Reach Subsea</span></a></td><td class="tall tett-idag"><span class="tett-opp">+7,00 %</span></td><td class="tall">5,35</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ENDUR/"><span class="tett-ticker">ENDUR</span><span class="tett-navn">Endúr</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,61 %</span></td><td class="tall">169,40</td><td class="tall tett-yield">0,47 %</td></tr>
+          <tr><td><a href="/aksjer/HUNT/"><span class="tett-ticker">HUNT</span><span class="tett-navn">Hunter</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,10 %</span></td><td class="tall">30,90</td><td class="tall tett-yield">13,04 %</td></tr>
+          <tr><td><a href="/aksjer/EQVA/"><span class="tett-ticker">EQVA</span><span class="tett-navn">EQVA</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,00 %</span></td><td class="tall">2,10</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/SB68/"><span class="tett-ticker">SB68</span><span class="tett-navn">SpareBank 68° Nord</span></a></td><td class="tall tett-idag"><span class="tett-opp">+4,21 %</span></td><td class="tall">217,90</td><td class="tall tett-yield">6,20 %</td></tr>
+          <tr><td><a href="/aksjer/ACR/"><span class="tett-ticker">ACR</span><span class="tett-navn">Axactor</span></a></td><td class="tall tett-idag"><span class="tett-opp">+3,43 %</span></td><td class="tall">4,53</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td><td class="tall tett-idag"><span class="tett-opp">+3,25 %</span></td><td class="tall">25,40</td><td class="tall tett-yield">10,24 %</td></tr>
+          <tr><td><a href="/aksjer/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,72 %</span></td><td class="tall">18,90</td><td class="tall tett-yield">4,18 %</td></tr>
+          <tr><td><a href="/aksjer/KIT/"><span class="tett-ticker">KIT</span><span class="tett-navn">Kitron</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,20 %</span></td><td class="tall">95,30</td><td class="tall tett-yield">0,73 %</td></tr>
+        </tbody>
+      </table></div>
     </section>
-
-    <!-- TAPERE -->
-    <section id="seksjon-tapere" class="hidden space-y-3">
-      <h3 class="font-semibold text-base flex items-center gap-2">
-        <span class="text-red-500 dark:text-red-400">▼</span> <span id="tittel-tapere">Dagens tapere</span>
-      </h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Dagens tapere"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="tapere-liste"></tbody></table></div>
+    <section id="seksjon-tapere" class="space-y-3">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Falt mest</h2>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Falt mest">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Endring</th><th scope="col" class="tall">Kurs</th><th scope="col" class="tall">Yield</th></tr></thead>
+        <tbody id="tapere-liste">
+          <tr><td><a href="/aksjer/AHTS/"><span class="tett-ticker">AHTS</span><span class="tett-navn">AHTS</span></a></td><td class="tall tett-idag"><span class="tett-ned">−75,21 %</span></td><td class="tall">3,30</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ARCH/"><span class="tett-ticker">ARCH</span><span class="tett-navn">Archer</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,78 %</span></td><td class="tall">16,76</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ITERA/"><span class="tett-ticker">ITERA</span><span class="tett-navn">Itera</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,70 %</span></td><td class="tall">5,76</td><td class="tall tett-yield">3,47 %</td></tr>
+          <tr><td><a href="/aksjer/BORR/"><span class="tett-ticker">BORR</span><span class="tett-navn">Borr Drilling</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,70 %</span></td><td class="tall">48,65</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ROMER/"><span class="tett-ticker">ROMER</span><span class="tett-navn">Romerike Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,57 %</span></td><td class="tall">151,02</td><td class="tall tett-yield">6,95 %</td></tr>
+          <tr><td><a href="/aksjer/STST/"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,20 %</span></td><td class="tall">44,40</td><td class="tall tett-yield">11,46 %</td></tr>
+          <tr><td><a href="/aksjer/BIEN/"><span class="tett-ticker">BIEN</span><span class="tett-navn">Bien Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,04 %</span></td><td class="tall">144,00</td><td class="tall tett-yield">3,99 %</td></tr>
+          <tr><td><a href="/aksjer/OKEA/"><span class="tett-ticker">OKEA</span><span class="tett-navn">OKEA</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,83 %</span></td><td class="tall">48,30</td><td class="tall tett-yield">4,14 %</td></tr>
+          <tr><td><a href="/aksjer/SKUE/"><span class="tett-ticker">SKUE</span><span class="tett-navn">Skue Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,82 %</span></td><td class="tall">350,05</td><td class="tall tett-yield">6,36 %</td></tr>
+          <tr><td><a href="/aksjer/ODL/"><span class="tett-ticker">ODL</span><span class="tett-navn">Odfjell Drilling</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,81 %</span></td><td class="tall">108,80</td><td class="tall tett-yield">8,69 %</td></tr>
+        </tbody>
+      </table></div>
     </section>
-
-    <!-- ALLE BEVEGELSER -->
-    <section id="seksjon-alle" class="hidden space-y-3">
-      <h3 class="font-semibold text-base">Alle bevegelser</h3>
-      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Alle bevegelser"><thead><tr><th scope="col">Aksje</th><th scope="col" class="tall k-idag">I dag</th><th scope="col" class="tall k-kurs">Kurs</th><th scope="col" class="tall k-yield">Yield</th></tr></thead><tbody id="alle-liste"></tbody></table></div>
+    <section id="seksjon-alle" class="space-y-3">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Alle bevegelser</h2>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet tett-auto" aria-label="Alle bevegelser">
+        <thead><tr><th scope="col">Aksje</th><th scope="col" class="tall">Endring</th><th scope="col" class="tall">Kurs</th><th scope="col" class="tall">Yield</th></tr></thead>
+        <tbody id="alle-liste">
+          <tr><td><a href="/aksjer/BMA/"><span class="tett-ticker">BMA</span><span class="tett-navn">Byggma</span></a></td><td class="tall tett-idag"><span class="tett-opp">+10,40 %</span></td><td class="tall">27,60</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/REACH/"><span class="tett-ticker">REACH</span><span class="tett-navn">Reach Subsea</span></a></td><td class="tall tett-idag"><span class="tett-opp">+7,00 %</span></td><td class="tall">5,35</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ENDUR/"><span class="tett-ticker">ENDUR</span><span class="tett-navn">Endúr</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,61 %</span></td><td class="tall">169,40</td><td class="tall tett-yield">0,47 %</td></tr>
+          <tr><td><a href="/aksjer/HUNT/"><span class="tett-ticker">HUNT</span><span class="tett-navn">Hunter</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,10 %</span></td><td class="tall">30,90</td><td class="tall tett-yield">13,04 %</td></tr>
+          <tr><td><a href="/aksjer/EQVA/"><span class="tett-ticker">EQVA</span><span class="tett-navn">EQVA</span></a></td><td class="tall tett-idag"><span class="tett-opp">+5,00 %</span></td><td class="tall">2,10</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/SB68/"><span class="tett-ticker">SB68</span><span class="tett-navn">SpareBank 68° Nord</span></a></td><td class="tall tett-idag"><span class="tett-opp">+4,21 %</span></td><td class="tall">217,90</td><td class="tall tett-yield">6,20 %</td></tr>
+          <tr><td><a href="/aksjer/ACR/"><span class="tett-ticker">ACR</span><span class="tett-navn">Axactor</span></a></td><td class="tall tett-idag"><span class="tett-opp">+3,43 %</span></td><td class="tall">4,53</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td><td class="tall tett-idag"><span class="tett-opp">+3,25 %</span></td><td class="tall">25,40</td><td class="tall tett-yield">10,24 %</td></tr>
+          <tr><td><a href="/aksjer/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,72 %</span></td><td class="tall">18,90</td><td class="tall tett-yield">4,18 %</td></tr>
+          <tr><td><a href="/aksjer/KIT/"><span class="tett-ticker">KIT</span><span class="tett-navn">Kitron</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,20 %</span></td><td class="tall">95,30</td><td class="tall tett-yield">0,73 %</td></tr>
+          <tr><td><a href="/aksjer/KOG/"><span class="tett-ticker">KOG</span><span class="tett-navn">Kongsberg Gruppen</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,04 %</span></td><td class="tall">405,00</td><td class="tall tett-yield">0,54 %</td></tr>
+          <tr><td><a href="/aksjer/NSKOG/"><span class="tett-ticker">NSKOG</span><span class="tett-navn">Norske Skog</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,04 %</span></td><td class="tall">42,55</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/NORBT/"><span class="tett-ticker">NORBT</span><span class="tett-navn">NORBIT</span></a></td><td class="tall tett-idag"><span class="tett-opp">+2,03 %</span></td><td class="tall">190,80</td><td class="tall tett-yield">2,62 %</td></tr>
+          <tr><td><a href="/aksjer/ENTR/"><span class="tett-ticker">ENTR</span><span class="tett-navn">Entra</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,90 %</span></td><td class="tall">107,40</td><td class="tall tett-yield">1,02 %</td></tr>
+          <tr><td><a href="/aksjer/TOM/"><span class="tett-ticker">TOM</span><span class="tett-navn">TOMRA Systems</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,87 %</span></td><td class="tall">84,40</td><td class="tall tett-yield">2,55 %</td></tr>
+          <tr><td><a href="/aksjer/PEN/"><span class="tett-ticker">PEN</span><span class="tett-navn">Panoro Energy</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,86 %</span></td><td class="tall">30,10</td><td class="tall tett-yield">5,12 %</td></tr>
+          <tr><td><a href="/aksjer/NORAM/"><span class="tett-ticker">NORAM</span><span class="tett-navn">NorAm Drilling</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,81 %</span></td><td class="tall">45,10</td><td class="tall tett-yield">10,11 %</td></tr>
+          <tr><td><a href="/aksjer/DELIA/"><span class="tett-ticker">DELIA</span><span class="tett-navn">Dellia</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,68 %</span></td><td class="tall">14,54</td><td class="tall tett-yield">3,92 %</td></tr>
+          <tr><td><a href="/aksjer/STB/"><span class="tett-ticker">STB</span><span class="tett-navn">Storebrand</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,66 %</span></td><td class="tall">207,80</td><td class="tall tett-yield">2,60 %</td></tr>
+          <tr><td><a href="/aksjer/KMAR/"><span class="tett-ticker">KMAR</span><span class="tett-navn">Kongsberg Maritime</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,59 %</span></td><td class="tall">65,00</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/BOR/"><span class="tett-ticker">BOR</span><span class="tett-navn">Borgestad</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,59 %</span></td><td class="tall">15,95</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/HEX/"><span class="tett-ticker">HEX</span><span class="tett-navn">Hexagon Composites</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,51 %</span></td><td class="tall">12,77</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/MEDI/"><span class="tett-ticker">MEDI</span><span class="tett-navn">Medistim</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,45 %</span></td><td class="tall">350,00</td><td class="tall tett-yield">2,86 %</td></tr>
+          <tr><td><a href="/aksjer/NOD/"><span class="tett-ticker">NOD</span><span class="tett-navn">Nordic Semiconductor</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,42 %</span></td><td class="tall">193,20</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/SCATC/"><span class="tett-ticker">SCATC</span><span class="tett-navn">Scatec</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,36 %</span></td><td class="tall">93,35</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/PROT/"><span class="tett-ticker">PROT</span><span class="tett-navn">Protector Forsikring</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,34 %</span></td><td class="tall">529,00</td><td class="tall tett-yield">4,16 %</td></tr>
+          <tr><td><a href="/aksjer/NKR/"><span class="tett-ticker">NKR</span><span class="tett-navn">Nekkar</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,29 %</span></td><td class="tall">23,50</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/STRONG/"><span class="tett-ticker">STRONG</span><span class="tett-navn">Strongpoint</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,28 %</span></td><td class="tall">9,50</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ORK/"><span class="tett-ticker">ORK</span><span class="tett-navn">Orkla</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,27 %</span></td><td class="tall">111,20</td><td class="tall tett-yield">3,60 %</td></tr>
+          <tr><td><a href="/aksjer/GJF/"><span class="tett-ticker">GJF</span><span class="tett-navn">Gjensidige Forsikring</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,24 %</span></td><td class="tall">294,80</td><td class="tall tett-yield">3,39 %</td></tr>
+          <tr><td><a href="/aksjer/ELK/"><span class="tett-ticker">ELK</span><span class="tett-navn">Elkem</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,23 %</span></td><td class="tall">34,64</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/OET/"><span class="tett-ticker">OET</span><span class="tett-navn">Okeanis Eco Tankers</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,17 %</span></td><td class="tall">866,00</td><td class="tall tett-yield">18,14 %</td></tr>
+          <tr><td><a href="/aksjer/BEWI/"><span class="tett-ticker">BEWI</span><span class="tett-navn">BEWI</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,16 %</span></td><td class="tall">17,40</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/AURG/"><span class="tett-ticker">AURG</span><span class="tett-navn">Aurskog Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,13 %</span></td><td class="tall">265,00</td><td class="tall tett-yield">6,42 %</td></tr>
+          <tr><td><a href="/aksjer/SWON/"><span class="tett-ticker">SWON</span><span class="tett-navn">SoftwareOne</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,12 %</span></td><td class="tall">99,10</td><td class="tall tett-yield">1,79 %</td></tr>
+          <tr><td><a href="/aksjer/ALNG/"><span class="tett-ticker">ALNG</span><span class="tett-navn">ALNG</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,09 %</span></td><td class="tall">3,70</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/MOWI/"><span class="tett-ticker">MOWI</span><span class="tett-navn">Mowi</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,08 %</span></td><td class="tall">224,20</td><td class="tall tett-yield">3,75 %</td></tr>
+          <tr><td><a href="/aksjer/SOGN/"><span class="tett-ticker">SOGN</span><span class="tett-navn">Sogn Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,07 %</span></td><td class="tall">292,10</td><td class="tall tett-yield">7,53 %</td></tr>
+          <tr><td><a href="/aksjer/KID/"><span class="tett-ticker">KID</span><span class="tett-navn">Kid</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,05 %</span></td><td class="tall">154,20</td><td class="tall tett-yield">3,40 %</td></tr>
+          <tr><td><a href="/aksjer/TEL/"><span class="tett-ticker">TEL</span><span class="tett-navn">Telenor</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,01 %</span></td><td class="tall">139,50</td><td class="tall tett-yield">6,95 %</td></tr>
+          <tr><td><a href="/aksjer/DNB/"><span class="tett-ticker">DNB</span><span class="tett-navn">DNB Bank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,01 %</span></td><td class="tall">319,40</td><td class="tall tett-yield">5,64 %</td></tr>
+          <tr><td><a href="/aksjer/CAPT/"><span class="tett-ticker">CAPT</span><span class="tett-navn">Capital Tankers</span></a></td><td class="tall tett-idag"><span class="tett-opp">+1,00 %</span></td><td class="tall">189,88</td><td class="tall tett-yield">3,69 %</td></tr>
+          <tr><td><a href="/aksjer/ATEA/"><span class="tett-ticker">ATEA</span><span class="tett-navn">Atea</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,96 %</span></td><td class="tall">189,80</td><td class="tall tett-yield">3,95 %</td></tr>
+          <tr><td><a href="/aksjer/MGN/"><span class="tett-ticker">MGN</span><span class="tett-navn">Magnora</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,95 %</span></td><td class="tall">21,20</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/BOUV/"><span class="tett-ticker">BOUV</span><span class="tett-navn">Bouvet</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,90 %</span></td><td class="tall">56,00</td><td class="tall tett-yield">5,36 %</td></tr>
+          <tr><td><a href="/aksjer/KCC/"><span class="tett-ticker">KCC</span><span class="tett-navn">Klaveness Combination Carriers</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,90 %</span></td><td class="tall">112,40</td><td class="tall tett-yield">8,42 %</td></tr>
+          <tr><td><a href="/aksjer/JIN/"><span class="tett-ticker">JIN</span><span class="tett-navn">Jinhui Shipping and Transportation</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,89 %</span></td><td class="tall">6,80</td><td class="tall tett-yield">2,50 %</td></tr>
+          <tr><td><a href="/aksjer/SMOP/"><span class="tett-ticker">SMOP</span><span class="tett-navn">Smartoptics</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,89 %</span></td><td class="tall">68,00</td><td class="tall tett-yield">0,88 %</td></tr>
+          <tr><td><a href="/aksjer/BWO/"><span class="tett-ticker">BWO</span><span class="tett-navn">BW Offshore</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,86 %</span></td><td class="tall">46,70</td><td class="tall tett-yield">7,88 %</td></tr>
+          <tr><td><a href="/aksjer/SBNOR/"><span class="tett-ticker">SBNOR</span><span class="tett-navn">Sparebanken Norge</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,86 %</span></td><td class="tall">205,30</td><td class="tall tett-yield">5,85 %</td></tr>
+          <tr><td><a href="/aksjer/GOD/"><span class="tett-ticker">GOD</span><span class="tett-navn">Goodtech</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,85 %</span></td><td class="tall">17,90</td><td class="tall tett-yield">2,79 %</td></tr>
+          <tr><td><a href="/aksjer/IWS/"><span class="tett-ticker">IWS</span><span class="tett-navn">Integrated Wind Solutions</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,85 %</span></td><td class="tall">71,60</td><td class="tall tett-yield">5,59 %</td></tr>
+          <tr><td><a href="/aksjer/B2I/"><span class="tett-ticker">B2I</span><span class="tett-navn">B2 Impact</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,84 %</span></td><td class="tall">24,00</td><td class="tall tett-yield">7,92 %</td></tr>
+          <tr><td><a href="/aksjer/AFK/"><span class="tett-ticker">AFK</span><span class="tett-navn">Arendals Fossekompani B</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,80 %</span></td><td class="tall">188,50</td><td class="tall tett-yield">1,59 %</td></tr>
+          <tr><td><a href="/aksjer/ABG/"><span class="tett-ticker">ABG</span><span class="tett-navn">ABG Sundal Collier</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,73 %</span></td><td class="tall">6,93</td><td class="tall tett-yield">7,94 %</td></tr>
+          <tr><td><a href="/aksjer/AFG/"><span class="tett-ticker">AFG</span><span class="tett-navn">AF Gruppen</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,67 %</span></td><td class="tall">226,50</td><td class="tall tett-yield">4,86 %</td></tr>
+          <tr><td><a href="/aksjer/POL/"><span class="tett-ticker">POL</span><span class="tett-navn">Polaris Media</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,64 %</span></td><td class="tall">62,80</td><td class="tall tett-yield">5,25 %</td></tr>
+          <tr><td><a href="/aksjer/NONG/"><span class="tett-ticker">NONG</span><span class="tett-navn">SpareBank 1 Nord-Norge</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,63 %</span></td><td class="tall">186,12</td><td class="tall tett-yield">4,57 %</td></tr>
+          <tr><td><a href="/aksjer/VEI/"><span class="tett-ticker">VEI</span><span class="tett-navn">Veidekke</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,61 %</span></td><td class="tall">246,50</td><td class="tall tett-yield">4,56 %</td></tr>
+          <tr><td><a href="/aksjer/PARB/"><span class="tett-ticker">PARB</span><span class="tett-navn">Pareto Bank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,60 %</span></td><td class="tall">50,00</td><td class="tall tett-yield">16,00 %</td></tr>
+          <tr><td><a href="/aksjer/GRONG/"><span class="tett-ticker">GRONG</span><span class="tett-navn">Grong Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,56 %</span></td><td class="tall">176,98</td><td class="tall tett-yield">6,22 %</td></tr>
+          <tr><td><a href="/aksjer/BAKKA/"><span class="tett-ticker">BAKKA</span><span class="tett-navn">Bakkafrost</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,54 %</span></td><td class="tall">410,60</td><td class="tall tett-yield">1,23 %</td></tr>
+          <tr><td><a href="/aksjer/FRO/"><span class="tett-ticker">FRO</span><span class="tett-navn">Frontline</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,53 %</span></td><td class="tall">496,10</td><td class="tall tett-yield">15,17 %</td></tr>
+          <tr><td><a href="/aksjer/BINT/"><span class="tett-ticker">BINT</span><span class="tett-navn">Bevest</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,52 %</span></td><td class="tall">19,40</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/SATS/"><span class="tett-ticker">SATS</span><span class="tett-navn">SATS</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,52 %</span></td><td class="tall">48,50</td><td class="tall tett-yield">2,97 %</td></tr>
+          <tr><td><a href="/aksjer/EPR/"><span class="tett-ticker">EPR</span><span class="tett-navn">Europris</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,48 %</span></td><td class="tall">84,10</td><td class="tall tett-yield">4,46 %</td></tr>
+          <tr><td><a href="/aksjer/OTL/"><span class="tett-ticker">OTL</span><span class="tett-navn">Odfjell Technology</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,48 %</span></td><td class="tall">63,30</td><td class="tall tett-yield">9,61 %</td></tr>
+          <tr><td><a href="/aksjer/WAWI/"><span class="tett-ticker">WAWI</span><span class="tett-navn">Wallenius Wilhelmsen</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,47 %</span></td><td class="tall">171,70</td><td class="tall tett-yield">5,27 %</td></tr>
+          <tr><td><a href="/aksjer/JAREN/"><span class="tett-ticker">JAREN</span><span class="tett-navn">Jæren Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,46 %</span></td><td class="tall">317,00</td><td class="tall tett-yield">6,31 %</td></tr>
+          <tr><td><a href="/aksjer/MING/"><span class="tett-ticker">MING</span><span class="tett-navn">SpareBank 1 SMN</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,46 %</span></td><td class="tall">220,50</td><td class="tall tett-yield">6,12 %</td></tr>
+          <tr><td><a href="/aksjer/VVL/"><span class="tett-ticker">VVL</span><span class="tett-navn">Voss Veksel- og Landmandsbank</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,43 %</span></td><td class="tall">470,00</td><td class="tall tett-yield">3,99 %</td></tr>
+          <tr><td><a href="/aksjer/WWI/"><span class="tett-ticker">WWI</span><span class="tett-navn">Wilh. Wilhelmsen</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,41 %</span></td><td class="tall">971,00</td><td class="tall tett-yield">2,94 %</td></tr>
+          <tr><td><a href="/aksjer/SUBC/"><span class="tett-ticker">SUBC</span><span class="tett-navn">Subsea 7</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,40 %</span></td><td class="tall">402,40</td><td class="tall tett-yield">3,23 %</td></tr>
+          <tr><td><a href="/aksjer/SALM/"><span class="tett-ticker">SALM</span><span class="tett-navn">SalMar</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,36 %</span></td><td class="tall">557,50</td><td class="tall tett-yield">1,79 %</td></tr>
+          <tr><td><a href="/aksjer/SBO/"><span class="tett-ticker">SBO</span><span class="tett-navn">Selvaag Bolig</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,33 %</span></td><td class="tall">30,50</td><td class="tall tett-yield">3,28 %</td></tr>
+          <tr><td><a href="/aksjer/ODFB/"><span class="tett-ticker">ODFB</span><span class="tett-navn">Odfjell B</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,31 %</span></td><td class="tall">129,40</td><td class="tall tett-yield">7,53 %</td></tr>
+          <tr><td><a href="/aksjer/VISTIN/"><span class="tett-ticker">VISTIN</span><span class="tett-navn">Vistin Pharma</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,27 %</span></td><td class="tall">18,45</td><td class="tall tett-yield">8,13 %</td></tr>
+          <tr><td><a href="/aksjer/TGS/"><span class="tett-ticker">TGS</span><span class="tett-navn">TGS</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,27 %</span></td><td class="tall">149,70</td><td class="tall tett-yield">3,91 %</td></tr>
+          <tr><td><a href="/aksjer/YAR/"><span class="tett-ticker">YAR</span><span class="tett-navn">Yara International</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,25 %</span></td><td class="tall">404,60</td><td class="tall tett-yield">5,44 %</td></tr>
+          <tr><td><a href="/aksjer/PEXIP/"><span class="tett-ticker">PEXIP</span><span class="tett-navn">Pexip</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,24 %</span></td><td class="tall">82,60</td><td class="tall tett-yield">4,84 %</td></tr>
+          <tr><td><a href="/aksjer/HSHP/"><span class="tett-ticker">HSHP</span><span class="tett-navn">Himalaya Shipping</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,24 %</span></td><td class="tall">167,20</td><td class="tall tett-yield">12,19 %</td></tr>
+          <tr><td><a href="/aksjer/LSG/"><span class="tett-ticker">LSG</span><span class="tett-navn">Lerøy Seafood</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,23 %</span></td><td class="tall">43,76</td><td class="tall tett-yield">5,71 %</td></tr>
+          <tr><td><a href="/aksjer/SB1NO/"><span class="tett-ticker">SB1NO</span><span class="tett-navn">SpareBank 1 Sør-Norge</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,22 %</span></td><td class="tall">225,00</td><td class="tall tett-yield">5,33 %</td></tr>
+          <tr><td><a href="/aksjer/AKSO/"><span class="tett-ticker">AKSO</span><span class="tett-navn">Aker Solutions</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,21 %</span></td><td class="tall">37,64</td><td class="tall tett-yield">9,56 %</td></tr>
+          <tr><td><a href="/aksjer/NHY/"><span class="tett-ticker">NHY</span><span class="tett-navn">Norsk Hydro</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,21 %</span></td><td class="tall">66,70</td><td class="tall tett-yield">4,50 %</td></tr>
+          <tr><td><a href="/aksjer/AKER/"><span class="tett-ticker">AKER</span><span class="tett-navn">Aker</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,20 %</span></td><td class="tall">1 016,00</td><td class="tall tett-yield">5,71 %</td></tr>
+          <tr><td><a href="/aksjer/SNTIA/"><span class="tett-ticker">SNTIA</span><span class="tett-navn">Sentia</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,19 %</span></td><td class="tall">105,00</td><td class="tall tett-yield">5,24 %</td></tr>
+          <tr><td><a href="/aksjer/GSF/"><span class="tett-ticker">GSF</span><span class="tett-navn">Grieg Seafood</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,19 %</span></td><td class="tall">21,18</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ENH/"><span class="tett-ticker">ENH</span><span class="tett-navn">SED Energy</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,15 %</span></td><td class="tall">6,61</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/SPOL/"><span class="tett-ticker">SPOL</span><span class="tett-navn">SpareBank 1 Østlandet</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,10 %</span></td><td class="tall">204,15</td><td class="tall tett-yield">6,22 %</td></tr>
+          <tr><td><a href="/aksjer/HAUTO/"><span class="tett-ticker">HAUTO</span><span class="tett-navn">Höegh Autoliners</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,06 %</span></td><td class="tall">166,80</td><td class="tall tett-yield">9,20 %</td></tr>
+          <tr><td><a href="/aksjer/MPCC/"><span class="tett-ticker">MPCC</span><span class="tett-navn">MPC Container Ships</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,04 %</span></td><td class="tall">22,75</td><td class="tall tett-yield">6,90 %</td></tr>
+          <tr><td><a href="/aksjer/HELG/"><span class="tett-ticker">HELG</span><span class="tett-navn">SpareBank 1 Helgeland</span></a></td><td class="tall tett-idag"><span class="tett-opp">+0,01 %</span></td><td class="tall">174,04</td><td class="tall tett-yield">4,41 %</td></tr>
+          <tr><td><a href="/aksjer/AASB/"><span class="tett-ticker">AASB</span><span class="tett-navn">Aasen Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">139,98</td><td class="tall tett-yield">7,14 %</td></tr>
+          <tr><td><a href="/aksjer/AFISH/"><span class="tett-ticker">AFISH</span><span class="tett-navn">Arctic Fish</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">19,00</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/AUSS/"><span class="tett-ticker">AUSS</span><span class="tett-navn">Austevoll Seafood</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">89,40</td><td class="tall tett-yield">7,27 %</td></tr>
+          <tr><td><a href="/aksjer/BONHR/"><span class="tett-ticker">BONHR</span><span class="tett-navn">Bonheur</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">292,50</td><td class="tall tett-yield">2,50 %</td></tr>
+          <tr><td><a href="/aksjer/CMBTO/"><span class="tett-ticker">CMBTO</span><span class="tett-navn">CMB.TECH</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">201,00</td><td class="tall tett-yield">10,17 %</td></tr>
+          <tr><td><a href="/aksjer/EIOF/"><span class="tett-ticker">EIOF</span><span class="tett-navn">Eidesvik Offshore</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">18,55</td><td class="tall tett-yield">3,77 %</td></tr>
+          <tr><td><a href="/aksjer/FFSB/"><span class="tett-ticker">FFSB</span><span class="tett-navn">Flekkefjord Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">115,38</td><td class="tall tett-yield">5,55 %</td></tr>
+          <tr><td><a href="/aksjer/GYL/"><span class="tett-ticker">GYL</span><span class="tett-navn">Gyldendal</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">410,00</td><td class="tall tett-yield">1,95 %</td></tr>
+          <tr><td><a href="/aksjer/HSPG/"><span class="tett-ticker">HSPG</span><span class="tett-navn">Høland og Setskog Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">114,00</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/NISB/"><span class="tett-ticker">NISB</span><span class="tett-navn">Nidaros Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">97,93</td><td class="tall tett-yield">5,87 %</td></tr>
+          <tr><td><a href="/aksjer/NORCO/"><span class="tett-ticker">NORCO</span><span class="tett-navn">Norconsult</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">38,30</td><td class="tall tett-yield">4,70 %</td></tr>
+          <tr><td><a href="/aksjer/SOAG/"><span class="tett-ticker">SOAG</span><span class="tett-navn">SpareBank 1 Østfold Akershus</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">465,00</td><td class="tall tett-yield">5,27 %</td></tr>
+          <tr><td><a href="/aksjer/TINDE/"><span class="tett-ticker">TINDE</span><span class="tett-navn">Tinde Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">110,00</td><td class="tall tett-yield">4,45 %</td></tr>
+          <tr><td><a href="/aksjer/TRSB/"><span class="tett-ticker">TRSB</span><span class="tett-navn">Trøndelag Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">104,88</td><td class="tall tett-yield">4,77 %</td></tr>
+          <tr><td><a href="/aksjer/WWIB/"><span class="tett-ticker">WWIB</span><span class="tett-navn">Wilh. Wilhelmsen B</span></a></td><td class="tall tett-idag"><span class="tett-flat">0,00 %</span></td><td class="tall">949,00</td><td class="tall tett-yield">3,00 %</td></tr>
+          <tr><td><a href="/aksjer/SRHA/"><span class="tett-ticker">SRHA</span><span class="tett-navn">SpareBank 1 Ringerike Hadeland</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,07 %</span></td><td class="tall">458,70</td><td class="tall tett-yield">5,74 %</td></tr>
+          <tr><td><a href="/aksjer/SBMO/"><span class="tett-ticker">SBMO</span><span class="tett-navn">Sparebanken Møre</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,11 %</span></td><td class="tall">112,98</td><td class="tall tett-yield">6,20 %</td></tr>
+          <tr><td><a href="/aksjer/BRG/"><span class="tett-ticker">BRG</span><span class="tett-navn">Borregaard</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,12 %</span></td><td class="tall">162,20</td><td class="tall tett-yield">2,93 %</td></tr>
+          <tr><td><a href="/aksjer/ELO/"><span class="tett-ticker">ELO</span><span class="tett-navn">Elopak</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,13 %</span></td><td class="tall">38,85</td><td class="tall tett-yield">3,55 %</td></tr>
+          <tr><td><a href="/aksjer/ODF/"><span class="tett-ticker">ODF</span><span class="tett-navn">Odfjell A</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,15 %</span></td><td class="tall">130,80</td><td class="tall tett-yield">7,45 %</td></tr>
+          <tr><td><a href="/aksjer/MORLD/"><span class="tett-ticker">MORLD</span><span class="tett-navn">Moreld</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,16 %</span></td><td class="tall">30,80</td><td class="tall tett-yield">6,49 %</td></tr>
+          <tr><td><a href="/aksjer/VEND/"><span class="tett-ticker">VEND</span><span class="tett-navn">Vend Marketplaces</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,17 %</span></td><td class="tall">235,00</td><td class="tall tett-yield">1,06 %</td></tr>
+          <tr><td><a href="/aksjer/MAS/"><span class="tett-ticker">MAS</span><span class="tett-navn">Måsøval</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,26 %</span></td><td class="tall">38,80</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/MELG/"><span class="tett-ticker">MELG</span><span class="tett-navn">Melhus Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,26 %</span></td><td class="tall">190,50</td><td class="tall tett-yield">7,09 %</td></tr>
+          <tr><td><a href="/aksjer/CDLR/"><span class="tett-ticker">CDLR</span><span class="tett-navn">Cadeler</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,29 %</span></td><td class="tall">54,79</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/MULTI/"><span class="tett-ticker">MULTI</span><span class="tett-navn">Multiconsult</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,30 %</span></td><td class="tall">135,00</td><td class="tall tett-yield">3,70 %</td></tr>
+          <tr><td><a href="/aksjer/NRC/"><span class="tett-ticker">NRC</span><span class="tett-navn">NRC</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,30 %</span></td><td class="tall">9,85</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/DOF/"><span class="tett-ticker">DOF</span><span class="tett-navn">DOF</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,33 %</span></td><td class="tall">150,10</td><td class="tall tett-yield">9,46 %</td></tr>
+          <tr><td><a href="/aksjer/HAFNI/"><span class="tett-ticker">HAFNI</span><span class="tett-navn">Hafnia</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,35 %</span></td><td class="tall">85,80</td><td class="tall tett-yield">11,18 %</td></tr>
+          <tr><td><a href="/aksjer/SPOG/"><span class="tett-ticker">SPOG</span><span class="tett-navn">Sparebanken Øst</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,35 %</span></td><td class="tall">70,26</td><td class="tall tett-yield">9,82 %</td></tr>
+          <tr><td><a href="/aksjer/SOFF/"><span class="tett-ticker">SOFF</span><span class="tett-navn">Solstad Offshore</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,39 %</span></td><td class="tall">76,70</td><td class="tall tett-yield">5,89 %</td></tr>
+          <tr><td><a href="/aksjer/WSTEP/"><span class="tett-ticker">WSTEP</span><span class="tett-navn">Webstep</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,43 %</span></td><td class="tall">11,55</td><td class="tall tett-yield">12,90 %</td></tr>
+          <tr><td><a href="/aksjer/ISLAX/"><span class="tett-ticker">ISLAX</span><span class="tett-navn">Icelandic Salmon</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,44 %</span></td><td class="tall">44,80</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/HGSB/"><span class="tett-ticker">HGSB</span><span class="tett-navn">Haugesund Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,56 %</span></td><td class="tall">156,82</td><td class="tall tett-yield">6,44 %</td></tr>
+          <tr><td><a href="/aksjer/SNOR/"><span class="tett-ticker">SNOR</span><span class="tett-navn">SpareBank 1 Nordmøre</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,65 %</span></td><td class="tall">184,00</td><td class="tall tett-yield">5,98 %</td></tr>
+          <tr><td><a href="/aksjer/ROGS/"><span class="tett-ticker">ROGS</span><span class="tett-navn">Rogaland Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,66 %</span></td><td class="tall">150,00</td><td class="tall tett-yield">7,80 %</td></tr>
+          <tr><td><a href="/aksjer/KOA/"><span class="tett-ticker">KOA</span><span class="tett-navn">Kongsberg Automotive</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,70 %</span></td><td class="tall">2,12</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/AQUA/"><span class="tett-ticker">AQUA</span><span class="tett-navn">Aqualis</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,74 %</span></td><td class="tall">8,06</td><td class="tall tett-yield">11,17 %</td></tr>
+          <tr><td><a href="/aksjer/AKAST/"><span class="tett-ticker">AKAST</span><span class="tett-navn">Akastor</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,74 %</span></td><td class="tall">10,66</td><td class="tall tett-yield">42,21 %</td></tr>
+          <tr><td><a href="/aksjer/BWLPG/"><span class="tett-ticker">BWLPG</span><span class="tett-navn">BW LPG</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,78 %</span></td><td class="tall">228,00</td><td class="tall tett-yield">14,89 %</td></tr>
+          <tr><td><a href="/aksjer/AKRBP/"><span class="tett-ticker">AKRBP</span><span class="tett-navn">Aker BP</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,83 %</span></td><td class="tall">311,10</td><td class="tall tett-yield">7,90 %</td></tr>
+          <tr><td><a href="/aksjer/SNI/"><span class="tett-ticker">SNI</span><span class="tett-navn">Stolt-Nielsen</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,87 %</span></td><td class="tall">340,50</td><td class="tall tett-yield">5,77 %</td></tr>
+          <tr><td><a href="/aksjer/SOMA/"><span class="tett-ticker">SOMA</span><span class="tett-navn">Solstad Maritime</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,95 %</span></td><td class="tall">31,40</td><td class="tall tett-yield">10,13 %</td></tr>
+          <tr><td><a href="/aksjer/BWE/"><span class="tett-ticker">BWE</span><span class="tett-navn">BW Energy</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,95 %</span></td><td class="tall">52,20</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/EQNR/"><span class="tett-ticker">EQNR</span><span class="tett-navn">Equinor</span></a></td><td class="tall tett-idag"><span class="tett-ned">−0,95 %</span></td><td class="tall">384,10</td><td class="tall tett-yield">4,03 %</td></tr>
+          <tr><td><a href="/aksjer/GENT/"><span class="tett-ticker">GENT</span><span class="tett-navn">Gentian Diagnostics</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,09 %</span></td><td class="tall">45,50</td><td class="tall tett-yield">1,32 %</td></tr>
+          <tr><td><a href="/aksjer/CAMBI/"><span class="tett-ticker">CAMBI</span><span class="tett-navn">Cambi</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,20 %</span></td><td class="tall">24,60</td><td class="tall tett-yield">1,22 %</td></tr>
+          <tr><td><a href="/aksjer/BNOR/"><span class="tett-ticker">BNOR</span><span class="tett-navn">BlueNord</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,37 %</span></td><td class="tall">505,00</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/PLSV/"><span class="tett-ticker">PLSV</span><span class="tett-navn">Paratus Energy Services</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,53 %</span></td><td class="tall">51,60</td><td class="tall tett-yield">16,14 %</td></tr>
+          <tr><td><a href="/aksjer/OTEC/"><span class="tett-ticker">OTEC</span><span class="tett-navn">Otello</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,56 %</span></td><td class="tall">17,64</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/VAR/"><span class="tett-ticker">VAR</span><span class="tett-navn">Vår Energi</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,63 %</span></td><td class="tall">44,07</td><td class="tall tett-yield">12,41 %</td></tr>
+          <tr><td><a href="/aksjer/DNO/"><span class="tett-ticker">DNO</span><span class="tett-navn">DNO</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,77 %</span></td><td class="tall">21,10</td><td class="tall tett-yield">7,11 %</td></tr>
+          <tr><td><a href="/aksjer/ODL/"><span class="tett-ticker">ODL</span><span class="tett-navn">Odfjell Drilling</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,81 %</span></td><td class="tall">108,80</td><td class="tall tett-yield">8,69 %</td></tr>
+          <tr><td><a href="/aksjer/SKUE/"><span class="tett-ticker">SKUE</span><span class="tett-navn">Skue Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,82 %</span></td><td class="tall">350,05</td><td class="tall tett-yield">6,36 %</td></tr>
+          <tr><td><a href="/aksjer/OKEA/"><span class="tett-ticker">OKEA</span><span class="tett-navn">OKEA</span></a></td><td class="tall tett-idag"><span class="tett-ned">−1,83 %</span></td><td class="tall">48,30</td><td class="tall tett-yield">4,14 %</td></tr>
+          <tr><td><a href="/aksjer/BIEN/"><span class="tett-ticker">BIEN</span><span class="tett-navn">Bien Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,04 %</span></td><td class="tall">144,00</td><td class="tall tett-yield">3,99 %</td></tr>
+          <tr><td><a href="/aksjer/STST/"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,20 %</span></td><td class="tall">44,40</td><td class="tall tett-yield">11,46 %</td></tr>
+          <tr><td><a href="/aksjer/ROMER/"><span class="tett-ticker">ROMER</span><span class="tett-navn">Romerike Sparebank</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,57 %</span></td><td class="tall">151,02</td><td class="tall tett-yield">6,95 %</td></tr>
+          <tr><td><a href="/aksjer/BORR/"><span class="tett-ticker">BORR</span><span class="tett-navn">Borr Drilling</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,70 %</span></td><td class="tall">48,65</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/ITERA/"><span class="tett-ticker">ITERA</span><span class="tett-navn">Itera</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,70 %</span></td><td class="tall">5,76</td><td class="tall tett-yield">3,47 %</td></tr>
+          <tr><td><a href="/aksjer/ARCH/"><span class="tett-ticker">ARCH</span><span class="tett-navn">Archer</span></a></td><td class="tall tett-idag"><span class="tett-ned">−2,78 %</span></td><td class="tall">16,76</td><td class="tall tett-yield">–</td></tr>
+          <tr><td><a href="/aksjer/AHTS/"><span class="tett-ticker">AHTS</span><span class="tett-navn">AHTS</span></a></td><td class="tall tett-idag"><span class="tett-ned">−75,21 %</span></td><td class="tall">3,30</td><td class="tall tett-yield">–</td></tr>
+        </tbody>
+      </table></div>
     </section>
-
-    <!-- TOM TILSTAND -->
-    <div id="ingen-data" class="hidden text-center py-16 text-gray-400 dark:text-gray-600">
-      <svg class="w-10 h-10 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-      <p class="text-sm font-medium">Ingen kursdata tilgjengelig ennå</p>
-      <p class="text-xs mt-1">Prøv igjen etter børsåpning (kl. 09:00)</p>
-    </div>
+    <script type="application/json" id="bev-data">{"EQNR":["Equinor",15.49],"DNB":["DNB Bank",18.0],"TEL":["Telenor",9.7],"ORK":["Orkla",4.0],"MOWI":["Mowi",8.4],"AKRBP":["Aker BP",24.59],"NHY":["Norsk Hydro",3.0],"YAR":["Yara International",22.0],"SALM":["SalMar",10.0],"MPCC":["MPC Container Ships",1.57],"BWLPG":["BW LPG",33.94],"KOG":["Kongsberg Gruppen",2.2],"KMAR":["Kongsberg Maritime",0],"FRO":["Frontline",75.27],"NONG":["SpareBank 1 Nord-Norge",8.5],"SUBC":["Subsea 7",13.0],"WWI":["Wilh. Wilhelmsen",28.5],"SCATC":["Scatec",0],"AUSS":["Austevoll Seafood",6.5],"LSG":["Lerøy Seafood",2.5],"BAKKA":["Bakkafrost",5.06],"HAFNI":["Hafnia",9.59],"MING":["SpareBank 1 SMN",13.5],"SPOL":["SpareBank 1 Østlandet",12.7],"AFG":["AF Gruppen",11.0],"ODL":["Odfjell Drilling",9.45],"VEI":["Veidekke",11.25],"AKER":["Aker",58.0],"BWO":["BW Offshore",3.68],"GJF":["Gjensidige Forsikring",10.0],"STB":["Storebrand",5.4],"AKSO":["Aker Solutions",3.6],"OKEA":["OKEA",2.0],"BEWI":["BEWI",0],"BONHR":["Bonheur",7.3],"WAWI":["Wallenius Wilhelmsen",9.05],"NORCO":["Norconsult",1.8],"B2I":["B2 Impact",1.9],"VAR":["Vår Energi",5.47],"DNO":["DNO",1.5],"HAUTO":["Höegh Autoliners",15.34],"BRG":["Borregaard",4.75],"EPR":["Europris",3.75],"GSF":["Grieg Seafood",0],"KCC":["Klaveness Combination Carriers",9.46],"OET":["Okeanis Eco Tankers",157.1],"SBMO":["Sparebanken Møre",7.0],"SATS":["SATS",1.44],"KIT":["Kitron",0.7],"ABG":["ABG Sundal Collier",0.55],"SBO":["Selvaag Bolig",1.0],"PARB":["Pareto Bank",8.0],"ENTR":["Entra",1.1],"TOM":["TOMRA Systems",2.15],"MULTI":["Multiconsult",5.0],"AHTS":["AHTS",0],"DOF":["DOF",14.2],"SRHA":["SpareBank 1 Ringerike Hadeland",26.35],"HELG":["SpareBank 1 Helgeland",7.67],"SPOG":["Sparebanken Øst",6.9],"PEN":["Panoro Energy",1.54],"SNI":["Stolt-Nielsen",19.65],"MEDI":["Medistim",10.0],"ATEA":["Atea",7.5],"BOUV":["Bouvet",3.0],"TGS":["TGS",5.85],"NSKOG":["Norske Skog",0],"SOFF":["Solstad Offshore",4.52],"ITERA":["Itera",0.2],"HUNT":["Hunter",4.03],"ALNG":["ALNG",0],"VISTIN":["Vistin Pharma",1.5],"STRONG":["Strongpoint",0],"NRC":["NRC",0],"JAREN":["Jæren Sparebank",20.0],"NORBT":["NORBIT",5.0],"KID":["Kid",5.25],"ODF":["Odfjell A",9.74],"ODFB":["Odfjell B",9.74],"SKUE":["Skue Sparebank",22.27],"HGSB":["Haugesund Sparebank",10.1],"PEXIP":["Pexip",4.0],"EIOF":["Eidesvik Offshore",0.7],"VVL":["Voss Veksel- og Landmandsbank",18.75],"BIEN":["Bien Sparebank",5.74],"BNOR":["BlueNord",0],"AURG":["Aurskog Sparebank",17.0],"SBNOR":["Sparebanken Norge",12.0],"SB1NO":["SpareBank 1 Sør-Norge",12.0],"SNOR":["SpareBank 1 Nordmøre",11.0],"HSHP":["Himalaya Shipping",20.38],"GOD":["Goodtech",0.5],"AKAST":["Akastor",4.5],"GENT":["Gentian Diagnostics",0.6],"AFK":["Arendals Fossekompani B",3.0],"ENH":["SED Energy",0],"PROT":["Protector Forsikring",22.0],"ELK":["Elkem",0],"ELO":["Elopak",1.38],"ENDUR":["Endúr",0.8],"MORLD":["Moreld",2.0],"NKR":["Nekkar",0],"WSTEP":["Webstep",1.49],"BWE":["BW Energy",0],"MGN":["Magnora",0],"ARCH":["Archer",0],"AQUA":["Aqualis",0.9],"CDLR":["Cadeler",0],"BINT":["Bevest",0],"PUBLI":["PPI Public Property Invest",0.79],"WWIB":["Wilh. Wilhelmsen B",28.5],"POL":["Polaris Media",3.3],"GYL":["Gyldendal",8.0],"SOAG":["SpareBank 1 Østfold Akershus",24.5],"ROGS":["Rogaland Sparebank",11.7],"MELG":["Melhus Sparebank",13.5],"TRSB":["Trøndelag Sparebank",5.0],"HSPG":["Høland og Setskog Sparebank",0],"SOGN":["Sogn Sparebank",22.0],"GRONG":["Grong Sparebank",11.0],"TINDE":["Tinde Sparebank",4.9],"ROMER":["Romerike Sparebank",10.5],"SB68":["SpareBank 68° Nord",13.5],"NISB":["Nidaros Sparebank",5.75],"AASB":["Aasen Sparebank",10.0],"CMBTO":["CMB.TECH",20.44],"JIN":["Jinhui Shipping and Transportation",0.17],"SOMA":["Solstad Maritime",3.18],"BORR":["Borr Drilling",0],"WEST":["Western Bulk Chartering",2.6],"CAPT":["Capital Tankers",7.0],"MAS":["Måsøval",0],"ISLAX":["Icelandic Salmon",0],"AFISH":["Arctic Fish",0],"SMOP":["Smartoptics",0.6],"SNTIA":["Sentia",5.5],"SWON":["SoftwareOne",1.77],"HEX":["Hexagon Composites",0],"BMA":["Byggma",0],"EQVA":["EQVA",0],"BOR":["Borgestad",0],"REACH":["Reach Subsea",0],"PLSV":["Paratus Energy Services",8.33],"ACR":["Axactor",0],"FFSB":["Flekkefjord Sparebank",6.4],"OTEC":["Otello",0],"VEND":["Vend Marketplaces",2.5],"NOD":["Nordic Semiconductor",0],"KOA":["Kongsberg Automotive",0],"DELIA":["Dellia",0.57],"STST":["Stainless Tankers",5.09],"IWS":["Integrated Wind Solutions",4.0],"NORAM":["NorAm Drilling",4.56],"OTL":["Odfjell Technology",6.08],"CAMBI":["Cambi",0.3]}</script>
+    <!--BEV-LISTE:SLUTT-->
 
     <!-- FORKLARING -->
     <!--EN-KILDE:START-->
@@ -244,123 +408,7 @@
 
   </main>
 
-  <script>
-    // ── Tema ─────────────────────────────────────────────────────────────────
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem('tema');
-    if (savedTheme !== 'light') {
-      root.classList.add('dark');
-    }
-
-    function fmtPct(v) {
-      return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2).replace('.', ',') + '\u00a0%';
-    }
-    function pst(v, d) {
-      return v.toFixed(d).replace('.', ',') + '\u00a0%';
-    }
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
-        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-    function lokalIso(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function fmtKrs(v) {
-      return v.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-    // Samme rad som de andre aksjetabellene (.tett-tabell i style.css, 06.12.2026):
-    // aksjen fast til venstre med tickeren og navnet under, så dagens endring, kurs og yield.
-    function endringCelle(v) {
-      if (v == null || !isFinite(v)) return '<span class="tett-ukjent">–</span>';
-      const cls = v > 0 ? 'tett-opp' : v < 0 ? 'tett-ned' : 'tett-flat';
-      return `<span class="${cls}">${fmtPct(v)}</span>`;
-    }
-
-    function byggRad(b) {
-      const y = b.aksje && b.aksje.utbytte_yield > 0 ? pst(b.aksje.utbytte_yield, 2) : '–';
-      const navn = esc(b.aksje ? (b.aksje.navn || b.ticker) : b.ticker);
-      const t = esc(b.ticker);
-      return `<tr><td><a href="/aksjer/${t}/"><span class="tett-ticker">${t}</span><span class="tett-navn">${navn}</span></a></td>` +
-        `<td class="tall tett-idag">${endringCelle(b.endring_pct)}</td>` +
-        `<td class="tall">${fmtKrs(b.pris)}</td>` +
-        `<td class="tall tett-yield">${y}</td></tr>`;
-    }
-
-    async function lastBevegelser() {
-      try {
-        const [priserResp, aksjerResp] = await Promise.all([
-          fetch('/data/priser.json'),
-          fetch('/data/aksjer.json'),
-        ]);
-        if (!priserResp.ok || !aksjerResp.ok) throw new Error('Feil ved lasting');
-
-        const priserData = await priserResp.json();
-        const aksjerData = await aksjerResp.json();
-
-        const aksjerArr = Array.isArray(aksjerData) ? aksjerData : (aksjerData.aksjer || []);
-        const aksjerMap = Object.fromEntries(aksjerArr.map(a => [a.ticker, a]));
-
-        if (!priserData.aksjer) throw new Error('Ingen prisdata');
-
-        // Bare aksjer med kurs fra den nyeste handelsdagen. En aksje Yahoo ikke
-        // har oppdatert, beholder gårsdagens endring i priser.json, og sto da
-        // blant «dagens» vinnere og tapere med en bevegelse fra dagen før
-        // (11 av 155 kvelden 22.10.2026).
-        const alleKurser = Object.entries(priserData.aksjer)
-          .map(([ticker, p]) => ({ ticker, ...p, aksje: aksjerMap[ticker] || null }))
-          .filter(b => b.pris > 0);
-        const nyeste = alleKurser.reduce((m, b) => (b.dato && b.dato > m ? b.dato : m), '');
-        const bevegelser = nyeste ? alleKurser.filter(b => b.dato === nyeste) : alleKurser;
-
-        if (!bevegelser.length) throw new Error('Tom');
-
-        const oppdatert = priserData.oppdatert
-          ? new Date(priserData.oppdatert).toLocaleString('nb-NO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-          : null;
-
-        document.getElementById('undertittel').textContent = oppdatert
-          ? `Sist oppdatert ${oppdatert}`
-          : `${bevegelser.length} aksjer`;
-
-        // På en helg eller før børsen åpner er kursene fra forrige handelsdag.
-        if (nyeste && nyeste !== lokalIso(new Date())) {
-          const [y, m, d] = nyeste.split('-').map(Number);
-          const dag = new Date(y, m - 1, d).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' });
-          document.getElementById('tittel-vinnere').textContent = `Vinnere ${dag}`;
-          document.getElementById('tittel-tapere').textContent = `Tapere ${dag}`;
-        }
-
-        const sorted = [...bevegelser].sort((a, b) => b.endring_pct - a.endring_pct);
-        const vinnere = sorted.filter(b => b.endring_pct > 0);
-        const tapere  = [...sorted].reverse().filter(b => b.endring_pct < 0);
-        const alle    = sorted;
-
-        document.getElementById('stat-vinnere').textContent = vinnere.length;
-        document.getElementById('stat-uendret').textContent = bevegelser.filter(b => b.endring_pct === 0).length;
-        document.getElementById('stat-tapere').textContent  = tapere.length;
-        document.getElementById('stats-stripe').classList.remove('hidden');
-
-        if (vinnere.length) {
-          document.getElementById('vinnere-liste').innerHTML = vinnere.slice(0, 10).map(byggRad).join('');
-          document.getElementById('seksjon-vinnere').classList.remove('hidden');
-        }
-        if (tapere.length) {
-          document.getElementById('tapere-liste').innerHTML = tapere.slice(0, 10).map(byggRad).join('');
-          document.getElementById('seksjon-tapere').classList.remove('hidden');
-        }
-        if (alle.length) {
-          document.getElementById('alle-liste').innerHTML = alle.map(byggRad).join('');
-          document.getElementById('seksjon-alle').classList.remove('hidden');
-        }
-
-      } catch (e) {
-        document.getElementById('undertittel').textContent = 'Kursdata ikke tilgjengelig';
-        document.getElementById('ingen-data').classList.remove('hidden');
-      }
-    }
-
-    lastBevegelser();
-  </script>
+  <script src="/assets/bevegelser.js" defer></script>
 
   <footer class="mt-8 sm:mt-12 border-t border-gray-200 dark:border-gray-800 py-6 text-center text-xs text-gray-500 dark:text-gray-400 space-y-1 px-4">
     <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>

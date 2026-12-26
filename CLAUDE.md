@@ -8970,3 +8970,25 @@ shares is paid at the end. At 6,4 % the calculator said investing won.
   than the figure shows.
 
 Tests: `tests/huslan.test.js` (5).
+
+## /uke/ and /bevegelser/ are finished HTML (2026-12-26)
+
+Both drew their lists with JavaScript from `/data/`, and `robots.txt` disallows
+`/data/`. Google uses the longest matching rule, so it saw «Laster data…» above
+empty tables. (Python's `urllib.robotparser` uses the first match and says the
+opposite. Do not check robots.txt with it.)
+
+- The data job fills `<!--UKE-LISTE:START-->` (`oppdater_uke_side()`) and
+  `<!--BEV-LISTE:START-->` (`oppdater_bevegelser()`), called from both
+  `fetch_stocks.py` and `regenerer_sider.py`, with the selection the English pages
+  use: 14 days from `uka_hendelser()`, and the newest trading day in
+  `priser.json`. `/uke/` has no script any more.
+- **`assets/bevegelser.js`** redraws the three lists only when `priser.json` is
+  newer than the page. The row is written in two places; the same expected row
+  stands in both tests. Names and annual rates come from `#bev-data`, so
+  `aksjer.json` is no longer fetched.
+- Layout shift at 1280 px went from 0,40 (`/bevegelser/`) and 0,065 (`/uke/`)
+  to 0.
+
+Tests: `TestUkeOgBevegelser` (4), `TestTabellerHaandskrevneSider` (one replaced),
+`tests/bevegelser.test.js` (3).
