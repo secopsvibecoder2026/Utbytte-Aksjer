@@ -38,7 +38,7 @@
     "url": "https://exday.no/verktoy/huslan-vs-investering/",
     "description": "Beregn om det lønner seg å betale ned huslånet raskere eller investere ekstrabeløpet i aksjer. Beregnet med norsk rentefradrag og investeringsskatt.",
     "datePublished": "2025-05-18",
-    "dateModified": "2026-09-23",
+    "dateModified": "2026-12-26",
     "author": { "@type": "Organization", "name": "exday.no" },
     "publisher": { "@type": "Organization", "name": "exday.no", "url": "https://exday.no" },
     "applicationCategory": "FinanceApplication",
@@ -201,91 +201,65 @@
     <!-- ── INNHOLD ── -->
     <article class="prose max-w-none space-y-6 les">
 
-      <h2>Slik fungerer beregningen</h2>
+      <h2>Slik regner kalkulatoren</h2>
       <p>
-        Kalkulatoren sammenligner to strategier for hva du gjør med et fast månedlig ekstrabeløp over en gitt periode. Begge strategiene tar utgangspunkt i norsk skatterett slik den gjelder i 2026.
+        Du har et fast beløp til overs hver måned. Kalkulatoren regner ut hva det gir over perioden hvis du betaler ned ekstra på huslånet, og hva det gir hvis du kjøper aksjer.
       </p>
 
-      <h3>Nedbetaling av huslån</h3>
+      <h3>Nedbetaling</h3>
       <p>
-        Når du betaler ekstra på huslånet, reduserer du gjenstående saldo raskere. Det gjør at rentebelastningen i påfølgende måneder blir lavere — noe som gir en <em>renters-rente-effekt</em> i din favør. Den sparte renten er imidlertid ikke gratis: i Norge kan du trekke fra rentekostnader på skatten med 22&nbsp;%. Det betyr at for hver krone i rente du betaler, koster det reelt sett kun 78&nbsp;øre etter skatt.
-      </p>
-      <p>
-        Kalkulatoren beregner derfor <strong>spart rente netto</strong> som: <em>brutto rentesparing × 0,78</em>. I tillegg viser den redusert restgjeld — altså hvor mye lavere gjelden din er ved periodeslutt sammenlignet med uten ekstrainnbetalinger.
+        Hver krone ekstra senker lånet, og du slipper renter på den i resten av perioden. Renter gir 22&nbsp;% fradrag på skatten, så en spart rentekrone er verdt 78 øre. Kalkulatoren regner derfor <strong>spart rente × 0,78</strong>. Gevinsten er sikker.
       </p>
 
-      <h3>Investering i aksjer</h3>
+      <h3>Investering</h3>
       <p>
-        Alternativet er å investere det samme månedlige beløpet i aksjer, typisk via en aksjesparkonto (ASK) eller en vanlig VPS-konto. Kalkulatoren beregner fremtidig porteføljeverdi ved hjelp av månedlig renters rente basert på forventet årlig avkastning.
-      </p>
-      <p>
-        Når du realiserer gevinsten, betaler du <strong>37,84&nbsp;% skatt</strong> på avkastningen (effektiv sats etter aksjonærmodellen for 2026). Skjermingsfradraget er ikke inkludert i beregningen — i praksis vil dette redusere skatten noe og favorisere investering marginalt.
+        Beløpet investeres hver måned med avkastningen du oppgir. Til slutt trekkes 37,84&nbsp;% skatt av gevinsten. Det passer for en aksjesparekonto (ASK), der skatten venter til du tar ut pengene. Skjermingsfradraget er ikke med, så skatten kan bli litt lavere. Gevinsten er usikker, og det er den største forskjellen på de to.
       </p>
 
-      <h2>Tommelfingerregelen</h2>
+      <h2>Når går de likt?</h2>
       <p>
-        Den enkleste måten å vurdere valget på er å sammenligne <em>effektiv rente</em> med <em>effektiv avkastning</em>:
+        Med 8&nbsp;% avkastning går de likt over ti år når lånerenten er <strong><span data-hl="5.5,8,10" data-felt="grense">6,8&nbsp;%</span></strong>. Har du lavere rente, kommer investering best ut i regnestykket. Har du høyere, vinner nedbetaling. Med 6&nbsp;% avkastning ligger grensen på <span data-hl="5.5,6,10" data-felt="grense">5,0&nbsp;%</span>. Kalkulatoren viser grensen for dine egne tall.
+      </p>
+      <p>
+        Du kan også sammenligne de to årsrentene etter skatt. Et lån til 5,5&nbsp;% koster <span data-hl="5.5,8,10" data-felt="effRente">4,29&nbsp;%</span> etter fradraget, og 8&nbsp;% avkastning blir <span data-hl="5.5,8,10" data-felt="effAvk">4,97&nbsp;%</span> etter skatt. Det gir en litt lavere grense enn kalkulatoren, fordi skatten på aksjene først betales til slutt og pengene får arbeide i mellomtiden.
+      </p>
+
+      <h2>To eksempler</h2>
+      <p>
+        Begge har 3 millioner kroner i lån, 25 år igjen og 5&nbsp;000 kroner ekstra i måneden i ti år. Forventet avkastning er 8&nbsp;%.
       </p>
       <ul>
-        <li><strong>Effektiv rente etter fradrag</strong> = lånerente × 0,78</li>
-        <li><strong>Effektiv avkastning etter skatt</strong> = forventet avkastning × 0,6216</li>
+        <li><strong>Rente på 5,5&nbsp;%:</strong> Investering gir <strong><span data-hl="5.5,8,10" data-felt="fordel">45&nbsp;347</span> kroner</strong> mer enn nedbetaling.</li>
+        <li><strong>Rente på 7&nbsp;%:</strong> Nedbetaling gir <strong><span data-hl="7,8,10" data-felt="fordel">7&nbsp;604</span> kroner</strong> mer enn investering.</li>
       </ul>
       <p>
-        Er effektiv rente <em>høyere</em> enn effektiv avkastning, lønner nedbetaling seg. Er den <em>lavere</em>, lønner investering seg. Break-even-renten (kalkulatoren viser denne) er lånerenten der de to strategiene gir likt resultat.
-      </p>
-      <p>
-        Med 8&nbsp;% forventet avkastning er break-even lånerenten omtrent <strong>6,4&nbsp;%</strong>. Har du rente under dette, lønner investering seg. Over 6,4&nbsp;% lønner nedbetaling seg.
+        Beløpene er små sammenlignet med lånet, og de hviler på en avkastning ingen kan love. Blir avkastningen 6&nbsp;% i det første eksempelet, er nedbetaling <span data-hl="5.5,6,10" data-felt="fordel">15&nbsp;156</span> kroner bedre.
       </p>
 
-      <h2>To konkrete eksempler</h2>
-
-      <h3>Eksempel 1: Rente 5,5&nbsp;% og 8&nbsp;% avkastning (10 år, 5&nbsp;000 kr/mnd)</h3>
-      <p>
-        Med standardverdiene i kalkulatoren gir investering omtrent <strong>120–130&nbsp;000 kr</strong> mer i netto fordel enn nedbetaling over 10 år. Årsaken er at effektiv rente (5,5 × 0,78 = 4,29&nbsp;%) er lavere enn effektiv investeringsavkastning (8 × 0,6216 = 4,97&nbsp;%). Differansen er liten, men investeringen vinner.
-      </p>
-
-      <h3>Eksempel 2: Rente 7&nbsp;% og 8&nbsp;% avkastning (10 år, 5&nbsp;000 kr/mnd)</h3>
-      <p>
-        Med 7&nbsp;% rente er effektiv rente 7 × 0,78 = 5,46&nbsp;%, som overstiger effektiv avkastning på 4,97&nbsp;%. Her lønner <strong>nedbetaling seg</strong>. I tillegg vil lånet bli nedbetalt raskere, og du sparer renter i mange år fremover.
-      </p>
-
-      <h2>Hva du bør ta hensyn til</h2>
-      <p>
-        Kalkulatoren gir et matematisk svar, men det er flere faktorer som spiller inn i den virkelige avgjørelsen:
-      </p>
+      <h2>Det kalkulatoren ikke ser</h2>
       <ul>
-        <li><strong>Risiko:</strong> Nedbetaling av lån gir garantert avkastning lik lånerenten. Aksjeavkastning er usikker og kan variere mye fra år til år.</li>
-        <li><strong>Likviditet:</strong> Penger investert i aksjer er lett tilgjengelige. Ekstra innbetaling på lån er låst til boligen (selv om refinansiering er mulig).</li>
-        <li><strong>Renteendringer:</strong> Flytende boliglånsrente kan stige eller falle. Stiger renten over break-even-nivået, kan det svinge resultatet.</li>
-        <li><strong>Psykologi:</strong> Mange opplever det som trygt å ha lavere gjeld, uavhengig av det matematiske svaret.</li>
-        <li><strong>Skjermingsfradrag:</strong> Hvis du har opparbeidet skjermingsfradrag på ASK, er effektiv investeringsskatt lavere enn 37,84&nbsp;%, noe som ytterligere favoriserer investering.</li>
+        <li><strong>Risiko:</strong> Nedbetaling gir det samme uansett hva børsen gjør. Aksjer kan være ned når du trenger pengene.</li>
+        <li><strong>Tilgang:</strong> Aksjer kan selges når børsen er åpen, og pengene er tilgjengelige to børsdager etter. Penger som er betalt inn på lånet, får du bare ut igjen ved å låne på nytt.</li>
+        <li><strong>Renten:</strong> Flytende rente endrer seg. Går den over grensen, snur svaret.</li>
+        <li><strong>Ro:</strong> Mange sover bedre med mindre gjeld. Det er også verdt noe.</li>
+        <li><strong>Tiden etter lånet:</strong> Blir lånet ferdig før perioden er over, regner ikke kalkulatoren med hva du gjør med pengene du da får til overs. Nedbetaling er da bedre enn tallet viser.</li>
       </ul>
 
       <h2>Vanlige spørsmål</h2>
 
-      <h3>Hva er rentefradrag og hvordan påvirker det beregningen?</h3>
+      <h3>Hvorfor er skatten på aksjer 37,84&nbsp;%?</h3>
       <p>
-        I Norge kan du trekke fra renteutgifter på boliglån i skattemeldingen. Fradraget er 22&nbsp;% av rentene du betaler, noe som betyr at en rente på 5,5&nbsp;% reelt koster 5,5 × 0,78 = 4,29&nbsp;% etter skatt. Kalkulatoren tar hensyn til dette ved å beregne spart rente som 78&nbsp;% av brutto rentesparing.
+        Gevinst og utbytte på aksjer ganges med 1,72 før de skattlegges med 22&nbsp;%. Det blir 37,84&nbsp;% av det som overstiger skjermingsfradraget. Reglene står i <a href="/artikler/utbytte-og-skatt/">artikkelen om utbytte og skatt</a>.
       </p>
 
-      <h3>Hva er investeringsskatt på 37,84&nbsp;%?</h3>
+      <h3>Hva bør jeg velge når renten ligger rundt grensen?</h3>
       <p>
-        Aksjegevinster beskattes etter aksjonærmodellen. Den effektive satsen for 2026 er 37,84&nbsp;% på gevinst utover skjermingsfradraget (22&nbsp;% selskapsskatt × 1,72 oppjusteringsfaktor). Skjermingsfradraget reduserer den skattepliktige gevinsten, men er ikke inkludert i kalkulatoren.
-      </p>
-
-      <h3>Hva bør jeg velge hvis renten er rett på break-even-punktet?</h3>
-      <p>
-        Hvis renten er nær break-even, er forskjellen liten. Da anbefales det å vekte risikotoleranse tyngre: foretrekker du trygghet og garantert gevinst, betal ned lånet. Tåler du svingninger og vil ha potensiell merverdi, invester.
+        Da er forskjellen i kroner liten, og det som skiller dem, er risikoen. Du kan også dele beløpet. Mer om avveiningen står i <a href="/artikler/nedbetale-boliglan-eller-investere/">artikkelen om boliglån eller investering</a>.
       </p>
 
       <h3>Kan jeg bruke kalkulatoren for serielån?</h3>
       <p>
-        Kalkulatoren beregner annuitetslån (fast terminbeløp som fordeler seg mellom renter og avdrag over tid). Serielån har synkende terminbeløp, og beregningen er ikke direkte overførbar — men resultatet vil ligge nær.
-      </p>
-
-      <h3>Er kalkulatoren egnet for å planlegge tidlig nedbetaling?</h3>
-      <p>
-        Ja. Sett beregningsperioden lik gjenstående løpetid for å se total rentesparing ved full nedbetaling. Kalkulatoren viser også om ekstrainnbetalingene gjør at lånet nedbetales tidligere enn opprinnelig plan.
+        Den regner på annuitetslån, der terminbeløpet er likt hele veien. Et serielån gir omtrent samme svar, siden den ekstra innbetalingen sparer de samme rentene.
       </p>
 
     </article>
@@ -333,6 +307,7 @@
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
   </button>
 
+  <script src="/assets/huslan.js"></script>
   <script>
     (function() {
       function pst(v, d) { return (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(d).replace('.', ',') + '\u00a0%'; }
@@ -347,48 +322,32 @@
         var ekstra    = parseFloat(document.getElementById('hl-ekstra').value)    || 5000;
         var avkPct    = parseFloat(document.getElementById('hl-avkastning').value)|| 8;
         var berAr     = parseInt(document.getElementById('hl-ar').value)          || 10;
-        var rM = rentePct / 100 / 12;
-        var nMnd = lopetid * 12;
-        var berMnd = Math.min(berAr * 12, nMnd);
-        var stdBetaling = rM > 0 ? restgjeld * rM / (1 - Math.pow(1 + rM, -nMnd)) : restgjeld / nMnd;
-        var balBase = restgjeld, balExtra = restgjeld, renteBase = 0, renteExtra = 0, maanederSpart = 0;
-        for (var m = 0; m < berMnd; m++) {
-          if (balBase > 0.01) { var ri = balBase * rM; renteBase += ri; balBase = Math.max(0, balBase - (stdBetaling - ri)); }
-          if (balExtra > 0.01) { var ri2 = balExtra * rM; renteExtra += ri2; balExtra = Math.max(0, balExtra - (stdBetaling + ekstra - ri2)); if (balExtra === 0 && maanederSpart === 0) maanederSpart = berMnd - m; }
-        }
-        var sparNetto = (renteBase - renteExtra) * 0.78;
-        var balRed = balBase - balExtra;
-        var avkM = avkPct / 100 / 12, pf = 0;
-        for (var m2 = 0; m2 < berMnd; m2++) pf = (pf + ekstra) * (1 + avkM);
-        var innbetalt = ekstra * berMnd;
-        var gevNetto = (pf - innbetalt) * 0.6216;
-        var pfNetto = innbetalt + gevNetto;
-        var effA = rentePct * 0.78, effB = avkPct * 0.6216;
+        var inn = { restgjeld: restgjeld, rentePct: rentePct, lopetid: lopetid, ekstra: ekstra, avkPct: avkPct, berAr: berAr };
+        var r = huslanBeregn(inn), grense = huslanGrense(inn);
         function fmtKr(v) { return Math.round(v).toLocaleString('nb-NO') + ' kr'; }
-        document.getElementById('hl-A-rente').textContent  = fmtKr(sparNetto);
-        document.getElementById('hl-A-gjeld').textContent  = fmtKr(balRed);
-        document.getElementById('hl-A-total').textContent  = fmtKr(sparNetto);
-        document.getElementById('hl-A-eff').textContent    = 'Effektiv rente etter rentefradrag: ' + pst(effA, 2) + ' per år';
-        document.getElementById('hl-B-verdi').textContent  = fmtKr(pfNetto);
-        document.getElementById('hl-B-gevinst').textContent= fmtKr(gevNetto);
-        document.getElementById('hl-B-total').textContent  = fmtKr(gevNetto);
-        document.getElementById('hl-B-eff').textContent    = 'Forventet netto avkastning etter skatt: ' + pst(effB, 2) + ' per år';
-        var be = avkPct * 0.6216 / 0.78;
-        var vEl = document.getElementById('hl-verdict'), diff = Math.abs(sparNetto - gevNetto);
-        if (sparNetto >= gevNetto) {
+        document.getElementById('hl-A-rente').textContent  = fmtKr(r.spartRente);
+        document.getElementById('hl-A-gjeld').textContent  = fmtKr(r.redusertGjeld);
+        document.getElementById('hl-A-total').textContent  = fmtKr(r.spartRente);
+        document.getElementById('hl-A-eff').textContent    = 'Rente etter fradrag: ' + pst(r.effRente, 2) + ' i året';
+        document.getElementById('hl-B-verdi').textContent  = fmtKr(r.pfNetto);
+        document.getElementById('hl-B-gevinst').textContent= fmtKr(r.gevinst);
+        document.getElementById('hl-B-total').textContent  = fmtKr(r.gevinst);
+        document.getElementById('hl-B-eff').textContent    = 'Avkastning etter skatt: ' + pst(r.effAvkastning, 2) + ' i året';
+        var vEl = document.getElementById('hl-verdict'), diff = Math.abs(r.fordelInvestering);
+        if (r.fordelInvestering <= 0) {
           vEl.className = 'rounded-xl p-4 text-center space-y-1 border hl-verdict-laan';
           vEl.innerHTML = '<p class="text-sm font-bold text-slate-700 dark:text-slate-400">Nedbetaling av lån lønner seg best</p><p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved investering over ' + berAr + ' år</p>';
         } else {
           vEl.className = 'rounded-xl p-4 text-center space-y-1 border hl-verdict-invest';
           vEl.innerHTML = '<p class="text-sm font-bold text-green-700 dark:text-green-400">Investering lønner seg best</p><p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved nedbetaling over ' + berAr + ' år</p>';
         }
-        var tidlig = maanederSpart > 0 ? ' · Lånet nedbetalt <strong>' + (Math.round(maanederSpart / 12 * 10) / 10) + ' år</strong> tidligere' : '';
         document.getElementById('hl-detaljer').innerHTML =
-          '<p><strong>Forutsetninger:</strong> Rentefradrag 22&nbsp;%, investeringsskatt 37,84&nbsp;% (skjermingsfradrag ikke inkludert)</p>' +
-          '<p>Terminbeløp: ' + fmtKr(stdBetaling) + '/mnd · Ekstra innbetalt: ' + fmtKr(innbetalt) + tidlig + '</p>' +
-          '<p>Restgjeld etter ' + berAr + ' år uten ekstra: ' + fmtKr(balBase) + ' · med ekstra: ' + fmtKr(balExtra) + '</p>' +
-          '<p>Portefølje brutto: ' + fmtKr(pf) + ' · Netto etter skatt: ' + fmtKr(pfNetto) + '</p>' +
-          '<p>Break-even lånerente: <strong>' + pst(be, 2) + '</strong>. Over den lønner nedbetaling seg mer enn ' + pst(avkPct, 1) + ' avkastning.</p>';
+          '<p><strong>Forutsetninger:</strong> Rentefradrag 22&nbsp;%, skatt på gevinsten 37,84&nbsp;%, uten skjermingsfradrag</p>' +
+          '<p>Terminbeløp: ' + fmtKr(r.termin) + '/mnd · Ekstra innbetalt: ' + fmtKr(r.innbetalt) + '</p>' +
+          '<p>Restgjeld etter ' + berAr + ' år uten ekstra: ' + fmtKr(r.restUten) + ' · med ekstra: ' + fmtKr(r.restMed) + '</p>' +
+          '<p>Portefølje før skatt: ' + fmtKr(r.pf) + ' · etter skatt: ' + fmtKr(r.pfNetto) + '</p>' +
+          (r.maanederSpart > 0 ? '<p>Lånet er nedbetalt <strong>' + (Math.round(r.maanederSpart / 12 * 10) / 10).toString().replace('.', ',') + ' år</strong> før perioden er over. Pengene du da får til overs, er ikke regnet med, så nedbetaling er bedre enn tallet viser.</p>' : '') +
+          '<p>De to går likt når lånerenten er <strong>' + (grense === null ? 'over 30&nbsp;%' : pst(grense, 2)) + '</strong>. Over den lønner nedbetaling seg.</p>';
         document.getElementById('hl-resultat').classList.remove('hidden');
       }
 
