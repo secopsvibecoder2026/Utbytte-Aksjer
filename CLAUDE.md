@@ -9188,6 +9188,13 @@ never as an English copy: the copies are what drifted.
   `sektoroversikt_innhold()`, with `OVERSIKT_NB` / `OVERSIKT_EN` and
   `SEKTOROVERSIKT_NB` / `SEKTOROVERSIKT_EN`. The CSS is `OVERSIKT_CSS` and
   `SEKTOROVERSIKT_CSS`, passed to `_dokument(stil=…)`.
+- **Sector pages (2026-12-26)** are built by `sektorside_innhold()` with
+  `SEKTORSIDE_NB` / `SEKTORSIDE_EN`. The numbers in the analysis come from
+  `sektor_fakta()`, and each language writes its own sentences
+  (`_sektor_analyse()`, `sektor_analyse_en()`), since the grammar differs.
+  `SEKTOR_DRIVER_EN` is `_SEKTOR_DRIVER_UTDYPET` in English. The Norwegian text
+  said «resten utbetaler én gang årlig» about stocks that have never paid; fixed
+  in both. The button to the app stands only on the Norwegian page.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by

@@ -1434,45 +1434,220 @@ def sektortekst_en(sektor):
     return oversett.gjeldende("sektor", sektor, norsk)
 
 
-def sektor_side_en(sektor, i_sektor, today, kurs=None, priser=None):
-    """Hele den engelske sektorsiden som HTML."""
+# fs._SEKTOR_DRIVER_UTDYPET på engelsk. Testene krever de samme nøklene.
+SEKTOR_DRIVER_EN = {
+    "Energi": (
+        "The dividend is driven mainly by oil and gas prices. High commodity prices leave room for "
+        "extraordinary payments, while low prices can quickly squeeze the cash flow. Production volume, "
+        "field development and investment programmes are important secondary factors. Follow the company's "
+        "guidance on free cash flow, since that is what pays for the dividend."),
+    "Finans": (
+        "Net interest income, the difference between lending and deposit rates, is the most important "
+        "source of revenue. The policy rate set by Norges Bank affects the margins directly. Loan losses "
+        "and the authorities' capital requirements (the CET1 ratio) set the upper limit for what can be "
+        "paid out. Follow the quarterly reports for lending growth and defaults."),
+    "Havbruk": (
+        "The salmon price is by far the most important factor. A strong quarter for salmon can more than "
+        "double the capacity to pay dividends from a weak year. Biological risk, such as sea lice, disease "
+        "and smolt survival, cannot be planned for fully and can lead to surprisingly weak quarters. Follow "
+        "the spot price of salmon and the company's reports on biology."),
+    "Shipping": (
+        "Freight rates decide earnings almost alone. They swing sharply with the balance between the supply "
+        "of ships and the demand from global trade. New ships from the order book, scrapping of older ships "
+        "and geopolitics (the Red Sea, the Suez Canal) are important drivers. Many shipping companies pay "
+        "out most of their profit. Frequent dividends are common, but a high yield can disappear as quickly "
+        "as it came."),
+    "Eiendom": (
+        "Rent from leases gives a predictable cash flow, but refinancing risk and property values depend "
+        "heavily on interest rates. Vacancy and lease renewals in the portfolio are key figures to follow. "
+        "When interest rates are high, financing costs rise and can squeeze the dividend even if the rental "
+        "income is stable."),
+    "Telekommunikasjon": (
+        "A stable subscriber base makes earnings highly predictable. Competition for subscribers, investment "
+        "in 5G infrastructure and regulatory decisions on spectrum affect the long-term capacity for dividend "
+        "growth. The sector is defensive, but a saturated market limits how much it can grow."),
+    "Industri": (
+        "The order intake gives 6–18 months of visibility on earnings. The size of the order backlog and the "
+        "book-to-bill ratio are the most important leading indicators. Sensitivity to the business cycle "
+        "varies: companies with long defence or infrastructure contracts are more defensive than those that "
+        "live off short industrial assignments."),
+    "Fornybar energi": (
+        "Power prices in the Nordic market and access to licences are decisive. High power prices give "
+        "extraordinary earnings and room for generous dividends, while low prices, especially in wet years "
+        "with plenty of hydropower, can halve the capacity to pay. Follow the forward curves for power and "
+        "the company's production guidance."),
+    "Sjømat": (
+        "Export prices, biological results and market access are the three key variables. EU tariffs and trade "
+        "agreements can affect the margin considerably. Biological risk makes the quarters swing widely, and "
+        "good biological years leave room for extraordinary dividends."),
+    "Kommunikasjonstjenester": (
+        "Revenue comes from subscriptions, advertising or content, and how predictable it is depends on which "
+        "of them dominates. Subscription-based companies have a stable cash flow and carry a dividend well, "
+        "while those funded by advertising are exposed to the business cycle, because advertising budgets are "
+        "cut early in a downturn. Follow subscriber numbers and advertising revenue separately."),
+    "Materialer": (
+        "Commodity prices (aluminium, fertiliser, timber and others) and exchange rates drive the margin. The "
+        "sector is sensitive to global macro trends and to demand from China. Capacity utilisation and energy "
+        "costs are the operational key figures."),
+    "Helsevern": (
+        "Product approvals, patent status and reimbursement decisions by health authorities are the most "
+        "important events. The margin is fairly stable, but one negative regulatory decision can change the "
+        "picture quickly. The dividend is typically lower and steadier than in cyclical sectors."),
+    "Forbruksvarer": (
+        "Purchasing power and consumer confidence drive volume. Competition from online retail and private "
+        "labels squeezes margins in retail. Strong brands and distribution networks are lasting competitive "
+        "advantages that give a stable cash flow over time."),
+    "Forsyning": (
+        "Tariffs regulated by the authorities make earnings very predictable, which makes the sector defensive "
+        "and sensitive to interest rates. Rising rates increase financing costs and make the stock less "
+        "attractive compared with bonds. Dividend growth is typically low and steady."),
+    "Energitjenester": (
+        "Activity on the Norwegian continental shelf and in offshore markets abroad is the primary driver. The "
+        "oil price affects how willing customers are to start new projects. Contract coverage and day rates "
+        "for rigs and vessels show directly what earnings may look like."),
+    "Informasjonsteknologi": (
+        "Revenue growth and margins are driven by contracts, consultant capacity and product licences. The IT "
+        "sector is generally less cyclical than energy and shipping, but the dividend is rarely high, because "
+        "companies prefer to reinvest in growth."),
+}
+
+
+def sektor_analyse_en(sektor, i_sektor, alle):
+    """fs._sektor_analyse() på engelsk, fra de samme tallene (fs.sektor_fakta())."""
+    f = fs.sektor_fakta(i_sektor, alle)
+    if not f:
+        return ""
+    navn = SEKTOR_EN[sektor]
+    n = len(i_sektor)
+    if abs(f["diff"]) < 0.5:
+        plass = f"roughly in line with the rest of the exchange, where the median is {pst(f['median_bors'])}"
+    else:
+        retning = "above" if f["diff"] > 0 else "below"
+        plass = (f"{nf(abs(f['diff']), 1)} percentage points {retning} the median for Oslo Børs as a whole, "
+                 f"{pst(f['median_bors'])}")
+    spenn = ""
+    if n > 1 and f["hoyest"] > 0 and f["lavest"] > 0:
+        if f["hoyest"] / max(f["lavest"], 0.01) >= 3:
+            spenn = (f" The spread is wide: from {pst(f['lavest'])} at the bottom to {pst(f['hoyest'])} at the top. "
+                     "An average therefore says little about a single stock here, since the differences within the "
+                     "sector are larger than the difference from the exchange as a whole.")
+        else:
+            spenn = (f" The spread is moderate, from {pst(f['lavest'])} to {pst(f['hoyest'])}, so the average is "
+                     "fairly representative.")
+    if n == 1:
+        a1 = (f"exday.no follows one dividend-paying stock in {navn}: {navn_en(i_sektor[0])}. The dividend yield is "
+              f"{pst(f['median_sektor'])}, {plass}. With a single company this is no sector statistic: the figure "
+              "describes this stock, not an industry.")
+    else:
+        a1 = (f"exday.no follows {n} stocks in {navn}. The median yield among those that pay a dividend is "
+              f"{pst(f['median_sektor'])}, {plass}.{spenn}")
+
+    deler, kjente, ukjente, over = [], f["kjente"], f["ukjente"], f["over_100"]
+    if kjente and n == 1:
+        deler.append(f"The payout ratio is {pst(kjente[0], 0)} of earnings")
+    elif len(kjente) == 1:
+        deler.append(f"Only one of the stocks has a known payout ratio, and it is {pst(kjente[0], 0)}")
+    elif kjente:
+        deler.append(f"The median payout ratio among the {len(kjente)} stocks with a known figure is "
+                     f"{pst(f['median_payout'], 0)}")
+    if over and n > 1:
+        hvem = "One of them pays out more than it earns" if over == 1 else f"Of them, {over} pay out more than they earn"
+        deler.append(f"{hvem}, which can hold for a while, but not for good unless earnings recover")
+    if ukjente:
+        if not kjente:
+            deler.append("We have no payout ratio for any of them, so it cannot be assessed here")
+        else:
+            deler.append(f"For {'one' if ukjente == 1 else ukjente} of the stocks we show no payout ratio, because "
+                         "the company pays no dividend now, made a loss or has no earnings figure. A blank field "
+                         "means unknown, not low")
+    a2 = ". ".join(deler) + "." if deler else ""
+
+    flere, en_gang, eldst = f["flere_ganger"], f["en_gang"], f["eldst"]
+    ar = eldst.get("ar_med_utbytte") or 0
+    if n == 1:
+        a3 = f"The dividend is paid {'several times' if flere else 'once'} a year"
+        a3 += f", and the company has paid a dividend in {ar} years." if ar else "."
+    else:
+        if en_gang == n:
+            a3 = ("All of them pay once a year. If you build your cash flow on this sector alone, the whole "
+                  "year's income arrives within a few weeks.")
+        elif flere == n:
+            a3 = ("All of them pay several times a year, which gives a steadier cash flow than the exchange "
+                  "in general.")
+        else:
+            rytme = [f"{'one' if k == 1 else k} pay{'s' if k == 1 else ''} {naar}" for k, naar in
+                     ((flere, "several times a year"), (en_gang, "once a year")) if k]
+            a3 = f"Of the {n} stocks, {' and '.join(rytme)}. " if rytme else ""
+            a3 += "The rest have no fixed rhythm or have not paid a dividend." if flere + en_gang < n else ""
+            a3 = a3.strip()
+        lange = len(f["lange"])
+        if lange:
+            a3 += (f" In all, {'one' if lange == 1 else lange} of the stocks {'has' if lange == 1 else 'have'} paid a "
+                   f"dividend in ten years or more, and {navn_en(eldst)} has the longest history, with {ar} years.")
+        else:
+            a3 += (" None of them has ten years of dividends yet, so the sector has not been tested through a full "
+                   "downturn in this form.")
+    tekst = sektortekst_en(sektor)
+    redaksjonell = f"  <h2>How dividends work in {_sektor_smaa(sektor)}</h2>\n{tekst}\n" if tekst else ""
+    return f"""
+  <div class="sektor-analyse les" id="{fs.SEKTOR_ANALYSE_ID}">
+  <h2>{navn} as a dividend sector</h2>
+  <p>{html.escape(a1)}</p>
+  {f'<p>{html.escape(a2)}</p>' if a2 else ''}
+  <p>{html.escape(a3)}</p>
+{redaksjonell}  <h2>What drives the dividend in {navn}?</h2>
+  <p>{html.escape(SEKTOR_DRIVER_EN[sektor])}</p>
+  <h2>How to use the table</h2>
+  <p>The stocks are sorted by dividend yield, highest first. Remember that the yield is the dividend divided by the
+  price: it rises just as readily because the price falls as because the dividend grows. A stock that stands out
+  sharply from the rest of {navn} is therefore a question worth looking into, not automatically a bargain. Open a
+  company page to see the whole dividend history, the payout ratio and how many years in a row the company has
+  paid.</p>
+  </div>
+"""
+
+
+def _sektorartikkel_en(sektor):
+    if sektor == "Finans" and har_fast_side_en(SPAREBANK_ARTIKKEL):
+        return f'Read more: <a href="/en/{SPAREBANK_ARTIKKEL}/">why the dividends of the savings banks are steady</a>.'
+    if sektor == "Shipping" and har_fast_side_en(SHIPPING_ARTIKKEL):
+        return (f'Read more: <a href="/en/{SHIPPING_ARTIKKEL}/">why shipping dividends swing, and what to look at '
+                'instead of P/E</a>.')
+    return ""
+
+
+# Ordene på en sektorside: de samme nøklene som fs.SEKTORSIDE_NB.
+SEKTORSIDE_EN = {
+    "tabell": lambda: TETT_EN,
+    "h1": lambda s: f"{SEKTOR_EN[s]} dividend stocks on Oslo Børs",
+    "sub": lambda s, n: (f"{n} {'stock' if n == 1 else 'stocks'} in {_sektor_smaa(s)} on Oslo Børs, sorted by "
+                         "dividend yield."),
+    "ruter": ("Stocks", "Average yield", "Highest yield"), "ruter_navn": "The sector in figures",
+    "hopp": lambda s: f"Read what drives the dividend in {SEKTOR_EN[s]}",
+    "tabellnavn": lambda s: f"{SEKTOR_EN[s]} stocks",
+    "analyse": sektor_analyse_en,
+    "pst": lambda x: pst(x, 1),
+    "merke": _merke_en,
+    "artikkel": _sektorartikkel_en,
+    "cta": "",
+    "oppdatert": sist_oppdatert_en,
+}
+
+
+def sektor_side_en(sektor, i_sektor, today, kurs=None, priser=None, alle=None):
+    """Hele den engelske sektorsiden, bygget av fs.sektorside_innhold()."""
     today = datetime.date.fromisoformat(str(today)[:10])
     navn = SEKTOR_EN[sektor]
-    aksjer = sorted(i_sektor, key=lambda x: -(x.get("utbytte_yield") or 0))
-    snitt = fs.sektor_snitt_yield(aksjer)
-    hoyest = max([a.get("utbytte_yield") or 0 for a in aksjer if fs.i_rangering(a)] or [0])
-    antall = f"{len(aksjer)} {'company' if len(aksjer) == 1 else 'companies'}"
-    artikkel = ""
-    if sektor == "Finans" and har_fast_side_en(SPAREBANK_ARTIKKEL):
-        artikkel = (f'\n  <p class="les">Most of the banks here are savings banks with equity certificates: '
-                     f'<a href="/en/{SPAREBANK_ARTIKKEL}/">why their dividends are steady</a>.</p>')
-    elif sektor == "Shipping" and har_fast_side_en(SHIPPING_ARTIKKEL):
-        artikkel = (f'\n  <p class="les">Read more: <a href="/en/{SHIPPING_ARTIKKEL}/">why shipping '
-                     f'dividends swing so much, and what to look at instead of P/E</a>.</p>')
-    ruter = fs.tallruter_html([
-        ("Companies", str(len(aksjer))),
-        ("Average yield", pst(snitt, 1) if snitt else "—"),
-        ("Highest yield", pst(hoyest, 1) if hoyest else "—"),
-    ], "The sector in figures")
-    tekst = sektortekst_en(sektor)
-    om = (f'<div class="les" id="about-sector"><h2>How dividends work in {_sektor_smaa(sektor)}</h2>\n'
-          f'{tekst}\n</div>') if tekst else ""
     smule, ld = _smule(sti_sektor_en(sektor))
-    innhold = f"""  {smule}
-  <h1 class="side-h1">{html.escape(navn)} dividend stocks on Oslo Børs</h1>
-  <p class="sub">{antall}, sorted by dividend yield</p>
-  {ruter}
-{tabell_en(aksjer, today, f"{navn} stocks", kurs, priser, klasse="tett-stablet")}
-  {TETT_EN["kilde"]}
-  {om}{artikkel}
-  <p class="les"><a href="{SEKTORER_URL}">All sectors</a></p>"""
     tittel = f"{navn} dividend stocks on Oslo Børs | exday.no"
     if len(tittel) > fs.TITTEL_MAKS:
         tittel = f"{navn} dividend stocks | exday.no"
     beskr = (f"Dividend per share, yield and ex-dividend dates for {_sektor_smaa(sektor)} companies "
              "on Oslo Børs, and how dividends work in the sector.")[:155]
-    return _dokument(tittel, beskr, url_sektor_en(sektor), url_sektor_nb(sektor), ld, innhold,
-                     ekstra_skript=KURSTABELL)
+    return _dokument(tittel, beskr, url_sektor_en(sektor), url_sektor_nb(sektor), ld,
+                     fs.sektorside_innhold(sektor, i_sektor, alle or i_sektor, today, kurs, priser, smule,
+                                           SEKTORSIDE_EN),
+                     stil=fs.SEKTORSIDE_CSS, ekstra_skript=KURSTABELL)
 
 
 # Ordene på /en/stocks/sectors/: de samme nøklene som fs.SEKTOROVERSIKT_NB.
@@ -1527,7 +1702,7 @@ def generer_sektorsider_en(aksjer, root_dir, today, kurs=None, priser=None):
         mappe = os.path.join(ut, sektor_slug_en(sektor))
         os.makedirs(mappe, exist_ok=True)
         with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
-            f.write(sektor_side_en(sektor, i_sektor, today, kurs, priser))
+            f.write(sektor_side_en(sektor, i_sektor, today, kurs, priser, aksjer))
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
         f.write(sektorer_side_en(sektorer, today))
     beholdes = {sektor_slug_en(s) for s in sektorer}

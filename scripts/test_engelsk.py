@@ -674,7 +674,28 @@ class TestListeneMatcherNorsk(unittest.TestCase):
     def test_sektorsidene(self):
         for s in sorted({a["sektor"] for a in self.data}):
             i_sektor = [a for a in self.data if a.get("sektor") == s]
-            self._likt(self._nb("sektor", fs._sektor_slug(s)), en.sektor_side_en(s, i_sektor, DAG), s)
+            nb = self._nb("sektor", fs._sektor_slug(s))
+            side = en.sektor_side_en(s, i_sektor, DAG, alle=self.data)
+            self._likt(nb, side, s)
+            # Appknappen er bare på norsk. Ellers samme deler, også analysen.
+            self._samme_oppbygning(re.sub(r'<div class="cta">.*?</div>', "", nb), side)
+            self.assertIn(fs.SEKTORSIDE_CSS, side)
+        self.assertEqual(set(fs.SEKTORSIDE_NB), set(en.SEKTORSIDE_EN))
+
+    def test_sektordriverne_er_oversatt(self):
+        self.assertEqual(set(en.SEKTOR_DRIVER_EN), set(fs._SEKTOR_DRIVER_UTDYPET))
+        for t in en.SEKTOR_DRIVER_EN.values():
+            self.assertNotIn("—", t)
+
+    def test_resten_er_ikke_en_gang_i_aaret(self):
+        """«Resten utbetaler én gang årlig» sto også om dem som aldri har betalt."""
+        def a(t, frekvens, y, aar):
+            return {"ticker": t, "navn": t, "frekvens": frekvens, "utbytte_yield": y, "ar_med_utbytte": aar,
+                    "historiske_utbytter": [{"ar": 2025}] if aar else [], "payout_ratio": 50 if y else 0}
+        rader = [a("A", "Kvartalsvis", 5, 12), a("B", "Årlig", 4, 3), a("C", "Uregelmessig", 0, 0)]
+        nb = fs._sektor_analyse("Energi", rader, rader)
+        self.assertIn("betaler én flere ganger i året og én én gang i året. Resten har ingen fast rytme", nb)
+        self.assertIn("The rest have no fixed rhythm", en.sektor_analyse_en("Energi", rader, rader))
 
     def test_oversikten_har_hele_katalogen(self):
         side = en.oversikt_side_en(self.data, DAG, self.kurs)
