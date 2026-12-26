@@ -151,7 +151,7 @@
       </ul>
       <div class="site-nav-actions">
         <a href="/en/stocks/" class="site-sok-btn" aria-label="Search for a stock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="Norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <a href="/" class="site-sprak-btn" hreflang="nb" lang="nb" aria-label="NO, norsk versjon">NO</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="nb"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Switch colour mode">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -173,6 +173,12 @@
       the trading day before. This is every ex-dividend date on Oslo Børs and Euronext Growth this
       year, with the amount per share, the last day to buy and the payment date. The money usually
       reaches the account one to two weeks after the ex-dividend date.</p>
+      <details class="kal-abonner"><summary>Get the ex-dividend dates in your calendar</summary>
+        <div id="abonner" class="les"><p>New dates come in by themselves when the companies announce them.</p>
+        <p class="kal-abonner-valg"><a href="webcal://exday.no/en/dividend-calendar/exday.ics">iPhone, iPad and Mac</a><a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fexday.no%2Fen%2Fdividend-calendar%2Fexday.ics" target="_blank" rel="noopener">Google Calendar</a></p>
+        <p>Outlook and others: choose to subscribe to a calendar from the web, and paste the address <code>https://exday.no/en/dividend-calendar/exday.ics</code></p>
+        <p>The feed has a reminder at nine in the morning, the day before the last day to buy. Google Calendar often drops such reminders, so set a notification on the calendar there.</p></div>
+      </details>
     </div>
     <section class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3" aria-labelledby="kal-uke-tittel">
       <h2 id="kal-uke-tittel" class="text-lg font-bold text-gray-900 dark:text-gray-100">Ex-dividend dates in the next seven days</h2>
@@ -476,7 +482,6 @@
     <section class="space-y-3">
       <p class="text-sm text-gray-600 dark:text-gray-400 les">New to this? Read <a href="/en/articles/what-is-the-ex-dividend-date/" class="text-green-700 dark:text-green-400 hover:underline">what the ex-dividend date is and how T+2 settlement works</a>.</p>
       <p class="text-sm text-gray-600 dark:text-gray-400 les">Why the calendar fills up from February, and what «Proposed» means: <a href="/en/articles/how-dividends-are-approved/" class="text-green-700 dark:text-green-400 hover:underline">how dividends are proposed and approved</a>.</p>
-      <p class="text-sm text-gray-600 dark:text-gray-400 les"><a href="/en/dividend-calendar/exday.ics" class="text-green-700 dark:text-green-400 hover:underline">Subscribe in your calendar app (exday.ics)</a>. The feed reminds you the day before the last day to buy.</p>
       <p class="text-sm text-gray-600 dark:text-gray-400 les">Most dividends are announced with the quarterly results. See when each company reports in the <a href="/en/report-calendar/" class="text-green-700 dark:text-green-400 hover:underline">report calendar</a>.</p>
     </section>
   </main>

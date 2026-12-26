@@ -140,7 +140,7 @@
     .kh-tall > div + div { border-left: 1px solid #e5e7eb; }
     .kh-tall dt { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
     .kh-tall dd { font-size: 1.15rem; font-weight: 600; color: #111827; margin-top: 0.15rem; white-space: nowrap; }
-    .kh-note { display: block; font-size: 0.72rem; color: #6b7280; margin-top: 0.1rem; }
+    .kh-note { display: block; font-size: 0.72rem; font-weight: 400; white-space: normal; color: #6b7280; margin-top: 0.1rem; }
     .kh-ukjent { font-weight: 500; color: #6b7280; }
     .kcard-note { font-weight: 500; text-transform: none; letter-spacing: 0; opacity: 0.85; }
     .kh-note .kcard-note { opacity: 1; }
@@ -283,6 +283,7 @@
     .investor-mal-seksjon { border: 1px solid #e5e7eb; border-radius: 0.6rem; padding: 0.75rem 1rem; }
     .dark .investor-mal-seksjon { border-color: #374151; }
     .investor-mal-header { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem; }
+    .dark .investor-mal-header { color: #9ca3af; }
     .investor-mal-rad { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid #f3f4f6; }
     .investor-mal-rad:last-child { border-bottom: none; }
     .dark .investor-mal-rad { border-color: #1f2937; }
@@ -422,7 +423,7 @@
       <div class="site-nav-actions">
         <a href="/aksjer/" class="site-sok-btn" aria-label="Søk etter aksje"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
         <a href="/app/" class="site-app-btn" aria-label="Åpne app"><span>Åpne&nbsp;</span>app</a>
-        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="English version">EN</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
+        <a href="/en/" class="site-sprak-btn" hreflang="en" lang="en" aria-label="EN, English version">EN</a><script>(function(){var l=document.querySelector('link[rel="alternate"][hreflang="en"]'),a=document.currentScript&&document.currentScript.previousElementSibling;if(l&&a)a.setAttribute("href",new URL(l.href).pathname);})()</script>
         <button id="dark-toggle" class="site-dark-btn" aria-label="Bytt fargemodus">
           <svg class="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -437,6 +438,7 @@
   <script src="/assets/meny.js" defer></script>
 
 <div class="wrap">
+<main>
 
   <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/aksjer/">Aksjer</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/aksjer/sektor/">Sektorer</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/aksjer/sektor/eiendom/">Eiendom</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">PUBLI</span></nav>
 
@@ -444,7 +446,7 @@
   <p class="sub">PPI Public Property Invest AB (PUBLI) · Eiendom · Kvartalsvis utbytte · Oslo Børs</p>
   <p class="ingress les">PPI Public Property Invest betaler 0,25 SEK per aksje med ex-dato 29. des 2026. Du må eie aksjen ved børsslutt 28. des for å få utbyttet. Pengene utbetales 7. jan 2027. Beløpet er kunngjort i SEK og regnes om til kroner ved utbetaling. Årlig utbytte er 0,79 kr per aksje (annualisert).</p>
 
-  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">18,90<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Endring fra forrige sluttkurs, opp">+0,50 (+2,72 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 15,20 til 24,65"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">15,20</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:39.2%"></span></span><span class="kh-spenn-tall">24,65</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>4,18 %</dd></div><div><dt>Utbytte/aksje</dt><dd>0,79 NOK</dd><span class="kh-note"><span class="kcard-note">annualisert</span></span></div><div><dt>Ex-dato</dt><dd>29. des 2026</dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-utbytte siste 12 måneder</span><span>Neste: 29. des 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-utbytte siste 12 måneder: januar, april, juni og september. Neste: 29. des 2026."><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>F</span><span class="ab-nei"><i></i>M</span><span class="ab-ja"><i></i>A</span><span class="ab-nei"><i></i>M</span><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>A</span><span class="ab-ja"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-nei"><i></i>N</span><span class="ab-neste"><i></i>D</span></div></div></div>
+  <div class="kurshode"><div class="kh-topp"><div><div class="kh-pris">18,90<span class="kh-valuta">NOK</span></div><div class="kh-meta"><span class="kh-endring kh-opp" title="Endring fra forrige sluttkurs, opp">+0,50 (+2,72 %)</span> <span class="kh-meta-dato">Kurs 23. des 2026</span></div></div><div class="kh-spenn" aria-label="52 ukers spenn fra 15,20 til 24,65"><span class="kh-spenn-tekst">52 uker</span><span class="kh-spenn-tall">15,20</span><span class="kh-spenn-linje"><span class="kh-spenn-punkt" style="left:39.2%"></span></span><span class="kh-spenn-tall">24,65</span></div></div><dl class="kh-tall"><div><dt>Yield</dt><dd>4,18 %</dd></div><div><dt>Utbytte/aksje</dt><dd>0,79 NOK<span class="kh-note"><span class="kcard-note">annualisert</span></span></dd></div><div><dt>Ex-dato</dt><dd>29. des 2026</dd></div></dl><div class="aarsband"><div class="ab-topp"><span class="ab-tittel">Ex-utbytte siste 12 måneder</span><span>Neste: 29. des 2026</span></div><div class="ab-ruter" role="img" aria-label="Ex-utbytte siste 12 måneder: januar, april, juni og september. Neste: 29. des 2026."><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>F</span><span class="ab-nei"><i></i>M</span><span class="ab-ja"><i></i>A</span><span class="ab-nei"><i></i>M</span><span class="ab-ja"><i></i>J</span><span class="ab-nei"><i></i>J</span><span class="ab-nei"><i></i>A</span><span class="ab-ja"><i></i>S</span><span class="ab-nei"><i></i>O</span><span class="ab-nei"><i></i>N</span><span class="ab-neste"><i></i>D</span></div></div></div>
   <p class="kurs-varsel" id="kurs-varsel" data-kursdag="2026-12-23" data-fridager="2026-12-24,2026-12-25,2026-12-26,2026-12-31,2027-01-01,2027-03-25,2027-03-26,2027-03-29,2027-05-01,2027-05-06,2027-05-17,2027-12-24,2027-12-25,2027-12-26,2027-12-31" role="status" hidden></p><script src="/assets/kursferskhet.js" defer></script>
 
   <nav class="ak-tabnav" id="ak-tabnav" aria-label="Sideseksjoner">
@@ -615,7 +617,7 @@
   <!-- ── UTBYTTE ── -->
   <section id="utbytte" class="les">
 
-  <div class="analyse"><h2>Utbyttedatoer</h2><p>Neste ex-dato er 29. des 2026. Kjøp innen 28. des for å motta utbytte. Utbetalingsdato er satt til 7. jan 2027. Yielden på 4,2 % er 1,4 prosentpoeng over snittet for Eiendom-sektoren (2,8 %).</p></div><p class="kalender-lenke">Alle ex-datoene på Oslo Børs står samlet i <a href="/utbyttekalender/">utbyttekalender 2026 og 2027</a>.</p>
+  <div class="analyse"><h2>Utbyttedatoer</h2><p>Neste ex-dato er 29. des 2026. Kjøp innen 28. des for å motta utbytte. Utbetalingsdato er satt til 7. jan 2027. Yielden på 4,2 % er 1,4 prosentpoeng over snittet for Eiendom-sektoren (2,8 %).</p></div><p class="kalender-lenke">Alle ex-datoene på Oslo Børs står samlet i <a href="/utbyttekalender/">utbyttekalender 2026 og 2027</a>. Du kan også <a href="/utbyttekalender/#abonner">få dem i din egen kalender</a>.</p>
 
   <h2>Historiske utbytter</h2><svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;display:block;margin-bottom:0.5rem;" aria-label="Historiske utbytter per aksje i NOK"><line x1="52" y1="148.0" x2="408" y2="148.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="152.0" text-anchor="end" font-size="10" fill="#9ca3af">0,0</text><line x1="52" y1="115.0" x2="408" y2="115.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="119.0" text-anchor="end" font-size="10" fill="#9ca3af">0,2</text><line x1="52" y1="82.0" x2="408" y2="82.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="86.0" text-anchor="end" font-size="10" fill="#9ca3af">0,4</text><line x1="52" y1="49.0" x2="408" y2="49.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="53.0" text-anchor="end" font-size="10" fill="#9ca3af">0,6</text><line x1="52" y1="16.0" x2="408" y2="16.0" stroke="#e5e7eb" stroke-width="1" class="ytick"/><text x="48" y="20.0" text-anchor="end" font-size="10" fill="#9ca3af">0,8</text><rect class="hbar" x="123.0" y="115.0" width="36" height="33.0" rx="3" fill="#2f7352" opacity="0.85"/><rect class="hbar" x="301.0" y="21.0" width="36" height="127.0" rx="3" fill="#2f7352" opacity="0.85"/><text x="141.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2025</text><text x="319.0" y="174" text-anchor="middle" font-size="10" fill="#9ca3af">2026</text><rect class="htip-bg" x="89.0" y="87.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="141.0" y="102.0" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">0,20 NOK · 1,1 % yield</text><rect class="htrig" x="52.0" y="16" width="178.0" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="0"/><rect class="htip-bg" x="267.0" y="2.0" width="106" height="20" rx="4" fill="#111827" opacity="0" pointer-events="none"/><text class="htip-txt" x="319.0" y="14.0" text-anchor="middle" font-size="10" fill="#f3f4f6" opacity="0" pointer-events="none">0,77 NOK · 4,1 % yield</text><rect class="htrig" x="230.0" y="16" width="178.0" height="132" fill="transparent" onmouseenter="showTip(this)" onmouseleave="hideTip(this)" data-i="1"/><text x="16" y="82.0" text-anchor="middle" font-size="10" fill="#9ca3af" transform="rotate(-90,16,82.0)">NOK per aksje</text></svg><script>
 function showTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAll('.htip-bg')[i],tx=s.querySelectorAll('.htip-txt')[i];bg.setAttribute('opacity','0.92');tx.setAttribute('opacity','1');}
@@ -685,6 +687,7 @@ function hideTip(el){var i=el.dataset.i,s=el.closest('svg'),bg=s.querySelectorAl
   </div>
 
   <p class="updated">Tallene er hentet 26. desember 2026</p>
+</main>
   <footer style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;" class="std-footer">
     <p>Kurs og utbyttedata hentes fra Yahoo Finance og Euronext. Oppdateres daglig på børsdager.</p>
     <p style="max-width:36rem;margin:0.4rem auto;">
