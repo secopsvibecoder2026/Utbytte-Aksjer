@@ -7376,6 +7376,46 @@ class TestTomAnnonseplass(unittest.TestCase):
         self.assertEqual(mangler, [])
 
 
+class TestPersvernside(unittest.TestCase):
+    """Personvernsiden nevner det som faktisk lagres (26.12.2026). Den hevdet å være
+    i samsvar med GDPR uten å si hvem som er ansvarlig, og 17 nøkler manglet."""
+
+    ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+    def _les(self, *sti):
+        with open(os.path.join(self.ROT, *sti), encoding="utf-8") as f:
+            return f.read()
+
+    def _nokler(self):
+        import glob
+        filer = glob.glob(os.path.join(self.ROT, "assets", "*.js")) + [
+            os.path.join(self.ROT, *s) for s in (("index.html",), ("app", "index.html"), ("innstillinger", "index.html"))]
+        kode = ""
+        for f in filer:
+            with open(f, encoding="utf-8") as fh:
+                kode += fh.read() + "\n"
+        konst = dict(re.findall(r"const ([\wÆØÅæøå]+)\s*=\s*'([\w-]+)'", kode))
+        ut = set(re.findall(r"(?:get|set)Item\('([\w-]+)'", kode))
+        ut |= {konst[n] for n in re.findall(r"(?:get|set)Item\(([\wÆØÅæøå]+)[,)]", kode) if n in konst}
+        return ut
+
+    def test_hver_lagret_nokkel_staar_paa_siden(self):
+        nokler = self._nokler()
+        self.assertGreater(len(nokler), 30)
+        for sti in (("personvern", "index.html"), ("en", "privacy", "index.html")):
+            side = self._les(*sti)
+            mangler = sorted(n for n in nokler if not n.startswith("notif_vist_") and not re.search(rf"\b{re.escape(n)}\b", side))
+            self.assertEqual(mangler, [], sti)
+
+    def test_kapslene_og_ansvaret(self):
+        side = self._les("personvern", "index.html")
+        for navn in ("_ga", "__gads", "__gpi", "__eoi", "IDE", "FCCDCF", "FCNEC"):
+            self.assertIn(f">{navn}</code>", side)
+        self.assertIn("ansvarlig for hvordan opplysninger behandles", side)
+        self.assertNotIn("i samsvar med GDPR", side)
+        self.assertNotIn("_gid<", side)
+
+
 class TestMaalekode(unittest.TestCase):
     """Google Analytics lastes av assets/consent.js når siden er ferdig (26.12.2026)."""
 

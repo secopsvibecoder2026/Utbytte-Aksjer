@@ -9010,3 +9010,19 @@ script can read it, and what is queued in `dataLayer` is sent when the tag comes
   left as Google delivers it.
 
 Tests: `TestMaalekode` (2).
+
+## The privacy page says what is stored (2026-12-26)
+
+It claimed to comply with the GDPR without naming who is responsible, named a
+cookie Analytics 4 does not use (`_gid`), left out AdSense's own (`__gads`,
+`__gpi`, `__eoi`, `IDE`) and 17 storage keys, and did not mention the shared
+portfolio link.
+
+- **`TestPersvernside` reads every `localStorage` key out of the code** and
+  requires it on `/personvern/` and `/en/privacy/`. A new key means a new row on
+  both. `aksje_data` is the reader's own notes and target prices.
+- The text says that Analytics sends a message without cookies before the
+  reader has answered or after a no (seen as `gcs=G100`).
+- **Still open, the owner's choice:** a name and an e-mail address for the person
+  responsible (GDPR article 13). The page says one private individual, reached
+  through Facebook.
