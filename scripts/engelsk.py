@@ -339,64 +339,6 @@ GA_HEAD = """  <script>
   </script>
   <script src="/assets/consent.js" defer></script>"""
 
-# Grunnstil for oversiktssiden. Aksjesiden bruker den norske sidens CSS
-# (fs.AKSJE_SIDE_CSS) i stedet, så de to aksjesidene ser like ut.
-CSS_BASIS = """
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-"""
-
-CSS = """
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-"""
-
-BRED_CSS = "    .wrap { max-width: 1100px; }\n"
-
-
 def _footer():
     """Bunnteksten. Lenkene går til de engelske faste sidene der de finnes,
     ellers til de norske, merket «(Norwegian)»."""
@@ -528,13 +470,13 @@ def _kropp(sti_en, innhold, ramme=True):
             + _footer() + "\n</div>")
 
 
-def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
-              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None,
-              bred=False, stil=None):
+def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, stil, aksjeside=False,
+              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen).
 
-    `bred` gir rammen på 1100 px, som topplistene på norsk har. `stil` er den
-    norske sidens egen CSS, når siden bygges av den samme funksjonen."""
+    `stil` er den norske sidens egen CSS. Den står etter style.css, som på den norske:
+    fram til 26.12.2026 sto den før på de faste sidene, og tabellene i åtte artikler
+    fikk større skrift på mobil enn på norsk."""
     kanonisk = f"https://exday.no{sti_en}"
     import delingsbilder
     bilde = (delingsbilder.bilde_meta(aksje, sprak="en")[0] if aksje
@@ -569,7 +511,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>{stil or (fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS) + CSS}{BRED_CSS if bred else ""}  </style>
+  <style>{stil}  </style>
 </head>
 {_kropp(sti_en, innhold, ramme)}
 {TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else ''}{ekstra_skript}
@@ -638,7 +580,7 @@ RAPPORT_EN = {
     "forrige": "Previous report", "i_fjor": "Same period last year",
     "endring_sr": "Change from the previous report: ", "pp": "percentage points",
     "endring_tekst": _rapport_endring_en,
-    "forklaring": ("«Previous report» is the report for the period right before. We work out the change ourselves, in "
+    "forklaring": ("“Previous report” is the report for the period right before. We work out the change ourselves, in "
                    "percentage points (pp) for percentages, and it takes no account of one-off items. A dash in a "
                    "cell means the figure is not in the summary."),
     "utvikling": "Development over time",
@@ -866,6 +808,8 @@ class Engelsk(fs.Sprak):
         return html.escape(tittel_og_h1(a, today)[1])
 
     def ingress(self, a, today):
+        if not fs.lag_aksje_ingress(a, today):
+            return ""   # ingen ingress på norsk, altså heller ikke her
         return f'<p class="ingress les">{html.escape(ingress(a, today))}</p>'
 
     def rapport(self, a, rapporter):
@@ -885,6 +829,24 @@ class Engelsk(fs.Sprak):
 
     def liste_lenke(self, a):
         return _lenke_aksje(a)
+
+    def sektorlenke(self, s):
+        navn = html.escape(self.sektor(s))
+        return f'<a href="{url_sektor_en(s)}">{navn}</a>' if fs.engelsk_sektorside(s) else navn
+
+    def markedsplass(self, aksjer):
+        return _markedsplass_en(aksjer)
+
+    def rapport_lenke(self, a, r):
+        import oversett
+        rad = oversett.tekster().get("rapport", {}).get(oversett.rapport_nokkel(a["ticker"], r)) or {}
+        if not fs.har_engelsk_side(a) or rad.get("kilde") != oversett.kontrollsum(oversett.rapport_kilde(r)):
+            return super().rapport_lenke(a, r).replace(">", ' hreflang="nb">', 1).replace(
+                "</a>", " (in Norwegian)</a>")
+        import kvartalsrapport as kr
+        p = r.get("periode") or ""
+        return (f'<a href="{url_rapporter_en(a["ticker"])}#{html.escape(kr.anker(p))}">'
+                f"{html.escape(kort_navn(a))}: {html.escape(periode_en(p))}</a>")
 
     def ukedag(self, d):
         return _kort_dato_en(d)
@@ -1013,7 +975,7 @@ TETT_EN = {
     "rate": belop,
     "endring": _endring_celle_en,
     "ex": _ex_celle,
-    "kilde": ('<p class="tett-kilde">The yield is the annual dividend measured against today\'s price, «Today» is '
+    "kilde": ('<p class="tett-kilde">The yield is the annual dividend measured against today\'s price, “Today” is '
               'the change from the previous close, and the line shows the price over the past year. '
               '<span data-kurstid></span><a href="/en/method/">Method and data sources</a>.</p>'),
 }
@@ -1415,7 +1377,7 @@ def generer_sektorsider_en(aksjer, root_dir, today, kurs=None, priser=None):
 #
 # /en/stocks/{slug}/ for de fire topplistene. Utvalget er fs.toppliste_utvalg(),
 # det samme som de norske listene bruker. Analyseteksten bygges her fra denne
-# kjøringens tall, som den norske i fs._toppliste_analyse(); ingenting lagres.
+# kjøringens tall i fs._toppliste_analyse(), den samme som på norsk; ingenting lagres.
 # Slugene er små bokstaver og kan derfor ikke kollidere med en ticker.
 
 def _vekst(a):
@@ -1476,88 +1438,6 @@ def url_toppliste_en(slug_nb):
     return f'/en/stocks/{TOPPLISTER_EN[slug_nb]["slug"]}/'
 
 
-def _toppliste_tekst_en(slug, topp, alle):
-    """(overskrift, avsnitt) for listen, regnet ut fra denne kjøringens tall."""
-    import statistics
-    y = [a.get("utbytte_yield") or 0 for a in alle if (a.get("utbytte_yield") or 0) > 0]
-    median_bors = statistics.median(y) if y else 0
-    n = len(topp)
-    if slug == "hoyest-utbytte":
-        ukjent = sum(1 for a in topp if not a.get("payout_ratio"))
-        over100 = sum(1 for a in topp if (a.get("payout_ratio") or 0) > 100)
-        lange = sum(1 for a in topp if (a.get("ar_med_utbytte") or 0) >= 10)
-        if ukjent + over100:
-            utbetaling = (f"Of the {n} stocks on this list, {over100} pay out more than they earn, and "
-                          f"for {ukjent} we show no payout ratio, because the company made a loss, "
-                          f"earned next to nothing or has no earnings figure. That leaves {ukjent + over100} of {n} where the payout ratio does "
-                          f"not confirm that the dividend is covered.")
-        else:
-            utbetaling = (f"All {n} stocks on the list have a known payout ratio below 100%, which is "
-                          f"unusual for a high-yield list.")
-        return "What a high yield actually means", [
-            f"The dividend yield is the dividend divided by the share price, so it rises when the "
-            f"price falls just as it does when the dividend grows. A stock far above the median on "
-            f"Oslo Børs ({pst(median_bors, 2)}) is first of all a question: what is the market "
-            f"pricing in that you have not seen yet?",
-            utbetaling,
-            f"{lange} of them have paid a dividend for ten years or more. A short history is not a "
-            f"warning in itself, but it means the company has not been seen through a downturn.",
-            "Watch for one-off payments. A company that sells a business and pays out the proceeds "
-            "shows a spectacular yield for twelve months, and then it is gone. The sign is a single "
-            "year that stands far above the others in the dividend history.",
-        ]
-    if slug == "utbyttevekst":
-        ty = [a.get("utbytte_yield") or 0 for a in topp if (a.get("utbytte_yield") or 0) > 0]
-        median_liste = statistics.median(ty) if ty else 0
-        return "How to read dividend growth", [
-            "The figure is the compound annual growth rate (CAGR) of the dividend paid over five "
-            "whole years. It measures how fast the payout has grown, not how much you get today, "
-            "and not whether the growth can continue.",
-            "The main trap is the starting point. A company that cut its dividend hard five years "
-            "ago and has since recovered gets a large growth rate for getting back to where it was. "
-            "Look at the whole dividend history, not only the percentage: a steady rise is very "
-            "different from a V-shaped recovery.",
-            f"High growth and a high yield rarely come together. A company that already pays out "
-            f"most of its profit has little left to raise. The median yield on this list is "
-            f"{pst(median_liste, 2)}, against {pst(median_bors, 2)} for the whole exchange.",
-            "For a long-term portfolio the growth list often matters most. A stock yielding 3% "
-            "today that raises its dividend by 10% a year will pass a stock yielding 7% that stands "
-            "still. It only takes time.",
-        ]
-    if slug == "konsistente-utbytteaksjer":
-        from collections import Counter
-        storst, antall = Counter(a.get("sektor") or "" for a in topp).most_common(1)[0]
-        under = sum(1 for a in topp if 0 < (a.get("utbytte_yield") or 0) < median_bors)
-        return "Why consistency is worth measuring", [
-            "This list counts how many years in a row the company has paid a dividend. One year "
-            "without a dividend resets the streak, even for a company with a long history "
-            "otherwise. It is the simplest test of whether a company protects its dividend in good "
-            "years and bad, and for a dividend investor it often says more than today's yield.",
-            "A company that has paid a dividend twenty years in a row has done it through the "
-            "financial crisis, the oil price fall of 2014 to 2016 and the pandemic. That is why some "
-            "well-known dividend names rank lower than you might expect: several held back the "
-            "dividend in 2009 or 2020.",
-            f"Note the concentration: {antall} of the {n} stocks here are in "
-            f"{SEKTOR_EN.get(storst, storst).lower()}. Businesses with steady, predictable earnings "
-            f"can carry a fixed dividend, while cyclical companies have to adjust. A portfolio built "
-            f"from this list alone is poorly spread.",
-            f"Consistency and a high yield are different things. {under} of the {n} stocks here "
-            f"yield less than the exchange median of {pst(median_bors, 2)}.",
-        ]
-    return "What a low payout ratio tells you", [
-        "The payout ratio is the dividend divided by earnings per share. A low ratio means the "
-        "company keeps most of its profit and has room to hold the dividend even if earnings fall.",
-        "A company that pays out 30% of its profit can see earnings halve and still pay the same. "
-        "One that pays out 95% has no such buffer.",
-        "The list only includes companies with a known payout ratio between 0 and 100%. Companies "
-        "without an earnings figure are left out on purpose: a missing figure is unknown, not low.",
-        f"The other side is that a low payout and a high yield rarely go together. Read the list "
-        f"with today's yield: a stock with a low payout ratio and a yield near the exchange median "
-        f"of {pst(median_bors, 2)} is usually a sounder starting point than the top of the "
-        f"high-yield list.",
-    ]
-
-
 def toppliste_side_en(slug, aksjer, today, kurs=None, priser=None):
     """Hele den engelske topplisten som HTML, eller None når listen er tom."""
     today = datetime.date.fromisoformat(str(today)[:10])
@@ -1566,15 +1446,6 @@ def toppliste_side_en(slug, aksjer, today, kurs=None, priser=None):
     if not topp:
         return None
     n = len(topp)
-    ruter = fs.tallruter_html([("Companies", str(n))] + [(e, f(topp)) for e, f in cfg["ruter"]],
-                              "The list in figures")
-    overskrift, avsnitt = _toppliste_tekst_en(slug, topp, aksjer)
-    tekst = "\n  ".join(f"<p>{html.escape(t)}</p>" for t in avsnitt)
-    if slug == "hoyest-utbytte" and har_fast_side_en(YIELD_ARTIKKEL):
-        tekst += (f'\n  <p>Why sites show different yields for the same stock, and how exday.no '
-                  f'calculates it: <a href="/en/{YIELD_ARTIKKEL}/">what is dividend yield?</a></p>')
-    andre = "".join(f'<li><a href="{url_toppliste_en(s)}">{html.escape(c["smule"])}</a></li>'
-                    for s, c in TOPPLISTER_EN.items() if s != slug)
     smule, ld = _smule([("Stocks", "/en/stocks/"), (cfg["smule"], url_toppliste_en(slug))])
     liste_ld = {"@type": "ItemList", "name": cfg["h1"], "numberOfItems": n,
                 "itemListElement": [
@@ -1583,18 +1454,11 @@ def toppliste_side_en(slug, aksjer, today, kurs=None, priser=None):
                                                    else url_nb(a["ticker"])),
                      "name": kort_navn(a)}
                     for i, a in enumerate(topp, 1)]}
-    innhold = f"""  {smule}
-  <h1 class="side-h1">{html.escape(cfg["h1"])}</h1>
-  <p class="sub">{html.escape(cfg["sub"])}</p>
-  {ruter}
-  <div class="les liste-tekst"><h2>{html.escape(overskrift)}</h2>
-  {tekst}
-  </div>
-{tabell_en(topp, today, cfg["h1"], kurs, priser, maal=cfg["maal"], rang=True)}
-  {TETT_EN["kilde"]}
-  <div class="les"><h2>Other lists</h2><ul class="en-andre">{andre}</ul></div>"""
+    innhold = fs.toppliste_innhold(
+        slug, cfg, topp, aksjer, tabell_en(topp, today, cfg["h1"], kurs, priser, maal=cfg["maal"], rang=True),
+        TETT_EN["kilde"], smule, [(url_toppliste_en(s), c["smule"]) for s, c in TOPPLISTER_EN.items() if s != slug], EN)
     return _dokument(cfg["tittel"], cfg["beskr"].format(n=n)[:155], url_toppliste_en(slug),
-                     f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld], bred=True,
+                     f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld], stil=fs.TOPPLISTE_CSS,
                      ekstra_skript=KURSTABELL)
 
 
@@ -1626,191 +1490,23 @@ RAPPORTKALENDER_URL = fs.RAPPORTKALENDER_EN
 RAPPORTKALENDER_NB = "/rapportkalender/"
 
 
-def _maaneder_og(navn):
-    return navn[0] if len(navn) == 1 else ", ".join(navn[:-1]) + " and " + navn[-1]
-
-
-def rapport_faq_en():
-    """(spørsmål, svar), brukt både synlig og i FAQPage, ordrett likt."""
-    return [
-        ("What is a report calendar?",
-         "A report calendar shows when the companies on Oslo Børs publish their quarterly and "
-         "annual results. The dates come from the companies' own financial calendars, which "
-         "they announce to the exchange in advance."),
-        ("When do companies on Oslo Børs report?",
-         "The reporting season is short and busy. Fourth-quarter and annual results come in "
-         "February, the first quarter in April and May, the second quarter in July and August, "
-         "and the third quarter in October and November. Outside these periods there are very "
-         "few reports."),
-        ("Why does the report date matter for dividends?",
-         "Because the dividend is usually announced in the same release as the results. The "
-         "amount, the ex-dividend date and the payment date become known there. The report date "
-         "tells you when the next dividend is likely to be decided, while the ex-dividend date "
-         "only confirms something already approved."),
-        ("Are the dates confirmed?",
-         "The dates are taken from the companies' announced financial calendars and are the "
-         "same as those reported to Oslo Børs. Companies can still move a date, and sometimes "
-         "do. If the date matters to you, check it on the company's investor page."),
-        ("Does a weak quarterly report mean the dividend will be cut?",
-         "Not necessarily. Many Norwegian companies pay a dividend through weak years, and a "
-         "single quarter says little on its own. What matters is whether the company pays out "
-         "more than it earns over time, and what it says about its dividend policy."),
-        ("How often is the report calendar updated?",
-         "The page is rebuilt every time the data is updated, several times each trading day. "
-         "New report dates appear as soon as the company has announced them."),
-    ]
-
-
-def _rapport_tekst_en(kommende, per_maaned, aksjer):
-    ant = len(kommende)
-    selskaper = len({h["ticker"] for h in kommende})
-    tickere = {h["ticker"] for h in kommende}
-    plass = _markedsplass_en([a for a in aksjer if a.get("ticker") in tickere])
-    travleste = max(per_maaned, key=lambda k: len(per_maaned[k]))
-    topp_to = sorted(per_maaned.items(), key=lambda kv: len(kv[1]), reverse=True)[:2]
-    i_topp_to = sum(len(v) for _, v in topp_to)
-    navn = [MND_LANG_EN[m - 1] for _, m in sorted(k for k, _ in topp_to)]
-    from collections import Counter
-    sekt = Counter((h["_aksje"].get("sektor") or "") for h in per_maaned[travleste])
-    sekt.pop("", None)
-    sektor = ""
-    if sekt:
-        s_navn, s_ant = sekt.most_common(1)[0]
-        if s_ant >= 3 and s_navn in SEKTOR_EN:
-            sektor = f" The largest group that month is {SEKTOR_EN[s_navn].lower()}, with {s_ant} reports."
-    if len(per_maaned) > 1:
-        spredning = (f"{i_topp_to} of them ({round(i_topp_to / ant * 100)}%) fall in "
-                     f"{_maaneder_og(navn)}, and {MND_LANG_EN[travleste[1] - 1]} alone has "
-                     f"{len(per_maaned[travleste])}.")
-    else:
-        spredning = f"All of them fall in {MND_LANG_EN[travleste[1] - 1]}."
-    med_ex = sum(1 for a in aksjer if a.get("ex_dato"))
-    med_utbytte = sum(1 for a in aksjer if (a.get("utbytte_yield") or 0) > 0)
-    return [
-        ("The reporting season right now", [
-            f"We know {ant} report dates for {selskaper} companies on {plass}. {spredning}{sektor} "
-            f"The reporting season on Oslo Børs is short and busy: the exchange goes from almost no "
-            f"releases to over a hundred within a few weeks, and then quiet again."]),
-        ("Why the report date matters more than the ex-dividend date", [
-            "A company rarely announces its dividend on its own. The amount, the ex-dividend date "
-            "and the payment date usually come in the same release as the quarterly or annual "
-            "results. That makes the report date the one that tells you something about the "
-            "future, while the ex-dividend date only confirms what has already been decided.",
-            f"The coverage shows it: {med_utbytte} companies we follow pay a dividend, but only "
-            f"{med_ex} have a confirmed ex-dividend date right now. The rest are waiting for the "
-            f"report below. To know when the next dividend is likely to be announced, follow this "
-            f"page rather than the dividend calendar."]),
-        ("What to look for", [
-            "For a dividend investor, three things in a quarterly report decide whether the "
-            "dividend holds: cash flow from operations, debt, and what the company itself says "
-            "about its dividend policy. Falling earnings are not a warning in themselves, since "
-            "many Norwegian companies pay through weak years. But a company that pays out more "
-            "than it earns over time has to borrow or cut. The payout ratio is the quickest "
-            "measure of how close a company is to that line."]),
-    ]
-
-
-def nylig_framlagt_en(aksjer, alle, maks=8):
-    """«Recently published»: de nyeste rapportene med engelsk oppsummering, og
-    én lenke til hvert selskap som har en. Samme oppbygging som
-    fs.lag_nylig_framlagt() (22.12.2026: 135 engelske rapportsider hadde bare
-    én lenke inn, fra aksjesiden)."""
-    import kvartalsrapport as kr
-    rader = [(r.get("dato") or "", a, r) for a in aksjer if fs.har_engelsk_side(a)
-             for r, _ in rapporter_en(a["ticker"], alle)]
-    if not rader:
-        return ""
-    rader.sort(key=lambda x: x[0], reverse=True)
-
-    def _lenke(a, r):
-        p = r.get("periode") or ""
-        return (f'<a href="{url_rapporter_en(a["ticker"])}#{html.escape(kr.anker(p))}">'
-                f'{html.escape(kort_navn(a))}: {html.escape(periode_kort_en(p))}</a>')
-
-    li = "".join(f'<li><span class="dag">{dato(d) if d else ""}</span> {_lenke(a, r)}</li>'
-                 for d, a, r in rader[:maks])
-    nyeste = {}
-    for _, a, r in rader:
-        nyeste.setdefault(a["ticker"], (a, r))
-    alle_html = ""
-    if len(nyeste) > maks:
-        alle_li = "".join(f"<li>{_lenke(a, r)}</li>"
-                          for a, r in sorted(nyeste.values(), key=lambda x: kort_navn(x[0]).casefold()))
-        alle_html = (f'<details class="alle-rapporter"><summary>All {len(nyeste)} companies with a '
-                     f'report summary</summary><ul class="alle-liste">{alle_li}</ul></details>')
-    return ('<section id="recently-published"><h2>Recently published, with a summary</h2>'
-            "<p>The results, the key figures and the dividend from each report, written from the "
-            f'company\'s own stock exchange notice.</p><ul class="nylig">{li}</ul>{alle_html}</section>')
-
-
 def rapportkalender_side_en(aksjer, today, alle=None):
     """Hele /en/report-calendar/ som HTML, eller None uten kommende datoer."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    kommende, per_maaned = fs.rapport_kommende(aksjer, today)
-    if not kommende:
-        return None
-    seksjoner = []
-    for (y, m), hs in sorted(per_maaned.items()):
-        rader = []
-        for h in hs:
-            a = h["_aksje"]
-            href, hl, navn = _lenke_aksje(a)
-            y_ = a.get("utbytte_yield") or 0
-            s = a.get("sektor") or ""
-            sektor = (f'<td class="tett-sektor"><a href="{url_sektor_en(s)}">{SEKTOR_EN[s]}</a></td>'
-                      if s in SEKTOR_EN and fs.engelsk_sektorside(s)
-                      else f'<td>{SEKTOR_EN.get(s, "—")}</td>')
-            ex = a.get("ex_dato") or ""
-            rader.append(
-                f'<tr><td><a href="{href}"{hl}><span class="tett-ticker">{a["ticker"]}</span>'
-                f'<span class="tett-navn">{navn}</span></a></td>'
-                f'<td>{_kort_dato_en(datetime.date.fromisoformat(h["dato"]))}</td>'
-                f'<td class="tall tett-yield">{pst(y_) if y_ > 0 else "—"}</td>'
-                f'<td>{dato(ex) if ex >= today.isoformat() else "—"}</td>{sektor}</tr>')
-        mnd = f"{MND_LANG_EN[m - 1]} {y}"
-        seksjoner.append(
-            f'<section id="month-{y}-{m:02d}"><h2>{mnd} <span class="note">'
-            f'{len(hs)} {"report" if len(hs) == 1 else "reports"}</span></h2>'
-            f'<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" '
-            f'aria-label="Reports in {mnd}"><thead><tr><th scope="col">Stock</th>'
-            f'<th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th>'
-            f'<th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th>'
-            f'</tr></thead><tbody>{"".join(rader)}</tbody></table></div></section>')
-    tekst = "".join(
-        f'<h2>{html.escape(o)}</h2>' + "".join(f"<p>{html.escape(t)}</p>" for t in avsnitt)
-        for o, avsnitt in _rapport_tekst_en(kommende, per_maaned, aksjer))
-    faq = rapport_faq_en()
-    faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(sv)}</p></details>"
-                       for q, sv in faq)
-    faq_ld = {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": sv}}
-        for q, sv in faq]}
-    selskaper = len({h["ticker"] for h in kommende})
-    ruter = fs.tallruter_html([("Upcoming reports", str(len(kommende))),
-                               ("Companies", str(selskaper)),
-                               ("Months", str(len(per_maaned)))], "The report calendar in figures")
-    hopp = "".join(f'<a href="#month-{y}-{m:02d}">{MND_EN[m - 1]} {y}</a>' for y, m in sorted(per_maaned))
     smule, ld = _smule([("Report calendar", RAPPORTKALENDER_URL)])
-    innhold = f"""  {smule}
-  <h1 class="side-h1">Oslo Børs report calendar {today.year}</h1>
-  <p class="ingress les">When do the companies publish their results? Every known report date for
-  the Norwegian dividend stocks we follow, month by month, with the dividend yield and ex-dividend
-  date alongside. Updated every trading day.</p>
-  {ruter}
-  <nav class="en-hopp" aria-label="Jump to month">{hopp}</nav>
-  <div class="les liste-tekst">{tekst}</div>
-  {"".join(seksjoner)}
-  <p class="note les">The yield is the annual dividend measured against today's share price. A dash
-  under Ex-dividend means no upcoming ex-dividend date is announced. Announced dividends are in the <a href="{KALENDER_URL}">dividend calendar</a>.</p>
-  {nylig_framlagt_en(aksjer, alle or {})}
-  <div class="les en-faq"><h2>Frequently asked questions</h2>{faq_html}</div>"""
+    bygd = fs.rapportkalender_innhold(aksjer, today, alle, smule, EN)
+    if not bygd:
+        return None
+    innhold, faq = bygd
+    faq_ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": sv}} for q, sv in faq]}
     tittel = f"Oslo Børs report calendar {today.year}: quarterly results | exday.no"
     if len(tittel) > fs.TITTEL_MAKS:
         tittel = f"Oslo Børs report calendar {today.year} | exday.no"
     beskr = ("When the companies on Oslo Børs publish their quarterly results, month by month, "
              "with dividend yield and ex-dividend dates for each stock.")
     return _dokument(tittel, beskr, RAPPORTKALENDER_URL, RAPPORTKALENDER_NB, ld, innhold,
-                     ekstra_ld=[faq_ld])
+                     ekstra_ld=[faq_ld], stil=fs.RAPPORTKALENDER_CSS)
 
 
 def generer_rapportkalender_en(aksjer, root_dir, today):
@@ -1849,14 +1545,14 @@ FORSIDE_BESKR = ("Free overview of dividend stocks on Oslo Børs: yield, dividen
 # tekst (_forside_tekst_en(), 26.12.2026).
 
 def _forside_stil(root_dir):
-    """Den første <style>-blokken i den norske forsiden, eller ""."""
+    """Reglene i den første <style>-blokken på den norske forsiden, eller ""."""
     try:
         with open(os.path.join(root_dir, "index.html"), encoding="utf-8") as f:
             tekst = f.read()
     except OSError:
         return ""
-    m = re.search(r"<style>.*?</style>", tekst, re.S)
-    return "\n  " + m.group(0) if m else ""
+    m = re.search(r"<style>(.*?)</style>", tekst, re.S)
+    return m.group(1) if m else ""
 
 
 def _osebx_en(osebx, hentet=None):
@@ -1927,7 +1623,7 @@ def _liste_en(aksjer, today, kurs, priser):
         '    <h2 id="liste-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Dividend stocks on Oslo Børs</h2>',
         '    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 les">The largest companies that pay a dividend, '
         "and those with the highest yield among the rest. The yield is the annual dividend measured against "
-        "today's price, «Today» is the change from the previous close, and the line shows the price over the "
+        "today's price, “Today” is the change from the previous close, and the line shows the price over the "
         "past year. Stocks on their way off the exchange or with a paused dividend are left out.</p>",
         '    <div class="forside-grupper">', *grupper, "    </div>",
         f'    <p class="forside-liste-kilde">{("Figures fetched " + hentet + ". ") if hentet else ""}'
@@ -2093,7 +1789,7 @@ def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
 
 {tekst}"""
     return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold,
-                     ekstra_head=_forside_stil(root_dir), ramme=False, ekstra_ld=_faq_ld(tekst),
+                     stil=_forside_stil(root_dir), ramme=False, ekstra_ld=_faq_ld(tekst),
                      ekstra_skript='\n<script src="/assets/forside-sok.js" defer></script>' + KURSTABELL)
 
 
@@ -2334,7 +2030,7 @@ def _hel_deler(nb, t=None):
     return {
         "main": m.group(1), "skript": _HEL_SKRIPT.findall(tekst),
         "tekst": _HEL_SKRIPT.sub("<!--SKRIPT-->", tekst),
-        "stil": "".join("\n  " + s for s in re.findall(r"<style>.*?</style>", hode, re.S)),
+        "stil": "".join(re.findall(r"<style>(.*?)</style>", hode, re.S)),
         "hode": "".join("\n  " + s for s in re.findall(r'<script src="/assets/[^"]+"(?: defer)?></script>', hode)
                         if "consent.js" not in s),
         "hale": "".join("\n  " + s for s in _HEL_SKRIPT.findall(hale) if "/assets/meny.js" not in s),
@@ -2554,9 +2250,9 @@ def fast_side_en(slug, aksjer, today=None):
                           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"},
                           "publisher": {"@id": "https://exday.no/#organisasjon"}})
     return _dokument(cfg["tittel"], cfg["beskr"][:155], f"/en/{slug}/", cfg["nb"], ld,
-                     f'<main{d["main"]}>\n{tekst}\n</main>', ramme=False, stil="\n",
+                     f'<main{d["main"]}>\n{tekst}\n</main>', ramme=False, stil=d["stil"],
                      adsense=cfg.get("adsense", True),
-                     ekstra_head=cfg.get("head", "") + d["hode"] + d["stil"], ekstra_ld=ekstra_ld,
+                     ekstra_head=cfg.get("head", "") + d["hode"], ekstra_ld=ekstra_ld,
                      ekstra_skript="\n" + (TIL_TOPPEN_HEL if d["topp"] else "") + d["hale"])
 
 
@@ -2750,7 +2446,7 @@ KALENDER_EN = {
     "hentet": lambda h: f" The figures were fetched on {t}." if (t := _hentet_oslo_en(h)) else "",
     "note": ("The amount is per share, in the currency the company announced. Past amounts are in Norwegian kroner, "
              "as they were paid. The yield is the stock's dividend yield at today's price, not the yield of the "
-             "single payment. «Paid» without a known payment date means the ex-dividend date is more than "
+             "single payment. “Paid” without a known payment date means the ex-dividend date is more than "
              f"{fs.KAL_BETALT_ETTER_DAGER} days old."),
     "fjor_tittel": lambda aar: f"Ex-dividend dates and dividends in {aar}",
     "fjor_intro": lambda aar: (f"The dividends that went ex last year. The dates for {aar} often come at about the "

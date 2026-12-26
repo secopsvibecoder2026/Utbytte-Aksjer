@@ -1050,4 +1050,263 @@ TEKSTER = {
     "Steg mest": "Biggest gainers",
     "Falt mest": "Biggest losers",
     "Alle bevegelser": "All movements",
+
+    # Topplistene og rapportkalenderen (2026-12-26)
+    "Hva en høy yield faktisk betyr":
+        "What a high yield actually means",
+    "Direkteavkastning er utbytte delt på kurs. Tallet stiger derfor like gjerne fordi kursen "
+    "faller som fordi utbyttet øker, og en aksje som skiller seg kraftig fra medianen på Oslo "
+    "Børs ({median}) er først og fremst et spørsmål: hva er det markedet priser inn som du ennå "
+    "ikke har sett?":
+        "The dividend yield is the dividend divided by the share price. The figure therefore rises "
+        "just as easily because the price falls as because the dividend grows, and a stock far away "
+        "from the median on Oslo Børs ({median}) is first of all a question: what is the market "
+        "pricing in that you have not seen yet?",
+    "Av de {n} aksjene på denne listen deler {over100} ut mer enn de tjener, og for {ukjent} "
+    "viser vi ingen payout ratio, fordi selskapet gikk med underskudd, tjente nesten ingenting "
+    "eller mangler inntjeningstall. Til sammen er det {svake} av {n} der utbetalingsgraden ikke "
+    "bekrefter at utbyttet er bærekraftig.":
+        "Of the {n} stocks on this list, {over100} pay out more than they earn, and for {ukjent} we "
+        "show no payout ratio, because the company made a loss, earned next to nothing or has no "
+        "earnings figure. In total that is {svake} of {n} where the payout ratio does not confirm "
+        "that the dividend is sustainable.",
+    "Alle {n} aksjene på listen har kjent utbetalingsgrad under 100\u00a0%, noe som er uvanlig for en "
+    "høy-yield-liste.":
+        "All {n} stocks on the list have a known payout ratio below 100%, which is unusual for a "
+        "high-yield list.",
+    "Av dem har {lange} betalt utbytte i ti år eller mer. Kort historikk er ikke i seg selv et "
+    "faresignal, men det betyr at selskapet ikke er sett gjennom en nedtur ennå.":
+        "Of them, {lange} have paid a dividend for ten years or more. A short history is not a "
+        "warning in itself, but it means the company has not been seen through a downturn yet.",
+    "Vær særlig oppmerksom på engangsutbetalinger. Et selskap som selger virksomheten sin og "
+    "deler ut pengene, får en yield som ser spektakulær ut i tolv måneder og deretter forsvinner."
+    " Kjennetegnet er at ett år stikker kraftig opp i utbyttehistorikken mens de andre ligger "
+    "flatt.":
+        "Watch especially for one-off payments. A company that sells its business and pays out the "
+        "money gets a yield that looks spectacular for twelve months and then disappears. The sign is"
+        " a single year that stands far above the others in the dividend history while the rest are "
+        "flat.",
+    'Hvorfor nettsteder viser ulik yield for den samme aksjen, og hvordan exday.no regner: <a '
+    'href="{url}">hva er direkteavkastning?</a>':
+        'Why websites show different yields for the same stock, and how exday.no calculates it: <a '
+        'href="{url}">what is dividend yield?</a>',
+    "Slik leser du utbyttevekst":
+        "How to read dividend growth",
+    "Tallet er årlig gjennomsnittlig vekst (CAGR) i utbetalt utbytte over fem hele år. Det måler "
+    "hvor raskt utbetalingen har økt. Det sier ikke hvor mye du får i dag, og ikke om veksten kan"
+    " fortsette.":
+        "The figure is the compound annual growth rate (CAGR) of the dividend paid over five whole "
+        "years. It measures how fast the payout has grown. It does not say how much you get today, "
+        "and not whether the growth can continue.",
+    "Den viktigste fellen er utgangspunktet. Et selskap som kuttet utbyttet kraftig for fem år "
+    "siden og siden har hentet seg inn, får en enorm CAGR uten å ha gjort annet enn å komme "
+    "tilbake dit det var. Sjekk derfor alltid hele utbyttehistorikken, ikke bare vekstprosenten: "
+    "en jevn stigning er noe helt annet enn en V-formet gjenoppretting.":
+        "The main trap is the starting point. A company that cut its dividend hard five years ago and"
+        " has since recovered gets a huge growth rate without doing anything but getting back to "
+        "where it was. So always look at the whole dividend history, not only the percentage: a "
+        "steady rise is very different from a V-shaped recovery.",
+    "Legg også merke til at høy vekst og høy yield sjelden opptrer sammen. Et selskap som "
+    "allerede deler ut det meste av overskuddet, har lite igjen å øke med. Medianen i dagens "
+    "yield på denne listen er {liste}, mot {median} for børsen samlet. Det er prisen for veksten.":
+        "Note also that high growth and a high yield rarely come together. A company that already "
+        "pays out most of its profit has little left to raise with. The median yield on this list "
+        "today is {liste}, against {median} for the whole exchange. That is the price of the growth.",
+    "For en langsiktig portefølje er det ofte vekstlisten som betyr mest. En aksje som gir 3\u00a0% i "
+    "dag og øker utbyttet 10\u00a0% i året, passerer en aksje som gir 7\u00a0% og står stille. Det tar bare"
+    " tid.":
+        "For a long-term portfolio the growth list often matters most. A stock that yields 3% today "
+        "and raises its dividend by 10% a year will pass a stock that yields 7% and stands still. It "
+        "only takes time.",
+    "Hvorfor konsistens er verdt å måle":
+        "Why consistency is worth measuring",
+    "Denne listen teller hvor mange år på rad selskapet har betalt utbytte. Ett år uten utbytte "
+    "nullstiller rekken, også for et selskap med lang historikk ellers. Det er det enkleste målet"
+    " på om et selskap prioriterer utbyttet gjennom både gode og dårlige år, og for en "
+    "utbytteinvestor er det ofte mer relevant enn nivået på yielden akkurat nå.":
+        "This list counts how many years in a row the company has paid a dividend. One year without a"
+        " dividend resets the streak, even for a company with a long history otherwise. It is the "
+        "simplest measure of whether a company puts the dividend first in both good years and bad, "
+        "and for a dividend investor it is often more relevant than the level of the yield right now.",
+    "Et selskap som har betalt utbytte tjue år på rad, har gjort det gjennom finanskrisen, "
+    "oljeprisfallet i 2014–2016 og pandemien. Derfor står noen kjente utbyttenavn lavere enn man "
+    "skulle tro: flere holdt igjen utbyttet i 2009 eller 2020. Det er ingen garanti for at det "
+    "fortsetter, men det sier noe om hvordan styret prioriterer når det strammer seg til.":
+        "A company that has paid a dividend twenty years in a row has done it through the financial "
+        "crisis, the oil price fall of 2014–2016 and the pandemic. That is why some well-known "
+        "dividend names rank lower than you might expect: several held back the dividend in 2009 or "
+        "2020. It is no guarantee that it will continue, but it says something about what the board "
+        "puts first when times get harder.",
+    "Legg merke til konsentrasjonen: {antall} av de {n} aksjene her hører til {sektor}. Det er "
+    "ikke tilfeldig. Forretningsmodeller med jevn og forutsigbar inntjening tåler et fast "
+    "utbytte, mens sykliske selskaper må justere. Bygger du portefølje ut fra denne listen alene,"
+    " blir du derfor lite spredt.":
+        "Note the concentration: {antall} of the {n} stocks here belong to {sektor}. That is no "
+        "coincidence. Business models with steady, predictable earnings can carry a fixed dividend, "
+        "while cyclical companies have to adjust. If you build a portfolio from this list alone, it "
+        "will be poorly spread.",
+    "Merk også at konsistens og høy yield er to forskjellige ting. {under} av de {n} aksjene her "
+    "gir under børsmedianen på {median}. Du betaler for forutsigbarheten.":
+        "Note also that consistency and a high yield are two different things. {under} of the {n} "
+        "stocks here yield less than the exchange median of {median}. You pay for the predictability.",
+    "Hva lav payout ratio forteller":
+        "What a low payout ratio tells you",
+    "Payout ratio er utbytte delt på resultat per aksje. Lav utbetalingsgrad betyr at selskapet "
+    "beholder mesteparten av overskuddet, og at det har rom til å opprettholde utbyttet selv om "
+    "inntjeningen faller.":
+        "The payout ratio is the dividend divided by earnings per share. A low ratio means that the "
+        "company keeps most of its profit, and that it has room to hold the dividend even if earnings"
+        " fall.",
+    "Et selskap som deler ut 30\u00a0% av overskuddet, kan halvere inntjeningen og fortsatt betale det"
+    " samme. Et som deler ut 95\u00a0%, har ingen slik buffer. Det er hele poenget med å se på tallet.":
+        "A company that pays out 30% of its profit can see its earnings halve and still pay the same."
+        " One that pays out 95% has no such buffer. That is the whole point of looking at the figure.",
+    "Listen inneholder bare selskaper med kjent payout ratio mellom 0 og 100\u00a0%. Selskaper med "
+    "underskudd eller uten inntjeningstall er holdt utenfor med vilje. Et blankt felt betyr "
+    "ukjent, ikke lavt.":
+        "The list only includes companies with a known payout ratio between 0 and 100%. Companies "
+        "with a loss or without an earnings figure are left out on purpose. A blank field means "
+        "unknown, not low.",
+    "Baksiden er at lav payout og høy yield sjelden følges ad. Skal du bruke listen praktisk, se "
+    "den sammen med dagens yield: en aksje med lav utbetalingsgrad og yield nær børsmedianen på "
+    "{median} er som regel et mer holdbart utgangspunkt enn toppen av høy-yield-listen.":
+        "The downside is that a low payout and a high yield rarely go together. To use the list in "
+        "practice, read it together with the yield now: a stock with a low payout ratio and a yield "
+        "near the exchange median of {median} is usually a sounder starting point than the top of the"
+        " high-yield list.",
+    "Aksjer":
+        "Stocks",
+    "Listen i tall":
+        "The list in figures",
+    "Se yield, ex-dato og nøkkeltall for alle aksjer":
+        "See yield, ex-dividend date and key figures for every stock",
+    '<a href="/">Åpne exday.no →</a>':
+        '<a href="/en/">Open exday.no →</a>',
+    "Andre topplister":
+        "Other top lists",
+    "{antall} av dem ({andel}) faller i {maaneder}, og {travleste} alene har {n}.":
+        "{antall} of them ({andel}) fall in {maaneder}, and {travleste} alone has {n}.",
+    "Alle faller i {maaned}.":
+        "All of them fall in {maaned}.",
+    "Den største enkeltgruppen den måneden er {sektor} med {n} rapporter.":
+        "The largest single group that month is {sektor}, with {n} reports.",
+    "Rapportsesongen akkurat nå":
+        "The reporting season right now",
+    "Vi kjenner {antall} rapportdatoer for {selskaper} selskaper på {markedsplass}. {spredning} "
+    "Rapportsesongen på Oslo Børs er kort og tett: børsen går fra nesten ingen meldinger til over"
+    " hundre på noen uker, og så stille igjen.":
+        "We know {antall} report dates for {selskaper} companies on {markedsplass}. {spredning} The "
+        "reporting season on Oslo Børs is short and busy: the exchange goes from almost no releases "
+        "to over a hundred within a few weeks, and then quiet again.",
+    "Hvorfor rapportdatoen betyr mer enn ex-datoen":
+        "Why the report date matters more than the ex-dividend date",
+    "Et selskap annonserer sjelden utbyttet sitt alene. Beløpet, ex-datoen og utbetalingsdatoen "
+    "kommer som regel i samme melding som kvartals- eller årsresultatet. Derfor er rapportdatoen "
+    "den datoen som forteller deg noe om <em>framtiden</em>, mens ex-datoen bare bekrefter noe "
+    "som allerede er bestemt.":
+        "A company rarely announces its dividend on its own. The amount, the ex-dividend date and the"
+        " payment date usually come in the same release as the quarterly or annual results. That "
+        "makes the report date the one that tells you something about the <em>future</em>, while the "
+        "ex-dividend date only confirms something already decided.",
+    'Forskjellen i dekning viser det tydelig: {betaler} selskaper i oversikten betaler utbytte, '
+    'men bare {ex} har en bekreftet ex-dato akkurat nå. Resten venter på rapporten under. Vil du '
+    'vite når neste utbytte sannsynligvis blir kjent, er det denne siden du skal følge, og ikke '
+    '<a href="/utbyttekalender/">utbyttekalenderen</a>.':
+        'The difference in coverage shows it clearly: {betaler} companies we follow pay a dividend, '
+        'but only {ex} have a confirmed ex-dividend date right now. The rest are waiting for the '
+        'report below. To know when the next dividend is likely to be announced, this is the page to '
+        'follow, and not the <a href="/en/dividend-calendar/">dividend calendar</a>.',
+    "Hva du bør se etter":
+        "What to look for",
+    'For en utbytteinvestor er det tre ting i en kvartalsrapport som avgjør om utbyttet holder: '
+    'kontantstrømmen fra driften, gjeldsgraden, og hva selskapet selv sier om utbyttepolitikken. '
+    'Et resultat som faller, er ikke i seg selv et faresignal, for mange norske selskaper betaler'
+    ' gjennom svake år. Men et selskap som betaler mer enn det tjener over tid, må enten låne '
+    'eller kutte. <a href="/artikler/hva-er-payout-ratio/">Payout ratio</a> er det raskeste målet'
+    ' på hvor nær den grensen et selskap ligger.':
+        'For a dividend investor, three things in a quarterly report decide whether the dividend '
+        'holds: cash flow from operations, the level of debt, and what the company itself says about '
+        'its dividend policy. Falling earnings are not a warning in themselves, since many Norwegian '
+        'companies pay through weak years. But a company that pays out more than it earns over time '
+        'has to borrow or cut. The <a href="/en/articles/what-is-payout-ratio/">payout ratio</a> is '
+        'the quickest measure of how close a company is to that line.',
+    "Hva er en rapportkalender?":
+        "What is a report calendar?",
+    "En rapportkalender viser når selskapene på Oslo Børs legger fram kvartals- og årsresultater."
+    " Datoene kommer fra selskapenes egne finanskalendere, som meldes til børsen i forkant.":
+        "A report calendar shows when the companies on Oslo Børs publish their quarterly and annual "
+        "results. The dates come from the companies' own financial calendars, which they announce to "
+        "the exchange in advance.",
+    "Når kommer kvartalsrapportene på Oslo Børs?":
+        "When do companies on Oslo Børs report?",
+    "Rapportsesongen er kort og tett. Fjerdekvartals- og årsresultatene kommer i februar, "
+    "førstekvartal i april og mai, andrekvartal i juli og august, og tredjekvartal i oktober og "
+    "november. Utenfor disse periodene er det svært få rapporter.":
+        "The reporting season is short and busy. Fourth-quarter and annual results come in February, "
+        "the first quarter in April and May, the second quarter in July and August, and the third "
+        "quarter in October and November. Outside these periods there are very few reports.",
+    "Hvorfor er rapportdatoen viktig for utbytte?":
+        "Why does the report date matter for dividends?",
+    "Fordi utbyttet som regel annonseres i samme melding som resultatet. Beløp, ex-dato og "
+    "utbetalingsdato blir kjent der. Rapportdatoen forteller deg derfor når neste utbytte "
+    "sannsynligvis blir bestemt, mens ex-datoen bare bekrefter noe som allerede er vedtatt.":
+        "Because the dividend is usually announced in the same release as the results. The amount, "
+        "the ex-dividend date and the payment date become known there. The report date therefore "
+        "tells you when the next dividend is likely to be decided, while the ex-dividend date only "
+        "confirms something already approved.",
+    "Er datoene bekreftet?":
+        "Are the dates confirmed?",
+    "Datoene er hentet fra selskapenes annonserte finanskalendere og er de samme som meldes til "
+    "Oslo Børs. Selskapene kan likevel flytte en dato, og gjør det av og til. Er datoen kritisk "
+    "for deg, bekreft mot selskapets egen investorside.":
+        "The dates are taken from the companies' announced financial calendars and are the same as "
+        "those reported to Oslo Børs. Companies can still move a date, and sometimes do. If the date "
+        "matters to you, check it on the company's own investor page.",
+    "Betyr en svak kvartalsrapport at utbyttet kuttes?":
+        "Does a weak quarterly report mean the dividend will be cut?",
+    "Ikke nødvendigvis. Mange norske selskaper betaler utbytte gjennom svake år, og et enkelt "
+    "kvartal sier lite alene. Det som avgjør, er om selskapet over tid betaler mer enn det "
+    "tjener, og hva det selv sier om utbyttepolitikken.":
+        "Not necessarily. Many Norwegian companies pay a dividend through weak years, and a single "
+        "quarter says little on its own. What matters is whether the company pays out more than it "
+        "earns over time, and what it says itself about its dividend policy.",
+    "Hvor ofte oppdateres rapportkalenderen?":
+        "How often is the report calendar updated?",
+    "Siden bygges på nytt hver gang datasettet oppdateres, flere ganger daglig på børsdager. Nye "
+    "rapportdatoer kommer inn så snart selskapet har meldt dem.":
+        "The page is rebuilt every time the data is updated, several times each trading day. New "
+        "report dates appear as soon as the company has announced them.",
+    "Rapporter i {maaned}":
+        "Reports in {maaned}",
+    "Rapport":
+        "Report",
+    "Kommende rapporter":
+        "Upcoming reports",
+    "Selskaper":
+        "Companies",
+    "Måneder":
+        "Months",
+    "Rapportkalenderen i tall":
+        "The report calendar in figures",
+    "Rapportkalender {aar}: kvartalsrapporter på Oslo Børs":
+        "Report calendar {aar}: quarterly reports on Oslo Børs",
+    "Når legger selskapene fram tall? Alle kjente rapportdatoer for norske aksjer, måned for "
+    "måned, med direkteavkastning og ex-dato ved siden av. Oppdateres daglig på børsdager.":
+        "When do the companies publish their figures? Every known report date for Norwegian stocks, "
+        "month by month, with the dividend yield and ex-dividend date alongside. Updated every "
+        "trading day.",
+    "Hopp til måned":
+        "Jump to a month",
+    "Vanlige spørsmål om rapportkalenderen":
+        "Common questions about the report calendar",
+    "Se yield, utbyttehistorikk og nøkkeltall for hver aksje":
+        "See yield, dividend history and key figures for each stock",
+    "Alle {n} selskaper med oppsummert rapport":
+        "All {n} companies with a report summary",
+    "Nylig framlagt, med oppsummering":
+        "Recently published, with a summary",
+    "Resultatet, nøkkeltallene og utbyttet fra rapporten, skrevet ut fra selskapets egen "
+    "børsmelding.":
+        "The results, the key figures and the dividend from the report, written from the company's "
+        "own stock exchange notice.",
 }

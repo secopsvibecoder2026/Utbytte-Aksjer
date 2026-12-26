@@ -9231,6 +9231,18 @@ never as an English copy: the copies are what drifted.
   breadcrumb stands as `<!--SMULE-->`, a block the data job fills as `<!--BLOKK:NAME-->`
   (built by `HEL_BLOKKER`) and a script as `<!--SKRIPT-->`. A new Norwegian page needs an
   entry in `FASTE_SIDER`, a translation and hreflang links.
+- **The toplists and the report calendar (2026-12-26)** are built by `toppliste_innhold()`
+  and `rapportkalender_innhold()` with `o`, as the stock page. «Nylig framlagt» lists every
+  company in both languages; one without an English report page links to the Norwegian one.
+- **A page's own style stands after `style.css`** (`stil` in `_dokument()`). It stood before
+  it on the hand-written pages until 26 December, so tables in eight English articles were
+  larger on a phone than the Norwegian ones. English text uses “ ”, never « » (the gate
+  stops it).
+- **Compared in a browser on 26 December 2026:** the computed style of every element in
+  `<main>` on 55 page pairs at 390 px, dark. What differs is on purpose: the tax section
+  for investors abroad, «NOK» before the number, a few extra links in English articles, the
+  article cards on the front page (the newest in each language), and the button to the app
+  on the Norwegian sector pages.
 - **After an edit on such a page run `python scripts/oversett_side.py SLUG`.** It lists the
   sentences that are new, with the rest taken from the translation already there, and
   `--skriv FILE` («norsk ==> engelsk» per line) saves it through the gate. CI fails until it
