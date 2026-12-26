@@ -2573,7 +2573,8 @@ function genererDelLink() {
   const data = delLenkeData(pf.navn || 'Min portefølje', hentPF(), alleAksjer);
 
   const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
-  const url = `${location.origin}${location.pathname}?del=${encoded}`;
+  // «#», ikke «?»: det som står etter # sendes aldri til en server.
+  const url = `${location.origin}${location.pathname}#del=${encodeURIComponent(encoded)}`;
 
   navigator.clipboard.writeText(url).then(() => {
     const btn = document.getElementById('pf-del-btn');
@@ -5890,10 +5891,8 @@ async function visDagensBevegelser() {
 
 
 function sjekkQRParam() {
-  const params = new URLSearchParams(location.search);
-  const raw = params.get('pf');
+  const raw = window.fraLenken && window.fraLenken.pf;   // tatt ut av adressen i <head>
   if (!raw) return;
-  history.replaceState(null, '', location.pathname);
   try {
     const payload = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw), c => c.charCodeAt(0))));
     if (!payload.ts || !payload.pf) return;
@@ -5916,7 +5915,7 @@ function visQRModal() {
 
   const payload = { ts: Date.now(), pf };
   const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(payload))));
-  const url = `${location.origin}${location.pathname}?pf=${encoded}`;
+  const url = `${location.origin}${location.pathname}#pf=${encodeURIComponent(encoded)}`;
 
   const wrapper = document.getElementById('qr-canvas-wrapper');
   wrapper.innerHTML = '';

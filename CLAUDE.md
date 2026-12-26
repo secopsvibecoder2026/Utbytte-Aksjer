@@ -8911,3 +8911,21 @@ every load.
   box. Load live pages sparingly and never click an ad.
 
 Tests: `TestTomAnnonseplass` (2).
+
+## A shared portfolio never reaches Google (2026-12-26)
+
+«Del portefølje» put the portfolio's name, total value and five largest
+holdings in `/app/?del=…`, and Analytics reads the page address: the whole link
+went to google-analytics.com, also without consent. The QR code (`?pf=`) was
+removed from the address in time, but only by luck of the order.
+
+- An inline script (`#delelenke`) stands before every other script in
+  `app/index.html`. It moves `del` and `pf` from the address to
+  `window.fraLenken`, which `app.js` and `ui.js` read. **Keep it first.**
+- New links use `#del=` and `#pf=`, so the content is never sent to a server
+  either. Links already shared with `?del=` still work.
+- **Anything personal in an address must be taken out the same way**, before the
+  Google scripts. Checked by loading the page with every request to Google
+  stopped and read: none contained the portfolio.
+
+Tests: `tests/delelenke.test.js` (5).
