@@ -12,15 +12,22 @@
 // Uten JavaScript, eller når priser.json ikke svarer, står tallene fra
 // datajobben. Radene og lenkene er de samme i begge tilfeller.
 
-function kursTall(v, des) {
-  return Number(v).toFixed(des).replace('.', ',');
+// De engelske listene (<html lang="en">) har samme tabell og samme skript, men
+// skriver «1,234.50» og «+1.23%», som nf() og pst() i engelsk.py.
+function kursEngelsk() {
+  return typeof document !== 'undefined' && !!document.documentElement && document.documentElement.lang === 'en';
 }
 
-function kursPst(v) {
+function kursTall(v, des, en = kursEngelsk()) {
+  const t = Number(v).toFixed(des);
+  return en ? t.replace(/\B(?=(\d{3})+(?!\d)(?=\.|$))/g, ',') : t.replace('.', ',');
+}
+
+function kursPst(v, en = kursEngelsk()) {
   // «+1,23 %» med ekte minus og hardt mellomrom, som _pst() i fetch_stocks.py.
   const r = Math.round(v * 100) / 100;
   const tegn = r > 0 ? '+' : r < 0 ? '−' : '';
-  return tegn + kursTall(Math.abs(r), 2) + ' %';
+  return tegn + kursTall(Math.abs(r), 2, en) + (en ? '%' : ' %');
 }
 
 // Ny verdi for raden, eller null når priser.json ikke har noe nyere.
@@ -37,14 +44,16 @@ function nyKurs(rad, p) {
   };
 }
 
-function kurstidTekst(iso, naa) {
+function kurstidTekst(iso, naa, en = kursEngelsk()) {
   const t = new Date(iso);
   if (isNaN(t)) return '';
-  const del = (d, valg) => new Intl.DateTimeFormat('nb-NO', Object.assign({ timeZone: 'Europe/Oslo' }, valg)).format(d);
-  const kl = del(t, { hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.');
+  const del = (d, valg) => new Intl.DateTimeFormat(en ? 'en-GB' : 'nb-NO', Object.assign({ timeZone: 'Europe/Oslo' }, valg)).format(d);
+  const tid = del(t, { hour: '2-digit', minute: '2-digit', hour12: false });
+  const kl = tid.replace(':', '.');
   const dag = del(t, { year: 'numeric', month: '2-digit', day: '2-digit' });
   const iDag = del(naa || new Date(), { year: 'numeric', month: '2-digit', day: '2-digit' });
   const dato = dag === iDag ? '' : del(t, { day: 'numeric', month: 'short' }).replace(/\.$/, '') + ' ';
+  if (en) return 'Prices updated ' + dato.trim() + (dato ? ', ' : '') + tid + ' Oslo time. ';
   return 'Kursene er oppdatert ' + dato + 'kl. ' + kl + '. ';
 }
 
@@ -71,7 +80,7 @@ function oppdaterKurstabell(data) {
       }
       idag.appendChild(s);
     }
-    if (yld && ny.yield !== null) yld.textContent = kursTall(ny.yield, 2) + ' %';
+    if (yld && ny.yield !== null) yld.textContent = kursTall(ny.yield, 2) + (kursEngelsk() ? '%' : ' %');
     endret++;
   });
   if (endret && data.oppdatert) {

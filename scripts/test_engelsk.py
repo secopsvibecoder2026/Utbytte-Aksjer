@@ -522,7 +522,7 @@ class TestSammeUtseende(unittest.TestCase):
         side = en.aksje_side_en(a, DAG)
         self.assertEqual(len(re.findall(r'<table class="[^"]*data-tabell', side)), side.count("<table"))
         oversikt = en.oversikt_side_en([x for x in data if fs.har_engelsk_side(x)], DAG)
-        self.assertIn('<table class="tett-tabell tabell-fast tett-stablet en-oversikt"', oversikt)
+        self.assertIn('<table class="tett-tabell tabell-fast"', oversikt)
         self.assertIn('<span class="tett-ticker">EQNR</span>', oversikt)
         self.assertNotRegex(en.CSS, r"(?:en-tabell|en-oversikt)[^{}]*\{")
 
@@ -633,6 +633,77 @@ class TestForsideSomNorsk(unittest.TestCase):
         self.assertIn("/assets/forside-sok.js", side)
         self.assertIn('<p class="topp-marked">', side)
         self.assertIn('href="/en/stocks/EQNR/"', side)
+
+
+def _hoder(side):
+    """Klassene på kolonnene i hver aksjetabell, i rekkefølge."""
+    return [re.findall(r'<th scope="col" class="([^"]+)"', t)
+            for t in re.findall(r'<table class="tett-tabell.*?</thead>', side, re.S)]
+
+
+class TestListeneMatcherNorsk(unittest.TestCase):
+    """Eieren 26.12.2026: de engelske sidene skal være en oversettelse av de
+    norske. Listene sto uten kurs, dagens endring, kurslinje og ferske kurser,
+    og /en/stocks/ manglet aksjene uten engelsk side."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.rot = tempfile.mkdtemp()
+        data = _data()
+        cls.data = data
+        kurs = {a["ticker"]: [{"d": f"2026-{m:02d}-01", "k": 100 + m} for m in range(1, 13)] for a in data}
+        cls.kurs = kurs
+        fs.generer_topplistesider(data, cls.rot)
+        fs.generer_sektorsider(data, cls.rot)
+
+    def _nb(self, *sti):
+        with open(os.path.join(self.rot, "aksjer", *sti, "index.html"), encoding="utf-8") as f:
+            return f.read()
+
+    def _likt(self, nb, side, navn):
+        self.assertEqual(_hoder(nb), _hoder(side), navn)
+        self.assertEqual(re.findall(r'<tr data-t="([^"]+)"', nb), re.findall(r'<tr data-t="([^"]+)"', side), navn)
+        self.assertEqual(nb.count("data-kurstid"), side.count("data-kurstid"), navn)
+        self.assertIn('src="/assets/kurstabell.js"', side, navn)
+
+    def test_topplistene(self):
+        for slug in en.TOPPLISTER_EN:
+            self._likt(self._nb(slug), en.toppliste_side_en(slug, self.data, DAG), slug)
+
+    def test_sektorsidene(self):
+        for s in sorted({a["sektor"] for a in self.data}):
+            i_sektor = [a for a in self.data if a.get("sektor") == s]
+            self._likt(self._nb("sektor", fs._sektor_slug(s)), en.sektor_side_en(s, i_sektor, DAG), s)
+
+    def test_oversikten_har_hele_katalogen(self):
+        side = en.oversikt_side_en(self.data, DAG, self.kurs)
+        with open(os.path.join(ROT, "aksjer", "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        self.assertEqual(_hoder(nb), _hoder(side))
+        self.assertEqual(sorted(re.findall(r'<tr data-t="([^"]+)"', side)), sorted(a["ticker"] for a in self.data))
+        self.assertIn('<svg class="kurslinje', side)
+        self.assertIn("Price over the past year", side)
+        self.assertIn("data-kurstid", side)
+        self.assertIn('src="/assets/kurstabell.js"', side)
+
+    def test_forsiden(self):
+        with open(os.path.join(ROT, "index.html"), encoding="utf-8") as f:
+            nb = f.read()
+        side = en.forside_side_en(self.data, DAG, ROT)
+        self.assertEqual(_hoder(nb), _hoder(side))
+        self.assertIn("data-kurstid", side)
+        self.assertIn('src="/assets/kurstabell.js"', side)
+
+    def test_ordboken_har_de_samme_noklene(self):
+        self.assertEqual(set(en.TETT_EN), set(fs.TETT_NB))
+        self.assertEqual(set(en.TETT_EN["hode"]), set(fs.TETT_NB["hode"]))
+
+    def test_foreslaatt_utbytte_merkes(self):
+        a = {"ex_dato": "2027-04-20", "ex_forbehold": "2027-04-15", "utbetalingsmaaneder": [4]}
+        d = datetime.date(2027, 3, 1)
+        self.assertIn("foreslått", fs.tett_ex_celle(a, d))
+        self.assertIn("proposed", en._ex_celle(a, d))
 
 
 class TestOsebxLinjeEn(unittest.TestCase):

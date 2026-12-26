@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { kursTall, kursPst, nyKurs } = require('../assets/kurstabell.js');
+const { kursTall, kursPst, nyKurs, kurstidTekst } = require('../assets/kurstabell.js');
 
 test('kursTall og kursPst skriver desimalkomma, ekte minus og hardt mellomrom', () => {
   assert.strictEqual(kursTall(390.7, 2), '390,70');
@@ -30,4 +30,14 @@ test('nyKurs uten kjent endring eller årsrate', () => {
   const ny = nyKurs({ kd: '2026-12-04', p: 100, r: 0 }, { pris: 101, dato: '2026-12-05' });
   assert.strictEqual(ny.endring, null);
   assert.strictEqual(ny.yield, null);
+});
+
+test('de engelske listene får engelske tall og klokkeslett', () => {
+  assert.strictEqual(kursTall(1234.5, 2, true), '1,234.50');
+  assert.strictEqual(kursTall(390.7, 2, true), '390.70');
+  assert.strictEqual(kursPst(-0.9632, true), '−0.96%');
+  const naa = new Date('2026-12-23T15:00:00Z');
+  assert.strictEqual(kurstidTekst('2026-12-23T14:07:00Z', naa, true), 'Prices updated 15:07 Oslo time. ');
+  assert.strictEqual(kurstidTekst('2026-12-22T14:07:00Z', naa, true), 'Prices updated 22 Dec, 15:07 Oslo time. ');
+  assert.strictEqual(kurstidTekst('2026-12-23T14:07:00Z', naa, false), 'Kursene er oppdatert kl. 15.07. ');
 });

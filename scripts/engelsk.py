@@ -8,7 +8,7 @@ mangler gir en feil i testene, ikke norsk tekst på en engelsk side.
 
 Begrenset lansering 2026-11-28 med 30 aksjer, utvidet 2026-12-12: en aksje får
 side når fetch_stocks.har_engelsk_side() sier ja, det vil si når selskapsteksten
-er oversatt, og /en/stocks/ lister dem. fetch_stocks og regenerer_sider kaller
+er oversatt. /en/stocks/ lister hele katalogen, som /aksjer/ (26.12.2026). fetch_stocks og regenerer_sider kaller
 generer_engelske_sider() før sitemapen. FAQ og rapportoppsummeringene er ikke
 oversatt; siden lenker til den norske siden for dem.
 
@@ -98,7 +98,7 @@ HENDELSE_KORT_EN = {
     "utbytte_pause": "distributions paused",
     "utdeling_i_aksjer": "dividend in shares",
 }
-RANGERING_KORT_EN = {"salgsproveny": "paid from asset sales"}
+RANGERING_KORT_EN = {"salgsproveny": "asset sales"}
 
 MND_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -569,6 +569,9 @@ CSS = """
     .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
 """
 
+BRED_CSS = "    .wrap { max-width: 1100px; }\n"
+
+
 def _footer():
     """Bunnteksten. Lenkene går til de engelske faste sidene der de finnes,
     ellers til de norske, merket «(Norwegian)»."""
@@ -692,8 +695,11 @@ def _kropp(sti_en, innhold, ramme=True):
 
 
 def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
-              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None):
-    """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen)."""
+              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None,
+              bred=False):
+    """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen).
+
+    `bred` gir rammen på 1100 px, som /aksjer/ og topplistene på norsk har."""
     kanonisk = f"https://exday.no{sti_en}"
     import delingsbilder
     bilde = (delingsbilder.bilde_meta(aksje, sprak="en")[0] if aksje
@@ -728,7 +734,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}  </style>
+  <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}{BRED_CSS if bred else ""}  </style>
 </head>
 {_kropp(sti_en, innhold, ramme)}
 {TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else ''}{ekstra_skript}
@@ -1258,14 +1264,17 @@ OVERSIKT_BESKR = ("Dividend per share, yield and ex-dividend dates for dividend-
 
 
 def _ex_celle(a, today):
-    ex = a.get("ex_dato") or ""
-    if ex and ex >= str(today)[:10]:
-        return dato(ex)
-    mnd = a.get("utbetalingsmaaneder") or []
-    if len(mnd) == 12:
-        return "Every month"
+    """fs.tett_ex_celle() på engelsk."""
+    today = datetime.date.fromisoformat(str(today)[:10])
+    ex = fs._iso_dato(a.get("ex_dato"))
+    if ex and ex >= today:
+        forslag = ' <span class="tett-merk">proposed</span>' if fs.ex_forbehold_gjelder(a, today) else ""
+        return dato(ex.isoformat()) + forslag
+    mnd = [m for m in (a.get("utbetalingsmaaneder") or []) if 1 <= m <= 12]
+    if len(set(mnd)) == 12:
+        return "every month"
     if mnd:
-        return '<span class="note">usually</span> ' + ", ".join(MND_EN[m - 1] for m in mnd)
+        return '<span class="tett-merk tett-for">usually</span> ' + ", ".join(MND_EN[m - 1] for m in mnd)
     return "—"
 
 
@@ -1282,55 +1291,66 @@ def _merke_en(a):
     return RANGERING_KORT_EN.get(a.get("utenfor_rangering") or "", "")
 
 
-def _rad_en(a, today, sektor_kol=True, rang=None, maal=None):
-    """Én rad i de engelske aksjetabellene. En aksje uten engelsk side lenker
-    til den norske siden, og navnet sier det. `rang` og `maal` er for
-    topplistene: plassen foran tickeren og listens egen målekolonne."""
-    upa = a.get("utbytte_per_aksje") or 0
+def _lenke_aksje(a):
+    """(adresse, hreflang-attributt, navn) for en aksje på de engelske sidene.
+    En aksje uten engelsk side lenker til den norske, og navnet sier det."""
+    navn = html.escape(kort_navn(a))
     if fs.har_engelsk_side(a):
-        href, sprak = url_en(a["ticker"]), ""
-        navn = html.escape(kort_navn(a))
-    else:
-        href, sprak = url_nb(a["ticker"]), ' hreflang="nb"'
-        navn = html.escape(kort_navn(a)) + " (Norwegian page)"
-    if rang is not None:
-        aksje = (f'<a href="{href}"{sprak} class="tett-med-rang"><span class="tett-rang">{rang}</span>'
-                 f'<span class="tett-id"><span class="tett-ticker">{a["ticker"]}</span>'
-                 f'<span class="tett-navn">{navn}</span></span></a>')
-    else:
-        aksje = (f'<a href="{href}"{sprak}><span class="tett-ticker">{a["ticker"]}</span>'
-                 f'<span class="tett-navn">{navn}</span></a>')
-    maal_html = f'<td class="tall tett-maal">{maal}</td>' if maal is not None else ""
-    merke = _merke_en(a)
-    merke_html = f' <span class="tett-merk tett-varsel">{html.escape(merke)}</span>' if merke else ""
-    sektor = ""
-    if sektor_kol:
-        s = a.get("sektor")
-        navn_s = SEKTOR_EN.get(s, "")
-        sektor = (f'<td class="en-sektor tett-sektor"><a href="{url_sektor_en(s)}">{navn_s}</a></td>'
-                  if navn_s and fs.engelsk_sektorside(s) else f'<td class="en-sektor tett-sektor">{navn_s}</td>')
-    return (f'<tr><td>{aksje}</td>{maal_html}'
-            f'<td class="tall">{html.escape(belop(upa)) if upa > 0 else "—"}{merke_html}</td>'
-            f'<td class="tall tett-yield">{pst(a.get("utbytte_yield")) if upa > 0 else "—"}</td>'
-            f'<td class="en-ex">{_ex_celle(a, today)}</td>{sektor}</tr>')
+        return url_en(a["ticker"]), "", navn
+    return url_nb(a["ticker"]), ' hreflang="nb"', navn + " (Norwegian page)"
 
 
-def _tabell_en(rader, etikett, sektor_kol=True, maal=None):
-    sektor_th = '<th scope="col" class="en-sektor k-sektor">Sector</th>' if sektor_kol else ""
-    maal_th = f'<th scope="col" class="tall k-maal">{html.escape(maal)}</th>' if maal else ""
-    med_maal = " tett-med-maal" if maal else ""
-    return f"""<div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt{med_maal}"
-  aria-label="{html.escape(etikett)}"><thead><tr><th scope="col">Stock</th>{maal_th}
-  <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
-  <th scope="col" class="en-ex k-ex">Ex-dividend</th>{sektor_th}</tr></thead><tbody>
-  {"".join(rader)}
-  </tbody></table></div>"""
+def _endring_celle_en(e):
+    if not e:
+        return '<span class="tett-ukjent">–</span>'
+    p = round(e["pct"], 2)
+    if p > 0:
+        return f'<span class="tett-opp">+{p:.2f}%</span>'
+    if p < 0:
+        return f'<span class="tett-ned">−{abs(p):.2f}%</span>'
+    return '<span class="tett-flat">0.00%</span>'
 
 
-def oversikt_side_en(aksjer, today):
-    """/en/stocks/: tabell over aksjene med engelsk side, største først."""
+# Ordene i de tette aksjetabellene. Radene og kolonnene bygges av
+# fs.tett_rad() og fs.tett_tabell(), de samme som på de norske sidene.
+TETT_EN = {
+    "sprak": "en",
+    "hode": {"aksje": "Stock", "yield": "Yield", "idag": "Today", "kurs": "Price", "linje": "1 year",
+             "rate": "Dividend a year", "ex": "Ex-dividend", "sektor": "Sector"},
+    "lenke": _lenke_aksje,
+    "sektor": lambda s: (url_sektor_en(s) if fs.engelsk_sektorside(s) else None, SEKTOR_EN.get(s, "—")),
+    "frekvens": lambda a: FREKVENS_EN.get(a["frekvens"], "").lower(),
+    "pst": pst,
+    "tall": nf,
+    "rate": belop,
+    "endring": _endring_celle_en,
+    "ex": _ex_celle,
+}
+
+KURSTABELL = '\n<script src="/assets/kurstabell.js" defer></script>'
+
+
+def tabell_en(aksjer, today, etikett, kurs=None, priser=None, sektor=False, klasse="", maal=None, rang=False):
+    """fs.tett_tabell() på engelsk. `maal` er (overskrift, funksjon) på topplistene."""
+    rader = [fs.tett_rad(a, today, (kurs or {}).get(a["ticker"]), priser, sektor=sektor, merke=_merke_en(a),
+                         rang=i if rang else None, maal=maal[1](a) if maal else None, ordbok=TETT_EN)
+             for i, a in enumerate(aksjer, 1)]
+    return fs.tett_tabell(rader, html.escape(etikett), sektor=sektor, klasse=klasse,
+                          maal=html.escape(maal[0]) if maal else None, ordbok=TETT_EN)
+
+
+def _tabellkilde_en():
+    """Linjen under en aksjetabell, som på de norske listesidene."""
+    return ('<p class="tett-kilde">The yield is the annual dividend measured against today\'s price, «Today» is the '
+            'change from the previous close, and the line shows the price over the past year. '
+            '<span data-kurstid></span><a href="/en/method/">Method and data sources</a>.</p>')
+
+
+def oversikt_side_en(aksjer, today, kurs=None, priser=None):
+    """/en/stocks/: tabell over alle aksjene, høyest yield først, som på /aksjer/."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    rader = [_rad_en(a, today) for a in sorted(aksjer, key=lambda x: -(x.get("markedsverdi_mrd") or 0))]
+    aksjer = sorted((a for a in aksjer if fs._TICKER_RE.match(a.get("ticker") or "")),
+                    key=lambda x: (-(x.get("utbytte_yield") or 0), x["ticker"]))
     smule, ld = _smule([("Stocks", "/en/stocks/")])
     innhold = f"""  {smule}
   <h1 class="side-h1">Norwegian dividend stocks on Oslo Børs</h1>
@@ -1342,11 +1362,10 @@ def oversikt_side_en(aksjer, today):
   <a href="{KALENDER_URL}">dividend calendar</a> and <a href="{RAPPORTKALENDER_URL}">report
   calendar</a>. Top lists:
   {", ".join(f'<a href="{url_toppliste_en(sl)}">{c["smule"].lower()}</a>' for sl, c in TOPPLISTER_EN.items())}.</p>
-  {_tabell_en(rader, "Dividend stocks")}
-  <p class="note les">Dividend a year is per share in Norwegian kroner. The yield is measured against
-  today's share price. The <a href="/aksjer/" hreflang="nb">Norwegian site</a> covers every dividend
-  stock on Oslo Børs and Euronext Growth.</p>"""
-    return _dokument(OVERSIKT_TITTEL, OVERSIKT_BESKR, "/en/stocks/", "/aksjer/", ld, innhold)
+{tabell_en(aksjer, today, "All the stocks", kurs, priser, sektor=True)}
+  {_tabellkilde_en()}"""
+    return _dokument(OVERSIKT_TITTEL, OVERSIKT_BESKR, "/en/stocks/", "/aksjer/", ld, innhold,
+                     bred=True, ekstra_skript=KURSTABELL)
 
 
 # ── Sektorsidene (2026-12-12) ───────────────────────────────────────────────
@@ -1395,7 +1414,7 @@ def sektortekst_en(sektor):
     return oversett.gjeldende("sektor", sektor, norsk)
 
 
-def sektor_side_en(sektor, i_sektor, today):
+def sektor_side_en(sektor, i_sektor, today, kurs=None, priser=None):
     """Hele den engelske sektorsiden som HTML."""
     today = datetime.date.fromisoformat(str(today)[:10])
     navn = SEKTOR_EN[sektor]
@@ -1423,9 +1442,8 @@ def sektor_side_en(sektor, i_sektor, today):
   <h1 class="side-h1">{html.escape(navn)} dividend stocks on Oslo Børs</h1>
   <p class="sub">{antall}, sorted by dividend yield</p>
   {ruter}
-  {_tabell_en([_rad_en(a, today, sektor_kol=False) for a in aksjer], f"{navn} stocks", sektor_kol=False)}
-  <p class="note les">The average yield counts the companies that pay a dividend and leaves out those
-  on their way off the exchange. The yield is the annual dividend measured against today's share price.</p>
+{tabell_en(aksjer, today, f"{navn} stocks", kurs, priser, klasse="tett-stablet")}
+  {_tabellkilde_en()}
   {om}{artikkel}
   <p class="les"><a href="{SEKTORER_URL}">All sectors</a></p>"""
     tittel = f"{navn} dividend stocks on Oslo Børs | exday.no"
@@ -1433,7 +1451,8 @@ def sektor_side_en(sektor, i_sektor, today):
         tittel = f"{navn} dividend stocks | exday.no"
     beskr = (f"Dividend per share, yield and ex-dividend dates for {_sektor_smaa(sektor)} companies "
              "on Oslo Børs, and how dividends work in the sector.")[:155]
-    return _dokument(tittel, beskr, url_sektor_en(sektor), url_sektor_nb(sektor), ld, innhold)
+    return _dokument(tittel, beskr, url_sektor_en(sektor), url_sektor_nb(sektor), ld, innhold,
+                     ekstra_skript=KURSTABELL)
 
 
 def sektorer_side_en(sektorer, today):
@@ -1462,7 +1481,7 @@ def sektorer_side_en(sektorer, today):
     return _dokument(SEKTORER_TITTEL, SEKTORER_BESKR, SEKTORER_URL, "/aksjer/sektor/", ld, innhold)
 
 
-def generer_sektorsider_en(aksjer, root_dir, today):
+def generer_sektorsider_en(aksjer, root_dir, today, kurs=None, priser=None):
     """Skriver /en/stocks/sectors/ og én side per sektor med oversatt tekst,
     og fjerner sider for sektorer som ikke lenger er med."""
     import shutil
@@ -1478,7 +1497,7 @@ def generer_sektorsider_en(aksjer, root_dir, today):
         mappe = os.path.join(ut, sektor_slug_en(sektor))
         os.makedirs(mappe, exist_ok=True)
         with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
-            f.write(sektor_side_en(sektor, i_sektor, today))
+            f.write(sektor_side_en(sektor, i_sektor, today, kurs, priser))
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
         f.write(sektorer_side_en(sektorer, today))
     beholdes = {sektor_slug_en(s) for s in sektorer}
@@ -1636,7 +1655,7 @@ def _toppliste_tekst_en(slug, topp, alle):
     ]
 
 
-def toppliste_side_en(slug, aksjer, today):
+def toppliste_side_en(slug, aksjer, today, kurs=None, priser=None):
     """Hele den engelske topplisten som HTML, eller None når listen er tom."""
     today = datetime.date.fromisoformat(str(today)[:10])
     cfg = TOPPLISTER_EN[slug]
@@ -1644,9 +1663,6 @@ def toppliste_side_en(slug, aksjer, today):
     if not topp:
         return None
     n = len(topp)
-    maal = cfg["maal"]
-    rader = [_rad_en(a, today, rang=i, maal=(maal[1](a) if maal else None))
-             for i, a in enumerate(topp, 1)]
     ruter = fs.tallruter_html([("Companies", str(n))] + [(e, f(topp)) for e, f in cfg["ruter"]],
                               "The list in figures")
     overskrift, avsnitt = _toppliste_tekst_en(slug, topp, aksjer)
@@ -1668,25 +1684,24 @@ def toppliste_side_en(slug, aksjer, today):
   <h1 class="side-h1">{html.escape(cfg["h1"])}</h1>
   <p class="sub">{html.escape(cfg["sub"])}</p>
   {ruter}
-  {_tabell_en(rader, cfg["h1"], maal=(maal[0] if maal else None))}
-  <p class="note les">Dividend a year is per share in Norwegian kroner, and the yield is measured
-  against today's share price. Companies on their way off the exchange, or paying out the proceeds
-  of asset sales, are left out of the list.</p>
   <div class="les liste-tekst"><h2>{html.escape(overskrift)}</h2>
   {tekst}
   </div>
+{tabell_en(topp, today, cfg["h1"], kurs, priser, maal=cfg["maal"], rang=True)}
+  {_tabellkilde_en()}
   <div class="les"><h2>Other lists</h2><ul class="en-andre">{andre}</ul></div>"""
     return _dokument(cfg["tittel"], cfg["beskr"].format(n=n)[:155], url_toppliste_en(slug),
-                     f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld])
+                     f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld], bred=True,
+                     ekstra_skript=KURSTABELL)
 
 
-def generer_topplister_en(aksjer, root_dir, today):
+def generer_topplister_en(aksjer, root_dir, today, kurs=None, priser=None):
     """Skriver de fire topplistene under /en/stocks/. Gir slugene som ble skrevet."""
     import shutil
     skrevet = []
     for slug, cfg in TOPPLISTER_EN.items():
         mappe = os.path.join(root_dir, "en", "stocks", cfg["slug"])
-        side = toppliste_side_en(slug, aksjer, today)
+        side = toppliste_side_en(slug, aksjer, today, kurs, priser)
         if side is None:
             if os.path.isdir(mappe):
                 shutil.rmtree(mappe)
@@ -1940,14 +1955,6 @@ def _forside_stil(root_dir):
     return "\n  " + m.group(0) if m else ""
 
 
-def _lenke_aksje(a):
-    """(href, hreflang-attributt, navn) for en aksje på de engelske sidene."""
-    navn = html.escape(kort_navn(a))
-    if fs.har_engelsk_side(a):
-        return url_en(a["ticker"]), "", navn
-    return url_nb(a["ticker"]), ' hreflang="nb"', navn + " (Norwegian page)"
-
-
 def _osebx_en(osebx, hentet=None):
     siste = fs.osebx_siste(osebx)
     if not siste:
@@ -1987,59 +1994,15 @@ def _topp_en(aksjer, today, osebx):
             + f'\n  <script type="application/json" id="sok-data">{data}</script>')
 
 
-def _endring_celle_en(e):
-    if not e:
-        return '<span class="tett-ukjent">–</span>'
-    p = round(e["pct"], 2)
-    if p > 0:
-        return f'<span class="tett-opp">+{p:.2f}%</span>'
-    if p < 0:
-        return f'<span class="tett-ned">−{abs(p):.2f}%</span>'
-    return '<span class="tett-flat">0.00%</span>'
-
-
-def _tett_rad_en(a, today, kurs=None, priser=None):
-    """Samme rad som fs.tett_rad() på forsiden, på engelsk."""
-    t = a["ticker"]
-    rate = fs._arsrate_til_liste(a)
-    pris = a.get("pris") or 0
-    yld = a.get("utbytte_yield") or 0
-    kursdag = fs._kursdag(a.get("hentet") or fs.DATA_SIST_OPPDATERT)
-    endring = fs.dagsendring(pris, kursdag, (priser or {}).get(t))
-    flere = a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
-    frek = (f' <span class="tett-merk">{FREKVENS_EN.get(a["frekvens"], "").lower()}</span>'
-            if flere and rate else "")
-    href, sprak, navn = _lenke_aksje(a)
-    return (f'        <tr><td><a href="{href}"{sprak}><span class="tett-ticker">{t}</span>'
-            f'<span class="tett-navn">{navn}</span></a></td>'
-            f'<td class="tall tett-yield">{pst(yld) if yld > 0 and rate else "–"}</td>'
-            f'<td class="tall tett-idag">{_endring_celle_en(endring)}</td>'
-            f'<td class="tall tett-kurs">{nf(pris) if pris > 0 else "–"}</td>'
-            f'<td class="tett-linje">{fs.kurslinje_svg(kurs, today, "en")}</td>'
-            f'<td class="tall">{"NOK " + nf(rate) if rate else "–"}{frek}</td>'
-            f"<td>{_ex_celle(a, today)}</td></tr>")
-
-
-def _tett_tabell_en(rader, etikett):
-    hode = ('<th scope="col" class="k-aksje">Stock</th><th scope="col" class="tall k-yield">Yield</th>'
-            '<th scope="col" class="tall k-idag">Today</th><th scope="col" class="tall k-kurs">Price</th>'
-            '<th scope="col" class="k-linje">1 year</th><th scope="col" class="tall k-rate">Dividend a year</th>'
-            '<th scope="col" class="k-ex">Ex-dividend</th>')
-    return "\n".join([
-        f'      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast" aria-label="{html.escape(etikett)}">',
-        f"        <thead><tr>{hode}</tr></thead>", "        <tbody>", *rader, "        </tbody>",
-        "      </table></div>"])
-
-
 def _gruppe_en(tittel, aksjer, today, kurs, priser):
-    rader = [_tett_rad_en(a, today, kurs.get(a["ticker"]), priser) for a in aksjer]
     n = fs.FORSIDE_LISTE_SYNLIG
     deler = ['    <div class="forside-gruppe">',
-             f'      <h3 class="forside-gruppe-tittel">{tittel}</h3>', _tett_tabell_en(rader[:n], tittel)]
-    if len(rader) > n:
-        flere = TALLORD_EN.get(len(rader) - n, str(len(rader) - n))
+             f'      <h3 class="forside-gruppe-tittel">{tittel}</h3>',
+             tabell_en(aksjer[:n], today, tittel, kurs, priser)]
+    if len(aksjer) > n:
+        flere = TALLORD_EN.get(len(aksjer) - n, str(len(aksjer) - n))
         deler += [f'      <details class="forside-flere"><summary>Show {flere} more</summary>',
-                  _tett_tabell_en(rader[n:], f"{tittel}, the rest"), "      </details>"]
+                  tabell_en(aksjer[n:], today, f"{tittel}, the rest", kurs, priser), "      </details>"]
     deler.append("    </div>")
     return "\n".join(deler)
 
@@ -2064,7 +2027,7 @@ def _liste_en(aksjer, today, kurs, priser):
         "past year. Stocks on their way off the exchange or with a paused dividend are left out.</p>",
         '    <div class="forside-grupper">', *grupper, "    </div>",
         f'    <p class="forside-liste-kilde">{("Figures fetched " + hentet + ". ") if hentet else ""}'
-        'How we choose and calculate: <a href="/en/method/">Method and data sources</a>.</p>',
+        '<span data-kurstid></span>How we choose and calculate: <a href="/en/method/">Method and data sources</a>.</p>',
         f'    <p class="forside-liste-videre text-sm"><a href="/en/stocks/" class="{gronn}">All stocks</a>'
         f'<a href="{url_toppliste_en("hoyest-utbytte")}" class="{gronn}">Highest yield</a>'
         f'<a href="{KALENDER_URL}" class="{gronn}">Dividend calendar</a></p>',
@@ -2204,7 +2167,7 @@ def forside_side_en(aksjer, today, root_dir=ROT, osebx=None):
 {_sektorkort_en(aksjer)}"""
     return _dokument(FORSIDE_TITTEL, FORSIDE_BESKR, FORSIDE_URL, "/", ld, innhold,
                      ekstra_head=_forside_stil(root_dir), ramme=False,
-                     ekstra_skript='\n<script src="/assets/forside-sok.js" defer></script>')
+                     ekstra_skript='\n<script src="/assets/forside-sok.js" defer></script>' + KURSTABELL)
 
 
 def generer_forside_en(aksjer, root_dir, today):
@@ -3350,6 +3313,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
     sektorer_map = {}
     for x in aksjer:
         sektorer_map.setdefault(x.get("sektor"), []).append(x)
+    kurs, priser = fs.tett_kursdata(aksjer, root_dir)
     import delingsbilder
     delingsbilder.lag_bilder(med, root_dir, sprak="en")
     for a in med:
@@ -3365,11 +3329,11 @@ def generer_engelske_sider(aksjer, root_dir, today):
         elif os.path.isdir(rmappe):
             shutil.rmtree(rmappe)
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
-        f.write(oversikt_side_en(med, today))
-    sektorer = generer_sektorsider_en(aksjer, root_dir, today)
+        f.write(oversikt_side_en(aksjer, today, kurs, priser))
+    sektorer = generer_sektorsider_en(aksjer, root_dir, today, kurs, priser)
     faste = generer_faste_sider_en(aksjer, root_dir)
     generer_kalender_en(aksjer, root_dir, today, fs.DATA_SIST_OPPDATERT)
-    lister = generer_topplister_en(aksjer, root_dir, today)
+    lister = generer_topplister_en(aksjer, root_dir, today, kurs, priser)
     generer_rapportkalender_en(aksjer, root_dir, today)
     generer_forside_en(aksjer, root_dir, today)
     generer_verktoy_en(root_dir)
