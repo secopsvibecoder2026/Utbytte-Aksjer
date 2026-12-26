@@ -10111,7 +10111,7 @@ def generer_aksjesider(aksjer, root_dir):
       color: #fff;
       border-radius: 1rem;
       padding: 2rem 1.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
     }}
     .hero h1 {{ margin-bottom: 0.5rem; }}
     .hero p {{ color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 36rem; }}
@@ -10121,6 +10121,7 @@ def generer_aksjesider(aksjer, root_dir):
       .hero p {{ font-size: 0.95rem; }}
     }}
     .seksjon {{ margin: 2.5rem 0; }}
+    .snarveier + .seksjon {{ margin-top: 0; }}
     .seksjon-tittel {{ display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }}
     .seksjon-tittel h2 {{ font-size: 1.25rem; font-weight: 700; color: #111827; }}
     .seksjon-tittel .se-alle {{ font-size: 0.85rem; color: #2f7352; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }}
@@ -10236,6 +10237,25 @@ def generer_aksjesider(aksjer, root_dir):
     ], "Oversikten i tall")}
   </section>
 
+  <!-- Listen er 7 000 px høy, så veien videre står over den også. -->
+  <nav class="snarveier" aria-label="Topplister og sektorer">
+    <a href="/aksjer/hoyest-utbytte/">Høyest utbytte</a>
+    <a href="/aksjer/utbyttevekst/">Utbyttevekst</a>
+    <a href="/aksjer/konsistente-utbytteaksjer/">Mest konsistente</a>
+    <a href="/aksjer/lavest-payout/">Lavest payout</a>
+    <a href="#sektorer">Sektorer</a>
+  </nav>
+
+  <!-- ALLE AKSJER -->
+  <section class="seksjon" aria-labelledby="alle-tittel">
+    <div class="seksjon-tittel">
+      <h2 id="alle-tittel">Alle {antall_i_katalog(aksjer)} aksjer</h2>
+      <span class="filter-info">Sortert etter yield</span>
+    </div>
+{alle_tabell}
+    <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
+  </section>
+
   <!-- TOPPLISTER -->
   <section class="seksjon">
     <div class="seksjon-tittel"><h2>Topplister</h2></div>
@@ -10307,22 +10327,12 @@ def generer_aksjesider(aksjer, root_dir):
   </section>
 
   <!-- SEKTORER -->
-  <section class="seksjon">
+  <section class="seksjon" id="sektorer">
     <div class="seksjon-tittel">
       <h2>Utforsk etter sektor</h2>
       <a href="/aksjer/sektor/" class="se-alle">Alle sektorer →</a>
     </div>
     <div class="sek-grid">{sektor_kort_html}</div>
-  </section>
-
-  <!-- ALLE AKSJER -->
-  <section class="seksjon" aria-labelledby="alle-tittel">
-    <div class="seksjon-tittel">
-      <h2 id="alle-tittel">Alle {antall_i_katalog(aksjer)} aksjer</h2>
-      <span class="filter-info">Sortert etter yield</span>
-    </div>
-{alle_tabell}
-    <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
   </section>
 
 {sist_oppdatert_html()}
