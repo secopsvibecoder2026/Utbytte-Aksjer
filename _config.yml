@@ -17,3 +17,14 @@ exclude:
   - playwright.config.js
   - test-results
   - playwright-report
+  # Datajobbens egne filer og kildene til tekstene. Nettleseren henter bare
+  # aksjer, priser, hendelser, kurs/ og sok*.json (26.12.2026).
+  - data/fallback_data.json
+  - data/hentelogg.json
+  - data/ordliste_en.json
+  - data/rapporter
+  - data/sitemap_lastmod.json
+  - data/tekster_en.json
+  - data/ticker_status.json
+  - data/ticker_varsler.json
+  - data/tickers.json

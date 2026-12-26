@@ -9052,6 +9052,7 @@ AKSJE_SIDE_CSS = r"""
     .kh-topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }
     .kh-pris { font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #111827; }
     .kh-valuta { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #6b7280; margin-left: 0.35rem; }
+    .kh-foran { margin: 0 0.35rem 0 0; }
     .kh-meta { font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; }
     .kh-endring { font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 0.4rem; white-space: nowrap; }
     .kh-opp { color: #2f7352; } .kh-ned { color: #a8433b; } .kh-flat { color: #4b5563; }

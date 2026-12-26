@@ -302,12 +302,12 @@ def kurshode_en(a, today, priser=None):
     band = fs.lag_aarsband(a, today, "en", dato,
                            lambda mnd: _og_liste_en(MND_LANG_EN[m - 1] for m in mnd))
     return (f'<div class="kurshode"><div class="kh-topp">'
-            f'<div><div class="kh-pris">{nf(pris) if pris else "—"}'
-            f'<span class="kh-valuta">{valuta if pris else ""}</span></div>'
+            f'<div><div class="kh-pris">'
+            + (f'<span class="kh-valuta kh-foran">{valuta}</span>{nf(pris)}' if pris else "—") + '</div>'
             f'<div class="kh-meta">{meta}</div></div>{spenn}</div>'
             f'<dl class="kh-tall">'
             f'<div><dt>Yield</dt><dd>{pst(yield_) if yield_ else "—"}</dd></div>'
-            f'<div><dt>Dividend/share</dt><dd>{nf(upa)} {valuta}{upa_note}</dd></div>'
+            f'<div><dt>Dividend/share</dt><dd>{belop(upa, valuta)}{upa_note}</dd></div>'
             f'<div><dt>Ex-date{forbehold}</dt><dd>{ex_verdi}</dd></div>'
             f'</dl>{band}</div>')
 
