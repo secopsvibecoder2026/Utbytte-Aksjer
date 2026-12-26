@@ -5,6 +5,7 @@
    satte kopien klassen på feil element, så mobilmenyen åpnet seg aldri
    (24.12.2026). Lastes med defer rett etter menyen. */
 (function () {
+  if (typeof document === 'undefined') return;   // testene
   const nav = document.querySelector('.site-nav');
   if (!nav) return;
   const knapp = nav.querySelector('.site-nav-burger');
@@ -138,3 +139,45 @@
     try { localStorage.setItem('tema', mork ? 'dark' : 'light'); } catch (e) { /* privat vindu */ }
   });
 })();
+
+/* ── Tabeller som ruller sideveis ──
+   En tabell uten lenker kan ikke rulles med tastaturet i alle nettlesere. Den
+   får fokus og et navn, men bare når den faktisk er bredere enn plassen, så en
+   PC-bruker slipper ekstra stopp på hver tabell. */
+function rullendeRamme(tabell) {
+  for (let e = tabell; e && e !== document.body; e = e.parentElement) {
+    if (e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return e;
+  }
+  return null;
+}
+
+function navnPaaTabell(tabell, en) {
+  const tekst = e => (e ? e.textContent.trim().replace(/\s+/g, ' ') : '');
+  let navn = tabell.getAttribute('aria-label') || tekst(tabell.querySelector('caption'));
+  for (let e = tabell; !navn && e && e.tagName !== 'MAIN' && e !== document.body; e = e.parentElement) {
+    for (let f = e.previousElementSibling; !navn && f; f = f.previousElementSibling) {
+      if (/^H[1-6]$/.test(f.tagName)) navn = tekst(f);
+    }
+  }
+  return `${navn || (en ? 'Table' : 'Tabell')}, ${en ? 'scrolls sideways' : 'kan rulles sideveis'}`;
+}
+
+function gjorTabellerRullbare() {
+  const en = document.documentElement.lang === 'en';
+  document.querySelectorAll('table').forEach(tabell => {
+    const ramme = rullendeRamme(tabell);
+    if (!ramme || ramme.hasAttribute('tabindex') || ramme.querySelector('a[href], button, input, select')) return;
+    ramme.tabIndex = 0;
+    ramme.setAttribute('aria-label', navnPaaTabell(tabell, en));
+    if (ramme !== tabell) ramme.setAttribute('role', 'region');   // tabellen beholder rollen sin
+  });
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  let ventende;
+  window.addEventListener('load', gjorTabellerRullbare);
+  window.addEventListener('resize', () => { clearTimeout(ventende); ventende = setTimeout(gjorTabellerRullbare, 200); });
+  document.addEventListener('toggle', gjorTabellerRullbare, true);   // tabeller inni <details>
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { navnPaaTabell };
