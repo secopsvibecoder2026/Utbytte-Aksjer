@@ -18,6 +18,7 @@ const PRECACHE = [
   '/utbyttekalender/',
   '/assets/storage.js',
   '/assets/ui.js',
+  '/assets/fire.js',
   '/assets/faner.js',
   '/assets/utbytteskatt.js',
   '/assets/forside-sok.js',

@@ -38,7 +38,7 @@
     "url": "https://exday.no/verktoy/fire-kalkulator/",
     "description": "Beregn nødvendig kapital og antall år til du kan leve av utbytteinntekten. FIRE-kalkulator tilpasset norske investorer med ASK-skatt (37,84 %) og yield-vekst.",
     "datePublished": "2025-05-19",
-    "dateModified": "2025-05-19",
+    "dateModified": "2026-12-26",
     "author": { "@type": "Organization", "name": "exday.no" },
     "publisher": { "@type": "Organization", "name": "exday.no", "url": "https://exday.no" },
     "applicationCategory": "FinanceApplication",
@@ -119,7 +119,7 @@
     <header class="mb-8">
       <h1 class="side-h1 mb-3">FIRE-kalkulator for utbytteinvestorer</h1>
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed les">
-        Hvor mye kapital trenger du for å leve av utbytteinntekten? Og hvor mange år tar det å komme dit? Kalkulatoren under beregner nødvendig porteføljestørrelse og tid til FIRE basert på ditt mål, forventet yield og skattemodell — tilpasset norske investorer.
+        Hvor stor portefølje trenger du for å leve av utbyttet, og hvor mange år tar det å spare den opp? Regn det ut med norsk skatt, på aksjesparekonto eller vanlig konto.
       </p>
     </header>
 
@@ -170,15 +170,15 @@
             <div class="flex flex-wrap gap-3">
               <label class="flex items-center gap-2 cursor-pointer text-sm">
                 <input type="radio" name="f-konto" value="ask" checked class="accent-green-600" />
-                <span>ASK <span class="text-xs text-gray-400 dark:text-gray-500">(37,84&nbsp;% skatt)</span></span>
+                <span>ASK <span class="text-xs text-gray-500 dark:text-gray-400">(37,84&nbsp;% ved uttak)</span></span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer text-sm">
                 <input type="radio" name="f-konto" value="vanlig" class="accent-green-600" />
-                <span>Vanlig konto <span class="text-xs text-gray-400 dark:text-gray-500">(37,84&nbsp;% skatt)</span></span>
+                <span>Vanlig konto <span class="text-xs text-gray-500 dark:text-gray-400">(37,84&nbsp;% hvert år)</span></span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer text-sm">
                 <input type="radio" name="f-konto" value="ingen" class="accent-green-600" />
-                <span>Ingen skatt <span class="text-xs text-gray-400 dark:text-gray-500">(IPS/fond)</span></span>
+                <span>Ingen skatt <span class="text-xs text-gray-500 dark:text-gray-400">(til sammenligning)</span></span>
               </label>
             </div>
           </div>
@@ -217,7 +217,7 @@
         </div>
 
         <p class="text-xs text-gray-400 dark:text-gray-600">
-          Beregningen forutsetter konstant yield og lineær sparing. Skjermingsfradrag er ikke inkludert — i praksis vil dette redusere skattebelastningen noe og fremskynde FIRE-datoen.
+          Regnet med fast yield, uten kursvekst, inflasjon og skjermingsfradrag.
         </p>
       </div>
     </div>
@@ -227,150 +227,96 @@
 
       <h2>Hva er FIRE?</h2>
       <p>
-        FIRE — Financial Independence, Retire Early — er en personlig finansbevegelse med ett overordnet mål: bygge opp nok kapital til at du ikke lenger er avhengig av lønnsinntekt. Ordet «retire» betyr ikke nødvendigvis at du slutter å jobbe, men at du jobber fordi du vil, ikke fordi du må.
+        FIRE står for Financial Independence, Retire Early. Målet er å bygge opp nok kapital til at du ikke lenger er avhengig av lønn. Mange fortsetter å jobbe likevel, men fordi de vil.
       </p>
       <p>
-        Bevegelsen har sine røtter i USA, men har de siste årene fått stor oppslutning blant norske investorer. Særlig populært er det å kombinere FIRE med en <strong>utbyttestrategi</strong>: i stedet for å selge aksjer for å finansiere hverdagen, bygger du opp en portefølje som genererer jevn kontantstrøm gjennom utbytte — uten at du trenger å røre egenkapitalen.
-      </p>
-      <p>
-        Det finnes flere varianter av FIRE: <em>Lean FIRE</em> innebærer et minimalistisk budsjett (gjerne under 25 000 kr/mnd), <em>Fat FIRE</em> betyr full livskvalitet uten kompromisser (50 000 kr/mnd eller mer), og <em>Coast FIRE</em> er punktet der porteføljen allerede er stor nok til å vokse av seg selv til pensjon — selv om du stopper å spare i dag.
-      </p>
-      <p>
-        Denne kalkulatoren er tilpasset <strong>utbytte-FIRE</strong>: du bestemmer ønsket månedlig netto utbytte, og kalkulatoren regner ut hvilken portefølje som kreves for å levere det — etter norsk skatt.
+        Den vanlige varianten er å selge litt av porteføljen hvert år. Her regner vi på <strong>utbytte-FIRE</strong>, der du lever av utbyttet og lar aksjene stå. Du velger et månedsbeløp etter skatt, og kalkulatoren finner porteføljen som må til og hvor lang tid det tar å spare den opp.
       </p>
 
-      <h2>Slik fungerer FIRE-kalkulatoren</h2>
+      <h2>Slik regner kalkulatoren</h2>
       <p>
-        Beregningen er basert på én enkel formel. Først finner vi <strong>nødvendig brutto utbytte per år</strong> — altså hva porteføljen må generere før skatt for at du sitter igjen med det månedlige nettobeløpet du ønsker:
+        Først finner den utbyttet du trenger før skatt. Utbytte til privatpersoner i Norge skattlegges med 37,84&nbsp;% av det som overstiger skjermingsfradraget. Kalkulatoren ser bort fra fradraget, så svaret er forsiktig.
+      </p>
+      <pre><code>Utbytte før skatt = månedsbeløp × 12 / 0,6216
+Kapital = utbytte før skatt / yield</code></pre>
+      <p>
+        Med 20&nbsp;000 kroner i måneden og 5&nbsp;% yield blir det <span data-fire="20000,5,0,5000,ask" data-felt="brutto">386&nbsp;100</span> kroner i året og <span data-fire="20000,5,0,5000,ask" data-felt="mill">7,72</span> millioner kroner i kapital.
+      </p>
+      <p>
+        Deretter teller den årene. Kursen står stille, alt utbytte kjøpes inn igjen, og ett års sparing legges til hvert år. Når porteføljen når kapitalen, er du framme.
+      </p>
+
+      <h2>ASK eller vanlig konto</h2>
+      <p>
+        Satsen er den samme på begge. Forskjellen er når du betaler.
       </p>
       <ul>
-        <li><strong>ASK (37,84&nbsp;% skatt):</strong> Netto = Brutto × (1 &minus; 0,3784) → Brutto = Netto / 0,6216</li>
-        <li><strong>Vanlig konto (37,84&nbsp;% skatt):</strong> Netto = Brutto × (1 &minus; 0,3784) → Brutto = Netto / 0,6216 — aksjeutbytte beskattes etter aksjonærmodellen også på vanlig konto</li>
-        <li><strong>Ingen skatt (IPS/fond):</strong> Brutto = Netto (ingen korreksjon)</li>
+        <li><strong>Aksjesparekonto (ASK):</strong> Utbyttet blir på kontoen uten skatt, så hele beløpet kan reinvesteres. Skatten kommer når du tar ut mer enn du har satt inn. Innskuddene tas ut først og er skattefrie, så de første årene med uttak kan bli lettere enn kalkulatoren viser. Ikke alle aksjer kan stå på ASK. Kravene står i <a href="/artikler/aksjesparekonto-ask/">artikkelen om ASK</a>.</li>
+        <li><strong>Vanlig konto:</strong> Utbyttet skattlegges hvert år. Av 100 kroner i utbytte er det 62 igjen å kjøpe aksjer for.</li>
+        <li><strong>Ingen skatt:</strong> Tatt med for å vise hva skatten koster. Ingen vanlig konto virker slik. Individuell pensjonssparing (IPS) er nærmest, men der skattlegges uttaket som alminnelig inntekt.</li>
       </ul>
       <p>
-        Deretter beregner vi <strong>nødvendig porteføljestørrelse</strong>:
-      </p>
-      <pre><code>Kapital = Brutto per år / Yield</code></pre>
-      <p>
-        Har du for eksempel et mål om 20 000 kr netto per måned (240 000 kr/år) med ASK-skatt og 5&nbsp;% yield, trenger du:
-      </p>
-      <pre><code>Brutto = 240 000 / 0,6216 ≈ 386 090 kr/år
-Kapital = 386 090 / 0,05 ≈ 7,72 mill. kr</code></pre>
-      <p>
-        Tid til å nå dette målet beregnes iterativt: kalkulatoren simulerer porteføljens vekst år for år, der eksisterende portefølje reinvesteres til yield-renten og månedlig sparing legges til løpende. Når porteføljens verdi overstiger nødvendig kapital, er du FIRE.
+        Med 5&nbsp;000 kroner i måneden, 5&nbsp;% yield og 20&nbsp;000 kroner som mål tar det <span data-fire="20000,5,0,5000,ask" data-felt="aar">42</span> år på ASK og <span data-fire="20000,5,0,5000,vanlig" data-felt="aar">53</span> år på vanlig konto.
       </p>
 
-      <h2>4-prosentregelen og utbytteinvestering</h2>
+      <h2>Eksempel 1: Fra null</h2>
       <p>
-        Den klassiske <strong>4-prosentregelen</strong> (fra Trinity Study, 1998) sier at du trygt kan ta ut 4&nbsp;% av porteføljeverdi per år uten å gå tom for penger over en 30-årsperiode. Med en portefølje på 7&nbsp;mill. kr gir det 280 000 kr/år, eller ca. 23 300 kr/mnd brutto.
-      </p>
-      <p>
-        <strong>Utbytteinvestering er annerledes.</strong> Her tapper du ikke egenkapitalen — du lever av kontantstrømmen. En utbytteportefølje på 7,72&nbsp;mill. kr med 5&nbsp;% yield gir 386 000 kr/år i utbytte, mens selve aksjene ideelt sett beholder verdien og kanskje vokser. Det er denne mekanismen som gjør utbyttestrategi spesielt attraktiv for FIRE: du trenger aldri å selge aksjer for å finansiere hverdagen, noe som også gir trygghet mot dårlig timing (f.eks. børsfall rett etter du pensjonerer deg).
-      </p>
-      <p>
-        En viktig forskjell er at utbytte fra norske børsnoterte selskaper er <em>variabelt</em> — selskaper kan kutte eller øke utbytte fra år til år. 4-prosentregelen bygger på historisk diversifisert aksjeportefølje med stabil totalavkastning, mens utbytteyield kan svinge mer. Velg yield-anslag med en konservativ margin.
-      </p>
-
-      <h2>Eksempel 1: Fra 0 til FIRE</h2>
-      <p>
-        <strong>Utgangspunkt:</strong> 0 kr i portefølje, 5 000 kr/mnd i sparing, 5&nbsp;% yield, ASK-konto, mål 20 000 kr/mnd netto.
-      </p>
-      <p>
-        Kalkulatoren gir:
+        Du starter uten portefølje, sparer 5&nbsp;000 kroner i måneden på ASK og vil ha 20&nbsp;000 kroner i måneden etter skatt. Yielden er 5&nbsp;%.
       </p>
       <ul>
-        <li>Nødvendig kapital: ca. 7,72 mill. kr</li>
-        <li>Brutto utbyttebehov per år: ca. 386 000 kr</li>
-        <li>Månedlig sparing på 5 000 kr = 60 000 kr/år, reinvestert til 5&nbsp;%</li>
-        <li>År til FIRE: ca. <strong>38–39 år</strong></li>
+        <li>Kapitalen du trenger er <span data-fire="20000,5,0,5000,ask" data-felt="mill">7,72</span> millioner kroner.</li>
+        <li>Du er halvveis etter <span data-fire="20000,5,0,5000,ask" data-felt="halvveis">30</span> år og framme etter <strong><span data-fire="20000,5,0,5000,ask" data-felt="aar">42</span> år</strong>.</li>
+        <li>Med 10&nbsp;000 kroner i måneden tar det <span data-fire="20000,5,0,10000,ask" data-felt="aar">30</span> år, og med 20&nbsp;000 kroner <span data-fire="20000,5,0,20000,ask" data-felt="aar">20</span> år.</li>
+        <li>Starter du med 500&nbsp;000 kroner, tar det <span data-fire="20000,5,500000,5000,ask" data-felt="aar">34</span> år. Med 2 millioner tar det <span data-fire="20000,5,2000000,5000,ask" data-felt="aar">22</span> år.</li>
       </ul>
       <p>
-        Det er en lang vei — men legg merke til at halvveis-milepælen (3,86 mill. kr) nås allerede etter ca. 28 år. Øker du sparingen til 10 000 kr/mnd, korter du ned til ca. 31 år. Klarer du 20 000 kr/mnd, er du FIRE på rundt 22 år.
-      </p>
-      <p>
-        <strong>Effekten av startkapital er enorm.</strong> Starter du med 500 000 kr allerede investert, faller estimatet til ca. 30 år. Starter du med 2 mill. kr, er du FIRE på under 20 år selv med moderat sparing.
+        Den siste halvdelen går raskest, fordi utbyttet da gjør mer av jobben enn sparingen.
       </p>
 
-      <h2>Eksempel 2: Nær målet</h2>
+      <h2>Eksempel 2: Du er i gang</h2>
       <p>
-        <strong>Utgangspunkt:</strong> 800 000 kr i portefølje, 3 000 kr/mnd i sparing, 5,5&nbsp;% yield, ASK, mål 15 000 kr/mnd netto.
+        Du har 800&nbsp;000 kroner på ASK, sparer 3&nbsp;000 kroner i måneden og vil ha 15&nbsp;000 kroner i måneden etter skatt. Med 5,5&nbsp;% yield trenger du <span data-fire="15000,5.5,800000,3000,ask" data-felt="mill">5,27</span> millioner kroner, og det tar <strong><span data-fire="15000,5.5,800000,3000,ask" data-felt="aar">27</span> år</strong>.
       </p>
       <p>
-        Kalkulatoren gir:
-      </p>
-      <ul>
-        <li>Nødvendig kapital: ca. 5,27 mill. kr</li>
-        <li>Fremgang: ca. 15,2 % (800k av 5,27 mill.)</li>
-        <li>År til FIRE: ca. <strong>24 år</strong></li>
-      </ul>
-      <p>
-        I dette scenariet vil en renteøkning på yielden fra 5,5&nbsp;% til 6,5&nbsp;% redusere nødvendig kapital fra 5,27 mill. til 4,46 mill. — og skjærer nesten 3–4 år av veien til FIRE. Det viser hvor sensitiv beregningen er for yield-anslaget, og hvorfor det er klokt å velge konservativt.
+        Setter du yielden til 6,5&nbsp;%, faller behovet til <span data-fire="15000,6.5,800000,3000,ask" data-felt="mill">4,46</span> millioner og tiden til <span data-fire="15000,6.5,800000,3000,ask" data-felt="aar">21</span> år. Ett prosentpoeng flytter altså målet med flere år. Velg derfor heller for lavt enn for høyt.
       </p>
 
-      <h2>ASK vs. vanlig konto for FIRE</h2>
+      <h2>Utbytte eller 4-prosentregelen</h2>
       <p>
-        Valget av kontotype påvirker både <em>nødvendig kapital</em> og <em>månedlig netto</em> du sitter igjen med. Her er en oversikt over de tre alternativene i kalkulatoren:
+        4-prosentregelen kommer fra en amerikansk studie fra 1998, ofte kalt Trinity-studien. Den så på hvor mye man historisk kunne ta ut av en portefølje i 30 år uten å gå tom. Regelen forutsetter at du selger litt underveis, og den bygger på amerikanske aksjer og obligasjoner.
       </p>
-      <ul>
-        <li>
-          <strong>ASK — Aksjesparkonto (37,84&nbsp;% effektiv skatt):</strong> Utbytte beskattes etter aksjonærmodellen: 22&nbsp;% selskapsskatt er allerede trukket, og du betaler 22&nbsp;% × 1,72 = 37,84&nbsp;% på utbytte over skjermingsfradraget. Fordelen med ASK er at du kan <em>flytte penger mellom aksjer og fond uten å utløse skatt</em> — skatten betales kun ved uttak fra kontoen. For langsiktige utbytteinvestorer er dette normalt det beste alternativet.
-        </li>
-        <li>
-          <strong>Vanlig VPS-konto (37,84&nbsp;% skatt):</strong> Utbytte beskattes etter aksjonærmodellen med samme effektive sats som på ASK: 22&nbsp;% × 1,72 = 37,84&nbsp;% på utbytte over skjermingsfradraget. Forskjellen mot ASK er <em>tidspunktet</em>: på VPS-konto betales skatten løpende hvert år utbyttet mottas, mens den på ASK utsettes til uttak fra kontoen. For langsiktig holding er ASK derfor normalt skattemessig bedre — utsatt skatt gir mer kapital i arbeid underveis.
-        </li>
-        <li>
-          <strong>Ingen skatt (IPS/pensjonssparefond):</strong> Individuell pensjonssparing (IPS) er skattefri mens du sparer, men beskattes ved uttak som alminnelig inntekt (22&nbsp;%). Kalkulatoren bruker 0&nbsp;% i beregningsfasen for å illustrere effekten av skattefrihet på veien — faktisk skatt ved uttak avhenger av din samlede inntekt i pensjonistfasen.
-        </li>
-      </ul>
       <p>
-        For de fleste norske utbytteinvestorer som sikter mot FIRE vil <strong>ASK være riktig valg</strong>. Skjermingsfradraget (som ikke er inkludert i kalkulatoren) gir ytterligere fordeler over tid og reduserer den reelle skattebelastningen under 37,84&nbsp;%.
+        Med utbytte slipper du å selge i et dårlig marked. Til gjengjeld bestemmer selskapene hvor mye du får. Et utbytte kan settes ned eller falle bort, ofte samtidig i flere selskaper. På hver <a href="/aksjer/">aksjeside</a> ser du om selskapet har kuttet før.
       </p>
 
-      <h2>5 tips for raskere FIRE</h2>
+      <h2>Dette flytter målet mest</h2>
       <ol>
-        <li>
-          <strong>Øk spareraten, ikke bare yielden.</strong> Det er fristende å jage høy yield, men den sikreste veien til FIRE er å spare mer. Å doble månedlig sparing fra 5 000 til 10 000 kr kuttes FIRE-datoen med opp mot 7–8 år i typiske scenarioer. Yield-jaging øker risikoen for kutt.
-        </li>
-        <li>
-          <strong>Reinvester utbytte konsekvent.</strong> I akkumuleringsfasen skal all utbytteinntekt reinvesteres umiddelbart. Renters-rente-effekten av dette er enorm over 20–30 år. Mange norske selskaper på Oslo Børs tilbyr direkte reinvesteringsprogrammer (DRIP).
-        </li>
-        <li>
-          <strong>Diversifiser på tvers av sektorer.</strong> Utbyttestabilitet avhenger av sektoreksponering. Energi og shipping kan gi høy yield, men utbyttene svinger mer. Kombiner med stabile sektorer som telekommunikasjon, eiendom (REIT) og finans for å glatte ut kontantstrømmen.
-        </li>
-        <li>
-          <strong>Optimaliser for skjermingsfradrag.</strong> Jo lenger du holder aksjer med positivt skjermingsgrunnlag, desto mer skjermingsfradrag bygger du opp. Over tid kan dette utgjøre titusener i spart skatt — noe kalkulatoren ikke viser, men som i praksis fremskynder FIRE.
-        </li>
-        <li>
-          <strong>Bruk sektorrebalansering aktivt.</strong> Når én sektor vokser seg uforholdsmessig stor, øker konsentrasjonsrisikoen. Bruk <a href="/verktoy/sektorrebalansering/">sektorrealanserings-verktøyet</a> for å se eksakt hvor mye du bør kjøpe i undervektede sektorer for å holde en målvekting — uten å selge (og utløse skatt).
-        </li>
+        <li><strong>Sparebeløpet.</strong> Å doble fra 5&nbsp;000 til 10&nbsp;000 kroner tar eksempel 1 ned fra <span data-fire="20000,5,0,5000,ask" data-felt="aar">42</span> til <span data-fire="20000,5,0,10000,ask" data-felt="aar">30</span> år.</li>
+        <li><strong>Reinvestering.</strong> Regnestykket holder bare hvis alt utbytte kjøpes inn igjen. I Norge må du gjøre det selv, for meglerne tilbyr ikke automatisk reinvestering i enkeltaksjer. Les mer om <a href="/artikler/reinvestering-av-utbytte/">reinvestering av utbytte</a>.</li>
+        <li><strong>Spredning.</strong> Shipping og energi gir ofte høy yield, men utbyttene svinger. Se fordelingen din i <a href="/verktoy/sektorrebalansering/">sektorrebalanseringen</a>.</li>
+        <li><strong>Skjermingsfradraget.</strong> Det er ikke med i kalkulatoren. Med 1 million kroner i grunnlag og renten for 2025 på 3,6&nbsp;% er fradraget 36&nbsp;000 kroner, og skatten blir rundt 13&nbsp;600 kroner lavere det året.</li>
       </ol>
 
-      <h2>Vanlige spørsmål om FIRE og utbytteinvestering</h2>
+      <h2>Vanlige spørsmål</h2>
 
-      <h3>Hva er en realistisk yield å sikte mot for en norsk utbytteportefølje?</h3>
+      <h3>Hvilken yield bør jeg regne med?</h3>
       <p>
-        For en bredt diversifisert portefølje av norske utbytteaksjer er 4–6&nbsp;% en realistisk forventet yield. Indeksen for Oslo Børs har historisk ligget rundt 3–4&nbsp;% i gjennomsnitt. Selektive utbytteporteføljer kan oppnå 5–7&nbsp;%, men da aksepterer du mer sektorkonsentrasjon (typisk energi og shipping). Yield over 8&nbsp;% bør undersøkes nøye — det kan skyldes kursfall fremfor genuin utbyttestyrke.
+        Se på medianen blant utbyttebetalerne på <a href="/">forsiden</a>, og legg deg gjerne litt under. En yield på 8&nbsp;% eller mer skyldes ofte at kursen har falt eller at selskapet har betalt noe ekstra ett år.
       </p>
 
-      <h3>Hvorfor tar kalkulatoren ikke hensyn til inflasjon?</h3>
+      <h3>Tar kalkulatoren hensyn til inflasjon?</h3>
       <p>
-        Kalkulatoren er bevisst forenklet for å gi et klart tall å jobbe mot. I virkeligheten bør du justere for inflasjon: 20 000 kr i dag har høyere kjøpekraft enn 20 000 kr om 30 år. En tommelfingerregel er å legge til 2–3 prosentpoeng på yield-kravet (f.eks. bruke 7&nbsp;% som mål hvis du forventer 5&nbsp;% real yield og 2&nbsp;% inflasjon), eller å anslå et høyere netto månedsmål.
+        Nei. Den regner i dagens kroner og uten kursvekst. Det holder bare hvis kurser og utbytter følger prisveksten, og du øker sparingen like mye. Vil du ha en margin, sett yielden <strong>lavere</strong>, ikke høyere. Med 4&nbsp;% går eksempel 1 fra <span data-fire="20000,5,0,5000,ask" data-felt="aar">42</span> til <span data-fire="20000,4,0,5000,ask" data-felt="aar">52</span> år, og med 3&nbsp;% til <span data-fire="20000,3,0,5000,ask" data-felt="aar">68</span> år.
       </p>
 
-      <h3>Teller skjermingsfradrag med i beregningen?</h3>
+      <h3>Hva om selskapene kutter utbyttet etter at jeg er framme?</h3>
       <p>
-        Nei — kalkulatoren bruker bruttoformelen uten skjermingsfradrag for å gi et konservativt anslag. I praksis betyr et opparbeidet skjermingsfradrag på f.eks. 50 000 kr at du betaler 37,84&nbsp;% av (utbytte &minus; 50 000 kr), ikke av fullt utbytte. Dette kan utgjøre 10 000–20 000 kr i spart skatt per år for en stor portefølje, og fremskynder FIRE tilsvarende.
+        Det er den største risikoen. En buffer på ett til to års utgifter utenfor aksjemarkedet, mange selskaper i ulike bransjer og en portefølje litt over minstekravet gjør deg mindre sårbar.
       </p>
 
-      <h3>Hva skjer dersom selskaper kutter utbytte etter at jeg har nådd FIRE?</h3>
+      <h3>Er det realistisk med vanlig lønn?</h3>
       <p>
-        Dette er den største praktiske risikoen ved utbytte-FIRE. Strategier for å beskytte seg: (1) Ha en likviditetsbuffer på 1–2 år med utgifter i pengemarkedsfond, (2) diversifiser på minst 15–20 selskaper i ulike sektorer, (3) hold 10–20&nbsp;% av porteføljen i sektorer med historisk stabile utbytter (bank, telecom), og (4) vær forberedt på å redusere forbruk midlertidig i perioder med lave utbytter.
-      </p>
-
-      <h3>Er FIRE realistisk for en gjennomsnittlig norsk lønnsmottaker?</h3>
-      <p>
-        Ja — med modifikasjoner. Med norsk gjennomsnittslønn (ca. 620 000 kr brutto i 2024) og en sparerate på 20&nbsp;%, det vil si ca. 8 500 kr/mnd etter skatt, og en startportefølje bygget opp i 30-årsalderen, er det mulig å nå «Lean FIRE» (ca. 15 000 kr/mnd) rundt 55–60-årsalderen. «Fat FIRE» (30 000 kr/mnd) krever enten høyere inntekt, høyere sparerate, eller kombinasjon med annen inntekt (f.eks. utleie). Folkepensjon fra Nav fra 67 år vil i tillegg supplement utbyttet betraktelig.
+        Det kommer an på hvor mye du kan spare. Med 8&nbsp;500 kroner i måneden på ASK og 5&nbsp;% yield tar det <span data-fire="15000,5,0,8500,ask" data-felt="aar">28</span> år å nå 15&nbsp;000 kroner i måneden, og <span data-fire="30000,5,0,8500,ask" data-felt="aar">39</span> år å nå 30&nbsp;000. Folketrygden kommer i tillegg når du når pensjonsalder.
       </p>
 
     </article>
@@ -437,6 +383,7 @@ Kapital = 386 090 / 0,05 ≈ 7,72 mill. kr</code></pre>
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
   </button>
 
+  <script src="/assets/fire.js"></script>
   <script>
     (function() {
       'use strict';
@@ -452,28 +399,8 @@ Kapital = 386 090 / 0,05 ≈ 7,72 mill. kr</code></pre>
         var sparing = parseFloat(document.getElementById('f-sparing').value) || 0;
         var konto = document.querySelector('input[name="f-konto"]:checked').value;
 
-        // Aksjeutbytte beskattes 37,84 % (aksjonærmodellen) på både ASK og vanlig konto
-        var SKATT = konto === 'ingen' ? 0 : 0.3784;
-        var yieldR = yieldPct / 100;
-
-        var bruttoAar = (maaned * 12) / (1 - SKATT);
-        if (SKATT === 0) bruttoAar = maaned * 12;
-        var kapital = bruttoAar / yieldR;
-
-        var PMT = sparing * 12;
-        var ar = null;
-        if (pf >= kapital) {
-          ar = 0;
-        } else if (PMT === 0 && pf === 0) {
-          ar = null;
-        } else {
-          for (var n = 1; n <= 100; n++) {
-            var fv = pf * Math.pow(1 + yieldR, n) + (PMT > 0 ? PMT * (Math.pow(1 + yieldR, n) - 1) / yieldR : 0);
-            if (fv >= kapital) { ar = n; break; }
-          }
-        }
-
-        var prosent = kapital > 0 ? Math.min(100, (pf / kapital) * 100) : 0;
+        var r = fireBeregn({ maaned: maaned, yieldPct: yieldPct, portefolje: pf, sparing: sparing, konto: konto });
+        var ar = r.aar, halvveis = r.halvveis, kapital = r.kapital, bruttoAar = r.brutto, prosent = r.prosent;
         var fireAar = ar !== null ? new Date().getFullYear() + ar : null;
 
         function fmt(v) {
@@ -486,14 +413,6 @@ Kapital = 386 090 / 0,05 ≈ 7,72 mill. kr</code></pre>
         document.getElementById('f-ut-ar').textContent      = ar === null ? '> 100 år' : ar === 0 ? 'Allerede FIRE!' : ar + ' år';
         document.getElementById('f-ut-prosent').textContent = prosent.toFixed(1).replace('.', ',') + '\u00a0%';
         document.getElementById('f-ut-bar').style.width     = prosent.toFixed(1) + '%';
-
-        var halvveis = null;
-        if (ar !== null && ar > 0) {
-          for (var i = 1; i <= 100; i++) {
-            var fv2 = pf * Math.pow(1 + yieldR, i) + (PMT > 0 ? PMT * (Math.pow(1 + yieldR, i) - 1) / yieldR : 0);
-            if (fv2 >= kapital / 2) { halvveis = i; break; }
-          }
-        }
 
         var tl = document.getElementById('f-ut-tidslinje');
         if (ar !== null && ar > 0) {

@@ -8932,3 +8932,23 @@ Tests: `tests/delelenke.test.js` (5).
 - **The QR import had never worked** (found while testing this): the preview was
   called with two lists and read the length of a third, so the app stopped with
   «Feil ved lasting av data» in the console and nothing on screen.
+
+## The FIRE calculator and its text agree (2026-12-26)
+
+The text under the calculator said 38 to 39 years where the calculator said 42,
+30 where it said 34, and advised a *higher* yield to allow for inflation, which
+shortens the time instead of lengthening it. ASK and an ordinary account gave
+the same answer.
+
+- **`assets/fire.js` (`fireBeregn()`)** is the only calculation, used by the page
+  and by the app. On ASK the whole dividend is reinvested; on an ordinary account
+  the tax of 37,84 % is taken every year. The example is 42 years on ASK and 53
+  on an ordinary account.
+- **Every figure in the text sits in `<span data-fire="month,yield,portfolio,
+  saving,account" data-felt="aar">`**, and a test recalculates all of them.
+  Write a new example the same way.
+- Claims without a source are gone: the average wage, the historic yield of the
+  index, dividend reinvestment programmes on Oslo Børs, REITs, and «22 %
+  selskapsskatt» (it is the rate on ordinary income).
+
+Tests: `tests/fire.test.js` (5).
