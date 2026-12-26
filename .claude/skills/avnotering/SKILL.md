@@ -73,6 +73,9 @@ er strøket. Oppdater heller hendelsesteksten og sett fristen i CLAUDE.md.
   ISIN. Ingen tall som kan endre seg. Begynn forklaringen med en fet
   setning som «Kjøpt opp mot kontanter.» eller «Fusjonert med …». Sett
   `dateModified` i JSON-LD til dagens dato.
+- **`/en/delisted-stocks/`:** samme rad på engelsk i samme PR. Kjør
+  `python scripts/oversett_side.py delisted-stocks`, fyll ut det engelske og lagre med
+  `--skriv`. CI feiler til det er gjort.
 - **Tester:** søk etter tickeren i `scripts/test_*.py` og `tests/`. En test som
   leser `fs.HENDELSE["{TICKER}"]` eller oppføringen i `tickers.json`, feiler nå.
   Erstatt den med `Test{Ticker}Avnotert`, som sjekker at tickeren er ute av

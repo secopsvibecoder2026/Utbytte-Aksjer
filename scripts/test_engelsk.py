@@ -401,8 +401,8 @@ class TestFasteSiderEn(unittest.TestCase):
     def test_bunnteksten_lenker_til_de_engelske_sidene(self):
         side = en.aksje_side_en(next(x for x in _data() if x["ticker"] == "EQNR"), DAG)
         for slug, cfg in en.FASTE_SIDER.items():
-            if cfg.get("data") or cfg.get("artikkel") or slug == "how-to-calculate-dividends":
-                continue  # verktøy, artikler, utforsk, uke og bevegelser står ikke i bunnteksten
+            if slug not in ("about", "method", "privacy", "terms", "faq"):
+                continue
             self.assertIn(f'href="/en/{slug}/"', side)
         self.assertNotIn("(Norwegian)", side.split("<footer", 1)[1])
 
@@ -1040,52 +1040,43 @@ class TestAksjetekster(unittest.TestCase):
 
 
 class TestUtforskUkeBevegelserEn(unittest.TestCase):
-    """/en/explore/, /en/this-week/ og /en/movers/ (2026-12-19): den håndskrevne
-    teksten gjennom porten, resten bygd av data."""
+    """/en/this-week/ og /en/movers/: listene skrives av de samme funksjonene som på
+    norsk (26.12.2026)."""
 
-    def test_bare_den_merkede_teksten_oversettes(self):
-        for slug, ord_ in (("this-week", "Slik bruker du ukesoversikten"),
-                           ("movers", "Hva kursbevegelser betyr"),
-                           ("explore", "Slik er utbytteaksjene")):
-            kilde = en.norsk_side_kilde(slug)
-            self.assertIn(ord_, kilde, slug)
-            self.assertNotIn("Laster", kilde, slug)
-            self.assertNotIn("<table", kilde, slug)
+    PRISER = {"AAA": {"pris": 1434.5, "endring_pct": -2.0, "dato": "2026-12-18"},
+              "BBB": {"pris": 20, "endring_pct": 3.0, "dato": "2026-12-18"},
+              "CCC": {"pris": 30, "endring_pct": 9.0, "dato": "2026-12-17"}}
+    AKSJER = [{"ticker": "AAA", "navn": "A ASA", "pris": 10, "utbytte_per_aksje": 100, "utbytte_yield": 10},
+              {"ticker": "BBB", "navn": "B ASA", "pris": 20, "utbytte_per_aksje": 1, "utbytte_yield": 5},
+              {"ticker": "CCC", "navn": "C ASA", "pris": 30}]
 
-    def test_sidene_har_data_og_tekst(self):
-        data = _data()
-        for slug in ("explore", "this-week", "movers"):
-            side = en.fast_side_en(slug, data, DAG)
-            self.assertTrue(side, slug)
-            self.assertEqual(side.count("<h1"), 1, slug)
-        self.assertIn('href="/en/stocks/sectors/', en.fast_side_en("explore", data, DAG))
-        self.assertIn("How to use this overview", en.fast_side_en("this-week", data, DAG))
+    @staticmethod
+    def _skjelett(t):
+        return re.findall(r"<(section|h2|p|table|tr|th|td|div)\b", t)
 
-    def test_bevegelser_sorteres_og_tar_nyeste_borsdag(self):
-        data = [{"ticker": "AAA", "navn": "A ASA", "pris": 10, "utbytte_per_aksje": 1, "utbytte_yield": 10},
-                {"ticker": "BBB", "navn": "B ASA", "pris": 20, "utbytte_per_aksje": 1, "utbytte_yield": 5},
-                {"ticker": "CCC", "navn": "C ASA", "pris": 30}]
-        priser = {"AAA": {"pris": 10, "endring_pct": -2.0, "dato": "2026-12-18"},
-                  "BBB": {"pris": 20, "endring_pct": 3.0, "dato": "2026-12-18"},
-                  "CCC": {"pris": 30, "endring_pct": 9.0, "dato": "2026-12-17"}}
-        gml = en.fs._priser_fra_disk
-        en.fs._priser_fra_disk = lambda: priser
-        try:
-            topp, _ = en._bevegelser_blokk(data, datetime.date(2026, 12, 19))
-        finally:
-            en.fs._priser_fra_disk = gml
-        self.assertIn("1 rose, 1 fell and 0 were unchanged", topp)
-        self.assertNotIn("CCC", topp)  # en gammel børsdag
-        self.assertLess(topp.index("Biggest gainers"), topp.index("Biggest losers"))
-        self.assertIn("+3.00%", topp)
-        self.assertIn("−2.00%", topp)
+    def test_bevegelser(self):
+        nb, side = (fs.lag_bevegelser(self.AKSJER, self.PRISER, "2026-12-18T16:00:00Z", o) for o in (fs.NB, en.EN))
+        self.assertEqual(self._skjelett(nb), self._skjelett(side))
+        self.assertIn("Change from the previous close, Friday 18 December.", side)
+        self.assertNotIn(">CCC<", side)   # en gammel børsdag
+        self.assertLess(side.index("Biggest gainers"), side.index("Biggest losers"))
+        self.assertIn("+3.00%", side)
+        self.assertIn(">1,434.50<", side)
+        # Aksjer uten engelsk side har adressen til den norske i dataene til skriptet.
+        self.assertIn('"BBB":["B (Norwegian page)",1,"/aksjer/BBB/"]', side)
+        self.assertIn('"BBB":["B",1]', nb)
 
-    def test_norske_sider_peker_til_engelsk(self):
-        for nb, slug in (("utforsk", "explore"), ("uke", "this-week"), ("bevegelser", "movers")):
-            with open(os.path.join(en.ROT, nb, "index.html"), encoding="utf-8") as f:
-                t = f.read()
-            self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', t)
-            self.assertEqual(t.count("<!--EN-KILDE:START-->"), 1, nb)
+    def test_uke(self):
+        data = [{**self.AKSJER[1], "ex_dato": "2026-12-03", "annonsert_ex": "2026-12-03", "annonsert_utbytte": 1.5,
+                 "utbetaling_dato": "2026-12-10"}, {**self.AKSJER[0], "rapport_dato": "2026-12-02"}]
+        nb, side = (fs.lag_uke_liste(data, DAG, "2026-12-18T16:00:00Z", o) for o in (fs.NB, en.EN))
+        self.assertGreaterEqual(nb.count("<section"), 2)
+        self.assertEqual(self._skjelett(nb), self._skjelett(side))
+        self.assertIn("Figures fetched Fri 18 Dec at 17:00.", side)
+        self.assertRegex(side, r"buy by \d+ \w{3}<")
+        tom = fs.lag_uke_liste([], DAG, "", en.EN)
+        self.assertIn("no ex-dividend dates, no payments and no reports", tom)
+        self.assertIn('href="/en/dividend-calendar/"', tom)
 
 
 class TestForklaringEn(unittest.TestCase):
@@ -1112,11 +1103,11 @@ class TestForklaringEn(unittest.TestCase):
         self.assertEqual(oversett._tall("NOK 5,300"), {"5300"})
 
 
-class TestVerktoyEn(unittest.TestCase):
-    """De engelske verktøyene er de norske sidene oversatt i ett stykke (26.12.2026).
-    Før sto de som egne, kortere sider, og fire av dem fantes bare på norsk."""
+class TestFasteSiderErOversettelser(unittest.TestCase):
+    """Verktøyene, artiklene og de andre faste sidene er de norske oversatt i ett stykke
+    (26.12.2026). Før sto mange av dem som egne, kortere sider."""
 
-    SLUGS = [s for s, c in en.FASTE_SIDER.items() if c.get("hel")]
+    SLUGS = list(en.FASTE_SIDER)
 
     @staticmethod
     def _skjelett(t):
@@ -1135,6 +1126,10 @@ class TestVerktoyEn(unittest.TestCase):
         for slug in self.SLUGS:
             with self.subTest(slug=slug):
                 nb, side = en._norsk_fil(en.FASTE_SIDER[slug]["nb"]), en.fast_side_en(slug, _data(), DAG)
+                # Listene datajobben fyller: samme dag og data på begge språk.
+                for navn, blokk in (("UKE", lambda: fs.lag_uke_liste(_data(), DAG, fs.DATA_SIST_OPPDATERT)),
+                                    ("BEV", lambda: fs.lag_bevegelser(_data(), *fs._priser_med_tid(en.ROT)))):
+                    nb = re.sub(rf"<!--{navn}-LISTE:START-->.*?<!--{navn}-LISTE:SLUTT-->", lambda m: blokk(), nb, flags=re.S)
                 self.assertTrue(side)
                 self.assertEqual(self._skjelett(nb), self._skjelett(side))
                 self.assertNotRegex(side, r"<!--(SKRIPT|BLOKK)")
@@ -1159,9 +1154,46 @@ class TestVerktoyEn(unittest.TestCase):
     def test_menyen_og_brodsmulen(self):
         meny = fs._site_nav_html("/en/tools/", "en")
         for slug in self.SLUGS:
-            self.assertIn(f'href="/en/{slug}/"', meny)
+            if slug.startswith("tools") or slug in ("delisted-stocks", "articles", "this-week", "movers"):
+                self.assertIn(f'href="/en/{slug}/"', meny)
         smule = en.fast_side_en("tools/fire-calculator", _data(), DAG).split('<nav class="brodsmule"', 1)[1]
         self.assertIn('<a href="/en/tools/">Tools</a>', smule.split("</nav>", 1)[0])
+
+    def test_en_endring_paa_norsk_er_ogsaa_gjort_paa_engelsk(self):
+        """Eierens regel: en endring på en norsk side er ikke ferdig før den engelske
+        har den. Feiler denne, kjør python scripts/oversett_side.py SIDE."""
+        import oversett
+        rader = oversett.tekster()["side"]
+        for slug in en.SIDEKILDER:
+            self.assertEqual(rader[slug]["kilde"], oversett.kontrollsum(en.norsk_side_kilde(slug)),
+                             f"python scripts/oversett_side.py {slug}")
+
+    def test_oversett_side_ber_bare_om_det_som_er_endret(self):
+        import oversett, oversett_side as os_   # noqa: E401
+        def rens(t):
+            return re.sub(r"\s+", "", t)
+        for slug in en.SIDEKILDER:   # uendret: nøyaktig den lagrede teksten kommer ut igjen
+            tekst, mangler = os_.bygg(slug, {})
+            self.assertEqual(mangler, [], slug)
+            self.assertEqual(rens(tekst), rens(oversett.tekster()["side"][slug]["tekst"]), slug)
+        ekte = en._norsk_fil("/verktoy/fire-kalkulator/")
+        ny = ekte.replace("Målet er å bygge opp nok kapital", "Målet er å spare opp nok kapital")
+        self.assertNotEqual(ny, ekte)
+        gammel = en.norsk_side_kilde("tools/fire-calculator")
+        with unittest.mock.patch.object(en, "_norsk_fil", lambda nb: ny), \
+                unittest.mock.patch.object(os_, "gammel_kilde", lambda slug: gammel):
+            _, mangler = os_.bygg("tools/fire-calculator", {})
+            self.assertEqual(len(mangler), 1)
+            tekst, _ = os_.bygg("tools/fire-calculator", {mangler[0]: "The aim is to save enough."})
+        self.assertIn("The aim is to save enough.", tekst)
+        self.assertIn('href="/en/articles/share-savings-account-ask/"', tekst)
+
+    def test_ingen_merker_fra_oversettelsen_blir_staaende(self):
+        for slug in self.SLUGS:
+            side = en.fast_side_en(slug, _data(), DAG)
+            self.assertNotRegex(side, r"<(a|span|strong|em|b)\d+>|<!--SMULE", slug)
+            self.assertEqual(side.count('<nav class="brodsmule"'), 1, slug)
+            self.assertEqual(side.count("<h1"), 1, slug)
 
     def test_datablokkene_er_de_samme_paa_engelsk(self):
         aksjer = _data()
@@ -1469,7 +1501,7 @@ class TestArtiklerEn2212(unittest.TestCase):
                 self.assertIn(f'hreflang="en" href="https://exday.no/en/{slug}/"', f.read(), slug)
 
     def test_oversikten_og_menyen(self):
-        side = en.artikler_side_en()
+        side = en.fast_side_en("articles", _data(), DAG)
         self.assertGreaterEqual(len(en.artikler_en()), 12)
         for slug, _, _ in en.artikler_en():
             self.assertIn(f'href="/en/{slug}/"', side)

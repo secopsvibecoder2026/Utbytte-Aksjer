@@ -9223,12 +9223,22 @@ never as an English copy: the copies are what drifted.
   `_pst()` or `_nf()` directly. Only «Tax for investors outside Norway» exists on the
   English page alone. The event texts in `tickers.json` are translated as
   `oversett.py --skriv hendelse TICKER`; an untranslated one points to the notice.
-- **The tools (2026-12-26)** are the Norwegian page translated in one piece. `hel: True`
-  in `FASTE_SIDER` makes everything inside the Norwegian `<main>` the source, forms and
-  table heads included, and the English page takes the same `<main>` classes, `<style>`
-  and script files (`_hel_deler()`, `_hel_side()`). In the translation a block the data
-  job fills stands as `<!--BLOKK:NAME-->` (built by `HEL_BLOKKER`) and a script as
-  `<!--SKRIPT-->`. **Use `hel` for every new hand-written page.** A script shared by both
+- **Every hand-written page (2026-12-26)**: tools, articles, the article index,
+  `/avnoteringer/`, `/utforsk/`, `/uke/`, `/bevegelser/`, FAQ, about, method, privacy and
+  terms. Everything inside the Norwegian `<main>` is the source, forms and table heads
+  included, and the English page takes the same `<main>` classes, `<style>` and script
+  files (`FASTE_SIDER`, `_hel_deler()`, `fast_side_en()`). In the translation the
+  breadcrumb stands as `<!--SMULE-->`, a block the data job fills as `<!--BLOKK:NAME-->`
+  (built by `HEL_BLOKKER`) and a script as `<!--SKRIPT-->`. A new Norwegian page needs an
+  entry in `FASTE_SIDER`, a translation and hreflang links.
+- **After an edit on such a page run `python scripts/oversett_side.py SLUG`.** It lists the
+  sentences that are new, with the rest taken from the translation already there, and
+  `--skriv FILE` («norsk ==> engelsk» per line) saves it through the gate. CI fails until it
+  is done (`test_en_endring_paa_norsk_er_ogsaa_gjort_paa_engelsk`). Several English articles
+  have a few links the Norwegian ones lack; those are kept.
+- **The lists on `/uke/` and `/bevegelser/`** are written by `lag_uke_liste()` and
+  `lag_bevegelser()` with `o`, as the stock page; `assets/bevegelser.js` has `BEV_ORD`.
+- A script shared by both
   languages keeps its words in one object with `nb` and `en` (`US_ORD`, `BY_ORD`,
   `FIRE_ORD`, `HL_ORD`), picked by `<html lang>`; a script typed into a page may only be a
   call. The tax, FIRE and mortgage tools calculate with Norwegian rules in English too, and
