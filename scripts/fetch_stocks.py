@@ -15258,8 +15258,40 @@ def tett_endring_celle(e):
     return f'<span class="tett-flat">{_pst(0, 2)}</span>'
 
 
-def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke="", rang=None, maal=None):
+def _tett_lenke(a):
+    """(adresse, ekstra attributt, navn) for aksjecellen."""
+    import html as _html
+    return f'/aksjer/{a["ticker"]}/', "", _html.escape(_kort_selskapsnavn(a.get("navn") or a["ticker"]))
+
+
+def _tett_sektor(s):
+    """(adresse, navn) for sektorcellen."""
+    return f"/aksjer/sektor/{_sektor_slug(s)}/", s
+
+
+# Ordene og lenkene i en tett aksjetabell. engelsk.TETT_EN har de samme
+# nøklene, så begge språkene får de samme kolonnene fra den samme koden
+# (26.12.2026). Den engelske raden var en egen funksjon før det, og listene
+# under /en/ sto uten kurs, dagens endring og kurslinje.
+TETT_NB = {
+    "sprak": "nb",
+    "hode": {"aksje": "Aksje", "yield": "Yield", "idag": "I dag", "kurs": "Kurs", "linje": "1 år",
+             "rate": "Årsrate", "ex": "Ex-dato", "sektor": "Sektor"},
+    "lenke": _tett_lenke,
+    "sektor": _tett_sektor,
+    "frekvens": lambda a: a["frekvens"].lower(),
+    "pst": lambda x: _pst(x, 2),
+    "tall": lambda x: _nf(x, 2),
+    "rate": lambda x: _belop_tekst(x),
+    "endring": tett_endring_celle,
+    "ex": tett_ex_celle,
+}
+
+
+def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke="", rang=None, maal=None, ordbok=None):
     """Én rad: Aksje, Yield, I dag, Kurs, 1 år, Årsrate, Ex-dato (og Sektor).
+
+    `ordbok` er ordene og lenkene på språket siden har (TETT_NB, TETT_EN).
 
     Brukes av listen på forsiden og oversikten på /aksjer/. `data-*` holder det
     assets/kurstabell.js trenger for å bytte kurs, dagens endring og yield når
@@ -15273,6 +15305,7 @@ def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke="", rang=None
     rett etter aksjen).
     """
     import html as _html
+    o = ordbok or TETT_NB
     t = a["ticker"]
     flere = a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig")
     rate = _arsrate_til_liste(a)
@@ -15287,44 +15320,44 @@ def tett_rad(a, i_dag, kurs=None, priser=None, sektor=False, merke="", rang=None
     if merke:
         frek = f' <span class="tett-merk tett-varsel">{_html.escape(merke)}</span>'
     else:
-        frek = (f' <span class="tett-merk">{_html.escape(a["frekvens"].lower())}</span>' if flere and rate else "")
+        frek = (f' <span class="tett-merk">{_html.escape(o["frekvens"](a))}</span>' if flere and rate else "")
     sektor_html = ""
     if sektor:
-        s = a.get("sektor") or ""
-        sektor_html = (f'<td class="tett-sektor"><a href="/aksjer/sektor/{_sektor_slug(s)}/">{_html.escape(s)}</a></td>'
-                       if s else "<td>—</td>")
-    navn = _html.escape(_kort_selskapsnavn(a.get('navn') or t))
+        s_href, s_navn = o["sektor"](a["sektor"]) if a.get("sektor") else (None, "—")
+        sektor_html = (f'<td class="tett-sektor"><a href="{s_href}">{_html.escape(s_navn)}</a></td>'
+                       if s_href else f"<td>{_html.escape(s_navn)}</td>")
+    href, attr, navn = o["lenke"](a)
     if rang is not None:
-        aksje = (f'<a href="/aksjer/{t}/" class="tett-med-rang"><span class="tett-rang">{rang}</span>'
+        aksje = (f'<a href="{href}"{attr} class="tett-med-rang"><span class="tett-rang">{rang}</span>'
                  f'<span class="tett-id"><span class="tett-ticker">{t}</span><span class="tett-navn">{navn}</span></span></a>')
     else:
-        aksje = f'<a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">{navn}</span></a>'
+        aksje = f'<a href="{href}"{attr}><span class="tett-ticker">{t}</span><span class="tett-navn">{navn}</span></a>'
     maal_html = f'<td class="tall tett-maal">{maal}</td>' if maal is not None else ""
     return (f"        <tr{data}>"
             f"<td>{aksje}</td>{maal_html}"
-            f'<td class="tall tett-yield">{_pst(yld, 2) if yld > 0 and rate else "–"}</td>'
-            f'<td class="tall tett-idag">{tett_endring_celle(endring)}</td>'
-            f'<td class="tall tett-kurs">{_nf(pris, 2) if pris > 0 else "–"}</td>'
-            f'<td class="tett-linje">{kurslinje_svg(kurs, i_dag)}</td>'
-            f'<td class="tall">{_belop_tekst(rate) if rate else "–"}{frek}</td>'
-            f"<td>{tett_ex_celle(a, i_dag)}</td>{sektor_html}</tr>")
+            f'<td class="tall tett-yield">{o["pst"](yld) if yld > 0 and rate else "–"}</td>'
+            f'<td class="tall tett-idag">{o["endring"](endring)}</td>'
+            f'<td class="tall tett-kurs">{o["tall"](pris) if pris > 0 else "–"}</td>'
+            f'<td class="tett-linje">{kurslinje_svg(kurs, i_dag, o["sprak"])}</td>'
+            f'<td class="tall">{o["rate"](rate) if rate else "–"}{frek}</td>'
+            f'<td>{o["ex"](a, i_dag)}</td>{sektor_html}</tr>')
 
 
-def tett_tabell(rader, etikett, sektor=False, klasse="", maal=None):
+def tett_tabell(rader, etikett, sektor=False, klasse="", maal=None, ordbok=None):
     """Tabellen rundt `tett_rad()`, i en ramme som ruller sideveis på mobil.
 
     Kolonnebreddene fra 64rem står på klassene `k-*` i style.css, så en
     ekstra målekolonne (`maal`, overskriften) ikke flytter de andre.
     """
     klasser = " ".join(k for k in ("tett-tabell tabell-fast", klasse, "tett-med-maal" if maal else "") if k)
-    hode = ['<th scope="col" class="k-aksje">Aksje</th>']
+    h = (ordbok or TETT_NB)["hode"]
+    hode = [f'<th scope="col" class="k-aksje">{h["aksje"]}</th>']
     if maal:
         hode.append(f'<th scope="col" class="tall k-maal">{maal}</th>')
-    hode += ['<th scope="col" class="tall k-yield">Yield</th>', '<th scope="col" class="tall k-idag">I dag</th>',
-             '<th scope="col" class="tall k-kurs">Kurs</th>', '<th scope="col" class="k-linje">1 år</th>',
-             '<th scope="col" class="tall k-rate">Årsrate</th>', '<th scope="col" class="k-ex">Ex-dato</th>']
+    hode += [f'<th scope="col" class="{"" if k == "linje" or k == "ex" else "tall "}k-{k}">{h[k]}</th>'
+             for k in ("yield", "idag", "kurs", "linje", "rate", "ex")]
     if sektor:
-        hode.append('<th scope="col" class="k-sektor">Sektor</th>')
+        hode.append(f'<th scope="col" class="k-sektor">{h["sektor"]}</th>')
     return "\n".join([
         f'      <div class="tabell-ramme tett-ramme"><table class="{klasser}" aria-label="{etikett}">',
         "        <thead><tr>" + "".join(hode) + "</tr></thead>",

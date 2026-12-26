@@ -9166,3 +9166,24 @@ there are four, and `TestBredder` stops a fifth:
 - 56rem: sector pages, report calendar, `/verktoy/`, the English `.wrap`
 - 48rem: stock and report pages, FIRE, mortgage, price movers, delisted stocks
 - 42rem (`max-w-2xl px-4 sm:px-6`): pages to read, and the smaller tools
+
+## The English pages are a translation of the Norwegian ones (owner, 2026-12-26)
+
+The owner's rule: «de engelske og norske sidene skal matche. Kun være en
+oversettelse.» Same sections in the same order, same columns, same rows, same
+scripts. Only the words, the number format and the tax advice for readers
+abroad may differ. **A change on a Norwegian page is not done until the English
+page has it.** Build new parts as one function with the words as an argument,
+never as an English copy: the copies are what drifted.
+
+- **Lists (2026-12-26).** `tett_rad()` and `tett_tabell()` build both
+  languages. The words, links and number formats are in `TETT_NB` and
+  `engelsk.TETT_EN`, which must have the same keys. The English lists had no
+  price, change, price line or fresh prices, and `/en/stocks/` listed only the
+  137 stocks with an English page. It holds the whole catalog now; a stock
+  without an English page links to the Norwegian one and says so.
+  `assets/kurstabell.js` writes English numbers when `<html lang="en">`.
+- `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
+  versions of every list.
+- **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by
+  the owner's choice.
