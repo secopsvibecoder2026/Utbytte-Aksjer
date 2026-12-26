@@ -7376,6 +7376,38 @@ class TestTomAnnonseplass(unittest.TestCase):
         self.assertEqual(mangler, [])
 
 
+class TestMaalekode(unittest.TestCase):
+    """Google Analytics lastes av assets/consent.js når siden er ferdig (26.12.2026)."""
+
+    ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    DIREKTE = 'src="https://www.googletagmanager.com/gtag/js'
+
+    def _haandskrevne(self):
+        import glob
+        for sti in glob.glob(os.path.join(self.ROT, "**", "*.html"), recursive=True):
+            rel = os.path.relpath(sti, self.ROT)
+            if rel.startswith((".claude", "node_modules", "promo", "aksjer" + os.sep, "en" + os.sep)):
+                continue
+            with open(sti, encoding="utf-8") as f:
+                yield rel, f.read()
+
+    def test_ingen_side_eller_mal_laster_den_selv(self):
+        for rel, side in self._haandskrevne():
+            self.assertNotIn(self.DIREKTE, side, rel)
+            if "gtag('config'" in side:
+                self.assertIn('<script src="/assets/consent.js" defer></script>', side, rel)
+                self.assertLess(side.index("gtag('consent', 'default'"), side.index("gtag('config'"), rel)
+        for fil in ("fetch_stocks.py", "engelsk.py"):
+            with open(os.path.join(self.ROT, "scripts", fil), encoding="utf-8") as f:
+                self.assertNotIn(self.DIREKTE, f.read(), fil)
+
+    def test_consent_laster_den_etter_siden(self):
+        with open(os.path.join(self.ROT, "assets", "consent.js"), encoding="utf-8") as f:
+            js = f.read()
+        self.assertIn("https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB", js)
+        self.assertIn("window.addEventListener('load', etterLasting", js)
+
+
 class TestAnnonseITopplinja(unittest.TestCase):
     """Google la en annonse i raden med logoen i appen (24.12.2026). Knappene
     havnet utenfor skjermen, og de festede fanene lå bak den festede toppen."""

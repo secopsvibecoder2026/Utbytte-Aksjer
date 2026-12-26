@@ -8992,3 +8992,21 @@ opposite. Do not check robots.txt with it.)
 
 Tests: `TestUkeOgBevegelser` (4), `TestTabellerHaandskrevneSider` (one replaced),
 `tests/bevegelser.test.js` (3).
+
+## Analytics is loaded after the page (2026-12-26)
+
+With real ads, Lighthouse mobile gave a blocking time of 1 020 ms on the front
+page and 1 160 ms on EQNR. Google's tag was about 200 ms of it. No page or
+template loads `gtag/js` in `<head>` any more: `lastMaalekode()` in
+`assets/consent.js` does it two seconds after `load`. The `gtag('consent',
+'default', …)` block stays inline in every `<head>`, **before** the AdSense
+script can read it, and what is queued in `dataLayer` is sent when the tag comes.
+
+- Measured on a local copy, three runs each: blocking time from the tag 180–270 ms
+  → 0, score 89–91 → 91–94.
+- **Visits shorter than about two seconds after loading are no longer counted.**
+  Compare visitor numbers across 26 December 2026 with that in mind.
+- The rest of the blocking time is AdSense and the consent box. The ad script is
+  left as Google delivers it.
+
+Tests: `TestMaalekode` (2).
