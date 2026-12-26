@@ -539,12 +539,6 @@ CSS = """
     .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
     .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
     .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
-    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
-    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
-    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
-    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
-    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
     .liste-tekst p { margin: 0 0 0.9rem; }
     .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
     .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
@@ -696,10 +690,11 @@ def _kropp(sti_en, innhold, ramme=True):
 
 def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
               adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None,
-              bred=False):
+              bred=False, stil=None):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen).
 
-    `bred` gir rammen på 1100 px, som /aksjer/ og topplistene på norsk har."""
+    `bred` gir rammen på 1100 px, som topplistene på norsk har. `stil` er den
+    norske sidens egen CSS, når siden bygges av den samme funksjonen."""
     kanonisk = f"https://exday.no{sti_en}"
     import delingsbilder
     bilde = (delingsbilder.bilde_meta(aksje, sprak="en")[0] if aksje
@@ -734,7 +729,7 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>{fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS}{CSS}{BRED_CSS if bred else ""}  </style>
+  <style>{stil or (fs.AKSJE_SIDE_CSS if aksjeside else CSS_BASIS) + CSS}{BRED_CSS if bred else ""}  </style>
 </head>
 {_kropp(sti_en, innhold, ramme)}
 {TIL_TOPPEN + fs.AKSJE_SIDE_SKRIPT if aksjeside else ''}{ekstra_skript}
@@ -1325,6 +1320,9 @@ TETT_EN = {
     "rate": belop,
     "endring": _endring_celle_en,
     "ex": _ex_celle,
+    "kilde": ('<p class="tett-kilde">The yield is the annual dividend measured against today\'s price, «Today» is '
+              'the change from the previous close, and the line shows the price over the past year. '
+              '<span data-kurstid></span><a href="/en/method/">Method and data sources</a>.</p>'),
 }
 
 KURSTABELL = '\n<script src="/assets/kurstabell.js" defer></script>'
@@ -1339,33 +1337,55 @@ def tabell_en(aksjer, today, etikett, kurs=None, priser=None, sektor=False, klas
                           maal=html.escape(maal[0]) if maal else None, ordbok=TETT_EN)
 
 
-def _tabellkilde_en():
-    """Linjen under en aksjetabell, som på de norske listesidene."""
-    return ('<p class="tett-kilde">The yield is the annual dividend measured against today\'s price, «Today» is the '
-            'change from the previous close, and the line shows the price over the past year. '
-            '<span data-kurstid></span><a href="/en/method/">Method and data sources</a>.</p>')
+def sist_oppdatert_en():
+    """fs.sist_oppdatert_html() på engelsk: datoen tallene ble hentet, ikke byggedatoen."""
+    d = fs._iso_dato(str(fs.DATA_SIST_OPPDATERT)[:10])
+    return (f'  <p class="updated">The figures were fetched on {d.day} {MND_LANG_EN[d.month - 1]} {d.year}</p>'
+            if d else "")
+
+
+# Ordene på /en/stocks/: de samme nøklene som fs.OVERSIKT_NB, så siden er en
+# oversettelse av /aksjer/ (eieren 26.12.2026).
+OVERSIKT_EN = {
+    "tabell": lambda: TETT_EN,
+    "h1": "Norwegian dividend stocks",
+    "ingress": ("A complete overview of the dividend payers on Oslo Børs. Yield, ex-dividend dates, history and "
+                "analysis. Updated every trading day."),
+    "ruter": ("Stocks", "Pay a dividend", "Average yield", "Sectors"), "ruter_navn": "The overview in figures",
+    "snarveier": "Top lists and sectors", "sektorer": "Sectors",
+    "lister": (
+        ("/en/stocks/highest-yield/", "Highest yield", "Highest yield", "The stocks with the highest dividend yield"),
+        ("/en/stocks/dividend-growth/", "Dividend growth", "Strongest dividend growth",
+         "Companies that raise the dividend every year"),
+        ("/en/stocks/consistent-dividends/", "Most consistent", "Most consistent",
+         "The longest unbroken dividend records"),
+        ("/en/stocks/lowest-payout/", "Lowest payout", "Lowest payout", "A sustainable dividend with a wide margin"),
+    ),
+    "alle": lambda n: f"All {n} stocks", "sortert": "Sorted by yield", "alle_navn": "All the stocks",
+    "topplister": "Top lists", "se_alle": "See all →",
+    "hoyest": "Highest dividend yield right now",
+    "kalkulator": ("Calculate future dividends",
+                   "How much do you need to live off dividends? Use our dividend calculator to work it out.",
+                   "/en/how-to-calculate-dividends/", "Open the calculator →"),
+    "stabile": "Consistent dividend payers", "hyppige": "Monthly and quarterly dividends",
+    "utforsk": "Explore by sector", "alle_sektorer": ("/en/stocks/sectors/", "All sectors →"),
+    "pst": pst,
+    "navn": navn_en,
+    "frekvens": lambda a: FREKVENS_EN.get(a.get("frekvens"), ""),
+    "rekke": lambda n: "1 year in a row" if n == 1 else f"{n} years in a row",
+    "antall": lambda n: f"{n} stocks",
+    "merke": _merke_en,
+    "oppdatert": sist_oppdatert_en,
+}
 
 
 def oversikt_side_en(aksjer, today, kurs=None, priser=None):
-    """/en/stocks/: tabell over alle aksjene, høyest yield først, som på /aksjer/."""
+    """/en/stocks/: /aksjer/ på engelsk, bygget av fs.oversikt_innhold()."""
     today = datetime.date.fromisoformat(str(today)[:10])
-    aksjer = sorted((a for a in aksjer if fs._TICKER_RE.match(a.get("ticker") or "")),
-                    key=lambda x: (-(x.get("utbytte_yield") or 0), x["ticker"]))
     smule, ld = _smule([("Stocks", "/en/stocks/")])
-    innhold = f"""  {smule}
-  <h1 class="side-h1">Norwegian dividend stocks on Oslo Børs</h1>
-  <p class="ingress les">Dividend figures for {len(aksjer)} companies on {_markedsplass_en(aksjer)}: the annual
-  dividend per share, the yield at today's price and when the shares usually go ex-dividend. The
-  figures come from the same data as the Norwegian pages and are updated every trading day. Each
-  company page explains the withholding tax that applies if you live outside Norway.</p>
-  <p class="les"><a href="{SEKTORER_URL}">See the stocks by sector</a> or the
-  <a href="{KALENDER_URL}">dividend calendar</a> and <a href="{RAPPORTKALENDER_URL}">report
-  calendar</a>. Top lists:
-  {", ".join(f'<a href="{url_toppliste_en(sl)}">{c["smule"].lower()}</a>' for sl, c in TOPPLISTER_EN.items())}.</p>
-{tabell_en(aksjer, today, "All the stocks", kurs, priser, sektor=True)}
-  {_tabellkilde_en()}"""
-    return _dokument(OVERSIKT_TITTEL, OVERSIKT_BESKR, "/en/stocks/", "/aksjer/", ld, innhold,
-                     bred=True, ekstra_skript=KURSTABELL)
+    return _dokument(OVERSIKT_TITTEL, OVERSIKT_BESKR, "/en/stocks/", "/aksjer/", ld,
+                     fs.oversikt_innhold(aksjer, today, kurs, priser, smule, OVERSIKT_EN),
+                     stil=fs.OVERSIKT_CSS, ekstra_skript=KURSTABELL)
 
 
 # ── Sektorsidene (2026-12-12) ───────────────────────────────────────────────
@@ -1443,7 +1463,7 @@ def sektor_side_en(sektor, i_sektor, today, kurs=None, priser=None):
   <p class="sub">{antall}, sorted by dividend yield</p>
   {ruter}
 {tabell_en(aksjer, today, f"{navn} stocks", kurs, priser, klasse="tett-stablet")}
-  {_tabellkilde_en()}
+  {TETT_EN["kilde"]}
   {om}{artikkel}
   <p class="les"><a href="{SEKTORER_URL}">All sectors</a></p>"""
     tittel = f"{navn} dividend stocks on Oslo Børs | exday.no"
@@ -1455,30 +1475,40 @@ def sektor_side_en(sektor, i_sektor, today, kurs=None, priser=None):
                      ekstra_skript=KURSTABELL)
 
 
+# Ordene på /en/stocks/sectors/: de samme nøklene som fs.SEKTOROVERSIKT_NB.
+SEKTOROVERSIKT_EN = {
+    "sektor": TETT_EN["sektor"],
+    "h1": "Explore by sector",
+    "ingress": lambda n: (f"Norwegian dividend stocks on Oslo Børs in {n} sectors. Compare yields, find your "
+                          "favourites and build a diversified portfolio."),
+    "tips": ('<strong>Tip:</strong> Spreading your holdings across sectors reduces the risk in a dividend portfolio. '
+             'With the <a href="/en/tools/sector-rebalancing/" style="text-decoration:underline;">sector rebalancing '
+             'tool</a> you can set a target per sector and see how far your portfolio is from it.'),
+    "antall": lambda n: f"{n} {'stock' if n == 1 else 'stocks'}",
+    "snitt": lambda y: f"average {pst(y, 1)}",
+    "topp": "Top",
+    "om_tittel": "Sectors pay in different ways",
+    "om": (
+        "The banks and insurers in Financials usually pay once a year, after the annual accounts. Many shipping and "
+        "energy companies pay every quarter and let the amount follow the results, so the dividend can change a lot "
+        "from one quarter to the next. In Seafood and Materials the dividend follows the prices of salmon, aluminium "
+        "and fertiliser.",
+        "The average on each card covers the stocks that pay a dividend today. Stocks that are about to merge, be "
+        "taken over or be wound up are left out of the average and the top, because the dividend behind the figure "
+        "will not come again. Each sector page shows all the stocks sorted by dividend yield, upcoming ex-dividend "
+        "dates where they are known, and what drives the dividend in that sector.",
+    ),
+    "oppdatert": sist_oppdatert_en,
+}
+
+
 def sektorer_side_en(sektorer, today):
-    """/en/stocks/sectors/: ett kort per sektor, flest aksjer først.
-    `sektorer` er {norsk sektornavn: [aksjer]}."""
-    kort = []
-    for sektor, aksjer in sorted(sektorer.items(), key=lambda x: (-len(x[1]), SEKTOR_EN[x[0]])):
-        snitt = fs.sektor_snitt_yield(aksjer)
-        topp = ", ".join(a["ticker"] for a in fs.sektor_topp(aksjer))
-        antall = f"{len(aksjer)} {'company' if len(aksjer) == 1 else 'companies'}"
-        snitt_tekst = f" · average yield {pst(snitt, 1)}" if snitt else ""
-        kort.append(
-            f'<a href="{url_sektor_en(sektor)}" class="en-sektorkort">'
-            f'<span class="en-sk-navn">{html.escape(SEKTOR_EN[sektor])}</span>'
-            f'<span class="en-sk-tall">{antall}{snitt_tekst}</span>'
-            + (f'<span class="en-sk-topp">Highest yield: {topp}</span>' if topp else "")
-            + '</a>')
+    """/en/stocks/sectors/: /aksjer/sektor/ på engelsk, bygget av
+    fs.sektoroversikt_innhold(). `sektorer` er {norsk sektornavn: [aksjer]}."""
     smule, ld = _smule([("Stocks", "/en/stocks/"), ("Sectors", SEKTORER_URL)])
-    innhold = f"""  {smule}
-  <h1 class="side-h1">Norwegian dividend stocks by sector</h1>
-  <p class="ingress les">Dividends behave differently from one sector to the next. Banks pay out a share
-  of a fairly steady profit, while shipping and oil service companies follow freight and day rates
-  that can halve or double within a year. Each sector page lists the companies with their yield and
-  explains what drives the dividend in that sector on Oslo Børs.</p>
-  <div class="en-sektorer">{"".join(kort)}</div>"""
-    return _dokument(SEKTORER_TITTEL, SEKTORER_BESKR, SEKTORER_URL, "/aksjer/sektor/", ld, innhold)
+    return _dokument(SEKTORER_TITTEL, SEKTORER_BESKR, SEKTORER_URL, "/aksjer/sektor/", ld,
+                     fs.sektoroversikt_innhold(sektorer, smule, SEKTOROVERSIKT_EN),
+                     stil=fs.SEKTOROVERSIKT_CSS)
 
 
 def generer_sektorsider_en(aksjer, root_dir, today, kurs=None, priser=None):
@@ -1688,7 +1718,7 @@ def toppliste_side_en(slug, aksjer, today, kurs=None, priser=None):
   {tekst}
   </div>
 {tabell_en(topp, today, cfg["h1"], kurs, priser, maal=cfg["maal"], rang=True)}
-  {_tabellkilde_en()}
+  {TETT_EN["kilde"]}
   <div class="les"><h2>Other lists</h2><ul class="en-andre">{andre}</ul></div>"""
     return _dokument(cfg["tittel"], cfg["beskr"].format(n=n)[:155], url_toppliste_en(slug),
                      f"/aksjer/{slug}/", ld, innhold, ekstra_ld=[liste_ld], bred=True,

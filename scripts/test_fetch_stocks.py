@@ -4730,7 +4730,7 @@ class TestTallkontroll0211(unittest.TestCase):
         self.assertIn(f"men for {i} er det betalt 22,00 NOK, mot 5,00 NOK for {i - 1}", side)
 
     def test_snitt_yield_paa_aksjer_teller_ikke_aksjer_paa_vei_ut(self):
-        self.assertIn("sektor_snitt_yield(aksjer)", inspect.getsource(fs.generer_aksjesider))
+        self.assertIn("sektor_snitt_yield(aksjer)", inspect.getsource(fs.oversikt_innhold))
 
     def test_ingen_med_andre_ord(self):
         self.assertNotIn("Med andre ord", inspect.getsource(fs))

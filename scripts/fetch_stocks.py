@@ -9949,6 +9949,331 @@ def velg_relaterte(a, sektor_aksjer, maks=4):
     ][:maks]
 
 
+# Ordene på /aksjer/. engelsk.OVERSIKT_EN har de samme nøklene, så de to sidene
+# får de samme delene i samme rekkefølge fra oversikt_innhold() (26.12.2026).
+OVERSIKT_NB = {
+    "tabell": lambda: TETT_NB,
+    "h1": "Norske utbytteaksjer",
+    "ingress": ("Komplett oversikt over alle utbyttebetalere på Oslo Børs. Yield, ex-datoer, historikk og analyser. "
+                "Oppdateres daglig på børsdager."),
+    "ruter": ("Aksjer", "Med utbytte", "Snitt-yield", "Sektorer"), "ruter_navn": "Oversikten i tall",
+    "snarveier": "Topplister og sektorer", "sektorer": "Sektorer",
+    # (adresse, navn i snarveien, tittel på kortet, beskrivelse)
+    "lister": (
+        ("/aksjer/hoyest-utbytte/", "Høyest utbytte", "Høyest utbytte", "Aksjene med høyest direkteavkastning"),
+        ("/aksjer/utbyttevekst/", "Utbyttevekst", "Sterkest utbyttevekst", "Selskaper som hever utbyttet hvert år"),
+        ("/aksjer/konsistente-utbytteaksjer/", "Mest konsistente", "Mest konsistente",
+         "Lengst sammenhengende utbyttehistorikk"),
+        ("/aksjer/lavest-payout/", "Lavest payout", "Lavest payout", "Bærekraftig utbytte med stor margin"),
+    ),
+    "alle": lambda n: f"Alle {n} aksjer", "sortert": "Sortert etter yield", "alle_navn": "Alle aksjene",
+    "topplister": "Topplister", "se_alle": "Se alle →",
+    "hoyest": "Høyest direkteavkastning akkurat nå",
+    "kalkulator": ("Beregn fremtidig utbytte",
+                   "Hvor mye trenger du for å leve av utbytte? Bruk vår utbyttekalkulator for å regne ut.",
+                   "/utbyttekalkulator/", "Åpne kalkulator →"),
+    "stabile": "Konsistente utbyttebetalere", "hyppige": "Månedlig og kvartalsvis utbytte",
+    "utforsk": "Utforsk etter sektor", "alle_sektorer": ("/aksjer/sektor/", "Alle sektorer →"),
+    "pst": lambda x, d: _pst(x, d),
+    "navn": lambda a: a["navn"],
+    "frekvens": lambda a: a.get("frekvens") or "",
+    "rekke": lambda n: f"{n} år på rad",
+    "antall": lambda n: f"{n} aksjer",
+    "merke": lambda a: rangering_merke(a),
+    "oppdatert": lambda: sist_oppdatert_html(),
+}
+
+_TOPP_IKONER = (
+    "M12 3c-4.4 0-8 1.6-8 3.5v11C4 19.4 7.6 21 12 21s8-1.6 8-3.5v-11C20 4.6 16.4 3 12 3zM4 6.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5",
+    "M3 17l6-6 4 4 8-8M21 7v5M21 7h-5",
+    "M12 2.5l8 3v6c0 5-3.4 9.2-8 10.5-4.6-1.3-8-5.5-8-10.5v-6l8-3zM9 12l2 2 4-4",
+    "M12 3.5v17.5M8 21h8M4 8h16M4 8l-2.5 5.5h5L4 8zM20 8l-2.5 5.5h5L20 8z",
+)
+
+
+def oversikt_utvalg(aksjer, n=6):
+    """Aksjene på kortene og sektorene i rutenettet på oversikten.
+
+    Rangeringene tar ikke med aksjer under oppkjøp, fusjon eller avvikling (se
+    i_rangering()). Yield over 25 % er holdt utenfor «høyest».
+    """
+    rangerbare = [a for a in aksjer if (a.get("utbytte_yield") or 0) > 0 and i_rangering(a)]
+
+    def yld(a):
+        return a.get("utbytte_yield") or 0
+
+    sektorer = {}
+    for a in aksjer:
+        sektorer.setdefault(a.get("sektor") or "Annet", []).append(a)
+    return {
+        "hoyest": sorted((a for a in rangerbare if yld(a) < 25), key=yld, reverse=True)[:n],
+        "stabile": sorted(rangerbare, key=lambda a: (_stabile_ar(a), yld(a)), reverse=True)[:n],
+        "hyppige": sorted((a for a in rangerbare if a.get("frekvens") in ("Månedlig", "Kvartalsvis")),
+                          key=yld, reverse=True)[:n],
+        "sektorer": sektorer,
+        "topp_sektorer": sorted(sektorer.items(), key=lambda x: -len(x[1]))[:8],
+    }
+
+
+def oversikt_innhold(aksjer, i_dag, kurs, priser, brod_html, o):
+    """Innholdet i <main> på /aksjer/ og /en/stocks/. `o` er OVERSIKT_NB eller
+    engelsk.OVERSIKT_EN. Kortene under listen har hele katalogen som grunnlag."""
+    tett = o["tabell"]()
+    utvalg = oversikt_utvalg(aksjer)
+
+    def kort(a):
+        href, attr, _navn = tett["lenke"](a)
+        navn = o["navn"](a)
+        if len(navn) > 28:
+            navn = navn[:26] + "…"
+        sektor = tett["sektor"](a["sektor"])[1] if a.get("sektor") else ""
+        # Kortet står under «Konsistente utbyttebetalere», så tallet er rekken.
+        rekke = utbytterekke(a)
+        ar = rekke["rad"] if rekke else 0
+        return f"""
+      <a href="{href}"{attr} class="ak-kort">
+        <div class="ak-kort-topp">
+          <span class="ak-kort-tk">{a["ticker"]}</span>
+          <span class="ak-kort-yield">{o["pst"](a.get("utbytte_yield") or 0, 2)}</span>
+        </div>
+        <div class="ak-kort-navn">{navn}</div>
+        <div class="ak-kort-meta">{sektor} · {o["frekvens"](a)}{f' · {o["rekke"](ar)}' if ar > 0 else ''}</div>
+      </a>"""
+
+    def rutenett(navn):
+        return "".join(kort(a) for a in utvalg[navn])
+
+    def sektorkort(s, stk):
+        href, navn = tett["sektor"](s)
+        return f"""<a href="{href}" class="sek-kort">
+          {_sektor_ikon(s)}
+          <span class="sek-info"><span class="sek-navn">{navn}</span><span class="sek-antall">{o["antall"](len(stk))}</span></span>
+        </a>"""
+
+    # Alle aksjene, sortert etter yield, de uten utbytte sist.
+    tabell = tett_tabell([
+        tett_rad(a, i_dag, (kurs or {}).get(a["ticker"]), priser, sektor=True, merke=o["merke"](a), ordbok=tett)
+        for a in sorted(aksjer, key=lambda x: (-(x.get("utbytte_yield") or 0), x["ticker"]))
+        if _TICKER_RE.match(a.get("ticker") or "")], o["alle_navn"], sektor=True, ordbok=tett)
+    r = o["ruter"]
+    ruter = tallruter_html([
+        (r[0], str(antall_i_katalog(aksjer))),
+        (r[1], str(sum(1 for a in aksjer if (a.get("utbytte_yield") or 0) > 0))),
+        (r[2], o["pst"](sektor_snitt_yield(aksjer), 1)),
+        (r[3], str(len(utvalg["sektorer"]))),
+    ], o["ruter_navn"])
+    snarveier = "\n".join(f'    <a href="{url}">{navn}</a>' for url, navn, _t, _b in o["lister"])
+    toppkort = "".join(f"""
+      <a href="{url}" class="topp-kort">
+        <div class="topp-ikon topp-ikon-{i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ikon}"/></svg></div>
+        <div>
+          <div class="topp-tittel">{tittel}</div>
+          <div class="topp-beskr">{beskr}</div>
+        </div>
+      </a>""" for i, ((url, _n, tittel, beskr), ikon) in enumerate(zip(o["lister"], _TOPP_IKONER), 1))
+    k_tittel, k_tekst, k_url, k_knapp = o["kalkulator"]
+    alle_url, alle_navn = o["alle_sektorer"]
+    return f"""  {brod_html}
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="side-h1">{o["h1"]}</h1>
+    <p>{o["ingress"]}</p>
+    {ruter}
+  </section>
+
+  <!-- Listen er 7 000 px høy, så veien videre står over den også. -->
+  <nav class="snarveier" aria-label="{o["snarveier"]}">
+{snarveier}
+    <a href="#sektorer">{o["sektorer"]}</a>
+  </nav>
+
+  <!-- ALLE AKSJER -->
+  <section class="seksjon" aria-labelledby="alle-tittel">
+    <div class="seksjon-tittel">
+      <h2 id="alle-tittel">{o["alle"](antall_i_katalog(aksjer))}</h2>
+      <span class="filter-info">{o["sortert"]}</span>
+    </div>
+{tabell}
+    {tett["kilde"]}
+  </section>
+
+  <!-- TOPPLISTER -->
+  <section class="seksjon">
+    <div class="seksjon-tittel"><h2>{o["topplister"]}</h2></div>
+    <div class="topplister">{toppkort}
+    </div>
+  </section>
+
+  <!-- HØYEST YIELD -->
+  <section class="seksjon">
+    <div class="seksjon-tittel">
+      <h2>{o["hoyest"]}</h2>
+      <a href="{o["lister"][0][0]}" class="se-alle">{o["se_alle"]}</a>
+    </div>
+    <div class="ak-grid">{rutenett("hoyest")}</div>
+  </section>
+
+  <!-- KALKULATOR -->
+  <div class="verktoy-bar">
+    <div>
+      <h3>{k_tittel}</h3>
+      <p>{k_tekst}</p>
+    </div>
+    <a href="{k_url}">{k_knapp}</a>
+  </div>
+
+  <!-- STABILE -->
+  <section class="seksjon">
+    <div class="seksjon-tittel">
+      <h2>{o["stabile"]}</h2>
+      <a href="{o["lister"][2][0]}" class="se-alle">{o["se_alle"]}</a>
+    </div>
+    <div class="ak-grid">{rutenett("stabile")}</div>
+  </section>
+
+  <!-- HYPPIGE -->
+  <section class="seksjon">
+    <div class="seksjon-tittel">
+      <h2>{o["hyppige"]}</h2>
+    </div>
+    <div class="ak-grid">{rutenett("hyppige")}</div>
+  </section>
+
+  <!-- SEKTORER -->
+  <section class="seksjon" id="sektorer">
+    <div class="seksjon-tittel">
+      <h2>{o["utforsk"]}</h2>
+      <a href="{alle_url}" class="se-alle">{alle_navn}</a>
+    </div>
+    <div class="sek-grid">{"".join(sektorkort(s, stk) for s, stk in utvalg["topp_sektorer"])}</div>
+  </section>
+
+{o["oppdatert"]()}"""
+
+
+# Stilen til /aksjer/ og /en/stocks/.
+OVERSIKT_CSS = """    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f9fafb; color: #111827; line-height: 1.6; }
+    a { color: #2f7352; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .hero {
+      background: #1c2631;
+      border: 1px solid #2a3542;
+      color: #fff;
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { margin-bottom: 0.5rem; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 36rem; }
+    .hero .tallruter { margin: 1.5rem 0 0; }
+    @media (max-width: 540px) {
+      .hero { padding: 1.5rem 1.1rem; }
+      .hero p { font-size: 0.95rem; }
+    }
+    .seksjon { margin: 2.5rem 0; }
+    .snarveier + .seksjon { margin-top: 0; }
+    .seksjon-tittel { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
+    .seksjon-tittel h2 { font-size: 1.25rem; font-weight: 700; color: #111827; }
+    .seksjon-tittel .se-alle { font-size: 0.85rem; color: #2f7352; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+    .ak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; }
+    .ak-kort {
+      display: block;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      transition: all 0.15s;
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .ak-kort:hover { border-color: #3f8a63; box-shadow: 0 4px 12px rgba(63,138,99,0.1); transform: translateY(-1px); }
+    .ak-kort-topp { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }
+    .ak-kort-tk { font-size: 0.95rem; font-weight: 600; color: #111827; }
+    .ak-kort-yield { font-size: 0.95rem; font-weight: 600; color: #111827; font-variant-numeric: tabular-nums; }
+    .ak-kort-navn { font-size: 0.85rem; font-weight: 500; color: #374151; line-height: 1.3; margin-bottom: 0.3rem; }
+    .ak-kort-meta { font-size: 0.7rem; color: #6b7280; }
+    .topplister { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .topp-kort {
+      display: flex; align-items: center; gap: 0.85rem;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem;
+      padding: 1rem; text-decoration: none !important; color: inherit;
+      transition: all 0.15s;
+    }
+    .topp-kort:hover { border-color: #3f8a63; box-shadow: 0 4px 12px rgba(63,138,99,0.1); }
+    .topp-ikon {
+      width: 44px; height: 44px;
+      border-radius: 0.6rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    /* SVG, ikke emoji — arver fargen fra .topp-ikon-N under. */
+    .topp-ikon svg { width: 22px; height: 22px; }
+    .topp-ikon-1, .topp-ikon-2, .topp-ikon-3, .topp-ikon-4 { background: #f3f4f6; color: #4b5563; }
+    .dark .topp-ikon-1, .dark .topp-ikon-2, .dark .topp-ikon-3, .dark .topp-ikon-4 { background: #273241; color: #d1d5db; }
+    .topp-tittel { font-weight: 600; font-size: 0.95rem; color: #111827; margin-bottom: 0.15rem; }
+    .topp-beskr { font-size: 0.75rem; color: #6b7280; }
+    .sek-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem; }
+    .sek-kort {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 0.6rem;
+      padding: 0.65rem 0.85rem; text-decoration: none !important; color: inherit;
+      transition: all 0.15s;
+    }
+    .sek-kort:hover { border-color: #3f8a63; }
+    /* SVG, ikke emoji — font-size gjør ingenting her. Grønnfargen er
+       merkevarens; currentColor ville gitt tekstfarge og blitt for tung. */
+    .sek-ikon { width: 1.35rem; height: 1.35rem; flex-shrink: 0; color: #2f7352; }
+    .dark .sek-ikon { color: #6fa98a; }
+    .sek-info { display: flex; flex-direction: column; min-width: 0; }
+    .sek-navn { font-weight: 600; font-size: 0.85rem; color: #111827; }
+    .sek-antall { font-size: 0.7rem; color: #6b7280; }
+    .dark .ak-kort-meta, .dark .sek-antall, .dark .topp-beskr { color: #9ca3af; }
+    .seksjon-tittel .filter-info { font-size: 0.78rem; color: #6b7280; }
+    .dark .seksjon-tittel .filter-info { color: #9ca3af; }
+    .verktoy-bar {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+    .verktoy-bar h3 { font-size: 1.1rem; font-weight: 700; color: #111827; margin-bottom: 0.25rem; }
+    .verktoy-bar p { font-size: 0.88rem; color: #4b5563; }
+    .verktoy-bar a {
+      background: #275f45; color: #fff !important; padding: 0.6rem 1.25rem;
+      border-radius: 0.5rem; font-weight: 600; text-decoration: none !important;
+      white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 540px) {
+      .verktoy-bar { grid-template-columns: 1fr; text-align: center; }
+    }
+    .updated { font-size: 0.78rem; color: #6b7280; text-align: right; margin-top: 1rem; }
+    .dark .updated { color: #9ca3af; }
+    /* Mørk modus */
+    .dark body { background: #030712; color: #f3f4f6; }
+    .dark a { color: #6fa98a; }
+    .dark .seksjon-tittel h2 { color: #f3f4f6; }
+    .dark .seksjon-tittel .se-alle { color: #6fa98a; }
+    .dark .ak-kort, .dark .topp-kort, .dark .sek-kort { background: #111827; border-color: #1f2937; }
+    .dark .ak-kort:hover, .dark .topp-kort:hover, .dark .sek-kort:hover { border-color: #3f8a63; }
+    .dark .ak-kort-tk { color: #f3f4f6; }
+    .dark .ak-kort-navn { color: #d1d5db; }
+    .dark .ak-kort-yield { color: #f3f4f6; }
+    .dark .topp-tittel, .dark .sek-navn { color: #f3f4f6; }
+    .dark .verktoy-bar { background: #111827; border-color: #1f2937; }
+    .dark .verktoy-bar h3 { color: #f3f4f6; }
+    .dark .verktoy-bar p { color: #d1d5db; }
+    .dark .verktoy-bar a { background: #2f7352; color: #fff !important; }
+"""
+
+
 def generer_aksjesider(aksjer, root_dir):
     """Genererer én HTML-side per aksje under aksjer/TICKER/index.html."""
     today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
@@ -9980,87 +10305,14 @@ def generer_aksjesider(aksjer, root_dir):
         with open(os.path.join(ticker_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(html)
 
-    # Oversiktsside — bygger en skikkelig landingsside, ikke bare tabell
-    aksjer_med_utbytte = [a for a in aksjer if (a.get("utbytte_yield") or 0) > 0]
-    # Samme regel som sektorsidene og appens «Gj.snitt yield»: aksjer på vei
-    # ut telles ikke (BlueNord trakk snittet opp med 33 %).
-    snitt_yield = sektor_snitt_yield(aksjer)
-
-    # Rangeringene tar ikke med aksjer under oppkjøp, fusjon eller avvikling
-    # (se i_rangering()). Tellingen og snittet over gjelder hele katalogen.
-    rangerbare = [a for a in aksjer_med_utbytte if i_rangering(a)]
-
-    # Topp 6 etter yield (filtrerer urealistiske > 25%)
-    topp_yield = sorted(
-        [a for a in rangerbare if (a.get("utbytte_yield") or 0) < 25],
-        key=lambda x: x.get("utbytte_yield", 0), reverse=True
-    )[:6]
-
-    # Topp 6 stabile (flest år med utbytte) med yield > 0
-    stabile = sorted(
-        rangerbare,
-        key=lambda x: (_stabile_ar(x), x.get("utbytte_yield") or 0),
-        reverse=True
-    )[:6]
-
-    # Månedlige og kvartalsvise utbetalere — skikkelig kontantstrøm
-    hyppige = sorted(
-        [a for a in rangerbare if a.get("frekvens") in ("Månedlig", "Kvartalsvis")],
-        key=lambda x: x.get("utbytte_yield", 0), reverse=True
-    )[:6]
-
-    def _kort(a):
-        t = a["ticker"]
-        navn = a["navn"]
-        if len(navn) > 28:
-            navn = navn[:26] + "…"
-        sektor = a.get("sektor") or ""
-        yield_ = a.get("utbytte_yield", 0)
-        # Kortet står under «Konsistente utbyttebetalere», så tallet er rekken.
-        rekke = utbytterekke(a)
-        ar = rekke["rad"] if rekke else 0
-        frekvens = a.get("frekvens") or ""
-        return f"""
-      <a href="/aksjer/{t}/" class="ak-kort">
-        <div class="ak-kort-topp">
-          <span class="ak-kort-tk">{t}</span>
-          <span class="ak-kort-yield">{_pst(yield_, 2)}</span>
-        </div>
-        <div class="ak-kort-navn">{navn}</div>
-        <div class="ak-kort-meta">{sektor} · {frekvens}{f' · {ar} år på rad' if ar > 0 else ''}</div>
-      </a>"""
-
-    topp_yield_html = "".join(_kort(a) for a in topp_yield)
-    stabile_html = "".join(_kort(a) for a in stabile)
-    hyppige_html = "".join(_kort(a) for a in hyppige)
-
-    # Sektor-snippets for sektor-grid
-    sektor_data2 = {}
-    for a in aksjer:
-        s = a.get("sektor") or "Annet"
-        sektor_data2.setdefault(s, []).append(a)
-    topp_sektorer = sorted(sektor_data2.items(), key=lambda x: -len(x[1]))[:8]
-    sektor_kort_html = "".join(
-        f"""<a href="/aksjer/sektor/{_sektor_slug(s)}/" class="sek-kort">
-          {_sektor_ikon(s)}
-          <span class="sek-info"><span class="sek-navn">{s}</span><span class="sek-antall">{len(stk)} aksjer</span></span>
-        </a>"""
-        for s, stk in topp_sektorer
-    )
-
-    # Tabell med alle aksjer: den tette tabellen fra forsiden (06.12.2026),
-    # med sektor som siste kolonne. Sortert etter yield, de uten utbytte sist.
+    # Oversiktsside: en landingsside med hele listen først. Innholdet bygges
+    # av oversikt_innhold(), som den engelske /en/stocks/ også bruker.
     try:
         from zoneinfo import ZoneInfo
         i_dag = datetime.datetime.now(ZoneInfo("Europe/Oslo")).date()
     except ImportError:
         i_dag = datetime.date.today()
     kurs, priser = tett_kursdata(aksjer, root_dir)
-    rader = "\n".join(
-        tett_rad(a, i_dag, kurs.get(a["ticker"]), priser, sektor=True, merke=rangering_merke(a))
-        for a in sorted(aksjer, key=lambda x: (-(x.get("utbytte_yield") or 0), x["ticker"]))
-        if _TICKER_RE.match(a.get("ticker") or ""))
-    alle_tabell = tett_tabell([rader], "Alle aksjene", sektor=True)
 
     brod_html, brod_ld = brodsmule(sti_aksjer())
     oversikt_html = f"""<!DOCTYPE html>
@@ -10110,244 +10362,14 @@ def generer_aksjesider(aksjer, root_dir):
   {brodsmule_ld_script(brod_ld)}
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f9fafb; color: #111827; line-height: 1.6; }}
-    a {{ color: #2f7352; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 2rem; }}
-    .hero {{
-      background: #1c2631;
-      border: 1px solid #2a3542;
-      color: #fff;
-      border-radius: 1rem;
-      padding: 2rem 1.5rem;
-      margin-bottom: 1rem;
-    }}
-    .hero h1 {{ margin-bottom: 0.5rem; }}
-    .hero p {{ color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 36rem; }}
-    .hero .tallruter {{ margin: 1.5rem 0 0; }}
-    @media (max-width: 540px) {{
-      .hero {{ padding: 1.5rem 1.1rem; }}
-      .hero p {{ font-size: 0.95rem; }}
-    }}
-    .seksjon {{ margin: 2.5rem 0; }}
-    .snarveier + .seksjon {{ margin-top: 0; }}
-    .seksjon-tittel {{ display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }}
-    .seksjon-tittel h2 {{ font-size: 1.25rem; font-weight: 700; color: #111827; }}
-    .seksjon-tittel .se-alle {{ font-size: 0.85rem; color: #2f7352; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }}
-    .ak-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; }}
-    .ak-kort {{
-      display: block;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.75rem;
-      padding: 1rem;
-      transition: all 0.15s;
-      text-decoration: none !important;
-      color: inherit;
-    }}
-    .ak-kort:hover {{ border-color: #3f8a63; box-shadow: 0 4px 12px rgba(63,138,99,0.1); transform: translateY(-1px); }}
-    .ak-kort-topp {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }}
-    .ak-kort-tk {{ font-size: 0.95rem; font-weight: 600; color: #111827; }}
-    .ak-kort-yield {{ font-size: 0.95rem; font-weight: 600; color: #111827; font-variant-numeric: tabular-nums; }}
-    .ak-kort-navn {{ font-size: 0.85rem; font-weight: 500; color: #374151; line-height: 1.3; margin-bottom: 0.3rem; }}
-    .ak-kort-meta {{ font-size: 0.7rem; color: #6b7280; }}
-    .topplister {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }}
-    .topp-kort {{
-      display: flex; align-items: center; gap: 0.85rem;
-      background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem;
-      padding: 1rem; text-decoration: none !important; color: inherit;
-      transition: all 0.15s;
-    }}
-    .topp-kort:hover {{ border-color: #3f8a63; box-shadow: 0 4px 12px rgba(63,138,99,0.1); }}
-    .topp-ikon {{
-      width: 44px; height: 44px;
-      border-radius: 0.6rem;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }}
-    /* SVG, ikke emoji — arver fargen fra .topp-ikon-N under. */
-    .topp-ikon svg {{ width: 22px; height: 22px; }}
-    .topp-ikon-1, .topp-ikon-2, .topp-ikon-3, .topp-ikon-4 {{ background: #f3f4f6; color: #4b5563; }}
-    .dark .topp-ikon-1, .dark .topp-ikon-2, .dark .topp-ikon-3, .dark .topp-ikon-4 {{ background: #273241; color: #d1d5db; }}
-    .topp-tittel {{ font-weight: 600; font-size: 0.95rem; color: #111827; margin-bottom: 0.15rem; }}
-    .topp-beskr {{ font-size: 0.75rem; color: #6b7280; }}
-    .sek-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem; }}
-    .sek-kort {{
-      display: flex; align-items: center; gap: 0.6rem;
-      background: #fff; border: 1px solid #e5e7eb; border-radius: 0.6rem;
-      padding: 0.65rem 0.85rem; text-decoration: none !important; color: inherit;
-      transition: all 0.15s;
-    }}
-    .sek-kort:hover {{ border-color: #3f8a63; }}
-    /* SVG, ikke emoji — font-size gjør ingenting her. Grønnfargen er
-       merkevarens; currentColor ville gitt tekstfarge og blitt for tung. */
-    .sek-ikon {{ width: 1.35rem; height: 1.35rem; flex-shrink: 0; color: #2f7352; }}
-    .dark .sek-ikon {{ color: #6fa98a; }}
-    .sek-info {{ display: flex; flex-direction: column; min-width: 0; }}
-    .sek-navn {{ font-weight: 600; font-size: 0.85rem; color: #111827; }}
-    .sek-antall {{ font-size: 0.7rem; color: #6b7280; }}
-    .dark .ak-kort-meta, .dark .sek-antall, .dark .topp-beskr {{ color: #9ca3af; }}
-    .seksjon-tittel .filter-info {{ font-size: 0.78rem; color: #6b7280; }}
-    .dark .seksjon-tittel .filter-info {{ color: #9ca3af; }}
-    .verktoy-bar {{
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin: 2rem 0;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 1rem;
-    }}
-    .verktoy-bar h3 {{ font-size: 1.1rem; font-weight: 700; color: #111827; margin-bottom: 0.25rem; }}
-    .verktoy-bar p {{ font-size: 0.88rem; color: #4b5563; }}
-    .verktoy-bar a {{
-      background: #275f45; color: #fff !important; padding: 0.6rem 1.25rem;
-      border-radius: 0.5rem; font-weight: 600; text-decoration: none !important;
-      white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }}
-    @media (max-width: 540px) {{
-      .verktoy-bar {{ grid-template-columns: 1fr; text-align: center; }}
-    }}
-    .updated {{ font-size: 0.78rem; color: #6b7280; text-align: right; margin-top: 1rem; }}
-    .dark .updated {{ color: #9ca3af; }}
-    /* Mørk modus */
-    .dark body {{ background: #030712; color: #f3f4f6; }}
-    .dark a {{ color: #6fa98a; }}
-    .dark .seksjon-tittel h2 {{ color: #f3f4f6; }}
-    .dark .seksjon-tittel .se-alle {{ color: #6fa98a; }}
-    .dark .ak-kort, .dark .topp-kort, .dark .sek-kort {{ background: #111827; border-color: #1f2937; }}
-    .dark .ak-kort:hover, .dark .topp-kort:hover, .dark .sek-kort:hover {{ border-color: #3f8a63; }}
-    .dark .ak-kort-tk {{ color: #f3f4f6; }}
-    .dark .ak-kort-navn {{ color: #d1d5db; }}
-    .dark .ak-kort-yield {{ color: #f3f4f6; }}
-    .dark .topp-tittel, .dark .sek-navn {{ color: #f3f4f6; }}
-    .dark .verktoy-bar {{ background: #111827; border-color: #1f2937; }}
-    .dark .verktoy-bar h3 {{ color: #f3f4f6; }}
-    .dark .verktoy-bar p {{ color: #d1d5db; }}
-    .dark .verktoy-bar a {{ background: #2f7352; color: #fff !important; }}
-  </style>
+{OVERSIKT_CSS}  </style>
 </head>
 <body>
 {_site_nav_html("/aksjer/")}
 <div class="wrap">
 <main>
 
-  {brod_html}
-
-  <!-- HERO -->
-  <section class="hero">
-    <h1 class="side-h1">Norske utbytteaksjer</h1>
-    <p>Komplett oversikt over alle utbyttebetalere på Oslo Børs. Yield, ex-datoer, historikk og analyser — oppdateres daglig på børsdager.</p>
-    {tallruter_html([
-        ("Aksjer", str(antall_i_katalog(aksjer))),
-        ("Med utbytte", str(len(aksjer_med_utbytte))),
-        ("Snitt-yield", _pst(snitt_yield, 1)),
-        ("Sektorer", str(len(sektor_data2))),
-    ], "Oversikten i tall")}
-  </section>
-
-  <!-- Listen er 7 000 px høy, så veien videre står over den også. -->
-  <nav class="snarveier" aria-label="Topplister og sektorer">
-    <a href="/aksjer/hoyest-utbytte/">Høyest utbytte</a>
-    <a href="/aksjer/utbyttevekst/">Utbyttevekst</a>
-    <a href="/aksjer/konsistente-utbytteaksjer/">Mest konsistente</a>
-    <a href="/aksjer/lavest-payout/">Lavest payout</a>
-    <a href="#sektorer">Sektorer</a>
-  </nav>
-
-  <!-- ALLE AKSJER -->
-  <section class="seksjon" aria-labelledby="alle-tittel">
-    <div class="seksjon-tittel">
-      <h2 id="alle-tittel">Alle {antall_i_katalog(aksjer)} aksjer</h2>
-      <span class="filter-info">Sortert etter yield</span>
-    </div>
-{alle_tabell}
-    <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
-  </section>
-
-  <!-- TOPPLISTER -->
-  <section class="seksjon">
-    <div class="seksjon-tittel"><h2>Topplister</h2></div>
-    <div class="topplister">
-      <a href="/aksjer/hoyest-utbytte/" class="topp-kort">
-        <div class="topp-ikon topp-ikon-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 1.6-8 3.5v11C4 19.4 7.6 21 12 21s8-1.6 8-3.5v-11C20 4.6 16.4 3 12 3zM4 6.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg></div>
-        <div>
-          <div class="topp-tittel">Høyest utbytte</div>
-          <div class="topp-beskr">Aksjene med høyest direkteavkastning</div>
-        </div>
-      </a>
-      <a href="/aksjer/utbyttevekst/" class="topp-kort">
-        <div class="topp-ikon topp-ikon-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M21 7v5M21 7h-5"/></svg></div>
-        <div>
-          <div class="topp-tittel">Sterkest utbyttevekst</div>
-          <div class="topp-beskr">Selskaper som hever utbyttet hvert år</div>
-        </div>
-      </a>
-      <a href="/aksjer/konsistente-utbytteaksjer/" class="topp-kort">
-        <div class="topp-ikon topp-ikon-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 9.2-8 10.5-4.6-1.3-8-5.5-8-10.5v-6l8-3zM9 12l2 2 4-4"/></svg></div>
-        <div>
-          <div class="topp-tittel">Mest konsistente</div>
-          <div class="topp-beskr">Lengst sammenhengende utbyttehistorikk</div>
-        </div>
-      </a>
-      <a href="/aksjer/lavest-payout/" class="topp-kort">
-        <div class="topp-ikon topp-ikon-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17.5M8 21h8M4 8h16M4 8l-2.5 5.5h5L4 8zM20 8l-2.5 5.5h5L20 8z"/></svg></div>
-        <div>
-          <div class="topp-tittel">Lavest payout</div>
-          <div class="topp-beskr">Bærekraftig utbytte med stor margin</div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- TOP YIELD -->
-  <section class="seksjon">
-    <div class="seksjon-tittel">
-      <h2>Høyest direkteavkastning akkurat nå</h2>
-      <a href="/aksjer/hoyest-utbytte/" class="se-alle">Se alle →</a>
-    </div>
-    <div class="ak-grid">{topp_yield_html}</div>
-  </section>
-
-  <!-- KALKULATOR CTA -->
-  <div class="verktoy-bar">
-    <div>
-      <h3>Beregn fremtidig utbytte</h3>
-      <p>Hvor mye trenger du for å leve av utbytte? Bruk vår utbyttekalkulator for å regne ut.</p>
-    </div>
-    <a href="/utbyttekalkulator/">Åpne kalkulator →</a>
-  </div>
-
-  <!-- STABILE -->
-  <section class="seksjon">
-    <div class="seksjon-tittel">
-      <h2>Konsistente utbyttebetalere</h2>
-      <a href="/aksjer/konsistente-utbytteaksjer/" class="se-alle">Se alle →</a>
-    </div>
-    <div class="ak-grid">{stabile_html}</div>
-  </section>
-
-  <!-- HYPPIGE -->
-  <section class="seksjon">
-    <div class="seksjon-tittel">
-      <h2>Månedlig og kvartalsvis utbytte</h2>
-    </div>
-    <div class="ak-grid">{hyppige_html}</div>
-  </section>
-
-  <!-- SEKTORER -->
-  <section class="seksjon" id="sektorer">
-    <div class="seksjon-tittel">
-      <h2>Utforsk etter sektor</h2>
-      <a href="/aksjer/sektor/" class="se-alle">Alle sektorer →</a>
-    </div>
-    <div class="sek-grid">{sektor_kort_html}</div>
-  </section>
-
-{sist_oppdatert_html()}
+{oversikt_innhold(aksjer, i_dag, kurs, priser, brod_html, OVERSIKT_NB)}
 </main>
 {STANDARD_FOOTER}
 </div>
@@ -10941,6 +10963,156 @@ def _sektor_analyse(sektor, i_sektor, alle):
 """
 
 
+# Ordene på /aksjer/sektor/. engelsk.SEKTOROVERSIKT_EN har de samme nøklene.
+SEKTOROVERSIKT_NB = {
+    "sektor": lambda s: _tett_sektor(s),
+    "h1": "Utforsk etter sektor",
+    "ingress": lambda n: (f"Norske utbytteaksjer på Oslo Børs delt inn i {n} sektorer. Sammenlign yield, finn "
+                          "favorittene og bygg en diversifisert portefølje."),
+    "tips": ('<strong>Tips:</strong> Diversifisering på tvers av sektorer reduserer risikoen i utbytteporteføljen. '
+             'Under Verktøy → Rebalansering i <a href="/app/" style="text-decoration:underline;">appen</a> kan du '
+             'sette mål per sektor og se hvor mye porteføljen avviker.'),
+    "antall": lambda n: f"{n} {'aksje' if n == 1 else 'aksjer'}",
+    "snitt": lambda y: f"snitt {_pst(y, 1)}",
+    "topp": "Topp",
+    "om_tittel": "Sektorene betaler på ulike måter",
+    "om": (
+        "Bankene og forsikringsselskapene i Finans deler som regel ut én gang i året, etter årsoppgjøret. Mange "
+        "shipping- og energiselskaper betaler hvert kvartal og lar beløpet følge resultatene, så utbyttet kan endre "
+        "seg mye fra ett kvartal til det neste. I Havbruk og Materialer følger utbyttet prisene på laks, aluminium "
+        "og gjødsel.",
+        "Snittet på hvert kort gjelder aksjene som betaler utbytte i dag. Aksjer som skal fusjoneres, kjøpes opp "
+        "eller avvikles, er holdt utenfor snittet og toppen, fordi utbyttet bak tallet ikke kommer igjen. Hver "
+        "sektorside viser alle aksjene sortert etter direkteavkastning, kommende ex-datoer der de er kjent, og hva "
+        "som driver utbyttet i akkurat den sektoren.",
+    ),
+    "oppdatert": lambda: sist_oppdatert_html(),
+}
+
+
+def sektoroversikt_innhold(sektorer, brod_html, o):
+    """Innholdet i <main> på /aksjer/sektor/ og /en/stocks/sectors/.
+    `sektorer` er {norsk sektornavn: [aksjer]}, flest aksjer først."""
+    kort = ""
+    for sektor, i_sektor in sorted(sorted(sektorer.items()), key=lambda x: -len(x[1])):
+        href, navn = o["sektor"](sektor)
+        snitt = sektor_snitt_yield(i_sektor)
+        topp = ", ".join(a["ticker"] for a in sektor_topp(i_sektor))
+        kort += f"""
+    <a href="{href}" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon">{_sektor_ikon(sektor, klasse="sk-ikon")}</span>
+        <div class="sk-tekst">
+          <div class="sk-navn">{navn}</div>
+          <div class="sk-antall">{o["antall"](len(i_sektor))}{f" · {o['snitt'](snitt)}" if snitt else ""}</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      {f'<div class="sk-topp">{o["topp"]}: {topp}</div>' if topp else ''}
+    </a>"""
+    om = "\n".join(f"    <p>{avsnitt}</p>" for avsnitt in o["om"])
+    return f"""  {brod_html}
+
+  <section class="hero">
+    <h1 class="side-h1">{o["h1"]}</h1>
+    <p>{o["ingress"](len(sektorer))}</p>
+  </section>
+
+  <div class="info-bar">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <div>
+      {o["tips"]}
+    </div>
+  </div>
+
+  <div class="grid">{kort}
+  </div>
+
+  <section class="sektor-om les">
+    <h2>{o["om_tittel"]}</h2>
+{om}
+  </section>
+{o["oppdatert"]()}"""
+
+
+# Stilen til /aksjer/sektor/ og /en/stocks/sectors/.
+SEKTOROVERSIKT_CSS = """    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; background: #f9fafb; color: #111827; }
+    a { color: #2f7352; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .hero {
+      background: #1c2631;
+      border: 1px solid #2a3542;
+      color: #fff;
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { margin-bottom: 0.5rem; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 36rem; }
+    @media (max-width: 540px) {
+      .hero { padding: 1.5rem 1.1rem; }
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }
+    .sektor-kort {
+      display: block;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.85rem;
+      padding: 1rem 1.15rem;
+      transition: all 0.15s;
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .sektor-kort:hover {
+      border-color: #3f8a63;
+      box-shadow: 0 4px 14px rgba(63,138,99,0.1);
+      transform: translateY(-2px);
+    }
+    .sk-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .sk-ikon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: #2f7352; }
+    .dark .sk-ikon { color: #6fa98a; }
+    .sk-tekst { flex: 1; min-width: 0; }
+    .sk-navn { font-weight: 700; font-size: 1rem; color: #111827; }
+    .sk-antall { font-size: 0.78rem; color: #6b7280; margin-top: 0.1rem; }
+    .sk-arrow { color: #9ca3af; font-size: 1.1rem; flex-shrink: 0; }
+    .sektor-kort:hover .sk-arrow { color: #3f8a63; transform: translateX(2px); transition: all 0.15s; }
+    .sk-topp { font-size: 0.72rem; color: #6b7280; padding-top: 0.4rem; border-top: 1px solid #f3f4f6; font-family: ui-monospace, monospace; }
+    .info-bar {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #f0fafb;
+      border: 1px solid #ccebec;
+      border-left: 4px solid #3f8a63;
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+      color: #111827;
+      line-height: 1.5;
+    }
+    .info-bar svg { flex-shrink: 0; margin-top: 2px; }
+    .info-bar strong { color: #111827; }
+    /* Dark mode */
+    .dark body { background: #030712; color: #f3f4f6; }
+    .dark a { color: #6fa98a; }
+    .dark .sektor-kort { background: #111827; border-color: #1f2937; }
+    .dark .sektor-kort:hover { border-color: #3f8a63; }
+    .dark .sk-navn { color: #f3f4f6; }
+    .dark .sk-antall, .dark .sk-topp { color: #9ca3af; }
+    .dark .sk-topp { border-color: #1f2937; }
+    .dark .info-bar { background: rgba(63,138,99,0.12); border-color: rgba(63,138,99,0.4); color: #6fa98a; }
+    .dark .info-bar strong { color: #f3f4f6; }
+    .sektor-om { margin: 2rem 0 0.5rem; }
+    .sektor-om h2 { font-size: 1.1rem; font-weight: 700; color: #111827; margin: 0 0 0.6rem; }
+    .sektor-om p { font-size: 0.92rem; line-height: 1.65; color: #374151; margin: 0 0 0.8rem; }
+    .dark .sektor-om h2 { color: #f3f4f6; }
+    .dark .sektor-om p { color: #d1d5db; }
+    .updated { font-size: 0.78rem; color: #6b7280; text-align: right; margin-top: 1rem; }
+    .dark .updated { color: #9ca3af; }
+"""
+
+
 def generer_sektorsider(aksjer, root_dir):
     """Genererer én HTML-oversiktsside per sektor under aksjer/sektor/{slug}/index.html."""
     today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
@@ -11105,7 +11277,7 @@ def generer_sektorsider(aksjer, root_dir):
   ], "Sektoren i tall")}
   {sektor_hopp_lenke(sektor, analyse_html)}
 {sektor_tabell}
-  <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
+  {TETT_NB["kilde"]}
 {analyse_html}
   <div class="cta"><a href="/app/">Åpne full app med filtrering og porteføljekalkulator →</a></div>
 {sist_oppdatert_html()}
@@ -11122,29 +11294,7 @@ def generer_sektorsider(aksjer, root_dir):
             f.write(html)
         generert.append((slug, sektor, len(aksjer_sortert)))
 
-    # Oversiktsside for alle sektorer — sortert etter antall aksjer (størst først)
-    generert_sortert = sorted(generert, key=lambda x: -x[2])
-    sektorkort = ""
-    for slug, sektor, antall in generert_sortert:
-        aksjer_i = sektorer[sektor]
-        snitt = sektor_snitt_yield(aksjer_i)
-        topp_str = ", ".join(a["ticker"] for a in sektor_topp(aksjer_i))
-        antall_tekst = f"{antall} {'aksje' if antall == 1 else 'aksjer'}"
-        snitt_tekst = f" · snitt {_pst(snitt, 1)}" if snitt else ""
-        ikon = _sektor_ikon(sektor, klasse="sk-ikon")
-        sektorkort += f"""
-    <a href="/aksjer/sektor/{slug}/" class="sektor-kort">
-      <div class="sk-header">
-        <span class="sk-ikon">{ikon}</span>
-        <div class="sk-tekst">
-          <div class="sk-navn">{sektor}</div>
-          <div class="sk-antall">{antall_tekst}{snitt_tekst}</div>
-        </div>
-        <span class="sk-arrow">→</span>
-      </div>
-      {f'<div class="sk-topp">Topp: {topp_str}</div>' if topp_str else ''}
-    </a>"""
-
+    # Oversiktsside for alle sektorer, delt med /en/stocks/sectors/.
     brod_html, brod_ld = brodsmule(sti_sektorer())
     sektor_oversikt = f"""<!DOCTYPE html>
 <html lang="nb">
@@ -11188,79 +11338,7 @@ def generer_sektorsider(aksjer, root_dir):
     }})();
   </script>
   <style>
-    *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; background: #f9fafb; color: #111827; }}
-    a {{ color: #2f7352; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 2rem; }}
-    .hero {{
-      background: #1c2631;
-      border: 1px solid #2a3542;
-      color: #fff;
-      border-radius: 1rem;
-      padding: 2rem 1.5rem;
-      margin-bottom: 2rem;
-    }}
-    .hero h1 {{ margin-bottom: 0.5rem; }}
-    .hero p {{ color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 36rem; }}
-    @media (max-width: 540px) {{
-      .hero {{ padding: 1.5rem 1.1rem; }}
-    }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }}
-    .sektor-kort {{
-      display: block;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.85rem;
-      padding: 1rem 1.15rem;
-      transition: all 0.15s;
-      text-decoration: none !important;
-      color: inherit;
-    }}
-    .sektor-kort:hover {{
-      border-color: #3f8a63;
-      box-shadow: 0 4px 14px rgba(63,138,99,0.1);
-      transform: translateY(-2px);
-    }}
-    .sk-header {{ display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }}
-    .sk-ikon {{ width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: #2f7352; }}
-    .dark .sk-ikon {{ color: #6fa98a; }}
-    .sk-tekst {{ flex: 1; min-width: 0; }}
-    .sk-navn {{ font-weight: 700; font-size: 1rem; color: #111827; }}
-    .sk-antall {{ font-size: 0.78rem; color: #6b7280; margin-top: 0.1rem; }}
-    .sk-arrow {{ color: #9ca3af; font-size: 1.1rem; flex-shrink: 0; }}
-    .sektor-kort:hover .sk-arrow {{ color: #3f8a63; transform: translateX(2px); transition: all 0.15s; }}
-    .sk-topp {{ font-size: 0.72rem; color: #6b7280; padding-top: 0.4rem; border-top: 1px solid #f3f4f6; font-family: ui-monospace, monospace; }}
-    .info-bar {{
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      background: #f0fafb;
-      border: 1px solid #ccebec;
-      border-left: 4px solid #3f8a63;
-      border-radius: 0.6rem;
-      padding: 0.85rem 1rem;
-      margin-bottom: 2rem;
-      font-size: 0.85rem;
-      color: #111827;
-      line-height: 1.5;
-    }}
-    .info-bar svg {{ flex-shrink: 0; margin-top: 2px; }}
-    .info-bar strong {{ color: #111827; }}
-    /* Dark mode */
-    .dark body {{ background: #030712; color: #f3f4f6; }}
-    .dark a {{ color: #6fa98a; }}
-    .dark .sektor-kort {{ background: #111827; border-color: #1f2937; }}
-    .dark .sektor-kort:hover {{ border-color: #3f8a63; }}
-    .dark .sk-navn {{ color: #f3f4f6; }}
-    .dark .sk-antall, .dark .sk-topp {{ color: #9ca3af; }}
-    .dark .sk-topp {{ border-color: #1f2937; }}
-    .dark .info-bar {{ background: rgba(63,138,99,0.12); border-color: rgba(63,138,99,0.4); color: #6fa98a; }}
-    .dark .info-bar strong {{ color: #f3f4f6; }}
-    .sektor-om {{ margin: 2rem 0 0.5rem; }}
-    .sektor-om h2 {{ font-size: 1.1rem; font-weight: 700; color: #111827; margin: 0 0 0.6rem; }}
-    .sektor-om p {{ font-size: 0.92rem; line-height: 1.65; color: #374151; margin: 0 0 0.8rem; }}
-    .dark .sektor-om h2 {{ color: #f3f4f6; }}
-    .dark .sektor-om p {{ color: #d1d5db; }}
-  </style>
+{SEKTOROVERSIKT_CSS}  </style>
 </head>
 <body>
 
@@ -11268,35 +11346,7 @@ def generer_sektorsider(aksjer, root_dir):
 
 <div class="wrap">
 <main>
-  {brod_html}
-
-  <section class="hero">
-    <h1 class="side-h1">Utforsk etter sektor</h1>
-    <p>Norske utbytteaksjer på Oslo Børs delt inn i {len(generert_sortert)} sektorer. Sammenlign yield, finn favorittene og bygg en diversifisert portefølje.</p>
-  </section>
-
-  <div class="info-bar">
-    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-    <div>
-      <strong>Tips:</strong> Diversifisering på tvers av sektorer reduserer risikoen i utbytteporteføljen. Under Verktøy → Rebalansering i <a href="/app/" style="text-decoration:underline;">appen</a> kan du sette mål per sektor og se hvor mye porteføljen avviker.
-    </div>
-  </div>
-
-  <div class="grid">{sektorkort}
-  </div>
-
-  <section class="sektor-om les">
-    <h2>Sektorene betaler på ulike måter</h2>
-    <p>Bankene og forsikringsselskapene i Finans deler som regel ut én gang i året, etter
-    årsoppgjøret. Mange shipping- og energiselskaper betaler hvert kvartal og lar beløpet følge
-    resultatene, så utbyttet kan endre seg mye fra ett kvartal til det neste. I Havbruk og
-    Materialer følger utbyttet prisene på laks, aluminium og gjødsel.</p>
-    <p>Snittet på hvert kort gjelder aksjene som betaler utbytte i dag. Aksjer som skal fusjoneres,
-    kjøpes opp eller avvikles, er holdt utenfor snittet og toppen, fordi utbyttet bak tallet ikke
-    kommer igjen. Hver sektorside viser alle aksjene sortert etter direkteavkastning, kommende
-    ex-datoer der de er kjent, og hva som driver utbyttet i akkurat den sektoren.</p>
-  </section>
-{sist_oppdatert_html()}
+{sektoroversikt_innhold(sektorer, brod_html, SEKTOROVERSIKT_NB)}
 </main>
 {STANDARD_FOOTER}
 </div>
@@ -11683,7 +11733,7 @@ def generer_topplistesider(aksjer, root_dir):
   ], "Listen i tall")}
 {analyse_html}
 {liste_tabell}
-  <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
+  {TETT_NB["kilde"]}
   <div class="cta">
     <p>Se yield, ex-dato, score og porteføljekalkulator for alle aksjer</p>
     <a href="https://exday.no/">Åpne exday.no →</a>
@@ -15285,6 +15335,10 @@ TETT_NB = {
     "rate": lambda x: _belop_tekst(x),
     "endring": tett_endring_celle,
     "ex": tett_ex_celle,
+    # Linjen under tabellen på listesidene.
+    "kilde": ('<p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige '
+              'sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span>'
+              '<a href="/metode/">Metode og datakilder</a>.</p>'),
 }
 
 

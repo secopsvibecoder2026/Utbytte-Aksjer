@@ -9183,7 +9183,12 @@ never as an English copy: the copies are what drifted.
   137 stocks with an English page. It holds the whole catalog now; a stock
   without an English page links to the Norwegian one and says so.
   `assets/kurstabell.js` writes English numbers when `<html lang="en">`.
+- **`/en/stocks/` and `/en/stocks/sectors/` (2026-12-26)** are built by the
+  functions that build `/aksjer/` and `/aksjer/sektor/`: `oversikt_innhold()` and
+  `sektoroversikt_innhold()`, with `OVERSIKT_NB` / `OVERSIKT_EN` and
+  `SEKTOROVERSIKT_NB` / `SEKTOROVERSIKT_EN`. The CSS is `OVERSIKT_CSS` and
+  `SEKTOROVERSIKT_CSS`, passed to `_dokument(stil=…)`.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
-  versions of every list.
+  versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by
   the owner's choice.
