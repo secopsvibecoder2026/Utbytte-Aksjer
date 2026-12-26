@@ -174,7 +174,7 @@
     <div class="max-w-screen-2xl mx-auto px-4 pb-2 flex items-center justify-between">
       <!-- Undertittelen ble kuttet til «UTBYTTEOVERSIKT · …» på telefon, ved
            siden av hilsenen og datoen. Der leses den bare av skjermlesere. -->
-      <h2 class="sr-only sm:not-sr-only text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 truncate">Utbytteoversikt · Oslo Børs</h2>
+      <h2 class="sr-only sm:not-sr-only text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 truncate">Utbytteoversikt · Oslo Børs</h2>
       <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-none">
         <p id="profil-hilsen" class="hidden text-xs text-gray-500 dark:text-gray-400 font-medium truncate"></p>
         <!-- Står her, ikke ved logoen: der delte den linje med logo, tannhjul
@@ -254,7 +254,7 @@
             <button id="velk-importer" type="button" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">Gjenopprett backup</button>
           </div>
         </div>
-        <button id="velk-lukk" type="button" class="p-1 -m-1 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 shrink-0" aria-label="Lukk velkomsten">
+        <button id="velk-lukk" type="button" class="p-1 -m-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 shrink-0" aria-label="Lukk velkomsten">
           <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -293,7 +293,7 @@
     <!-- SPAREMÅL-PROGRESJON -->
     <div id="sparemaal-bar-wrapper" class="hidden bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 shadow-sm">
       <div class="flex items-center justify-between mb-1.5">
-        <span class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">Sparemål</span>
+        <span class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Sparemål</span>
         <span id="sparemaal-bar-tekst" class="text-xs font-medium text-gray-500 dark:text-gray-400"></span>
       </div>
       <div class="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -357,7 +357,7 @@
         <button data-mal-filter="vekst"      class="chip">Utbyttevekst</button>
         <button data-mal-filter="hoy_yield"  class="chip">Høy yield</button>
         <button data-mal-filter="kvartalsvis" class="chip">Kvartalsvis / Månedlig</button>
-        <span class="text-xs text-gray-400 dark:text-gray-600 mx-1">|</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 mx-1">|</span>
         <span class="text-xs text-gray-500 dark:text-gray-400 font-medium shrink-0">Risiko:</span>
         <button data-risiko-filter="lav"     class="chip">Lav</button>
         <button data-risiko-filter="moderat" class="chip">Moderat</button>
@@ -394,7 +394,7 @@
       <!-- TABELL (desktop) -->
       <div id="tabell-wrapper" class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
         <div class="hidden md:flex items-center justify-end px-4 py-2 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 gap-2">
-          <span class="text-xs text-gray-400">Visning:</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">Visning:</span>
           <button id="view-toggle-desktop" class="view-toggle-btn" aria-label="Kompakt visning">
             <span id="view-label-desktop">Kompakt</span>
           </button>
@@ -410,7 +410,7 @@
               <th class="sortable px-4 py-3 text-right" data-col="utbytte_yield" aria-sort="descending">Yield</th>
               <th class="sortable px-4 py-3 text-center" data-col="utbytte_score" aria-sort="none">
                 Score
-                <button id="score-info-btn" class="ml-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 align-middle" title="Hva er Score?" aria-label="Hva er utbytte-score?" onclick="event.stopPropagation(); visScoreInfoModal()">
+                <button id="score-info-btn" class="ml-1 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 align-middle" title="Hva er Score?" aria-label="Hva er utbytte-score?" onclick="event.stopPropagation(); visScoreInfoModal()">
                   <svg class="w-3.5 h-3.5 inline" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 16v-4m0-4h.01"/></svg>
                 </button>
               </th>
@@ -435,7 +435,7 @@
             <tr class="table-row" aria-hidden="true"><td class="px-4 py-3"><div class="skeleton block h-4 rounded" style="width:3rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-4 rounded" style="width:8.5rem"></div><div class="skeleton block h-3 rounded mt-1" style="width:4.5rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:4rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded" style="width:6rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-5 rounded-full ml-auto" style="width:3.5rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:3rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:3rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:3.5rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:2rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:2.5rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded ml-auto" style="width:2.5rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-4 rounded mx-auto" style="width:5rem"></div></td><td class="col-detalj px-4 py-3"><div class="skeleton block h-4 rounded mx-auto" style="width:5rem"></div></td><td class="px-4 py-3"><div class="skeleton block h-5 rounded mx-auto" style="width:5rem"></div></td></tr>
           </tbody>
         </table>
-        <div id="ingen-resultater" class="hidden text-center py-12 text-gray-400 dark:text-gray-600">
+        <div id="ingen-resultater" class="hidden text-center py-12 text-gray-500 dark:text-gray-400">
           <p class="text-lg">Ingen aksjer matcher filteret</p>
         </div>
       </div>
@@ -473,20 +473,20 @@
             <div class="grid grid-cols-3 gap-2"><div class="skeleton block h-10 rounded"></div><div class="skeleton block h-10 rounded"></div><div class="skeleton block h-10 rounded"></div></div>
           </div>
         </div>
-        <div id="ingen-resultater-mobil" class="hidden text-center py-12 text-gray-400 dark:text-gray-600">
+        <div id="ingen-resultater-mobil" class="hidden text-center py-12 text-gray-500 dark:text-gray-400">
           <p>Ingen aksjer matcher filteret</p>
         </div>
       </div>
 
       <div id="paginering-kontroller" class="flex items-center justify-between flex-wrap gap-2 mt-3 min-h-[2rem]"></div>
-      <p class="text-xs text-gray-400 dark:text-gray-600 mt-1 text-right" id="antall-vist"></p>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 text-right" id="antall-vist"></p>
 
       </div><!-- /subtab-aksjer -->
 
       <!-- SUB-FANE: BEVEGELSER -->
       <div id="subtab-bevegelser" class="hidden">
         <div id="dagens-bevegelser"></div>
-        <div id="bevegelser-tom" class="hidden text-center py-16 text-gray-400 dark:text-gray-600">
+        <div id="bevegelser-tom" class="hidden text-center py-16 text-gray-500 dark:text-gray-400">
           <p class="text-sm">Ingen kursdata tilgjengelig ennå.<br>Prøv igjen etter børsåpning.</p>
         </div>
         <div class="mt-4 text-right">
@@ -570,7 +570,7 @@
         <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-semibold text-sm">Legg til aksje</h3>
-            <button id="pf-kjop-toggle" class="flex items-center gap-1 text-xs text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" aria-expanded="false" aria-controls="pf-kjop-valgfritt">
+            <button id="pf-kjop-toggle" class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" aria-expanded="false" aria-controls="pf-kjop-valgfritt">
               <span>+ Kostbasis</span>
               <svg id="pf-kjop-chevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
@@ -586,7 +586,7 @@
           <div id="pf-kjop-valgfritt" class="hidden mt-3 flex flex-wrap items-center gap-2">
             <input id="pf-kjoepsdato" type="date" class="filter-input w-full sm:w-auto sm:flex-1" title="Kjøpsdato" />
             <input id="pf-kjoepskurs" type="number" min="0" step="0.01" placeholder="GAV (kr/aksje)" class="filter-input w-full sm:w-auto sm:flex-1" />
-            <span class="text-xs text-gray-400 hidden sm:inline">→ lagres som kjøpstransaksjon</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">→ lagres som kjøpstransaksjon</span>
           </div>
           <p id="pf-feil" class="text-xs text-red-500 mt-2 hidden"></p>
         </div>
@@ -657,7 +657,7 @@
               </div>
               <div class="flex items-center gap-3">
                 <button id="tx-legg-til" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">Legg til</button>
-                <p id="tx-kurs-hint" class="text-xs text-gray-400">kurs per aksje</p>
+                <p id="tx-kurs-hint" class="text-xs text-gray-500 dark:text-gray-400">kurs per aksje</p>
                 <p id="tx-feil" class="hidden text-xs text-red-500"></p>
               </div>
             </div>
@@ -711,7 +711,7 @@
             </div>
 
             <!-- Tom tilstand transaksjoner -->
-            <div id="tx-tom" class="text-center py-8 text-gray-400 dark:text-gray-600">
+            <div id="tx-tom" class="text-center py-8 text-gray-500 dark:text-gray-400">
               <p class="text-sm">Ingen transaksjoner registrert ennå.</p>
               <p class="text-xs mt-1">Legg til kjøpsdato og kurs når du registrerer aksjer, eller bruk skjemaet ovenfor.</p>
             </div>
@@ -745,7 +745,7 @@
               </div>
             </div>
           </div>
-          <button id="pf-importer-csv-tom" class="inline-flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors font-medium">
+          <button id="pf-importer-csv-tom" class="inline-flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors font-medium">
             <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
             Har du brukt appen før? Gjenopprett backup
           </button>
@@ -760,7 +760,7 @@
           <p class="text-xs text-amber-600 dark:text-amber-400">⚠️ Dette vil erstatte all eksisterende data (portefølje, favoritter, notater og profil).</p>
           <div class="flex flex-wrap gap-2 pt-1">
             <button id="json-importer-bekreft" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors">Gjenopprett backup</button>
-            <button id="json-importer-avbryt" class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Avbryt</button>
+            <button id="json-importer-avbryt" class="px-4 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Avbryt</button>
           </div>
         </div>
         <div id="pf-importer-preview" class="hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-sm space-y-3">
@@ -775,7 +775,7 @@
               <input id="pf-importer-ny-navn" type="text" maxlength="40" placeholder="Navn på ny portefølje…" class="filter-input flex-1 min-w-0 text-sm" />
               <button id="pf-importer-bekreft-ny" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-lg transition-colors shrink-0 whitespace-nowrap">Opprett og importer</button>
             </div>
-            <button id="pf-importer-avbryt" class="px-4 py-2 text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Avbryt</button>
+            <button id="pf-importer-avbryt" class="px-4 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Avbryt</button>
           </div>
         </div>
 
@@ -794,7 +794,7 @@
         </div>
 
         <!-- Tom tilstand Statistikk -->
-        <div id="pf-statistikk-tom" class="hidden text-center py-10 text-gray-400 dark:text-gray-600">
+        <div id="pf-statistikk-tom" class="hidden text-center py-10 text-gray-500 dark:text-gray-400">
           <p class="text-sm">Legg til aksjer i Beholdning for å se statistikk.</p>
           <button class="pf-sub-btn mt-3 text-xs text-brand-600 dark:text-brand-400 hover:underline font-medium" data-pf-tab="beholdning">Gå til Beholdning →</button>
         </div>
@@ -807,19 +807,19 @@
           <h3 class="font-semibold text-sm mb-3">Porteføljeprofil</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Beste yield</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">Beste yield</p>
               <p class="font-semibold text-sm" id="pf-profil-best-yield">—</p>
             </div>
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Laveste yield</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">Laveste yield</p>
               <p class="font-semibold text-sm" id="pf-profil-lav-yield">—</p>
             </div>
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Største posisjon</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">Største posisjon</p>
               <p class="font-semibold text-sm" id="pf-profil-storst">—</p>
             </div>
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">Sektorer</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">Sektorer</p>
               <p class="font-semibold text-sm" id="pf-profil-sektorer">—</p>
             </div>
           </div>
@@ -830,7 +830,7 @@
           <div class="stat-card">
             <p class="stat-label">Neste utbetaling</p>
             <p class="stat-value text-base" id="pf-stat-neste">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-neste-navn"></p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-neste-navn"></p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Selskaper</p>
@@ -851,42 +851,42 @@
           <div class="stat-card">
             <p class="stat-label">Neste utbetaling</p>
             <p class="stat-value text-base" id="pf-stat-neste-belop">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-neste-belop-navn"></p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-neste-belop-navn"></p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Vektet P/E</p>
             <p class="stat-value" id="pf-stat-pe">—</p>
-            <p class="text-xs text-gray-400 mt-0.5">porteføljeveid snitt</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">porteføljeveid snitt</p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Utbetalinger/år</p>
             <p class="stat-value" id="pf-stat-utbetalinger">—</p>
-            <p class="text-xs text-gray-400 mt-0.5">hendelser totalt</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">hendelser totalt</p>
           </div>
           <div class="stat-card">
             <p class="stat-label">vs. OSEBX</p>
             <p class="stat-value text-base" id="pf-stat-osebx">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-osebx-tekst"></p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-osebx-tekst"></p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Netto etter skatt/år</p>
             <p class="stat-value text-base" id="pf-stat-netto-skatt">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-skatt-tekst"></p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-skatt-tekst"></p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Faktisk avkastning</p>
             <p class="stat-value text-base" id="pf-stat-faktisk">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-faktisk-tekst">trenger transaksjoner</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-faktisk-tekst">trenger transaksjoner</p>
           </div>
           <div class="stat-card">
             <p class="stat-label" id="pf-stat-irr-label">IRR (per år)</p>
             <p class="stat-value text-base" id="pf-stat-irr">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-irr-tekst">trenger transaksjoner</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-irr-tekst">trenger transaksjoner</p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Sparemål-fremgang</p>
             <p class="stat-value" id="pf-stat-sparemaal-pct">—</p>
-            <p class="text-xs text-gray-400 mt-0.5" id="pf-stat-sparemaal-tekst">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="pf-stat-sparemaal-tekst">
               <button id="pf-stat-sparemaal-sett" class="hidden text-brand-600 dark:text-brand-400 hover:underline">Sett sparemål →</button>
             </p>
           </div>
@@ -927,7 +927,7 @@
                 <span class="font-medium text-gray-900 dark:text-gray-100 tabular-nums" id="pf-stat-ar-vedtatt"></span>
               </div>
               <div class="flex justify-between text-xs">
-                <span class="text-gray-400">Estimert</span>
+                <span class="text-gray-500 dark:text-gray-400">Estimert</span>
                 <span class="font-medium text-gray-500 dark:text-gray-400 tabular-nums" id="pf-stat-ar-estimert"></span>
               </div>
             </div>
@@ -936,7 +936,7 @@
             <p class="stat-label">Snitt/måned</p>
             <p class="stat-value" id="pf-stat-mnd">—</p>
             <div id="pf-mnd-mål" class="hidden mt-1.5">
-              <div class="flex justify-between text-xs text-gray-400 mb-0.5">
+              <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-0.5">
                 <span id="pf-mnd-mål-pct"></span>
                 <span id="pf-mnd-mål-tekst"></span>
               </div>
@@ -952,12 +952,12 @@
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-semibold text-sm">Porteføljeverdi — siste 30 dager</h3>
             <div class="flex items-center gap-3">
-              <span id="pf-historikk-legend" class="text-xs text-gray-400 flex items-center gap-1"></span>
+              <span id="pf-historikk-legend" class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1"></span>
               <span id="pf-historikk-endring" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
             </div>
           </div>
           <div id="pf-historikk-chart" class="w-full" style="height:120px"></div>
-          <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
             <span id="pf-historikk-dato-fra"></span>
             <span id="pf-historikk-dato-til"></span>
           </div>
@@ -967,7 +967,7 @@
         <div id="pf-inntekt-wrapper" class="hidden bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm space-y-3">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <p class="stat-label">Hittil i år <span class="text-gray-400 font-normal normal-case tracking-normal">(estimert)</span></p>
+              <p class="stat-label">Hittil i år <span class="text-gray-500 dark:text-gray-400 font-normal normal-case tracking-normal">(estimert)</span></p>
               <p id="pf-inntekt-ar" class="text-2xl font-bold mt-1">—</p>
             </div>
             <div class="text-right shrink-0">
@@ -991,7 +991,7 @@
         <div id="pf-tidslinje-wrapper" class="hidden bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
           <h3 class="font-semibold text-sm mb-3">Forventet utbytteinntekt per kvartal</h3>
           <div id="pf-tidslinje" class="space-y-2"></div>
-          <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-3">Kvartalet ex-datoen faller i, som i månedsgrafen. Pengene kommer som regel én til to uker senere.</p>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-3">Kvartalet ex-datoen faller i, som i månedsgrafen. Pengene kommer som regel én til to uker senere.</p>
         </div>
 
           <!-- Månedlig utbytteinntekt -->
@@ -1102,7 +1102,7 @@
         <div id="wl-innhold"></div>
 
         <!-- Tom tilstand -->
-        <div id="wl-tom" class="text-center py-10 text-gray-400 dark:text-gray-600">
+        <div id="wl-tom" class="text-center py-10 text-gray-500 dark:text-gray-400">
           <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
           <p class="text-sm font-medium">Ingen watchlister ennå</p>
           <p class="text-xs mt-1">Opprett en watchliste for å følge med på aksjer du vurderer å kjøpe.</p>
@@ -1176,7 +1176,7 @@
         </div>
 
         <!-- Avanserte innstillinger (skatt + inflasjon) -->
-        <button id="kal-avansert-toggle" class="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex items-center gap-1 transition-colors">
+        <button id="kal-avansert-toggle" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 flex items-center gap-1 transition-colors">
           <svg id="kal-avansert-ikon" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           Avanserte innstillinger (skatt &amp; inflasjon)
         </button>
@@ -1188,7 +1188,7 @@
             </label>
             <div class="flex items-center gap-2">
               <input id="kal-skattesats" type="number" min="0" max="60" step="0.1" value="37.84" class="filter-input w-24" />
-              <span class="text-xs text-gray-400">% (norsk aksjonærmodell: 37,84&nbsp;%)</span>
+              <span class="text-xs text-gray-500 dark:text-gray-400">% (norsk aksjonærmodell: 37,84&nbsp;%)</span>
             </div>
           </div>
           <div>
@@ -1198,7 +1198,7 @@
             </label>
             <div class="flex items-center gap-2">
               <input id="kal-inflasjon" type="number" min="0" max="20" step="0.1" value="2.5" class="filter-input w-24" />
-              <span class="text-xs text-gray-400">% per år</span>
+              <span class="text-xs text-gray-500 dark:text-gray-400">% per år</span>
             </div>
           </div>
         </div>
@@ -1212,12 +1212,12 @@
           <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Verdi etter <span id="kal-res-ar">—</span> år</p>
             <p id="kal-res-verdi" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-            <p id="kal-res-verdi-real" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 hidden"></p>
+            <p id="kal-res-verdi-real" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 hidden"></p>
           </div>
           <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Totalt utbytte</p>
             <p id="kal-res-utbytte" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-            <p id="kal-res-utbytte-netto" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 hidden"></p>
+            <p id="kal-res-utbytte-netto" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 hidden"></p>
           </div>
           <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Totalt innbetalt</p>
@@ -1226,7 +1226,7 @@
           <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Månedlig utbytte (år <span id="kal-res-ar2">—</span>)</p>
             <p id="kal-res-mnd" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-            <p id="kal-res-mnd-netto" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 hidden"></p>
+            <p id="kal-res-mnd-netto" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 hidden"></p>
           </div>
           <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">DRIP-gevinst vs. uten reinvestering</p>
@@ -1240,7 +1240,7 @@
 
         <!-- Graf -->
         <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-sm">
-          <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-3">Renters rente-effekten over tid</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">Renters rente-effekten over tid</h3>
           <div id="kal-graf"></div>
         </div>
 
@@ -1325,7 +1325,7 @@
               <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
                 <p class="text-xs text-gray-500 dark:text-gray-400">Total netto fordel</p>
                 <p id="hl-A-total" class="text-xl font-bold text-slate-700 dark:text-slate-400 tabular-nums">—</p>
-                <p id="hl-A-eff" class="text-xs text-gray-400 mt-0.5">—</p>
+                <p id="hl-A-eff" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">—</p>
               </div>
             </div>
             <div class="rounded-xl border hl-card-invest p-4 space-y-2">
@@ -1337,7 +1337,7 @@
               <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
                 <p class="text-xs text-gray-500 dark:text-gray-400">Total netto fordel</p>
                 <p id="hl-B-total" class="text-xl font-bold text-green-700 dark:text-green-400 tabular-nums">—</p>
-                <p id="hl-B-eff" class="text-xs text-gray-400 mt-0.5">—</p>
+                <p id="hl-B-eff" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">—</p>
               </div>
             </div>
           </div>
@@ -1634,7 +1634,7 @@
             <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Aksje</label>
             <div class="relative">
               <input id="ann-sok" type="text" placeholder="Søk etter ticker eller selskap…" autocomplete="off" class="filter-input w-full pr-8" />
-              <button id="ann-nullstill" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" title="Fjern valg">✕</button>
+              <button id="ann-nullstill" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" title="Fjern valg">✕</button>
             </div>
             <ul id="ann-forslag" class="hidden mt-1 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg max-h-52 overflow-y-auto z-20 relative text-sm"></ul>
           </div>
@@ -1646,17 +1646,17 @@
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
               <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Antall aksjer</p>
               <p id="ann-res-antall" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-              <p id="ann-res-kurs" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">—</p>
+              <p id="ann-res-kurs" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">—</p>
             </div>
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
               <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Utbytte per år</p>
               <p id="ann-res-utbytte" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-              <p id="ann-res-upa" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">— per aksje</p>
+              <p id="ann-res-upa" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">— per aksje</p>
             </div>
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
               <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Yield</p>
               <p id="ann-res-yield" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-              <p id="ann-res-snitt5" class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 hidden">5-årssnitt: —</p>
+              <p id="ann-res-snitt5" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 hidden">5-årssnitt: —</p>
             </div>
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
               <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Utbytte per måned</p>
@@ -1665,7 +1665,7 @@
             <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center shadow-sm">
               <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Etter skatt (37,84 %)</p>
               <p id="ann-res-netto" class="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">—</p>
-              <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">per år</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">per år</p>
             </div>
             <div id="ann-res-ex-kort" class="hidden rounded-xl border border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/20 p-3 text-center shadow-sm">
               <p class="text-xs text-amber-600 dark:text-amber-400 mb-1">Neste ex-dato</p>
@@ -1687,8 +1687,8 @@
       <!-- Topp 10 høyest yield med annonsert utbytte -->
       <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">Høyest yield</h3>
-          <span class="text-xs text-gray-400 dark:text-gray-500">Klikk for å velge aksje</span>
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Høyest yield</h3>
+          <span class="text-xs text-gray-500 dark:text-gray-400">Klikk for å velge aksje</span>
         </div>
         <div id="ann-topp-liste" class="space-y-1.5 text-sm"></div>
       </div>
@@ -1700,9 +1700,9 @@
         <div class="flex items-start justify-between mb-3">
           <div>
             <h2 class="font-semibold text-base">Sektorbalansering</h2>
-            <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Sett ønsket vekting per sektor og få kjøpsanbefalinger.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Sett ønsket vekting per sektor og få kjøpsanbefalinger.</p>
           </div>
-          <button id="rebal-nullstill" class="text-xs text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors shrink-0 mt-0.5">Nullstill</button>
+          <button id="rebal-nullstill" class="text-xs text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors shrink-0 mt-0.5">Nullstill</button>
         </div>
         <!-- Mål-sum + toggle -->
         <div id="rebal-header-info" class="flex items-center justify-between mb-3 pb-3 border-b border-gray-100 dark:border-gray-800"></div>
@@ -1751,7 +1751,7 @@
       <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 shrink-0">Sammenlign:</span>
       <div id="sammenlign-valgte" class="flex gap-2 flex-1 flex-wrap"></div>
       <button id="sammenlign-vis" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg whitespace-nowrap transition-colors shrink-0">Vis sammenligning</button>
-      <button id="sammenlign-tom" class="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors shrink-0">Tøm</button>
+      <button id="sammenlign-tom" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors shrink-0">Tøm</button>
     </div>
   </div>
 
@@ -1760,7 +1760,7 @@
     <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-3xl my-8">
       <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
         <h2 id="sammenlign-modal-tittel" class="font-bold text-base">Sammenlign aksjer</h2>
-        <button id="sammenlign-modal-lukk" class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-1" aria-label="Lukk">
+        <button id="sammenlign-modal-lukk" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 p-1" aria-label="Lukk">
           <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1773,9 +1773,9 @@
     <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 max-w-xs w-full text-center space-y-4">
       <h3 id="qr-modal-tittel" class="font-semibold text-base">Skann for å overføre portefølje</h3>
       <div id="qr-canvas-wrapper" class="flex justify-center"></div>
-      <p class="text-xs text-gray-400">Gyldig i <span id="qr-countdown" class="font-mono font-semibold">5:00</span></p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Gyldig i <span id="qr-countdown" class="font-mono font-semibold">5:00</span></p>
       <p class="text-xs text-red-500 hidden" id="qr-utlopt">QR-koden er utløpt. Lukk og generer en ny.</p>
-      <button id="qr-lukk" class="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Lukk</button>
+      <button id="qr-lukk" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">Lukk</button>
     </div>
   </div>
 
@@ -1835,9 +1835,9 @@
         <div>
           <p class="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400 mb-0.5">Delt portefølje</p>
           <h2 class="font-bold text-lg" id="del-modal-navn">—</h2>
-          <p class="text-xs text-gray-400 mt-0.5" id="del-modal-dato"></p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="del-modal-dato"></p>
         </div>
-        <button id="del-modal-lukk" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1" aria-label="Lukk">
+        <button id="del-modal-lukk" class="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1" aria-label="Lukk">
           <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>

@@ -7427,6 +7427,33 @@ class TestTastaturOgSkjermleser(unittest.TestCase):
                 self.assertNotRegex(dl, r"</dd>\s*<(?!/div>|dd\b)")
 
 
+class TestGraaTekst(unittest.TestCase):
+    """Sak 15 i revisjonen 26.12.2026: over 800 små tekster hadde kontrast på 2,3
+    til 4,2, og kravet er 4,5. Grå tekst er gray-500 i lyst og gray-400 i mørkt."""
+
+    KLASSER = re.compile(r'"([^"\n<>]*text-gray-[^"\n<>]*)"|\'([^\'\n<>]*text-gray-[^\'\n<>]*)\'')
+
+    def test_ingen_svak_graa_tekst(self):
+        filer = subprocess.check_output(["git", "ls-files", "*.html", "assets/*.js", "scripts/*.py"],
+                                        cwd=_REPO, text=True).split()
+        feil, sett = [], 0
+        for f in filer:
+            if f.startswith(("aksjer/", "en/", "rapportkalender/", "promo/", "scripts/test_")) or f.endswith("qrcode.min.js"):
+                continue
+            with open(os.path.join(_REPO, f), encoding="utf-8") as fil:
+                tekst = fil.read()
+            for m in self.KLASSER.finditer(tekst):
+                sett += 1
+                klasser = re.split(r"[\s'\"]+", m.group(1) or m.group(2) or "")
+                svak = [k for k in klasser if k in ("text-gray-400", "dark:text-gray-500", "dark:text-gray-600")]
+                tag = re.search(r"<(\w+)[^<>]*$", tekst[max(0, m.start() - 300):m.start()])
+                # Ikoner er ikke tekst, og sletteknapper og strek-tegn er dempet med vilje.
+                if svak and not (tag and tag.group(1) == "svg") and "text-gray-300" not in klasser:
+                    feil.append(f"{f}:{tekst.count(chr(10), 0, m.start()) + 1} {svak}")
+        self.assertGreater(sett, 700)
+        self.assertEqual(feil, [])
+
+
 class TestTomAnnonseplass(unittest.TestCase):
     """26.12.2026 sto det tomme annonseplasser midt i kursfeltet og over
     overskriften på forsiden. Google merker dem selv som «unfilled»."""

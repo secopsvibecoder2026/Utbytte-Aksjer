@@ -439,7 +439,7 @@ async function lastData() {
       // Ingen cache — vis tom tilstand og feilmelding
       slippKortplass(false);
       document.getElementById('tabell-body').innerHTML =
-        '<tr><td colspan="9" class="px-4 py-12 text-center text-gray-400 text-sm">Ingen data tilgjengelig</td></tr>';
+        '<tr><td colspan="9" class="px-4 py-12 text-center text-gray-500 dark:text-gray-400 text-sm">Ingen data tilgjengelig</td></tr>';
       document.getElementById('kort-body').innerHTML = '';
       ['stat-antall','stat-hoyest-yield','stat-snitt-yield','stat-neste-ex'].forEach(id => {
         const el = document.getElementById(id);

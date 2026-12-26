@@ -453,7 +453,7 @@ th.sort-desc::after { content: ' ↓'; color: #6b7280; }
   font-weight: 700;
   line-height: 1.4;
 }
-.score-av10 { font-size: 0.65rem; font-weight: 500; margin-left: 1px; opacity: 0.75; }
+.score-av10 { font-size: 0.65rem; font-weight: 500; margin-left: 1px; }
 /* Én aksentfarge pluss grå: høy score grønn, middels grå, lav amber. Blått
    hadde ingen fast betydning, og rødt er forbeholdt kursfall. */
 .score-høy     { background: #e3eee8; color: #275f45; }
@@ -1154,6 +1154,7 @@ html:has(.ak-tabnav) { scroll-padding-top: 7.5rem; }
 .kal-avkrysning { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 0.35rem; }
 .kal-mine { grid-column: 1 / -1; }
 .kal-hint { color: #6b7280; font-size: 0.75rem; }
+.dark .kal-hint { color: #9ca3af; }
 .kal-statuslinje { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; color: #4b5563; }
 .dark .kal-statuslinje { color: #9ca3af; }
 .kal-handlinger { display: flex; flex-wrap: wrap; gap: 0.4rem; }
