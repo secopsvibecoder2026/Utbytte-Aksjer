@@ -3995,6 +3995,16 @@ class TestSidemeny(unittest.TestCase):
         self.assertRegex(regel, r"top: 100%;")
         self.assertNotRegex(regel, r"margin-top|calc\(100% \+")
 
+    def test_hover_endrer_ikke_mobilmenyen(self):
+        # På mobil gjorde hover-regelen to kolonner til én idet fingeren traff,
+        # og «Denne uka» åpnet Utbyttekalender (26.12.2026).
+        with open(os.path.join(self.ROT, "assets", "style.css"), encoding="utf-8") as f:
+            css = re.sub(r"(?s)/\*.*?\*/", "", f.read())
+        bred = r"(?s)@media \(min-width: 861px\) \{(?:[^{}]*\{[^{}]*\})*\s*\}"
+        treff = r"\.has-dropdown(?::hover|:focus-within|\.lukket) \.nav-dropdown"
+        self.assertRegex(css, treff)
+        self.assertNotRegex(re.sub(bred, "", css), treff)
+
 
 class TestTallkontroll1910(unittest.TestCase):
     """Malfunnene fra tallkontrollen 19.10.2026, hvert med sin motsigelse."""
