@@ -8903,6 +8903,12 @@ every load.
   rule. It never touches a filled ad, and no other rule may hide one.
 - Tried on the live front page, DNB and TEL before it was built: no holes and a
   layout shift of 0,000, one load each.
+- **It does not stop the jump on phones.** Google reserves the slot above the H1
+  for one to two seconds before it is marked as unfilled and collapses, so
+  Lighthouse still gave 0,389 on the front page and 0,115 on EQNR after this was
+  live (26 December, two runs each). On PC the shift is 0. Only excluding the
+  place in AdSense fixes it. Hiding a slot before Google has marked it would
+  hide real ads.
 - **A filled ad can still land in the price header.** That place is excluded in
   AdSense by the owner (Ads → Edit → Ad settings → Excluded areas), like the
   top bar. Renaming `.kurshode` or `.forside-topp` brings the ads back.
@@ -9006,6 +9012,8 @@ script can read it, and what is queued in `dataLayer` is sent when the tag comes
   → 0, score 89–91 → 91–94.
 - **Visits shorter than about two seconds after loading are no longer counted.**
   Compare visitor numbers across 26 December 2026 with that in mind.
+- Live with ads, two runs each: blocking time 1 020 → 556–690 ms on the front
+  page and 1 160 → 779–895 on EQNR; score 59 → 63–67 and 72 → 75–76.
 - The rest of the blocking time is AdSense and the consent box. The ad script is
   left as Google delivers it.
 
