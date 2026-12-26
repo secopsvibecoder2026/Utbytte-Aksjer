@@ -9200,6 +9200,12 @@ never as an English copy: the copies are what drifted.
   the translation is attached as `r["vis"]` and only that text is shown, so
   «Change» and «Previous report» need nothing in the translation. The box on the
   English stock page has the table with three key figures too.
+- **The front page (2026-12-26).** Everything below «This week» on `/en/` is the
+  HTML of `index.html` between the `EN-KILDE` markers, translated through
+  `oversett.py` as `side forside` (`DELTEKSTER`). A change there makes the
+  translation stale, and `--ko` lists it. The article cards are the newest
+  English articles and the year follows the calendar. Four of the six tools link
+  to the Norwegian page and say so.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by

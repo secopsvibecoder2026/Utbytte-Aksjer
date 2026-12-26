@@ -771,6 +771,20 @@ class TestListeneMatcherNorsk(unittest.TestCase):
             nb = f.read()
         side = en.forside_side_en(self.data, DAG, ROT)
         self.assertEqual(_hoder(nb), _hoder(side))
+        # Sektorene, verktøyene, artiklene, forklaringen og FAQ er den norske
+        # HTML-en med engelsk tekst: samme klasser i samme rekkefølge.
+        klasser = lambda x: re.findall(r' class="([^"]*)"', re.sub(
+            r"<!--ARTIKLER:START-->.*?<!--ARTIKLER:SLUTT-->|<!--ARTIKLER-->", "", x, flags=re.S))
+        kilde = re.search(r"<!--EN-KILDE:START-->(.*?)<!--EN-KILDE:SLUTT-->", nb, re.S).group(1)
+        import oversett
+        tekst = oversett.tekster()["side"]["forside"]["tekst"]
+        self.assertEqual(klasser(kilde), klasser(tekst))
+        self.assertEqual(nb.count("artikel-kort group"), side.count("artikel-kort group"))
+        for m in ("<!--ARTIKLER-->", "<!--AAR-->"):
+            self.assertIn(m, tekst)
+            self.assertNotIn(m, side)
+        self.assertIn('"@type": "FAQPage"', side)
+        self.assertRegex(side, r"dividend calendar \d{4}")
         self.assertIn("data-kurstid", side)
         self.assertIn('src="/assets/kurstabell.js"', side)
 

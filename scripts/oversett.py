@@ -200,7 +200,7 @@ def kilde(art, nokkel, aksjer=None):
         return rapport_kilde(r) if r else ""
     if art == "side":
         import engelsk
-        return engelsk.norsk_side_kilde(nokkel) if nokkel in engelsk.FASTE_SIDER else ""
+        return engelsk.norsk_side_kilde(nokkel) if nokkel in engelsk.SIDEKILDER else ""
     if art == "sektor":
         import sektortekster
         return (sektortekster.SEKTOR_REDAKSJONELL.get(nokkel) or "").strip()
@@ -307,7 +307,7 @@ def ko(antall):
     i_bruk = {a.get("sektor") for a in aksjer.values()}
     # Forsyning har tekst men ingen aksjer siden ELMRA gikk ut; den har ingen side.
     import engelsk
-    kandidater = [("side", k, 2e9) for k in engelsk.FASTE_SIDER]
+    kandidater = [("side", k, 2e9) for k in engelsk.SIDEKILDER]
     kandidater += [("sektor", k, 1e9) for k in sektortekster.SEKTOR_REDAKSJONELL if k in i_bruk]
     # Bare selskaper som kan få en engelsk side (fetch_stocks.kan_faa_engelsk_side()):
     # B-aksjer, sider uten utbyttebevis og selskaper på vei ut av børsen får ingen.
@@ -365,7 +365,7 @@ def dekning(aksjer=None, rot=ROT):
             st = status("sektor", sektor, kilde("sektor", sektor, aksjer))
             if st != "ok":
                 ut["mangler" if st == "mangler" else "utdatert"].setdefault("sektor", []).append(sektor)
-    for slug in engelsk.FASTE_SIDER:
+    for slug in engelsk.SIDEKILDER:
         norsk = kilde("side", slug, aksjer)
         if norsk:
             st = status("side", slug, norsk)
