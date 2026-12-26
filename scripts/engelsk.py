@@ -493,8 +493,7 @@ def skatt(a):
 
 # ── Siden ───────────────────────────────────────────────────────────────────
 
-GA_HEAD = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
-  <script>
+GA_HEAD = """  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {

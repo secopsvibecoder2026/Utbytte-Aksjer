@@ -9771,7 +9771,6 @@ def _aksje_side_html(a, today, relaterte=None, sektor_snitt=None, rapporter=None
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 {ADSENSE_HEAD}
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -10068,7 +10067,6 @@ def generer_aksjesider(aksjer, root_dir):
   <link rel="icon" type="image/svg+xml" href="/logo/exday_icon_primary.svg">
   <link rel="shortcut icon" href="/favicon.png">
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -10988,7 +10986,6 @@ def generer_sektorsider(aksjer, root_dir):
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 {ADSENSE_HEAD}
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -11131,7 +11128,6 @@ def generer_sektorsider(aksjer, root_dir):
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 {ADSENSE_HEAD}
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -11596,7 +11592,6 @@ def generer_topplistesider(aksjer, root_dir):
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 {ADSENSE_HEAD}
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -12007,7 +12002,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
 {ADSENSE_HEAD}
 
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -12610,7 +12604,6 @@ def _rapportside_html(a, rapporter, today):
 {ADSENSE_HEAD}
 
   <!-- Google Analytics med Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6C9PERKMB"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
