@@ -125,7 +125,7 @@
     <section class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
       <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800">
         <h2 class="font-semibold text-base">Porteføljer</h2>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Bytt aktiv portefølje fra Portefølje-fanen på forsiden.</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Bytt aktiv portefølje fra Portefølje-fanen i appen.</p>
       </div>
       <div id="pf-liste" class="divide-y divide-gray-100 dark:divide-gray-800"></div>
       <!-- Ny portefølje -->
@@ -152,7 +152,7 @@
         <label class="flex items-center justify-between gap-4 cursor-pointer">
           <div>
             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">Åpne appen direkte</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Hopp over landingssiden og gå rett til appen når du besøker exday.no</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Gå rett til appen når du åpner exday.no. Logoen tar deg fortsatt til forsiden.</p>
           </div>
           <button id="startside-toggle" role="switch" aria-checked="false"
             style="position:relative;flex-shrink:0;width:2.75rem;height:1.5rem;border-radius:9999px;background:#d1d5db;border:none;cursor:pointer;padding:0;transition:background 0.2s;">
@@ -174,7 +174,7 @@
             <span class="flex-shrink-0 w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center">1</span>
             <div>
               <p class="font-semibold text-sm">Utforsk aksjer</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Bruk søk og filtre på forsiden. Tabellen er delt i <strong>Annonsert / vedtatt</strong> (bekreftet ex-dato) og <strong>Forventet / estimert</strong> (basert på siste 12 mnd). Klikk på en aksje for detaljer og utbyttehistorikk.</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Bruk søk og filtre i appen. Tabellen er delt i <strong>Annonsert / vedtatt</strong> (bekreftet ex-dato) og <strong>Forventet / estimert</strong> (basert på siste 12 mnd). Klikk på en aksje for detaljer og utbyttehistorikk.</p>
             </div>
           </li>
           <li class="flex gap-3">
@@ -445,7 +445,7 @@
           <svg class="w-5 h-5 text-green-600 dark:text-green-400 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
           <div>
             <p class="font-semibold text-sm text-green-800 dark:text-green-300">Varsler er aktivert</p>
-            <p class="text-sm text-green-700 dark:text-green-400 mt-0.5">Du får varsler når aksjer du følger nærmer seg ex-dato. Velg hvilke aksjer under <a href="/" class="underline">forsiden</a>.</p>
+            <p class="text-sm text-green-700 dark:text-green-400 mt-0.5">Du får varsler når aksjer du følger nærmer seg ex-dato. Velg hvilke aksjer i <a href="/app/" class="underline">appen</a>.</p>
           </div>
         </div>`;
     } else {
@@ -484,7 +484,7 @@
   // ── GUIDE — restart onboarding ───────────────────────────────────────────────
   document.getElementById('guide-restart-onboarding').addEventListener('click', () => {
     localStorage.removeItem('velkommen_vist');
-    window.location.href = '/';
+    window.location.href = '/app/';
   });
 
   // Dagens dato i lokal tid. toISOString() gir UTC-datoen, og mellom midnatt
@@ -610,7 +610,7 @@
     if (b.milepeler)    localStorage.setItem('milepeler_oppnaad',   JSON.stringify(b.milepeler));
     lagreProfil(p.navn || '', parseFloat(p.mal_mnd) || 0, parseFloat(p.sparemaal) || 0);
     _pendingBackup = null;
-    window.location.href = '/';
+    window.location.href = '/app/';
   });
 
   document.getElementById('importer-json-avbryt').addEventListener('click', () => {
