@@ -533,32 +533,9 @@ function beregnFire() {
   const sparing  = parseFloat(document.getElementById('fire-sparing')?.value) || 0;
   const konto    = document.querySelector('input[name="fire-konto"]:checked')?.value || 'ask';
 
-  // Aksjeutbytte beskattes 37,84 % (aksjonærmodellen) på BÅDE ASK og vanlig
-  // konto — forskjellen er tidspunkt (ASK: ved uttak) og skjermingsfradrag,
-  // ikke satsen. 22 % gjelder kun renteinntekter, aldri aksjeutbytte.
-  const SKATT = konto === 'ingen' ? 0 : SKATTESATS;
-  const yieldR = yieldPct / 100;
-
-  // Brutto utbytte nødvendig per år = netto / (1 - skatt)
-  const bruttoAar = (maaned * 12) / (1 - SKATT);
-  const kapital   = SKATT === 0 ? (maaned * 12) / yieldR : bruttoAar / yieldR;
-
-  // Antall år til FIRE med compound growth (yield reinvestert + sparing)
-  // FV = PV*(1+r)^n + PMT*((1+r)^n - 1)/r >= kapital
-  const PMT = sparing * 12;
-  let ar = null;
-  if (pf >= kapital) {
-    ar = 0;
-  } else if (PMT === 0 && pf === 0) {
-    ar = null;
-  } else {
-    for (let n = 1; n <= 100; n++) {
-      const fv = pf * Math.pow(1 + yieldR, n) + (PMT > 0 ? PMT * (Math.pow(1 + yieldR, n) - 1) / yieldR : 0);
-      if (fv >= kapital) { ar = n; break; }
-    }
-  }
-
-  const prosent = kapital > 0 ? Math.min(100, (pf / kapital) * 100) : 0;
+  // Regnestykket ligger i assets/fire.js og deles med /verktoy/fire-kalkulator/.
+  const { brutto: bruttoAar, kapital, aar: ar, halvveis, prosent } =
+    fireBeregn({ maaned, yieldPct, portefolje: pf, sparing, konto });
   const fireAar = ar !== null ? new Date().getFullYear() + ar : null;
 
   // Oppdater DOM
@@ -574,15 +551,6 @@ function beregnFire() {
 
   const tl = document.getElementById('fire-ut-tidslinje');
   if (ar !== null && ar > 0) {
-    const halvveis = pf > 0 || PMT > 0
-      ? (() => {
-          for (let n = 1; n <= 100; n++) {
-            const fv = pf * Math.pow(1 + yieldR, n) + (PMT > 0 ? PMT * (Math.pow(1 + yieldR, n) - 1) / yieldR : 0);
-            if (fv >= kapital / 2) return n;
-          }
-          return null;
-        })()
-      : null;
     tl.innerHTML =
       (halvveis ? `<p>📍 Halvveis om ${halvveis} år (${new Date().getFullYear() + halvveis})</p>` : '') +
       `<p>🏁 FIRE-dato: ${fireAar}</p>` +
