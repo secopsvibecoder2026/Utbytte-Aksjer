@@ -9040,7 +9040,7 @@ AKSJE_SIDE_CSS = r"""
        ellers forbeholdt retning (kursgrafen) og aksenter (STYLE.md). */
     a { color: #275f45; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .wrap { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
     h1 { margin-bottom: 0.25rem; }
     .sub { font-size: 0.95rem; margin-bottom: 1.5rem; }
     .ingress { font-size: 1rem; line-height: 1.6; margin: -0.75rem 0 1.25rem; color: #374151; }
@@ -11061,7 +11061,7 @@ def generer_sektorsider(aksjer, root_dir):
     body {{ font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }}
     a {{ color: #2f7352; text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }}
+    .wrap {{ max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }}
     h1 {{ margin-bottom: 0.5rem; }}
     /* Ikonet i overskriften er dekorativt (aria-hidden) og skal stå på samme
        linje som teksten uten å dra opp linjehøyden. */
@@ -12586,7 +12586,7 @@ def _rapportside_html(a, rapporter, today):
     CSS = """
     *,*::before,*::after { box-sizing: border-box; }
     body { margin:0; font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height:1.6; background:#f9fafb; color:#111827; }
-    .wrap { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+    .wrap { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     h1 { margin:0 0 0.5rem; }
     .sub { color:#4b5563; font-size:0.95rem; margin:0 0 1.25rem; }
     .hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 1.25rem; }
@@ -14879,7 +14879,7 @@ def lag_uka_blokk(hendelser, i_dag, hentet=None):
         except (ValueError, TypeError, ImportError):
             hentet_tekst = ""
     return "\n".join([
-        '  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="uka-tittel">',
+        '  <section class="side-bred py-8 sm:py-10" aria-labelledby="uka-tittel">',
         '    <div class="flex items-center justify-between mb-2">',
         '      <h2 id="uka-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Denne uka på Oslo Børs</h2>',
         '      <a href="/uke/" class="inline-flex items-center min-h-11 text-sm hover:underline font-medium text-green-700 dark:text-green-400">Hele uka →</a>',
@@ -15388,7 +15388,7 @@ def lag_forside_liste(aksjer, i_dag, hentet=None, kurs=None, priser=None):
     if g["hoyest"]:
         grupper.append(_forside_gruppe("Høyest yield blant resten", g["hoyest"], i_dag, kurs, priser))
     return "\n".join([
-        '  <section class="forside-liste max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10" aria-labelledby="liste-tittel">',
+        '  <section class="forside-liste side-bred py-8 sm:py-10" aria-labelledby="liste-tittel">',
         '    <h2 id="liste-tittel" class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Utbytteaksjer på Oslo Børs</h2>',
         '    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 les">De største selskapene som betaler utbytte, '
         "og de med høyest direkteavkastning blant resten. Yielden er årsraten målt mot dagens kurs, «I dag» er "

@@ -1273,7 +1273,7 @@ class TestLikNorsk2112(unittest.TestCase):
                       '<ul class="grid gap-3 sm:grid-cols-2 text-sm">', '<li class="kal-uke-rad">'):
             self.assertIn(biter, nb)
             self.assertIn(biter, side)
-        self.assertIn('<main class="max-w-6xl mx-auto px-4 py-6 space-y-8', side)
+        self.assertIn('<main class="side-bred py-6 space-y-8', side)
         self.assertNotIn('class="wrap"', side)
         self.assertNotIn("en-kal-uke", side)
 
