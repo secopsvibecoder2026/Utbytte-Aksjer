@@ -574,7 +574,9 @@
 
     <!--KAL-FJOR:START--><!--KAL-FJOR:SLUTT-->
 
-    <!-- FORKLARING -->
+    <!-- FORKLARING. Teksten herfra til CTA-en er den som oversettes til
+         /en/dividend-calendar/ («side kalender» i data/tekster_en.json). -->
+    <!--EN-KILDE:START-->
     <section class="max-w-3xl rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3 text-sm text-gray-600 dark:text-gray-400 les">
       <h3 class="font-semibold text-gray-800 dark:text-gray-200 text-base">Hva er ex-dato?</h3>
       <p>
@@ -592,15 +594,14 @@
       <p>
         Utbyttesesongen på Oslo Børs er ikke jevnt fordelt. Tyngdepunktet ligger i <strong>mars til
         mai</strong>, når de fleste norske selskaper holder generalforsamling og vedtar utbyttet for
-        fjoråret. Sparebankene — den største enkeltgruppen på børsen — betaler nesten alle én gang i
+        fjoråret. Sparebankene er den største enkeltgruppen på børsen, og nesten alle betaler én gang i
         året i denne perioden. Bygger du en portefølje av utelukkende norske utbytteaksjer, får du
         derfor gjerne mesteparten av årsinntekten i løpet av noen få uker om våren.
       </p>
       <p>
         Vil du ha jevnere kontantstrøm, må du bevisst blande inn selskaper som betaler kvartalsvis
-        eller månedlig. Det er i praksis shipping, tank og deler av energisektoren — som til gjengjeld
-        har langt mer variable utbetalinger. Jevn kontantstrøm har altså en pris i form av
-        forutsigbarhet, og det er en avveining verdt å ta bevisst.
+        eller månedlig. Det er i praksis shipping, tank og deler av energisektoren, og der varierer
+        utbetalingene langt mer. Jevn kontantstrøm koster altså forutsigbarhet.
       </p>
 
       <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 pt-2">Hvor mange betaler hvor ofte</h3>
@@ -610,7 +611,7 @@
         <strong><!--N:arlig-->74<!--/N--> én gang i året</strong>,
         <!--N:halvarlig-->18<!--/N--> to ganger,
         <!--N:kvartalsvis-->33<!--/N--> kvartalsvis og bare
-        <!--N:manedlig-->2<!--/N--> månedlig. Resten har et uregelmessig mønster — de betaler
+        <!--N:manedlig-->2<!--/N--> månedlig. Resten har et uregelmessig mønster: de betaler
         når resultatet tillater det, ikke etter en fast plan.
       </p>
       <p>
@@ -626,23 +627,22 @@
         En utbytteutbetaling har fire datoer, og de kommer alltid i samme rekkefølge:
       </p>
       <ol class="list-decimal ml-5 space-y-1">
-        <li><strong>Annonsering</strong> — selskapet melder størrelse og datoer, ofte i kvartalsrapporten.</li>
-        <li><strong>Ex-dato</strong> — første dag aksjen handles uten rett til utbyttet.</li>
-        <li><strong>Registreringsdato</strong> — dagen eierregisteret avgjør hvem som har krav. Ligger normalt én børsdag etter ex-dato.</li>
-        <li><strong>Utbetalingsdato</strong> — pengene kommer på konto, som regel én til to uker etter ex-datoen.</li>
+        <li><strong>Annonsering:</strong> selskapet melder størrelse og datoer, ofte i kvartalsrapporten.</li>
+        <li><strong>Ex-dato:</strong> første dag aksjen handles uten rett til utbyttet.</li>
+        <li><strong>Registreringsdato:</strong> dagen eierregisteret avgjør hvem som har krav. Ligger normalt én børsdag etter ex-dato.</li>
+        <li><strong>Utbetalingsdato:</strong> pengene kommer på konto, som regel én til to uker etter ex-datoen.</li>
       </ol>
       <p>
         Fordi Oslo Børs gjør opp handler to børsdager etter avtaletidspunktet (T+2), må du ha kjøpt
         <strong>senest børsdagen før ex-dato</strong>. Selger du på eller etter ex-dato, beholder du
-        likevel utbyttet — retten ble avgjort da ex-datoen passerte.
+        likevel utbyttet, siden retten ble avgjort da ex-datoen passerte.
       </p>
 
       <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 pt-2">Kursen faller på ex-dato</h3>
       <p>
         På ex-dato faller kursen typisk med omtrent utbyttebeløpet, helt mekanisk: verdiene forlater
-        selskapet. Å kjøpe rett før ex-dato for å «sikre seg utbyttet» gir derfor ingen gratis gevinst
-        — du bytter kursverdi mot en utbetaling, og betaler skatt på utbetalingen. Dette er den
-        vanligste misforståelsen blant nye utbytteinvestorer.
+        selskapet. Å kjøpe rett før ex-dato for å «sikre seg utbyttet» gir derfor ingen gratis gevinst:
+        du bytter kursverdi mot en utbetaling, og betaler skatt på utbetalingen.
       </p>
 
       <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 pt-2">Skatten gjør ex-dato-jakt til et tapsprosjekt</h3>
@@ -651,12 +651,16 @@
         skattlegges som alminnelig inntekt. Den effektive satsen blir <strong>37,84 %</strong>,
         og skjermingsfradraget trekkes fra før skatten beregnes. Kjøper du en aksje dagen før
         ex-dato utelukkende for utbyttet, bytter du altså en krone kursverdi mot en krone som
-        beskattes — regnestykket går i minus, uansett hvor høy direkteavkastningen ser ut.
+        beskattes. Regnestykket går i minus, uansett hvor høy direkteavkastningen ser ut.
+      </p>
+      <p>
+        Bor du i utlandet, trekker norske selskaper som hovedregel 25 % kildeskatt før utbyttet
+        betales ut. En skatteavtale kan gi lavere sats.
       </p>
       <p>
         Holder du aksjene på <a href="/artikler/aksjesparekonto-ask/" class="text-green-600 dark:text-green-400 hover:underline">aksjesparekonto</a>,
-        utsettes skatten til du tar penger ut av kontoen. Det endrer ikke at kursfallet på
-        ex-dato spiser opp utbetalingen — det endrer bare når skatten forfaller.
+        utsettes skatten til du tar penger ut av kontoen. Kursfallet på
+        ex-dato er det samme; det er bare skatten som kommer senere.
         <a href="/artikler/utbytte-og-skatt/" class="text-green-600 dark:text-green-400 hover:underline">Artikkelen om utbytte og skatt</a>
         går gjennom oppjusteringsfaktoren, skjermingsgrunnlaget og hva som skjer med utenlandske
         aksjer i porteføljen.
@@ -677,7 +681,7 @@
       <p>
         Vi viser bare datoer selskapene faktisk har annonsert. Av
         <!--N:utbytte-->123<!--/N--> selskaper som betaler utbytte i dag, har
-        <!--N:exdato-->3<!--/N--> en bekreftet ex-dato akkurat nå — resten annonserer først i
+        <!--N:exdato-->3<!--/N--> en bekreftet ex-dato akkurat nå. Resten annonserer først i
         forbindelse med rapporten. Kalenderen er derfor alltid ufullstendig, og det er med vilje:
         estimerte datoer som ikke kan skilles fra bekreftede, er verre enn ingen datoer.
       </p>
@@ -692,7 +696,7 @@
         <li><strong>Ex-dato</strong> er første dag uten rett til utbyttet. Kommende datoer står først i tabellen, tidligste først.</li>
         <li><strong>Kjøp senest</strong> er siste børsdag du kan kjøpe og fortsatt få utbyttet.</li>
         <li><strong>Betaling</strong> er dagen pengene kommer på kontoen, når selskapet har meldt den.</li>
-        <li><strong>Status</strong> sier om utbyttet bare er foreslått, om det er vedtatt, eller om det er betalt.</li>
+        <li><strong>Status</strong> sier om utbyttet bare er foreslått, om det er vedtatt, eller om det er betalt. <a href="/artikler/slik-vedtas-utbytte/" class="text-green-600 dark:text-green-400 hover:underline">Slik vedtas et utbytte</a>.</li>
         <li><strong>Yield</strong> er direkteavkastningen på dagens kurs for hele året, ikke for den enkelte utbetalingen.</li>
       </ul>
 
@@ -732,7 +736,7 @@
 
         <details class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
           <summary class="font-semibold text-gray-900 dark:text-gray-100 cursor-pointer py-3">Hvorfor faller kursen på ex-dato?</summary>
-          <p class="mt-2 text-gray-600 dark:text-gray-400">Fordi verdiene forlater selskapet. Kursen faller typisk med omtrent utbyttebeløpet den morgenen aksjen begynner å handles uten utbytterett. Å kjøpe rett før ex-dato gir derfor ingen gratis gevinst — du bytter kursverdi mot en utbetaling du i tillegg betaler skatt av.</p>
+          <p class="mt-2 text-gray-600 dark:text-gray-400">Fordi verdiene forlater selskapet. Kursen faller typisk med omtrent utbyttebeløpet den morgenen aksjen begynner å handles uten utbytterett. Å kjøpe rett før ex-dato gir derfor ingen gratis gevinst. Du bytter kursverdi mot en utbetaling du i tillegg betaler skatt av.</p>
         </details>
 
         <details class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
@@ -752,7 +756,7 @@
 
         <details class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
           <summary class="font-semibold text-gray-900 dark:text-gray-100 cursor-pointer py-3">Hvor mye skatt betaler jeg av utbytte?</summary>
-          <p class="mt-2 text-gray-600 dark:text-gray-400">For personlige aksjonærer bosatt i Norge oppjusteres utbyttet med en faktor før det skattlegges som alminnelig inntekt, noe som gir en effektiv sats på 37,84 prosent. Skjermingsfradraget trekkes fra før skatten beregnes. Holder du aksjene på aksjesparekonto, utsettes skatten til du tar penger ut av kontoen.</p>
+          <p class="mt-2 text-gray-600 dark:text-gray-400">For personlige aksjonærer bosatt i Norge oppjusteres utbyttet med en faktor før det skattlegges som alminnelig inntekt, noe som gir en effektiv sats på 37,84 prosent. Skjermingsfradraget trekkes fra før skatten beregnes. Holder du aksjene på aksjesparekonto, utsettes skatten til du tar penger ut av kontoen. Bor du i utlandet, trekker norske selskaper som hovedregel 25 prosent kildeskatt.</p>
         </details>
 
       </div>
@@ -771,6 +775,7 @@
         Følg oss på Facebook
       </a>
     </div>
+    <!--EN-KILDE:SLUTT-->
 
   </main>
 

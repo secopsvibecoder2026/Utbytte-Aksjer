@@ -9206,6 +9206,13 @@ never as an English copy: the copies are what drifted.
   translation stale, and `--ko` lists it. The article cards are the newest
   English articles and the year follows the calendar. Four of the six tools link
   to the Norwegian page and say so.
+- **The dividend calendar (2026-12-26)** is built by `lag_kalender_kropp()`,
+  `lag_exmnd_blokk()` and `lag_kalender_fjoraar()` with `KALENDER_NB` / `KALENDER_EN`
+  and `EXMND_NB` / `EXMND_EN`. `assets/utbyttekalender.js` has every word in
+  `KAL_ORD.nb` and `KAL_ORD.en` and picks by `<html lang>`; sector and frequency
+  are read from the rows in the page's language. The explanation, the planning
+  text and the FAQ are the Norwegian page's own HTML, translated as `side
+  kalender` (`DELTEKSTER`). English CSV uses commas and decimal points.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by

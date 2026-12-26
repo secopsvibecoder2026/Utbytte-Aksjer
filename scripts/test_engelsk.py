@@ -415,8 +415,8 @@ class TestKalenderEn(unittest.TestCase):
         dag = datetime.date(2026, 12, 12)
         side = en.kalender_side_en(data, dag, "2026-12-12T17:00:00Z")
         rader = fs.kalender_rader(data, dag)
-        tbody = side.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
-        self.assertEqual(tbody.count("<tr>"), len(rader))
+        tbody = side.split('<tbody id="kal-rader">', 1)[1].split("</tbody>", 1)[0]
+        self.assertEqual(tbody.count("<tr data-ticker="), len(rader))
         self.assertEqual(side.count("<h1"), 1)
         self.assertIn('<link rel="canonical" href="https://exday.no/en/dividend-calendar/"/>', side)
         self.assertIn('hreflang="nb" href="https://exday.no/utbyttekalender/"', side)
@@ -440,6 +440,33 @@ class TestKalenderEn(unittest.TestCase):
             tekst = tekst.replace(n, "")
         self.assertEqual(norsk.findall(tekst), [])
 
+    def test_samme_deler_som_den_norske(self):
+        """Eieren 26.12.2026: den engelske siden er bare en oversettelse. Søk og
+        filtre, månedsoversikten, planleggingen og FAQ manglet på engelsk."""
+        data, dag = _data(), datetime.date(2026, 12, 12)
+        self.assertEqual(set(en.KALENDER_EN), set(fs.KALENDER_NB))
+        self.assertEqual(set(en.EXMND_EN), set(fs.EXMND_NB))
+        with open(os.path.join(ROT, "utbyttekalender", "index.html"), encoding="utf-8") as f:
+            norsk = f.read()
+        nb = (fs.lag_kalender_kropp(fs.kalender_rader(data, dag), dag) + fs.lag_exmnd_blokk(data, dag)
+              + norsk.split("<!--EN-KILDE:START-->")[1].split("<!--EN-KILDE:SLUTT-->")[0])
+        side = en.kalender_side_en(data, dag)
+        hoved = side.split("<main", 1)[1].split("</main>", 1)[0]
+        for tagg in ("h1", "h2", "h3", "th", "table", "section", "details", "li", "tr"):
+            with self.subTest(tagg=tagg):
+                self.assertEqual(len(re.findall(rf"<{tagg}\b", hoved)), len(re.findall(rf"<{tagg}\b", nb)))
+        self.assertEqual(re.findall(r'data-kol="(\w+)"', hoved), re.findall(r'data-kol="(\w+)"', nb))
+        self.assertIn('id="kal-kontroller"', hoved)
+        self.assertIn('src="/assets/utbyttekalender.js"', side)
+        self.assertIn('"@type": "FAQPage"', side)
+        self.assertNotIn("<!--N:exdato--><!--/N-->", side)   # tallene er fylt
+        # Skriptet filtrerer på ordene i radene, så de må være de samme som i listene der.
+        with open(os.path.join(ROT, "assets", "utbyttekalender.js"), encoding="utf-8") as f:
+            js = f.read()
+        for norsk_ord, engelsk_ord in en.FREKVENS_EN.items():
+            self.assertIn(f"'{norsk_ord}'", js)
+            self.assertIn(f"'{engelsk_ord}'", js)
+
     def test_aaret_folger_den_norske_siden(self):
         self.assertEqual(en.kalenderaar_en(datetime.date(2026, 11, 30)), "2026")
         self.assertEqual(en.kalenderaar_en(datetime.date(2026, 12, 1)), "2026 and 2027")
@@ -453,7 +480,8 @@ class TestKalenderEn(unittest.TestCase):
         side = en.kalender_side_en(data, dag)
         fjor = fs.kalender_fjorrader(data, dag)
         self.assertGreater(len(fjor), 200)
-        self.assertEqual(side.count("<tr><td"), len(fs.kalender_rader(data, dag)) + len(fjor))
+        self.assertEqual((side.count("<tr data-ticker="), side.count("<tr><td")),
+                         (len(fs.kalender_rader(data, dag)), len(fjor)))
         self.assertIn("All ex-dividend dates 2027</h2>", side)
         self.assertIn('href="#kal-fjor-tittel"', side)
         self.assertNotIn("kal-fjor-tittel", en.kalender_side_en(data, datetime.date(2027, 6, 1)))
