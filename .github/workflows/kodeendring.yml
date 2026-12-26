@@ -24,6 +24,7 @@ on:
       - "scripts/sektortekster.py"
       - "scripts/oppdater_hendelser.py"
       - "scripts/kvartalsrapport.py"
+      - "scripts/delingsbilder.py"
       - "data/tickers.json"
       # Datajobben selv: en rettelse av den skal vises på første kjøring, ikke
       # på neste planlagte.

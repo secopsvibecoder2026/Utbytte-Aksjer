@@ -692,9 +692,12 @@ def _kropp(sti_en, innhold, ramme=True):
 
 
 def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
-              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript=""):
+              adsense=True, ekstra_head="", ekstra_ld=None, ramme=True, ekstra_skript="", aksje=None):
     """Hele den engelske siden rundt `innhold` (det som står i .wrap etter brødsmulen)."""
     kanonisk = f"https://exday.no{sti_en}"
+    import delingsbilder
+    bilde = (delingsbilder.bilde_meta(aksje, sprak="en")[0] if aksje
+             else f'<meta property="og:image" content="{delingsbilder.FELLES}"/>')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": kanonisk, "url": kanonisk, "name": tittel,
          "description": beskr, "inLanguage": "en"}, ld_smule] + list(ekstra_ld or [])}
@@ -717,7 +720,8 @@ def _dokument(tittel, beskr, sti_en, sti_nb, ld_smule, innhold, aksjeside=False,
   <meta property="og:description" content="{html.escape(beskr)}"/>
   <meta property="og:url" content="{kanonisk}"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  {bilde}
+  <meta name="twitter:card" content="summary_large_image"/>
   <meta property="og:locale" content="en_GB"/>
   <meta property="og:locale:alternate" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
@@ -1041,7 +1045,7 @@ def rapport_side_en(a, rapporter):
     <a href="{url_en(ticker)}">{ticker} stock page</a>.</p>
   </div>"""
     return _dokument(tittel, beskr, url_rapporter_en(ticker), f"/aksjer/{ticker}/rapporter/", ld, innhold,
-                     ekstra_head=RAPPORT_STIL_EN)
+                     ekstra_head=RAPPORT_STIL_EN, aksje=a)
 
 
 def rapport_boks_en(a, alle):
@@ -1245,7 +1249,7 @@ def aksje_side_en(a, today, alle=None, sektor_aksjer=None):
     are on the <a href="{url_nb(ticker)}" hreflang="nb">Norwegian page for {ticker}</a>.</p>
   </div>"""
     return _dokument(tittel, beskr, url_en(ticker), url_nb(ticker), ld, innhold, aksjeside=True,
-                     ekstra_ld=[faq_ld] if faq_ld else None)
+                     ekstra_ld=[faq_ld] if faq_ld else None, aksje=a)
 
 
 OVERSIKT_TITTEL = "Norwegian dividend stocks: yields and ex-dates | exday.no"
@@ -3346,6 +3350,8 @@ def generer_engelske_sider(aksjer, root_dir, today):
     sektorer_map = {}
     for x in aksjer:
         sektorer_map.setdefault(x.get("sektor"), []).append(x)
+    import delingsbilder
+    delingsbilder.lag_bilder(med, root_dir, sprak="en")
     for a in med:
         mappe = os.path.join(ut, a["ticker"])
         os.makedirs(mappe, exist_ok=True)
