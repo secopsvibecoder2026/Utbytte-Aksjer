@@ -19,6 +19,7 @@ const PRECACHE = [
   '/assets/storage.js',
   '/assets/ui.js',
   '/assets/fire.js',
+  '/assets/huslan.js',
   '/assets/faner.js',
   '/assets/utbytteskatt.js',
   '/assets/forside-sok.js',

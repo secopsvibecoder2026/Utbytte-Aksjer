@@ -5422,70 +5422,25 @@ function beregnHuslaan() {
   const avkPct    = parseFloat(document.getElementById('hl-avkastning').value)|| 8;
   const berAr     = parseInt(document.getElementById('hl-ar').value)          || 10;
 
-  const rM     = rentePct / 100 / 12;
-  const nMnd   = lopetid * 12;
-  const berMnd = Math.min(berAr * 12, nMnd);
-
-  // Annuitetsbeløp (månedlig terminbeløp uten ekstra)
-  const stdBetaling = rM > 0
-    ? restgjeld * rM / (1 - Math.pow(1 + rM, -nMnd))
-    : restgjeld / nMnd;
-
-  // Option A: simuler amortisering med og uten ekstra innbetaling
-  let balBase = restgjeld, balExtra = restgjeld;
-  let renteBase = 0, renteExtra = 0;
-  let maanederSpart = 0;
-  for (let m = 0; m < berMnd; m++) {
-    if (balBase > 0.01) {
-      const ri = balBase * rM;
-      renteBase += ri;
-      balBase = Math.max(0, balBase - (stdBetaling - ri));
-    }
-    if (balExtra > 0.01) {
-      const ri = balExtra * rM;
-      renteExtra += ri;
-      balExtra = Math.max(0, balExtra - (stdBetaling + ekstra - ri));
-      if (balExtra === 0 && maanederSpart === 0) maanederSpart = berMnd - m;
-    }
-  }
-  const sparRenteGross = renteBase - renteExtra;
-  const sparRenteNetto = sparRenteGross * (1 - KAPITALSKATT);
-  const balReduksjon   = balBase - balExtra;
-  const totalA         = sparRenteNetto;
-
-  // Option B: månedlig investering med renters rente
-  const avkM = avkPct / 100 / 12;
-  let pf = 0;
-  for (let m = 0; m < berMnd; m++) {
-    pf = (pf + ekstra) * (1 + avkM);
-  }
-  const totInnbetalt  = ekstra * berMnd;
-  const gevinst       = pf - totInnbetalt;
-  const gevinstNetto  = gevinst * (1 - SKATTESATS);
-  const pfNetto       = totInnbetalt + gevinstNetto;
-  const totalB        = gevinstNetto;
-
-  // Effektive rater
-  const effA = rentePct * (1 - KAPITALSKATT);
-  const effB = avkPct   * (1 - SKATTESATS);
+  // Regnestykket ligger i assets/huslan.js og deles med /verktoy/huslan-vs-investering/.
+  const inn = { restgjeld, rentePct, lopetid, ekstra, avkPct, berAr };
+  const r = huslanBeregn(inn), grense = huslanGrense(inn);
 
   const fmtKr = v => Math.round(v).toLocaleString('nb-NO') + ' kr';
 
-  document.getElementById('hl-A-rente').textContent  = fmtKr(sparRenteNetto);
-  document.getElementById('hl-A-gjeld').textContent  = fmtKr(balReduksjon);
-  document.getElementById('hl-A-total').textContent  = fmtKr(totalA);
-  document.getElementById('hl-A-eff').textContent    = `Effektiv rente etter rentefradrag: ${fmtPst(effA, 2)} p.a.`;
+  document.getElementById('hl-A-rente').textContent  = fmtKr(r.spartRente);
+  document.getElementById('hl-A-gjeld').textContent  = fmtKr(r.redusertGjeld);
+  document.getElementById('hl-A-total').textContent  = fmtKr(r.spartRente);
+  document.getElementById('hl-A-eff').textContent    = `Rente etter fradrag: ${fmtPst(r.effRente, 2)} i året`;
 
-  document.getElementById('hl-B-verdi').textContent   = fmtKr(pfNetto);
-  document.getElementById('hl-B-gevinst').textContent = fmtKr(gevinstNetto);
-  document.getElementById('hl-B-total').textContent   = fmtKr(totalB);
-  document.getElementById('hl-B-eff').textContent     = `Forventet netto avkastning etter skatt: ${fmtPst(effB, 2)} p.a.`;
+  document.getElementById('hl-B-verdi').textContent   = fmtKr(r.pfNetto);
+  document.getElementById('hl-B-gevinst').textContent = fmtKr(r.gevinst);
+  document.getElementById('hl-B-total').textContent   = fmtKr(r.gevinst);
+  document.getElementById('hl-B-eff').textContent     = `Avkastning etter skatt: ${fmtPst(r.effAvkastning, 2)} i året`;
 
-  // Breakeven og verdikt
-  const breakeven = (avkPct * (1 - SKATTESATS) / (1 - KAPITALSKATT)).toFixed(2).replace('.', ',');
   const vEl  = document.getElementById('hl-verdict');
-  const diff = Math.abs(totalA - totalB);
-  if (totalA >= totalB) {
+  const diff = Math.abs(r.fordelInvestering);
+  if (r.fordelInvestering <= 0) {
     vEl.className = 'rounded-xl p-4 text-center space-y-1 border hl-verdict-laan';
     vEl.innerHTML = `<p class="text-sm font-bold text-slate-700 dark:text-slate-400">Nedbetaling av lån lønner seg best</p>
       <p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>${fmtKr(diff)}</strong> bedre stilt enn ved investering over ${berAr} år</p>`;
@@ -5495,16 +5450,16 @@ function beregnHuslaan() {
       <p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>${fmtKr(diff)}</strong> bedre stilt enn ved nedbetaling over ${berAr} år</p>`;
   }
 
-  // Detaljer
-  const tidligFerdigTekst = maanederSpart > 0
-    ? ` · Lånet nedbetalt <strong>${Math.round(maanederSpart/12 * 10)/10} år</strong> tidligere`
+  const tidligFerdig = r.maanederSpart > 0
+    ? `<p>Lånet er nedbetalt <strong>${fmtTall(r.maanederSpart / 12, 1)} år</strong> før perioden er over. Pengene du da får til overs, er ikke regnet med, så nedbetaling er bedre enn tallet viser.</p>`
     : '';
   document.getElementById('hl-detaljer').innerHTML =
-    `<p><strong>Forutsetninger:</strong> Rentefradrag 22&nbsp;%, investeringsskatt 37,84&nbsp;% (skjermingsfradrag ikke inkludert — faktisk skatt kan bli noe lavere)</p>` +
-    `<p>Beregnet terminbeløp: ${fmtKr(stdBetaling)}/mnd &nbsp;·&nbsp; Ekstra innbetalt totalt: ${fmtKr(totInnbetalt)}${tidligFerdigTekst}</p>` +
-    `<p>Restgjeld etter ${berAr} år — uten ekstra: ${fmtKr(balBase)} &nbsp;·&nbsp; med ekstra: ${fmtKr(balExtra)}</p>` +
-    `<p>Portefølje bruttoverdi: ${fmtKr(pf)} &nbsp;·&nbsp; Netto etter skatt: ${fmtKr(pfNetto)}</p>` +
-    `<p>Break-even lånerente: <strong>${breakeven}&nbsp;%</strong>. Over den lønner nedbetaling seg fremfor ${String(avkPct).replace('.', ',')}&nbsp;% avkastning på investeringen.</p>`;
+    `<p><strong>Forutsetninger:</strong> Rentefradrag 22&nbsp;%, skatt på gevinsten 37,84&nbsp;%, uten skjermingsfradrag</p>` +
+    `<p>Terminbeløp: ${fmtKr(r.termin)}/mnd &nbsp;·&nbsp; Ekstra innbetalt: ${fmtKr(r.innbetalt)}</p>` +
+    `<p>Restgjeld etter ${berAr} år uten ekstra: ${fmtKr(r.restUten)} &nbsp;·&nbsp; med ekstra: ${fmtKr(r.restMed)}</p>` +
+    `<p>Portefølje før skatt: ${fmtKr(r.pf)} &nbsp;·&nbsp; etter skatt: ${fmtKr(r.pfNetto)}</p>` +
+    tidligFerdig +
+    `<p>De to går likt når lånerenten er <strong>${grense === null ? 'over 30&nbsp;%' : fmtPst(grense, 2)}</strong>. Over den lønner nedbetaling seg.</p>`;
 
   document.getElementById('hl-resultat').classList.remove('hidden');
 }

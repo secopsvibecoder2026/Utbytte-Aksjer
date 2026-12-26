@@ -54,7 +54,6 @@ function skjermingsrenteFor(aar) {
   return { sats: SKJERMINGSRENTER[siste], fastsatt: false, aar: siste };
 }
 const SKATTESATS      = 0.3784; // 37,84 % effektiv skatt på aksjeutbytte/-gevinst (aksjonærmodellen: 22 % × 1,72)
-const KAPITALSKATT    = 0.22;   // 22 % skatt på renteinntekter / verdi av rentefradrag
 
 // ── PROFIL ─────────────────────────────────────────────────────────────────
 function hentProfil() {

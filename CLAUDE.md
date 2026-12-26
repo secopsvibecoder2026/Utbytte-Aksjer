@@ -8952,3 +8952,21 @@ the same answer.
   selskapsskatt» (it is the rate on ordinary income).
 
 Tests: `tests/fire.test.js` (5).
+
+## The mortgage calculator finds its own limit (2026-12-26)
+
+The page said investing gave 120 000 to 130 000 kroner more with the standard
+figures; the calculator above it said 45 347. The stated break-even rate, 6,38 %,
+was a rule of thumb (return × 0,6216 / 0,78) that does not see that the tax on
+shares is paid at the end. At 6,4 % the calculator said investing won.
+
+- **`assets/huslan.js`** (`huslanBeregn()`, `huslanGrense()`) is used by the page
+  and the app. The limit is found by running the same calculation until the two
+  are equal: 6,79 % over ten years at 8 %.
+- Figures in the text sit in `<span data-hl="rate,return,years" data-felt="…">`
+  and are recalculated by a test, as on the FIRE page.
+- **Known limit, now stated on the page:** when the loan is repaid before the
+  period ends, the money that is freed is not counted, so repayment is better
+  than the figure shows.
+
+Tests: `tests/huslan.test.js` (5).
