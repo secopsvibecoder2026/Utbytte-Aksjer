@@ -40,58 +40,57 @@
   <meta property="og:locale" content="en_GB"/>
   <meta property="og:locale:alternate" content="nb_NO"/>
   <meta property="og:site_name" content="exday.no"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/report-calendar/", "url": "https://exday.no/en/report-calendar/", "name": "Oslo Børs report calendar 2026: quarterly results | exday.no", "description": "When the companies on Oslo Børs publish their quarterly results, month by month, with dividend yield and ex-dividend dates for each stock.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Report calendar", "item": "https://exday.no/en/report-calendar/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a report calendar?", "acceptedAnswer": {"@type": "Answer", "text": "A report calendar shows when the companies on Oslo Børs publish their quarterly and annual results. The dates come from the companies' own financial calendars, which they announce to the exchange in advance."}}, {"@type": "Question", "name": "When do companies on Oslo Børs report?", "acceptedAnswer": {"@type": "Answer", "text": "The reporting season is short and busy. Fourth-quarter and annual results come in February, the first quarter in April and May, the second quarter in July and August, and the third quarter in October and November. Outside these periods there are very few reports."}}, {"@type": "Question", "name": "Why does the report date matter for dividends?", "acceptedAnswer": {"@type": "Answer", "text": "Because the dividend is usually announced in the same release as the results. The amount, the ex-dividend date and the payment date become known there. The report date tells you when the next dividend is likely to be decided, while the ex-dividend date only confirms something already approved."}}, {"@type": "Question", "name": "Are the dates confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "The dates are taken from the companies' announced financial calendars and are the same as those reported to Oslo Børs. Companies can still move a date, and sometimes do. If the date matters to you, check it on the company's investor page."}}, {"@type": "Question", "name": "Does a weak quarterly report mean the dividend will be cut?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Many Norwegian companies pay a dividend through weak years, and a single quarter says little on its own. What matters is whether the company pays out more than it earns over time, and what it says about its dividend policy."}}, {"@type": "Question", "name": "How often is the report calendar updated?", "acceptedAnswer": {"@type": "Answer", "text": "The page is rebuilt every time the data is updated, several times each trading day. New report dates appear as soon as the company has announced them."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/report-calendar/", "url": "https://exday.no/en/report-calendar/", "name": "Oslo Børs report calendar 2026: quarterly results | exday.no", "description": "When the companies on Oslo Børs publish their quarterly results, month by month, with dividend yield and ex-dividend dates for each stock.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Report calendar", "item": "https://exday.no/en/report-calendar/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a report calendar?", "acceptedAnswer": {"@type": "Answer", "text": "A report calendar shows when the companies on Oslo Børs publish their quarterly and annual results. The dates come from the companies' own financial calendars, which they announce to the exchange in advance."}}, {"@type": "Question", "name": "When do companies on Oslo Børs report?", "acceptedAnswer": {"@type": "Answer", "text": "The reporting season is short and busy. Fourth-quarter and annual results come in February, the first quarter in April and May, the second quarter in July and August, and the third quarter in October and November. Outside these periods there are very few reports."}}, {"@type": "Question", "name": "Why does the report date matter for dividends?", "acceptedAnswer": {"@type": "Answer", "text": "Because the dividend is usually announced in the same release as the results. The amount, the ex-dividend date and the payment date become known there. The report date therefore tells you when the next dividend is likely to be decided, while the ex-dividend date only confirms something already approved."}}, {"@type": "Question", "name": "Are the dates confirmed?", "acceptedAnswer": {"@type": "Answer", "text": "The dates are taken from the companies' announced financial calendars and are the same as those reported to Oslo Børs. Companies can still move a date, and sometimes do. If the date matters to you, check it on the company's own investor page."}}, {"@type": "Question", "name": "Does a weak quarterly report mean the dividend will be cut?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Many Norwegian companies pay a dividend through weak years, and a single quarter says little on its own. What matters is whether the company pays out more than it earns over time, and what it says itself about its dividend policy."}}, {"@type": "Question", "name": "How often is the report calendar updated?", "acceptedAnswer": {"@type": "Answer", "text": "The page is rebuilt every time the data is updated, several times each trading day. New report dates appear as soon as the company has announced them."}}]}]}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
   <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
+*,*::before,*::after { box-sizing: border-box; }
+body { margin:0; font-family: "Inter", system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; background:#f9fafb; color:#111827; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { margin:0 0 0.5rem; }
+.sub { color:#6b7280; font-size:0.92rem; margin:0 0 1.25rem; }
+.hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.75rem; }
+.hopp a { font-size:0.8rem; border:1px solid #e5e7eb; background:#fff; border-radius:9999px; padding:0.25rem 0.75rem; text-decoration:none; color:#374151; }
+.hopp a:hover { border-color:#2f7352; color:#275f45; }
+.liste-analyse h2 { font-size:1.15rem; font-weight:700; margin:1.75rem 0 0.6rem; }
+.liste-analyse p { margin:0 0 0.9rem; line-height:1.75; font-size:0.95rem; }
+section h2 { font-size:1.15rem; margin:2rem 0 0.6rem; }
+.antall { font-size:0.78rem; font-weight:500; color:#6b7280; margin-left:0.4rem; }
+/* Tabellene er tette aksjetabeller (.tett-tabell i style.css, 06.12.2026). */
+details { border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; padding:0.85rem 1rem; margin-bottom:0.6rem; }
+summary { font-weight:600; cursor:pointer; }
+details p { margin:0.6rem 0 0; font-size:0.92rem; color:#4b5563; }
+.cta { margin-top:2rem; border-radius:0.75rem; padding:1.25rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
+.cta a { display:inline-block; background:#2f7352; color:#fff !important; font-weight:600; padding:0.65rem 1.5rem; border-radius:0.5rem; margin-top:0.5rem; text-decoration:none; }
+.cta a:hover { background:#275f45; }
+.updated { font-size:0.78rem; text-align:right; margin-top:1rem; color:#6b7280; }
+.nylig { list-style:none; padding:0; margin:0 0 1rem; border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; }
+.nylig li { padding:0.5rem 0.75rem; border-top:1px solid #f3f4f6; font-size:0.9rem; }
+.nylig li:first-child { border-top:0; }
+.nylig .dag { display:inline-block; min-width:6.5rem; color:#6b7280; font-size:0.82rem; }
+.alle-liste { list-style:none; padding:0; margin:0.75rem 0 0; columns:2 14rem; column-gap:1.5rem; font-size:0.9rem; }
+.alle-liste li { break-inside:avoid; }
+.alle-liste a { display:inline-flex; align-items:center; min-height:44px; }
+a { color:#2f7352; }
 
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+.dark body { background:#030712; color:#f3f4f6; }
+.dark .sub { color:#9ca3af; }
+.dark a { color:#6fa98a; }
+.dark .hopp a { background:#111827; border-color:#1f2937; color:#d1d5db; }
+.dark .hopp a:hover { border-color:#6fa98a; color:#6fa98a; }
+.hopp a { display:inline-flex; align-items:center; min-height:44px; border-width:7px 0; border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #e5e7eb; }
+.hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
+.dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
+.dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
+details > summary { margin:-0.85rem -1rem; padding:0.85rem 1rem; }
+.dark .antall, .dark .updated { color:#9ca3af; }
+.dark details { background:#111827; border-color:#1f2937; }
+.dark details p { color:#9ca3af; }
+.dark .cta { background:#0f251b; border-color:#214d39; }
+.dark .cta a { background:#2f7352; }
+.dark .nylig { background:#111827; border-color:#1f2937; }
+.dark .nylig li { border-color:#1f2937; }
+.dark .nylig .dag { color:#9ca3af; }
   </style>
 </head>
 <body>
@@ -153,18 +152,1052 @@
 <div class="wrap">
 <main>
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Report calendar</span></nav>
-  <h1 class="side-h1">Oslo Børs report calendar 2026</h1>
-  <p class="ingress les">When do the companies publish their results? Every known report date for
-  the Norwegian dividend stocks we follow, month by month, with the dividend yield and ex-dividend
-  date alongside. Updated every trading day.</p>
+  <h1 class="side-h1">Report calendar 2026: quarterly reports on Oslo Børs</h1>
+  <p class="sub les">When do the companies publish their figures? Every known report date for Norwegian stocks, month by month, with the dividend yield and ex-dividend date alongside. Updated every trading day.</p>
   <dl class="tallruter tallruter-n3" aria-label="The report calendar in figures"><div class="tallrute"><dt>Upcoming reports</dt><dd>137</dd></div><div class="tallrute"><dt>Companies</dt><dd>137</dd></div><div class="tallrute"><dt>Months</dt><dd>4</dd></div></dl>
-  <nav class="en-hopp" aria-label="Jump to month"><a href="#month-2027-01">Jan 2027</a><a href="#month-2027-02">Feb 2027</a><a href="#month-2027-03">Mar 2027</a><a href="#month-2027-04">Apr 2027</a></nav>
-  <div class="les liste-tekst"><h2>The reporting season right now</h2><p>We know 137 report dates for 137 companies on Oslo Børs and Euronext Growth. 130 of them (95%) fall in February and March, and February alone has 118. The largest group that month is financials, with 27 reports. The reporting season on Oslo Børs is short and busy: the exchange goes from almost no releases to over a hundred within a few weeks, and then quiet again.</p><h2>Why the report date matters more than the ex-dividend date</h2><p>A company rarely announces its dividend on its own. The amount, the ex-dividend date and the payment date usually come in the same release as the quarterly or annual results. That makes the report date the one that tells you something about the future, while the ex-dividend date only confirms what has already been decided.</p><p>The coverage shows it: 123 companies we follow pay a dividend, but only 3 have a confirmed ex-dividend date right now. The rest are waiting for the report below. To know when the next dividend is likely to be announced, follow this page rather than the dividend calendar.</p><h2>What to look for</h2><p>For a dividend investor, three things in a quarterly report decide whether the dividend holds: cash flow from operations, debt, and what the company itself says about its dividend policy. Falling earnings are not a warning in themselves, since many Norwegian companies pay through weak years. But a company that pays out more than it earns over time has to borrow or cut. The payout ratio is the quickest measure of how close a company is to that line.</p></div>
-  <section id="month-2027-01"><h2>January 2027 <span class="note">6 reports</span></h2><div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in January 2027"><thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th></tr></thead><tbody><tr><td><a href="/en/stocks/KID/"><span class="tett-ticker">KID</span><span class="tett-navn">Kid</span></a></td><td>Mon 11 Jan</td><td class="tall tett-yield">3.40%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td></tr><tr><td><a href="/en/stocks/EPR/"><span class="tett-ticker">EPR</span><span class="tett-navn">Europris</span></a></td><td>Wed 27 Jan</td><td class="tall tett-yield">4.46%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td></tr><tr><td><a href="/en/stocks/GJF/"><span class="tett-ticker">GJF</span><span class="tett-navn">Gjensidige Forsikring</span></a></td><td>Wed 27 Jan</td><td class="tall tett-yield">3.39%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/PARB/"><span class="tett-ticker">PARB</span><span class="tett-navn">Pareto Bank</span></a></td><td>Thu 28 Jan</td><td class="tall tett-yield">16.00%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/PROT/"><span class="tett-ticker">PROT</span><span class="tett-navn">Protector Forsikring</span></a></td><td>Thu 28 Jan</td><td class="tall tett-yield">4.16%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SCATC/"><span class="tett-ticker">SCATC</span><span class="tett-navn">Scatec</span></a></td><td>Fri 29 Jan</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/renewable-energy/">Renewable energy</a></td></tr></tbody></table></div></section><section id="month-2027-02"><h2>February 2027 <span class="note">118 reports</span></h2><div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in February 2027"><thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th></tr></thead><tbody><tr><td><a href="/en/stocks/OKEA/"><span class="tett-ticker">OKEA</span><span class="tett-navn">OKEA</span></a></td><td>Tue 2 Feb</td><td class="tall tett-yield">4.14%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/aksjer/STST/" hreflang="nb"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers (Norwegian page)</span></a></td><td>Tue 2 Feb</td><td class="tall tett-yield">11.46%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/BRG/"><span class="tett-ticker">BRG</span><span class="tett-navn">Borregaard</span></a></td><td>Wed 3 Feb</td><td class="tall tett-yield">2.93%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td></tr><tr><td><a href="/en/stocks/EQNR/"><span class="tett-ticker">EQNR</span><span class="tett-navn">Equinor</span></a></td><td>Wed 3 Feb</td><td class="tall tett-yield">4.03%</td><td>15 Feb 2027</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/NOD/"><span class="tett-ticker">NOD</span><span class="tett-navn">Nordic Semiconductor</span></a></td><td>Wed 3 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/TEL/"><span class="tett-ticker">TEL</span><span class="tett-navn">Telenor</span></a></td><td>Wed 3 Feb</td><td class="tall tett-yield">6.95%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/telecommunications/">Telecommunications</a></td></tr><tr><td><a href="/en/stocks/DNB/"><span class="tett-ticker">DNB</span><span class="tett-navn">DNB Bank</span></a></td><td>Thu 4 Feb</td><td class="tall tett-yield">5.64%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/DNO/"><span class="tett-ticker">DNO</span><span class="tett-navn">DNO</span></a></td><td>Thu 4 Feb</td><td class="tall tett-yield">7.11%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/SNI/"><span class="tett-ticker">SNI</span><span class="tett-navn">Stolt-Nielsen</span></a></td><td>Thu 4 Feb</td><td class="tall tett-yield">5.77%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/SBNOR/"><span class="tett-ticker">SBNOR</span><span class="tett-navn">Sparebanken Norge</span></a></td><td>Fri 5 Feb</td><td class="tall tett-yield">5.85%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SKUE/"><span class="tett-ticker">SKUE</span><span class="tett-navn">Skue Sparebank</span></a></td><td>Mon 8 Feb</td><td class="tall tett-yield">6.36%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/ATEA/"><span class="tett-ticker">ATEA</span><span class="tett-navn">Atea</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">3.95%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/ELO/"><span class="tett-ticker">ELO</span><span class="tett-navn">Elopak</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">3.55%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/KMAR/" hreflang="nb"><span class="tett-ticker">KMAR</span><span class="tett-navn">Kongsberg Maritime (Norwegian page)</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/MULTI/" hreflang="nb"><span class="tett-ticker">MULTI</span><span class="tett-navn">Multiconsult (Norwegian page)</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">3.70%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/ROMER/" hreflang="nb"><span class="tett-ticker">ROMER</span><span class="tett-navn">Romerike Sparebank (Norwegian page)</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">6.95%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SATS/"><span class="tett-ticker">SATS</span><span class="tett-navn">SATS</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">2.97%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td></tr><tr><td><a href="/en/stocks/VAR/"><span class="tett-ticker">VAR</span><span class="tett-navn">Vår Energi</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">12.41%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/WAWI/"><span class="tett-ticker">WAWI</span><span class="tett-navn">Wallenius Wilhelmsen</span></a></td><td>Tue 9 Feb</td><td class="tall tett-yield">5.27%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/ABG/"><span class="tett-ticker">ABG</span><span class="tett-navn">ABG Sundal Collier</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">7.94%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/AKRBP/"><span class="tett-ticker">AKRBP</span><span class="tett-navn">Aker BP</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">7.90%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/AURG/"><span class="tett-ticker">AURG</span><span class="tett-navn">Aurskog Sparebank</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">6.42%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/BIEN/"><span class="tett-ticker">BIEN</span><span class="tett-navn">Bien Sparebank</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">3.99%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/ENTR/"><span class="tett-ticker">ENTR</span><span class="tett-navn">Entra</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">1.02%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td></tr><tr><td><a href="/en/stocks/GENT/"><span class="tett-ticker">GENT</span><span class="tett-navn">Gentian Diagnostics</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">1.32%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td></tr><tr><td><a href="/en/stocks/HSHP/"><span class="tett-ticker">HSHP</span><span class="tett-navn">Himalaya Shipping</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">12.19%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/HAUTO/"><span class="tett-ticker">HAUTO</span><span class="tett-navn">Höegh Autoliners</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">9.20%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/MOWI/"><span class="tett-ticker">MOWI</span><span class="tett-navn">Mowi</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">3.75%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/ODF/"><span class="tett-ticker">ODF</span><span class="tett-navn">Odfjell (A shares)</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">7.45%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/aksjer/ODFB/" hreflang="nb"><span class="tett-ticker">ODFB</span><span class="tett-navn">Odfjell (B shares) (Norwegian page)</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">7.53%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/ORK/"><span class="tett-ticker">ORK</span><span class="tett-navn">Orkla</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">3.60%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td></tr><tr><td><a href="/en/stocks/NONG/"><span class="tett-ticker">NONG</span><span class="tett-navn">SpareBank 1 Nord-Norge</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">4.57%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SNOR/"><span class="tett-ticker">SNOR</span><span class="tett-navn">SpareBank 1 Nordmøre</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">5.98%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SOAG/"><span class="tett-ticker">SOAG</span><span class="tett-navn">SpareBank 1 Østfold Akershus</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">5.27%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SPOG/"><span class="tett-ticker">SPOG</span><span class="tett-navn">Sparebanken Øst</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">9.82%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/STB/"><span class="tett-ticker">STB</span><span class="tett-navn">Storebrand</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">2.60%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/VEND/"><span class="tett-ticker">VEND</span><span class="tett-navn">Vend Marketplaces</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">1.06%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td></tr><tr><td><a href="/en/stocks/VVL/"><span class="tett-ticker">VVL</span><span class="tett-navn">Voss Veksel- og Landmandsbank</span></a></td><td>Wed 10 Feb</td><td class="tall tett-yield">3.99%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/BEWI/"><span class="tett-ticker">BEWI</span><span class="tett-navn">BEWI</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/ELK/"><span class="tett-ticker">ELK</span><span class="tett-navn">Elkem</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td></tr><tr><td><a href="/en/stocks/HEX/"><span class="tett-ticker">HEX</span><span class="tett-navn">Hexagon Composites</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/JAREN/"><span class="tett-ticker">JAREN</span><span class="tett-navn">Jæren Sparebank</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">6.31%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/KIT/"><span class="tett-ticker">KIT</span><span class="tett-navn">Kitron</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">0.73%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/KOG/"><span class="tett-ticker">KOG</span><span class="tett-navn">Kongsberg Gruppen</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">0.54%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/MELG/"><span class="tett-ticker">MELG</span><span class="tett-navn">Melhus Sparebank</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">7.09%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/MORLD/"><span class="tett-ticker">MORLD</span><span class="tett-navn">Moreld</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">6.49%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/NORBT/"><span class="tett-ticker">NORBT</span><span class="tett-navn">NORBIT</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">2.62%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/NORCO/"><span class="tett-ticker">NORCO</span><span class="tett-navn">Norconsult</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">4.70%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/NSKOG/"><span class="tett-ticker">NSKOG</span><span class="tett-navn">Norske Skog</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td></tr><tr><td><a href="/en/stocks/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">4.18%</td><td>29 Dec 2026</td><td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td></tr><tr><td><a href="/en/stocks/ROGS/"><span class="tett-ticker">ROGS</span><span class="tett-navn">Rogaland Sparebank</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">7.80%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SBO/"><span class="tett-ticker">SBO</span><span class="tett-navn">Selvaag Bolig</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">3.28%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td></tr><tr><td><a href="/en/stocks/SOMA/"><span class="tett-ticker">SOMA</span><span class="tett-navn">Solstad Maritime</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">10.13%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/SOFF/"><span class="tett-ticker">SOFF</span><span class="tett-navn">Solstad Offshore</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">5.89%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/MING/"><span class="tett-ticker">MING</span><span class="tett-navn">SpareBank 1 SMN</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">6.12%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SB1NO/"><span class="tett-ticker">SB1NO</span><span class="tett-navn">SpareBank 1 Sør-Norge</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">5.33%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SBMO/"><span class="tett-ticker">SBMO</span><span class="tett-navn">Sparebanken Møre</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">6.20%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/TGS/"><span class="tett-ticker">TGS</span><span class="tett-navn">TGS</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">3.91%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/TINDE/"><span class="tett-ticker">TINDE</span><span class="tett-navn">Tinde Sparebank</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">4.45%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/VEI/"><span class="tett-ticker">VEI</span><span class="tett-navn">Veidekke</span></a></td><td>Thu 11 Feb</td><td class="tall tett-yield">4.56%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/AFG/"><span class="tett-ticker">AFG</span><span class="tett-navn">AF Gruppen</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">4.86%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/BOUV/"><span class="tett-ticker">BOUV</span><span class="tett-navn">Bouvet</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">5.36%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/ITERA/"><span class="tett-ticker">ITERA</span><span class="tett-navn">Itera</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">3.47%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/SNTIA/"><span class="tett-ticker">SNTIA</span><span class="tett-navn">Sentia</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">5.24%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/SOGN/"><span class="tett-ticker">SOGN</span><span class="tett-navn">Sogn Sparebank</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">7.53%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/HELG/"><span class="tett-ticker">HELG</span><span class="tett-navn">SpareBank 1 Helgeland</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">4.41%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SRHA/"><span class="tett-ticker">SRHA</span><span class="tett-navn">SpareBank 1 Ringerike Hadeland</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">5.74%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/SPOL/"><span class="tett-ticker">SPOL</span><span class="tett-navn">SpareBank 1 Østlandet</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">6.22%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/STRONG/"><span class="tett-ticker">STRONG</span><span class="tett-navn">Strongpoint</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/TOM/"><span class="tett-ticker">TOM</span><span class="tett-navn">TOMRA Systems</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">2.55%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/YAR/"><span class="tett-ticker">YAR</span><span class="tett-navn">Yara International</span></a></td><td>Fri 12 Feb</td><td class="tall tett-yield">5.44%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td></tr><tr><td><a href="/en/stocks/AKSO/"><span class="tett-ticker">AKSO</span><span class="tett-navn">Aker Solutions</span></a></td><td>Mon 15 Feb</td><td class="tall tett-yield">9.56%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/BAKKA/"><span class="tett-ticker">BAKKA</span><span class="tett-navn">Bakkafrost</span></a></td><td>Mon 15 Feb</td><td class="tall tett-yield">1.23%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/FFSB/"><span class="tett-ticker">FFSB</span><span class="tett-navn">Flekkefjord Sparebank</span></a></td><td>Mon 15 Feb</td><td class="tall tett-yield">5.55%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/AKER/"><span class="tett-ticker">AKER</span><span class="tett-navn">Aker</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">5.71%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/AFK/"><span class="tett-ticker">AFK</span><span class="tett-navn">Arendals Fossekompani (B shares)</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">1.59%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/renewable-energy/">Renewable energy</a></td></tr><tr><td><a href="/aksjer/ISLAX/" hreflang="nb"><span class="tett-ticker">ISLAX</span><span class="tett-navn">Icelandic Salmon (Norwegian page)</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/PEXIP/"><span class="tett-ticker">PEXIP</span><span class="tett-navn">Pexip</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">4.84%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/REACH/"><span class="tett-ticker">REACH</span><span class="tett-navn">Reach Subsea</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/SALM/"><span class="tett-ticker">SALM</span><span class="tett-navn">SalMar</span></a></td><td>Tue 16 Feb</td><td class="tall tett-yield">1.79%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/BINT/"><span class="tett-ticker">BINT</span><span class="tett-navn">Bevest</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/BNOR/" hreflang="nb"><span class="tett-ticker">BNOR</span><span class="tett-navn">BlueNord (Norwegian page)</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/GRONG/"><span class="tett-ticker">GRONG</span><span class="tett-navn">Grong Sparebank</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">6.22%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/NRC/"><span class="tett-ticker">NRC</span><span class="tett-navn">NRC</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/ENH/"><span class="tett-ticker">ENH</span><span class="tett-navn">SED Energy</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/SMOP/"><span class="tett-ticker">SMOP</span><span class="tett-navn">Smartoptics</span></a></td><td>Wed 17 Feb</td><td class="tall tett-yield">0.88%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/aksjer/ACR/" hreflang="nb"><span class="tett-ticker">ACR</span><span class="tett-navn">Axactor (Norwegian page)</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/DOF/"><span class="tett-ticker">DOF</span><span class="tett-navn">DOF</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">9.46%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/ENDUR/"><span class="tett-ticker">ENDUR</span><span class="tett-navn">Endúr</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">0.47%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/IWS/"><span class="tett-ticker">IWS</span><span class="tett-navn">Integrated Wind Solutions</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">5.59%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/NKR/"><span class="tett-ticker">NKR</span><span class="tett-navn">Nekkar</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/WSTEP/"><span class="tett-ticker">WSTEP</span><span class="tett-navn">Webstep</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">12.90%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/WWI/"><span class="tett-ticker">WWI</span><span class="tett-navn">Wilh. Wilhelmsen</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">2.94%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/WWIB/" hreflang="nb"><span class="tett-ticker">WWIB</span><span class="tett-navn">Wilh. Wilhelmsen B (Norwegian page)</span></a></td><td>Thu 18 Feb</td><td class="tall tett-yield">3.00%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/ALNG/"><span class="tett-ticker">ALNG</span><span class="tett-navn">ALNG</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/AUSS/"><span class="tett-ticker">AUSS</span><span class="tett-navn">Austevoll Seafood</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">7.27%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/GOD/"><span class="tett-ticker">GOD</span><span class="tett-navn">Goodtech</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">2.79%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/KCC/"><span class="tett-ticker">KCC</span><span class="tett-navn">Klaveness Combination Carriers</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">8.42%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/LSG/"><span class="tett-ticker">LSG</span><span class="tett-navn">Lerøy Seafood</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">5.71%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/OTEC/"><span class="tett-ticker">OTEC</span><span class="tett-navn">Otello</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td></tr><tr><td><a href="/en/stocks/VISTIN/"><span class="tett-ticker">VISTIN</span><span class="tett-navn">Vistin Pharma</span></a></td><td>Fri 19 Feb</td><td class="tall tett-yield">8.13%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td></tr><tr><td><a href="/aksjer/BWE/" hreflang="nb"><span class="tett-ticker">BWE</span><span class="tett-navn">BW Energy (Norwegian page)</span></a></td><td>Mon 22 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/OET/"><span class="tett-ticker">OET</span><span class="tett-navn">Okeanis Eco Tankers</span></a></td><td>Tue 23 Feb</td><td class="tall tett-yield">18.14%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/BOR/"><span class="tett-ticker">BOR</span><span class="tett-navn">Borgestad</span></a></td><td>Wed 24 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td></tr><tr><td><a href="/en/stocks/CAMBI/"><span class="tett-ticker">CAMBI</span><span class="tett-navn">Cambi</span></a></td><td>Wed 24 Feb</td><td class="tall tett-yield">1.22%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/EIOF/"><span class="tett-ticker">EIOF</span><span class="tett-navn">Eidesvik Offshore</span></a></td><td>Wed 24 Feb</td><td class="tall tett-yield">3.77%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/MPCC/"><span class="tett-ticker">MPCC</span><span class="tett-navn">MPC Container Ships</span></a></td><td>Wed 24 Feb</td><td class="tall tett-yield">6.90%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/PEN/"><span class="tett-ticker">PEN</span><span class="tett-navn">Panoro Energy</span></a></td><td>Wed 24 Feb</td><td class="tall tett-yield">5.12%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/en/stocks/AHTS/"><span class="tett-ticker">AHTS</span><span class="tett-navn">AHTS</span></a></td><td>Thu 25 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/EQVA/"><span class="tett-ticker">EQVA</span><span class="tett-navn">EQVA</span></a></td><td>Thu 25 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/KOA/"><span class="tett-ticker">KOA</span><span class="tett-navn">Kongsberg Automotive</span></a></td><td>Thu 25 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/aksjer/MAS/" hreflang="nb"><span class="tett-ticker">MAS</span><span class="tett-navn">Måsøval (Norwegian page)</span></a></td><td>Thu 25 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td></tr><tr><td><a href="/en/stocks/ODL/"><span class="tett-ticker">ODL</span><span class="tett-navn">Odfjell Drilling</span></a></td><td>Thu 25 Feb</td><td class="tall tett-yield">8.69%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/BMA/"><span class="tett-ticker">BMA</span><span class="tett-navn">Byggma</span></a></td><td>Fri 26 Feb</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td></tr><tr><td><a href="/en/stocks/FRO/"><span class="tett-ticker">FRO</span><span class="tett-navn">Frontline</span></a></td><td>Fri 26 Feb</td><td class="tall tett-yield">15.17%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/JIN/"><span class="tett-ticker">JIN</span><span class="tett-navn">Jinhui Shipping and Transportation</span></a></td><td>Fri 26 Feb</td><td class="tall tett-yield">2.50%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/NORAM/"><span class="tett-ticker">NORAM</span><span class="tett-navn">NorAm Drilling</span></a></td><td>Fri 26 Feb</td><td class="tall tett-yield">10.11%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/OTL/"><span class="tett-ticker">OTL</span><span class="tett-navn">Odfjell Technology</span></a></td><td>Fri 26 Feb</td><td class="tall tett-yield">9.61%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr></tbody></table></div></section><section id="month-2027-03"><h2>March 2027 <span class="note">12 reports</span></h2><div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in March 2027"><thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th></tr></thead><tbody><tr><td><a href="/en/stocks/BWLPG/"><span class="tett-ticker">BWLPG</span><span class="tett-navn">BW LPG</span></a></td><td>Mon 1 Mar</td><td class="tall tett-yield">14.89%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/BWO/"><span class="tett-ticker">BWO</span><span class="tett-navn">BW Offshore</span></a></td><td>Mon 1 Mar</td><td class="tall tett-yield">7.89%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/aksjer/HSPG/" hreflang="nb"><span class="tett-ticker">HSPG</span><span class="tett-navn">Høland og Setskog Sparebank (Norwegian page)</span></a></td><td>Tue 2 Mar</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/AASB/"><span class="tett-ticker">AASB</span><span class="tett-navn">Aasen Sparebank</span></a></td><td>Wed 3 Mar</td><td class="tall tett-yield">7.14%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td></tr><tr><td><a href="/en/stocks/MEDI/"><span class="tett-ticker">MEDI</span><span class="tett-navn">Medistim</span></a></td><td>Thu 4 Mar</td><td class="tall tett-yield">2.86%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td></tr><tr><td><a href="/en/stocks/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td><td>Tue 9 Mar</td><td class="tall tett-yield">10.24%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr><tr><td><a href="/en/stocks/AKAST/"><span class="tett-ticker">AKAST</span><span class="tett-navn">Akastor</span></a></td><td>Tue 16 Mar</td><td class="tall tett-yield">42.21%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/SWON/"><span class="tett-ticker">SWON</span><span class="tett-navn">SoftwareOne</span></a></td><td>Wed 17 Mar</td><td class="tall tett-yield">1.79%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td></tr><tr><td><a href="/en/stocks/GYL/"><span class="tett-ticker">GYL</span><span class="tett-navn">Gyldendal</span></a></td><td>Thu 18 Mar</td><td class="tall tett-yield">1.95%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td></tr><tr><td><a href="/en/stocks/MGN/"><span class="tett-ticker">MGN</span><span class="tett-navn">Magnora</span></a></td><td>Thu 18 Mar</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td></tr><tr><td><a href="/aksjer/CDLR/" hreflang="nb"><span class="tett-ticker">CDLR</span><span class="tett-navn">Cadeler (Norwegian page)</span></a></td><td>Tue 23 Mar</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr><tr><td><a href="/en/stocks/BORR/"><span class="tett-ticker">BORR</span><span class="tett-navn">Borr Drilling</span></a></td><td>Wed 24 Mar</td><td class="tall tett-yield">—</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td></tr></tbody></table></div></section><section id="month-2027-04"><h2>April 2027 <span class="note">1 report</span></h2><div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in April 2027"><thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dividend</th><th scope="col" class="k-sektor">Sector</th></tr></thead><tbody><tr><td><a href="/en/stocks/CMBTO/"><span class="tett-ticker">CMBTO</span><span class="tett-navn">CMB.TECH</span></a></td><td>Thu 15 Apr</td><td class="tall tett-yield">10.17%</td><td>—</td><td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td></tr></tbody></table></div></section>
-  <p class="note les">The yield is the annual dividend measured against today's share price. A dash
-  under Ex-dividend means no upcoming ex-dividend date is announced. Announced dividends are in the <a href="/en/dividend-calendar/">dividend calendar</a>.</p>
-  <section id="recently-published"><h2>Recently published, with a summary</h2><p>The results, the key figures and the dividend from each report, written from the company's own stock exchange notice.</p><ul class="nylig"><li><span class="dag">30 Nov 2026</span> <a href="/en/stocks/CAPT/reports/#2026-q3">Capital Tankers: Q3 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/ENH/reports/#2026-q3">SED Energy: Q3 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/PLSV/reports/#2026-q3">Paratus Energy Services: Q3 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/DELIA/reports/#2026-q3">Dellia: Q3 2026</a></li><li><span class="dag">26 Nov 2026</span> <a href="/en/stocks/JIN/reports/#2026-q3">Jinhui Shipping and Transportation: Q3 2026</a></li><li><span class="dag">25 Nov 2026</span> <a href="/en/stocks/MPCC/reports/#2026-q3">MPC Container Ships: Q3 2026</a></li><li><span class="dag">25 Nov 2026</span> <a href="/en/stocks/BWO/reports/#2026-q3">BW Offshore: Q3 2026</a></li><li><span class="dag">24 Nov 2026</span> <a href="/en/stocks/BWLPG/reports/#2026-q3">BW LPG: Q3 2026</a></li></ul><details class="alle-rapporter"><summary>All 135 companies with a report summary</summary><ul class="alle-liste"><li><a href="/en/stocks/AASB/reports/#2026-q3">Aasen Sparebank: Q3 2026</a></li><li><a href="/en/stocks/ABG/reports/#2026-q3">ABG Sundal Collier: Q3 2026</a></li><li><a href="/en/stocks/AFG/reports/#2026-q3">AF Gruppen: Q3 2026</a></li><li><a href="/en/stocks/AKAST/reports/#2026-q3">Akastor: Q3 2026</a></li><li><a href="/en/stocks/AKER/reports/#2026-q3">Aker: Q3 2026</a></li><li><a href="/en/stocks/AKRBP/reports/#2026-q3">Aker BP: Q3 2026</a></li><li><a href="/en/stocks/AKSO/reports/#2026-q3">Aker Solutions: Q3 2026</a></li><li><a href="/en/stocks/ALNG/reports/#2026-q3">ALNG: Q3 2026</a></li><li><a href="/en/stocks/AQUA/reports/#2026-q3">Aqualis: Q3 2026</a></li><li><a href="/en/stocks/AFK/reports/#2026-q3">Arendals Fossekompani (B shares): Q3 2026</a></li><li><a href="/en/stocks/ATEA/reports/#2026-q3">Atea: Q3 2026</a></li><li><a href="/en/stocks/AURG/reports/#2026-q3">Aurskog Sparebank: Q3 2026</a></li><li><a href="/en/stocks/AUSS/reports/#2026-q3">Austevoll Seafood: Q3 2026</a></li><li><a href="/en/stocks/B2I/reports/#2026-q3">B2 Impact: Q3 2026</a></li><li><a href="/en/stocks/BAKKA/reports/#2026-q3">Bakkafrost: Q3 2026</a></li><li><a href="/en/stocks/BINT/reports/#2026-q3">Bevest: Q3 2026</a></li><li><a href="/en/stocks/BEWI/reports/#2026-q3">BEWI: Q3 2026</a></li><li><a href="/en/stocks/BIEN/reports/#2026-q3">Bien Sparebank: Q3 2026</a></li><li><a href="/en/stocks/BONHR/reports/#2026-q3">Bonheur: Q3 2026</a></li><li><a href="/en/stocks/BOR/reports/#2026-q3">Borgestad: Q3 2026</a></li><li><a href="/en/stocks/BORR/reports/#2026-q3">Borr Drilling: Q3 2026</a></li><li><a href="/en/stocks/BRG/reports/#2026-q3">Borregaard: Q3 2026</a></li><li><a href="/en/stocks/BOUV/reports/#2026-q3">Bouvet: Q3 2026</a></li><li><a href="/en/stocks/BWLPG/reports/#2026-q3">BW LPG: Q3 2026</a></li><li><a href="/en/stocks/BWO/reports/#2026-q3">BW Offshore: Q3 2026</a></li><li><a href="/en/stocks/BMA/reports/#2026-q3">Byggma: Q3 2026</a></li><li><a href="/en/stocks/CAMBI/reports/#2026-q3">Cambi: Q3 2026</a></li><li><a href="/en/stocks/CAPT/reports/#2026-q3">Capital Tankers: Q3 2026</a></li><li><a href="/en/stocks/CMBTO/reports/#2026-q3">CMB.TECH: Q3 2026</a></li><li><a href="/en/stocks/DELIA/reports/#2026-q3">Dellia: Q3 2026</a></li><li><a href="/en/stocks/DNB/reports/#2026-q3">DNB Bank: Q3 2026</a></li><li><a href="/en/stocks/DNO/reports/#2026-q3">DNO: Q3 2026</a></li><li><a href="/en/stocks/DOF/reports/#2026-q3">DOF: Q3 2026</a></li><li><a href="/en/stocks/EIOF/reports/#2026-q3">Eidesvik Offshore: Q3 2026</a></li><li><a href="/en/stocks/ELK/reports/#2026-q3">Elkem: Q3 2026</a></li><li><a href="/en/stocks/ELO/reports/#2026-q3">Elopak: Q3 2026</a></li><li><a href="/en/stocks/ENDUR/reports/#2026-q3">Endúr: Q3 2026</a></li><li><a href="/en/stocks/ENTR/reports/#2026-q3">Entra: Q3 2026</a></li><li><a href="/en/stocks/EQNR/reports/#2026-q3">Equinor: Q3 2026</a></li><li><a href="/en/stocks/EQVA/reports/#2026-q3">EQVA: Q3 2026</a></li><li><a href="/en/stocks/EPR/reports/#2026-q3">Europris: Q3 2026</a></li><li><a href="/en/stocks/FFSB/reports/#2026-q3">Flekkefjord Sparebank: Q3 2026</a></li><li><a href="/en/stocks/FRO/reports/#2026-q3">Frontline: Q3 2026</a></li><li><a href="/en/stocks/GENT/reports/#2026-q3">Gentian Diagnostics: Q3 2026</a></li><li><a href="/en/stocks/GJF/reports/#2026-q3">Gjensidige Forsikring: Q3 2026</a></li><li><a href="/en/stocks/GOD/reports/#2026-q3">Goodtech: Q3 2026</a></li><li><a href="/en/stocks/GSF/reports/#2026-h1">Grieg Seafood: H1 2026</a></li><li><a href="/en/stocks/GRONG/reports/#2026-q3">Grong Sparebank: Q3 2026</a></li><li><a href="/en/stocks/GYL/reports/#2026-h1">Gyldendal: H1 2026</a></li><li><a href="/en/stocks/HAFNI/reports/#2026-q3">Hafnia: Q3 2026</a></li><li><a href="/en/stocks/HGSB/reports/#2026-q3">Haugesund Sparebank: Q3 2026</a></li><li><a href="/en/stocks/HEX/reports/#2026-q3">Hexagon Composites: Q3 2026</a></li><li><a href="/en/stocks/HSHP/reports/#2026-q3">Himalaya Shipping: Q3 2026</a></li><li><a href="/en/stocks/HUNT/reports/#2026-q3">Hunter: Q3 2026</a></li><li><a href="/en/stocks/HAUTO/reports/#2026-q3">Höegh Autoliners: Q3 2026</a></li><li><a href="/en/stocks/ITERA/reports/#2026-q3">Itera: Q3 2026</a></li><li><a href="/en/stocks/JIN/reports/#2026-q3">Jinhui Shipping and Transportation: Q3 2026</a></li><li><a href="/en/stocks/JAREN/reports/#2026-q3">Jæren Sparebank: Q3 2026</a></li><li><a href="/en/stocks/KID/reports/#2026-q3">Kid: Q3 2026</a></li><li><a href="/en/stocks/KIT/reports/#2026-q3">Kitron: Q3 2026</a></li><li><a href="/en/stocks/KCC/reports/#2026-q3">Klaveness Combination Carriers: Q3 2026</a></li><li><a href="/en/stocks/KOA/reports/#2026-q3">Kongsberg Automotive: Q3 2026</a></li><li><a href="/en/stocks/KOG/reports/#2026-q3">Kongsberg Gruppen: Q3 2026</a></li><li><a href="/en/stocks/LSG/reports/#2026-q3">Lerøy Seafood: Q3 2026</a></li><li><a href="/en/stocks/MGN/reports/#2026-q3">Magnora: Q3 2026</a></li><li><a href="/en/stocks/MEDI/reports/#2026-q3">Medistim: Q3 2026</a></li><li><a href="/en/stocks/MELG/reports/#2026-q3">Melhus Sparebank: Q3 2026</a></li><li><a href="/en/stocks/MORLD/reports/#2026-q3">Moreld: Q3 2026</a></li><li><a href="/en/stocks/MOWI/reports/#2026-q3">Mowi: Q3 2026</a></li><li><a href="/en/stocks/MPCC/reports/#2026-q3">MPC Container Ships: Q3 2026</a></li><li><a href="/en/stocks/NKR/reports/#2026-q3">Nekkar: Q3 2026</a></li><li><a href="/en/stocks/NISB/reports/#2026-q3">Nidaros Sparebank: Q3 2026</a></li><li><a href="/en/stocks/NORAM/reports/#2026-q3">NorAm Drilling: Q3 2026</a></li><li><a href="/en/stocks/NORBT/reports/#2026-q3">NORBIT: Q3 2026</a></li><li><a href="/en/stocks/NORCO/reports/#2026-q3">Norconsult: Q3 2026</a></li><li><a href="/en/stocks/NOD/reports/#2026-q3">Nordic Semiconductor: Q3 2026</a></li><li><a href="/en/stocks/NSKOG/reports/#2026-q3">Norske Skog: Q3 2026</a></li><li><a href="/en/stocks/NRC/reports/#2026-q3">NRC: Q3 2026</a></li><li><a href="/en/stocks/ODF/reports/#2026-q3">Odfjell (A shares): Q3 2026</a></li><li><a href="/en/stocks/ODL/reports/#2026-q3">Odfjell Drilling: Q3 2026</a></li><li><a href="/en/stocks/OTL/reports/#2026-q3">Odfjell Technology: Q3 2026</a></li><li><a href="/en/stocks/OKEA/reports/#2026-q3">OKEA: Q3 2026</a></li><li><a href="/en/stocks/OET/reports/#2026-q3">Okeanis Eco Tankers: Q3 2026</a></li><li><a href="/en/stocks/ORK/reports/#2026-q3">Orkla: Q3 2026</a></li><li><a href="/en/stocks/OTEC/reports/#2026-h1">Otello: H1 2026</a></li><li><a href="/en/stocks/PEN/reports/#2026-q3">Panoro Energy: Q3 2026</a></li><li><a href="/en/stocks/PLSV/reports/#2026-q3">Paratus Energy Services: Q3 2026</a></li><li><a href="/en/stocks/PARB/reports/#2026-q3">Pareto Bank: Q3 2026</a></li><li><a href="/en/stocks/PEXIP/reports/#2026-q3">Pexip: Q3 2026</a></li><li><a href="/en/stocks/POL/reports/#2026-q3">Polaris Media: Q3 2026</a></li><li><a href="/en/stocks/PUBLI/reports/#2026-q3">PPI Public Property Invest: Q3 2026</a></li><li><a href="/en/stocks/PROT/reports/#2026-q3">Protector Forsikring: Q3 2026</a></li><li><a href="/en/stocks/REACH/reports/#2026-q3">Reach Subsea: Q3 2026</a></li><li><a href="/en/stocks/ROGS/reports/#2026-q3">Rogaland Sparebank: Q3 2026</a></li><li><a href="/en/stocks/SALM/reports/#2026-q3">SalMar: Q3 2026</a></li><li><a href="/en/stocks/SATS/reports/#2026-q3">SATS: Q3 2026</a></li><li><a href="/en/stocks/SCATC/reports/#2026-q3">Scatec: Q3 2026</a></li><li><a href="/en/stocks/ENH/reports/#2026-q3">SED Energy: Q3 2026</a></li><li><a href="/en/stocks/SBO/reports/#2026-q3">Selvaag Bolig: Q3 2026</a></li><li><a href="/en/stocks/SNTIA/reports/#2026-q3">Sentia: Q3 2026</a></li><li><a href="/en/stocks/SKUE/reports/#2026-q3">Skue Sparebank: Q3 2026</a></li><li><a href="/en/stocks/SMOP/reports/#2026-q3">Smartoptics: Q3 2026</a></li><li><a href="/en/stocks/SWON/reports/#2026-q3">SoftwareOne: Q3 2026</a></li><li><a href="/en/stocks/SOGN/reports/#2026-q3">Sogn Sparebank: Q3 2026</a></li><li><a href="/en/stocks/SOMA/reports/#2026-q3">Solstad Maritime: Q3 2026</a></li><li><a href="/en/stocks/SOFF/reports/#2026-q3">Solstad Offshore: Q3 2026</a></li><li><a href="/en/stocks/HELG/reports/#2026-q3">SpareBank 1 Helgeland: Q3 2026</a></li><li><a href="/en/stocks/NONG/reports/#2026-q3">SpareBank 1 Nord-Norge: Q3 2026</a></li><li><a href="/en/stocks/SNOR/reports/#2026-q3">SpareBank 1 Nordmøre: Q3 2026</a></li><li><a href="/en/stocks/SRHA/reports/#2026-q3">SpareBank 1 Ringerike Hadeland: Q3 2026</a></li><li><a href="/en/stocks/MING/reports/#2026-q3">SpareBank 1 SMN: Q3 2026</a></li><li><a href="/en/stocks/SB1NO/reports/#2026-q3">SpareBank 1 Sør-Norge: Q3 2026</a></li><li><a href="/en/stocks/SOAG/reports/#2026-q3">SpareBank 1 Østfold Akershus: Q3 2026</a></li><li><a href="/en/stocks/SPOL/reports/#2026-q3">SpareBank 1 Østlandet: Q3 2026</a></li><li><a href="/en/stocks/SB68/reports/#2026-q3">SpareBank 68° Nord: Q3 2026</a></li><li><a href="/en/stocks/SBMO/reports/#2026-q3">Sparebanken Møre: Q3 2026</a></li><li><a href="/en/stocks/SBNOR/reports/#2026-q3">Sparebanken Norge: Q3 2026</a></li><li><a href="/en/stocks/SPOG/reports/#2026-q3">Sparebanken Øst: Q3 2026</a></li><li><a href="/en/stocks/SNI/reports/#2026-q3">Stolt-Nielsen: Q3 2026</a></li><li><a href="/en/stocks/STB/reports/#2026-q3">Storebrand: Q3 2026</a></li><li><a href="/en/stocks/TEL/reports/#2026-q3">Telenor: Q3 2026</a></li><li><a href="/en/stocks/TGS/reports/#2026-q3">TGS: Q3 2026</a></li><li><a href="/en/stocks/TINDE/reports/#2026-q3">Tinde Sparebank: Q3 2026</a></li><li><a href="/en/stocks/TOM/reports/#2026-q3">TOMRA Systems: Q3 2026</a></li><li><a href="/en/stocks/TRSB/reports/#2026-q3">Trøndelag Sparebank: Q3 2026</a></li><li><a href="/en/stocks/VEI/reports/#2026-q3">Veidekke: Q3 2026</a></li><li><a href="/en/stocks/VEND/reports/#2026-q3">Vend Marketplaces: Q3 2026</a></li><li><a href="/en/stocks/VISTIN/reports/#2026-q3">Vistin Pharma: Q3 2026</a></li><li><a href="/en/stocks/VVL/reports/#2026-q3">Voss Veksel- og Landmandsbank: Q3 2026</a></li><li><a href="/en/stocks/VAR/reports/#2026-q3">Vår Energi: Q3 2026</a></li><li><a href="/en/stocks/WAWI/reports/#2026-q3">Wallenius Wilhelmsen: Q3 2026</a></li><li><a href="/en/stocks/WSTEP/reports/#2026-q3">Webstep: Q3 2026</a></li><li><a href="/en/stocks/WEST/reports/#2026-h1">Western Bulk Chartering: H1 2026</a></li><li><a href="/en/stocks/WWI/reports/#2026-q3">Wilh. Wilhelmsen: Q3 2026</a></li><li><a href="/en/stocks/YAR/reports/#2026-q3">Yara International: Q3 2026</a></li></ul></details></section>
-  <div class="les en-faq"><h2>Frequently asked questions</h2><details><summary>What is a report calendar?</summary><p>A report calendar shows when the companies on Oslo Børs publish their quarterly and annual results. The dates come from the companies&#x27; own financial calendars, which they announce to the exchange in advance.</p></details><details><summary>When do companies on Oslo Børs report?</summary><p>The reporting season is short and busy. Fourth-quarter and annual results come in February, the first quarter in April and May, the second quarter in July and August, and the third quarter in October and November. Outside these periods there are very few reports.</p></details><details><summary>Why does the report date matter for dividends?</summary><p>Because the dividend is usually announced in the same release as the results. The amount, the ex-dividend date and the payment date become known there. The report date tells you when the next dividend is likely to be decided, while the ex-dividend date only confirms something already approved.</p></details><details><summary>Are the dates confirmed?</summary><p>The dates are taken from the companies&#x27; announced financial calendars and are the same as those reported to Oslo Børs. Companies can still move a date, and sometimes do. If the date matters to you, check it on the company&#x27;s investor page.</p></details><details><summary>Does a weak quarterly report mean the dividend will be cut?</summary><p>Not necessarily. Many Norwegian companies pay a dividend through weak years, and a single quarter says little on its own. What matters is whether the company pays out more than it earns over time, and what it says about its dividend policy.</p></details><details><summary>How often is the report calendar updated?</summary><p>The page is rebuilt every time the data is updated, several times each trading day. New report dates appear as soon as the company has announced them.</p></details></div>
+  <nav class="hopp" aria-label="Jump to a month"><a href="#mnd-2027-01">Jan 2027</a><a href="#mnd-2027-02">Feb 2027</a><a href="#mnd-2027-03">Mar 2027</a><a href="#mnd-2027-04">Apr 2027</a></nav>
+  <div class="liste-analyse les">
+    <h2>The reporting season right now</h2>
+    <p>We know 137 report dates for 137 companies on Oslo Børs and Euronext Growth. 130 of them (95%) fall in February and March, and February alone has 118. The largest single group that month is Financials, with 27 reports. The reporting season on Oslo Børs is short and busy: the exchange goes from almost no releases to over a hundred within a few weeks, and then quiet again.</p>
+    <h2>Why the report date matters more than the ex-dividend date</h2>
+    <p>A company rarely announces its dividend on its own. The amount, the ex-dividend date and the payment date usually come in the same release as the quarterly or annual results. That makes the report date the one that tells you something about the <em>future</em>, while the ex-dividend date only confirms something already decided.</p>
+    <p>The difference in coverage shows it clearly: 123 companies we follow pay a dividend, but only 3 have a confirmed ex-dividend date right now. The rest are waiting for the report below. To know when the next dividend is likely to be announced, this is the page to follow, and not the <a href="/en/dividend-calendar/">dividend calendar</a>.</p>
+    <h2>What to look for</h2>
+    <p>For a dividend investor, three things in a quarterly report decide whether the dividend holds: cash flow from operations, the level of debt, and what the company itself says about its dividend policy. Falling earnings are not a warning in themselves, since many Norwegian companies pay through weak years. But a company that pays out more than it earns over time has to borrow or cut. The <a href="/en/articles/what-is-payout-ratio/">payout ratio</a> is the quickest measure of how close a company is to that line.</p>
+  </div>
+<section id="nylig-framlagt"><h2>Recently published, with a summary</h2><p class="sub">The results, the key figures and the dividend from the report, written from the company's own stock exchange notice.</p><ul class="nylig"><li><span class="dag">30 Nov 2026</span> <a href="/en/stocks/CAPT/reports/#2026-q3">Capital Tankers: Third quarter 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/DELIA/reports/#2026-q3">Dellia: Third quarter 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/ENH/reports/#2026-q3">SED Energy: Third quarter 2026</a></li><li><span class="dag">27 Nov 2026</span> <a href="/en/stocks/PLSV/reports/#2026-q3">Paratus Energy Services: Third quarter 2026</a></li><li><span class="dag">26 Nov 2026</span> <a href="/en/stocks/JIN/reports/#2026-q3">Jinhui Shipping and Transportation: Third quarter 2026</a></li><li><span class="dag">25 Nov 2026</span> <a href="/en/stocks/BWO/reports/#2026-q3">BW Offshore: Third quarter 2026</a></li><li><span class="dag">25 Nov 2026</span> <a href="/en/stocks/MPCC/reports/#2026-q3">MPC Container Ships: Third quarter 2026</a></li><li><span class="dag">24 Nov 2026</span> <a href="/en/stocks/BWLPG/reports/#2026-q3">BW LPG: Third quarter 2026</a></li></ul><details class="alle-rapporter"><summary>All 149 companies with a report summary</summary><ul class="alle-liste"><li><a href="/en/stocks/AASB/reports/#2026-q3">Aasen Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/ABG/reports/#2026-q3">ABG Sundal Collier: Third quarter 2026</a></li><li><a href="/en/stocks/AFG/reports/#2026-q3">AF Gruppen: Third quarter 2026</a></li><li><a href="/en/stocks/AKAST/reports/#2026-q3">Akastor: Third quarter 2026</a></li><li><a href="/en/stocks/AKER/reports/#2026-q3">Aker: Third quarter 2026</a></li><li><a href="/en/stocks/AKRBP/reports/#2026-q3">Aker BP: Third quarter 2026</a></li><li><a href="/en/stocks/AKSO/reports/#2026-q3">Aker Solutions: Third quarter 2026</a></li><li><a href="/en/stocks/ALNG/reports/#2026-q3">ALNG: Third quarter 2026</a></li><li><a href="/en/stocks/AQUA/reports/#2026-q3">Aqualis: Third quarter 2026</a></li><li><a href="/aksjer/ARCH/rapporter/#2026-q3" hreflang="nb">Archer: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/aksjer/AFISH/rapporter/#2026-q3" hreflang="nb">Arctic Fish: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/AFK/reports/#2026-q3">Arendals Fossekompani (B shares): Third quarter 2026</a></li><li><a href="/en/stocks/ATEA/reports/#2026-q3">Atea: Third quarter 2026</a></li><li><a href="/en/stocks/AURG/reports/#2026-q3">Aurskog Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/AUSS/reports/#2026-q3">Austevoll Seafood: Third quarter 2026</a></li><li><a href="/aksjer/ACR/rapporter/#2026-q3" hreflang="nb">Axactor: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/B2I/reports/#2026-q3">B2 Impact: Third quarter 2026</a></li><li><a href="/en/stocks/BAKKA/reports/#2026-q3">Bakkafrost: Third quarter 2026</a></li><li><a href="/en/stocks/BINT/reports/#2026-q3">Bevest: Third quarter 2026</a></li><li><a href="/en/stocks/BEWI/reports/#2026-q3">BEWI: Third quarter 2026</a></li><li><a href="/en/stocks/BIEN/reports/#2026-q3">Bien Sparebank: Third quarter 2026</a></li><li><a href="/aksjer/BNOR/rapporter/#2026-q3" hreflang="nb">BlueNord: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/BONHR/reports/#2026-q3">Bonheur: Third quarter 2026</a></li><li><a href="/en/stocks/BOR/reports/#2026-q3">Borgestad: Third quarter 2026</a></li><li><a href="/en/stocks/BORR/reports/#2026-q3">Borr Drilling: Third quarter 2026</a></li><li><a href="/en/stocks/BRG/reports/#2026-q3">Borregaard: Third quarter 2026</a></li><li><a href="/en/stocks/BOUV/reports/#2026-q3">Bouvet: Third quarter 2026</a></li><li><a href="/aksjer/BWE/rapporter/#2026-q3" hreflang="nb">BW Energy: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/BWLPG/reports/#2026-q3">BW LPG: Third quarter 2026</a></li><li><a href="/en/stocks/BWO/reports/#2026-q3">BW Offshore: Third quarter 2026</a></li><li><a href="/en/stocks/BMA/reports/#2026-q3">Byggma: Third quarter 2026</a></li><li><a href="/aksjer/CDLR/rapporter/#2026-q3" hreflang="nb">Cadeler: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/CAMBI/reports/#2026-q3">Cambi: Third quarter 2026</a></li><li><a href="/en/stocks/CAPT/reports/#2026-q3">Capital Tankers: Third quarter 2026</a></li><li><a href="/en/stocks/CMBTO/reports/#2026-q3">CMB.TECH: Third quarter 2026</a></li><li><a href="/en/stocks/DELIA/reports/#2026-q3">Dellia: Third quarter 2026</a></li><li><a href="/en/stocks/DNB/reports/#2026-q3">DNB Bank: Third quarter 2026</a></li><li><a href="/en/stocks/DNO/reports/#2026-q3">DNO: Third quarter 2026</a></li><li><a href="/en/stocks/DOF/reports/#2026-q3">DOF: Third quarter 2026</a></li><li><a href="/en/stocks/EIOF/reports/#2026-q3">Eidesvik Offshore: Third quarter 2026</a></li><li><a href="/en/stocks/ELK/reports/#2026-q3">Elkem: Third quarter 2026</a></li><li><a href="/en/stocks/ELO/reports/#2026-q3">Elopak: Third quarter 2026</a></li><li><a href="/en/stocks/ENDUR/reports/#2026-q3">Endúr: Third quarter 2026</a></li><li><a href="/en/stocks/ENTR/reports/#2026-q3">Entra: Third quarter 2026</a></li><li><a href="/en/stocks/EQNR/reports/#2026-q3">Equinor: Third quarter 2026</a></li><li><a href="/en/stocks/EQVA/reports/#2026-q3">EQVA: Third quarter 2026</a></li><li><a href="/en/stocks/EPR/reports/#2026-q3">Europris: Third quarter 2026</a></li><li><a href="/en/stocks/FFSB/reports/#2026-q3">Flekkefjord Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/FRO/reports/#2026-q3">Frontline: Third quarter 2026</a></li><li><a href="/en/stocks/GENT/reports/#2026-q3">Gentian Diagnostics: Third quarter 2026</a></li><li><a href="/en/stocks/GJF/reports/#2026-q3">Gjensidige Forsikring: Third quarter 2026</a></li><li><a href="/en/stocks/GOD/reports/#2026-q3">Goodtech: Third quarter 2026</a></li><li><a href="/en/stocks/GSF/reports/#2026-h1">Grieg Seafood: First half 2026</a></li><li><a href="/en/stocks/GRONG/reports/#2026-q3">Grong Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/GYL/reports/#2026-h1">Gyldendal: First half 2026</a></li><li><a href="/en/stocks/HAFNI/reports/#2026-q3">Hafnia: Third quarter 2026</a></li><li><a href="/en/stocks/HGSB/reports/#2026-q3">Haugesund Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/HEX/reports/#2026-q3">Hexagon Composites: Third quarter 2026</a></li><li><a href="/en/stocks/HSHP/reports/#2026-q3">Himalaya Shipping: Third quarter 2026</a></li><li><a href="/en/stocks/HUNT/reports/#2026-q3">Hunter: Third quarter 2026</a></li><li><a href="/en/stocks/HAUTO/reports/#2026-q3">Höegh Autoliners: Third quarter 2026</a></li><li><a href="/aksjer/HSPG/rapporter/#2026-q3" hreflang="nb">Høland og Setskog Sparebank: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/aksjer/ISLAX/rapporter/#2026-q3" hreflang="nb">Icelandic Salmon: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/ITERA/reports/#2026-q3">Itera: Third quarter 2026</a></li><li><a href="/en/stocks/JIN/reports/#2026-q3">Jinhui Shipping and Transportation: Third quarter 2026</a></li><li><a href="/en/stocks/JAREN/reports/#2026-q3">Jæren Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/KID/reports/#2026-q3">Kid: Third quarter 2026</a></li><li><a href="/en/stocks/KIT/reports/#2026-q3">Kitron: Third quarter 2026</a></li><li><a href="/en/stocks/KCC/reports/#2026-q3">Klaveness Combination Carriers: Third quarter 2026</a></li><li><a href="/en/stocks/KOA/reports/#2026-q3">Kongsberg Automotive: Third quarter 2026</a></li><li><a href="/en/stocks/KOG/reports/#2026-q3">Kongsberg Gruppen: Third quarter 2026</a></li><li><a href="/aksjer/KMAR/rapporter/#2026-q3" hreflang="nb">Kongsberg Maritime: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/LSG/reports/#2026-q3">Lerøy Seafood: Third quarter 2026</a></li><li><a href="/en/stocks/MGN/reports/#2026-q3">Magnora: Third quarter 2026</a></li><li><a href="/en/stocks/MEDI/reports/#2026-q3">Medistim: Third quarter 2026</a></li><li><a href="/en/stocks/MELG/reports/#2026-q3">Melhus Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/MORLD/reports/#2026-q3">Moreld: Third quarter 2026</a></li><li><a href="/en/stocks/MOWI/reports/#2026-q3">Mowi: Third quarter 2026</a></li><li><a href="/en/stocks/MPCC/reports/#2026-q3">MPC Container Ships: Third quarter 2026</a></li><li><a href="/aksjer/MULTI/rapporter/#2026-q3" hreflang="nb">Multiconsult: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/aksjer/MAS/rapporter/#2026-q3" hreflang="nb">Måsøval: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/NKR/reports/#2026-q3">Nekkar: Third quarter 2026</a></li><li><a href="/en/stocks/NISB/reports/#2026-q3">Nidaros Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/NORAM/reports/#2026-q3">NorAm Drilling: Third quarter 2026</a></li><li><a href="/en/stocks/NORBT/reports/#2026-q3">NORBIT: Third quarter 2026</a></li><li><a href="/en/stocks/NORCO/reports/#2026-q3">Norconsult: Third quarter 2026</a></li><li><a href="/en/stocks/NOD/reports/#2026-q3">Nordic Semiconductor: Third quarter 2026</a></li><li><a href="/en/stocks/NSKOG/reports/#2026-q3">Norske Skog: Third quarter 2026</a></li><li><a href="/en/stocks/NRC/reports/#2026-q3">NRC: Third quarter 2026</a></li><li><a href="/en/stocks/ODF/reports/#2026-q3">Odfjell (A shares): Third quarter 2026</a></li><li><a href="/en/stocks/ODL/reports/#2026-q3">Odfjell Drilling: Third quarter 2026</a></li><li><a href="/en/stocks/OTL/reports/#2026-q3">Odfjell Technology: Third quarter 2026</a></li><li><a href="/en/stocks/OKEA/reports/#2026-q3">OKEA: Third quarter 2026</a></li><li><a href="/en/stocks/OET/reports/#2026-q3">Okeanis Eco Tankers: Third quarter 2026</a></li><li><a href="/en/stocks/ORK/reports/#2026-q3">Orkla: Third quarter 2026</a></li><li><a href="/en/stocks/OTEC/reports/#2026-h1">Otello: First half 2026</a></li><li><a href="/en/stocks/PEN/reports/#2026-q3">Panoro Energy: Third quarter 2026</a></li><li><a href="/en/stocks/PLSV/reports/#2026-q3">Paratus Energy Services: Third quarter 2026</a></li><li><a href="/en/stocks/PARB/reports/#2026-q3">Pareto Bank: Third quarter 2026</a></li><li><a href="/en/stocks/PEXIP/reports/#2026-q3">Pexip: Third quarter 2026</a></li><li><a href="/en/stocks/POL/reports/#2026-q3">Polaris Media: Third quarter 2026</a></li><li><a href="/en/stocks/PUBLI/reports/#2026-q3">PPI Public Property Invest: Third quarter 2026</a></li><li><a href="/en/stocks/PROT/reports/#2026-q3">Protector Forsikring: Third quarter 2026</a></li><li><a href="/en/stocks/REACH/reports/#2026-q3">Reach Subsea: Third quarter 2026</a></li><li><a href="/en/stocks/ROGS/reports/#2026-q3">Rogaland Sparebank: Third quarter 2026</a></li><li><a href="/aksjer/ROMER/rapporter/#2026-q3" hreflang="nb">Romerike Sparebank: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/SALM/reports/#2026-q3">SalMar: Third quarter 2026</a></li><li><a href="/en/stocks/SATS/reports/#2026-q3">SATS: Third quarter 2026</a></li><li><a href="/en/stocks/SCATC/reports/#2026-q3">Scatec: Third quarter 2026</a></li><li><a href="/en/stocks/ENH/reports/#2026-q3">SED Energy: Third quarter 2026</a></li><li><a href="/en/stocks/SBO/reports/#2026-q3">Selvaag Bolig: Third quarter 2026</a></li><li><a href="/en/stocks/SNTIA/reports/#2026-q3">Sentia: Third quarter 2026</a></li><li><a href="/en/stocks/SKUE/reports/#2026-q3">Skue Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/SMOP/reports/#2026-q3">Smartoptics: Third quarter 2026</a></li><li><a href="/en/stocks/SWON/reports/#2026-q3">SoftwareOne: Third quarter 2026</a></li><li><a href="/en/stocks/SOGN/reports/#2026-q3">Sogn Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/SOMA/reports/#2026-q3">Solstad Maritime: Third quarter 2026</a></li><li><a href="/en/stocks/SOFF/reports/#2026-q3">Solstad Offshore: Third quarter 2026</a></li><li><a href="/en/stocks/HELG/reports/#2026-q3">SpareBank 1 Helgeland: Third quarter 2026</a></li><li><a href="/en/stocks/NONG/reports/#2026-q3">SpareBank 1 Nord-Norge: Third quarter 2026</a></li><li><a href="/en/stocks/SNOR/reports/#2026-q3">SpareBank 1 Nordmøre: Third quarter 2026</a></li><li><a href="/en/stocks/SRHA/reports/#2026-q3">SpareBank 1 Ringerike Hadeland: Third quarter 2026</a></li><li><a href="/en/stocks/MING/reports/#2026-q3">SpareBank 1 SMN: Third quarter 2026</a></li><li><a href="/en/stocks/SB1NO/reports/#2026-q3">SpareBank 1 Sør-Norge: Third quarter 2026</a></li><li><a href="/en/stocks/SOAG/reports/#2026-q3">SpareBank 1 Østfold Akershus: Third quarter 2026</a></li><li><a href="/en/stocks/SPOL/reports/#2026-q3">SpareBank 1 Østlandet: Third quarter 2026</a></li><li><a href="/en/stocks/SB68/reports/#2026-q3">SpareBank 68° Nord: Third quarter 2026</a></li><li><a href="/en/stocks/SBMO/reports/#2026-q3">Sparebanken Møre: Third quarter 2026</a></li><li><a href="/en/stocks/SBNOR/reports/#2026-q3">Sparebanken Norge: Third quarter 2026</a></li><li><a href="/en/stocks/SPOG/reports/#2026-q3">Sparebanken Øst: Third quarter 2026</a></li><li><a href="/aksjer/STST/rapporter/#2026-q3" hreflang="nb">Stainless Tankers: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/SNI/reports/#2026-q3">Stolt-Nielsen: Third quarter 2026</a></li><li><a href="/en/stocks/STB/reports/#2026-q3">Storebrand: Third quarter 2026</a></li><li><a href="/aksjer/SUBC/rapporter/#2026-q3" hreflang="nb">Subsea 7: 3. kvartal 2026 (in Norwegian)</a></li><li><a href="/en/stocks/TEL/reports/#2026-q3">Telenor: Third quarter 2026</a></li><li><a href="/en/stocks/TGS/reports/#2026-q3">TGS: Third quarter 2026</a></li><li><a href="/en/stocks/TINDE/reports/#2026-q3">Tinde Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/TOM/reports/#2026-q3">TOMRA Systems: Third quarter 2026</a></li><li><a href="/en/stocks/TRSB/reports/#2026-q3">Trøndelag Sparebank: Third quarter 2026</a></li><li><a href="/en/stocks/VEI/reports/#2026-q3">Veidekke: Third quarter 2026</a></li><li><a href="/en/stocks/VEND/reports/#2026-q3">Vend Marketplaces: Third quarter 2026</a></li><li><a href="/en/stocks/VISTIN/reports/#2026-q3">Vistin Pharma: Third quarter 2026</a></li><li><a href="/en/stocks/VVL/reports/#2026-q3">Voss Veksel- og Landmandsbank: Third quarter 2026</a></li><li><a href="/en/stocks/VAR/reports/#2026-q3">Vår Energi: Third quarter 2026</a></li><li><a href="/en/stocks/WAWI/reports/#2026-q3">Wallenius Wilhelmsen: Third quarter 2026</a></li><li><a href="/en/stocks/WSTEP/reports/#2026-q3">Webstep: Third quarter 2026</a></li><li><a href="/en/stocks/WEST/reports/#2026-h1">Western Bulk Chartering: First half 2026</a></li><li><a href="/en/stocks/WWI/reports/#2026-q3">Wilh. Wilhelmsen: Third quarter 2026</a></li><li><a href="/en/stocks/YAR/reports/#2026-q3">Yara International: Third quarter 2026</a></li></ul></details></section>
+
+  <section id="mnd-2027-01">
+    <h2>January 2027 <span class="antall">6 reports</span></h2>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in January 2027">
+      <thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-date</th><th scope="col" class="k-sektor">Sector</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="/en/stocks/KID/"><span class="tett-ticker">KID</span><span class="tett-navn">Kid</span></a></td>
+          <td class="dag">11 Jan</td>
+          <td class="tall tett-yield">3.40%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/EPR/"><span class="tett-ticker">EPR</span><span class="tett-navn">Europris</span></a></td>
+          <td class="dag">27 Jan</td>
+          <td class="tall tett-yield">4.46%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GJF/"><span class="tett-ticker">GJF</span><span class="tett-navn">Gjensidige Forsikring</span></a></td>
+          <td class="dag">27 Jan</td>
+          <td class="tall tett-yield">3.39%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/PARB/"><span class="tett-ticker">PARB</span><span class="tett-navn">Pareto Bank</span></a></td>
+          <td class="dag">28 Jan</td>
+          <td class="tall tett-yield">16.00%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/PROT/"><span class="tett-ticker">PROT</span><span class="tett-navn">Protector Forsikring</span></a></td>
+          <td class="dag">28 Jan</td>
+          <td class="tall tett-yield">4.16%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SCATC/"><span class="tett-ticker">SCATC</span><span class="tett-navn">Scatec</span></a></td>
+          <td class="dag">29 Jan</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/renewable-energy/">Renewable energy</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section id="mnd-2027-02">
+    <h2>February 2027 <span class="antall">118 reports</span></h2>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in February 2027">
+      <thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-date</th><th scope="col" class="k-sektor">Sector</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="/en/stocks/OKEA/"><span class="tett-ticker">OKEA</span><span class="tett-navn">OKEA</span></a></td>
+          <td class="dag">2 Feb</td>
+          <td class="tall tett-yield">4.14%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/STST/" hreflang="nb"><span class="tett-ticker">STST</span><span class="tett-navn">Stainless Tankers (Norwegian page)</span></a></td>
+          <td class="dag">2 Feb</td>
+          <td class="tall tett-yield">11.46%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BRG/"><span class="tett-ticker">BRG</span><span class="tett-navn">Borregaard</span></a></td>
+          <td class="dag">3 Feb</td>
+          <td class="tall tett-yield">2.93%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/EQNR/"><span class="tett-ticker">EQNR</span><span class="tett-navn">Equinor</span></a></td>
+          <td class="dag">3 Feb</td>
+          <td class="tall tett-yield">4.03%</td>
+          <td>15 Feb 2027</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NOD/"><span class="tett-ticker">NOD</span><span class="tett-navn">Nordic Semiconductor</span></a></td>
+          <td class="dag">3 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/TEL/"><span class="tett-ticker">TEL</span><span class="tett-navn">Telenor</span></a></td>
+          <td class="dag">3 Feb</td>
+          <td class="tall tett-yield">6.95%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/telecommunications/">Telecommunications</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/DNB/"><span class="tett-ticker">DNB</span><span class="tett-navn">DNB Bank</span></a></td>
+          <td class="dag">4 Feb</td>
+          <td class="tall tett-yield">5.64%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/DNO/"><span class="tett-ticker">DNO</span><span class="tett-navn">DNO</span></a></td>
+          <td class="dag">4 Feb</td>
+          <td class="tall tett-yield">7.11%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SNI/"><span class="tett-ticker">SNI</span><span class="tett-navn">Stolt-Nielsen</span></a></td>
+          <td class="dag">4 Feb</td>
+          <td class="tall tett-yield">5.77%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SBNOR/"><span class="tett-ticker">SBNOR</span><span class="tett-navn">Sparebanken Norge</span></a></td>
+          <td class="dag">5 Feb</td>
+          <td class="tall tett-yield">5.85%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SKUE/"><span class="tett-ticker">SKUE</span><span class="tett-navn">Skue Sparebank</span></a></td>
+          <td class="dag">8 Feb</td>
+          <td class="tall tett-yield">6.36%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ATEA/"><span class="tett-ticker">ATEA</span><span class="tett-navn">Atea</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">3.95%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ELO/"><span class="tett-ticker">ELO</span><span class="tett-navn">Elopak</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">3.55%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/KMAR/" hreflang="nb"><span class="tett-ticker">KMAR</span><span class="tett-navn">Kongsberg Maritime (Norwegian page)</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/MULTI/" hreflang="nb"><span class="tett-ticker">MULTI</span><span class="tett-navn">Multiconsult (Norwegian page)</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">3.70%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ROMER/" hreflang="nb"><span class="tett-ticker">ROMER</span><span class="tett-navn">Romerike Sparebank (Norwegian page)</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">6.95%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SATS/"><span class="tett-ticker">SATS</span><span class="tett-navn">SATS</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">2.97%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/VAR/"><span class="tett-ticker">VAR</span><span class="tett-navn">Vår Energi</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">12.41%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/WAWI/"><span class="tett-ticker">WAWI</span><span class="tett-navn">Wallenius Wilhelmsen</span></a></td>
+          <td class="dag">9 Feb</td>
+          <td class="tall tett-yield">5.27%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ABG/"><span class="tett-ticker">ABG</span><span class="tett-navn">ABG Sundal Collier</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">7.94%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AKRBP/"><span class="tett-ticker">AKRBP</span><span class="tett-navn">Aker BP</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">7.90%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AURG/"><span class="tett-ticker">AURG</span><span class="tett-navn">Aurskog Sparebank</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">6.42%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BIEN/"><span class="tett-ticker">BIEN</span><span class="tett-navn">Bien Sparebank</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">3.99%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ENTR/"><span class="tett-ticker">ENTR</span><span class="tett-navn">Entra</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">1.02%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GENT/"><span class="tett-ticker">GENT</span><span class="tett-navn">Gentian Diagnostics</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">1.32%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/HSHP/"><span class="tett-ticker">HSHP</span><span class="tett-navn">Himalaya Shipping</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">12.19%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/HAUTO/"><span class="tett-ticker">HAUTO</span><span class="tett-navn">Höegh Autoliners</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">9.20%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MOWI/"><span class="tett-ticker">MOWI</span><span class="tett-navn">Mowi</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">3.75%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ODF/"><span class="tett-ticker">ODF</span><span class="tett-navn">Odfjell (A shares)</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">7.45%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ODFB/" hreflang="nb"><span class="tett-ticker">ODFB</span><span class="tett-navn">Odfjell (B shares) (Norwegian page)</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">7.53%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ORK/"><span class="tett-ticker">ORK</span><span class="tett-navn">Orkla</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">3.60%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/consumer-goods/">Consumer goods</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NONG/"><span class="tett-ticker">NONG</span><span class="tett-navn">SpareBank 1 Nord-Norge</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">4.57%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SNOR/"><span class="tett-ticker">SNOR</span><span class="tett-navn">SpareBank 1 Nordmøre</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">5.98%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SOAG/"><span class="tett-ticker">SOAG</span><span class="tett-navn">SpareBank 1 Østfold Akershus</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">5.27%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SPOG/"><span class="tett-ticker">SPOG</span><span class="tett-navn">Sparebanken Øst</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">9.82%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/STB/"><span class="tett-ticker">STB</span><span class="tett-navn">Storebrand</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">2.60%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/VEND/"><span class="tett-ticker">VEND</span><span class="tett-navn">Vend Marketplaces</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">1.06%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/VVL/"><span class="tett-ticker">VVL</span><span class="tett-navn">Voss Veksel- og Landmandsbank</span></a></td>
+          <td class="dag">10 Feb</td>
+          <td class="tall tett-yield">3.99%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BEWI/"><span class="tett-ticker">BEWI</span><span class="tett-navn">BEWI</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ELK/"><span class="tett-ticker">ELK</span><span class="tett-navn">Elkem</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/HEX/"><span class="tett-ticker">HEX</span><span class="tett-navn">Hexagon Composites</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/JAREN/"><span class="tett-ticker">JAREN</span><span class="tett-navn">Jæren Sparebank</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">6.31%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/KIT/"><span class="tett-ticker">KIT</span><span class="tett-navn">Kitron</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">0.73%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/KOG/"><span class="tett-ticker">KOG</span><span class="tett-navn">Kongsberg Gruppen</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">0.54%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MELG/"><span class="tett-ticker">MELG</span><span class="tett-navn">Melhus Sparebank</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">7.09%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MORLD/"><span class="tett-ticker">MORLD</span><span class="tett-navn">Moreld</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">6.49%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NORBT/"><span class="tett-ticker">NORBT</span><span class="tett-navn">NORBIT</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">2.62%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NORCO/"><span class="tett-ticker">NORCO</span><span class="tett-navn">Norconsult</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">4.70%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NSKOG/"><span class="tett-ticker">NSKOG</span><span class="tett-navn">Norske Skog</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/PUBLI/"><span class="tett-ticker">PUBLI</span><span class="tett-navn">PPI Public Property Invest</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">4.18%</td>
+          <td>29 Dec 2026</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ROGS/"><span class="tett-ticker">ROGS</span><span class="tett-navn">Rogaland Sparebank</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">7.80%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SBO/"><span class="tett-ticker">SBO</span><span class="tett-navn">Selvaag Bolig</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">3.28%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/real-estate/">Real estate</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SOMA/"><span class="tett-ticker">SOMA</span><span class="tett-navn">Solstad Maritime</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">10.13%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SOFF/"><span class="tett-ticker">SOFF</span><span class="tett-navn">Solstad Offshore</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">5.89%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MING/"><span class="tett-ticker">MING</span><span class="tett-navn">SpareBank 1 SMN</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">6.12%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SB1NO/"><span class="tett-ticker">SB1NO</span><span class="tett-navn">SpareBank 1 Sør-Norge</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">5.33%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SBMO/"><span class="tett-ticker">SBMO</span><span class="tett-navn">Sparebanken Møre</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">6.20%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/TGS/"><span class="tett-ticker">TGS</span><span class="tett-navn">TGS</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">3.91%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/TINDE/"><span class="tett-ticker">TINDE</span><span class="tett-navn">Tinde Sparebank</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">4.45%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/VEI/"><span class="tett-ticker">VEI</span><span class="tett-navn">Veidekke</span></a></td>
+          <td class="dag">11 Feb</td>
+          <td class="tall tett-yield">4.56%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AFG/"><span class="tett-ticker">AFG</span><span class="tett-navn">AF Gruppen</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">4.86%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BOUV/"><span class="tett-ticker">BOUV</span><span class="tett-navn">Bouvet</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">5.36%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ITERA/"><span class="tett-ticker">ITERA</span><span class="tett-navn">Itera</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">3.47%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SNTIA/"><span class="tett-ticker">SNTIA</span><span class="tett-navn">Sentia</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">5.24%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SOGN/"><span class="tett-ticker">SOGN</span><span class="tett-navn">Sogn Sparebank</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">7.53%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/HELG/"><span class="tett-ticker">HELG</span><span class="tett-navn">SpareBank 1 Helgeland</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">4.41%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SRHA/"><span class="tett-ticker">SRHA</span><span class="tett-navn">SpareBank 1 Ringerike Hadeland</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">5.74%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SPOL/"><span class="tett-ticker">SPOL</span><span class="tett-navn">SpareBank 1 Østlandet</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">6.22%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/STRONG/"><span class="tett-ticker">STRONG</span><span class="tett-navn">Strongpoint</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/TOM/"><span class="tett-ticker">TOM</span><span class="tett-navn">TOMRA Systems</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">2.55%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/YAR/"><span class="tett-ticker">YAR</span><span class="tett-navn">Yara International</span></a></td>
+          <td class="dag">12 Feb</td>
+          <td class="tall tett-yield">5.44%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AKSO/"><span class="tett-ticker">AKSO</span><span class="tett-navn">Aker Solutions</span></a></td>
+          <td class="dag">15 Feb</td>
+          <td class="tall tett-yield">9.56%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BAKKA/"><span class="tett-ticker">BAKKA</span><span class="tett-navn">Bakkafrost</span></a></td>
+          <td class="dag">15 Feb</td>
+          <td class="tall tett-yield">1.23%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/FFSB/"><span class="tett-ticker">FFSB</span><span class="tett-navn">Flekkefjord Sparebank</span></a></td>
+          <td class="dag">15 Feb</td>
+          <td class="tall tett-yield">5.55%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AKER/"><span class="tett-ticker">AKER</span><span class="tett-navn">Aker</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">5.71%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AFK/"><span class="tett-ticker">AFK</span><span class="tett-navn">Arendals Fossekompani (B shares)</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">1.59%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/renewable-energy/">Renewable energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ISLAX/" hreflang="nb"><span class="tett-ticker">ISLAX</span><span class="tett-navn">Icelandic Salmon (Norwegian page)</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/PEXIP/"><span class="tett-ticker">PEXIP</span><span class="tett-navn">Pexip</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">4.84%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/REACH/"><span class="tett-ticker">REACH</span><span class="tett-navn">Reach Subsea</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SALM/"><span class="tett-ticker">SALM</span><span class="tett-navn">SalMar</span></a></td>
+          <td class="dag">16 Feb</td>
+          <td class="tall tett-yield">1.79%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BINT/"><span class="tett-ticker">BINT</span><span class="tett-navn">Bevest</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/BNOR/" hreflang="nb"><span class="tett-ticker">BNOR</span><span class="tett-navn">BlueNord (Norwegian page)</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GRONG/"><span class="tett-ticker">GRONG</span><span class="tett-navn">Grong Sparebank</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">6.22%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NRC/"><span class="tett-ticker">NRC</span><span class="tett-navn">NRC</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ENH/"><span class="tett-ticker">ENH</span><span class="tett-navn">SED Energy</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SMOP/"><span class="tett-ticker">SMOP</span><span class="tett-navn">Smartoptics</span></a></td>
+          <td class="dag">17 Feb</td>
+          <td class="tall tett-yield">0.88%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/ACR/" hreflang="nb"><span class="tett-ticker">ACR</span><span class="tett-navn">Axactor (Norwegian page)</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/DOF/"><span class="tett-ticker">DOF</span><span class="tett-navn">DOF</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">9.46%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ENDUR/"><span class="tett-ticker">ENDUR</span><span class="tett-navn">Endúr</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">0.47%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/IWS/"><span class="tett-ticker">IWS</span><span class="tett-navn">Integrated Wind Solutions</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">5.59%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NKR/"><span class="tett-ticker">NKR</span><span class="tett-navn">Nekkar</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/WSTEP/"><span class="tett-ticker">WSTEP</span><span class="tett-navn">Webstep</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">12.90%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/WWI/"><span class="tett-ticker">WWI</span><span class="tett-navn">Wilh. Wilhelmsen</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">2.94%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/WWIB/" hreflang="nb"><span class="tett-ticker">WWIB</span><span class="tett-navn">Wilh. Wilhelmsen B (Norwegian page)</span></a></td>
+          <td class="dag">18 Feb</td>
+          <td class="tall tett-yield">3.00%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ALNG/"><span class="tett-ticker">ALNG</span><span class="tett-navn">ALNG</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AUSS/"><span class="tett-ticker">AUSS</span><span class="tett-navn">Austevoll Seafood</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">7.27%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GOD/"><span class="tett-ticker">GOD</span><span class="tett-navn">Goodtech</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">2.79%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/KCC/"><span class="tett-ticker">KCC</span><span class="tett-navn">Klaveness Combination Carriers</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">8.42%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/LSG/"><span class="tett-ticker">LSG</span><span class="tett-navn">Lerøy Seafood</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">5.71%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/OTEC/"><span class="tett-ticker">OTEC</span><span class="tett-navn">Otello</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/VISTIN/"><span class="tett-ticker">VISTIN</span><span class="tett-navn">Vistin Pharma</span></a></td>
+          <td class="dag">19 Feb</td>
+          <td class="tall tett-yield">8.13%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/BWE/" hreflang="nb"><span class="tett-ticker">BWE</span><span class="tett-navn">BW Energy (Norwegian page)</span></a></td>
+          <td class="dag">22 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/OET/"><span class="tett-ticker">OET</span><span class="tett-navn">Okeanis Eco Tankers</span></a></td>
+          <td class="dag">23 Feb</td>
+          <td class="tall tett-yield">18.14%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BOR/"><span class="tett-ticker">BOR</span><span class="tett-navn">Borgestad</span></a></td>
+          <td class="dag">24 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/materials/">Materials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/CAMBI/"><span class="tett-ticker">CAMBI</span><span class="tett-navn">Cambi</span></a></td>
+          <td class="dag">24 Feb</td>
+          <td class="tall tett-yield">1.22%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/EIOF/"><span class="tett-ticker">EIOF</span><span class="tett-navn">Eidesvik Offshore</span></a></td>
+          <td class="dag">24 Feb</td>
+          <td class="tall tett-yield">3.77%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MPCC/"><span class="tett-ticker">MPCC</span><span class="tett-navn">MPC Container Ships</span></a></td>
+          <td class="dag">24 Feb</td>
+          <td class="tall tett-yield">6.90%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/PEN/"><span class="tett-ticker">PEN</span><span class="tett-navn">Panoro Energy</span></a></td>
+          <td class="dag">24 Feb</td>
+          <td class="tall tett-yield">5.12%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AHTS/"><span class="tett-ticker">AHTS</span><span class="tett-navn">AHTS</span></a></td>
+          <td class="dag">25 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/EQVA/"><span class="tett-ticker">EQVA</span><span class="tett-navn">EQVA</span></a></td>
+          <td class="dag">25 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/KOA/"><span class="tett-ticker">KOA</span><span class="tett-navn">Kongsberg Automotive</span></a></td>
+          <td class="dag">25 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/MAS/" hreflang="nb"><span class="tett-ticker">MAS</span><span class="tett-navn">Måsøval (Norwegian page)</span></a></td>
+          <td class="dag">25 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/seafood/">Seafood</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/ODL/"><span class="tett-ticker">ODL</span><span class="tett-navn">Odfjell Drilling</span></a></td>
+          <td class="dag">25 Feb</td>
+          <td class="tall tett-yield">8.69%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BMA/"><span class="tett-ticker">BMA</span><span class="tett-navn">Byggma</span></a></td>
+          <td class="dag">26 Feb</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/industrials/">Industrials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/FRO/"><span class="tett-ticker">FRO</span><span class="tett-navn">Frontline</span></a></td>
+          <td class="dag">26 Feb</td>
+          <td class="tall tett-yield">15.17%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/JIN/"><span class="tett-ticker">JIN</span><span class="tett-navn">Jinhui Shipping and Transportation</span></a></td>
+          <td class="dag">26 Feb</td>
+          <td class="tall tett-yield">2.50%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/NORAM/"><span class="tett-ticker">NORAM</span><span class="tett-navn">NorAm Drilling</span></a></td>
+          <td class="dag">26 Feb</td>
+          <td class="tall tett-yield">10.11%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/OTL/"><span class="tett-ticker">OTL</span><span class="tett-navn">Odfjell Technology</span></a></td>
+          <td class="dag">26 Feb</td>
+          <td class="tall tett-yield">9.61%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section id="mnd-2027-03">
+    <h2>March 2027 <span class="antall">12 reports</span></h2>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in March 2027">
+      <thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-date</th><th scope="col" class="k-sektor">Sector</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="/en/stocks/BWLPG/"><span class="tett-ticker">BWLPG</span><span class="tett-navn">BW LPG</span></a></td>
+          <td class="dag">1 Mar</td>
+          <td class="tall tett-yield">14.89%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BWO/"><span class="tett-ticker">BWO</span><span class="tett-navn">BW Offshore</span></a></td>
+          <td class="dag">1 Mar</td>
+          <td class="tall tett-yield">7.89%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/HSPG/" hreflang="nb"><span class="tett-ticker">HSPG</span><span class="tett-navn">Høland og Setskog Sparebank (Norwegian page)</span></a></td>
+          <td class="dag">2 Mar</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AASB/"><span class="tett-ticker">AASB</span><span class="tett-navn">Aasen Sparebank</span></a></td>
+          <td class="dag">3 Mar</td>
+          <td class="tall tett-yield">7.14%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/financials/">Financials</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MEDI/"><span class="tett-ticker">MEDI</span><span class="tett-navn">Medistim</span></a></td>
+          <td class="dag">4 Mar</td>
+          <td class="tall tett-yield">2.86%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/health-care/">Health care</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/WEST/"><span class="tett-ticker">WEST</span><span class="tett-navn">Western Bulk Chartering</span></a></td>
+          <td class="dag">9 Mar</td>
+          <td class="tall tett-yield">10.24%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/AKAST/"><span class="tett-ticker">AKAST</span><span class="tett-navn">Akastor</span></a></td>
+          <td class="dag">16 Mar</td>
+          <td class="tall tett-yield">42.21%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/SWON/"><span class="tett-ticker">SWON</span><span class="tett-navn">SoftwareOne</span></a></td>
+          <td class="dag">17 Mar</td>
+          <td class="tall tett-yield">1.79%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/information-technology/">Information technology</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/GYL/"><span class="tett-ticker">GYL</span><span class="tett-navn">Gyldendal</span></a></td>
+          <td class="dag">18 Mar</td>
+          <td class="tall tett-yield">1.95%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/communication-services/">Communication services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/MGN/"><span class="tett-ticker">MGN</span><span class="tett-navn">Magnora</span></a></td>
+          <td class="dag">18 Mar</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy/">Energy</a></td>
+        </tr>
+        <tr>
+          <td><a href="/aksjer/CDLR/" hreflang="nb"><span class="tett-ticker">CDLR</span><span class="tett-navn">Cadeler (Norwegian page)</span></a></td>
+          <td class="dag">23 Mar</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+        <tr>
+          <td><a href="/en/stocks/BORR/"><span class="tett-ticker">BORR</span><span class="tett-navn">Borr Drilling</span></a></td>
+          <td class="dag">24 Mar</td>
+          <td class="tall tett-yield">—</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/energy-services/">Energy services</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section id="mnd-2027-04">
+    <h2>April 2027 <span class="antall">one report</span></h2>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Reports in April 2027">
+      <thead><tr><th scope="col">Stock</th><th scope="col" class="k-dato">Report</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-date</th><th scope="col" class="k-sektor">Sector</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="/en/stocks/CMBTO/"><span class="tett-ticker">CMBTO</span><span class="tett-navn">CMB.TECH</span></a></td>
+          <td class="dag">15 Apr</td>
+          <td class="tall tett-yield">10.17%</td>
+          <td>—</td>
+          <td class="tett-sektor"><a href="/en/stocks/sectors/shipping/">Shipping</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section id="faq" class="les">
+    <h2>Common questions about the report calendar</h2>
+    <details>
+      <summary>What is a report calendar?</summary>
+      <p>A report calendar shows when the companies on Oslo Børs publish their quarterly and annual results. The dates come from the companies&#x27; own financial calendars, which they announce to the exchange in advance.</p>
+    </details>
+    <details>
+      <summary>When do companies on Oslo Børs report?</summary>
+      <p>The reporting season is short and busy. Fourth-quarter and annual results come in February, the first quarter in April and May, the second quarter in July and August, and the third quarter in October and November. Outside these periods there are very few reports.</p>
+    </details>
+    <details>
+      <summary>Why does the report date matter for dividends?</summary>
+      <p>Because the dividend is usually announced in the same release as the results. The amount, the ex-dividend date and the payment date become known there. The report date therefore tells you when the next dividend is likely to be decided, while the ex-dividend date only confirms something already approved.</p>
+    </details>
+    <details>
+      <summary>Are the dates confirmed?</summary>
+      <p>The dates are taken from the companies&#x27; announced financial calendars and are the same as those reported to Oslo Børs. Companies can still move a date, and sometimes do. If the date matters to you, check it on the company&#x27;s own investor page.</p>
+    </details>
+    <details>
+      <summary>Does a weak quarterly report mean the dividend will be cut?</summary>
+      <p>Not necessarily. Many Norwegian companies pay a dividend through weak years, and a single quarter says little on its own. What matters is whether the company pays out more than it earns over time, and what it says itself about its dividend policy.</p>
+    </details>
+    <details>
+      <summary>How often is the report calendar updated?</summary>
+      <p>The page is rebuilt every time the data is updated, several times each trading day. New report dates appear as soon as the company has announced them.</p>
+    </details>
+  </section>
+  <div class="cta">
+    <p>See yield, dividend history and key figures for each stock</p>
+    <a href="/en/">Open exday.no →</a>
+  </div>
+  <p class="updated">The figures were fetched on 26 December 2026</p>
 </main>
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>

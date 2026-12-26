@@ -59,45 +59,45 @@
     })();
   </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
-    a { color: #2f7352; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    /* 1100 px som /aksjer/: den tette tabellen har en kolonne mer enn på
-       sektorsidene. Teksten holdes til lesebredden av .les. */
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    .tett-kilde { margin-bottom: 0.5rem; }
-    h1 { margin-bottom: 0.5rem; }
-    .sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .liste-analyse { margin: 0 0 1.75rem; }
-    .liste-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
-    .liste-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
-    .cta { margin-top: 2rem; border-radius: 0.75rem; padding: 1.25rem; text-align: center; border: 1px solid; }
-    .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; margin-top: 0.5rem; text-decoration: none; }
-    .cta a:hover { background: #275f45; }
-    .relatert { margin-top: 2rem; }
-    .relatert h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
-    .relatert ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .relatert li a { display: flex; align-items: center; min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
-    .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+a { color: #2f7352; text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* 1100 px som /aksjer/: den tette tabellen har en kolonne mer enn på
+   sektorsidene. Teksten holdes til lesebredden av .les. */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.tett-kilde { margin-bottom: 0.5rem; }
+h1 { margin-bottom: 0.5rem; }
+.sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
+.liste-analyse { margin: 0 0 1.75rem; }
+.liste-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
+.liste-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
+.cta { margin-top: 2rem; border-radius: 0.75rem; padding: 1.25rem; text-align: center; border: 1px solid; }
+.cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; margin-top: 0.5rem; text-decoration: none; }
+.cta a:hover { background: #275f45; }
+.relatert { margin-top: 2rem; }
+.relatert h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+.relatert ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.relatert li a { display: flex; align-items: center; min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
+.updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
 
-    body { background: #f9fafb; color: #111827; }
-    .sub { color: #6b7280; }
-    .cta { background: #f3f7f5; border-color: #c6dccf; }
-    .relatert h2 { color: #374151; }
-    .relatert li a { background: #fff; border-color: #e5e7eb; color: #374151; }
-    .relatert li a:hover { border-color: #2f7352; color: #275f45; }
-    .updated { color: #6b7280; }
+body { background: #f9fafb; color: #111827; }
+.sub { color: #6b7280; }
+.cta { background: #f3f7f5; border-color: #c6dccf; }
+.relatert h2 { color: #374151; }
+.relatert li a { background: #fff; border-color: #e5e7eb; color: #374151; }
+.relatert li a:hover { border-color: #2f7352; color: #275f45; }
+.updated { color: #6b7280; }
 
-    .dark body { background: #030712; color: #f3f4f6; }
-    .dark .sub { color: #9ca3af; }
-    .dark a { color: #6fa98a; }
-    .dark .cta { background: #0f251b; border-color: #214d39; }
-    .dark .cta a { background: #2f7352; }
-    .dark .relatert h2 { color: #d1d5db; }
-    .dark .relatert li a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .dark .relatert li a:hover { border-color: #6fa98a; color: #6fa98a; }
-    .dark .updated { color: #9ca3af; }
+.dark body { background: #030712; color: #f3f4f6; }
+.dark .sub { color: #9ca3af; }
+.dark a { color: #6fa98a; }
+.dark .cta { background: #0f251b; border-color: #214d39; }
+.dark .cta a { background: #2f7352; }
+.dark .relatert h2 { color: #d1d5db; }
+.dark .relatert li a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+.dark .relatert li a:hover { border-color: #6fa98a; color: #6fa98a; }
+.dark .updated { color: #9ca3af; }
 </style>
 </head>
 <body>
@@ -161,7 +161,7 @@
 <main>
   <nav class="brodsmule" aria-label="Brødsmulesti"><a href="/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/aksjer/">Aksjer</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Aksjer med høyest utbytte</span></nav>
   <h1 class="side-h1">Aksjer med høyest utbytte</h1>
-  <p class="sub">Sortert etter direkteavkastning (utbytteyield) — høyest først.</p>
+  <p class="sub">Sortert etter direkteavkastning (utbytteyield), høyest først.</p>
   <dl class="tallruter tallruter-n3" aria-label="Listen i tall"><div class="tallrute"><dt>Aksjer</dt><dd>20</dd></div><div class="tallrute"><dt>Snitt yield</dt><dd>12,1 %</dd></div><div class="tallrute"><dt>Høyeste yield</dt><dd>18,14 %</dd></div></dl>
 
   <div class="liste-analyse les">
@@ -170,6 +170,7 @@
   <p>Av de 20 aksjene på denne listen deler 6 ut mer enn de tjener, og for 2 viser vi ingen payout ratio, fordi selskapet gikk med underskudd, tjente nesten ingenting eller mangler inntjeningstall. Til sammen er det 8 av 20 der utbetalingsgraden ikke bekrefter at utbyttet er bærekraftig.</p>
   <p>Av dem har 4 betalt utbytte i ti år eller mer. Kort historikk er ikke i seg selv et faresignal, men det betyr at selskapet ikke er sett gjennom en nedtur ennå.</p>
   <p>Vær særlig oppmerksom på engangsutbetalinger. Et selskap som selger virksomheten sin og deler ut pengene, får en yield som ser spektakulær ut i tolv måneder og deretter forsvinner. Kjennetegnet er at ett år stikker kraftig opp i utbyttehistorikken mens de andre ligger flatt.</p>
+  <p>Hvorfor nettsteder viser ulik yield for den samme aksjen, og hvordan exday.no regner: <a href="/artikler/hva-er-direkteavkastning/">hva er direkteavkastning?</a></p>
   </div>
 
       <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast" aria-label="Aksjer med høyest utbytte">
@@ -199,8 +200,8 @@
       </table></div>
   <p class="tett-kilde">Yielden er årsraten målt mot dagens kurs, «I dag» er endringen fra forrige sluttkurs, og linjen viser kursen det siste året. <span data-kurstid></span><a href="/metode/">Metode og datakilder</a>.</p>
   <div class="cta">
-    <p>Se yield, ex-dato, score og porteføljekalkulator for alle aksjer</p>
-    <a href="https://exday.no/">Åpne exday.no →</a>
+    <p>Se yield, ex-dato og nøkkeltall for alle aksjer</p>
+    <a href="/">Åpne exday.no →</a>
   </div>
   <div class="relatert">
     <h2>Andre topplister</h2>
