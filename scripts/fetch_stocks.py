@@ -5682,6 +5682,19 @@ class Sprak:
         """(adresse, ekstra attributt, navn) for en aksje i «Andre aksjer»."""
         return f'/aksjer/{a["ticker"]}/', "", a["navn"]
 
+    def sektorlenke(self, s):
+        """«<a href=…>Energi</a>», eller navnet uten lenke når sektoren ikke har en side."""
+        return f'<a href="/aksjer/sektor/{_sektor_slug(s)}/">{html.escape(s)}</a>'
+
+    def markedsplass(self, aksjer):
+        return markedsplass_tekst(aksjer)
+
+    def rapport_lenke(self, a, r):
+        """Lenken til én rapportoppsummering: «Equinor: 3. kvartal 2026»."""
+        import kvartalsrapport as kr
+        return (f'<a href="/aksjer/{html.escape(a["ticker"])}/rapporter/#{html.escape(kr.anker(r.get("periode")))}">'
+                f'{html.escape(_kort_selskapsnavn(a["navn"]))}: {html.escape(kr.periode_tekst(r.get("periode")))}</a>')
+
     def liste_lenke(self, a):
         """(adresse, ekstra attributt, kort navn) for en aksje i de små tabellene."""
         return f'/aksjer/{a["ticker"]}/', "", html.escape(_kort_selskapsnavn(a.get("navn") or "") or a["ticker"])
@@ -11491,79 +11504,67 @@ def generer_sektorsider(aksjer, root_dir):
     print(f"Genererte {len(generert)} sektorsider under aksjer/sektor/")
 
 
-def _toppliste_analyse(slug, topp, alle):
-    """Analysetekst for en toppliste, bygget fra denne kjøringens tall.
+def _toppliste_analyse(slug, topp, alle, o=NB):
+    """Analysetekst for en toppliste, bygget fra denne kjøringens tall, på begge språk.
 
-    Topplistene var 365–369 ord og besto nesten bare av tabellen. En liste
-    sortert på ett tall trenger dessuten forbeholdet som hører til: den
-    høyeste yielden er ikke den beste aksjen, og en toppliste uten den
-    konteksten er akkurat den «thin content» AdSense beskriver.
-
-    Som ellers regnes alt ut her og nå — tall skrevet inn i teksten ville
-    frosset ved neste kursendring.
+    En liste sortert på ett tall trenger forbeholdet som hører til: den høyeste
+    yielden er ikke den beste aksjen, og en toppliste uten den konteksten er akkurat
+    den «thin content» AdSense beskriver. Tall skrevet inn i teksten ville frosset ved
+    neste kursendring, så alt regnes ut her.
     """
     import statistics
 
     def yld(a):
         return a.get("utbytte_yield") or 0
 
+    n = len(topp)
     alle_y = [yld(a) for a in alle if yld(a) > 0]
-    median_bors = statistics.median(alle_y) if alle_y else 0
-    lange = sum(1 for a in topp if (a.get("ar_med_utbytte") or 0) >= 10)
-    topp_y = [yld(a) for a in topp if yld(a) > 0]
-    median_liste = statistics.median(topp_y) if topp_y else 0
-    under_median = sum(1 for a in topp if 0 < yld(a) < median_bors)
-
+    median = o.pst(statistics.median(alle_y) if alle_y else 0, 2)
     if slug == "hoyest-utbytte":
-        # payout_ratio == 0 er UKJENT, ikke lavt — se CLAUDE.md.
+        # payout_ratio == 0 er UKJENT, ikke lavt; se CLAUDE.md.
         ukjent = sum(1 for a in topp if not a.get("payout_ratio"))
         over100 = sum(1 for a in topp if (a.get("payout_ratio") or 0) > 100)
-        svake = ukjent + over100
-        tittel = "Hva en høy yield faktisk betyr"
+        tittel = o("Hva en høy yield faktisk betyr")
         avsnitt = [
-            f"Direkteavkastning er utbytte delt på kurs. Tallet stiger derfor "
-            f"like gjerne fordi kursen faller som fordi utbyttet øker, og en "
-            f"aksje som skiller seg kraftig fra medianen på Oslo Børs "
-            f"({_pst(median_bors, 2)}) er først og fremst et spørsmål: hva er "
-            f"det markedet priser inn som du ennå ikke har sett?",
-            f"Av de {len(topp)} aksjene på denne listen deler {over100} ut mer "
-            f"enn de tjener, og for {ukjent} viser vi ingen payout ratio, fordi "
-            f"selskapet gikk med underskudd, tjente nesten ingenting eller "
-            f"mangler inntjeningstall. Til sammen er det {svake} av "
-            f"{len(topp)} der utbetalingsgraden ikke bekrefter at utbyttet er "
-            f"bærekraftig." if svake else
-            f"Alle {len(topp)} aksjene på listen har kjent utbetalingsgrad under "
-            f"100 %, noe som er uvanlig for en høy-yield-liste.",
-            f"Av dem har {lange} betalt utbytte i ti år eller mer. Kort "
-            f"historikk er ikke i seg selv et faresignal, men det betyr at "
-            f"selskapet ikke er sett gjennom en nedtur ennå.",
-            "Vær særlig oppmerksom på engangsutbetalinger. Et selskap som "
-            "selger virksomheten sin og deler ut pengene, får en yield som ser "
-            "spektakulær ut i tolv måneder og deretter forsvinner. Kjennetegnet "
-            "er at ett år stikker kraftig opp i utbyttehistorikken mens de "
-            "andre ligger flatt.",
+            o("Direkteavkastning er utbytte delt på kurs. Tallet stiger derfor like gjerne fordi kursen faller "
+              "som fordi utbyttet øker, og en aksje som skiller seg kraftig fra medianen på Oslo Børs ({median}) "
+              "er først og fremst et spørsmål: hva er det markedet priser inn som du ennå ikke har sett?",
+              median=median),
+            o("Av de {n} aksjene på denne listen deler {over100} ut mer enn de tjener, og for {ukjent} viser vi "
+              "ingen payout ratio, fordi selskapet gikk med underskudd, tjente nesten ingenting eller mangler "
+              "inntjeningstall. Til sammen er det {svake} av {n} der utbetalingsgraden ikke bekrefter at utbyttet "
+              "er bærekraftig.", n=n, over100=over100, ukjent=ukjent, svake=ukjent + over100)
+            if ukjent + over100 else
+            o("Alle {n} aksjene på listen har kjent utbetalingsgrad under 100\u00a0%, noe som er uvanlig for en "
+              "høy-yield-liste.", n=n),
+            o("Av dem har {lange} betalt utbytte i ti år eller mer. Kort historikk er ikke i seg selv et "
+              "faresignal, men det betyr at selskapet ikke er sett gjennom en nedtur ennå.",
+              lange=sum(1 for a in topp if (a.get("ar_med_utbytte") or 0) >= 10)),
+            o("Vær særlig oppmerksom på engangsutbetalinger. Et selskap som selger virksomheten sin og deler ut "
+              "pengene, får en yield som ser spektakulær ut i tolv måneder og deretter forsvinner. Kjennetegnet "
+              "er at ett år stikker kraftig opp i utbyttehistorikken mens de andre ligger flatt."),
         ]
+        artikkel = o.artikkel("/artikler/hva-er-direkteavkastning/")
+        if artikkel:
+            avsnitt.append(o('Hvorfor nettsteder viser ulik yield for den samme aksjen, og hvordan exday.no regner: '
+                             '<a href="{url}">hva er direkteavkastning?</a>', url=artikkel))
     elif slug == "utbyttevekst":
-        tittel = "Slik leser du utbyttevekst"
+        topp_y = [yld(a) for a in topp if yld(a) > 0]
+        tittel = o("Slik leser du utbyttevekst")
         avsnitt = [
-            "Tallet er årlig gjennomsnittlig vekst (CAGR) i utbetalt utbytte "
-            "over fem år. Det måler hvor raskt utbetalingen har økt — ikke hvor "
-            "mye du får i dag, og ikke om veksten kan fortsette.",
-            "Den viktigste fellen er utgangspunktet. Et selskap som kuttet "
-            "utbyttet kraftig for fem år siden og siden har hentet seg inn, får "
-            "en enorm CAGR uten å ha gjort annet enn å komme tilbake dit det "
-            "var. Sjekk derfor alltid hele utbyttehistorikken, ikke bare "
-            "vekstprosenten: en jevn stigning er noe helt annet enn en "
-            "V-formet gjenoppretting.",
-            f"Legg også merke til at høy vekst og høy yield sjelden opptrer "
-            f"sammen. Et selskap som allerede deler ut det meste av "
-            f"overskuddet, har lite igjen å øke med. Medianen i dagens yield på "
-            f"denne listen er {_pst(median_liste, 2)}, mot "
-            f"{_pst(median_bors, 2)} for børsen samlet — det er prisen for "
-            f"veksten.",
-            "For en langsiktig portefølje er det ofte vekstlisten som betyr "
-            "mest. En aksje som gir 3 % i dag og øker utbyttet 10 % i året, "
-            "passerer en aksje som gir 7 % og står stille — det tar bare tid.",
+            o("Tallet er årlig gjennomsnittlig vekst (CAGR) i utbetalt utbytte over fem hele år. Det måler hvor "
+              "raskt utbetalingen har økt. Det sier ikke hvor mye du får i dag, og ikke om veksten kan fortsette."),
+            o("Den viktigste fellen er utgangspunktet. Et selskap som kuttet utbyttet kraftig for fem år siden og "
+              "siden har hentet seg inn, får en enorm CAGR uten å ha gjort annet enn å komme tilbake dit det var. "
+              "Sjekk derfor alltid hele utbyttehistorikken, ikke bare vekstprosenten: en jevn stigning er noe helt "
+              "annet enn en V-formet gjenoppretting."),
+            o("Legg også merke til at høy vekst og høy yield sjelden opptrer sammen. Et selskap som allerede deler "
+              "ut det meste av overskuddet, har lite igjen å øke med. Medianen i dagens yield på denne listen er "
+              "{liste}, mot {median} for børsen samlet. Det er prisen for veksten.",
+              liste=o.pst(statistics.median(topp_y) if topp_y else 0, 2), median=median),
+            o("For en langsiktig portefølje er det ofte vekstlisten som betyr mest. En aksje som gir 3\u00a0% i dag "
+              "og øker utbyttet 10\u00a0% i året, passerer en aksje som gir 7\u00a0% og står stille. Det tar bare "
+              "tid."),
         ]
     elif slug == "konsistente-utbytteaksjer":
         sektorer = {}
@@ -11571,53 +11572,42 @@ def _toppliste_analyse(slug, topp, alle):
             s = a.get("sektor") or "Ukjent"
             sektorer[s] = sektorer.get(s, 0) + 1
         storst, antall = max(sektorer.items(), key=lambda x: x[1])
-        tittel = "Hvorfor konsistens er verdt å måle"
+        tittel = o("Hvorfor konsistens er verdt å måle")
         avsnitt = [
-            "Denne listen teller hvor mange år på rad selskapet har betalt "
-            "utbytte. Ett år uten utbytte nullstiller rekken — også for et "
-            "selskap med lang historikk ellers. Det er det enkleste målet på om "
-            "et selskap prioriterer utbyttet gjennom både gode og dårlige år, og "
-            "for en utbytteinvestor er det ofte mer relevant enn nivået på "
-            "yielden akkurat nå.",
-            f"Et selskap som har betalt utbytte tjue år på rad, har gjort det "
-            f"gjennom finanskrisen, oljeprisfallet i 2014–2016 og pandemien. "
-            f"Derfor står noen kjente utbyttenavn lavere enn man skulle tro: "
-            f"flere holdt igjen utbyttet i 2009 eller 2020. "
-            f"Det er ingen garanti for at det fortsetter, men det sier noe om "
-            f"hvordan styret prioriterer når det strammer seg til.",
-            f"Legg merke til konsentrasjonen: {antall} av de {len(topp)} "
-            f"aksjene her hører til {storst}. Det er ikke tilfeldig — "
-            f"forretningsmodeller med jevn og forutsigbar inntjening tåler et "
-            f"fast utbytte, mens sykliske selskaper må justere. Bygger du "
-            f"portefølje ut fra denne listen alene, blir du derfor lite spredt.",
-            f"Merk også at konsistens og høy yield er to forskjellige ting. "
-            f"{under_median} av de {len(topp)} aksjene her gir under "
-            f"børsmedianen på {_pst(median_bors, 2)} — du betaler for "
-            f"forutsigbarheten.",
+            o("Denne listen teller hvor mange år på rad selskapet har betalt utbytte. Ett år uten utbytte "
+              "nullstiller rekken, også for et selskap med lang historikk ellers. Det er det enkleste målet på om "
+              "et selskap prioriterer utbyttet gjennom både gode og dårlige år, og for en utbytteinvestor er det "
+              "ofte mer relevant enn nivået på yielden akkurat nå."),
+            o("Et selskap som har betalt utbytte tjue år på rad, har gjort det gjennom finanskrisen, oljeprisfallet "
+              "i 2014–2016 og pandemien. Derfor står noen kjente utbyttenavn lavere enn man skulle tro: flere holdt "
+              "igjen utbyttet i 2009 eller 2020. Det er ingen garanti for at det fortsetter, men det sier noe om "
+              "hvordan styret prioriterer når det strammer seg til."),
+            o("Legg merke til konsentrasjonen: {antall} av de {n} aksjene her hører til {sektor}. Det er ikke "
+              "tilfeldig. Forretningsmodeller med jevn og forutsigbar inntjening tåler et fast utbytte, mens "
+              "sykliske selskaper må justere. Bygger du portefølje ut fra denne listen alene, blir du derfor lite "
+              "spredt.", antall=antall, n=n, sektor=o.sektor(storst)),
+            o("Merk også at konsistens og høy yield er to forskjellige ting. {under} av de {n} aksjene her gir under "
+              "børsmedianen på {median}. Du betaler for forutsigbarheten.",
+              under=sum(1 for a in topp if 0 < yld(a) < (statistics.median(alle_y) if alle_y else 0)), n=n,
+              median=median),
         ]
     else:  # lavest-payout
-        tittel = "Hva lav payout ratio forteller"
+        tittel = o("Hva lav payout ratio forteller")
         avsnitt = [
-            "Payout ratio er utbytte delt på resultat per aksje. Lav "
-            "utbetalingsgrad betyr at selskapet beholder mesteparten av "
-            "overskuddet, og at det har rom til å opprettholde utbyttet selv om "
-            "inntjeningen faller.",
-            "Et selskap som deler ut 30 % av overskuddet, kan halvere "
-            "inntjeningen og fortsatt betale det samme. Et som deler ut 95 %, "
-            "har ingen slik buffer. Det er hele poenget med å se på tallet.",
-            "Listen inneholder bare selskaper med kjent payout ratio mellom 0 "
-            "og 100 %. Selskaper der vi mangler inntjeningstall er holdt "
-            "utenfor med vilje — et blankt felt betyr ukjent, ikke lavt, og å "
-            "presentere manglende data som en lav utbetalingsgrad ville vært "
-            "direkte misvisende.",
-            f"Baksiden er at lav payout og høy yield sjelden følges ad. Skal du "
-            f"bruke listen praktisk, se den sammen med dagens yield: en aksje "
-            f"med lav utbetalingsgrad og yield nær børsmedianen på "
-            f"{_pst(median_bors, 2)} er som regel et mer holdbart utgangspunkt "
-            f"enn toppen av høy-yield-listen.",
+            o("Payout ratio er utbytte delt på resultat per aksje. Lav utbetalingsgrad betyr at selskapet beholder "
+              "mesteparten av overskuddet, og at det har rom til å opprettholde utbyttet selv om inntjeningen "
+              "faller."),
+            o("Et selskap som deler ut 30\u00a0% av overskuddet, kan halvere inntjeningen og fortsatt betale det "
+              "samme. Et som deler ut 95\u00a0%, har ingen slik buffer. Det er hele poenget med å se på tallet."),
+            o("Listen inneholder bare selskaper med kjent payout ratio mellom 0 og 100\u00a0%. Selskaper med "
+              "underskudd eller uten inntjeningstall er holdt utenfor med vilje. Et blankt felt betyr ukjent, ikke "
+              "lavt."),
+            o("Baksiden er at lav payout og høy yield sjelden følges ad. Skal du bruke listen praktisk, se den "
+              "sammen med dagens yield: en aksje med lav utbetalingsgrad og yield nær børsmedianen på {median} er "
+              "som regel et mer holdbart utgangspunkt enn toppen av høy-yield-listen.", median=median),
         ]
 
-    avsnitt_html = "\n  ".join(f"<p>{t}</p>" for t in avsnitt if t)
+    avsnitt_html = "\n  ".join(f"<p>{x}</p>" for x in avsnitt)
     return f"""
   <div class="liste-analyse les">
   <h2>{tittel}</h2>
@@ -11655,102 +11645,113 @@ def engelsk_toppliste_sti(slug):
     return engelsk.url_toppliste_en(slug)
 
 
-def generer_topplistesider(aksjer, root_dir):
-    """Genererer 4 statiske SEO-sider for kuraterte topplistor."""
-    today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+# Overskrifter, målekolonne og ruter for hver liste. engelsk.TOPPLISTER_EN har de samme
+# listene og nøklene.
+TOPPLISTER_NB = {
+    "hoyest-utbytte": {
+        "tittel": "Aksjer med høyest utbytte på Oslo Børs", "h1": "Aksjer med høyest utbytte",
+        "beskr": "De {n} norske aksjene med høyest utbytteyield på Oslo Børs akkurat nå. Oppdatert daglig.",
+        "sub": "Sortert etter direkteavkastning (utbytteyield), høyest først.",
+        "maal": None,
+        "ruter": [("Snitt yield", lambda t: _pst(sum(a["utbytte_yield"] for a in t) / len(t), 1)),
+                  ("Høyeste yield", lambda t: _pst(t[0]["utbytte_yield"], 2))],
+    },
+    "utbyttevekst": {
+        "tittel": "Norske aksjer med best utbyttevekst siste 5 år", "h1": "Aksjer med best utbyttevekst",
+        "beskr": "De {n} norske aksjene med sterkest utbyttevekst siste 5 år på Oslo Børs. CAGR beregnet fra "
+                 "historiske utbyttedata.",
+        "sub": "Sortert etter gjennomsnittlig årlig utbyttevekst siste 5 år (CAGR).",
+        "maal": ("Vekst 5 år", lambda a: f'+{_pst(a["utbytte_vekst_5ar"], 1)}/år'),
+        "ruter": [("Snitt vekst", lambda t: f'+{_pst(sum(a["utbytte_vekst_5ar"] for a in t) / len(t), 1)}/år'),
+                  ("Høyeste vekst", lambda t: f'+{_pst(t[0]["utbytte_vekst_5ar"], 1)}/år')],
+    },
+    "konsistente-utbytteaksjer": {
+        "tittel": "Mest konsistente utbytteaksjer på Oslo Børs", "h1": "Mest konsistente utbytteaksjer",
+        "beskr": "De {n} norske aksjene som har betalt utbytte flest år på rad. Konsistens er et sentralt kriterium "
+                 "for utbytteinvestorer.",
+        "sub": "Sortert etter antall år på rad med utbytte, lengst rekke først. Et år uten utbytte bryter rekken.",
+        "maal": ("År på rad", lambda a: f"{_stabile_ar(a)} år"),
+        "ruter": [("Snitt år", lambda t: f"{_nf(sum(_stabile_ar(a) for a in t) / len(t), 0)} år"),
+                  ("Lengst rekke", lambda t: f"{_stabile_ar(t[0])} år")],
+    },
+    "lavest-payout": {
+        "tittel": "Aksjer med lavest payout ratio – bærekraftig utbytte", "h1": "Aksjer med lavest payout ratio",
+        "beskr": "De {n} norske aksjene med lavest payout ratio på Oslo Børs. Lav payout betyr at selskapet beholder "
+                 "mer av overskuddet og utbyttet er mer bærekraftig.",
+        "sub": "Sortert etter payout ratio (andel av overskudd utbetalt som utbytte), lavest først.",
+        "maal": ("Payout", lambda a: _pst(a["payout_ratio"], 0)),
+        "ruter": [("Snitt payout", lambda t: _pst(sum(a["payout_ratio"] for a in t) / len(t), 0)),
+                  ("Laveste payout", lambda t: _pst(t[0]["payout_ratio"], 0))],
+    },
+}
 
-    LISTER = [
-        {
-            "slug":     "hoyest-utbytte",
-            "tittel":   "Aksjer med høyest utbytte på Oslo Børs",
-            "h1":       "Aksjer med høyest utbytte",
-            "desc_tpl": "De {n} norske aksjene med høyest utbytteyield på Oslo Børs akkurat nå. Oppdatert daglig.",
-            "sub":      "Sortert etter direkteavkastning (utbytteyield) — høyest først.",
-            "maal":     None,
-            "stat_lbl": "Snitt yield",
-            "stat_fn":  lambda topp: f'{_pst(sum(a["utbytte_yield"] for a in topp)/len(topp), 1)}',
-            "stat2_lbl":"Høyeste yield",
-            "stat2_fn": lambda topp: f'{_pst(topp[0]["utbytte_yield"], 2)}',
-        },
-        {
-            "slug":     "utbyttevekst",
-            "tittel":   "Norske aksjer med best utbyttevekst siste 5 år",
-            "h1":       "Aksjer med best utbyttevekst",
-            "desc_tpl": "De {n} norske aksjene med sterkest utbyttevekst siste 5 år på Oslo Børs. CAGR beregnet fra historiske utbyttedata.",
-            "sub":      "Sortert etter gjennomsnittlig årlig utbyttevekst siste 5 år (CAGR).",
-            "maal":     ("Vekst 5 år", lambda a: f'+{_pst(a["utbytte_vekst_5ar"], 1)}/år'),
-            "stat_lbl": "Snitt vekst",
-            "stat_fn":  lambda topp: f'+{_pst(sum(a["utbytte_vekst_5ar"] for a in topp)/len(topp), 1)}/år',
-            "stat2_lbl":"Høyeste vekst",
-            "stat2_fn": lambda topp: f'+{_pst(topp[0]["utbytte_vekst_5ar"], 1)}/år',
-        },
-        {
-            "slug":     "konsistente-utbytteaksjer",
-            "tittel":   "Mest konsistente utbytteaksjer på Oslo Børs",
-            "h1":       "Mest konsistente utbytteaksjer",
-            "desc_tpl": "De {n} norske aksjene som har betalt utbytte flest år på rad. Konsistens er et sentralt kriterium for utbytteinvestorer.",
-            "sub":      "Sortert etter antall år på rad med utbytte — lengst rekke først. Et år uten utbytte bryter rekken.",
-            "maal":     ("År på rad", lambda a: f'{_stabile_ar(a)} år'),
-            "stat_lbl": "Snitt år",
-            "stat_fn":  lambda topp: f'{_nf(sum(_stabile_ar(a) for a in topp)/len(topp), 0)} år',
-            "stat2_lbl":"Lengst rekke",
-            "stat2_fn": lambda topp: f'{_stabile_ar(topp[0])} år',
-        },
-        {
-            "slug":     "lavest-payout",
-            "tittel":   "Aksjer med lavest payout ratio – bærekraftig utbytte",
-            "h1":       "Aksjer med lavest payout ratio",
-            "desc_tpl": "De {n} norske aksjene med lavest payout ratio på Oslo Børs. Lav payout betyr at selskapet beholder mer av overskuddet og utbyttet er mer bærekraftig.",
-            "sub":      "Sortert etter payout ratio (andel av overskudd utbetalt som utbytte) — lavest først.",
-            "maal":     ("Payout", lambda a: _pst(a["payout_ratio"], 0)),
-            "stat_lbl": "Snitt payout",
-            "stat_fn":  lambda topp: f'{_pst(sum(a["payout_ratio"] for a in topp)/len(topp), 0)}',
-            "stat2_lbl":"Laveste payout",
-            "stat2_fn": lambda topp: f'{_pst(topp[0]["payout_ratio"], 0)}',
-        },
-    ]
+TOPPLISTE_CSS = """
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+a { color: #2f7352; text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* 1100 px som /aksjer/: den tette tabellen har en kolonne mer enn på
+   sektorsidene. Teksten holdes til lesebredden av .les. */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.tett-kilde { margin-bottom: 0.5rem; }
+h1 { margin-bottom: 0.5rem; }
+.sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
+.liste-analyse { margin: 0 0 1.75rem; }
+.liste-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
+.liste-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
+.cta { margin-top: 2rem; border-radius: 0.75rem; padding: 1.25rem; text-align: center; border: 1px solid; }
+.cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; margin-top: 0.5rem; text-decoration: none; }
+.cta a:hover { background: #275f45; }
+.relatert { margin-top: 2rem; }
+.relatert h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+.relatert ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.relatert li a { display: flex; align-items: center; min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
+.updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
 
-    CSS = """
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
-    a { color: #2f7352; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    /* 1100 px som /aksjer/: den tette tabellen har en kolonne mer enn på
-       sektorsidene. Teksten holdes til lesebredden av .les. */
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    .tett-kilde { margin-bottom: 0.5rem; }
-    h1 { margin-bottom: 0.5rem; }
-    .sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
-    .liste-analyse { margin: 0 0 1.75rem; }
-    .liste-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
-    .liste-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
-    .cta { margin-top: 2rem; border-radius: 0.75rem; padding: 1.25rem; text-align: center; border: 1px solid; }
-    .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; margin-top: 0.5rem; text-decoration: none; }
-    .cta a:hover { background: #275f45; }
-    .relatert { margin-top: 2rem; }
-    .relatert h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
-    .relatert ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .relatert li a { display: flex; align-items: center; min-height: 2.75rem; border-radius: 0.5rem; padding: 0 0.85rem; font-size: 0.85rem; border: 1px solid; text-decoration: none; }
-    .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
+body { background: #f9fafb; color: #111827; }
+.sub { color: #6b7280; }
+.cta { background: #f3f7f5; border-color: #c6dccf; }
+.relatert h2 { color: #374151; }
+.relatert li a { background: #fff; border-color: #e5e7eb; color: #374151; }
+.relatert li a:hover { border-color: #2f7352; color: #275f45; }
+.updated { color: #6b7280; }
 
-    body { background: #f9fafb; color: #111827; }
-    .sub { color: #6b7280; }
-    .cta { background: #f3f7f5; border-color: #c6dccf; }
-    .relatert h2 { color: #374151; }
-    .relatert li a { background: #fff; border-color: #e5e7eb; color: #374151; }
-    .relatert li a:hover { border-color: #2f7352; color: #275f45; }
-    .updated { color: #6b7280; }
-
-    .dark body { background: #030712; color: #f3f4f6; }
-    .dark .sub { color: #9ca3af; }
-    .dark a { color: #6fa98a; }
-    .dark .cta { background: #0f251b; border-color: #214d39; }
-    .dark .cta a { background: #2f7352; }
-    .dark .relatert h2 { color: #d1d5db; }
-    .dark .relatert li a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .dark .relatert li a:hover { border-color: #6fa98a; color: #6fa98a; }
-    .dark .updated { color: #9ca3af; }
+.dark body { background: #030712; color: #f3f4f6; }
+.dark .sub { color: #9ca3af; }
+.dark a { color: #6fa98a; }
+.dark .cta { background: #0f251b; border-color: #214d39; }
+.dark .cta a { background: #2f7352; }
+.dark .relatert h2 { color: #d1d5db; }
+.dark .relatert li a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+.dark .relatert li a:hover { border-color: #6fa98a; color: #6fa98a; }
+.dark .updated { color: #9ca3af; }
 """
+
+
+def toppliste_innhold(slug, cfg, topp, alle, tabell, kilde, smule, andre, o=NB):
+    """Alt i <main> på en toppliste, på begge språk. `andre` er [(adresse, navn)]."""
+    ruter = [(o("Aksjer"), str(len(topp)))] + [(navn, f(topp)) for navn, f in cfg["ruter"]]
+    lenker = "".join(f'<li><a href="{u}">{html.escape(n)}</a></li>' for u, n in andre)
+    return f"""  {smule}
+  <h1 class="side-h1">{html.escape(cfg["h1"])}</h1>
+  <p class="sub">{html.escape(cfg["sub"])}</p>
+  {tallruter_html(ruter, o("Listen i tall"))}
+{_toppliste_analyse(slug, topp, alle, o)}
+{tabell}
+  {kilde}
+  <div class="cta">
+    <p>{o("Se yield, ex-dato og nøkkeltall for alle aksjer")}</p>
+    {o('<a href="/">Åpne exday.no →</a>')}
+  </div>
+  <div class="relatert">
+    <h2>{o("Andre topplister")}</h2>
+    <ul>{lenker}</ul>
+  </div>
+{o.sist_oppdatert({})}"""
+
+
+def generer_topplistesider(aksjer, root_dir):
+    """Genererer 4 statiske SEO-sider for kuraterte topplister."""
 
     try:
         from zoneinfo import ZoneInfo
@@ -11758,18 +11759,15 @@ def generer_topplistesider(aksjer, root_dir):
     except ImportError:
         i_dag = datetime.date.today()
     kurs, priser = tett_kursdata(aksjer, root_dir)
-    alle_slugs = [(l["slug"], l["h1"]) for l in LISTER]
-
-    for cfg in LISTER:
-        topp = toppliste_utvalg(aksjer, cfg["slug"])
+    for slug, cfg in TOPPLISTER_NB.items():
+        topp = toppliste_utvalg(aksjer, slug)
 
         if not topp:
             continue
 
         n = len(topp)
-        en_sti = engelsk_toppliste_sti(cfg["slug"])
-        desc = cfg["desc_tpl"].format(n=n)
-        analyse_html = _toppliste_analyse(cfg["slug"], topp, aksjer)
+        en_sti = engelsk_toppliste_sti(slug)
+        desc = cfg["beskr"].format(n=n)
         # Den tette tabellen fra forsiden, /aksjer/ og sektorsidene (06.12.2026),
         # med plassering og listens egen målekolonne.
         maal = cfg["maal"]
@@ -11778,22 +11776,19 @@ def generer_topplistesider(aksjer, root_dir):
                       maal=(maal[1](a) if maal else None))
              for i, a in enumerate(topp, 1)],
             cfg["h1"], maal=(maal[0] if maal else None))
-        relatert_lenker = "".join(
-            f'<li><a href="/aksjer/{s}/">{h}</a></li>'
-            for s, h in alle_slugs if s != cfg["slug"]
-        )
-
-        brod_html, brod_ld = brodsmule(sti_aksjer() + [(cfg["h1"], f"/aksjer/{cfg['slug']}/")])
+        brod_html, brod_ld = brodsmule(sti_aksjer() + [(cfg["h1"], f"/aksjer/{slug}/")])
+        innhold = toppliste_innhold(slug, cfg, topp, aksjer, liste_tabell, TETT_NB["kilde"], brod_html,
+                                    [(f"/aksjer/{s}/", c["h1"]) for s, c in TOPPLISTER_NB.items() if s != slug])
         json_ld = json.dumps({
             "@context": "https://schema.org",
             "@type": "ItemList",
             "name": cfg["tittel"],
             "description": desc,
-            "url": f"https://exday.no/aksjer/{cfg['slug']}/",
+            "url": f"https://exday.no/aksjer/{slug}/",
             "numberOfItems": n,
         }, ensure_ascii=False)
 
-        html = f"""<!DOCTYPE html>
+        side = f"""<!DOCTYPE html>
 <html lang="nb">
 <head>
   <meta charset="UTF-8"/>
@@ -11816,7 +11811,7 @@ def generer_topplistesider(aksjer, root_dir):
   <script src="/assets/consent.js" defer></script>
   <title>{cfg['tittel']} | exday.no</title>
   <meta name="description" content="{desc}"/>
-  <link rel="canonical" href="https://exday.no/aksjer/{cfg['slug']}/"/>{engelsk_hreflang(f"/aksjer/{cfg['slug']}/", en_sti)}
+  <link rel="canonical" href="https://exday.no/aksjer/{slug}/"/>{engelsk_hreflang(f"/aksjer/{slug}/", en_sti)}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
   <link rel="icon" type="image/png" sizes="180x180" href="/logo/apple_touch_icon_180.png"/>
@@ -11825,7 +11820,7 @@ def generer_topplistesider(aksjer, root_dir):
   <link rel="apple-touch-icon" href="/logo/apple_touch_icon_180.png"/>
   <meta property="og:title" content="{cfg['tittel']} | exday.no"/>
   <meta property="og:description" content="{desc}"/>
-  <meta property="og:url" content="https://exday.no/aksjer/{cfg['slug']}/"/>
+  <meta property="og:url" content="https://exday.no/aksjer/{slug}/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
   <meta property="og:image:width" content="1200"/>
@@ -11848,32 +11843,13 @@ def generer_topplistesider(aksjer, root_dir):
       }}
     }})();
   </script>
-  <style>{CSS}</style>
+  <style>{TOPPLISTE_CSS}</style>
 </head>
 <body>
-{_site_nav_html(f"/aksjer/{cfg['slug']}/")}
+{_site_nav_html(f"/aksjer/{slug}/")}
 <div class="wrap">
 <main>
-  {brod_html}
-  <h1 class="side-h1">{cfg['h1']}</h1>
-  <p class="sub">{cfg['sub']}</p>
-  {tallruter_html([
-      ("Aksjer", str(n)),
-      (cfg["stat_lbl"], cfg["stat_fn"](topp)),
-      (cfg["stat2_lbl"], cfg["stat2_fn"](topp)),
-  ], "Listen i tall")}
-{analyse_html}
-{liste_tabell}
-  {TETT_NB["kilde"]}
-  <div class="cta">
-    <p>Se yield, ex-dato, score og porteføljekalkulator for alle aksjer</p>
-    <a href="https://exday.no/">Åpne exday.no →</a>
-  </div>
-  <div class="relatert">
-    <h2>Andre topplister</h2>
-    <ul>{relatert_lenker}</ul>
-  </div>
-{sist_oppdatert_html()}
+{innhold}
 </main>
 {STANDARD_FOOTER}
 </div>
@@ -11881,12 +11857,12 @@ def generer_topplistesider(aksjer, root_dir):
 </body>
 </html>"""
 
-        slug_dir = os.path.join(root_dir, "aksjer", cfg["slug"])
+        slug_dir = os.path.join(root_dir, "aksjer", slug)
         os.makedirs(slug_dir, exist_ok=True)
         with open(os.path.join(slug_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(html)
+            f.write(side)
 
-    print(f"Genererte {len(LISTER)} topplistesider under aksjer/{{slug}}/")
+    print(f"Genererte {len(TOPPLISTER_NB)} topplistesider under aksjer/{{slug}}/")
 
 
 # ─── Rapportkalender ────────────────────────────────────────────────────────
@@ -11903,121 +11879,89 @@ def markedsplass_tekst(aksjer):
     return "Oslo Børs og Euronext Growth" if growth else "Oslo Børs"
 
 
-def _rapportkalender_analyse(kommende, per_maaned, aksjer, i_dag):
-    """Bygger analyseteksten fra denne kjøringens tall.
-
-    Setningene må aldri lagres — det er den ene feilen denne kodebasen har
-    gjentatt tre ganger (beskrivelse, ai_oppsummering, utbytte_per_aksje).
-    """
+def _rapportkalender_analyse(kommende, per_maaned, aksjer, o=NB):
+    """Teksten over tabellene, regnet ut fra denne kjøringens tall. Lagres aldri."""
     if not kommende:
         return ""
-
     ant = len(kommende)
-    selskaper = len({h["ticker"] for h in kommende})
     tickere = {h["ticker"] for h in kommende}
-    markedsplass = markedsplass_tekst([a for a in aksjer if a.get("ticker") in tickere])
-    travleste_key = max(per_maaned, key=lambda k: len(per_maaned[k]))
-    travleste_ant = len(per_maaned[travleste_key])
-    travleste_navn = MAANEDSNAVN[travleste_key[1]]
-
-    # Konsentrasjon: hvor mange av rapportene ligger i de to travleste månedene?
-    sortert = sorted(per_maaned.items(), key=lambda kv: len(kv[1]), reverse=True)
-    topp_to = sortert[:2]
+    travleste = max(per_maaned, key=lambda k: len(per_maaned[k]))
+    topp_to = sorted(per_maaned.items(), key=lambda kv: len(kv[1]), reverse=True)[:2]
     i_topp_to = sum(len(v) for _, v in topp_to)
-    andel = round(i_topp_to / ant * 100)
-    # Nevn månedene i kalenderrekkefølge, ikke i antallsrekkefølge — «november
-    # og oktober» leses som en feil selv når tallene bak er riktige.
-    topp_to_navn = " og ".join(MAANEDSNAVN[m] for _, m in sorted(k for k, _ in topp_to))
-
-    # Hvilken sektor dominerer den travleste måneden?
+    # Månedene nevnes i kalenderrekkefølge. «november og oktober» leses som en feil
+    # selv når tallene bak er riktige.
+    if len(per_maaned) > 1:
+        spredning = o("{antall} av dem ({andel}) faller i {maaneder}, og {travleste} alene har {n}.",
+                      antall=i_topp_to, andel=o.pst(i_topp_to / ant * 100, 0),
+                      maaneder=o.maaneder([m for _, m in sorted(k for k, _ in topp_to)]),
+                      travleste=o.maaned(travleste[1]), n=len(per_maaned[travleste]))
+    else:
+        spredning = o("Alle faller i {maaned}.", maaned=o.maaned(travleste[1]))
     sekt = {}
-    for h in per_maaned[travleste_key]:
+    for h in per_maaned[travleste]:
         s = (h.get("_aksje") or {}).get("sektor")
         if s:
             sekt[s] = sekt.get(s, 0) + 1
-    sektor_setning = ""
     if sekt:
         s_navn, s_ant = max(sekt.items(), key=lambda kv: kv[1])
         if s_ant >= 3:
-            sektor_setning = (
-                f" Den største enkeltgruppen den måneden er {s_navn} med "
-                f"{s_ant} rapporter."
-            )
-
-    med_exdato = sum(1 for a in aksjer if a.get("ex_dato"))
-    med_utbytte = sum(1 for a in aksjer if (a.get("utbytte_yield") or 0) > 0)
-
-    return f"""  <div class="liste-analyse les">
-    <h2>Rapportsesongen akkurat nå</h2>
-    <p>
-      Vi kjenner {ant} rapportdatoer for {selskaper} selskaper på {markedsplass}.
-      {i_topp_to} av dem — {andel} % — faller i {topp_to_navn}, og {travleste_navn} alene
-      har {travleste_ant}.{sektor_setning} Rapportsesongen på Oslo Børs er kort og
-      tett: børsen går fra nesten ingen meldinger til over hundre på noen uker,
-      og så stille igjen.
-    </p>
-    <h2>Hvorfor rapportdatoen betyr mer enn ex-datoen</h2>
-    <p>
-      Et selskap annonserer sjelden utbyttet sitt alene. Beløpet, ex-datoen og
-      utbetalingsdatoen kommer som regel i samme melding som kvartals- eller
-      årsresultatet. Derfor er rapportdatoen den datoen som forteller deg noe
-      om <em>framtiden</em>, mens ex-datoen bare bekrefter noe som allerede er
-      bestemt.
-    </p>
-    <p>
-      Forskjellen i dekning viser det tydelig: {med_utbytte} selskaper i
-      oversikten betaler utbytte, men bare {med_exdato} har en bekreftet
-      ex-dato akkurat nå. Resten venter på nettopp rapporten under. Vil du vite
-      når neste utbytte sannsynligvis blir kjent, er det denne siden du skal
-      følge — ikke <a href="/utbyttekalender/">utbyttekalenderen</a>.
-    </p>
-    <h2>Hva du bør se etter</h2>
-    <p>
-      For en utbytteinvestor er det tre ting i en kvartalsrapport som avgjør om
-      utbyttet holder: kontantstrømmen fra driften, gjeldsgraden, og hva
-      selskapet selv sier om utbyttepolitikken. Et resultat som faller er ikke i
-      seg selv et faresignal — mange norske selskaper betaler gjennom svake år —
-      men et selskap som betaler mer enn det tjener over tid, må enten låne
-      eller kutte. <a href="/artikler/hva-er-payout-ratio/">Payout ratio</a>
-      er det raskeste målet på hvor nær den grensen et selskap ligger.
-    </p>
-  </div>"""
+            spredning += " " + o("Den største enkeltgruppen den måneden er {sektor} med {n} rapporter.",
+                                 sektor=o.sektor(s_navn), n=s_ant)
+    deler = [
+        (o("Rapportsesongen akkurat nå"), [
+            o("Vi kjenner {antall} rapportdatoer for {selskaper} selskaper på {markedsplass}. {spredning} "
+              "Rapportsesongen på Oslo Børs er kort og tett: børsen går fra nesten ingen meldinger til over hundre "
+              "på noen uker, og så stille igjen.", antall=ant, selskaper=len(tickere), spredning=spredning,
+              markedsplass=o.markedsplass([a for a in aksjer if a.get("ticker") in tickere]))]),
+        (o("Hvorfor rapportdatoen betyr mer enn ex-datoen"), [
+            o("Et selskap annonserer sjelden utbyttet sitt alene. Beløpet, ex-datoen og utbetalingsdatoen kommer som "
+              "regel i samme melding som kvartals- eller årsresultatet. Derfor er rapportdatoen den datoen som "
+              "forteller deg noe om <em>framtiden</em>, mens ex-datoen bare bekrefter noe som allerede er bestemt."),
+            o('Forskjellen i dekning viser det tydelig: {betaler} selskaper i oversikten betaler utbytte, men bare '
+              '{ex} har en bekreftet ex-dato akkurat nå. Resten venter på rapporten under. Vil du vite når neste '
+              'utbytte sannsynligvis blir kjent, er det denne siden du skal følge, og ikke '
+              '<a href="/utbyttekalender/">utbyttekalenderen</a>.',
+              betaler=sum(1 for a in aksjer if (a.get("utbytte_yield") or 0) > 0),
+              ex=sum(1 for a in aksjer if a.get("ex_dato")))]),
+        (o("Hva du bør se etter"), [
+            o('For en utbytteinvestor er det tre ting i en kvartalsrapport som avgjør om utbyttet holder: '
+              'kontantstrømmen fra driften, gjeldsgraden, og hva selskapet selv sier om utbyttepolitikken. Et '
+              'resultat som faller, er ikke i seg selv et faresignal, for mange norske selskaper betaler gjennom '
+              'svake år. Men et selskap som betaler mer enn det tjener over tid, må enten låne eller kutte. '
+              '<a href="/artikler/hva-er-payout-ratio/">Payout ratio</a> er det raskeste målet på hvor nær den '
+              'grensen et selskap ligger.')]),
+    ]
+    return ('  <div class="liste-analyse les">\n'
+            + "\n".join(f"    <h2>{h}</h2>\n" + "\n".join(f"    <p>{a}</p>" for a in av) for h, av in deler)
+            + "\n  </div>")
 
 
-def _rapport_faq():
-    """FAQ-en. Teksten brukes både synlig og i FAQPage-JSON-LD.
-
-    Svarene må være ordrett like begge steder, så de bygges ett sted og
-    gjenbrukes. Ingen eksakte tall som kan drifte — de står i analysen over,
-    som bygges på nytt hver kjøring.
-    """
+def _rapport_faq(o=NB):
+    """[(spørsmål, svar)], brukt både synlig og i FAQPage, ordrett likt. Ingen tall
+    som kan drifte; de står i analysen over."""
     return [
-        ("Hva er en rapportkalender?",
-         "En rapportkalender viser når selskapene på Oslo Børs legger fram kvartals- "
-         "og årsresultater. Datoene kommer fra selskapenes egne finanskalendere, som "
-         "meldes til børsen i forkant."),
-        ("Når kommer kvartalsrapportene på Oslo Børs?",
-         "Rapportsesongen er kort og tett. Fjerdekvartals- og årsresultatene kommer i "
-         "februar, førstekvartal i april og mai, andrekvartal i juli og august, og "
-         "tredjekvartal i oktober og november. Utenfor disse periodene er det svært få "
-         "rapporter."),
-        ("Hvorfor er rapportdatoen viktig for utbytte?",
-         "Fordi utbyttet som regel annonseres i samme melding som resultatet. Beløp, "
-         "ex-dato og utbetalingsdato blir kjent der. Rapportdatoen forteller deg derfor "
-         "når neste utbytte sannsynligvis blir bestemt, mens ex-datoen bare bekrefter "
-         "noe som allerede er vedtatt."),
-        ("Er datoene bekreftet?",
-         "Datoene er hentet fra selskapenes annonserte finanskalendere og er de samme "
-         "som meldes til Oslo Børs. Selskapene kan likevel flytte en dato, og gjør det "
-         "av og til. Er datoen kritisk for deg, bekreft mot selskapets egen "
-         "investorside."),
-        ("Betyr en svak kvartalsrapport at utbyttet kuttes?",
-         "Ikke nødvendigvis. Mange norske selskaper betaler utbytte gjennom svake år, "
-         "og et enkelt kvartal sier lite alene. Det som avgjør er om selskapet over tid "
-         "betaler mer enn det tjener, og hva det selv sier om utbyttepolitikken."),
-        ("Hvor ofte oppdateres rapportkalenderen?",
-         "Siden bygges på nytt hver gang datasettet oppdateres, fire ganger daglig på "
-         "børsdager. Nye rapportdatoer kommer inn så snart selskapet har meldt dem."),
+        (o("Hva er en rapportkalender?"),
+         o("En rapportkalender viser når selskapene på Oslo Børs legger fram kvartals- og årsresultater. Datoene "
+           "kommer fra selskapenes egne finanskalendere, som meldes til børsen i forkant.")),
+        (o("Når kommer kvartalsrapportene på Oslo Børs?"),
+         o("Rapportsesongen er kort og tett. Fjerdekvartals- og årsresultatene kommer i februar, førstekvartal i "
+           "april og mai, andrekvartal i juli og august, og tredjekvartal i oktober og november. Utenfor disse "
+           "periodene er det svært få rapporter.")),
+        (o("Hvorfor er rapportdatoen viktig for utbytte?"),
+         o("Fordi utbyttet som regel annonseres i samme melding som resultatet. Beløp, ex-dato og utbetalingsdato "
+           "blir kjent der. Rapportdatoen forteller deg derfor når neste utbytte sannsynligvis blir bestemt, mens "
+           "ex-datoen bare bekrefter noe som allerede er vedtatt.")),
+        (o("Er datoene bekreftet?"),
+         o("Datoene er hentet fra selskapenes annonserte finanskalendere og er de samme som meldes til Oslo Børs. "
+           "Selskapene kan likevel flytte en dato, og gjør det av og til. Er datoen kritisk for deg, bekreft mot "
+           "selskapets egen investorside.")),
+        (o("Betyr en svak kvartalsrapport at utbyttet kuttes?"),
+         o("Ikke nødvendigvis. Mange norske selskaper betaler utbytte gjennom svake år, og et enkelt kvartal sier "
+           "lite alene. Det som avgjør, er om selskapet over tid betaler mer enn det tjener, og hva det selv sier "
+           "om utbyttepolitikken.")),
+        (o("Hvor ofte oppdateres rapportkalenderen?"),
+         o("Siden bygges på nytt hver gang datasettet oppdateres, flere ganger daglig på børsdager. Nye "
+           "rapportdatoer kommer inn så snart selskapet har meldt dem.")),
     ]
 
 
@@ -12040,6 +11984,119 @@ def rapport_kommende(aksjer, i_dag):
 RAPPORTKALENDER_EN = "/en/report-calendar/"
 
 
+def rapportkalender_innhold(aksjer, i_dag, alle, smule, o=NB):
+    """(innhold i <main>, FAQ-en) for rapportkalenderen på begge språk, eller None uten
+    kommende datoer. `alle` er rapportoppsummeringene (kvartalsrapport.les_rapporter())."""
+    kommende, per_maaned = rapport_kommende(aksjer, i_dag)
+    if not kommende:
+        return None
+    seksjoner = ""
+    for (y, m), hs in sorted(per_maaned.items()):
+        rader = ""
+        for h in hs:
+            a, d = h["_aksje"], datetime.date.fromisoformat(h["dato"])
+            yld, sektor = a.get("utbytte_yield") or 0, a.get("sektor") or ""
+            rader += f"""
+        <tr>
+          {_liten_aksjecelle(a, o)}
+          <td class="dag">{o.kort_dag(d)}</td>
+          <td class="tall tett-yield">{o.pst(yld, 2) if yld > 0 else '—'}</td>
+          <td>{o.dato(a.get('ex_dato'))}</td>
+          <td{' class="tett-sektor"' if sektor else ''}>{o.sektorlenke(sektor) if sektor else '—'}</td>
+        </tr>"""
+        mnd = f"{o.maaned(m)} {y}"
+        antall = o("én rapport") if len(hs) == 1 else o("{n} rapporter", n=len(hs))
+        seksjoner += f"""
+  <section id="mnd-{y}-{m:02d}">
+    <h2>{mnd[0].upper() + mnd[1:]} <span class="antall">{antall}</span></h2>
+    <div class="tabell-ramme tett-ramme">
+    <table class="tett-tabell tabell-fast tett-stablet" aria-label="{o("Rapporter i {maaned}", maaned=mnd)}">
+      <thead><tr><th scope="col">{o("Aksje")}</th><th scope="col" class="k-dato">{o("Rapport")}</th><th scope="col" class="tall k-yield">{o("Yield")}</th><th scope="col" class="k-ex">{o("Ex-dato")}</th><th scope="col" class="k-sektor">{o("Sektor")}</th></tr></thead>
+      <tbody>{rader}
+      </tbody>
+    </table>
+    </div>
+  </section>"""
+    hopp = "".join(f'<a href="#mnd-{y}-{m:02d}">{o.maaned(m)[:3]} {y}</a>' for y, m in sorted(per_maaned))
+    faq = _rapport_faq(o)
+    faq_html = "".join(f"""
+    <details>
+      <summary>{html.escape(sp)}</summary>
+      <p>{html.escape(sv)}</p>
+    </details>""" for sp, sv in faq)
+    ruter = tallruter_html([
+        (o("Kommende rapporter"), str(len(kommende))),
+        (o("Selskaper"), str(len({h["ticker"] for h in kommende}))),
+        (o("Måneder"), str(len(per_maaned)))], o("Rapportkalenderen i tall"))
+    return f"""  {smule}
+  <h1 class="side-h1">{o("Rapportkalender {aar}: kvartalsrapporter på Oslo Børs", aar=i_dag.year)}</h1>
+  <p class="sub les">{o("Når legger selskapene fram tall? Alle kjente rapportdatoer for norske aksjer, måned for måned, med direkteavkastning og ex-dato ved siden av. Oppdateres daglig på børsdager.")}</p>
+  {ruter}
+  <nav class="hopp" aria-label="{o("Hopp til måned")}">{hopp}</nav>
+{_rapportkalender_analyse(kommende, per_maaned, aksjer, o)}
+{lag_nylig_framlagt(alle, aksjer, o=o)}
+{seksjoner}
+  <section id="faq" class="les">
+    <h2>{o("Vanlige spørsmål om rapportkalenderen")}</h2>{faq_html}
+  </section>
+  <div class="cta">
+    <p>{o("Se yield, utbyttehistorikk og nøkkeltall for hver aksje")}</p>
+    {o('<a href="/">Åpne exday.no →</a>')}
+  </div>
+{o.sist_oppdatert({})}""", faq
+
+
+RAPPORTKALENDER_CSS = """
+*,*::before,*::after { box-sizing: border-box; }
+body { margin:0; font-family: "Inter", system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; background:#f9fafb; color:#111827; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+h1 { margin:0 0 0.5rem; }
+.sub { color:#6b7280; font-size:0.92rem; margin:0 0 1.25rem; }
+.hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.75rem; }
+.hopp a { font-size:0.8rem; border:1px solid #e5e7eb; background:#fff; border-radius:9999px; padding:0.25rem 0.75rem; text-decoration:none; color:#374151; }
+.hopp a:hover { border-color:#2f7352; color:#275f45; }
+.liste-analyse h2 { font-size:1.15rem; font-weight:700; margin:1.75rem 0 0.6rem; }
+.liste-analyse p { margin:0 0 0.9rem; line-height:1.75; font-size:0.95rem; }
+section h2 { font-size:1.15rem; margin:2rem 0 0.6rem; }
+.antall { font-size:0.78rem; font-weight:500; color:#6b7280; margin-left:0.4rem; }
+/* Tabellene er tette aksjetabeller (.tett-tabell i style.css, 06.12.2026). */
+details { border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; padding:0.85rem 1rem; margin-bottom:0.6rem; }
+summary { font-weight:600; cursor:pointer; }
+details p { margin:0.6rem 0 0; font-size:0.92rem; color:#4b5563; }
+.cta { margin-top:2rem; border-radius:0.75rem; padding:1.25rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
+.cta a { display:inline-block; background:#2f7352; color:#fff !important; font-weight:600; padding:0.65rem 1.5rem; border-radius:0.5rem; margin-top:0.5rem; text-decoration:none; }
+.cta a:hover { background:#275f45; }
+.updated { font-size:0.78rem; text-align:right; margin-top:1rem; color:#6b7280; }
+.nylig { list-style:none; padding:0; margin:0 0 1rem; border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; }
+.nylig li { padding:0.5rem 0.75rem; border-top:1px solid #f3f4f6; font-size:0.9rem; }
+.nylig li:first-child { border-top:0; }
+.nylig .dag { display:inline-block; min-width:6.5rem; color:#6b7280; font-size:0.82rem; }
+.alle-liste { list-style:none; padding:0; margin:0.75rem 0 0; columns:2 14rem; column-gap:1.5rem; font-size:0.9rem; }
+.alle-liste li { break-inside:avoid; }
+.alle-liste a { display:inline-flex; align-items:center; min-height:44px; }
+a { color:#2f7352; }
+
+.dark body { background:#030712; color:#f3f4f6; }
+.dark .sub { color:#9ca3af; }
+.dark a { color:#6fa98a; }
+.dark .hopp a { background:#111827; border-color:#1f2937; color:#d1d5db; }
+.dark .hopp a:hover { border-color:#6fa98a; color:#6fa98a; }
+.hopp a { display:inline-flex; align-items:center; min-height:44px; border-width:7px 0; border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #e5e7eb; }
+.hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
+.dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
+.dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
+details > summary { margin:-0.85rem -1rem; padding:0.85rem 1rem; }
+.dark .antall, .dark .updated { color:#9ca3af; }
+.dark details { background:#111827; border-color:#1f2937; }
+.dark details p { color:#9ca3af; }
+.dark .cta { background:#0f251b; border-color:#214d39; }
+.dark .cta a { background:#2f7352; }
+.dark .nylig { background:#111827; border-color:#1f2937; }
+.dark .nylig li { border-color:#1f2937; }
+.dark .nylig .dag { color:#9ca3af; }
+"""
+
+
 def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     """Genererer /rapportkalender/ — statisk, ikke JS-bygget.
 
@@ -12049,82 +12106,17 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     ferdig av generatoren: radene er ekte HTML fra første byte.
     """
     i_dag = i_dag or datetime.date.today()
-    i_dag_iso = i_dag.isoformat()
-    per_ticker = {a["ticker"]: a for a in aksjer}
-
-    # Kommende datoer kommer fra aksjer.json, ikke fra hendelser.json.
-    #
-    # hendelser.json akkumulerer (ticker, dato)-par og sletter aldri noe, så
-    # hver gang et selskap flytter rapportdatoen sin blir den gamle stående
-    # som en framtidig hendelse. Effekten er ikke marginal: 12 tickere hadde
-    # mellom 8 og 12 «kommende» datoer hver — Entra sto oppført med tolv
-    # rapporter på tre måneder — og de sto for 96 av 236 hendelser, 41 %.
-    # aksjer.json har derimot nøyaktig én gjeldende rapport_dato per selskap,
-    # skrevet på nytt hver kjøring, så den kan ikke drifte på samme måte.
-    #
-    # Siden viste opprinnelig også «Nylig framlagt» med lenke til børsmeldingen
-    # på NewsWeb. Den seksjonen er fjernet: URL-ene festes til de akkumulerte
-    # datoene, så de tjue nyeste radene besto av ti tickere fra nettopp den
-    # forurensede gruppen — Entra tre ganger. Den kan komme tilbake når
-    # oppdater_hendelser.py slutter å samle opp utdaterte datoer.
-    kommende, per_maaned = rapport_kommende(aksjer, i_dag)
-
-    if not kommende:
+    # Kommende datoer kommer fra aksjer.json, som har én gjeldende rapport_dato per
+    # selskap. hendelser.json samlet opp (ticker, dato)-par og ga Entra tolv rapporter
+    # på tre måneder (05.09.2026).
+    import kvartalsrapport as kr
+    aar = i_dag.year
+    brod_html, brod_ld = brodsmule([("Rapportkalender", "/rapportkalender/")])
+    bygd = rapportkalender_innhold(aksjer, i_dag, kr.les_rapporter(root_dir), brod_html)
+    if not bygd:
         print("  Rapportkalender: ingen kommende datoer, hopper over")
         return
-
-    analyse = _rapportkalender_analyse(kommende, per_maaned, aksjer, i_dag)
-    import kvartalsrapport as kr
-    nylig = lag_nylig_framlagt(kr.les_rapporter(root_dir), aksjer)
-    faq = _rapport_faq()
-    aar = i_dag.year
-    selskaper = len({h["ticker"] for h in kommende})
-
-    # ── Månedsseksjoner ────────────────────────────────────────────────────
-    seksjoner = ""
-    for (y, m), rader_h in sorted(per_maaned.items()):
-        rader = ""
-        for h in rader_h:
-            a = h["_aksje"]
-            d = datetime.date.fromisoformat(h["dato"])
-            y_ield = a.get("utbytte_yield") or 0
-            t = html.escape(a['ticker'])
-            sektor = a.get('sektor') or ''
-            sektor_celle = (f'<td class="tett-sektor"><a href="/aksjer/sektor/{_sektor_slug(sektor)}/">'
-                            f'{html.escape(sektor)}</a></td>' if sektor else '<td>—</td>')
-            rader += f"""
-        <tr>
-          <td><a href="/aksjer/{t}/"><span class="tett-ticker">{t}</span><span class="tett-navn">{html.escape(_kort_selskapsnavn(a['navn']))}</span></a></td>
-          <td class="dag">{d.day}. {MAANEDSNAVN[d.month][:3]}</td>
-          <td class="tall tett-yield">{_pst(y_ield, 2) if y_ield > 0 else '—'}</td>
-          <td>{_fmt_dato(a.get('ex_dato'))}</td>
-          {sektor_celle}
-        </tr>"""
-        seksjoner += f"""
-  <section id="mnd-{y}-{m:02d}">
-    <h2>{MAANEDSNAVN[m].capitalize()} {y} <span class="antall">{len(rader_h)} rapporter</span></h2>
-    <div class="tabell-ramme tett-ramme">
-    <table class="tett-tabell tabell-fast tett-stablet" aria-label="Rapporter i {MAANEDSNAVN[m]} {y}">
-      <thead><tr><th scope="col">Aksje</th><th scope="col" class="k-dato">Rapport</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="k-ex">Ex-dato</th><th scope="col" class="k-sektor">Sektor</th></tr></thead>
-      <tbody>{rader}
-      </tbody>
-    </table>
-    </div>
-  </section>"""
-
-    hurtighopp = "".join(
-        f'<a href="#mnd-{y}-{m:02d}">{MAANEDSNAVN[m][:3]} {y}</a>'
-        for (y, m) in sorted(per_maaned)
-    )
-
-    faq_html = "".join(
-        f"""
-    <details>
-      <summary>{html.escape(sp)}</summary>
-      <p>{html.escape(sv)}</p>
-    </details>"""
-        for sp, sv in faq
-    )
+    innhold, faq = bygd
 
     # Med « | exday.no» bak må dette holde seg innenfor ~60 tegn, ellers
     # klipper Google tittelen midt i domenenavnet.
@@ -12133,7 +12125,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
             f"Rapportkalender for norske utbytteaksjer, måned for måned. "
             f"Oppdateres daglig.")
 
-    brod_html, brod_ld = brodsmule([("Rapportkalender", "/rapportkalender/")])
     json_ld = json.dumps({
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -12153,55 +12144,6 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
         ],
     }, ensure_ascii=False)
 
-    CSS = """
-    *,*::before,*::after { box-sizing: border-box; }
-    body { margin:0; font-family: "Inter", system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.6; background:#f9fafb; color:#111827; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
-    h1 { margin:0 0 0.5rem; }
-    .sub { color:#6b7280; font-size:0.92rem; margin:0 0 1.25rem; }
-    .hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.75rem; }
-    .hopp a { font-size:0.8rem; border:1px solid #e5e7eb; background:#fff; border-radius:9999px; padding:0.25rem 0.75rem; text-decoration:none; color:#374151; }
-    .hopp a:hover { border-color:#2f7352; color:#275f45; }
-    .liste-analyse h2 { font-size:1.15rem; font-weight:700; margin:1.75rem 0 0.6rem; }
-    .liste-analyse p { margin:0 0 0.9rem; line-height:1.75; font-size:0.95rem; }
-    section h2 { font-size:1.15rem; margin:2rem 0 0.6rem; }
-    .antall { font-size:0.78rem; font-weight:500; color:#6b7280; margin-left:0.4rem; }
-    /* Tabellene er tette aksjetabeller (.tett-tabell i style.css, 06.12.2026). */
-    details { border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; padding:0.85rem 1rem; margin-bottom:0.6rem; }
-    summary { font-weight:600; cursor:pointer; }
-    details p { margin:0.6rem 0 0; font-size:0.92rem; color:#4b5563; }
-    .cta { margin-top:2rem; border-radius:0.75rem; padding:1.25rem; text-align:center; border:1px solid #c6dccf; background:#f3f7f5; }
-    .cta a { display:inline-block; background:#2f7352; color:#fff !important; font-weight:600; padding:0.65rem 1.5rem; border-radius:0.5rem; margin-top:0.5rem; text-decoration:none; }
-    .cta a:hover { background:#275f45; }
-    .updated { font-size:0.78rem; text-align:right; margin-top:1rem; color:#6b7280; }
-    .nylig { list-style:none; padding:0; margin:0 0 1rem; border:1px solid #e5e7eb; background:#fff; border-radius:0.6rem; }
-    .nylig li { padding:0.5rem 0.75rem; border-top:1px solid #f3f4f6; font-size:0.9rem; }
-    .nylig li:first-child { border-top:0; }
-    .nylig .dag { display:inline-block; min-width:6.5rem; color:#6b7280; font-size:0.82rem; }
-    .alle-liste { list-style:none; padding:0; margin:0.75rem 0 0; columns:2 14rem; column-gap:1.5rem; font-size:0.9rem; }
-    .alle-liste li { break-inside:avoid; }
-    .alle-liste a { display:inline-flex; align-items:center; min-height:44px; }
-    a { color:#2f7352; }
-
-    .dark body { background:#030712; color:#f3f4f6; }
-    .dark .sub { color:#9ca3af; }
-    .dark a { color:#6fa98a; }
-    .dark .hopp a { background:#111827; border-color:#1f2937; color:#d1d5db; }
-    .dark .hopp a:hover { border-color:#6fa98a; color:#6fa98a; }
-    .hopp a { display:inline-flex; align-items:center; min-height:44px; border-width:7px 0; border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #e5e7eb; }
-    .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #2f7352; }
-    .dark .hopp a { border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #1f2937; }
-    .dark .hopp a:hover { border-color:transparent; box-shadow:inset 0 0 0 1px #6fa98a; }
-    details > summary { margin:-0.85rem -1rem; padding:0.85rem 1rem; }
-    .dark .antall, .dark .updated { color:#9ca3af; }
-    .dark details { background:#111827; border-color:#1f2937; }
-    .dark details p { color:#9ca3af; }
-    .dark .cta { background:#0f251b; border-color:#214d39; }
-    .dark .cta a { background:#2f7352; }
-    .dark .nylig { background:#111827; border-color:#1f2937; }
-    .dark .nylig li { border-color:#1f2937; }
-    .dark .nylig .dag { color:#9ca3af; }
-"""
 
     html_ut = f"""<!DOCTYPE html>
 <html lang="nb">
@@ -12261,36 +12203,13 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
       }}
     }})();
   </script>
-  <style>{CSS}</style>
+  <style>{RAPPORTKALENDER_CSS}</style>
 </head>
 <body>
 {_site_nav_html("/rapportkalender/")}
 <div class="wrap">
 <main>
-  {brod_html}
-  <h1 class="side-h1">Rapportkalender {aar} — kvartalsrapporter på Oslo Børs</h1>
-  <p class="sub les">
-    Når legger selskapene fram tall? Alle kjente rapportdatoer for norske
-    aksjer, måned for måned, med direkteavkastning og ex-dato ved siden av.
-    Oppdateres daglig på børsdager.
-  </p>
-  {tallruter_html([
-      ("Kommende rapporter", str(len(kommende))),
-      ("Selskaper", str(selskaper)),
-      ("Måneder", str(len(per_maaned))),
-  ], "Rapportkalenderen i tall")}
-  <nav class="hopp" aria-label="Hopp til måned">{hurtighopp}</nav>
-{analyse}
-{nylig}
-{seksjoner}
-  <section id="faq" class="les">
-    <h2>Vanlige spørsmål om rapportkalenderen</h2>{faq_html}
-  </section>
-  <div class="cta">
-    <p>Se yield, utbyttehistorikk og nøkkeltall for hver aksje</p>
-    <a href="https://exday.no/">Åpne exday.no →</a>
-  </div>
-{sist_oppdatert_html()}
+{innhold}
 </main>
 {STANDARD_FOOTER}
 </div>
@@ -12301,8 +12220,7 @@ def generer_rapportkalender(aksjer, root_dir, i_dag=None):
     os.makedirs(mappe, exist_ok=True)
     with open(os.path.join(mappe, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_ut)
-    print(f"Genererte rapportkalender: {len(kommende)} datoer for {selskaper} selskaper "
-          f"over {len(per_maaned)} måneder")
+    print("Genererte rapportkalenderen")
 
 
 # ── Kvartalsrapporter (2026-11-21) ──────────────────────────────────────────
@@ -13012,46 +12930,35 @@ def generer_rapportsider(aksjer, root_dir, alle=None, today=None):
     return skrevet
 
 
-def lag_nylig_framlagt(alle, aksjer, maks=8):
-    """«Nylig framlagt» på /rapportkalender/: de nyeste oppsummeringene, og lenke til alle.
-
-    Den gamle seksjonen med samme navn ble fjernet fordi lenkene kom fra
-    hendelser.json, som samlet opp utdaterte datoer. Disse kommer fra
-    data/rapporter/, der hver oppføring er en rapport som faktisk er lagt fram.
+def lag_nylig_framlagt(alle, aksjer, maks=8, o=NB):
+    """«Nylig framlagt» på rapportkalenderen: de nyeste oppsummeringene, og lenke til alle.
 
     De `maks` nyeste rapportene står synlig. Under dem lenker en <details> til
-    rapportsiden for hvert selskap som har en oppsummering, med den nyeste
-    perioden (SEO 26.11.2026: rapportsidene hadde i median én lenke inn, fra
-    aksjesiden, og kalenderen lenket bare til de åtte nyeste). Innholdet i en
-    <details> står i HTML-en og leses av søkemotorer uten JavaScript.
+    rapportsiden for hvert selskap som har en oppsummering, med den nyeste perioden
+    (SEO 26.11.2026: rapportsidene hadde i median én lenke inn, fra aksjesiden).
+    Innholdet i en <details> står i HTML-en og leses av søkemotorer uten JavaScript.
     """
-    import kvartalsrapport as kr
-    navn = {a["ticker"]: a["navn"] for a in aksjer}
-    alle_rader = sorted(
-        ((r.get("dato") or "", t, r) for t, liste in alle.items() for r in liste if t in navn),
-        key=lambda x: x[0], reverse=True)
-    if not alle_rader:
+    per = {a["ticker"]: a for a in aksjer}
+    rader = sorted(((r.get("dato") or "", t, r) for t, liste in (alle or {}).items() for r in liste if t in per),
+                   key=lambda x: x[0], reverse=True)
+    if not rader:
         return ""
-
-    def _lenke(t, r):
-        return (f'<a href="/aksjer/{html.escape(t)}/rapporter/#{html.escape(kr.anker(r.get("periode")))}">'
-                f'{html.escape(_kort_selskapsnavn(navn[t]))}: {html.escape(kr.periode_tekst(r.get("periode")))}</a>')
-
-    li = "".join(f'<li><span class="dag">{_fmt_dato(d)}</span> {_lenke(t, r)}</li>'
-                 for d, t, r in alle_rader[:maks])
-
+    li = "".join(f'<li><span class="dag">{o.dato(d)}</span> {o.rapport_lenke(per[t], r)}</li>'
+                 for d, t, r in rader[:maks])
     nyeste = {}
-    for d, t, r in alle_rader:
+    for _, t, r in rader:
         nyeste.setdefault(t, r)
-    resten = sorted((t for t in nyeste), key=lambda t: _kort_selskapsnavn(navn[t]).casefold())
     alle_html = ""
     if len(nyeste) > maks:
-        alle_li = "".join(f"<li>{_lenke(t, nyeste[t])}</li>" for t in resten)
-        alle_html = (f'<details class="alle-rapporter"><summary>Alle {len(nyeste)} selskaper med '
-                     f'oppsummert rapport</summary><ul class="alle-liste">{alle_li}</ul></details>')
-    return (f'<section id="nylig-framlagt"><h2>Nylig framlagt, med oppsummering</h2>'
-            f'<p class="sub">Resultatet, nøkkeltallene og utbyttet fra rapporten, skrevet ut fra '
-            f'selskapets egen børsmelding.</p><ul class="nylig">{li}</ul>{alle_html}</section>')
+        alle_li = "".join(f"<li>{o.rapport_lenke(per[t], nyeste[t])}</li>"
+                          for t in sorted(nyeste, key=lambda t: _kort_selskapsnavn(per[t]["navn"]).casefold()))
+        tekst = o("Alle {n} selskaper med oppsummert rapport", n=len(nyeste))
+        alle_html = (f'<details class="alle-rapporter"><summary>{tekst}</summary>'
+                     f'<ul class="alle-liste">{alle_li}</ul></details>')
+    return (f'<section id="nylig-framlagt"><h2>{o("Nylig framlagt, med oppsummering")}</h2>'
+            f'<p class="sub">'
+            + o("Resultatet, nøkkeltallene og utbyttet fra rapporten, skrevet ut fra selskapets egen børsmelding.")
+            + f'</p><ul class="nylig">{li}</ul>{alle_html}</section>')
 
 
 # ── lastmod i sitemap: datoen siden sist ble endret, ikke byggedatoen ──────

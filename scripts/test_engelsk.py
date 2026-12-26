@@ -258,9 +258,9 @@ class TestTopplisterEn(unittest.TestCase):
             side = en.toppliste_side_en(slug, data, DAG)
             tittel = re.search(r"<title>(.*?)</title>", side).group(1)
             self.assertLessEqual(len(html.unescape(tittel)), fs.TITTEL_MAKS, tittel)
-            prosa = re.search(r'liste-tekst">(.*?)</div>', side, re.S).group(1)
+            prosa = re.search(r'liste-analyse les">(.*?)</div>', side, re.S).group(1)
             self.assertNotIn("—", prosa)
-            self.assertNotIn("–", prosa)
+            self.assertNotRegex(prosa, r"\D–|–\D")
             tekst = _synlig_tekst(side).replace("Oslo Børs", "")
             for n in navn:
                 tekst = tekst.replace(n, "")
@@ -278,6 +278,60 @@ class TestTopplisterEn(unittest.TestCase):
                       en.toppliste_side_en("hoyest-utbytte", _data(), DAG))
 
 
+def _skjelett(side):
+    """Elementene i <main> i rekkefølge, med klasse, uten tekst og språkknapp."""
+    kropp = side[side.index("<main"):side.index("</main>")]
+    return re.findall(r'<(\w+)(?: class="([^"]*)")?', kropp)
+
+
+class TestSammeSideSomNorsk(unittest.TestCase):
+    """De engelske sidene er en oversettelse av de norske: samme elementer i samme
+    rekkefølge (2026-12-26)."""
+
+    def _norsk(self, bygg, *sti):
+        import tempfile
+        rot = tempfile.mkdtemp()
+        os.makedirs(os.path.join(rot, "data"))
+        for navn in ("priser.json", "rapporter", "kurs"):
+            os.symlink(os.path.join(ROT, "data", navn), os.path.join(rot, "data", navn))
+        bygg(rot)
+        return open(os.path.join(rot, *sti, "index.html"), encoding="utf-8").read()
+
+    def _likt(self, norsk, engelsk, hva):
+        a, b = _skjelett(norsk), _skjelett(engelsk)
+        for i, (x, y) in enumerate(zip(a, b)):
+            self.assertEqual(x, y, f"{hva}: element {i}, {a[max(0, i - 3):i + 3]} mot {b[max(0, i - 3):i + 3]}")
+        self.assertEqual(len(a), len(b), hva)
+
+    def test_topplistene(self):
+        data = _data()
+        kurs, priser = fs.tett_kursdata(data, ROT)
+        for slug in en.TOPPLISTER_EN:
+            norsk = self._norsk(lambda rot: fs.generer_topplistesider(data, rot), "aksjer", slug)
+            self._likt(norsk, en.toppliste_side_en(slug, data, datetime.date.today(), kurs, priser), slug)
+
+    def test_rapportkalenderen(self):
+        import kvartalsrapport as kr
+        data = _data()
+        norsk = self._norsk(lambda rot: fs.generer_rapportkalender(data, rot, DAG), "rapportkalender")
+        self._likt(norsk, en.rapportkalender_side_en(data, DAG, kr.les_rapporter(ROT)), "rapportkalender")
+
+    def test_sidens_stil_staar_etter_style_css(self):
+        """Fram til 26.12.2026 sto den før på de faste sidene, og style.css vant på engelsk."""
+        def stil(side):
+            hode = side[side.index("assets/style.css"):side.index("</head>")]
+            return "".join(re.findall(r"<style>(.*?)</style>", hode, re.S)).split()
+        for slug, cfg in en.FASTE_SIDER.items():
+            if en.har_fast_side_en(slug):
+                norsk = en._norsk_fil(cfg["nb"])
+                self.assertEqual(stil(en.fast_side_en(slug, _data(), DAG)), stil(norsk), slug)
+
+    def test_ingen_ingress_uten_norsk_ingress(self):
+        for a in _data():
+            if fs.har_engelsk_side(a):
+                self.assertEqual(bool(fs.NB.ingress(a, DAG)), bool(en.EN.ingress(a, DAG)), a["ticker"])
+
+
 class TestRapportkalenderEn(unittest.TestCase):
     """/en/report-calendar/ (trinn 4, 2026-12-12)."""
 
@@ -292,7 +346,7 @@ class TestRapportkalenderEn(unittest.TestCase):
         side = en.rapportkalender_side_en(data, DAG)
         tittel = re.search(r"<title>(.*?)</title>", side).group(1)
         self.assertLessEqual(len(html.unescape(tittel)), fs.TITTEL_MAKS)
-        for q, sv in en.rapport_faq_en():
+        for q, sv in fs._rapport_faq(en.EN):
             self.assertIn(html.escape(sv), side)
             self.assertIn(json.dumps(sv, ensure_ascii=False), side)
         import oversett
@@ -303,7 +357,7 @@ class TestRapportkalenderEn(unittest.TestCase):
         for n in navn:
             tekst = tekst.replace(n, "")
         self.assertEqual(norsk.findall(tekst), [])
-        self.assertNotIn("—", re.search(r'liste-tekst">(.*?)</div>', side, re.S).group(1))
+        self.assertNotIn("—", re.search(r'liste-analyse les">(.*?)</div>', side, re.S).group(1))
 
     def test_norsk_side_peker_til_engelsk(self):
         import tempfile
@@ -552,7 +606,7 @@ class TestSammeUtseende(unittest.TestCase):
         oversikt = en.oversikt_side_en([x for x in data if fs.har_engelsk_side(x)], DAG)
         self.assertIn('<table class="tett-tabell tabell-fast"', oversikt)
         self.assertIn('<span class="tett-ticker">EQNR</span>', oversikt)
-        self.assertNotRegex(en.CSS, r"(?:en-tabell|en-oversikt)[^{}]*\{")
+        self.assertNotRegex(side, r"(?:en-tabell|en-oversikt)[^{}]*\{")
 
     def test_kursgrafen_er_lik_bortsett_fra_ordene(self):
         hist = [{"d": "2026-01-02", "k": 100.0}, {"d": "2026-06-01", "k": 110.0}]
@@ -875,13 +929,18 @@ class TestSeoEn2212(unittest.TestCase):
     def test_rapportkalenderen_lenker_til_alle_engelske_rapportsider(self):
         import kvartalsrapport as kr
         data, alle = _data(), kr.les_rapporter(ROT)
-        t = en.nylig_framlagt_en(data, alle)
+        t = fs.lag_nylig_framlagt(alle, data, o=en.EN)
         med = [a["ticker"] for a in data if fs.har_engelsk_side(a) and en.rapporter_en(a["ticker"], alle)]
         self.assertGreater(len(med), 100)
         for ticker in med:
             self.assertIn(f'href="/en/stocks/{ticker}/reports/#', t)
-        self.assertNotIn("/rapporter/", t)
-        self.assertEqual(en.nylig_framlagt_en(data, {}), "")
+        # Et selskap uten engelsk rapportside står der likevel, som på norsk, og sier fra.
+        for lenke in re.findall(r'<a href="/aksjer/[^<]*</a>', t):
+            self.assertIn('hreflang="nb"', lenke)
+            self.assertIn("(in Norwegian)", lenke)
+        norsk = fs.lag_nylig_framlagt(alle, data)
+        self.assertEqual(t.count("<li>"), norsk.count("<li>"))
+        self.assertEqual(fs.lag_nylig_framlagt({}, data, o=en.EN), "")
 
 
 class TestAksjesideDelerEn(unittest.TestCase):
