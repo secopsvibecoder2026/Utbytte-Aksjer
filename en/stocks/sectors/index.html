@@ -43,61 +43,80 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/stocks/sectors/", "url": "https://exday.no/en/stocks/sectors/", "name": "Norwegian dividend stocks by sector | exday.no", "description": "Dividend stocks on Oslo Børs by sector, from energy and shipping to banks and seafood, with how dividends work in each sector.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Stocks", "item": "https://exday.no/en/stocks/"}, {"@type": "ListItem", "position": 3, "name": "Sectors", "item": "https://exday.no/en/stocks/sectors/"}]}]}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
+  <style>    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; background: #f9fafb; color: #111827; }
+    a { color: #2f7352; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+    .hero {
+      background: #1c2631;
+      border: 1px solid #2a3542;
+      color: #fff;
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { margin-bottom: 0.5rem; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 36rem; }
+    @media (max-width: 540px) {
+      .hero { padding: 1.5rem 1.1rem; }
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }
+    .sektor-kort {
+      display: block;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.85rem;
+      padding: 1rem 1.15rem;
+      transition: all 0.15s;
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .sektor-kort:hover {
+      border-color: #3f8a63;
+      box-shadow: 0 4px 14px rgba(63,138,99,0.1);
+      transform: translateY(-2px);
+    }
+    .sk-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .sk-ikon { width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: #2f7352; }
+    .dark .sk-ikon { color: #6fa98a; }
+    .sk-tekst { flex: 1; min-width: 0; }
+    .sk-navn { font-weight: 700; font-size: 1rem; color: #111827; }
+    .sk-antall { font-size: 0.78rem; color: #6b7280; margin-top: 0.1rem; }
+    .sk-arrow { color: #9ca3af; font-size: 1.1rem; flex-shrink: 0; }
+    .sektor-kort:hover .sk-arrow { color: #3f8a63; transform: translateX(2px); transition: all 0.15s; }
+    .sk-topp { font-size: 0.72rem; color: #6b7280; padding-top: 0.4rem; border-top: 1px solid #f3f4f6; font-family: ui-monospace, monospace; }
+    .info-bar {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: #f0fafb;
+      border: 1px solid #ccebec;
+      border-left: 4px solid #3f8a63;
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+      color: #111827;
+      line-height: 1.5;
+    }
+    .info-bar svg { flex-shrink: 0; margin-top: 2px; }
+    .info-bar strong { color: #111827; }
+    /* Dark mode */
     .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
-
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
-    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
-    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
-    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
-    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
-    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    .dark a { color: #6fa98a; }
+    .dark .sektor-kort { background: #111827; border-color: #1f2937; }
+    .dark .sektor-kort:hover { border-color: #3f8a63; }
+    .dark .sk-navn { color: #f3f4f6; }
+    .dark .sk-antall, .dark .sk-topp { color: #9ca3af; }
+    .dark .sk-topp { border-color: #1f2937; }
+    .dark .info-bar { background: rgba(63,138,99,0.12); border-color: rgba(63,138,99,0.4); color: #6fa98a; }
+    .dark .info-bar strong { color: #f3f4f6; }
+    .sektor-om { margin: 2rem 0 0.5rem; }
+    .sektor-om h2 { font-size: 1.1rem; font-weight: 700; color: #111827; margin: 0 0 0.6rem; }
+    .sektor-om p { font-size: 0.92rem; line-height: 1.65; color: #374151; margin: 0 0 0.8rem; }
+    .dark .sektor-om h2 { color: #f3f4f6; }
+    .dark .sektor-om p { color: #d1d5db; }
+    .updated { font-size: 0.78rem; color: #6b7280; text-align: right; margin-top: 1rem; }
+    .dark .updated { color: #9ca3af; }
   </style>
 </head>
 <body>
@@ -159,12 +178,182 @@
 <div class="wrap">
 <main>
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Sectors</span></nav>
-  <h1 class="side-h1">Norwegian dividend stocks by sector</h1>
-  <p class="ingress les">Dividends behave differently from one sector to the next. Banks pay out a share
-  of a fairly steady profit, while shipping and oil service companies follow freight and day rates
-  that can halve or double within a year. Each sector page lists the companies with their yield and
-  explains what drives the dividend in that sector on Oslo Børs.</p>
-  <div class="en-sektorer"><a href="/en/stocks/sectors/financials/" class="en-sektorkort"><span class="en-sk-navn">Financials</span><span class="en-sk-tall">37 companies · average yield 6.2%</span><span class="en-sk-topp">Highest yield: PARB, SPOG, ABG</span></a><a href="/en/stocks/sectors/industrials/" class="en-sektorkort"><span class="en-sk-navn">Industrials</span><span class="en-sk-tall">25 companies · average yield 3.3%</span><span class="en-sk-topp">Highest yield: MORLD, AKER, SNTIA</span></a><a href="/en/stocks/sectors/energy-services/" class="en-sektorkort"><span class="en-sk-navn">Energy services</span><span class="en-sk-tall">21 companies · average yield 8.6%</span><span class="en-sk-topp">Highest yield: PLSV, AQUA, SOMA</span></a><a href="/en/stocks/sectors/shipping/" class="en-sektorkort"><span class="en-sk-navn">Shipping</span><span class="en-sk-tall">19 companies · average yield 9.5%</span><span class="en-sk-topp">Highest yield: OET, FRO, BWLPG</span></a><a href="/en/stocks/sectors/information-technology/" class="en-sektorkort"><span class="en-sk-navn">Information technology</span><span class="en-sk-tall">10 companies · average yield 4.5%</span><span class="en-sk-topp">Highest yield: WSTEP, BOUV, PEXIP</span></a><a href="/en/stocks/sectors/energy/" class="en-sektorkort"><span class="en-sk-navn">Energy</span><span class="en-sk-tall">9 companies · average yield 6.8%</span><span class="en-sk-topp">Highest yield: VAR, AKRBP, DNO</span></a><a href="/en/stocks/sectors/seafood/" class="en-sektorkort"><span class="en-sk-navn">Seafood</span><span class="en-sk-tall">9 companies · average yield 4.0%</span><span class="en-sk-topp">Highest yield: AUSS, LSG, MOWI</span></a><a href="/en/stocks/sectors/materials/" class="en-sektorkort"><span class="en-sk-navn">Materials</span><span class="en-sk-tall">6 companies · average yield 4.3%</span><span class="en-sk-topp">Highest yield: YAR, NHY, BRG</span></a><a href="/en/stocks/sectors/consumer-goods/" class="en-sektorkort"><span class="en-sk-navn">Consumer goods</span><span class="en-sk-tall">5 companies · average yield 3.7%</span><span class="en-sk-topp">Highest yield: EPR, DELIA, ORK</span></a><a href="/en/stocks/sectors/communication-services/" class="en-sektorkort"><span class="en-sk-navn">Communication services</span><span class="en-sk-tall">4 companies · average yield 2.8%</span><span class="en-sk-topp">Highest yield: POL, GYL, VEND</span></a><a href="/en/stocks/sectors/health-care/" class="en-sektorkort"><span class="en-sk-navn">Health care</span><span class="en-sk-tall">3 companies · average yield 4.1%</span><span class="en-sk-topp">Highest yield: VISTIN, MEDI, GENT</span></a><a href="/en/stocks/sectors/real-estate/" class="en-sektorkort"><span class="en-sk-navn">Real estate</span><span class="en-sk-tall">3 companies · average yield 2.8%</span><span class="en-sk-topp">Highest yield: PUBLI, SBO, ENTR</span></a><a href="/en/stocks/sectors/renewable-energy/" class="en-sektorkort"><span class="en-sk-navn">Renewable energy</span><span class="en-sk-tall">3 companies · average yield 2.0%</span><span class="en-sk-topp">Highest yield: BONHR, AFK</span></a><a href="/en/stocks/sectors/telecommunications/" class="en-sektorkort"><span class="en-sk-navn">Telecommunications</span><span class="en-sk-tall">1 company · average yield 7.0%</span><span class="en-sk-topp">Highest yield: TEL</span></a></div>
+
+  <section class="hero">
+    <h1 class="side-h1">Explore by sector</h1>
+    <p>Norwegian dividend stocks on Oslo Børs in 14 sectors. Compare yields, find your favourites and build a diversified portfolio.</p>
+  </section>
+
+  <div class="info-bar">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <div>
+      <strong>Tip:</strong> Spreading your holdings across sectors reduces the risk in a dividend portfolio. With the <a href="/en/tools/sector-rebalancing/" style="text-decoration:underline;">sector rebalancing tool</a> you can set a target per sector and see how far your portfolio is from it.
+    </div>
+  </div>
+
+  <div class="grid">
+    <a href="/en/stocks/sectors/financials/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V10M9 21V10M15 21V10M20 21V10M2 10h20L12 3 2 10z"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Financials</div>
+          <div class="sk-antall">37 stocks · average 6.2%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: PARB, SPOG, ABG</div>
+    </a>
+    <a href="/en/stocks/sectors/industrials/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M3 21V11l6 3.5V11l6 3.5V8l6 3.5V21M7 17.5h.01M13 17.5h.01M19 17.5h.01"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Industrials</div>
+          <div class="sk-antall">25 stocks · average 3.3%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: MORLD, AKER, SNTIA</div>
+    </a>
+    <a href="/en/stocks/sectors/energy-services/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3a5 5 0 00-4.6 7L3 17.4 5.6 20l7.4-7.4A5 5 0 1015 3z"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Energy services</div>
+          <div class="sk-antall">21 stocks · average 8.6%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: PLSV, AQUA, SOMA</div>
+    </a>
+    <a href="/en/stocks/sectors/shipping/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c1.5 1.4 3 1.4 4.5 0s3-1.4 4.5 0 3 1.4 4.5 0 3-1.4 4.5 0M5 9h14l-2 6H7L5 9zM12 9V3.5"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Shipping</div>
+          <div class="sk-antall">19 stocks · average 9.5%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: OET, FRO, BWLPG</div>
+    </a>
+    <a href="/en/stocks/sectors/information-technology/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4M9.5 8.5L8 10.5l1.5 2M14.5 8.5l1.5 2-1.5 2"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Information technology</div>
+          <div class="sk-antall">10 stocks · average 4.5%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: WSTEP, BOUV, PEXIP</div>
+    </a>
+    <a href="/en/stocks/sectors/energy/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 10.5a6 6 0 01-12 0C6 9.5 12 3 12 3z"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Energy</div>
+          <div class="sk-antall">9 stocks · average 6.8%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: VAR, AKRBP, DNO</div>
+    </a>
+    <a href="/en/stocks/sectors/seafood/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12c0-3 3.6-5.5 8-5.5 3 0 5.6 1.6 7 5.5-1.4 3.9-4 5.5-7 5.5-4.4 0-8-2.5-8-5.5zM7 12L2.5 8.5v7L7 12zM17 11h.01"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Seafood</div>
+          <div class="sk-antall">9 stocks · average 4.0%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: AUSS, LSG, MOWI</div>
+    </a>
+    <a href="/en/stocks/sectors/materials/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Materials</div>
+          <div class="sk-antall">6 stocks · average 4.3%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: YAR, NHY, BRG</div>
+    </a>
+    <a href="/en/stocks/sectors/consumer-goods/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM8.5 8V6a3.5 3.5 0 017 0v2"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Consumer goods</div>
+          <div class="sk-antall">5 stocks · average 3.7%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: EPR, DELIA, ORK</div>
+    </a>
+    <a href="/en/stocks/sectors/communication-services/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8 8 0 01-11.6 7.1L3 21l2.4-6.4A8 8 0 1121 11.5z"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Communication services</div>
+          <div class="sk-antall">4 stocks · average 2.8%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: POL, GYL, VEND</div>
+    </a>
+    <a href="/en/stocks/sectors/real-estate/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M9 14h.01M15 10h.01M15 14h.01"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Real estate</div>
+          <div class="sk-antall">3 stocks · average 2.8%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: PUBLI, SBO, ENTR</div>
+    </a>
+    <a href="/en/stocks/sectors/renewable-energy/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Renewable energy</div>
+          <div class="sk-antall">3 stocks · average 2.0%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: BONHR, AFK</div>
+    </a>
+    <a href="/en/stocks/sectors/health-care/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.8l-1.6-1.5C4.8 14.2 1.5 11.2 1.5 7.5A5.4 5.4 0 016.9 2c1.8 0 3.5.9 4.6 2.3l.5.6.5-.6A5.9 5.9 0 0117.1 2a5.4 5.4 0 015.4 5.5c0 3.7-3.3 6.7-8.9 11.8l-1.6 1.5z"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Health care</div>
+          <div class="sk-antall">3 stocks · average 4.1%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: VISTIN, MEDI, GENT</div>
+    </a>
+    <a href="/en/stocks/sectors/telecommunications/" class="sektor-kort">
+      <div class="sk-header">
+        <span class="sk-ikon"><svg class="sk-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a2 2 0 100-4 2 2 0 000 4zM12 14v7M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></svg></span>
+        <div class="sk-tekst">
+          <div class="sk-navn">Telecommunications</div>
+          <div class="sk-antall">1 stock · average 7.0%</div>
+        </div>
+        <span class="sk-arrow">→</span>
+      </div>
+      <div class="sk-topp">Top: TEL</div>
+    </a>
+  </div>
+
+  <section class="sektor-om les">
+    <h2>Sectors pay in different ways</h2>
+    <p>The banks and insurers in Financials usually pay once a year, after the annual accounts. Many shipping and energy companies pay every quarter and let the amount follow the results, so the dividend can change a lot from one quarter to the next. In Seafood and Materials the dividend follows the prices of salmon, aluminium and fertiliser.</p>
+    <p>The average on each card covers the stocks that pay a dividend today. Stocks that are about to merge, be taken over or be wound up are left out of the average and the top, because the dividend behind the figure will not come again. Each sector page shows all the stocks sorted by dividend yield, upcoming ex-dividend dates where they are known, and what drives the dividend in that sector.</p>
+  </section>
+  <p class="updated">The figures were fetched on 26 December 2026</p>
 </main>
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>

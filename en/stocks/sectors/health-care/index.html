@@ -43,61 +43,38 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://exday.no/en/stocks/sectors/health-care/", "url": "https://exday.no/en/stocks/sectors/health-care/", "name": "Health care dividend stocks on Oslo Børs | exday.no", "description": "Dividend per share, yield and ex-dividend dates for health care companies on Oslo Børs, and how dividends work in the sector.", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "exday.no", "item": "https://exday.no/en/"}, {"@type": "ListItem", "position": 2, "name": "Stocks", "item": "https://exday.no/en/stocks/"}, {"@type": "ListItem", "position": 3, "name": "Sectors", "item": "https://exday.no/en/stocks/sectors/"}, {"@type": "ListItem", "position": 4, "name": "Health care", "item": "https://exday.no/en/stocks/sectors/health-care/"}]}]}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>
-    body { margin: 0; background: #f9fafb; color: #111827; }
-    .dark body { background: #030712; color: #f3f4f6; }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
-    .sub { color: #4b5563; font-size: 0.9rem; margin: 0.25rem 0 1rem; }
-    .dark .sub { color: #9ca3af; }
-    .ingress { font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem; }
-    h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.75rem; }
-    /* Bare utenfor aksjesiden: der gjelder h2-regelen i AKSJE_SIDE_CSS, som
-       på den norske siden (designreviewet 21.12.2026). */
-    section > h2 { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; font-weight: 700; }
-    p { line-height: 1.6; }
-    a { color: #275f45; } .dark a { color: #6fa98a; }
+  <style>    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+    a { color: #2f7352; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { margin-bottom: 0.5rem; }
+    /* Ikonet i overskriften er dekorativt (aria-hidden) og skal stå på samme
+       linje som teksten uten å dra opp linjehøyden. */
+    .h1-ikon { width: 1.5rem; height: 1.5rem; vertical-align: -0.18em;
+                margin-right: 0.5rem; color: #2f7352; }
+    .dark .h1-ikon { color: #6fa98a; }
+    .sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .sektor-analyse { margin: 0 0 2rem; }
+    .sektor-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
+    .sektor-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
+    /* Tabellen er den tette tabellen (tett_tabell(), .tett-* i style.css).
+       Rammen ruller sideveis på mobil, og aksjen står fast til venstre. */
+    .tett-kilde { margin-bottom: 1.5rem; }
+    .cta { margin-top: 1.5rem; text-align: center; }
+    .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
+    .cta a:hover { background: #275f45; }
+    .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
 
-    .norsk-boks p { color: inherit; }
-    section > p.note { margin-top: 0.5rem; }
-    .tabell-ramme { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    /* Alle tabellene er .data-tabell eller .tett-tabell i style.css (06.12.2026). */
-    .tett-ramme { margin-bottom: 0.5rem; }
-    .note { font-size: 0.8rem; color: #6b7280; } .dark .note { color: #9ca3af; }
-    .varsel { border-left: 4px solid #b98a3a; background: #fbf8f0; padding: 0.75rem 1rem; border-radius: 0.5rem; margin: 0 0 1.25rem; }
-    .dark .varsel { background: rgba(87,61,27,0.25); }
-    .varsel p { margin: 0; }
-    .om p { margin: 0 0 1rem; }
-    .sprak-lenke { display: inline-flex; align-items: center; min-height: 44px; }
-    .norsk-boks { background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.25rem 1rem; margin-top: 2rem; }
-    .dark .norsk-boks { background: #111827; border-color: #1f2937; }
-    .en-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; }
-    .en-sektorkort { display: flex; flex-direction: column; gap: 0.2rem; min-height: 44px; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 0.85rem 1rem; color: inherit; text-decoration: none; }
-    .en-sektorkort:hover { border-color: #3f8a63; text-decoration: none; }
-    .dark .en-sektorkort { background: #111827; border-color: #1f2937; color: inherit; }
-    .en-sk-navn { font-weight: 700; color: #111827; } .dark .en-sk-navn { color: #f3f4f6; }
-    .en-sk-tall, .en-sk-topp { font-size: 0.8rem; color: #6b7280; } .dark .en-sk-tall, .dark .en-sk-topp { color: #9ca3af; }
-    .liste-tekst p { margin: 0 0 0.9rem; }
-    .en-hopp { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
-    .en-hopp a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 9999px; background: #fff; color: #374151; font-size: 0.8rem; text-decoration: none; }
-    .dark .en-hopp a { background: #111827; border-color: #1f2937; color: #d1d5db; }
-    .nylig { list-style: none; padding: 0; margin: 0.75rem 0 1rem; border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; }
-    .nylig li { padding: 0 0.75rem; border-top: 1px solid #f3f4f6; font-size: 0.9rem; }
-    .nylig li:first-child { border-top: 0; }
-    .nylig a, .alle-liste a { display: inline-flex; align-items: center; min-height: 44px; }
-    .nylig .dag { display: inline-block; min-width: 6.5rem; color: #6b7280; font-size: 0.82rem; }
-    .dark .nylig { background: #111827; border-color: #1f2937; } .dark .nylig li { border-color: #1f2937; }
-    .dark .nylig .dag { color: #9ca3af; }
-    .alle-rapporter summary { font-weight: 600; cursor: pointer; padding: 0.85rem 0; min-height: 44px; }
-    .alle-liste { list-style: none; padding: 0; margin: 0.25rem 0 0; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.9rem; }
-    .alle-liste li { break-inside: avoid; }
-    .en-faq details { border: 1px solid #e5e7eb; background: #fff; border-radius: 0.6rem; margin-bottom: 0.6rem; }
-    .en-faq summary { font-weight: 600; cursor: pointer; padding: 0.85rem 1rem; min-height: 44px; }
-    .en-faq details p { margin: 0; padding: 0 1rem 0.85rem; font-size: 0.92rem; }
-    .dark .en-faq details { background: #111827; border-color: #1f2937; }
-    .en-andre { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .en-andre a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; color: #374151; font-size: 0.85rem; text-decoration: none; }
-    .en-andre a:hover { border-color: #2f7352; color: #275f45; }
-    .dark .en-andre a { background: #111827; border-color: #1f2937; color: #d1d5db; }
+    body { background: #f9fafb; color: #111827; }
+    .sub { color: #6b7280; }
+    .updated { color: #6b7280; }
+
+    .dark body { background: #030712; color: #f3f4f6; }
+    .dark .sub { color: #9ca3af; }
+    .dark .updated { color: #9ca3af; }
+    .dark a { color: #6fa98a; }
+    .dark .cta a { background: #2f7352; color: #fff !important; }
   </style>
 </head>
 <body>
@@ -159,18 +136,26 @@
 <div class="wrap">
 <main>
   <nav class="brodsmule" aria-label="Breadcrumb"><a href="/en/">exday.no</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/">Stocks</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <a href="/en/stocks/sectors/">Sectors</a> <span class="brodsmule-skille" aria-hidden="true">›</span> <span aria-current="page">Health care</span></nav>
-  <h1 class="side-h1">Health care dividend stocks on Oslo Børs</h1>
-  <p class="sub">3 companies, sorted by dividend yield</p>
-  <dl class="tallruter tallruter-n3" aria-label="The sector in figures"><div class="tallrute"><dt>Companies</dt><dd>3</dd></div><div class="tallrute"><dt>Average yield</dt><dd>4.1%</dd></div><div class="tallrute"><dt>Highest yield</dt><dd>8.1%</dd></div></dl>
-  <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet en-oversikt"
-  aria-label="Health care stocks"><thead><tr><th scope="col">Stock</th>
-  <th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="tall k-yield">Yield</th>
-  <th scope="col" class="en-ex k-ex">Ex-dividend</th></tr></thead><tbody>
-  <tr><td><a href="/en/stocks/VISTIN/"><span class="tett-ticker">VISTIN</span><span class="tett-navn">Vistin Pharma</span></a></td><td class="tall">NOK 1.50</td><td class="tall tett-yield">8.13%</td><td class="en-ex"><span class="note">usually</span> May, Nov</td></tr><tr><td><a href="/en/stocks/MEDI/"><span class="tett-ticker">MEDI</span><span class="tett-navn">Medistim</span></a></td><td class="tall">NOK 10.00</td><td class="tall tett-yield">2.86%</td><td class="en-ex"><span class="note">usually</span> May</td></tr><tr><td><a href="/en/stocks/GENT/"><span class="tett-ticker">GENT</span><span class="tett-navn">Gentian Diagnostics</span></a></td><td class="tall">NOK 0.60</td><td class="tall tett-yield">1.32%</td><td class="en-ex"><span class="note">usually</span> May</td></tr>
-  </tbody></table></div>
-  <p class="note les">The average yield counts the companies that pay a dividend and leaves out those
-  on their way off the exchange. The yield is the annual dividend measured against today's share price.</p>
-  <div class="les" id="about-sector"><h2>How dividends work in health care</h2>
+  <h1 class="side-h1"><svg class="h1-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.8l-1.6-1.5C4.8 14.2 1.5 11.2 1.5 7.5A5.4 5.4 0 016.9 2c1.8 0 3.5.9 4.6 2.3l.5.6.5-.6A5.9 5.9 0 0117.1 2a5.4 5.4 0 015.4 5.5c0 3.7-3.3 6.7-8.9 11.8l-1.6 1.5z"/></svg>Health care dividend stocks on Oslo Børs</h1>
+  <p class="sub">3 stocks in health care on Oslo Børs, sorted by dividend yield.</p>
+  <dl class="tallruter tallruter-n3" aria-label="The sector in figures"><div class="tallrute"><dt>Stocks</dt><dd>3</dd></div><div class="tallrute"><dt>Average yield</dt><dd>4.1%</dd></div><div class="tallrute"><dt>Highest yield</dt><dd>8.1%</dd></div></dl>
+  <p class="sektor-hopp"><a href="#sektoranalyse">Read what drives the dividend in Health care<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></p>
+      <div class="tabell-ramme tett-ramme"><table class="tett-tabell tabell-fast tett-stablet" aria-label="Health care stocks">
+        <thead><tr><th scope="col" class="k-aksje">Stock</th><th scope="col" class="tall k-yield">Yield</th><th scope="col" class="tall k-idag">Today</th><th scope="col" class="tall k-kurs">Price</th><th scope="col" class="k-linje">1 year</th><th scope="col" class="tall k-rate">Dividend a year</th><th scope="col" class="k-ex">Ex-dividend</th></tr></thead>
+        <tbody>
+        <tr data-t="VISTIN" data-kd="2026-12-23" data-p="18.4500" data-r="1.5000"><td><a href="/en/stocks/VISTIN/"><span class="tett-ticker">VISTIN</span><span class="tett-navn">Vistin Pharma</span></a></td><td class="tall tett-yield">8.13%</td><td class="tall tett-idag"><span class="tett-opp">+0.27%</span></td><td class="tall tett-kurs">18.45</td><td class="tett-linje"><svg class="kurslinje kurslinje-ned" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Price over the past year: down 9.6%"><polyline points="2.0,12.0 3.5,12.0 5.1,9.8 6.6,10.9 8.2,10.1 9.7,9.4 11.2,12.4 12.8,9.0 14.3,8.6 15.8,4.5 17.4,7.5 18.9,7.5 20.5,7.5 22.0,7.1 23.5,6.4 25.1,4.9 26.6,3.7 28.2,5.3 29.7,4.5 31.2,4.9 32.8,3.0 34.3,9.0 35.8,9.8 37.4,12.0 38.9,11.6 40.5,11.6 42.0,10.9 43.5,12.0 45.1,12.0 46.6,11.2 48.2,13.5 49.7,12.4 51.2,13.5 52.8,12.8 54.3,16.1 55.8,17.1 57.4,17.2 58.9,17.2 60.5,17.6 62.0,20.1 63.5,20.3 65.1,20.6 66.6,21.0 68.2,19.7 69.7,19.5 71.2,17.8 72.8,15.9 74.3,17.2 75.8,19.3 77.4,19.3 78.9,19.5 80.5,20.3 82.0,19.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="19.3" r="2" fill="currentColor"/></svg></td><td class="tall">NOK 1.50 <span class="tett-merk">semi-annual</span></td><td><span class="tett-merk tett-for">usually</span> May, Nov</td></tr>
+        <tr data-t="MEDI" data-kd="2026-12-23" data-p="350.0000" data-r="10.0000"><td><a href="/en/stocks/MEDI/"><span class="tett-ticker">MEDI</span><span class="tett-navn">Medistim</span></a></td><td class="tall tett-yield">2.86%</td><td class="tall tett-idag"><span class="tett-opp">+1.45%</span></td><td class="tall tett-kurs">350.00</td><td class="tett-linje"><svg class="kurslinje kurslinje-opp" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Price over the past year: up 34.6%"><polyline points="2.0,13.6 3.5,13.4 5.1,13.7 6.6,16.0 8.2,14.8 9.7,17.7 11.2,18.7 12.8,21.0 14.3,19.2 15.8,17.1 17.4,18.4 18.9,19.6 20.5,18.6 22.0,19.3 23.5,18.7 25.1,16.7 26.6,16.6 28.2,17.4 29.7,17.4 31.2,17.3 32.8,16.8 34.3,17.6 35.8,17.1 37.4,16.7 38.9,17.2 40.5,17.7 42.0,16.8 43.5,17.1 45.1,17.2 46.6,17.2 48.2,17.7 49.7,17.3 51.2,17.1 52.8,15.9 54.3,15.1 55.8,13.8 57.4,14.7 58.9,15.1 60.5,14.9 62.0,15.1 63.5,14.7 65.1,11.2 66.6,11.2 68.2,9.1 69.7,8.6 71.2,8.4 72.8,7.7 74.3,7.0 75.8,4.0 77.4,3.0 78.9,4.7 80.5,4.6 82.0,3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="3.6" r="2" fill="currentColor"/></svg></td><td class="tall">NOK 10.00 <span class="tett-merk">quarterly</span></td><td><span class="tett-merk tett-for">usually</span> May</td></tr>
+        <tr data-t="GENT" data-kd="2026-12-23" data-p="45.5000" data-r="0.6000"><td><a href="/en/stocks/GENT/"><span class="tett-ticker">GENT</span><span class="tett-navn">Gentian Diagnostics</span></a></td><td class="tall tett-yield">1.32%</td><td class="tall tett-idag"><span class="tett-ned">−1.09%</span></td><td class="tall tett-kurs">45.50</td><td class="tett-linje"><svg class="kurslinje kurslinje-ned" viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="Price over the past year: down 18.2%"><polyline points="2.0,5.3 3.5,4.1 5.1,3.5 6.6,3.0 8.2,3.2 9.7,3.5 11.2,3.6 12.8,18.9 14.3,14.0 15.8,17.8 17.4,18.1 18.9,18.1 20.5,18.9 22.0,18.9 23.5,18.1 25.1,15.5 26.6,14.0 28.2,14.3 29.7,13.8 31.2,18.5 32.8,17.8 34.3,20.4 35.8,20.5 37.4,20.1 38.9,21.0 40.5,19.4 42.0,20.5 43.5,19.7 45.1,18.6 46.6,17.2 48.2,17.5 49.7,17.5 51.2,16.8 52.8,18.3 54.3,18.3 55.8,17.7 57.4,18.5 58.9,17.8 60.5,18.0 62.0,18.7 63.5,18.1 65.1,18.1 66.6,18.8 68.2,17.4 69.7,18.7 71.2,18.1 72.8,17.5 74.3,17.7 75.8,17.7 77.4,17.4 78.9,15.1 80.5,12.9 82.0,13.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82.0" cy="13.1" r="2" fill="currentColor"/></svg></td><td class="tall">NOK 0.60</td><td><span class="tett-merk tett-for">usually</span> May</td></tr>
+        </tbody>
+      </table></div>
+  <p class="tett-kilde">The yield is the annual dividend measured against today's price, «Today» is the change from the previous close, and the line shows the price over the past year. <span data-kurstid></span><a href="/en/method/">Method and data sources</a>.</p>
+
+  <div class="sektor-analyse les" id="sektoranalyse">
+  <h2>Health care as a dividend sector</h2>
+  <p>exday.no follows 3 stocks in Health care. The median yield among those that pay a dividend is 2.86%, 2.6 percentage points below the median for Oslo Børs as a whole, 5.44%. The spread is wide: from 1.32% at the bottom to 8.13% at the top. An average therefore says little about a single stock here, since the differences within the sector are larger than the difference from the exchange as a whole.</p>
+  <p>The median payout ratio among the 2 stocks with a known figure is 104%. Of them, 2 pay out more than they earn, which can hold for a while, but not for good unless earnings recover. For one of the stocks we show no payout ratio, because the company pays no dividend now, made a loss or has no earnings figure. A blank field means unknown, not low.</p>
+  <p>Of the 3 stocks, 2 pay several times a year and one pays once a year. In all, one of the stocks has paid a dividend in ten years or more, and Medistim ASA has the longest history, with 22 years.</p>
+  <h2>How dividends work in health care</h2>
 <p>Health care is a small sector on Oslo Børs, and it is clearly split in
 two: companies with products on the market that make money, and companies
 that are developing products and burning capital. Only the first group is
@@ -214,8 +199,18 @@ few years, but undermines its income further ahead. The ratio of research
 spending to revenue therefore says something about how lasting the dividend
 is: a strikingly low level can be a sign that the dividend is being funded by
 the future.</p>
-</div>
-  <p class="les"><a href="/en/stocks/sectors/">All sectors</a></p>
+  <h2>What drives the dividend in Health care?</h2>
+  <p>Product approvals, patent status and reimbursement decisions by health authorities are the most important events. The margin is fairly stable, but one negative regulatory decision can change the picture quickly. The dividend is typically lower and steadier than in cyclical sectors.</p>
+  <h2>How to use the table</h2>
+  <p>The stocks are sorted by dividend yield, highest first. Remember that the yield is the dividend divided by the
+  price: it rises just as readily because the price falls as because the dividend grows. A stock that stands out
+  sharply from the rest of Health care is therefore a question worth looking into, not automatically a bargain. Open a
+  company page to see the whole dividend history, the payout ratio and how many years in a row the company has
+  paid.</p>
+  </div>
+
+
+  <p class="updated">The figures were fetched on 26 December 2026</p>
 </main>
   <footer class="std-footer" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5e7eb;font-size:0.78rem;text-align:center;color:#6b7280;line-height:1.6;">
     <p>Prices and dividend data come from Yahoo Finance, Euronext and the companies' notices to Oslo B&#248;rs. Updated on trading days.</p>
@@ -245,5 +240,6 @@ the future.</p>
   <style>.dark .std-footer { color:#9ca3af !important; border-color:#1f2937 !important; } .dark .std-footer a { color:#9ca3af !important; }</style>
 </div>
 
+<script src="/assets/kurstabell.js" defer></script>
 </body>
 </html>
