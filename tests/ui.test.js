@@ -1620,3 +1620,24 @@ test('besteYieldTekst: Porteføljeprofil viser samme aksje som kortet', () => {
   assert.ok(hoyestYieldKort([stst, dnb]).tekst.startsWith('DNB'));
   assert.equal(besteYieldTekst([stst]), 'STST: avvikles');
 });
+
+test('QR-import: forhåndsvisningen kommer uten en liste over ukjente aksjer', () => {
+  // QR-lenken sender bare to lister. Fram til 26.12.2026 stoppet importen på
+  // «ukjent.length», så en QR-kode ga aldri noe vindu.
+  const { visImportPreview } = require('../assets/ui.js');
+  const noder = {};
+  const lag = () => ({ klasser: new Set(['hidden']), classList: { add(k) { this.eier.klasser.add(k); }, remove(k) { this.eier.klasser.delete(k); } }, scrollIntoView() {} });
+  const gammelt = { d: global.document, w: global.window, p: global.hentPortefoljer, i: global.hentAktivPFId, e: global.escHtml };
+  global.window = global.window || {};
+  global.document = { getElementById(id) { const n = noder[id] = noder[id] || lag(); n.classList.eier = n; return n; } };
+  global.hentPortefoljer = () => ({ default: { navn: 'Min portefølje' } });
+  global.hentAktivPFId = () => 'default';
+  global.escHtml = s => String(s);
+  try {
+    visImportPreview([{ ticker: 'EQNR', antall: 100 }], []);
+    assert.match(noder['pf-importer-innhold'].innerHTML, /EQNR[\s\S]*100 aksjer/);
+    assert.equal(noder['pf-importer-preview'].klasser.has('hidden'), false);
+  } finally {
+    global.document = gammelt.d; global.window = gammelt.w; global.hentPortefoljer = gammelt.p; global.hentAktivPFId = gammelt.i; global.escHtml = gammelt.e;
+  }
+});
