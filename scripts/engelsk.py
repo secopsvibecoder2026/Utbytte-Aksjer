@@ -2853,7 +2853,7 @@ def _kalkulator_blokk(aksjer, today):
           <div class="flex items-center gap-1">
             <label for="k-skatt" class="sr-only">Tax rate (%)</label>
             <input id="k-skatt" type="number" value="25" min="0" max="100" step="0.01" class="filter-input w-24 text-sm" />
-            <span class="text-xs text-gray-500">%</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">%</span>
           </div>
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400">Enter the rate that applies to you. Norwegian companies deduct 25% withholding tax on dividends to shareholders resident abroad, less if a tax treaty gives a lower rate, and your own country may tax the dividend as well. For a Norwegian resident the effective rate is 37.84%.</p>
@@ -2865,7 +2865,7 @@ def _kalkulator_blokk(aksjer, today):
           <div class="flex items-center gap-1">
             <label for="k-infl" class="sr-only">Inflation per year (%)</label>
             <input id="k-infl" type="number" value="2.5" min="0" max="20" step="0.1" class="filter-input w-24 text-sm" />
-            <span class="text-xs text-gray-500">% a year</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">% a year</span>
           </div>
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400">Shows the amounts in current purchasing power.</p>

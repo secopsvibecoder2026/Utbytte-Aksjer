@@ -9207,6 +9207,7 @@ AKSJE_SIDE_CSS = r"""
     .investor-mal-seksjon { border: 1px solid #e5e7eb; border-radius: 0.6rem; padding: 0.75rem 1rem; }
     .dark .investor-mal-seksjon { border-color: #374151; }
     .investor-mal-header { font-size: 0.75rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.5rem; }
+    .dark .investor-mal-header { color: #9ca3af; }
     .investor-mal-rad { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid #f3f4f6; }
     .investor-mal-rad:last-child { border-bottom: none; }
     .dark .investor-mal-rad { border-color: #1f2937; }
@@ -10145,7 +10146,7 @@ def generer_aksjesider(aksjer, root_dir):
     .ak-kort-tk {{ font-size: 0.95rem; font-weight: 600; color: #111827; }}
     .ak-kort-yield {{ font-size: 0.95rem; font-weight: 600; color: #111827; font-variant-numeric: tabular-nums; }}
     .ak-kort-navn {{ font-size: 0.85rem; font-weight: 500; color: #374151; line-height: 1.3; margin-bottom: 0.3rem; }}
-    .ak-kort-meta {{ font-size: 0.7rem; color: #9ca3af; }}
+    .ak-kort-meta {{ font-size: 0.7rem; color: #6b7280; }}
     .topplister {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }}
     .topp-kort {{
       display: flex; align-items: center; gap: 0.85rem;
@@ -10180,7 +10181,8 @@ def generer_aksjesider(aksjer, root_dir):
     .dark .sek-ikon {{ color: #6fa98a; }}
     .sek-info {{ display: flex; flex-direction: column; min-width: 0; }}
     .sek-navn {{ font-weight: 600; font-size: 0.85rem; color: #111827; }}
-    .sek-antall {{ font-size: 0.7rem; color: #9ca3af; }}
+    .sek-antall {{ font-size: 0.7rem; color: #6b7280; }}
+    .dark .ak-kort-meta, .dark .sek-antall, .dark .topp-beskr {{ color: #9ca3af; }}
     .seksjon-tittel .filter-info {{ font-size: 0.78rem; color: #6b7280; }}
     .dark .seksjon-tittel .filter-info {{ color: #9ca3af; }}
     .verktoy-bar {{
@@ -11223,7 +11225,7 @@ def generer_sektorsider(aksjer, root_dir):
     .sk-antall {{ font-size: 0.78rem; color: #6b7280; margin-top: 0.1rem; }}
     .sk-arrow {{ color: #9ca3af; font-size: 1.1rem; flex-shrink: 0; }}
     .sektor-kort:hover .sk-arrow {{ color: #3f8a63; transform: translateX(2px); transition: all 0.15s; }}
-    .sk-topp {{ font-size: 0.72rem; color: #9ca3af; padding-top: 0.4rem; border-top: 1px solid #f3f4f6; font-family: ui-monospace, monospace; }}
+    .sk-topp {{ font-size: 0.72rem; color: #6b7280; padding-top: 0.4rem; border-top: 1px solid #f3f4f6; font-family: ui-monospace, monospace; }}
     .info-bar {{
       display: flex; align-items: flex-start; gap: 0.75rem;
       background: #f0fafb;

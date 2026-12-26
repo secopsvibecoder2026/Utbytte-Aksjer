@@ -76,10 +76,10 @@ function sbBeregn(rader) {
     return '<tr class="sb-rad border-b border-gray-100 dark:border-gray-800" data-sektor="' + navn + '">' +
       '<td class="py-2 pr-2 text-sm font-medium text-gray-700 dark:text-gray-300 w-36">' + sbNavn(navn, sprak) + '</td>' +
       '<td class="py-2 pr-2"><input type="number" class="sb-verdi w-28 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" min="0" step="1000" value="' + verdi + '" /></td>' +
-      '<td class="py-2 pr-2 text-sm text-gray-500 sb-na-pct">' + sbPst(0, 1, sprak) + '</td>' +
+      '<td class="py-2 pr-2 text-sm text-gray-500 dark:text-gray-400 sb-na-pct">' + sbPst(0, 1, sprak) + '</td>' +
       '<td class="py-2 pr-2"><input type="number" class="sb-maal w-16 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" min="0" max="100" step="1" value="' + maal + '" /></td>' +
-      '<td class="py-2 pr-2 sb-diff text-sm font-medium text-gray-400">' + sbPst(0, 1, sprak) + '</td>' +
-      '<td class="py-2 pr-2 sb-kr text-sm text-gray-400">–</td>' +
+      '<td class="py-2 pr-2 sb-diff text-sm font-medium text-gray-500 dark:text-gray-400">' + sbPst(0, 1, sprak) + '</td>' +
+      '<td class="py-2 pr-2 sb-kr text-sm text-gray-500 dark:text-gray-400">–</td>' +
       '<td class="py-1"><button class="sb-slett text-gray-300 hover:text-red-500 dark:text-gray-600 dark:hover:text-red-400 transition-colors text-lg leading-none" title="' + T.fjern + '" aria-label="' + T.fjern + '">×</button></td>' +
     '</tr>';
   }
@@ -144,12 +144,12 @@ function sbBeregn(rader) {
       rad.querySelector('.sb-na-pct').textContent = sbPst(l.naPct, 1, sprak);
       var diffEl = rad.querySelector('.sb-diff');
       diffEl.textContent = (l.diff >= 0 ? '+' : '') + sbPst(l.diff, 1, sprak);
-      diffEl.className = 'sb-diff text-sm font-medium ' + (Math.abs(l.diff) < 1 ? 'text-gray-400' : l.diff > 0 ? 'text-amber-500' : 'text-green-600');
+      diffEl.className = 'sb-diff text-sm font-medium ' + (Math.abs(l.diff) < 1 ? 'text-gray-500 dark:text-gray-400' : l.diff > 0 ? 'text-amber-500' : 'text-green-600');
 
       var krEl = rad.querySelector('.sb-kr');
       if (r.total === 0 || l.maal === 0) {
         krEl.textContent = '–';
-        krEl.className = 'sb-kr text-sm text-gray-400';
+        krEl.className = 'sb-kr text-sm text-gray-500 dark:text-gray-400';
       } else if (l.diff > 1) {
         krEl.textContent = T.selg + sbKr(Math.abs(l.kr), sprak);
         krEl.className = 'sb-kr text-sm font-medium text-amber-600 dark:text-amber-400';
@@ -158,7 +158,7 @@ function sbBeregn(rader) {
         krEl.className = 'sb-kr text-sm font-medium text-green-600 dark:text-green-400';
       } else {
         krEl.textContent = T.ok;
-        krEl.className = 'sb-kr text-sm text-gray-400';
+        krEl.className = 'sb-kr text-sm text-gray-500 dark:text-gray-400';
       }
       if (l.diff > over.diff) over = { diff: l.diff, navn: navn, kr: Math.abs(l.kr) };
       if (l.diff < under.diff) under = { diff: l.diff, navn: navn, kr: Math.abs(l.kr) };

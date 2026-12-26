@@ -107,12 +107,12 @@
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="profil-sparemaal-input">Sparemål — total porteføljebeløp (kr)</label>
           <input id="profil-sparemaal-input" type="number" min="0" step="10000" placeholder="F.eks. 500 000" class="filter-input w-full" />
-          <p class="text-xs text-gray-400 mt-1">Vises som fremgangsbar i oversikten</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Vises som fremgangsbar i oversikten</p>
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="profil-mal-input">Månedlig utbyttemål (kr)</label>
           <input id="profil-mal-input" type="number" min="0" step="500" placeholder="F.eks. 5 000" class="filter-input w-full" />
-          <p class="text-xs text-gray-400 mt-1">Vises som fremgangsbar under Snitt/måned i porteføljen</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Vises som fremgangsbar under Snitt/måned i porteføljen</p>
         </div>
         <div class="flex gap-2 pt-1">
           <button id="profil-lagre" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg transition-colors">Lagre profil</button>
@@ -221,7 +221,7 @@
                 <li><strong class="text-gray-700 dark:text-gray-300">Android (Chrome):</strong> trykk på menyknappen (⋮) → «Legg til på startskjermen»</li>
                 <li><strong class="text-gray-700 dark:text-gray-300">Mac/Windows (Chrome/Edge):</strong> klikk på installikonet (⊕) i adressefeltet</li>
               </ul>
-              <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Appen åpner da uten nettleser-UI og lagrer data lokalt som vanlig.</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Appen åpner da uten nettleser-UI og lagrer data lokalt som vanlig.</p>
             </div>
           </li>
         </ol>
@@ -241,7 +241,7 @@
       <!-- Automatisk backup -->
       <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800">
         <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">Automatisk backup</p>
-        <div id="autobackup-status" class="text-sm text-gray-400">Laster…</div>
+        <div id="autobackup-status" class="text-sm text-gray-500 dark:text-gray-400">Laster…</div>
       </div>
 
       <!-- Importer fra Nordnet -->
@@ -276,11 +276,11 @@
           <p class="text-xs text-amber-600 dark:text-amber-400">⚠️ Dette erstatter all eksisterende data.</p>
           <div class="flex gap-2">
             <button id="importer-json-bekreft" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-medium rounded-lg transition-colors">Gjenopprett</button>
-            <button id="importer-json-avbryt" class="px-4 py-1.5 text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">Avbryt</button>
+            <button id="importer-json-avbryt" class="px-4 py-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">Avbryt</button>
           </div>
         </div>
         <div class="pt-1 border-t border-gray-100 dark:border-gray-800">
-          <a href="/personvern/" class="text-xs text-gray-400 dark:text-gray-500 hover:underline">Personvernerklæring →</a>
+          <a href="/personvern/" class="text-xs text-gray-500 dark:text-gray-400 hover:underline">Personvernerklæring →</a>
         </div>
       </div>
     </section>
@@ -334,18 +334,18 @@
               <span class="pf-navn-tekst font-medium text-sm truncate">${escHtml(pf.navn)}</span>
               ${erAktiv ? `<span class="text-xs bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded-full font-medium">Aktiv</span>` : ''}
             </div>
-            <p class="text-xs text-gray-400 mt-0.5">${antall} aksje${antall !== 1 ? 'r' : ''}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${antall} aksje${antall !== 1 ? 'r' : ''}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button class="pf-gi-navn-btn text-xs text-gray-500 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-medium" data-id="${id}">Gi nytt navn</button>
-            <button class="pf-sett-aktiv-btn text-xs text-gray-500 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-medium ${erAktiv ? 'hidden' : ''}" data-id="${id}">Sett aktiv</button>
+            <button class="pf-gi-navn-btn text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-medium" data-id="${id}">Gi nytt navn</button>
+            <button class="pf-sett-aktiv-btn text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-medium ${erAktiv ? 'hidden' : ''}" data-id="${id}">Sett aktiv</button>
             <button class="pf-slett-btn text-xs text-gray-400 hover:text-red-500 hover:underline font-medium ${ids.length <= 1 ? 'opacity-30 cursor-not-allowed' : ''}" data-id="${id}" ${ids.length <= 1 ? 'disabled' : ''}>Slett</button>
           </div>
         </div>
         <div class="pf-gi-navn-form hidden px-5 pb-4 flex gap-2" data-form-id="${id}">
           <input type="text" class="filter-input flex-1 min-w-0 pf-gi-navn-input" value="${escHtml(pf.navn)}" maxlength="40" />
           <button class="pf-gi-navn-lagre bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-3 py-1.5 rounded-lg transition-colors" data-id="${id}">Lagre</button>
-          <button class="pf-gi-navn-avbryt text-sm text-gray-400 hover:text-gray-600 px-2" data-id="${id}">Avbryt</button>
+          <button class="pf-gi-navn-avbryt text-sm text-gray-500 dark:text-gray-400 hover:text-gray-600 px-2" data-id="${id}">Avbryt</button>
         </div>`;
     }).join('');
   }
@@ -429,7 +429,7 @@
     const container = document.getElementById('varsler-status');
     const harNotif  = 'Notification' in window && 'serviceWorker' in navigator;
     if (!harNotif) {
-      container.innerHTML = `<p class="text-sm text-gray-500">Nettleseren din støtter ikke push-varsler. Prøv Chrome, Edge eller Safari på iOS 16.4+.</p>`;
+      container.innerHTML = `<p class="text-sm text-gray-500 dark:text-gray-400">Nettleseren din støtter ikke push-varsler. Prøv Chrome, Edge eller Safari på iOS 16.4+.</p>`;
       return;
     }
     const tillatelse = Notification.permission;
@@ -756,12 +756,12 @@
           <span class="text-sm font-medium ${handle && av ? 'text-green-700 dark:text-green-400' : 'text-gray-500 dark:text-gray-400'}">
             ${handle && av ? 'Aktiv' : 'Ikke konfigurert'}
           </span>
-          <span class="text-xs text-gray-400 ml-1">Chrome / Edge</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 ml-1">Chrome / Edge</span>
         </div>
         ${handle ? `
           <div class="bg-gray-50 dark:bg-gray-800 rounded-lg px-3 py-2 mb-3 text-xs">
             <p class="text-gray-500 dark:text-gray-400">Backup-fil: <span class="font-mono text-gray-700 dark:text-gray-200">${handle.name}</span></p>
-            <p class="text-gray-400 mt-0.5">Sist skrevet: ${sistTekst}</p>
+            <p class="text-gray-500 dark:text-gray-400 mt-0.5">Sist skrevet: ${sistTekst}</p>
           </div>` : ''}
         <div class="flex flex-wrap gap-2">
           <button id="ab-velg-fil" class="inline-flex items-center gap-1.5 text-xs bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-lg transition-colors font-medium">
@@ -770,7 +770,7 @@
           ${handle ? `<button id="ab-skriv-naa" class="inline-flex items-center gap-1.5 text-xs border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-3 py-1.5 rounded-lg transition-colors font-medium">Skriv backup nå</button>` : ''}
           ${handle ? `<button id="ab-fjern" class="inline-flex items-center gap-1.5 text-xs text-red-500 hover:text-red-700 dark:hover:text-red-400 px-2 py-1.5 transition-colors">Fjern kobling</button>` : ''}
         </div>
-        <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">Appen oppdaterer filen automatisk hver gang du åpner exday.</p>`;
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Appen oppdaterer filen automatisk hver gang du åpner exday.</p>`;
 
       document.getElementById('ab-velg-fil')?.addEventListener('click', async () => {
         try {
@@ -823,7 +823,7 @@
             <span class="font-medium text-green-700 dark:text-green-400">Auto-kopi i nettleseren</span>
           </div>
           <p class="text-gray-500 dark:text-gray-400 ml-4">Lagret: <span class="text-gray-700 dark:text-gray-200">${idbTekst}</span></p>
-          <p class="text-gray-400 ml-4 mt-0.5">Oppdateres automatisk ved hvert besøk.</p>
+          <p class="text-gray-500 dark:text-gray-400 ml-4 mt-0.5">Oppdateres automatisk ved hvert besøk.</p>
         </div>
         ${idbKopi ? `<button id="ab-gjenopprett-idb" class="inline-flex items-center gap-1.5 text-xs border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-3 py-1.5 rounded-lg transition-colors font-medium mb-3">
           Gjenopprett fra auto-kopi (${idbTekst})
@@ -835,7 +835,7 @@
               Påminnelse: ${av ? 'på' : 'av'}
             </button>
           </div>
-          <p class="text-xs text-gray-400 dark:text-gray-500">Bruk «Last ned backup» under for å lagre en kopi til Filer-appen eller datamaskinen.</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Bruk «Last ned backup» under for å lagre en kopi til Filer-appen eller datamaskinen.</p>
         </div>`;
 
       document.getElementById('ab-toggle')?.addEventListener('click', () => {

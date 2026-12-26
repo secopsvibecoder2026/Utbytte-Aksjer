@@ -170,26 +170,26 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="rounded-xl border hl-card-laan p-4 space-y-2">
             <p class="text-xs font-semibold text-slate-700 dark:text-slate-400 uppercase tracking-wide">Nedbetaling av lån</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">Spart rente (netto etter fradrag)</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Spart rente (netto etter fradrag)</p>
             <p id="hl-A-rente" class="text-lg font-bold tabular-nums text-gray-800 dark:text-gray-200">—</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">Redusert restgjeld</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Redusert restgjeld</p>
             <p id="hl-A-gjeld" class="text-base font-semibold tabular-nums text-gray-800 dark:text-gray-200">—</p>
             <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
-              <p class="text-xs text-gray-500 dark:text-gray-400">Total netto fordel</p>
+              <p class="text-xs text-gray-600 dark:text-gray-400">Total netto fordel</p>
               <p id="hl-A-total" class="text-xl font-bold text-slate-700 dark:text-slate-400 tabular-nums">—</p>
-              <p id="hl-A-eff" class="text-xs text-gray-400 mt-0.5">—</p>
+              <p id="hl-A-eff" class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">—</p>
             </div>
           </div>
           <div class="rounded-xl border hl-card-invest p-4 space-y-2">
             <p class="text-xs font-semibold text-green-700 dark:text-green-400 uppercase tracking-wide">Investering</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">Porteføljeverdi etter skatt</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Porteføljeverdi etter skatt</p>
             <p id="hl-B-verdi" class="text-lg font-bold tabular-nums text-gray-800 dark:text-gray-200">—</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">Gevinst etter skatt</p>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Gevinst etter skatt</p>
             <p id="hl-B-gevinst" class="text-base font-semibold tabular-nums text-gray-800 dark:text-gray-200">—</p>
             <div class="border-t border-gray-200 dark:border-gray-700 pt-2">
-              <p class="text-xs text-gray-500 dark:text-gray-400">Total netto fordel</p>
+              <p class="text-xs text-gray-600 dark:text-gray-400">Total netto fordel</p>
               <p id="hl-B-total" class="text-xl font-bold text-green-700 dark:text-green-400 tabular-nums">—</p>
-              <p id="hl-B-eff" class="text-xs text-gray-400 mt-0.5">—</p>
+              <p id="hl-B-eff" class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">—</p>
             </div>
           </div>
         </div>
@@ -335,10 +335,10 @@
         var vEl = document.getElementById('hl-verdict'), diff = Math.abs(r.fordelInvestering);
         if (r.fordelInvestering <= 0) {
           vEl.className = 'rounded-xl p-4 text-center space-y-1 border hl-verdict-laan';
-          vEl.innerHTML = '<p class="text-sm font-bold text-slate-700 dark:text-slate-400">Nedbetaling av lån lønner seg best</p><p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved investering over ' + berAr + ' år</p>';
+          vEl.innerHTML = '<p class="text-sm font-bold text-slate-700 dark:text-slate-400">Nedbetaling av lån lønner seg best</p><p class="text-xs text-gray-600 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved investering over ' + berAr + ' år</p>';
         } else {
           vEl.className = 'rounded-xl p-4 text-center space-y-1 border hl-verdict-invest';
-          vEl.innerHTML = '<p class="text-sm font-bold text-green-700 dark:text-green-400">Investering lønner seg best</p><p class="text-xs text-gray-500 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved nedbetaling over ' + berAr + ' år</p>';
+          vEl.innerHTML = '<p class="text-sm font-bold text-green-700 dark:text-green-400">Investering lønner seg best</p><p class="text-xs text-gray-600 dark:text-gray-400">Du er <strong>' + fmtKr(diff) + '</strong> bedre stilt enn ved nedbetaling over ' + berAr + ' år</p>';
         }
         document.getElementById('hl-detaljer').innerHTML =
           '<p><strong>Forutsetninger:</strong> Rentefradrag 22&nbsp;%, skatt på gevinsten 37,84&nbsp;%, uten skjermingsfradrag</p>' +

@@ -9103,3 +9103,16 @@ Tests: `TestKalenderabonnement` (3).
   differ by colour, and two empty table headers.
 
 Tests: `TestTastaturOgSkjermleser` (5) and `tests/meny.test.js` (2).
+
+## Grey text is readable everywhere (2026-12-26)
+
+axe on 44 views in both themes found over 800 small texts at 2,3 to 4,2:1. The
+limit is 4,5:1. Now there are none.
+
+- **Grey text is `text-gray-500 dark:text-gray-400`.** On a tinted box
+  (`green-50`, `gray-100`) it is `text-gray-600`. `text-gray-400` alone is for
+  icons.
+- The class pairs were swapped by script in the pages, the JS and the English
+  translations, whose checksums were set again in the same run.
+
+Test: `TestGraaTekst`.

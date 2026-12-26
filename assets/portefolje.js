@@ -438,10 +438,10 @@ function byggDetailHtml(ticker, kb, marked) {
 
   const kostbasisHtml = harKb ? `
     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs py-2 border-b border-gray-100 dark:border-gray-800">
-      <span class="text-gray-500">Sn.kurs: <span class="font-medium text-gray-700 dark:text-gray-300">${kb.vwap.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} kr</span></span>
-      <span class="text-gray-500">Kostpris: <span class="font-medium text-gray-700 dark:text-gray-300">${fmtKr(kb.totalKost)}</span></span>
-      <span class="text-gray-500">Gev./tap: <span class="font-semibold ${gevFarge}">${gevinst >= 0 ? '+' : ''}${fmtKr(gevinst)} (${gevPct >= 0 ? '+' : ''}${fmtPst(gevPct, 1)})</span></span>
-      ${kb.mottattUtbytte > 0 ? `<span class="text-gray-500">Utbytte mottatt: <span class="font-medium text-gray-900 dark:text-gray-100">${fmtKr(kb.mottattUtbytte)}</span></span>` : ''}
+      <span class="text-gray-500 dark:text-gray-400">Sn.kurs: <span class="font-medium text-gray-700 dark:text-gray-300">${kb.vwap.toLocaleString('nb-NO', { maximumFractionDigits: 2 })} kr</span></span>
+      <span class="text-gray-500 dark:text-gray-400">Kostpris: <span class="font-medium text-gray-700 dark:text-gray-300">${fmtKr(kb.totalKost)}</span></span>
+      <span class="text-gray-500 dark:text-gray-400">Gev./tap: <span class="font-semibold ${gevFarge}">${gevinst >= 0 ? '+' : ''}${fmtKr(gevinst)} (${gevPct >= 0 ? '+' : ''}${fmtPst(gevPct, 1)})</span></span>
+      ${kb.mottattUtbytte > 0 ? `<span class="text-gray-500 dark:text-gray-400">Utbytte mottatt: <span class="font-medium text-gray-900 dark:text-gray-100">${fmtKr(kb.mottattUtbytte)}</span></span>` : ''}
     </div>` : '';
 
   const idag = _idagIso();
@@ -470,10 +470,10 @@ function byggDetailHtml(ticker, kb, marked) {
         // Regnet ut av appen (beregnedeUtbytter()): kan ikke slettes, men en
         // egen registrering av samme utbetaling tar plassen.
         const beregnetMerke = t.beregnet
-          ? '<span class="text-[10px] text-gray-400 dark:text-gray-500" title="Regnet ut fra kjøpene dine og utbetalingen. Registrer selv for å rette beløpet.">beregnet</span>' : '';
+          ? '<span class="text-[10px] text-gray-500 dark:text-gray-400" title="Regnet ut fra kjøpene dine og utbetalingen. Registrer selv for å rette beløpet.">beregnet</span>' : '';
         const [y, m, d] = t.dato.split('-');
         return `<div class="flex items-center gap-2 py-1.5 text-xs border-b border-gray-100 dark:border-gray-800 last:border-0">
-          <span class="text-gray-400 min-w-[4.5rem]">${d}.${m}.${y}</span>
+          <span class="text-gray-500 dark:text-gray-400 min-w-[4.5rem]">${d}.${m}.${y}</span>
           <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${badge}">${label}</span>
           <span class="flex-1 text-gray-600 dark:text-gray-400">${t.antall} × ${fmtKurs(t.kurs)} kr ${beregnetMerke}</span>
           <span class="font-medium">${fmtKr(t.antall * t.kurs)}</span>
@@ -482,12 +482,12 @@ function byggDetailHtml(ticker, kb, marked) {
           </button>`}
         </div>`;
       }).join('')
-    : '<p class="text-xs text-gray-400 py-2">Ingen transaksjoner ennå.</p>';
+    : '<p class="text-xs text-gray-500 dark:text-gray-400 py-2">Ingen transaksjoner ennå.</p>';
 
   return `<div class="pt-2 space-y-3">
     ${kostbasisHtml}
     <div>
-      <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1.5">Ny transaksjon</p>
+      <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Ny transaksjon</p>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
         <select class="pf-detail-type filter-input text-xs py-1.5">
           <option value="kjøp">Kjøp</option>
@@ -503,7 +503,7 @@ function byggDetailHtml(ticker, kb, marked) {
     </div>
     ${kapitalHint}
     <div>
-      <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-1">Historikk</p>
+      <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">Historikk</p>
       <div class="divide-y divide-gray-100 dark:divide-gray-800">${txLoggHtml}</div>
       ${txListe.some(t => t.beregnet) ? '<p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">Utbytte merket «beregnet» er regnet ut fra kjøpene dine og selskapets utbetaling, før eventuell kildeskatt. Viser megleren et annet beløp, registrerer du det selv, så tar det plassen.</p>' : ''}
     </div>
@@ -962,7 +962,7 @@ function visOsebxSammenligning(alleBeholdning, pfPct, osebxPct, invKost, totalRe
 
   if (osebxPct === null) {
     wrapper.classList.remove('hidden');
-    innhold.innerHTML = `<p class="text-sm text-gray-400 dark:text-gray-500">Ingen OSEBX-data tilgjengelig.</p>`;
+    innhold.innerHTML = `<p class="text-sm text-gray-500 dark:text-gray-400">Ingen OSEBX-data tilgjengelig.</p>`;
     return;
   }
 
@@ -993,7 +993,7 @@ function visOsebxSammenligning(alleBeholdning, pfPct, osebxPct, invKost, totalRe
             <div class="h-full rounded-full ${osebxPct >= 0 ? 'bg-gray-400 dark:bg-gray-600' : 'bg-red-300 dark:bg-red-800'}" style="width:100%"></div>
           </div>
         </div>
-        <p class="text-xs text-gray-400 dark:text-gray-500">${datoLabel} · ${forsteTxDato && periode !== 'kjop'
+        <p class="text-xs text-gray-500 dark:text-gray-400">${datoLabel} · ${forsteTxDato && periode !== 'kjop'
           ? 'Porteføljens avkastning regnes bare siden kjøp — velg «Siden kjøp» for å sammenligne.'
           : 'Legg til transaksjoner for å sammenligne mot din portefølje.'}</p>
       </div>`;
@@ -1036,7 +1036,7 @@ function visOsebxSammenligning(alleBeholdning, pfPct, osebxPct, invKost, totalRe
         </div>
       </div>
       <div class="pt-2 border-t border-gray-100 dark:border-gray-800 flex justify-between items-start gap-3">
-        <span class="text-xs text-gray-400 min-w-0">${datoLabel}${serieMerknad}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 min-w-0">${datoLabel}${serieMerknad}</span>
         <span class="text-sm font-bold whitespace-nowrap shrink-0 tabular-nums ${slaer ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">
           ${fmtPct(diff)} (${diffKr >= 0 ? '+' : ''}${fmtKr(diffKr)})
         </span>
@@ -1191,7 +1191,7 @@ function visMiniSektorChart(beholdning) {
       <div class="flex-1 bg-gray-100 dark:bg-gray-800 rounded-full h-2 overflow-hidden">
         <div class="h-2 rounded-full" style="width:${pct.toFixed(1)}%;background:${farge}"></div>
       </div>
-      <span class="w-9 text-right text-gray-500">${fmtPst(pct, 0)}</span>
+      <span class="w-9 text-right text-gray-500 dark:text-gray-400">${fmtPst(pct, 0)}</span>
     </div>`;
   }).join('');
 }
@@ -1559,9 +1559,9 @@ function visPortefolje() {
     const marked  = a.antall * (a.pris || 0);
     const gevinst = harKb ? marked - kb.totalKost : null;
     const gevPct  = harKb && kb.totalKost > 0 ? (gevinst / kb.totalKost * 100) : null;
-    const gevFarge = gevinst !== null ? (gevinst >= 0 ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400') : 'text-gray-400';
+    const gevFarge = gevinst !== null ? (gevinst >= 0 ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400') : 'text-gray-500 dark:text-gray-400';
     const kostTd = harKb
-      ? `<span class="text-xs">${fmtKr(kb.totalKost)}</span><br><span class="text-xs text-gray-400">${kb.vwap.toLocaleString('nb-NO',{maximumFractionDigits:1})} kr/stk</span>`
+      ? `<span class="text-xs">${fmtKr(kb.totalKost)}</span><br><span class="text-xs text-gray-500 dark:text-gray-400">${kb.vwap.toLocaleString('nb-NO',{maximumFractionDigits:1})} kr/stk</span>`
       : '—';
     const gevTd = gevinst !== null
       ? `<span class="font-semibold ${gevFarge}">${gevinst >= 0 ? '+' : ''}${fmtKr(gevinst)}</span><br><span class="text-xs ${gevFarge}">${gevPct >= 0 ? '+' : ''}${fmtPst(gevPct, 1)}</span>`
@@ -1584,10 +1584,10 @@ function visPortefolje() {
       <td class="px-4 py-3 text-center hidden sm:table-cell"><span class="frekvens-badge">${escHtml(a.frekvens)}</span></td>
       <td class="px-4 py-3 text-center">
         <div class="flex items-center justify-center gap-1">
-          <button class="pf-detail-toggle p-1 text-gray-400 hover:text-brand-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Vis transaksjoner" aria-expanded="${isOpen}">
+          <button class="pf-detail-toggle p-1 text-gray-500 dark:text-gray-400 hover:text-brand-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Vis transaksjoner" aria-expanded="${isOpen}">
             <svg class="w-4 h-4 pointer-events-none transition-transform${isOpen ? ' rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <button class="pf-slett p-1 text-gray-400 hover:text-red-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Fjern">
+          <button class="pf-slett p-1 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Fjern">
             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -1602,29 +1602,29 @@ function visPortefolje() {
 
   // Dummy-rader nederst i tabellen
   if (dummyBeholdning.length) {
-    tbody.innerHTML += `<tr><td colspan="10" class="px-4 pt-4 pb-1 text-xs text-gray-400 dark:text-gray-600 uppercase tracking-wide">Plassholdere (ikke tilgjengelig i appen ennå)</td></tr>` +
+    tbody.innerHTML += `<tr><td colspan="10" class="px-4 pt-4 pb-1 text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Plassholdere (ikke tilgjengelig i appen ennå)</td></tr>` +
       dummyBeholdning.map(a => {
         const kb = beregnKostbasis(a.ticker);
         const harKb = kb.antall > 0 && kb.totalKost > 0;
-        const kostTd = harKb ? `<span class="text-xs">${fmtKr(kb.totalKost)}</span><br><span class="text-xs text-gray-400">${kb.vwap.toLocaleString('nb-NO',{maximumFractionDigits:1})} kr/stk</span>` : '—';
+        const kostTd = harKb ? `<span class="text-xs">${fmtKr(kb.totalKost)}</span><br><span class="text-xs text-gray-500 dark:text-gray-400">${kb.vwap.toLocaleString('nb-NO',{maximumFractionDigits:1})} kr/stk</span>` : '—';
         const isOpen = _aapneDetailRader.has(a.ticker);
         return `
     <tr class="table-row opacity-50" data-ticker="${escHtml(a.ticker)}">
-      <td class="px-4 py-3 font-mono text-xs text-gray-400 dark:text-gray-600">—</td>
-      <td class="px-4 py-3 hidden sm:table-cell text-gray-500 dark:text-gray-500 text-sm italic">${escHtml(a.navn)}</td>
-      <td class="px-4 py-3 text-right text-sm text-gray-500">${a.antall}</td>
-      <td class="px-4 py-3 text-right text-gray-400 text-xs">—</td>
-      <td class="px-4 py-3 text-right text-gray-400 text-xs">—</td>
+      <td class="px-4 py-3 font-mono text-xs text-gray-500 dark:text-gray-400">—</td>
+      <td class="px-4 py-3 hidden sm:table-cell text-gray-500 dark:text-gray-400 text-sm italic">${escHtml(a.navn)}</td>
+      <td class="px-4 py-3 text-right text-sm text-gray-500 dark:text-gray-400">${a.antall}</td>
+      <td class="px-4 py-3 text-right text-gray-500 dark:text-gray-400 text-xs">—</td>
+      <td class="px-4 py-3 text-right text-gray-500 dark:text-gray-400 text-xs">—</td>
       <td class="px-4 py-3 text-right hidden lg:table-cell text-sm">${kostTd}</td>
-      <td class="px-4 py-3 text-right hidden lg:table-cell text-sm text-gray-400">—</td>
-      <td class="px-4 py-3 text-center hidden sm:table-cell text-gray-400 text-xs">—</td>
+      <td class="px-4 py-3 text-right hidden lg:table-cell text-sm text-gray-500 dark:text-gray-400">—</td>
+      <td class="px-4 py-3 text-center hidden sm:table-cell text-gray-500 dark:text-gray-400 text-xs">—</td>
       <td class="px-4 py-3 text-center hidden sm:table-cell"><span class="text-xs text-amber-500 dark:text-amber-400">plassholder</span></td>
       <td class="px-4 py-3 text-center">
         <div class="flex items-center justify-center gap-1">
-          <button class="pf-detail-toggle p-1 text-gray-400 hover:text-brand-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Vis transaksjoner" aria-expanded="${isOpen}">
+          <button class="pf-detail-toggle p-1 text-gray-500 dark:text-gray-400 hover:text-brand-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Vis transaksjoner" aria-expanded="${isOpen}">
             <svg class="w-4 h-4 pointer-events-none transition-transform${isOpen ? ' rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <button class="pf-slett p-1 text-gray-400 hover:text-red-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Fjern">
+          <button class="pf-slett p-1 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors" data-ticker="${escHtml(a.ticker)}" aria-label="Fjern">
             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -1641,8 +1641,8 @@ function visPortefolje() {
   // Sum-rad i footer
   document.getElementById('pf-tabell-footer').innerHTML = `
     <tr>
-      <td colspan="2" class="px-4 py-3 text-sm text-gray-500">Totalt (${alleBeholdning.length} selskaper)</td>
-      <td class="px-4 py-3 text-right text-sm text-gray-500">${alleBeholdning.reduce((s,a)=>s+a.antall,0)} aksjer</td>
+      <td colspan="2" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">Totalt (${alleBeholdning.length} selskaper)</td>
+      <td class="px-4 py-3 text-right text-sm text-gray-500 dark:text-gray-400">${alleBeholdning.reduce((s,a)=>s+a.antall,0)} aksjer</td>
       <td></td>
       <td class="px-4 py-3 text-right font-semibold text-gray-900 dark:text-gray-100 tabular-nums">${fmtKr(totalAr)}</td>
       <td colspan="5"></td>
@@ -1663,11 +1663,11 @@ function visPortefolje() {
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 mb-0.5">
               <span class="font-semibold text-gray-900 dark:text-gray-100">${escHtml(a.ticker)}</span>
-              <span class="yield-badge ${yieldKlasse(a.utbytte_yield)}">${fmtPst(a.utbytte_yield, 2)}</span><span class="text-[11px] text-gray-400 dark:text-gray-500 -ml-1">yield</span>
+              <span class="yield-badge ${yieldKlasse(a.utbytte_yield)}">${fmtPst(a.utbytte_yield, 2)}</span><span class="text-[11px] text-gray-500 dark:text-gray-400 -ml-1">yield</span>
             </div>
             <div class="text-xs text-gray-500 dark:text-gray-400 truncate">${escHtml(a.navn)}</div>
             <div class="flex items-center gap-3 mt-1.5 text-xs">
-              <span class="text-gray-500">${aksjerTekst(a.antall)}${a.pris ? ' · ' + a.pris.toLocaleString('nb-NO', {maximumFractionDigits: 2}) + ' kr' : ''}</span>
+              <span class="text-gray-500 dark:text-gray-400">${aksjerTekst(a.antall)}${a.pris ? ' · ' + a.pris.toLocaleString('nb-NO', {maximumFractionDigits: 2}) + ' kr' : ''}</span>
               <span class="font-semibold text-gray-900 dark:text-gray-100 ml-auto tabular-nums">${fmtKr(a.forv_ar)}/år</span>
             </div>
             ${gevinst !== null ? `<div class="mt-1 text-xs font-medium tabular-nums ${gevFarge}">${gevinst >= 0 ? '+' : ''}${fmtKr(gevinst)} (${fmtPst((gevinst / kb.totalKost * 100), 1)})</div>` : ''}
@@ -1682,7 +1682,7 @@ function visPortefolje() {
 
     // Dummy-kort mobilvisning
     if (dummyBeholdning.length) {
-      kortBody.innerHTML += `<div class="text-xs text-gray-400 dark:text-gray-600 uppercase tracking-wide px-1 pt-2">Plassholdere</div>` +
+      kortBody.innerHTML += `<div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide px-1 pt-2">Plassholdere</div>` +
         dummyBeholdning.map(a => {
           const kb    = beregnKostbasis(a.ticker);
           const isOpen = _aapneDetailRader.has(a.ticker);
@@ -1693,7 +1693,7 @@ function visPortefolje() {
               <span class="text-xs text-amber-600 dark:text-amber-400 font-medium">Plassholder</span>
             </div>
             <div class="text-sm text-gray-600 dark:text-gray-400 italic">${escHtml(a.navn)}</div>
-            <div class="text-xs text-gray-400 mt-1">${aksjerTekst(a.antall)} · data mangler</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">${aksjerTekst(a.antall)} · data mangler</div>
           </div>
           <svg class="w-4 h-4 text-gray-400 shrink-0 mt-0.5 transition-transform${isOpen ? ' rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
@@ -1942,7 +1942,7 @@ function visYieldChart(beholdning) {
         <div class="h-4 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
           <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%;background:${b.color}"></div>
         </div>
-        <p class="text-xs text-gray-400 mt-0.5 truncate">${b.items.map(a => escHtml(a.ticker)).join(', ') || '—'}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">${b.items.map(a => escHtml(a.ticker)).join(', ') || '—'}</p>
       </div>`;
   }).join('');
 }
@@ -1993,11 +1993,11 @@ function visMaanedChart(beholdning) {
         const op = v > 0 ? '1' : '0.15';
         return `<div class="flex-1 flex flex-col items-center justify-end gap-0.5 group relative" title="${navn[i]}: ${fmtKr(v)}">
           <div class="w-full rounded-t-sm transition-all duration-500 ${farge}" style="height:${hPx}px;opacity:${op}"></div>
-          <span class="text-[9px] ${er ? 'font-bold text-gray-900 dark:text-gray-100' : 'text-gray-400'}">${navn[i][0]}</span>
+          <span class="text-[9px] ${er ? 'font-bold text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}">${navn[i][0]}</span>
         </div>`;
       }).join('')}
     </div>
-    <div class="flex justify-between text-xs text-gray-400 mt-2">
+    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
       <span>Lavest: <strong>${fmtKr(mnd.some(v=>v>0) ? Math.min(...mnd.filter(v=>v>0)) : 0)}</strong></span>
       <span>Høyest: <strong>${fmtKr(Math.max(...mnd))}</strong></span>
     </div>
@@ -2092,7 +2092,7 @@ function visTommeMaaneder(beholdning) {
         </span>
         <span class="text-right shrink-0">
           <span class="block text-sm font-semibold text-gray-800 dark:text-gray-200 tabular-nums">${fmtPst(k.betaltYield, 1)}</span>
-          <span class="block text-[11px] text-gray-400">${k.rekke ? k.rekke + ' år på rad' : 'betalt 12 mnd'}</span>
+          <span class="block text-[11px] text-gray-500 dark:text-gray-400">${k.rekke ? k.rekke + ' år på rad' : 'betalt 12 mnd'}</span>
         </span>
       </button>`).join('');
 
@@ -2108,11 +2108,11 @@ function visTommeMaaneder(beholdning) {
     </p>
     <div class="flex flex-wrap gap-2 mb-3">${piller}</div>
     ${liste.length
-      ? `<p class="text-xs text-gray-400 mb-1">${liste.length} ${liste.length === 1 ? 'aksje' : 'aksjer'} med ex-dato i ${MND_LANG[valgt]}, sortert etter hvor lenge utbytterekken har holdt. Yield er det som faktisk er betalt siste 12 måneder.</p>
+      ? `<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">${liste.length} ${liste.length === 1 ? 'aksje' : 'aksjer'} med ex-dato i ${MND_LANG[valgt]}, sortert etter hvor lenge utbytterekken har holdt. Yield er det som faktisk er betalt siste 12 måneder.</p>
          <div>${rader}</div>${flere}`
       : `<p class="text-xs text-gray-500 dark:text-gray-400">Ingen aksjer i katalogen har gått ex i ${MND_LANG[valgt]} i minst to av de siste årene og betalt utbytte det siste året.</p>`}
     <button type="button" data-bygg-aar class="inline-flex items-center min-h-11 mt-1 text-xs text-left font-medium text-brand-600 dark:text-brand-400 hover:underline">Prøv nye aksjer i Utbytteåret og se hva de fyller</button>
-    <p class="text-[11px] text-gray-400 dark:text-gray-600 mt-1">Et filter på historiske ex-datoer, ikke en anbefaling. Selskaper kan flytte, kutte eller stoppe utbyttet, og pengene kommer som regel én til to uker etter ex-datoen.</p>`;
+    <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Et filter på historiske ex-datoer, ikke en anbefaling. Selskaper kan flytte, kutte eller stoppe utbyttet, og pengene kommer som regel én til to uker etter ex-datoen.</p>`;
 
   if (!el.dataset.koblet) {
     el.dataset.koblet = '1';
@@ -2329,7 +2329,7 @@ function visSkatteaar() {
       <summary class="cursor-pointer text-xs font-medium text-brand-600 dark:text-brand-400">Per aksje</summary>
       <div class="overflow-x-auto mt-2">
         <table class="w-full text-xs">
-          <thead><tr class="text-gray-400"><th class="text-left font-normal">Aksje</th><th class="text-right font-normal">Utbytte</th><th class="text-right font-normal">Kapital</th><th class="text-right font-normal">Skjerming</th><th class="text-right font-normal">Gevinst/tap</th></tr></thead>
+          <thead><tr class="text-gray-500 dark:text-gray-400"><th class="text-left font-normal">Aksje</th><th class="text-right font-normal">Utbytte</th><th class="text-right font-normal">Kapital</th><th class="text-right font-normal">Skjerming</th><th class="text-right font-normal">Gevinst/tap</th></tr></thead>
           <tbody>${rader}</tbody>
         </table>
       </div>
@@ -2339,7 +2339,7 @@ function visSkatteaar() {
     ${_kapitalUsikker(txMap, aar)}
     ${r.ubruktSkjerming > 0.5 ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-3">${kr(r.ubruktSkjerming)} skjermingsfradrag ble ikke brukt fordi utbyttet på de aksjene var mindre. Ubrukt skjerming framføres på samme aksje og kan trekkes fra senere utbytte eller gevinst ved salg.</p>` : ''}`
     : `<p class="text-sm text-gray-500 dark:text-gray-400">Ingen utbytte, tilbakebetaling eller salg registrert i ${aar}, og ingen aksjer med kjøp registrert ved utgangen av året.</p>`}
-    <p class="text-[11px] text-gray-400 dark:text-gray-600 leading-relaxed mt-3">
+    <p class="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed mt-3">
       Bygger på kjøp og salg du har registrert her. Utbyttet regnes ut fra dem og selskapenes utbetalinger, med mindre du har registrert det selv. Det er et kontrollgrunnlag: skattemeldingen er forhåndsutfylt fra VPS og forvalter, og det er den som gjelder.
       Skjerming gis for aksjer du eier 31.12, regnet av inngangsverdien da; ubrukt skjerming fra tidligere år er ikke med.
       Aksjer på aksjesparekonto (ASK) skattlegges først ved uttak og skal ikke regnes med her. Skjermingsrenten fastsettes av Skatteetaten i januar året etter.
@@ -2487,7 +2487,7 @@ function visUtbyttePrognose(beholdning) {
   const fmtKr = v => Math.round(v).toLocaleString('nb-NO') + ' kr';
 
   if (p.bruttoAr <= 0) {
-    el.innerHTML = '<p class="text-xs text-gray-400">Ingen forventede utbytter for aksjene i porteføljen.</p>';
+    el.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400">Ingen forventede utbytter for aksjene i porteføljen.</p>';
     return;
   }
 
@@ -2514,31 +2514,31 @@ function visUtbyttePrognose(beholdning) {
   const listeHtml = p.utbetalinger.map(u => `
     <div class="flex items-center justify-between py-1.5 border-b border-gray-100 dark:border-gray-800 last:border-0 text-sm">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-xs text-gray-400 w-14 shrink-0">${fmtDato(u.dato)}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 w-14 shrink-0">${fmtDato(u.dato)}</span>
         <span class="font-semibold text-gray-900 dark:text-gray-100">${escHtml(u.ticker)}</span>
         ${u.annonsert
           ? '<span class="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100 shrink-0">annonsert</span>'
-          : '<span class="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500 shrink-0">estimat</span>'}
+          : '<span class="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400 shrink-0">estimat</span>'}
       </div>
       <span class="font-semibold text-gray-700 dark:text-gray-300 shrink-0">${fmtKr(u.belop)}</span>
     </div>`).join('');
 
   const utenDatoHtml = p.utenDato.length
-    ? `<p class="text-xs text-gray-400 mt-2">I tillegg: ~${fmtKr(p.utenDato.reduce((s, u) => s + u.belop, 0))}/år fra ${p.utenDato.map(u => escHtml(u.ticker)).join(', ')} (uregelmessig — ingen kjent dato).</p>`
+    ? `<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">I tillegg: ~${fmtKr(p.utenDato.reduce((s, u) => s + u.belop, 0))}/år fra ${p.utenDato.map(u => escHtml(u.ticker)).join(', ')} (uregelmessig — ingen kjent dato).</p>`
     : '';
 
   el.innerHTML = `
     <div class="grid grid-cols-3 gap-3 mb-4">
       <div>
-        <p class="text-[11px] uppercase tracking-wide text-gray-400">Brutto 12 mnd</p>
+        <p class="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Brutto 12 mnd</p>
         <p class="font-bold text-lg text-gray-900 dark:text-gray-100">${fmtKr(p.bruttoAr)}</p>
       </div>
       <div>
-        <p class="text-[11px] uppercase tracking-wide text-gray-400">Netto etter skatt</p>
+        <p class="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Netto etter skatt</p>
         <p class="font-bold text-lg text-gray-900 dark:text-gray-100">${fmtKr(netto)}</p>
       </div>
       <div>
-        <p class="text-[11px] uppercase tracking-wide text-gray-400">Netto per måned</p>
+        <p class="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Netto per måned</p>
         <p class="font-bold text-lg text-gray-900 dark:text-gray-100">${fmtKr(netto / 12)}</p>
       </div>
     </div>
@@ -2548,13 +2548,13 @@ function visUtbyttePrognose(beholdning) {
         const er = m.key === iKey;
         return `<div class="flex-1 flex flex-col items-center justify-end gap-0.5" title="${m.navn}: ${fmtKr(m.belop)}">
           <div class="w-full rounded-t-sm ${er ? 'bg-gray-700 dark:bg-gray-300' : 'bg-gray-300 dark:bg-gray-600'}" style="height:${hPx}px;opacity:${m.belop > 0 ? '1' : '0.15'}"></div>
-          <span class="text-[9px] ${er ? 'font-bold text-gray-900 dark:text-gray-100' : 'text-gray-400'}">${m.navn[0]}</span>
+          <span class="text-[9px] ${er ? 'font-bold text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}">${m.navn[0]}</span>
         </div>`;
       }).join('')}
     </div>
     <div class="max-h-56 overflow-y-auto mt-3" id="pf-prognose-liste">${listeHtml}</div>
     ${utenDatoHtml}${kapitalHtml}
-    <p class="text-[11px] text-gray-400 dark:text-gray-600 mt-2">Månedene er <strong>ex-datoer</strong>. Pengene kommer som regel én til to uker senere, så en ex-dato sent i måneden utbetales i den neste. Estimater bygger på sist kjente utbytte og betalingsmønster; fremtidige utbytter er ikke garantert. Netto forutsetter skjermingsfradrag på årets kostbasis.</p>`;
+    <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Månedene er <strong>ex-datoer</strong>. Pengene kommer som regel én til to uker senere, så en ex-dato sent i måneden utbetales i den neste. Estimater bygger på sist kjente utbytte og betalingsmønster; fremtidige utbytter er ikke garantert. Netto forutsetter skjermingsfradrag på årets kostbasis.</p>`;
 }
 
 // ── VERDIKONSENTRASJON (Beholdning) ───────────────────────────────────────
@@ -2563,7 +2563,7 @@ function visVerdiChart(beholdning) {
   if (!el || !beholdning.length) return;
   const fmtKr = v => v.toLocaleString('nb-NO', { maximumFractionDigits: 0 }) + ' kr';
   const totalVerdi = beholdning.reduce((s, a) => s + a.antall * (a.pris || 0), 0);
-  if (!totalVerdi) { el.innerHTML = '<p class="text-xs text-gray-400">Mangler kursinformasjon.</p>'; return; }
+  if (!totalVerdi) { el.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400">Mangler kursinformasjon.</p>'; return; }
   let data = [...beholdning]
     .map(a => ({ label: a.ticker, value: a.antall * (a.pris || 0) }))
     .filter(d => d.value > 0)
@@ -2591,7 +2591,7 @@ function visVerdiChart(beholdning) {
     <div class="flex items-center gap-2 text-xs">
       <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
       <span class="font-semibold text-gray-900 dark:text-gray-100 shrink-0 w-14 truncate">${escHtml(label)}</span>
-      <span class="text-gray-400">${fmtPst((value/totalVerdi*100), 1)}</span>
+      <span class="text-gray-500 dark:text-gray-400">${fmtPst((value/totalVerdi*100), 1)}</span>
       <span class="ml-auto font-semibold tabular-nums">${fmtKr(value)}</span>
     </div>`).join('');
   el.innerHTML = `
@@ -2653,7 +2653,7 @@ function visHHI(beholdning) {
   document.getElementById('hhi-detaljer').innerHTML =
     `<p>📌 Største aksjeposisjon: <strong>${toppAksje?.ticker || '—'}</strong> (${toppAksjeAndel} av porteføljen)</p>` +
     `<p>📌 Største sektor: <strong>${toppSektor?.[0] || '—'}</strong> (${toppSektorAndel} av porteføljen)</p>` +
-    `<p class="mt-1 text-gray-400">HHI &lt; 1 000 = diversifisert · 1 000–2 500 = moderat · &gt; 2 500 = konsentrert</p>`;
+    `<p class="mt-1 text-gray-500 dark:text-gray-400">HHI &lt; 1 000 = diversifisert · 1 000–2 500 = moderat · &gt; 2 500 = konsentrert</p>`;
 }
 
 // ── YIELD PER SEKTOR (Sektorer) ───────────────────────────────────────────
@@ -2747,7 +2747,7 @@ function visCharts(beholdning, totalAr) {
         <div class="flex items-center justify-between mb-1">
           <div class="flex items-center gap-1.5">
             <span class="text-xs font-semibold text-gray-900 dark:text-gray-100">${escHtml(a.ticker)}</span>
-            <span class="text-xs text-gray-400">${andel}</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">${andel}</span>
           </div>
           <span class="text-xs font-semibold tabular-nums">${fmtKr(a.forv_ar)}</span>
         </div>
@@ -2774,7 +2774,7 @@ function visCharts(beholdning, totalAr) {
         <div class="flex-1 min-w-36 rounded-xl p-3 border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
           <div class="text-xs font-semibold mb-2">${escHtml(f)}</div>
           <div class="text-lg font-bold tabular-nums">${fmtPst(v / totalAr * 100, 1)}</div>
-          <div class="text-xs text-gray-400">${fmtKr(v)} / år · ${aksjerTekst(antall)}</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">${fmtKr(v)} / år · ${aksjerTekst(antall)}</div>
           <div class="mt-2 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
             <div class="h-full rounded-full bg-gray-500 dark:bg-gray-400" style="width:${pct}%"></div>
           </div>
@@ -2836,7 +2836,7 @@ function visWatchlister() {
   const innholdEl  = document.getElementById('wl-innhold');
 
   if (!aktivListe || aktivListe.tickers.length === 0) {
-    innholdEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">Ingen aksjer i denne watchlisten ennå.</p>';
+    innholdEl.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">Ingen aksjer i denne watchlisten ennå.</p>';
     return;
   }
 
@@ -2865,15 +2865,15 @@ function visWatchlister() {
               <td class="px-3 py-2.5 hidden sm:table-cell text-gray-600 dark:text-gray-400 text-sm">${escHtml(a.navn)}</td>
               <td class="px-3 py-2.5 text-right whitespace-nowrap">${a.pris ? fmtKr(a.pris) : '—'}</td>
               <td class="px-3 py-2.5 text-right whitespace-nowrap font-medium">${fmtPst(a.utbytte_yield, 2)}</td>
-              <td class="px-3 py-2.5 text-center hidden sm:table-cell text-gray-500 text-sm whitespace-nowrap">${a.ex_dato ? formaterDato(a.ex_dato) : '—'}</td>
+              <td class="px-3 py-2.5 text-center hidden sm:table-cell text-gray-500 dark:text-gray-400 text-sm whitespace-nowrap">${a.ex_dato ? formaterDato(a.ex_dato) : '—'}</td>
               <td class="px-2 py-2.5 text-center">
-                <button class="wl-legg-til-pf text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors p-1" title="Legg til i portefølje" aria-label="Legg til i portefølje"
+                <button class="wl-legg-til-pf text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors p-1" title="Legg til i portefølje" aria-label="Legg til i portefølje"
                         data-ticker="${escHtml(ticker)}">
                   <svg class="w-4 h-4 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 </button>
               </td>
               <td class="px-2 py-2.5 text-center">
-                <button class="wl-fjern-ticker text-gray-400 hover:text-red-500 transition-colors p-1"
+                <button class="wl-fjern-ticker text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors p-1"
                         data-liste-id="${escHtml(aktivListe.id)}" data-ticker="${escHtml(ticker)}" aria-label="Fjern fra watchliste">
                   <svg class="w-4 h-4 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
@@ -2969,7 +2969,7 @@ function visRebalansering(alleBeholdning) {
 
   const totalVerdi = alleBeholdning.reduce((s, a) => s + a.antall * (a.pris || 0), 0);
   if (totalVerdi <= 0) {
-    el.innerHTML = '<p class="text-xs text-gray-400 dark:text-gray-500 text-center py-6">Legg til aksjer med kurs for å se rebalansering.</p>';
+    el.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400 text-center py-6">Legg til aksjer med kurs for å se rebalansering.</p>';
     if (hdrEl) hdrEl.innerHTML = '';
     return;
   }
@@ -3019,7 +3019,7 @@ function visRebalansering(alleBeholdning) {
       </div>
       <label class="flex items-center gap-1.5 cursor-pointer select-none">
         <input type="checkbox" id="rebal-skjul-cb" ${skjulTomme ? 'checked' : ''} class="w-3.5 h-3.5 accent-brand-600">
-        <span class="text-xs text-gray-400 dark:text-gray-500">Skjul tomme</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400">Skjul tomme</span>
       </label>`;
     hdrEl.querySelector('#rebal-skjul-cb')?.addEventListener('change', e => {
       localStorage.setItem('rebal-skjul-tomme', e.target.checked ? 'true' : 'false');
@@ -3042,7 +3042,7 @@ function visRebalansering(alleBeholdning) {
 
     let statusKlasse, statusTekst, barFarge, kjopLenke = '';
     if (maalPct === 0 && naaværendePct === 0) {
-      statusKlasse = 'text-gray-400'; statusTekst = '—'; barFarge = 'bg-gray-300 dark:bg-gray-700';
+      statusKlasse = 'text-gray-500 dark:text-gray-400'; statusTekst = '—'; barFarge = 'bg-gray-300 dark:bg-gray-700';
     } else if (maalPct > 0 && naaværendePct === 0) {
       const kr = maalPct / 100 * totalVerdi;
       statusKlasse = 'text-amber-700 dark:text-amber-400'; statusTekst = `Kjøp +${fmtPst(maalPct, 0)} · ${fmtKr(kr)}`; barFarge = 'bg-amber-400';
@@ -3072,7 +3072,7 @@ function visRebalansering(alleBeholdning) {
             <div class="flex items-center gap-1.5 flex-wrap">
               <a href="/aksjer/sektor/${escHtml(slug)}/"
                  class="text-sm font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 hover:underline">${escHtml(sektor)}</a>
-              ${chipTekst ? `<span class="text-xs ${eid > 0 ? 'text-gray-600 dark:text-gray-300' : 'text-gray-400 dark:text-gray-500'} shrink-0">${chipTekst}</span>` : ''}
+              ${chipTekst ? `<span class="text-xs ${eid > 0 ? 'text-gray-600 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'} shrink-0">${chipTekst}</span>` : ''}
             </div>
             <div class="flex items-center gap-2 mt-0.5 flex-wrap">
               <p class="text-xs ${statusKlasse}">${statusTekst}</p>
@@ -3080,11 +3080,11 @@ function visRebalansering(alleBeholdning) {
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <span class="text-xs text-gray-400 dark:text-gray-600">${fmtPst(naaværendePct, 1)} →</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">${fmtPst(naaværendePct, 1)} →</span>
             <input type="number" min="0" max="100" step="1" value="${maalPct}"
               class="w-12 text-xs text-center border border-gray-200 dark:border-gray-700 rounded-md px-1 py-1 bg-white dark:bg-gray-800 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/30"
               data-rebal-sektor="${escHtml(sektor)}" />
-            <span class="text-xs text-gray-400 dark:text-gray-600">%</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">%</span>
           </div>
         </div>
         <div class="relative h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden mt-1.5">
@@ -3120,7 +3120,7 @@ function visAnalyse() {
     .filter(Boolean);
 
   if (beholdning.length === 0) {
-    el.innerHTML = `<div class="text-center py-10 text-gray-400 dark:text-gray-600">
+    el.innerHTML = `<div class="text-center py-10 text-gray-500 dark:text-gray-400">
       <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
       <p class="text-sm font-medium">Ingen beholdning</p>
       <p class="text-xs mt-1">Legg til aksjer i Beholdning for å se porteføljeanalysen.</p>
@@ -3261,7 +3261,7 @@ function visAnalyse() {
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">${tittel}</span>
           <div class="flex items-center gap-2.5 shrink-0">
-            <span class="text-sm font-bold tabular-nums" style="color:${farge};">${score}<span class="text-xs font-normal text-gray-400 dark:text-gray-600">&#8202;/&#8202;20</span></span>
+            <span class="text-sm font-bold tabular-nums" style="color:${farge};">${score}<span class="text-xs font-normal text-gray-500 dark:text-gray-400">&#8202;/&#8202;20</span></span>
             <svg data-analyse-chevron="${id}" style="width:16px;height:16px;color:#9ca3af;transition:transform .2s;flex-shrink:0;" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
           </div>
         </div>
@@ -3277,27 +3277,27 @@ function visAnalyse() {
   }
 
   // ── Detaljpanel D1: Diversifisering ──────────────────────────────────
-  const detaljD1 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">Sektorfordeling</p>'
+  const detaljD1 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">Sektorfordeling</p>'
     + sektorArr.map(function(s) {
         const aksjer = beholdning.filter(function(a) { return (a.sektor || 'Ukjent') === s.sektor; });
         const sf = s.pct > 25 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-700 dark:text-gray-300';
         return '<div class="flex items-start gap-2 py-1.5 border-b border-gray-100 dark:border-gray-800 last:border-0">'
           + '<div class="flex-1 min-w-0">'
           + '<span class="text-xs font-medium text-gray-800 dark:text-gray-200">' + escHtml(s.sektor) + '</span>'
-          + '<div class="text-xs text-gray-400 dark:text-gray-600 mt-0.5">' + aksjer.map(function(a) { return escHtml(a.ticker); }).join(' · ') + '</div>'
+          + '<div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">' + aksjer.map(function(a) { return escHtml(a.ticker); }).join(' · ') + '</div>'
           + '</div>'
           + '<span class="text-xs tabular-nums font-medium shrink-0 ' + sf + '">' + fmtPst(s.pct, 0) + '</span>'
           + '</div>';
       }).join('');
 
   // ── Detaljpanel D2: Konsentrasjonsrisiko ─────────────────────────────
-  const detaljD2 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">Posisjoner etter størrelse</p>'
+  const detaljD2 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">Posisjoner etter størrelse</p>'
     + posisjoner.map(function(p) {
         const pf = p.pct > 15 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-700 dark:text-gray-300';
         const adv = p.pct > 20 ? ' <span class="text-[0.65rem]">· høy</span>' : '';
         return '<div class="flex items-center gap-2 py-1.5 border-b border-gray-100 dark:border-gray-800 last:border-0">'
           + '<span class="text-xs font-medium text-gray-800 dark:text-gray-200 w-14 shrink-0">' + escHtml(p.ticker) + '</span>'
-          + '<span class="text-xs text-gray-400 dark:text-gray-600 flex-1 truncate">' + escHtml(p.navn) + '</span>'
+          + '<span class="text-xs text-gray-500 dark:text-gray-400 flex-1 truncate">' + escHtml(p.navn) + '</span>'
           + '<span class="text-xs tabular-nums font-medium shrink-0 ' + pf + '">' + fmtPst(p.pct, 1) + adv + '</span>'
           + '</div>';
       }).join('');
@@ -3335,7 +3335,7 @@ function visAnalyse() {
     const br = ((b.utbytte_yield || 0) > 15 ? 2 : 0) + ((b.payout_ratio || 0) > 80 && (b.payout_ratio || 0) < 400 ? 1 : 0);
     return br - ar || ((b.payout_ratio || 0) - (a.payout_ratio || 0));
   });
-  const detaljD4 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">Yield og payout ratio per aksje</p>'
+  const detaljD4 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">Yield og payout ratio per aksje</p>'
     + d4Rader.map(function(a) {
         const y   = a.utbytte_yield ? fmtPst(a.utbytte_yield, 1) : '—';
         const p   = (a.payout_ratio > 0 && a.payout_ratio < 400) ? fmtPst(a.payout_ratio, 0) : '—';
@@ -3351,11 +3351,11 @@ function visAnalyse() {
           + '<span class="text-xs tabular-nums flex-1 ' + pF + '">P: ' + p + adv + '</span>'
           + '</div>';
       }).join('')
-    + '<p class="text-xs text-gray-400 dark:text-gray-600 mt-2 pt-2 border-t border-gray-100 dark:border-gray-800">Y = utbytteyield &nbsp;·&nbsp; P = payout ratio</p>';
+    + '<p class="text-xs text-gray-500 dark:text-gray-400 mt-2 pt-2 border-t border-gray-100 dark:border-gray-800">Y = utbytteyield &nbsp;·&nbsp; P = payout ratio</p>';
 
   // ── Detaljpanel D5: Inntektsstabilitet ───────────────────────────────
   const d5Rader = beholdning.slice().sort(function(a, b) { return (a.ar_med_utbytte || 0) - (b.ar_med_utbytte || 0); });
-  const detaljD5 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">År med utbytte per aksje</p>'
+  const detaljD5 = '<p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">År med utbytte per aksje</p>'
     + d5Rader.map(function(a) {
         const ar   = a.ar_med_utbytte || 0;
         const af   = ar >= 5 ? 'text-gray-700 dark:text-gray-300' : 'text-amber-700 dark:text-amber-400';
@@ -3370,7 +3370,7 @@ function visAnalyse() {
     ? `<div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 shadow-sm" style="border-left:3px solid #9c7029;">
         <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2.5">Forbedringspunkter</p>
         <ul class="space-y-2">${tips.map(t =>
-          `<li class="flex gap-2 text-xs text-gray-600 dark:text-gray-400 leading-relaxed"><span class="text-gray-400 dark:text-gray-500 shrink-0 mt-0.5">→</span><span>${t}</span></li>`
+          `<li class="flex gap-2 text-xs text-gray-600 dark:text-gray-400 leading-relaxed"><span class="text-gray-500 dark:text-gray-400 shrink-0 mt-0.5">→</span><span>${t}</span></li>`
         ).join('')}</ul>
       </div>`
     : '';
@@ -3382,18 +3382,18 @@ function visAnalyse() {
           <div style="width:88px;height:88px;border-radius:50%;background:conic-gradient(${ringFarge} 0deg ${conicDeg}deg, ${trackFarge} ${conicDeg}deg 360deg);"></div>
           <div style="position:absolute;inset:10px;border-radius:50%;background:${innerBg};display:flex;flex-direction:column;align-items:center;justify-content:center;">
             <span class="text-2xl font-bold text-gray-900 dark:text-gray-100">${total}</span>
-            <span class="text-xs text-gray-400 dark:text-gray-600">/100</span>
+            <span class="text-xs text-gray-500 dark:text-gray-400">/100</span>
           </div>
         </div>
         <div class="flex-1 min-w-0" style="padding-left:4px;">
-          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-0.5">Porteføljehelse</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-0.5">Porteføljehelse</p>
           <p class="text-xl font-bold text-gray-900 dark:text-gray-100">${helseLabel}</p>
           <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">${aksjerTekst(beholdning.length)} · ${antallSektorer} ${antallSektorer === 1 ? 'sektor' : 'sektorer'}</p>
         </div>
       </div>
     </div>
     ${tipsHtml}
-    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 px-1 pt-1">Dimensjoner</p>
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 px-1 pt-1">Dimensjoner</p>
     ${dimKort(1, '1. Diversifisering', d1, 20, d1Tekst, detaljD1)}
     ${dimKort(2, '2. Konsentrasjonsrisiko', d2, 20, d2Tekst, detaljD2)}
     ${dimKort(3, '3. Risikoprofil', d3, 20, d3Tekst, detaljD3)}

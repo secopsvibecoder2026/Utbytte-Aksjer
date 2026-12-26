@@ -169,10 +169,10 @@
             </label>
             <div class="flex items-center gap-1">
               <input id="k-skatt" type="number" value="37.84" min="0" max="100" step="0.01" class="filter-input w-24 text-sm" />
-              <span class="text-xs text-gray-500">%</span>
+              <span class="text-xs text-gray-500 dark:text-gray-400">%</span>
             </div>
           </div>
-          <p class="text-xs text-gray-400 dark:text-gray-500">Effektiv utbytteskatt i Norge er 37,84 % (aksjonærmodellen inkl. oppjusteringsfaktor).</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Effektiv utbytteskatt i Norge er 37,84 % (aksjonærmodellen inkl. oppjusteringsfaktor).</p>
           <div class="flex items-center gap-3">
             <label class="flex items-center gap-2 cursor-pointer">
               <input id="k-infl-aktiv" type="checkbox" class="w-4 h-4 accent-green-700 rounded" />
@@ -180,10 +180,10 @@
             </label>
             <div class="flex items-center gap-1">
               <input id="k-infl" type="number" value="2.5" min="0" max="20" step="0.1" class="filter-input w-24 text-sm" />
-              <span class="text-xs text-gray-500">%/år</span>
+              <span class="text-xs text-gray-500 dark:text-gray-400">%/år</span>
             </div>
           </div>
-          <p class="text-xs text-gray-400 dark:text-gray-500">Viser verdier i dagens kjøpekraft. Norges Bank sitt inflasjonsmål er 2,0 %.</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Viser verdier i dagens kjøpekraft. Norges Bank sitt inflasjonsmål er 2,0 %.</p>
         </div>
       </div>
 
@@ -199,12 +199,12 @@
         <div class="stat-card">
           <div class="stat-label">Porteføljeverdi</div>
           <div class="stat-value text-green-600 dark:text-green-400" id="k-verdi">–</div>
-          <div class="text-xs text-gray-400 mt-0.5" id="k-verdi-real"></div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-verdi-real"></div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Årlig utbytte</div>
           <div class="stat-value text-slate-600 dark:text-slate-400" id="k-utbytte">–</div>
-          <div class="text-xs text-gray-400 mt-0.5" id="k-utbytte-netto"></div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" id="k-utbytte-netto"></div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Totalt innbetalt</div>
@@ -230,7 +230,7 @@
       <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-semibold">Porteføljeutvikling</h3>
-          <div class="flex items-center gap-3 text-xs text-gray-500">
+          <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
             <span class="flex items-center gap-1"><span class="inline-block w-5 h-0.5 bg-slate-500"></span>Med DRIP</span>
             <span class="flex items-center gap-1"><span class="inline-block w-5" style="border-top:2px dashed #9ca3af;"></span>Uten DRIP</span>
           </div>
@@ -274,7 +274,7 @@
 
     <!-- Les også -->
     <div class="space-y-2">
-      <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">Les også</p>
+      <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">Les også</p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <a href="/verktoy/huslan-vs-investering/" class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-green-300 dark:hover:border-green-700 transition-colors text-sm font-medium">
           <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
