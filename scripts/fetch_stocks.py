@@ -12371,18 +12371,93 @@ def _rapport_endring_tekst(e):
     return f"{tegn}{_nf_tusen(abs(float(v)), e['desimaler'])}\u00a0" + ("pp" if e["type"] == "pp" else "%")
 
 
-def _rapport_endring_html(e):
+# Ordene på rapportsiden og i boksen på aksjesiden. engelsk.RAPPORT_EN har de
+# samme nøklene (26.12.2026). Alt regnes ut fra den norske oppsummeringen; den
+# engelske teksten ligger i r["vis"] med de samme feltene, og bare den vises.
+RAPPORT_NB = {
+    "periode_kort": lambda p: _kr().periode_kort(p),
+    "periode": lambda p: _stor(_kr().periode_tekst(p)),
+    "nokkeltall": "Nøkkeltall", "naa": "Nå", "endring": "Endring", "fra_forrige": "fra forrige rapport",
+    "forrige": "Forrige rapport", "i_fjor": "Samme periode i fjor",
+    "endring_sr": "Endring fra forrige rapport: ", "pp": "prosentpoeng",
+    "endring_tekst": lambda e: _rapport_endring_tekst(e),
+    "forklaring": RAPPORT_FORKLARING,
+    "utvikling": "Utvikling over tid",
+    "utvikling_tekst": ("Nøkkeltall som står med samme navn i flere rapporter, den nyeste til venstre. Under et tall "
+                        "står endringen fra rapporten til høyre, når den er for perioden rett før."),
+    "utvikling_navn": "Nøkkeltall rapport for rapport",
+    "lagt_fram": lambda iso: f"Lagt fram {_fmt_dato(iso)}",
+    "kilde": "Kilde: børsmeldingen på NewsWeb",
+    "resultat": "Resultatet", "utbytte": "Utbyttet", "plan": "Utbytteplanen", "ellers": "Ellers i rapporten",
+    # Siden rundt oppsummeringene
+    "kort": lambda a: _kort_selskapsnavn(a["navn"]),
+    "h1": lambda kort: f"{kort}: kvartalsrapporter og utbytte",
+    "sub": lambda a: (f"Det viktigste fra rapportene {html.escape(a['navn'])} ({a['ticker']}) har lagt fram: resultatet, "
+                      "utbyttet og utbytteplanen, rapport for rapport. Skrevet ut fra selskapets egne meldinger til "
+                      "Oslo Børs."),
+    "faner": lambda a: lag_aksje_faner(a["ticker"], a["ticker"], aktiv="rapporter"),
+    "hopp": "Hopp til rapport",
+    "om": ("<strong>Slik lager vi oppsummeringene.</strong> Teksten er skrevet ut fra børsmeldingen og rapporten "
+           "selskapet la fram, med hjelp av en språkmodell. Hvert tall er kontrollert mot kilden før publisering. "
+           "Oppsummeringen oppdateres ikke etter at den er skrevet, så les børsmeldingen for hele bildet. Dette er "
+           "ikke investeringsråd."),
+    "metode": '<a href="/metode/">Les mer om metoden</a>',
+    "cta": lambda kort: f"Utbyttehistorikk, nøkkeltall og ex-datoer for {html.escape(kort)}",
+    "cta_lenke": lambda t: f'<a href="/aksjer/{t}/">Gå til aksjesiden for {t}</a>',
+    # Rutene øverst
+    "ruter": "Utbyttet nå", "neste_ex": "Neste ex-dato", "ikke_kunngjort": "Ikke kunngjort",
+    "kjop": lambda iso: f"Kjøp senest {_fmt_dato(iso)}", "dato": lambda iso: _fmt_dato(iso),
+    "kunngjort": "Kunngjort utbytte", "foreslaatt": "per aksje, foreslått, ikke vedtatt",
+    "for_neste": "per aksje, for neste ex-dato", "aarlig": "Årlig utbytte", "per_aksje": "per aksje",
+    "belop": lambda b, valuta="NOK": _belop_tekst(b, valuta),
+    "merke": lambda a: arsrate_merke(a) or (
+        "annualisert" if a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig") else ""),
+    "frekvens": lambda a: a["frekvens"].lower() if a.get("frekvens") and a["frekvens"] != "—" else "",
+    "utbetales": "Utbetales", "rundt": "rundt",
+    "rute_kilde": lambda t: RAPPORT_RUTE_KILDE.format(ticker=t),
+}
+
+
+def _kr():
+    import kvartalsrapport
+    return kvartalsrapport
+
+
+def _stor(t):
+    return t[:1].upper() + t[1:]
+
+
+def _vis(r):
+    """Feltene leseren ser: den engelske oversettelsen når den er lagt ved."""
+    return r.get("vis") or r
+
+
+def _vis_par(r):
+    """[(raden det regnes på, raden som vises)] for nøkkeltallene."""
+    return [(x, v) for x, v in zip(r.get("nokkeltall") or [], _vis(r).get("nokkeltall") or [])
+            if isinstance(x, dict) and x.get("navn")]
+
+
+def _vis_naa(r):
+    """{normalisert norsk navn: tallet som vises}."""
+    ut = {}
+    for x, v in _vis_par(r or {}):
+        ut.setdefault(_kr().normaliser_navn(x["navn"]), v.get("naa"))
+    return ut
+
+
+def _rapport_endring_html(e, o=RAPPORT_NB):
     """Endringen som liten linje under tallet, i nøytral farge: høyere kostnader
     er ikke «bra», så grønt og rødt (retning på kursen) brukes ikke her."""
-    t = _rapport_endring_tekst(e)
+    t = o["endring_tekst"](e)
     if not t:
         return ""
     if e["type"] == "pp":
-        t = t[:-2] + '<abbr title="prosentpoeng">pp</abbr>'
-    return f'<span class="endring"><span class="sr-only">Endring fra forrige rapport: </span>{t}</span>'
+        t = t[:-2] + f'<abbr title="{o["pp"]}">pp</abbr>'
+    return f'<span class="endring"><span class="sr-only">{o["endring_sr"]}</span>{t}</span>'
 
 
-def _rapport_tall_tabell(r, maks_rader=None, forrige=None):
+def _rapport_tall_tabell(r, maks_rader=None, forrige=None, o=RAPPORT_NB):
     """Nøkkeltallene som tabell: navn, denne perioden og perioden den sammenlignes med.
 
     På en smal skjerm stables raden: navnet over, tallene side om side
@@ -12396,30 +12471,29 @@ def _rapport_tall_tabell(r, maks_rader=None, forrige=None):
     `forrige`, eller uten rader med identisk navn, er tabellen som før.
     """
     import kvartalsrapport as kr
-    rader = [x for x in (r.get("nokkeltall") or []) if isinstance(x, dict) and x.get("navn")]
+    rader = _vis_par(r)
     if maks_rader:
         rader = rader[:maks_rader]
     if not rader:
         return ""
-    naa = kr.periode_kort(r.get("periode"))
-    i_fjor = kr.periode_kort(r.get("forrige_periode") or kr.forrige_periode(r.get("periode")))
-    har_forrige = any(x.get("forrige") for x in rader)
+    naa = o["periode_kort"](r.get("periode"))
+    i_fjor = o["periode_kort"](r.get("forrige_periode") or kr.forrige_periode(r.get("periode")))
+    har_forrige = any(x.get("forrige") for x, _v in rader)
     mot = kr.mot_forrige(r, forrige)
     if mot:
-        return _rapport_tall_tabell_flere(rader, mot, naa, kr.periode_kort(forrige.get("periode")),
-                                          i_fjor, har_forrige)
+        return _rapport_tall_tabell_flere(rader, mot, naa, forrige, i_fjor, har_forrige, o)
     hode = f"<th>{html.escape(naa)}</th>" + (f"<th>{html.escape(i_fjor)}</th>" if har_forrige else "")
     kropp = "".join(
-        f"<tr><td>{_rt(x['navn'])}</td><td data-p=\"{html.escape(naa)}\">{_rt(x.get('naa') or '')}</td>"
-        + (f"<td data-p=\"{html.escape(i_fjor)}\">{_rt(x.get('forrige') or '—')}</td>" if har_forrige else "")
+        f"<tr><td>{_rt(v['navn'])}</td><td data-p=\"{html.escape(naa)}\">{_rt(v.get('naa') or '')}</td>"
+        + (f"<td data-p=\"{html.escape(i_fjor)}\">{_rt(v.get('forrige') or '—')}</td>" if har_forrige else "")
         + "</tr>"
-        for x in rader)
+        for _x, v in rader)
     return (f'<div class="tabell-ramme tett-ramme"><table class="rapport-tall data-tabell tall-kolonner tabell-fast">'
-            f'<thead><tr><th><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
+            f'<thead><tr><th><span class="sr-only">{o["nokkeltall"]}</span></th>{hode}</tr></thead>'
             f'<tbody>{kropp}</tbody></table></div>')
 
 
-def _rapport_tall_tabell_flere(rader, mot, naa, forrige_rapport, i_fjor, har_i_fjor):
+def _rapport_tall_tabell_flere(rader, mot, naa, forrige, i_fjor, har_i_fjor, o=RAPPORT_NB):
     """Tabellen med «Forrige rapport» og, når noe kan regnes, «Endring».
 
     Kolonnene: Nå, Endring, Forrige rapport, Samme periode i fjor. Hver kolonne
@@ -12433,12 +12507,12 @@ def _rapport_tall_tabell_flere(rader, mot, naa, forrige_rapport, i_fjor, har_i_f
     har_endring = any(m["endring"] for m in mot.values())
     # Endring står rett etter Nå, så den er synlig uten å rulle på en telefon (390 px viser to
     # tallkolonner). Overskriften sier hva den er regnet mot.
-    kolonner = [("Nå", naa)]
+    kolonner = [(o["naa"], naa)]
     if har_endring:
-        kolonner.append(("Endring", "fra forrige rapport"))
-    kolonner.append(("Forrige rapport", forrige_rapport))
+        kolonner.append((o["endring"], o["fra_forrige"]))
+    kolonner.append((o["forrige"], o["periode_kort"](forrige.get("periode"))))
     if har_i_fjor:
-        kolonner.append(("Samme periode i fjor", i_fjor))
+        kolonner.append((o["i_fjor"], i_fjor))
 
     def _p(rolle, periode):
         return f'data-p="{html.escape(rolle)}&#10;{html.escape(periode)}"'
@@ -12448,25 +12522,25 @@ def _rapport_tall_tabell_flere(rader, mot, naa, forrige_rapport, i_fjor, har_i_f
         f'<span class="kol-periode">{html.escape(periode)}</span></th>'
         for rolle, periode in kolonner)
     import kvartalsrapport as kr
+    gamle = _vis_naa(forrige)
     kropp = []
-    for x in rader:
-        m = mot.get(kr.normaliser_navn(x["navn"]))
-        forrige_tekst = _rt(m["tekst"]) if m else "—"
-        endring_html = (_rapport_endring_html(m["endring"]) if m else "") or "—"
-        k = dict(kolonner)
-        celler = [f"<td {_p('Nå', k['Nå'])}>{_rt(x.get('naa') or '')}</td>"]
+    for x, v in rader:
+        nokkel = kr.normaliser_navn(x["navn"])
+        m = mot.get(nokkel)
+        verdier = [_rt(v.get("naa") or "")]
         if har_endring:
-            celler.append(f"<td {_p('Endring', k['Endring'])}>{endring_html}</td>")
-        celler.append(f"<td {_p('Forrige rapport', k['Forrige rapport'])}>{forrige_tekst}</td>")
+            verdier.append((_rapport_endring_html(m["endring"], o) if m else "") or "—")
+        verdier.append(_rt(gamle.get(nokkel) or m["tekst"]) if m else "—")
         if har_i_fjor:
-            celler.append(f"<td {_p(*kolonner[-1])}>{_rt(x.get('forrige') or '—')}</td>")
-        kropp.append(f"<tr><td>{_rt(x['navn'])}</td>{''.join(celler)}</tr>")
+            verdier.append(_rt(v.get("forrige") or "—"))
+        celler = "".join(f"<td {_p(*k)}>{c}</td>" for k, c in zip(kolonner, verdier))
+        kropp.append(f"<tr><td>{_rt(v['navn'])}</td>{celler}</tr>")
     return (f'<div class="tabell-ramme tett-ramme"><table class="rapport-tall rapport-flere data-tabell tall-kolonner tabell-fast">'
-            f'<thead><tr><th><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
+            f'<thead><tr><th><span class="sr-only">{o["nokkeltall"]}</span></th>{hode}</tr></thead>'
             f'<tbody>{"".join(kropp)}</tbody></table></div>')
 
 
-def _rapport_serie_html(rapporter):
+def _rapport_serie_html(rapporter, o=RAPPORT_NB):
     """«Utvikling over tid»: nøkkeltallene som står med identisk navn i minst to
     av de seks nyeste rapportene, nyeste til venstre. "" når ingen gjør det, og
     når tabellen får færre enn `SERIE_MIN_RAPPORTER` kolonner (med to rapporter
@@ -12483,57 +12557,64 @@ def _rapport_serie_html(rapporter):
     s = kr.serie(rapporter)
     if not s or len(s["kolonner"]) < SERIE_MIN_RAPPORTER:
         return ""
-    hode = "".join(f'<th scope="col">{html.escape(kr.periode_kort(k["periode"]))}</th>' for k in s["kolonner"])
+    hode = "".join(f'<th scope="col">{html.escape(o["periode_kort"](k["periode"]))}</th>' for k in s["kolonner"])
+    vist = [_vis_naa(r) for r in rapporter]
+    navn = {}
+    for r in rapporter:
+        for x, v in _vis_par(r):
+            navn.setdefault(kr.normaliser_navn(x["navn"]), v["navn"])
     kropp = []
     for rad in s["rader"]:
+        nokkel = kr.normaliser_navn(rad["navn"])
         celler = "".join(
-            f"<td>{_rt(c['tekst'])}{_rapport_endring_html(c['endring'])}</td>" if c["tekst"] else "<td>—</td>"
-            for c in rad["celler"])
-        kropp.append(f"<tr><td>{_rt(rad['navn'])}</td>{celler}</tr>")
+            f"<td>{_rt(vist[i].get(nokkel) or c['tekst'])}{_rapport_endring_html(c['endring'], o)}</td>"
+            if c["tekst"] else "<td>—</td>"
+            for i, c in enumerate(rad["celler"]))
+        kropp.append(f"<tr><td>{_rt(navn.get(nokkel) or rad['navn'])}</td>{celler}</tr>")
     return (
         '<section class="rapport utvikling" id="utvikling" aria-labelledby="utvikling-overskrift">\n'
-        '<h2 id="utvikling-overskrift">Utvikling over tid</h2>\n'
-        '<p class="les">Nøkkeltall som står med samme navn i flere rapporter, den nyeste til venstre. '
-        'Under et tall står endringen fra rapporten til høyre, når den er for perioden rett før.</p>\n'
-        '<div class="tabell-ramme tett-ramme"><table class="rapport-serie data-tabell tall-kolonner tabell-fast" aria-label="Nøkkeltall rapport for rapport">'
-        f'<thead><tr><th scope="col"><span class="sr-only">Nøkkeltall</span></th>{hode}</tr></thead>'
+        f'<h2 id="utvikling-overskrift">{o["utvikling"]}</h2>\n'
+        f'<p class="les">{o["utvikling_tekst"]}</p>\n'
+        '<div class="tabell-ramme tett-ramme"><table class="rapport-serie data-tabell tall-kolonner tabell-fast" '
+        f'aria-label="{o["utvikling_navn"]}">'
+        f'<thead><tr><th scope="col"><span class="sr-only">{o["nokkeltall"]}</span></th>{hode}</tr></thead>'
         f'<tbody>{"".join(kropp)}</tbody></table></div>\n'
         '</section>')
 
 
-def _rapport_artikkel(r, ticker, forrige=None):
+def _rapport_artikkel(r, ticker, forrige=None, o=RAPPORT_NB):
     """Én oppsummert rapport på rapportsiden. `forrige` er rapporten for perioden
     rett før, og gis bare til den nyeste (se `_rapport_tall_tabell()`)."""
     import kvartalsrapport as kr
     p = r.get("periode") or ""
-    pt = kr.periode_tekst(p)
+    v = _vis(r)
     a_id = kr.anker(p)
     melding = str(r.get("melding") or "")
     # Egen linje: ved 390 px ble «Børsmeldingen på NewsWeb» brutt over to linjer og var 15 px høy.
     kilde = (f'<p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/'
-             f'{html.escape(melding)}" rel="noopener">Kilde: børsmeldingen på NewsWeb</a></p>'
+             f'{html.escape(melding)}" rel="noopener">{o["kilde"]}</a></p>'
              ) if melding.isdigit() else ""
     # Forklaringen står som fotnote rett under tabellen den handler om (designsjekk 26.11.2026:
     # over tabellen var den 254 px grå tekst før første tall).
-    forklaring = (f'<p class="tabell-forklaring">{RAPPORT_FORKLARING}</p>'
+    forklaring = (f'<p class="tabell-forklaring">{o["forklaring"]}</p>'
                   if forrige is not None and kr.mot_forrige(r, forrige) else "")
     deler = [
         f'<article class="rapport les" id="{html.escape(a_id)}">',
-        f'<h2><a class="rapport-anker" href="#{html.escape(a_id)}">{html.escape(pt[:1].upper() + pt[1:])}</a></h2>',
-        f'<p class="rapport-meta">Lagt fram {_fmt_dato(r.get("dato"))}</p>',
+        f'<h2><a class="rapport-anker" href="#{html.escape(a_id)}">{html.escape(o["periode"](p))}</a></h2>',
+        f'<p class="rapport-meta">{o["lagt_fram"](r.get("dato"))}</p>',
         kilde,
-        "<h3>Resultatet</h3>",
-        f"<p>{_rt(r.get('resultat'))}</p>",
-        _rapport_tall_tabell(r, forrige=forrige),
+        f"<h3>{o['resultat']}</h3>",
+        f"<p>{_rt(v.get('resultat'))}</p>",
+        _rapport_tall_tabell(r, forrige=forrige, o=o),
         forklaring,
-        "<h3>Utbyttet</h3>",
-        f"<p>{_rt(r.get('utbytte'))}</p>",
+        f"<h3>{o['utbytte']}</h3>",
+        f"<p>{_rt(v.get('utbytte'))}</p>",
     ]
-    if r.get("plan"):
-        deler += ["<h3>Utbytteplanen</h3>", f"<p>{_rt(r['plan'])}</p>"]
-    ellers = [x for x in (r.get("ellers") or []) if x]
+    if v.get("plan"):
+        deler += [f"<h3>{o['plan']}</h3>", f"<p>{_rt(v['plan'])}</p>"]
+    ellers = [x for x in (v.get("ellers") or []) if x]
     if ellers:
-        deler += ["<h3>Ellers i rapporten</h3>",
+        deler += [f"<h3>{o['ellers']}</h3>",
                   "<ul>" + "".join(f"<li>{_rt(x)}</li>" for x in ellers) + "</ul>"]
     deler.append("</article>")
     return "\n".join(d for d in deler if d)
@@ -12608,7 +12689,7 @@ def rapportside_meta(a, r):
     return start[:155]
 
 
-def _rapport_utbytte_naa(a, today):
+def _rapport_utbytte_naa(a, today, o=RAPPORT_NB):
     """Rutene øverst på rapportsiden: det som gjelder utbyttet i dag.
 
     Bare tall som endrer seg sjelden (ex-dato, kunngjort beløp, årsrate), ikke
@@ -12619,80 +12700,34 @@ def _rapport_utbytte_naa(a, today):
     ruter = []
     if ex and ex >= today:
         kjop = forrige_borsdag(datetime.date.fromisoformat(ex[:10]))
-        ruter.append(("Neste ex-dato", _fmt_dato(ex), f"Kjøp senest {_fmt_dato(kjop.isoformat())}"))
+        ruter.append((o["neste_ex"], o["dato"](ex), o["kjop"](kjop.isoformat())))
     else:
         # Ingen forklaring: for en årlig betaler som DNB kommer ex-datoen med
         # årsresultatet, ikke med kvartalsrapporten (agenttesten 21.11.2026).
-        ruter.append(("Neste ex-dato", "Ikke kunngjort", ""))
+        ruter.append((o["neste_ex"], o["ikke_kunngjort"], ""))
     if t and t["art"] == "neste":
-        ruter.append(("Kunngjort utbytte", _belop_tekst(t['belop'], t['valuta']),
-                      "per aksje, foreslått, ikke vedtatt" if t["forbehold"] else "per aksje, for neste ex-dato"))
+        ruter.append((o["kunngjort"], o["belop"](t["belop"], t["valuta"]),
+                      o["foreslaatt"] if t["forbehold"] else o["for_neste"]))
     upa = a.get("utbytte_per_aksje") or 0
     if upa > 0 and not hendelse_uten_mal(a) and not (
             t and t["art"] == "neste" and a.get("arsrate_kilde") == "kunngjort"):
-        merke = arsrate_merke(a) or (
-            "annualisert" if a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig") else "")
-        ruter.append(("Årlig utbytte", _belop_tekst(upa), f"per aksje, {merke}" if merke else "per aksje"))
-    frek = a["frekvens"].lower() if a.get("frekvens") and a["frekvens"] != "—" else ""
+        merke = o["merke"](a)
+        ruter.append((o["aarlig"], o["belop"](upa), f"{o['per_aksje']}, {merke}" if merke else o["per_aksje"]))
+    frek = o["frekvens"](a)
     bet = a.get("betaling_dato") or ""
     if bet and bet >= today and ex and ex >= today:
         # Datoen leseren leter etter. «Rundt»: selskapene oppgir den som omtrentlig.
-        ruter.append(("Utbetales", _fmt_dato(bet), f"rundt, {frek}" if frek else "rundt"))
+        ruter.append((o["utbetales"], o["dato"](bet), f"{o['rundt']}, {frek}" if frek else o["rundt"]))
     elif frek:
-        ruter.append(("Utbetales", frek, ""))
+        ruter.append((o["utbetales"], frek, ""))
     return (tallruter_html(
         [(n, html.escape(v), html.escape(note)) for n, v, note in ruter],
-        "Utbyttet nå", tekst=True)
-        + f'\n  <p class="tallruter-kilde les">{RAPPORT_RUTE_KILDE.format(ticker=a["ticker"])}</p>')
+        o["ruter"], tekst=True)
+        + f'\n  <p class="tallruter-kilde les">{o["rute_kilde"](a["ticker"])}</p>')
 
 
-def _rapportside_html(a, rapporter, today):
-    import delingsbilder
-    import kvartalsrapport as kr
-    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
-    ticker = a["ticker"]
-    kort = _kort_selskapsnavn(a["navn"])
-    nyeste = rapporter[0]
-    url = f"https://exday.no/aksjer/{ticker}/rapporter/"
-    tittel = rapportside_tittel(a, nyeste)
-    desc = rapportside_meta(a, nyeste)
-    sektor = a.get("sektor") or "—"
-    # Siste rapport øverst, med forrige rapports tall ved siden av når en rad
-    # har identisk navn i den. «Utvikling over tid» står rett etter den siste
-    # rapporten og finnes bare når en rad står i minst to rapporter. Uten
-    # noen av delene er siden som før, byte for byte (også stilarket).
-    forrige = kr.forrige_rapport(rapporter, nyeste)
-    serie_html = _rapport_serie_html(rapporter)
-    bruker_sammenligning = bool(kr.mot_forrige(nyeste, forrige)) or bool(serie_html)
-    deler = [_rapport_artikkel(r, ticker, forrige if i == 0 else None) for i, r in enumerate(rapporter)]
-    if serie_html:
-        deler.insert(1, serie_html)
-    artikler = "\n".join(deler)
-    pils = [f'<a href="#{html.escape(kr.anker(r.get("periode")))}">{html.escape(kr.periode_kort(r.get("periode")))}</a>'
-            for r in rapporter]
-    if serie_html:
-        pils.insert(1, '<a href="#utvikling">Utvikling over tid</a>')
-    hopp = "".join(pils) if len(rapporter) > 1 else ""
-    sist_skrevet = max((r.get("skrevet") or r.get("dato") or "") for r in rapporter)
-    brod_html, brod_ld = brodsmule(sti_aksje(sektor, ticker) + [("Rapporter", f"/aksjer/{ticker}/rapporter/")])
-    # hreflang til /en/stocks/{TICKER}/reports/ når den finnes (engelsk.rapporter_en()).
-    import engelsk
-    hreflang = (engelsk_hreflang(f"/aksjer/{ticker}/rapporter/", engelsk.url_rapporter_en(ticker))
-                if har_engelsk_side(a) and engelsk.rapporter_en(ticker, {ticker: rapporter}) else "")
-
-    json_ld = json.dumps({
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "WebPage", "name": tittel, "description": desc, "url": url,
-             "inLanguage": "nb-NO", "dateModified": sist_skrevet,
-             "about": {"@type": "Corporation", "name": a["navn"], "tickerSymbol": ticker},
-             "publisher": {"@id": "https://exday.no/#organisasjon"}},
-            brod_ld,
-        ],
-    }, ensure_ascii=False)
-
-    CSS = """
-    *,*::before,*::after { box-sizing: border-box; }
+# Stilen til rapportsidene på begge språk.
+RAPPORTSIDE_CSS = """    *,*::before,*::after { box-sizing: border-box; }
     body { margin:0; font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height:1.6; background:#f9fafb; color:#111827; }
     .wrap { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
     h1 { margin:0 0 0.5rem; }
@@ -12732,9 +12767,82 @@ def _rapportside_html(a, rapporter, today):
     .dark .cta { background:#0f251b; border-color:#214d39; }
     .dark a { color:#6fa98a; }
 """
-    if bruker_sammenligning:
-        CSS += RAPPORT_SAMMENLIGNING_CSS
 
+
+def rapportside_innhold(a, rapporter, today, brod_html, o=RAPPORT_NB):
+    """(innholdet i <main>, stilen) på /aksjer/{TICKER}/rapporter/ og
+    /en/stocks/{TICKER}/reports/.
+
+    Siste rapport øverst, med forrige rapports tall ved siden av når en rad har
+    identisk navn i den. «Utvikling over tid» står rett etter den siste rapporten
+    og finnes bare når en rad står i mange nok rapporter. Uten noen av delene er
+    siden uten dem, også i stilarket.
+    """
+    import kvartalsrapport as kr
+    ticker = a["ticker"]
+    kort = o["kort"](a)
+    nyeste = rapporter[0]
+    forrige = kr.forrige_rapport(rapporter, nyeste)
+    serie_html = _rapport_serie_html(rapporter, o)
+    deler = [_rapport_artikkel(r, ticker, forrige if i == 0 else None, o) for i, r in enumerate(rapporter)]
+    if serie_html:
+        deler.insert(1, serie_html)
+    pils = [f'<a href="#{html.escape(kr.anker(r.get("periode")))}">{html.escape(o["periode_kort"](r.get("periode")))}</a>'
+            for r in rapporter]
+    if serie_html:
+        pils.insert(1, f'<a href="#utvikling">{o["utvikling"]}</a>')
+    hopp = (f'<nav class="hopp" aria-label="{o["hopp"]}">{"".join(pils)}</nav>' if len(rapporter) > 1 else "")
+    artikler = "\n".join(deler)
+    stil = RAPPORTSIDE_CSS
+    if kr.mot_forrige(nyeste, forrige) or serie_html:
+        stil += RAPPORT_SAMMENLIGNING_CSS
+    return f"""  {brod_html}
+  <h1 class="side-h1">{html.escape(o["h1"](kort))}</h1>
+  <p class="sub les">{o["sub"](a)}</p>
+  {o["faner"](a)}
+  {_rapport_utbytte_naa(a, today, o)}
+  {hopp}
+{artikler}
+  <div class="om-oppsummeringene les">
+    <p>{o["om"]}</p>
+    <p>{o["metode"]}</p>
+  </div>
+  <div class="cta">
+    <p>{o["cta"](kort)}</p>
+    {o["cta_lenke"](ticker)}
+  </div>""", stil
+
+
+def _rapportside_html(a, rapporter, today):
+    import delingsbilder
+    import kvartalsrapport as kr
+    bilde_meta, bilde_url = delingsbilder.bilde_meta(a)
+    ticker = a["ticker"]
+    kort = _kort_selskapsnavn(a["navn"])
+    nyeste = rapporter[0]
+    url = f"https://exday.no/aksjer/{ticker}/rapporter/"
+    tittel = rapportside_tittel(a, nyeste)
+    desc = rapportside_meta(a, nyeste)
+    sektor = a.get("sektor") or "—"
+    sist_skrevet = max((r.get("skrevet") or r.get("dato") or "") for r in rapporter)
+    brod_html, brod_ld = brodsmule(sti_aksje(sektor, ticker) + [("Rapporter", f"/aksjer/{ticker}/rapporter/")])
+    # hreflang til /en/stocks/{TICKER}/reports/ når den finnes (engelsk.rapporter_en()).
+    import engelsk
+    hreflang = (engelsk_hreflang(f"/aksjer/{ticker}/rapporter/", engelsk.url_rapporter_en(ticker))
+                if har_engelsk_side(a) and engelsk.rapporter_en(ticker, {ticker: rapporter}) else "")
+
+    json_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": tittel, "description": desc, "url": url,
+             "inLanguage": "nb-NO", "dateModified": sist_skrevet,
+             "about": {"@type": "Corporation", "name": a["navn"], "tickerSymbol": ticker},
+             "publisher": {"@id": "https://exday.no/#organisasjon"}},
+            brod_ld,
+        ],
+    }, ensure_ascii=False)
+
+    innhold, stil = rapportside_innhold(a, rapporter, today, brod_html)
     return f"""<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -12782,33 +12890,13 @@ def _rapportside_html(a, rapporter, today):
   <script type="application/ld+json">{json_ld}</script>
   <link rel="stylesheet" href="/assets/tailwind.css"/>
   <link rel="stylesheet" href="/assets/style.css"/>
-  <style>{CSS}</style>
+  <style>{stil}</style>
 </head>
 <body>
 {_site_nav_html(f"/aksjer/{ticker}/rapporter/")}
 <div class="wrap">
 <main>
-  {brod_html}
-  <h1 class="side-h1">{html.escape(kort)}: kvartalsrapporter og utbytte</h1>
-  <p class="sub les">Det viktigste fra rapportene {html.escape(a["navn"])} ({ticker}) har lagt fram:
-    resultatet, utbyttet og utbytteplanen, rapport for rapport. Skrevet ut fra
-    selskapets egne meldinger til Oslo Børs.</p>
-  {lag_aksje_faner(ticker, ticker, aktiv="rapporter")}
-  {_rapport_utbytte_naa(a, today)}
-  {f'<nav class="hopp" aria-label="Hopp til rapport">{hopp}</nav>' if hopp else ''}
-{artikler}
-  <div class="om-oppsummeringene les">
-    <p><strong>Slik lager vi oppsummeringene.</strong> Teksten er skrevet ut fra
-    børsmeldingen og rapporten selskapet la fram, med hjelp av en språkmodell.
-    Hvert tall er kontrollert mot kilden før publisering. Oppsummeringen
-    oppdateres ikke etter at den er skrevet, så les børsmeldingen for hele
-    bildet. Dette er ikke investeringsråd.</p>
-    <p><a href="/metode/">Les mer om metoden</a></p>
-  </div>
-  <div class="cta">
-    <p>Utbyttehistorikk, nøkkeltall og ex-datoer for {html.escape(kort)}</p>
-    <a href="/aksjer/{ticker}/">Gå til aksjesiden for {ticker}</a>
-  </div>
+{innhold}
 </main>
 {STANDARD_FOOTER}
 </div>

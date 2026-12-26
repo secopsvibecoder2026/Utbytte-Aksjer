@@ -9195,6 +9195,11 @@ never as an English copy: the copies are what drifted.
   `SEKTOR_DRIVER_EN` is `_SEKTOR_DRIVER_UTDYPET` in English. The Norwegian text
   said «resten utbetaler én gang årlig» about stocks that have never paid; fixed
   in both. The button to the app stands only on the Norwegian page.
+- **Report pages (2026-12-26)** are built by `rapportside_innhold()` with
+  `RAPPORT_NB` / `RAPPORT_EN`. Everything is computed from the Norwegian summary;
+  the translation is attached as `r["vis"]` and only that text is shown, so
+  «Change» and «Previous report» need nothing in the translation. The box on the
+  English stock page has the table with three key figures too.
 - `TestListeneMatcherNorsk` compares columns, tickers and scripts of the two
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by

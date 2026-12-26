@@ -343,6 +343,15 @@ def korttall_en(a, today):
 EN_FANER = (("oversikt", "Overview"), ("utbytte", "Dividends"), ("nokkeltall", "Key figures"))
 
 
+def faner_rapport_en(a):
+    """fs.lag_aksje_faner(aktiv="rapporter") på engelsk."""
+    t = a["ticker"]
+    lenker = [f'<a href="{url_en(t)}#{sid}" class="ak-tab">{navn}</a>' for sid, navn in EN_FANER + (("faq", "FAQ"),)]
+    lenker.append('<a href="./" class="ak-tab aktiv" aria-current="page">Reports</a>')
+    return ('<nav class="ak-tabnav" id="ak-tabnav" aria-label="Page sections">\n    '
+            + "\n    ".join(lenker) + "\n  </nav>")
+
+
 def faner_en(faq=False, rapporter=None):
     """Fanemenyen som på den norske siden. Ankrene har samme id, så sideskriptet
     (AKSJE_SIDE_SKRIPT) markerer aktiv fane på samme måte. «Reports» lenker til
@@ -939,77 +948,74 @@ def url_rapporter_en(ticker):
     return f"/en/stocks/{ticker}/reports/"
 
 
-def _rapport_tabell_en(r, e):
-    rader = [(n, x) for n, x in zip(r.get("nokkeltall") or [], e.get("nokkeltall") or [])]
-    if not rader:
+def _rapport_endring_en(e):
+    """fs._rapport_endring_tekst() med engelsk tallformat."""
+    if not e:
         return ""
-    med_fjor = any((x.get("forrige") or "").strip() for _, x in rader)
-    p = r.get("periode") or ""
-    hode = '<th scope="col">Key figure</th>' + f'<th scope="col" class="tall">{html.escape(periode_kort_en(p))}</th>'
-    if med_fjor:
-        hode += f'<th scope="col" class="tall">{html.escape(periode_kort_en(_forrige_aar(p)))}</th>'
-    celler = []
-    for _, x in rader:
-        c = f'<td>{html.escape(x["navn"])}</td><td class="tall">{html.escape(x["naa"] or "—")}</td>'
-        if med_fjor:
-            c += f'<td class="tall">{html.escape(x["forrige"] or "—")}</td>'
-        celler.append(f"<tr>{c}</tr>")
-    etikett = f"Key figures for {periode_en(p).lower()}" + (", against the same period last year" if med_fjor else "")
-    return (f'<div class="tabell-ramme tett-ramme"><table class="data-tabell tall-kolonner tabell-fast" '
-            f'aria-label="{html.escape(etikett)}"><thead><tr>{hode}</tr></thead>'
-            f'<tbody>{"".join(celler)}</tbody></table></div>')
+    v = e["verdi"]
+    tegn = "+" if v > 0 else "\u2212" if v < 0 else ""
+    return f"{tegn}{nf(abs(float(v)), e['desimaler'])}" + ("\u00a0pp" if e["type"] == "pp" else "%")
 
 
-def _rapport_artikkel_en(r, e):
-    import kvartalsrapport as kr
-    p = r.get("periode") or ""
-    a_id = html.escape(kr.anker(p))
-    melding = str(r.get("melding") or "")
-    kilde = (f'<p class="rapport-meta rapport-kilde"><a href="https://newsweb.oslobors.no/message/'
-             f'{html.escape(melding)}" rel="noopener">Source: the stock exchange notice on NewsWeb</a></p>'
-             ) if melding.isdigit() else ""
-    deler = [f'<article class="rapport les" id="{a_id}">',
-             f'<h2><a class="rapport-anker" href="#{a_id}">{html.escape(periode_en(p))}</a></h2>',
-             f'<p class="rapport-meta">Presented {dato(r["dato"])}</p>' if r.get("dato") else "",
-             kilde, "<h3>Results</h3>", f"<p>{html.escape(e['resultat'])}</p>",
-             _rapport_tabell_en(r, e), "<h3>Dividend</h3>", f"<p>{html.escape(e['utbytte'])}</p>"]
-    if e.get("plan"):
-        deler += ["<h3>Dividend plan</h3>", f"<p>{html.escape(e['plan'])}</p>"]
-    if e.get("ellers"):
-        deler += ["<h3>Also in the report</h3>",
-                  "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in e["ellers"]) + "</ul>"]
-    deler.append("</article>")
-    return "\n".join(d for d in deler if d)
+# Ordene på rapportsiden og i boksen på aksjesiden: de samme nøklene som fs.RAPPORT_NB.
+RAPPORT_EN = {
+    "periode_kort": periode_kort_en, "periode": periode_en,
+    "nokkeltall": "Key figure", "naa": "Now", "endring": "Change", "fra_forrige": "from the previous report",
+    "forrige": "Previous report", "i_fjor": "Same period last year",
+    "endring_sr": "Change from the previous report: ", "pp": "percentage points",
+    "endring_tekst": _rapport_endring_en,
+    "forklaring": ("«Previous report» is the report for the period right before. We work out the change ourselves, in "
+                   "percentage points (pp) for percentages, and it takes no account of one-off items. A dash in a "
+                   "cell means the figure is not in the summary."),
+    "utvikling": "Development over time",
+    "utvikling_tekst": ("Key figures that appear under the same name in several reports, the newest on the left. Under "
+                        "a figure stands the change from the report to its right, when that covers the period right "
+                        "before."),
+    "utvikling_navn": "Key figures report by report",
+    "lagt_fram": lambda iso: f"Presented {dato(iso)}" if iso else "",
+    "kilde": "Source: the stock exchange notice on NewsWeb",
+    "resultat": "Results", "utbytte": "Dividend", "plan": "Dividend plan", "ellers": "Also in the report",
+    "kort": kort_navn,
+    "h1": lambda kort: f"{kort}: quarterly reports and dividend",
+    "sub": lambda a: (f"The main points from the reports {html.escape(navn_en(a))} ({a['ticker']}) has presented: the "
+                      "results, the dividend and the dividend plan, report by report. Written from the company's own "
+                      "notices to Oslo Børs."),
+    "faner": faner_rapport_en,
+    "hopp": "Jump to report",
+    "om": ("<strong>How we write the summaries.</strong> The text is written from the stock exchange notice and the "
+           "report the company presented, with the help of a language model. Every figure is checked against the source "
+           "before it is published. The summary is written in Norwegian and translated, and a check confirms that every "
+           "figure and unit is the same. It is not updated after it is written, so read the notice for the full "
+           "picture. This is not investment advice."),
+    "metode": '<a href="/en/method/">Read more about the method</a>',
+    "cta": lambda kort: f"Dividend history, key figures and ex-dividend dates for {html.escape(kort)}",
+    "cta_lenke": lambda t: f'<a href="{url_en(t)}">Go to the {t} stock page</a>',
+    "ruter": "The dividend now", "neste_ex": "Next ex-dividend date", "ikke_kunngjort": "Not announced",
+    "kjop": lambda iso: f"Last day to buy {dato(iso)}", "dato": dato,
+    "kunngjort": "Announced dividend", "foreslaatt": "per share, proposed, not approved",
+    "for_neste": "per share, for the next ex-date", "aarlig": "Annual dividend", "per_aksje": "per share",
+    "belop": belop,
+    "merke": lambda a: arsrate_merke_en(a) or (
+        "annualised" if a.get("frekvens") in ("Kvartalsvis", "Halvårlig", "Månedlig") else ""),
+    "frekvens": lambda a: FREKVENS_EN.get(a.get("frekvens"), "").lower(),
+    "utbetales": "Paid", "rundt": "around",
+    "rute_kilde": lambda t: ('The figures in the tiles come from notices to Oslo Børs and from Yahoo Finance, and are '
+                             'described under <a href="/en/method/">Method and data sources</a>. '
+                             f'<a href="{url_en(t)}">The stock page</a> shows when they were last fetched.'),
+}
 
 
-RAPPORT_STIL_EN = """
-  <style>
-    .rapport { background:#fff; border:1px solid #e5e7eb; border-radius:0.75rem; padding:1.1rem 1.25rem; margin-bottom:1.25rem; }
-    .rapport h2 { font-size:1.25rem; margin:0 0 0.15rem; }
-    .rapport h2 a { color:inherit; text-decoration:none; }
-    .rapport h3 { font-size:0.95rem; font-weight:600; margin:1.1rem 0 0.35rem; color:#374151; }
-    .rapport p, .rapport li { font-size:0.95rem; line-height:1.7; margin:0 0 0.5rem; }
-    .rapport ul { list-style:disc; padding-left:1.2rem; margin:0; }
-    .rapport-meta { font-size:0.8rem !important; color:#6b7280; margin:0 0 0.5rem !important; }
-    .rapport-kilde { margin:-0.3rem 0 0.3rem !important; }
-    .rapport-kilde a { display:inline-flex; align-items:center; min-height:44px; }
-    .tabell-ramme { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0.75rem 0 0.25rem; }
-    .hopp { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 1.25rem; }
-    .hopp a { font-size:0.8rem; display:inline-flex; align-items:center; min-height:44px; border-width:7px 0; border-style:solid; border-color:transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px #e5e7eb; background:#fff; border-radius:9999px; padding:0.25rem 0.75rem; text-decoration:none; color:#374151; }
-    .om-oppsummeringene { border-left:3px solid #d1d5db; background:#f3f4f6; border-radius:0.4rem; padding:0.8rem 1rem; font-size:0.85rem; color:#4b5563; margin:1.5rem 0; }
-    .om-oppsummeringene p { margin:0 0 0.4rem; }
-    .dark .rapport, .dark .hopp a { background:#111827; border-color:#1f2937; }
-    .dark .hopp a { border-color:transparent; box-shadow:inset 0 0 0 1px #1f2937; color:#d1d5db; }
-    .dark .rapport h3 { color:#d1d5db; }
-    .dark .rapport-meta { color:#9ca3af; }
-    .dark .om-oppsummeringene { background:#111827; border-color:#374151; color:#9ca3af; }
-  </style>"""
+def _med_visning(rapporter):
+    """De norske oppsummeringene med den engelske teksten i «vis», så tall og
+    endringer regnes fra kilden og bare teksten byttes."""
+    return [{**r, "vis": e} for r, e in rapporter]
 
 
-def rapport_side_en(a, rapporter):
-    """/en/stocks/{TICKER}/reports/: de oversatte oppsummeringene, nyeste først."""
-    import kvartalsrapport as kr
+def rapport_side_en(a, rapporter, today=None):
+    """/en/stocks/{TICKER}/reports/: de oversatte oppsummeringene, nyeste først,
+    bygget av fs.rapportside_innhold()."""
     ticker = a["ticker"]
+    today = str(today or datetime.date.today())[:10]
     kort = kort_navn(a)
     nyeste = rapporter[0][0]
     pk = periode_kort_en(nyeste.get("periode"))
@@ -1020,33 +1026,9 @@ def rapport_side_en(a, rapporter):
         beskr = f"The {pk} report from {kort} ({ticker}) in short: the results, the dividend and the dividend plan."
     smule, ld = _smule(sti_sektor_en(a.get("sektor")) + [(ticker, url_en(ticker)),
                                                        ("Reports", url_rapporter_en(ticker))])
-    hopp = ""
-    if len(rapporter) > 1:
-        hopp = '<nav class="hopp" aria-label="Jump to report">' + "".join(
-            f'<a href="#{html.escape(kr.anker(r.get("periode")))}">{html.escape(periode_kort_en(r.get("periode")))}</a>'
-            for r, _ in rapporter) + "</nav>"
-    artikler = "\n".join(_rapport_artikkel_en(r, e) for r, e in rapporter)
-    innhold = f"""  {smule}
-  <h1 class="side-h1">{html.escape(kort)}: quarterly reports and dividend</h1>
-  <p class="sub les">The main points from the reports {html.escape(navn_en(a))} ({ticker}) has presented:
-    the results, the dividend and the dividend plan, report by report. Written from the
-    company's own notices to Oslo Børs.</p>
-  {hopp}
-{artikler}
-  <div class="om-oppsummeringene les">
-    <p><strong>How we write the summaries.</strong> The summary is written in Norwegian from the
-    stock exchange notice and the report the company presented, with the help of a language model,
-    and every figure is checked against the source. The English version is translated from it,
-    and a check confirms that every figure and unit is the same. The summary is not updated after
-    it is written, so read the notice for the full picture. This is not investment advice.</p>
-    <p><a href="/en/method/">More about the method</a></p>
-  </div>
-  <div class="norsk-boks les">
-    <p>Dividend history, key figures and ex-dividend dates are on the
-    <a href="{url_en(ticker)}">{ticker} stock page</a>.</p>
-  </div>"""
+    innhold, stil = fs.rapportside_innhold(a, _med_visning(rapporter), today, smule, RAPPORT_EN)
     return _dokument(tittel, beskr, url_rapporter_en(ticker), f"/aksjer/{ticker}/rapporter/", ld, innhold,
-                     ekstra_head=RAPPORT_STIL_EN, aksje=a)
+                     aksje=a, stil=stil)
 
 
 def rapport_boks_en(a, alle):
@@ -1061,7 +1043,8 @@ def rapport_boks_en(a, alle):
         meta = f'<p class="rapport-meta">Presented {dato(r["dato"])}</p>' if r.get("dato") else ""
         boks = (f'<div class="rapport-seksjon" id="kvartalsrapport">'
                 f'<h2>Latest quarterly report: {html.escape(periode_kort_en(p))}</h2>{meta}'
-                f'<p>{html.escape(e["resultat"])}</p>'
+                f'<p>{fs._rt(e["resultat"])}</p>'
+                f'{fs._rapport_tall_tabell({**r, "vis": e}, maks_rader=3, o=RAPPORT_EN)}'
                 f'<p class="rapport-lenke"><a href="{url}#{html.escape(kr.anker(p))}">'
                 'Read the full summary</a></p></div>')
         return boks, url
@@ -3530,7 +3513,7 @@ def generer_engelske_sider(aksjer, root_dir, today):
         if rapporter:
             os.makedirs(rmappe, exist_ok=True)
             with open(os.path.join(rmappe, "index.html"), "w", encoding="utf-8") as f:
-                f.write(rapport_side_en(a, rapporter))
+                f.write(rapport_side_en(a, rapporter, today))
         elif os.path.isdir(rmappe):
             shutil.rmtree(rmappe)
     with open(os.path.join(ut, "index.html"), "w", encoding="utf-8") as f:
