@@ -10784,15 +10784,47 @@ def _ordtall(n):
 SEKTOR_ANALYSE_ID = "sektoranalyse"
 
 
-def sektor_hopp_lenke(sektor, analyse_html):
+def sektor_hopp_lenke(tekst, analyse_html):
     """Lenken ved tabellen som hopper til sektorteksten. Tom når siden ikke har
     noen tekst å hoppe til, så lenken aldri peker på et anker som mangler."""
     if f'id="{SEKTOR_ANALYSE_ID}"' not in analyse_html:
         return ""
-    return (f'<p class="sektor-hopp"><a href="#{SEKTOR_ANALYSE_ID}">Les om hva som driver utbyttet i {sektor}'
+    return (f'<p class="sektor-hopp"><a href="#{SEKTOR_ANALYSE_ID}">{tekst}'
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
             '</a></p>')
+
+
+def sektor_fakta(i_sektor, alle):
+    """Tallene bak analyseteksten på en sektorside, felles for norsk og engelsk
+    (engelsk.sektor_analyse_en()). None når sektoren ikke har noen yield."""
+    import statistics
+
+    def yld(a):
+        return a.get("utbytte_yield") or 0
+
+    med_y = [yld(a) for a in i_sektor if yld(a) > 0]
+    alle_y = [yld(a) for a in alle if yld(a) > 0]
+    if not med_y or not alle_y:
+        return None
+    # Spennet følger rangeringsregelen: BlueNords 28,53 % kommer ikke igjen.
+    spenn_y = [yld(a) for a in i_sektor if yld(a) > 0 and i_rangering(a)] or med_y
+    # payout_ratio == 0 betyr UKJENT, ikke lavt. Se CLAUDE.md. Ukjente skal
+    # aldri telle som «lav utbetalingsgrad».
+    kjente = [p for p in (a.get("payout_ratio") or 0 for a in i_sektor) if p > 0]
+    frek = [a.get("frekvens") or "Uregelmessig" for a in i_sektor if not uten_utbyttebevis(a)]
+    median_sektor, median_bors = statistics.median(med_y), statistics.median(alle_y)
+    return {
+        "median_sektor": median_sektor, "median_bors": median_bors, "diff": median_sektor - median_bors,
+        "lavest": min(spenn_y), "hoyest": max(spenn_y),
+        "kjente": kjente, "ukjente": len(i_sektor) - len(kjente),
+        "median_payout": statistics.median(kjente) if kjente else None,
+        "over_100": sum(1 for p in kjente if p > 100),
+        "flere_ganger": sum(1 for f in frek if f in ("Månedlig", "Kvartalsvis", "Halvårlig")),
+        "en_gang": sum(1 for f in frek if f == "Årlig"),
+        "lange": [a for a in i_sektor if (a.get("ar_med_utbytte") or 0) >= 10],
+        "eldst": max(i_sektor, key=lambda a: a.get("ar_med_utbytte") or 0),
+    }
 
 
 def _sektor_analyse(sektor, i_sektor, alle):
@@ -10806,38 +10838,13 @@ def _sektor_analyse(sektor, i_sektor, alle):
     gang, fryses de — samme feil som `beskrivelse` og `ai_oppsummering` ble
     tatt av tidligere. Se «Never freeze live numbers into stored prose».
     """
-    import statistics
-
-    def yld(a):
-        return a.get("utbytte_yield") or 0
-
-    med_y = [yld(a) for a in i_sektor if yld(a) > 0]
-    alle_y = [yld(a) for a in alle if yld(a) > 0]
-    if not med_y or not alle_y:
+    f = sektor_fakta(i_sektor, alle)
+    if not f:
         return ""
-
-    median_sektor = statistics.median(med_y)
-    median_bors = statistics.median(alle_y)
-    diff = median_sektor - median_bors
-    # Spennet følger rangeringsregelen: BlueNords 28,53 % kommer ikke igjen.
-    spenn_y = [yld(a) for a in i_sektor if yld(a) > 0 and i_rangering(a)] or med_y
-    lavest, hoyest = min(spenn_y), max(spenn_y)
-
-    # payout_ratio == 0 betyr UKJENT, ikke lavt — se CLAUDE.md. Ukjente skal
-    # aldri telle som «lav utbetalingsgrad».
-    payouts = [a.get("payout_ratio") or 0 for a in i_sektor]
-    kjente = [p for p in payouts if p > 0]
-    ukjente = len(payouts) - len(kjente)
-    over_100 = sum(1 for p in kjente if p > 100)
-
-    frek = {}
-    for a in i_sektor:
-        f = a.get("frekvens") or "Uregelmessig"
-        frek[f] = frek.get(f, 0) + 1
-    flere_ganger = sum(n for f, n in frek.items() if f in ("Månedlig", "Kvartalsvis", "Halvårlig"))
-
-    lange = [a for a in i_sektor if (a.get("ar_med_utbytte") or 0) >= 10]
-    eldst = max(i_sektor, key=lambda a: a.get("ar_med_utbytte") or 0)
+    median_sektor, median_bors, diff = f["median_sektor"], f["median_bors"], f["diff"]
+    lavest, hoyest = f["lavest"], f["hoyest"]
+    kjente, ukjente, over_100 = f["kjente"], f["ukjente"], f["over_100"]
+    flere_ganger, en_gang, lange, eldst = f["flere_ganger"], f["en_gang"], f["lange"], f["eldst"]
 
     # ── Avsnitt 1: hvor sektoren ligger mot børsen ────────────────────────
     if abs(diff) < 0.5:
@@ -10872,8 +10879,8 @@ def _sektor_analyse(sektor, i_sektor, alle):
                     f"selskap er dette ingen sektorstatistikk — tallet beskriver "
                     f"denne aksjen, ikke en bransje.")
     else:
-        avsnitt1 = (f"exday.no følger {len(i_sektor)} aksjer i {sektor} med "
-                    f"utbytte. Medianen blant dem er {_pst(median_sektor, 2)} og "
+        avsnitt1 = (f"exday.no følger {len(i_sektor)} aksjer i {sektor}. Medianen blant dem "
+                    f"som betaler utbytte, er {_pst(median_sektor, 2)} og "
                     f"{plassering}.{spenn}")
 
     # ── Avsnitt 2: utbetalingsgrad ────────────────────────────────────────
@@ -10881,40 +10888,50 @@ def _sektor_analyse(sektor, i_sektor, alle):
     if kjente and en:
         deler.append(f"Utbetalingsgraden er {_pst(kjente[0], 0)} av "
                      f"inntjeningen")
+    elif len(kjente) == 1:
+        deler.append(f"Bare én av aksjene har en kjent payout ratio, og den er {_pst(kjente[0], 0)}")
     elif kjente:
         deler.append(f"Median utbetalingsgrad blant de {len(kjente)} aksjene med "
-                     f"kjent payout ratio er {_pst(statistics.median(kjente), 0)}")
+                     f"kjent payout ratio er {_pst(f['median_payout'], 0)}")
         if over_100:
             deler.append(f"Av dem deler {_ordtall(over_100)} ut mer enn de tjener, noe som "
                          f"kan være holdbart en periode, men ikke varig uten at "
                          f"inntjeningen tar seg opp")
     if ukjente:
         # payout_ratio == 0 er UKJENT, aldri «lavt» — se CLAUDE.md.
-        if ukjente == len(payouts):
-            deler.append("Vi mangler inntjeningstall for samtlige, så "
+        if not kjente:
+            deler.append("Vi har ingen payout ratio for noen av dem, så "
                          "utbetalingsgraden kan ikke vurderes her")
         else:
             # «For 1 av aksjene» — tallordet skrives med bokstav når det står
             # alene i løpende tekst.
             antall = "én" if ukjente == 1 else str(ukjente)
-            deler.append(f"For {antall} av aksjene mangler vi inntjeningstall, "
-                         f"og blankt felt betyr ukjent — ikke lavt")
+            deler.append(f"For {antall} av aksjene viser vi ingen payout ratio, fordi selskapet ikke betaler "
+                         f"utbytte nå, gikk med tap eller mangler inntjeningstall. Et blankt felt betyr "
+                         f"altså ukjent, ikke lavt")
     avsnitt2 = ". ".join(deler) + "." if deler else ""
 
     # ── Avsnitt 3: frekvens og historikk ──────────────────────────────────
     if en:
         frek_tekst = ("Utbyttet utbetales flere ganger i året"
                       if flere_ganger else "Utbyttet utbetales én gang i året")
-    elif flere_ganger == 0:
+    elif en_gang == len(i_sektor):
         frek_tekst = (f"Samtlige betaler utbytte én gang i året. Bygger du "
                       f"kontantstrøm på denne sektoren alene, kommer hele "
                       f"årsinntekten i løpet av noen få uker")
     elif flere_ganger == len(i_sektor):
         frek_tekst = ("Alle betaler flere ganger i året, noe som gir jevnere "
                       "kontantstrøm enn børsen for øvrig")
-    else:
+    elif flere_ganger + en_gang == len(i_sektor):
         frek_tekst = (f"Av de {len(i_sektor)} aksjene betaler {_ordtall(flere_ganger)} "
-                      f"flere ganger i året; resten utbetaler én gang årlig")
+                      f"flere ganger i året, og resten én gang i året")
+    else:
+        # «Resten én gang årlig» sto også der noen betaler uregelmessig eller
+        # aldri har betalt (rettet 26.12.2026).
+        rytme = [f"{_ordtall(n)} {naar}" for n, naar in
+                 ((flere_ganger, "flere ganger i året"), (en_gang, "én gang i året")) if n]
+        frek_tekst = ((f"Av de {len(i_sektor)} aksjene betaler {' og '.join(rytme)}. " if rytme else "")
+                      + "Resten har ingen fast rytme, eller har ikke betalt utbytte")
 
     ar_eldst = eldst.get("ar_med_utbytte") or 0
     if en:
@@ -10923,7 +10940,7 @@ def _sektor_analyse(sektor, i_sektor, alle):
         avsnitt3 = frek_tekst + hist_tekst + "."
     else:
         if lange:
-            hist_tekst = (f" Av dem har {_ordtall(len(lange))} betalt utbytte i ti år eller "
+            hist_tekst = (f" I alt har {_ordtall(len(lange))} av aksjene betalt utbytte i ti år eller "
                           f"mer, og lengst historikk har {eldst['navn']} med "
                           f"{ar_eldst} år.")
         else:
@@ -11113,6 +11130,101 @@ SEKTOROVERSIKT_CSS = """    *, *::before, *::after { box-sizing: border-box; mar
 """
 
 
+# Ordene på en sektorside. engelsk.SEKTORSIDE_EN har de samme nøklene, så
+# begge språk bygges av sektorside_innhold() (26.12.2026).
+SEKTORSIDE_NB = {
+    "tabell": lambda: TETT_NB,
+    "h1": lambda s: f"{s}-aksjer med utbytte",
+    "sub": lambda s, n: f"{n} norske {s.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.",
+    "ruter": ("Aksjer", "Snitt yield", "Høyeste yield"), "ruter_navn": "Sektoren i tall",
+    "hopp": lambda s: f"Les om hva som driver utbyttet i {s}",
+    "tabellnavn": lambda s: f"{s}-aksjer",
+    "analyse": lambda s, i_sektor, alle: _sektor_analyse(s, i_sektor, alle),
+    "pst": lambda x: _pst(x, 1),
+    "merke": lambda a: rangering_merke(a),
+    "artikkel": lambda s: {
+        "Finans": ('Les mer: <a href="/artikler/sparebanker-oslo-bors/">hvorfor utbyttet fra sparebankene er '
+                   'stabilt</a>.'),
+        "Shipping": ('Les mer: <a href="/artikler/norske-shippingaksjer/">hvorfor utbyttet fra shippingselskapene '
+                     'svinger, og hva du kan se på i stedet for P/E</a>.'),
+    }.get(s, ""),
+    # Appen finnes bare på norsk.
+    "cta": '  <div class="cta"><a href="/app/">Åpne full app med filtrering og porteføljekalkulator →</a></div>\n',
+    "oppdatert": lambda: sist_oppdatert_html(),
+}
+
+
+def sektorside_innhold(sektor, i_sektor, alle, i_dag, kurs, priser, brod_html, o):
+    """Innholdet i <main> på /aksjer/sektor/{slug}/ og /en/stocks/sectors/{slug}/.
+
+    Tallrutene og hele tabellen først, så teksten (designrunde 4). Merket
+    (rangering_merke()) forklarer hvorfor aksjen ikke teller i «Høyeste yield»
+    og spennet (i_rangering()), og står der frekvensen står.
+    """
+    tett = o["tabell"]()
+    aksjer = sorted(i_sektor, key=lambda a: a.get("utbytte_yield") or 0, reverse=True)
+    snitt = sektor_snitt_yield(aksjer)
+    hoyest = max([a.get("utbytte_yield") or 0 for a in aksjer if i_rangering(a)] or [0])
+    analyse = o["analyse"](sektor, aksjer, alle)
+    r = o["ruter"]
+    ruter = tallruter_html([
+        (r[0], str(len(aksjer))),
+        (r[1], o["pst"](snitt) if snitt else "—"),
+        (r[2], o["pst"](hoyest) if hoyest else "—"),
+    ], o["ruter_navn"])
+    tabell = tett_tabell(
+        [tett_rad(a, i_dag, (kurs or {}).get(a["ticker"]), priser, merke=o["merke"](a), ordbok=tett)
+         for a in aksjer if _TICKER_RE.match(a.get("ticker") or "")],
+        o["tabellnavn"](sektor), klasse="tett-stablet", ordbok=tett)
+    artikkel = o["artikkel"](sektor)
+    return f"""  {brod_html}
+  <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{o["h1"](sektor)}</h1>
+  <p class="sub">{o["sub"](sektor, len(aksjer))}</p>
+  {ruter}
+  {sektor_hopp_lenke(o["hopp"](sektor), analyse)}
+{tabell}
+  {tett["kilde"]}
+{analyse}
+{f'  <p class="les">{artikkel}</p>' if artikkel else ""}
+{o["cta"]}{o["oppdatert"]()}"""
+
+
+# Stilen til sektorsidene, på begge språk.
+SEKTORSIDE_CSS = """    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }
+    a { color: #2f7352; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { margin-bottom: 0.5rem; }
+    /* Ikonet i overskriften er dekorativt (aria-hidden) og skal stå på samme
+       linje som teksten uten å dra opp linjehøyden. */
+    .h1-ikon { width: 1.5rem; height: 1.5rem; vertical-align: -0.18em;
+                margin-right: 0.5rem; color: #2f7352; }
+    .dark .h1-ikon { color: #6fa98a; }
+    .sub { margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .sektor-analyse { margin: 0 0 2rem; }
+    .sektor-analyse h2 { font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }
+    .sektor-analyse p { margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }
+    /* Tabellen er den tette tabellen (tett_tabell(), .tett-* i style.css).
+       Rammen ruller sideveis på mobil, og aksjen står fast til venstre. */
+    .tett-kilde { margin-bottom: 1.5rem; }
+    .cta { margin-top: 1.5rem; text-align: center; }
+    .cta a { display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }
+    .cta a:hover { background: #275f45; }
+    .updated { font-size: 0.78rem; text-align: right; margin-top: 1rem; }
+
+    body { background: #f9fafb; color: #111827; }
+    .sub { color: #6b7280; }
+    .updated { color: #6b7280; }
+
+    .dark body { background: #030712; color: #f3f4f6; }
+    .dark .sub { color: #9ca3af; }
+    .dark .updated { color: #9ca3af; }
+    .dark a { color: #6fa98a; }
+    .dark .cta a { background: #2f7352; color: #fff !important; }
+"""
+
+
 def generer_sektorsider(aksjer, root_dir):
     """Genererer én HTML-oversiktsside per sektor under aksjer/sektor/{slug}/index.html."""
     today = datetime.datetime.utcnow().strftime("%Y-%m-%d")
@@ -11137,16 +11249,7 @@ def generer_sektorsider(aksjer, root_dir):
         slug = _sektor_slug(sektor)
         aksjer_sortert = sorted(aksjer_i_sektor, key=lambda x: x.get("utbytte_yield", 0), reverse=True)
         snitt_yield = sektor_snitt_yield(aksjer_sortert)
-        analyse_html = _sektor_analyse(sektor, aksjer_sortert, aksjer)
         en_sti = engelsk_sektor_sti(sektor)
-
-        # Den tette tabellen fra forsiden og /aksjer/ (06.12.2026). Merket
-        # (rangering_merke()) forklarer hvorfor aksjen ikke teller i «Høyeste
-        # yield» og spennet over (i_rangering()), og står der frekvensen står.
-        sektor_tabell = tett_tabell(
-            [tett_rad(a, i_dag, kurs.get(a["ticker"]), priser, merke=rangering_merke(a))
-             for a in aksjer_sortert if _TICKER_RE.match(a.get("ticker") or "")],
-            f"{sektor}-aksjer", klasse="tett-stablet")
 
         meta_desc = (f"{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. "
                      f"Snittyielden blant dem som betaler utbytte er {_pst(snitt_yield, 1)}. "
@@ -11229,58 +11332,13 @@ def generer_sektorsider(aksjer, root_dir):
     }})();
   </script>
   <style>
-    *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: "Inter", system-ui, -apple-system, sans-serif; line-height: 1.6; }}
-    a {{ color: #2f7352; text-decoration: none; }}
-    a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }}
-    h1 {{ margin-bottom: 0.5rem; }}
-    /* Ikonet i overskriften er dekorativt (aria-hidden) og skal stå på samme
-       linje som teksten uten å dra opp linjehøyden. */
-    .h1-ikon {{ width: 1.5rem; height: 1.5rem; vertical-align: -0.18em;
-                margin-right: 0.5rem; color: #2f7352; }}
-    .dark .h1-ikon {{ color: #6fa98a; }}
-    .sub {{ margin-bottom: 1.5rem; font-size: 0.95rem; }}
-    .sektor-analyse {{ margin: 0 0 2rem; }}
-    .sektor-analyse h2 {{ font-size: 1.15rem; font-weight: 700; margin: 1.75rem 0 0.6rem; }}
-    .sektor-analyse p {{ margin: 0 0 0.9rem; line-height: 1.75; font-size: 0.95rem; }}
-    /* Tabellen er den tette tabellen (tett_tabell(), .tett-* i style.css).
-       Rammen ruller sideveis på mobil, og aksjen står fast til venstre. */
-    .tett-kilde {{ margin-bottom: 1.5rem; }}
-    .cta {{ margin-top: 1.5rem; text-align: center; }}
-    .cta a {{ display: inline-block; background: #2f7352; color: #fff !important; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 0.5rem; text-decoration: none; }}
-    .cta a:hover {{ background: #275f45; }}
-    .updated {{ font-size: 0.78rem; text-align: right; margin-top: 1rem; }}
-
-    body {{ background: #f9fafb; color: #111827; }}
-    .sub {{ color: #6b7280; }}
-    .updated {{ color: #6b7280; }}
-
-    .dark body {{ background: #030712; color: #f3f4f6; }}
-    .dark .sub {{ color: #9ca3af; }}
-    .dark .updated {{ color: #9ca3af; }}
-    .dark a {{ color: #6fa98a; }}
-    .dark .cta a {{ background: #2f7352; color: #fff !important; }}
-  </style>
+{SEKTORSIDE_CSS}  </style>
 </head>
 <body>
 {_site_nav_html(f"/aksjer/sektor/{slug}/")}
 <div class="wrap">
 <main>
-  {brod_html}
-  <h1 class="side-h1">{_sektor_ikon(sektor, klasse="h1-ikon")}{sektor}-aksjer med utbytte</h1>
-  <p class="sub">{len(aksjer_sortert)} norske {sektor.lower()}-aksjer på Oslo Børs. Sortert etter direkteavkastning.</p>
-  {tallruter_html([
-      ("Aksjer", str(len(aksjer_sortert))),
-      ("Snitt yield", _pst(snitt_yield, 1) if snitt_yield else "—"),
-      ("Høyeste yield", _pst(max([a.get("utbytte_yield", 0) for a in aksjer_sortert if i_rangering(a)] or [0]), 1)),
-  ], "Sektoren i tall")}
-  {sektor_hopp_lenke(sektor, analyse_html)}
-{sektor_tabell}
-  {TETT_NB["kilde"]}
-{analyse_html}
-  <div class="cta"><a href="/app/">Åpne full app med filtrering og porteføljekalkulator →</a></div>
-{sist_oppdatert_html()}
+{sektorside_innhold(sektor, aksjer_i_sektor, aksjer, i_dag, kurs, priser, brod_html, SEKTORSIDE_NB)}
 </main>
 {STANDARD_FOOTER}
 </div>
