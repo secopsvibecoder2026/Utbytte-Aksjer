@@ -1972,6 +1972,20 @@ class TestMultiFusjonenErKlar(unittest.TestCase):
         self.assertNotIn("Planen må vedtas", rad["beskrivelse"])
 
 
+class TestHunterJacktel(unittest.TestCase):
+    """Hunter eier hele Jacktel fra 10.12.2026 (NewsWeb 688684), og teksten nevnte det ikke."""
+
+    def test_teksten_nevner_boligriggen(self):
+        sti = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+        with open(os.path.join(sti, "tickers.json"), encoding="utf-8") as f:
+            rad = next(t for t in json.load(f) if t["ticker"] == "HUNT")
+        with open(os.path.join(sti, "tekster_en.json"), encoding="utf-8") as f:
+            engelsk = json.load(f)["selskap"]["HUNT"]["tekst"]
+        for tekst in (rad["beskrivelse"], engelsk):
+            self.assertIn("Jacktel", tekst)
+            self.assertIn("DHT Puma", tekst)
+
+
 class TestBetalingsdatoVps(unittest.TestCase):
     """Aksjer på Oslo Børs (VPS) betales senere enn hoveddatoen hos noen selskaper.
 
