@@ -1956,6 +1956,59 @@ class TestAquaPaaGrowth(unittest.TestCase):
     ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+class TestBetalingsdatoVps(unittest.TestCase):
+    """Aksjer på Oslo Børs (VPS) betales senere enn hoveddatoen hos noen selskaper.
+
+    PPI viste 7. januar 2027, datoen for Stockholm, mens aksjer på Oslo Børs betales
+    12. januar (675334). Samme feil hos FRO, HSHP og OET (vedlikehold 22.12.2026)."""
+
+    def _les(self, tekst):
+        from fetch_stocks import _parse_ex_dato
+        return _parse_ex_dato(tekst)
+
+    PPI = ("Tranche 3: \nDividend amount: SEK 0.25 per share. \nDeclared currency: SEK. Dividends payable to "
+           "shares registered in the Euronext\nVPS will be distributed in NOK, with the conversion from SEK to NOK "
+           "taking\nplace two business days prior to the payment date to shareholders in VPS. \n"
+           "Date of approval: 26 June 2026.\nLast day including right: 28 December 2026. \n"
+           "Ex-date: 29 December 2026\nRecord date: 30 December 2027. \n"
+           "Payment date: On or about 7 January 2027 for shares in Euroclear (Nasdaq\nStockholm) and on or about "
+           "12 January 2027 for shares in Euronext VPS\n(Euronext Oslo Børs).\n\n")
+
+    def test_ppi(self):
+        self.assertEqual(self._les(self.PPI), ("2026-12-29", "2027-01-12"))
+
+    def test_ppi_hver_del_faar_sin_dato(self):
+        from fetch_stocks import _parse_utbetalinger
+        del4 = (self.PPI.replace("Tranche 3", "Tranche 4").replace("29 December 2026", "30 March 2027")
+                .replace("7 January 2027", "5 April 2027").replace("12 January 2027", "8 April 2027"))
+        self.assertEqual([(u["ex_dato"], u["betaling_dato"]) for u in _parse_utbetalinger(self.PPI + del4)],
+                         [("2026-12-29", "2027-01-12"), ("2027-03-30", "2027-04-08")])
+
+    def test_frontline(self):
+        self.assertEqual(self._les(
+            "Ex-date: 8 December, 2026\n\nRecord date: 9 December, 2026\n\nPayment date: On or about 18 December, "
+            "2026.\n\nDue to the implementation of CSDR in Norway, dividends payable on shares\nregistered with "
+            "Euronext VPS is expected to be distributed to Euronext VPS\nshareholders on or about 22 December, "
+            "2026.\n"), ("2026-12-08", "2026-12-22"))
+
+    def test_okeanis(self):
+        self.assertEqual(self._les(
+            "Ex-date OSE: November 20, 2026, the date on which …\nEx-date NYSE: November 23, 2026\n"
+            "Payment date: December 1, 2026. Due to the implementation of CSDR in Norway, the Dividend payable on "
+            "common shares that are registered in the Euronext VPS is expected to be distributed to Euronext VPS "
+            "shareholders on or about December 4, 2026.\n"), ("2026-11-20", "2026-12-04"))
+
+    def test_kursdato_for_vps_er_ikke_betalingsdato(self):
+        self.assertEqual(self._les(
+            "Declared currency: US$. Dividends payable to shares registered with Euronext\nVPS will be paid out in "
+            "NOK with fixing date on December 29, 2026.\nEx-date: December 18, 2026\n"
+            "Payment date: On or about December 30, 2026.\n"), ("2026-12-18", "2026-12-30"))
+
+    def test_vps_dato_langt_unna_brukes_ikke(self):
+        self.assertEqual(self._les(self.PPI.replace("12 January 2027", "12 March 2027")),
+                         ("2026-12-29", "2027-01-07"))
+
+
 class TestToSifferAar(unittest.TestCase):
     """MPC Container Ships skriver «Ex-date: 21.09.26», året med to sifre.
 

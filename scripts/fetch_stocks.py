@@ -1083,6 +1083,21 @@ _EX_DATO_RE = re.compile(
 _BETALINGSDATO_RE = re.compile(
     r"payment\s+date(?P<merkelapp>[^:\n]{0,40})?:\s*" + _DATO_PREFIKS + _DATO_ENTEN, re.I)
 
+# Aksjer på Oslo Børs ligger i Euronext VPS, og flere utenlandske selskaper betaler
+# dem noen dager senere enn hoveddatoen. Datoen står da utenfor etiketten: «… 7
+# January 2027 for shares in Euroclear (Nasdaq Stockholm) and on or about 12 January
+# 2027 for shares in Euronext VPS» (PPI 675334), eller «… is expected to be
+# distributed to Euronext VPS shareholders on or about December 4, 2026» (Okeanis,
+# Frontline, Himalaya Shipping). Siden viste hoveddatoen fram til 27.12.2026.
+_VPS_BETALING_RE = (
+    re.compile(_DATO_ENTEN + r"\s+for\s+(?:the\s+)?(?:common\s+)?shares\s+(?:registered\s+)?"
+               r"(?:in|with)\s+(?:the\s+)?(?:Euronext\s+)?VPS\b", re.I),
+    re.compile(r"\b(?:distributed|paid)\s+(?:out\s+)?to\s+(?:the\s+)?(?:Euronext\s+)?VPS\s+"
+               r"shareholders\s+" + _DATO_PREFIKS + _DATO_ENTEN, re.I),
+)
+# En VPS-dato lenger unna hoveddatoen enn dette hører til noe annet i meldingen.
+_VPS_MAKS_DAGER = 21
+
 _GODKJENNING_RE = re.compile(
     r"date\s+of\s+approval(?:[^:\n]{0,40})?:\s*" + _DATO_PREFIKS + _DATO_ENTEN, re.I)
 # Ordlyd som sier at utbyttet ennå ikke er vedtatt.
@@ -1300,6 +1315,12 @@ def _parse_ex_dato(tekst):
             continue
         betalinger.append((0 if oslo else 1, d))
     bet = sorted(betalinger)[0][1] if betalinger else None
+    vps = {_dato_fra_treff(m) for r in _VPS_BETALING_RE for m in r.finditer(tekst)} - {None}
+    if len(vps) == 1:
+        d = vps.pop()
+        fra = datetime.date.fromisoformat(bet or ex)
+        if 0 <= (datetime.date.fromisoformat(d) - fra).days <= _VPS_MAKS_DAGER:
+            bet = d
     return ex, bet
 
 
