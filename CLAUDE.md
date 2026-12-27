@@ -9262,3 +9262,17 @@ never as an English copy: the copies are what drifted.
   versions of every list, and the section structure of the two overviews.
 - **Case 8 of the audit** (name and e-mail on `/personvern/`) stays as it is by
   the owner's choice.
+
+## The payment date is the one for Oslo Børs (2026-12-27)
+
+PPI's page said the dividend with ex-date 29 December is paid on 7 January. That
+is the date for shares in Stockholm; shares on Oslo Børs, held in Euronext VPS,
+are paid around 12 January (675334). The parser took the first date after
+«Payment date:». Frontline, Himalaya Shipping and Okeanis had the same fault,
+with the VPS date in a sentence further down.
+
+`_parse_ex_dato()` now also reads `_VPS_BETALING_RE`: «DATE for shares in Euronext
+VPS» and «distributed to Euronext VPS shareholders on or about DATE». It is used
+only when the notice names one such date, no more than 21 days after the main one.
+Simulated on 227 dividend notices since July from every issuer: only FRO, HSHP and OET
+move, 2 to 6 days later. Tests: `TestBetalingsdatoVps` (6).
