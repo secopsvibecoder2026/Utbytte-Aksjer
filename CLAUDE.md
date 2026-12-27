@@ -9286,3 +9286,15 @@ the VPS accounts on 7 January. The company text still said the plan had to be
 approved. **On 5 January take MULTI out with the avnotering skill.** MUREJ is a new
 row, not a renamed one: Rejlers is the surviving company, so its dividend history
 is not Multiconsult's. Test: `TestMultiFusjonenErKlar` (1).
+
+## Hunter owns Jacktel (2026-12-27)
+
+Hunter bought more than 90 % of Jacktel in November and acquired the rest
+compulsorily on 10 December (687438, 688684). Jacktel owns the accommodation rig
+Haven, on a contract with Aker BP to the end of February 2028 (677438), and was
+struck from Euronext Growth from 21 December (689223). The company text said
+nothing about it, nor about the redelivery notice for DHT Puma, which Hunter
+disputes (689179, 689432). Both are in now, in both languages. Sector stays
+Shipping. **To follow up:** the result of the arbitration, what comes after DHT
+Puma, and the move from Euronext Expand to Oslo Børs in the first quarter
+(688532; `bors` already says Oslo Børs). Test: `TestHunterJacktel` (1).
