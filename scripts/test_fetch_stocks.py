@@ -1956,6 +1956,22 @@ class TestAquaPaaGrowth(unittest.TestCase):
     ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+class TestMultiFusjonenErKlar(unittest.TestCase):
+    """Alle tillatelser er på plass (NewsWeb 689366, 18.12.2026). Teksten sa at planen
+    «må vedtas» to måneder etter at begge generalforsamlingene hadde godkjent den.
+    Fjernes sammen med MULTI når aksjen er strøket (ventet 5.1.2027)."""
+
+    def test_teksten_og_hendelsen(self):
+        sti = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tickers.json")
+        with open(sti, encoding="utf-8") as f:
+            rad = next((t for t in json.load(f) if t["ticker"] == "MULTI"), None)
+        if rad is None:
+            self.skipTest("MULTI er ute av katalogen")
+        self.assertEqual(rad["hendelse"]["melding"], "689366")
+        self.assertIn("MUREJ", rad["hendelse"]["tekst"])
+        self.assertNotIn("Planen må vedtas", rad["beskrivelse"])
+
+
 class TestBetalingsdatoVps(unittest.TestCase):
     """Aksjer på Oslo Børs (VPS) betales senere enn hoveddatoen hos noen selskaper.
 

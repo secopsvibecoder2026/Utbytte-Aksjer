@@ -9276,3 +9276,13 @@ VPS» and «distributed to Euronext VPS shareholders on or about DATE». It is u
 only when the notice names one such date, no more than 21 days after the main one.
 Simulated on 227 dividend notices since July from every issuer: only FRO, HSHP and OET
 move, 2 to 6 days later. Tests: `TestBetalingsdatoVps` (6).
+
+## Multiconsult: the merger is cleared (2026-12-27)
+
+All clearances for the merger with Rejlers are in (689366, 18 December). The last
+trading day is expected on 4 January 2027, the class B shares of Multiconsult
+Rejlers trade on Oslo Børs as MUREJ from 5 January, and they are delivered to
+the VPS accounts on 7 January. The company text still said the plan had to be
+approved. **On 5 January take MULTI out with the avnotering skill.** MUREJ is a new
+row, not a renamed one: Rejlers is the surviving company, so its dividend history
+is not Multiconsult's. Test: `TestMultiFusjonenErKlar` (1).
