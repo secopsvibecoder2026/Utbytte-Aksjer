@@ -1,1092 +1,937 @@
 {
-  "sist_oppdatert": "2026-12-30T18:03:38Z",
-  "antall_ok": 155,
-  "antall_feil": 0,
+  "sist_oppdatert": "2026-12-30T20:31:16Z",
+  "antall_ok": 0,
+  "antall_feil": 155,
   "tickere": {
     "EQNR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Equinor ASA",
-      "yahoo_navn": "Equinor ASA",
-      "markedsverdi": 932752523264.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "DNB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "DNB Bank ASA",
-      "yahoo_navn": "DNB Bank ASA",
-      "markedsverdi": 455191461888.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "TEL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Telenor ASA",
-      "yahoo_navn": "Telenor ASA",
-      "markedsverdi": 187769225216.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ORK": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Orkla ASA",
-      "yahoo_navn": "Orkla ASA",
-      "markedsverdi": 104534556672.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MOWI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Mowi ASA",
-      "yahoo_navn": "Mowi ASA",
-      "markedsverdi": 119008165888.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AKRBP": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aker BP ASA",
-      "yahoo_navn": "Aker BP ASA",
-      "markedsverdi": 202968973312.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NHY": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Norsk Hydro ASA",
-      "yahoo_navn": "Norsk Hydro ASA",
-      "markedsverdi": 129669070848.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "YAR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Yara International ASA",
-      "yahoo_navn": "Yara International ASA",
-      "markedsverdi": 102554173440.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SALM": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SalMar ASA",
-      "yahoo_navn": "SalMar ASA",
-      "markedsverdi": 75235901440.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MPCC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "MPC Container Ships ASA",
-      "yahoo_navn": "MPC Container Ships ASA",
-      "markedsverdi": 11577027584.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BWLPG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "BW LPG Limited",
-      "yahoo_navn": "BW LPG Limited",
-      "markedsverdi": 37296128000.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KOG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Kongsberg Gruppen ASA",
-      "yahoo_navn": "Kongsberg Gruppen ASA",
-      "markedsverdi": 357407621120.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KMAR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Kongsberg Maritime ASA",
-      "yahoo_navn": "Kongsberg Maritime ASA",
-      "markedsverdi": 0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "FRO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Frontline PLC",
-      "yahoo_navn": "Frontline plc",
-      "markedsverdi": 121730192987.64,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NONG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Nord-Norge",
-      "yahoo_navn": "SpareBank 1 Nord-Norge",
-      "markedsverdi": 18967193600.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SUBC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Subsea 7 SA",
-      "yahoo_navn": "Subsea 7 S.A.",
-      "markedsverdi": 122837852160.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "WWI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Wilh. Wilhelmsen Holding",
-      "yahoo_navn": "Wilh. Wilhelmsen Holding ASA",
-      "markedsverdi": 41994858496.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SCATC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Scatec ASA",
-      "yahoo_navn": "Scatec ASA",
-      "markedsverdi": 14871918592.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AUSS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Austevoll Seafood ASA",
-      "yahoo_navn": "Austevoll Seafood ASA",
-      "markedsverdi": 18164166656.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "LSG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Lerøy Seafood Group ASA",
-      "yahoo_navn": "Lerøy Seafood Group ASA",
-      "markedsverdi": 26731108352.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BAKKA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Bakkafrost P/F",
-      "yahoo_navn": "P/F Bakkafrost",
-      "markedsverdi": 24411613184.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HAFNI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Hafnia Limited",
-      "yahoo_navn": "Hafnia Limited",
-      "markedsverdi": 49437831168.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MING": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 SMN",
-      "yahoo_navn": "SpareBank 1 SMN",
-      "markedsverdi": 32311164928.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SPOL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Østlandet",
-      "yahoo_navn": "SpareBank 1 Østlandet",
-      "markedsverdi": 28052514816.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AFG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "AF Gruppen ASA",
-      "yahoo_navn": "AF Gruppen ASA",
-      "markedsverdi": 26429652992.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ODL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Odfjell Drilling Ltd",
-      "yahoo_navn": "Odfjell Drilling Ltd.",
-      "markedsverdi": 27098200064.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "VEI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Veidekke ASA",
-      "yahoo_navn": "Veidekke ASA",
-      "markedsverdi": 33941501952.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AKER": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aker ASA",
-      "yahoo_navn": "Aker ASA",
-      "markedsverdi": 76811264000.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BWO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "BW Offshore Limited",
-      "yahoo_navn": "BW Offshore Limited",
-      "markedsverdi": 8553382400.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GJF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Gjensidige Forsikring ASA",
-      "yahoo_navn": "Gjensidige Forsikring ASA",
-      "markedsverdi": 147789399583.94,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "STB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Storebrand ASA",
-      "yahoo_navn": "Storebrand ASA",
-      "markedsverdi": 87102849024.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AKSO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aker Solutions ASA",
-      "yahoo_navn": "Aker Solutions ASA",
-      "markedsverdi": 18952820736.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "OKEA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "OKEA ASA",
-      "yahoo_navn": "OKEA ASA",
-      "markedsverdi": 5268254720.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BEWI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "BEWI ASA",
-      "yahoo_navn": "BEWI ASA",
-      "markedsverdi": 4328357888.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BONHR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Bonheur ASA",
-      "yahoo_navn": "Bonheur ASA",
-      "markedsverdi": 12802099200.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "WAWI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Wallenius Wilhelmsen ASA",
-      "yahoo_navn": "Wallenius Wilhelmsen ASA",
-      "markedsverdi": 79818924032.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NORCO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Norconsult ASA",
-      "yahoo_navn": "Norconsult ASA",
-      "markedsverdi": 12112381952.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "B2I": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "B2 Impact ASA",
-      "yahoo_navn": "B2 Impact ASA",
-      "markedsverdi": 9095310336.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "VAR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Vår Energi ASA",
-      "yahoo_navn": "Vår Energi ASA",
-      "markedsverdi": 125677535232.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "DNO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "DNO ASA",
-      "yahoo_navn": "DNO ASA",
-      "markedsverdi": 21118500864.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HAUTO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Höegh Autoliners ASA",
-      "yahoo_navn": "Höegh Autoliners ASA",
-      "markedsverdi": 35228622848.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BRG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Borregaard ASA",
-      "yahoo_navn": "Borregaard ASA",
-      "markedsverdi": 16301855744.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "EPR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Europris ASA",
-      "yahoo_navn": "Europris ASA",
-      "markedsverdi": 13911059456.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GSF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Grieg Seafood ASA",
-      "yahoo_navn": "Grieg Seafood ASA",
-      "markedsverdi": 2361581056.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KCC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Klaveness Combination Carriers ASA",
-      "yahoo_navn": "Klaveness Combination Carriers ASA",
-      "markedsverdi": 7798954496.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "OET": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Okeanis Eco Tankers Corp.",
-      "yahoo_navn": "Okeanis Eco Tankers Corp.",
-      "markedsverdi": 37600002048.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SBMO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Sparebanken Møre",
-      "yahoo_navn": "Sparebanken Møre",
-      "markedsverdi": 5698656768.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SATS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SATS ASA",
-      "yahoo_navn": "Sats ASA",
-      "markedsverdi": 9339497472.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KIT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Kitron ASA",
-      "yahoo_navn": "Kitron ASA",
-      "markedsverdi": 20933199872.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ABG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "ABG Sundal Collier Holding ASA",
-      "yahoo_navn": "ABG Sundal Collier Holding ASA",
-      "markedsverdi": 3644655104.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SBO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Selvaag Bolig ASA",
-      "yahoo_navn": "Selvaag Bolig ASA",
-      "markedsverdi": 2910215936.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PARB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Pareto Bank ASA",
-      "yahoo_navn": "Pareto Bank ASA",
-      "markedsverdi": 3869834240.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ENTR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Entra ASA",
-      "yahoo_navn": "Entra ASA",
-      "markedsverdi": 19182225408.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "TOM": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "TOMRA Systems ASA",
-      "yahoo_navn": "Tomra Systems ASA",
-      "markedsverdi": 25534832640.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MULTI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Multiconsult ASA",
-      "yahoo_navn": "Multiconsult ASA",
-      "markedsverdi": 3704849920.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AHTS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "AHTS Group Ltd",
-      "yahoo_navn": "AHTS Group Ltd.",
-      "markedsverdi": 0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "DOF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "DOF Group ASA",
-      "yahoo_navn": "DOF Group ASA",
-      "markedsverdi": 38148562944.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SRHA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Ringerike Hadeland",
-      "yahoo_navn": "SpareBank 1 Ringerike Hadeland",
-      "markedsverdi": 7245220352.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HELG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Helgeland",
-      "yahoo_navn": "SpareBank 1 Helgeland",
-      "markedsverdi": 4696836096.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SPOG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Sparebanken Øst",
-      "yahoo_navn": "Sparebanken Øst",
-      "markedsverdi": 1513376384.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PEN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Panoro Energy ASA",
-      "yahoo_navn": "Panoro Energy ASA",
-      "markedsverdi": 4135546880.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SNI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Stolt-Nielsen Limited",
-      "yahoo_navn": "Stolt-Nielsen Limited",
-      "markedsverdi": 23771556210.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MEDI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Medistim ASA",
-      "yahoo_navn": "Medistim ASA",
-      "markedsverdi": 6417279488.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ATEA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Atea ASA",
-      "yahoo_navn": "Atea ASA",
-      "markedsverdi": 21591480320.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BOUV": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Bouvet ASA",
-      "yahoo_navn": "Bouvet ASA",
-      "markedsverdi": 5793748992.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "TGS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "TGS ASA",
-      "yahoo_navn": "TGS ASA",
-      "markedsverdi": 30733291520.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NSKOG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Norske Skog ASA",
-      "yahoo_navn": "Norske Skog ASA",
-      "markedsverdi": 3698946816.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SOFF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Solstad Offshore ASA",
-      "yahoo_navn": "Solstad Offshore ASA",
-      "markedsverdi": 6423869440.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ITERA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Itera ASA",
-      "yahoo_navn": "Itera ASA",
-      "markedsverdi": 465085440.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HUNT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Hunter Group ASA",
-      "yahoo_navn": "Hunter Group ASA",
-      "markedsverdi": 4671021568.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ALNG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "ALNG ASA",
-      "yahoo_navn": "ALNG ASA",
-      "markedsverdi": 814510976.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "VISTIN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Vistin Pharma ASA",
-      "yahoo_navn": "Vistin Pharma ASA",
-      "markedsverdi": 835895552.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "STRONG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Strongpoint ASA",
-      "yahoo_navn": "StrongPoint ASA",
-      "markedsverdi": 512415360.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NRC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "NRC Group ASA",
-      "yahoo_navn": "NRC Group ASA",
-      "markedsverdi": 1826352768.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "JAREN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Jæren Sparebank",
-      "yahoo_navn": "Jæren Sparebank",
-      "markedsverdi": 1837631744.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NORBT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "NORBIT ASA",
-      "yahoo_navn": "Norbit ASA",
-      "markedsverdi": 12300933120.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KID": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Kid ASA",
-      "yahoo_navn": "Kid ASA",
-      "markedsverdi": 6251225600.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ODF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Odfjell SE (A-aksje)",
-      "yahoo_navn": "Odfjell SE",
-      "markedsverdi": 11055157248.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ODFB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Odfjell SE (B-aksje)",
-      "yahoo_navn": "Odfjell SE",
-      "markedsverdi": 10991803392.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SKUE": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Skue Sparebank",
-      "yahoo_navn": "Skue Sparebank",
-      "markedsverdi": 2034975872.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HGSB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Haugesund Sparebank",
-      "yahoo_navn": "Haugesund Sparebank",
-      "markedsverdi": 829056128.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PEXIP": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Pexip Holding ASA",
-      "yahoo_navn": "Pexip Holding ASA",
-      "markedsverdi": 8688014336.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "EIOF": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Eidesvik Offshore ASA",
-      "yahoo_navn": "Eidesvik Offshore ASA",
-      "markedsverdi": 1379384960.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "VVL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Voss Veksel- og Landmandsbank ASA",
-      "yahoo_navn": "Voss Veksel- og Landmandsbank ASA",
-      "markedsverdi": 1048081664.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BIEN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Bien Sparebank ASA",
-      "yahoo_navn": "Bien Sparebank ASA",
-      "markedsverdi": 812268288.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BNOR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "BlueNord ASA",
-      "yahoo_navn": "BlueNord ASA",
-      "markedsverdi": 13294945280.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AURG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aurskog Sparebank",
-      "yahoo_navn": "Aurskog Sparebank",
-      "markedsverdi": 1243479680.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SBNOR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Sparebanken Norge",
-      "yahoo_navn": "Sparebanken Norge",
-      "markedsverdi": 35824914432.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SB1NO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Sør-Norge ASA",
-      "yahoo_navn": "SpareBank 1 Sør-Norge ASA",
-      "markedsverdi": 83501563904.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SNOR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Nordmøre",
-      "yahoo_navn": "SpareBank 1 Nordmøre",
-      "markedsverdi": 1712687232.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HSHP": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Himalaya Shipping Ltd.",
-      "yahoo_navn": "Himalaya Shipping Ltd.",
-      "markedsverdi": 8452864000.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GOD": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Goodtech ASA",
-      "yahoo_navn": "Goodtech ASA",
-      "markedsverdi": 534256448.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AKAST": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Akastor ASA",
-      "yahoo_navn": "Akastor ASA",
-      "markedsverdi": 2968178688.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GENT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Gentian Diagnostics ASA",
-      "yahoo_navn": "Gentian Diagnostics ASA",
-      "markedsverdi": 738922240.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AFK": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Arendals Fossekompani ASA (B-aksje)",
-      "yahoo_navn": "Arendals Fossekompani ASA",
-      "markedsverdi": 10611615744.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ENH": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SED Energy Holdings PLC",
-      "yahoo_navn": "SED Energy Holdings Plc",
-      "markedsverdi": 5031020544.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PROT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Protector Forsikring ASA",
-      "yahoo_navn": "Protector Forsikring ASA",
-      "markedsverdi": 43544543232.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ELK": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Elkem ASA",
-      "yahoo_navn": "Elkem ASA",
-      "markedsverdi": 12652912640.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ELO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Elopak ASA",
-      "yahoo_navn": "Elopak ASA",
-      "markedsverdi": 10526354432.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ENDUR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Endúr ASA",
-      "yahoo_navn": "Endúr ASA",
-      "markedsverdi": 8819886080.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MORLD": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Moreld ASA",
-      "yahoo_navn": "Moreld ASA",
-      "markedsverdi": 5720319488.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NKR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Nekkar ASA",
-      "yahoo_navn": "Nekkar ASA",
-      "markedsverdi": 2436849152.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "WSTEP": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Webstep ASA",
-      "yahoo_navn": "Webstep ASA",
-      "markedsverdi": 315226880.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BWE": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "BW Energy Limited",
-      "yahoo_navn": "BW Energy Limited",
-      "markedsverdi": 13773481984.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MGN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Magnora ASA",
-      "yahoo_navn": "Magnora ASA",
-      "markedsverdi": 1483425792.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ARCH": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Archer Limited",
-      "yahoo_navn": "Archer Limited",
-      "markedsverdi": 1695302784.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AQUA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aqualis ASA",
-      "yahoo_navn": "Aqualis ASA",
-      "markedsverdi": 1064734464.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "CDLR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Cadeler plc",
-      "yahoo_navn": "Cadeler plc",
-      "markedsverdi": 20908466176.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BINT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Bevest ASA",
-      "yahoo_navn": "Bevest ASA",
-      "markedsverdi": 2028077568.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PUBLI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "PPI Public Property Invest AB",
-      "yahoo_navn": "PPI Public Property Invest AB (publ)",
-      "markedsverdi": 18187563008.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "WWIB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Wilh. Wilhelmsen Holding B",
-      "yahoo_navn": "Wilh. Wilhelmsen Holding ASA",
-      "markedsverdi": 41289412608.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "POL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Polaris Media ASA",
-      "yahoo_navn": "Polaris Media ASA",
-      "markedsverdi": 3037495040.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GYL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Gyldendal ASA",
-      "yahoo_navn": "Gyldendal ASA",
-      "markedsverdi": 945923712.0,
-      "siste_handelsdato": "2026-12-29"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SOAG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 1 Østfold Akershus",
-      "yahoo_navn": "SpareBank 1 Østfold Akershus",
-      "markedsverdi": 5821656576.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ROGS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Rogaland Sparebank",
-      "yahoo_navn": "Rogaland Sparebank",
-      "markedsverdi": 3461768960.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MELG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Melhus Sparebank",
-      "yahoo_navn": "Melhus Sparebank",
-      "markedsverdi": 513327520.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "TRSB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Trøndelag Sparebank",
-      "yahoo_navn": "Trøndelag Sparebank",
-      "markedsverdi": 500786240.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HSPG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Høland og Setskog Sparebank",
-      "yahoo_navn": "Høland og Setskog Sparebank",
-      "markedsverdi": 79108496.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SOGN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Sogn Sparebank",
-      "yahoo_navn": "Sogn Sparebank",
-      "markedsverdi": 182929280.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "GRONG": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Grong Sparebank",
-      "yahoo_navn": "Grong Sparebank",
-      "markedsverdi": 695103680.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "TINDE": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Tinde Sparebank",
-      "yahoo_navn": "Tinde Sparebank",
-      "markedsverdi": 599502336.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ROMER": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Romerike Sparebank",
-      "yahoo_navn": "Romerike Sparebank",
-      "markedsverdi": 1254682496.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SB68": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SpareBank 68° Nord",
-      "yahoo_navn": "Sparebank 68° Nord",
-      "markedsverdi": 671369216.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NISB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Nidaros Sparebank",
-      "yahoo_navn": "Nidaros Sparebank",
-      "markedsverdi": 110554816.0,
-      "siste_handelsdato": "2026-12-29"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AASB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Aasen Sparebank",
-      "yahoo_navn": "Aasen Sparebank",
-      "markedsverdi": 242166960.0,
-      "siste_handelsdato": "2026-12-29"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "CMBTO": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "CMB.TECH NV",
-      "yahoo_navn": "Cmb.Tech NV",
-      "markedsverdi": 63547179008.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "JIN": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Jinhui Shipping and Transportation Limited",
-      "yahoo_navn": "Jinhui Shipping and Transportation Limited",
-      "markedsverdi": 765353356.8,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SOMA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Solstad Maritime ASA",
-      "yahoo_navn": "Solstad Maritime ASA",
-      "markedsverdi": 14947655680.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BORR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Borr Drilling Limited",
-      "yahoo_navn": "Borr Drilling Limited",
-      "markedsverdi": 14664395776.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "WEST": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Western Bulk Chartering AS",
-      "yahoo_navn": "Western Bulk Chartering AS",
-      "markedsverdi": 831243008.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "CAPT": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Capital Tankers Corp.",
-      "yahoo_navn": "Capital Tankers Corp.",
-      "markedsverdi": 27734528000.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "MAS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Måsøval AS",
-      "yahoo_navn": "Måsøval AS",
-      "markedsverdi": 4753328128.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ISLAX": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Icelandic Salmon AS",
-      "yahoo_navn": "Icelandic Salmon AS",
-      "markedsverdi": 1393284096.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "AFISH": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Arctic Fish Holding AS",
-      "yahoo_navn": "Arctic Fish Holding AS",
-      "markedsverdi": 1022912064.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SMOP": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Smartoptics Group ASA",
-      "yahoo_navn": "Smartoptics Group ASA",
-      "markedsverdi": 6706313728.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SNTIA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Sentia ASA",
-      "yahoo_navn": "Sentia ASA",
-      "markedsverdi": 10734704640.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "SWON": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "SoftwareOne Holding AG",
-      "yahoo_navn": "SoftwareOne Holding AG",
-      "markedsverdi": 21434873856.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "HEX": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Hexagon Composites ASA",
-      "yahoo_navn": "Hexagon Composites ASA",
-      "markedsverdi": 4355390107.36,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BMA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Byggma ASA",
-      "yahoo_navn": "Byggma ASA",
-      "markedsverdi": 1871156864.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "EQVA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "EQVA ASA",
-      "yahoo_navn": "Eqva ASA",
-      "markedsverdi": 199337616.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "BOR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Borgestad ASA",
-      "yahoo_navn": "Borgestad ASA",
-      "markedsverdi": 563345472.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "REACH": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Reach Subsea ASA",
-      "yahoo_navn": "Reach Subsea ASA",
-      "markedsverdi": 1755769856.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "PLSV": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Paratus Energy Services Ltd.",
-      "yahoo_navn": "Paratus Energy Services Ltd.",
-      "markedsverdi": 8690052096.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "ACR": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Axactor ASA",
-      "yahoo_navn": "Axactor ASA",
-      "markedsverdi": 3826952960.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "FFSB": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Flekkefjord Sparebank",
-      "yahoo_navn": "Flekkefjord Sparebank",
-      "markedsverdi": 169437360.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "OTEC": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Otello Corporation ASA",
-      "yahoo_navn": "Otello Corporation ASA",
-      "markedsverdi": 1172832000.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "VEND": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Vend Marketplaces ASA",
-      "yahoo_navn": "Vend Marketplaces ASA",
-      "markedsverdi": 45267288064.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NOD": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Nordic Semiconductor ASA",
-      "yahoo_navn": "Nordic Semiconductor ASA",
-      "markedsverdi": 38332702720.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "KOA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Kongsberg Automotive Holding ASA",
-      "yahoo_navn": "Kongsberg Automotive ASA",
-      "markedsverdi": 1997043456.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "DELIA": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Dellia Group ASA",
-      "yahoo_navn": "Dellia Group ASA",
-      "markedsverdi": 760744320.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "STST": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Stainless Tankers ASA",
-      "yahoo_navn": "Stainless Tankers ASA",
-      "markedsverdi": 606150016.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "IWS": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Integrated Wind Solutions ASA",
-      "yahoo_navn": "Integrated Wind Solutions ASA",
-      "markedsverdi": 3076539392.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "NORAM": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "NorAm Drilling AS",
-      "yahoo_navn": "NorAm Drilling AS",
-      "markedsverdi": 2009641216.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "OTL": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Odfjell Technology Ltd",
-      "yahoo_navn": "Odfjell Technology Ltd.",
-      "markedsverdi": 2541473280.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     },
     "CAMBI": {
-      "ok": true,
+      "ok": false,
       "vart_navn": "Cambi ASA",
-      "yahoo_navn": "Cambi ASA",
-      "markedsverdi": 3984639744.0,
-      "siste_handelsdato": "2026-12-30"
+      "yahoo_navn": "",
+      "feilmelding": "Too Many Requests. Rate limited. Try after a while."
     }
   }
 }
