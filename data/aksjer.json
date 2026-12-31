@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2026-12-31T13:50:09Z",
+  "sist_oppdatert": "2026-12-31T15:51:25Z",
   "kilde": "Yahoo Finance (yfinance)",
   "antall_ok": 155,
   "antall_feil": 0,
@@ -109,7 +109,7 @@
         ],
         [
           "2023-01-09",
-          9.0181
+          9.0235
         ],
         [
           "2023-05-11",
@@ -177,25 +177,25 @@
       "utbytte_korrigert": [
         {
           "ex_dato": "2021-11-11",
-          "yahoo": 1.8036,
+          "yahoo": 1.8047,
           "belop": 1.5572,
           "melding_id": "547180"
         },
         {
           "ex_dato": "2022-02-11",
-          "yahoo": 1.8036,
+          "yahoo": 1.8047,
           "belop": 1.5944,
           "melding_id": "554248"
         },
         {
           "ex_dato": "2023-05-11",
-          "yahoo": 9.0181,
+          "yahoo": 9.0235,
           "belop": 9.5753,
           "melding_id": "591103"
         },
         {
           "ex_dato": "2023-08-14",
-          "yahoo": 9.0181,
+          "yahoo": 9.0235,
           "belop": 9.4091,
           "melding_id": "597338"
         }
@@ -203,7 +203,7 @@
       "utbytte_per_ar": {
         "2021": 4.8078,
         "2022": 16.4282,
-        "2023": 37.8545,
+        "2023": 37.8599,
         "2024": 32.1646,
         "2025": 19.1553
       },
@@ -222,7 +222,7 @@
         },
         {
           "ar": 2023,
-          "utbytte": 37.85,
+          "utbytte": 37.86,
           "yield": 9.58,
           "maaneder": [
             1,
@@ -273,7 +273,7 @@
       ],
       "snitt_yield_5ar": 5.59,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Equinor ble stiftet av staten som Statoil i 1972 og fikk i 1981, som første norske selskap, operatøransvaret for et felt, Gullfaks. Selskapet kom på børs i 2001, slo seg sammen med olje- og gassvirksomheten til Norsk Hydro i 2007 og tok navnet Equinor i 2018. Staten er største eier gjennom Nærings- og fiskeridepartementet, og et stortingsvedtak fra 2001 slår fast at staten skal eie minst to tredjedeler av selskapet.\n\nNorsk sokkel er ryggraden i virksomheten og skal ifølge strategien fra kapitalmarkedsdagen i 2026 få størstedelen av investeringene fram mot 2030. Derfra selges olje, rørgass og LNG, mest til Europa. Utenfor Norge produserer Equinor olje og gass i blant annet USA, Brasil, Angola, Storbritannia og Canada. I tillegg kommer en kraftvirksomhet med havvind og annen produksjon som fortsatt er liten sammenlignet med olje og gass, og en handelsavdeling som kjøper og selger olje, gass og kraft.\n\nKontantutbyttet vedtas kvartalsvis i amerikanske dollar. Kronebeløpet regnes om etter Norges Banks dollarkurs rundt registreringsdatoen, så en norsk aksjonær kan få et annet beløp i kroner fra kvartal til kvartal selv om utbyttet i dollar står stille. Målet er å øke kvartalsutbyttet per aksje hvert år. Resten av det selskapet vil dele ut, går til tilbakekjøp av aksjer, og omfanget av dem følger olje- og gassprisene og hvor sterk balansen er. Staten deltar i tilbakekjøpene ved at en forholdsmessig del av statens aksjer innløses, slik at eierandelen ligger fast. Aksjene som kjøpes tilbake, slettes, og senere utbytter deles dermed på færre aksjer. Selskapet er notert på Oslo Børs med en markedsverdi på rundt 933 milliarder kroner og er ett av de største børsnoterte selskapene i Norge.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 25 år på rad. Direkteavkastningen er 4,0 %, og 5-årssnittet på 5,6 % plasserer EQNR i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 33 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 41,3 % per år de siste fem årene.\n\nInntjeningen er tett koblet til olje- og gasspriser, noe som gjør utbyttet mer syklisk enn i defensive sektorer. Historikken viser klare svingninger: høyest utbytte var 37,85 NOK per aksje i 2023, lavest 14,56 NOK i 2026.",
+      "beskrivelse": "Equinor ble stiftet av staten som Statoil i 1972 og fikk i 1981, som første norske selskap, operatøransvaret for et felt, Gullfaks. Selskapet kom på børs i 2001, slo seg sammen med olje- og gassvirksomheten til Norsk Hydro i 2007 og tok navnet Equinor i 2018. Staten er største eier gjennom Nærings- og fiskeridepartementet, og et stortingsvedtak fra 2001 slår fast at staten skal eie minst to tredjedeler av selskapet.\n\nNorsk sokkel er ryggraden i virksomheten og skal ifølge strategien fra kapitalmarkedsdagen i 2026 få størstedelen av investeringene fram mot 2030. Derfra selges olje, rørgass og LNG, mest til Europa. Utenfor Norge produserer Equinor olje og gass i blant annet USA, Brasil, Angola, Storbritannia og Canada. I tillegg kommer en kraftvirksomhet med havvind og annen produksjon som fortsatt er liten sammenlignet med olje og gass, og en handelsavdeling som kjøper og selger olje, gass og kraft.\n\nKontantutbyttet vedtas kvartalsvis i amerikanske dollar. Kronebeløpet regnes om etter Norges Banks dollarkurs rundt registreringsdatoen, så en norsk aksjonær kan få et annet beløp i kroner fra kvartal til kvartal selv om utbyttet i dollar står stille. Målet er å øke kvartalsutbyttet per aksje hvert år. Resten av det selskapet vil dele ut, går til tilbakekjøp av aksjer, og omfanget av dem følger olje- og gassprisene og hvor sterk balansen er. Staten deltar i tilbakekjøpene ved at en forholdsmessig del av statens aksjer innløses, slik at eierandelen ligger fast. Aksjene som kjøpes tilbake, slettes, og senere utbytter deles dermed på færre aksjer. Selskapet er notert på Oslo Børs med en markedsverdi på rundt 933 milliarder kroner og er ett av de største børsnoterte selskapene i Norge.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 25 år på rad. Direkteavkastningen er 4,0 %, og 5-årssnittet på 5,6 % plasserer EQNR i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 33 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 41,3 % per år de siste fem årene.\n\nInntjeningen er tett koblet til olje- og gasspriser, noe som gjør utbyttet mer syklisk enn i defensive sektorer. Historikken viser klare svingninger: høyest utbytte var 37,86 NOK per aksje i 2023, lavest 14,56 NOK i 2026.",
       "beskrivelse_intro": "Equinor ble stiftet av staten som Statoil i 1972 og fikk i 1981, som første norske selskap, operatøransvaret for et felt, Gullfaks. Selskapet kom på børs i 2001, slo seg sammen med olje- og gassvirksomheten til Norsk Hydro i 2007 og tok navnet Equinor i 2018. Staten er største eier gjennom Nærings- og fiskeridepartementet, og et stortingsvedtak fra 2001 slår fast at staten skal eie minst to tredjedeler av selskapet.\n\nNorsk sokkel er ryggraden i virksomheten og skal ifølge strategien fra kapitalmarkedsdagen i 2026 få størstedelen av investeringene fram mot 2030. Derfra selges olje, rørgass og LNG, mest til Europa. Utenfor Norge produserer Equinor olje og gass i blant annet USA, Brasil, Angola, Storbritannia og Canada. I tillegg kommer en kraftvirksomhet med havvind og annen produksjon som fortsatt er liten sammenlignet med olje og gass, og en handelsavdeling som kjøper og selger olje, gass og kraft.\n\nKontantutbyttet vedtas kvartalsvis i amerikanske dollar. Kronebeløpet regnes om etter Norges Banks dollarkurs rundt registreringsdatoen, så en norsk aksjonær kan få et annet beløp i kroner fra kvartal til kvartal selv om utbyttet i dollar står stille. Målet er å øke kvartalsutbyttet per aksje hvert år. Resten av det selskapet vil dele ut, går til tilbakekjøp av aksjer, og omfanget av dem følger olje- og gassprisene og hvor sterk balansen er. Staten deltar i tilbakekjøpene ved at en forholdsmessig del av statens aksjer innløses, slik at eierandelen ligger fast. Aksjene som kjøpes tilbake, slettes, og senere utbytter deles dermed på færre aksjer.",
       "beskrivelse_fakta": "Equinor ASA er et energiselskap med virksomhet i Norge og internasjonalt. Selskapet er organisert i segmentene Leting og produksjon Norge, Leting og produksjon internasjonalt, Leting og produksjon USA, Markedsføring, midtstrøm og prosessering, samt Fornybar energi.",
       "valuta": "NOK",
@@ -281,7 +281,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 16,43 til 19,16 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. Dagens yield på 4,0 % er lavere enn aksjens eget 5-årssnitt på 5,6 %.",
-      "hentet": "2026-12-31T13:41:48Z",
+      "hentet": "2026-12-31T15:45:50Z",
       "annonsert_utland": {
         "belop": 0.39,
         "valuta": "USD",
@@ -439,7 +439,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 9,75 til 16,75 kroner per aksje. Samlet er utbetalingen 1,7-doblet i perioden. For 2026 er det betalt 18,00 kroner per aksje, mot 16,75 kroner for 2025. Dagens yield på 5,6 % ligger over aksjens eget 5-årssnitt på 4,5 %.",
-      "hentet": "2026-12-31T13:41:50Z",
+      "hentet": "2026-12-31T15:45:51Z",
       "ask_status": "ja"
     },
     {
@@ -626,7 +626,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. Dagens yield på 7,0 % ligger nær aksjens eget 5-årssnitt på 6,8 %.",
-      "hentet": "2026-12-31T13:41:52Z",
+      "hentet": "2026-12-31T15:45:53Z",
       "ask_status": "ja"
     },
     {
@@ -781,7 +781,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. Tallene er uten særutbytte, som var 3,00 kroner i 2024 og 6,00 kroner i 2025. Dagens yield på 3,6 % ligger over aksjens eget 5-årssnitt på 2,8 %.",
-      "hentet": "2026-12-31T13:41:54Z",
+      "hentet": "2026-12-31T15:45:54Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 2.0,
       "ask_status": "ja",
@@ -1043,7 +1043,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 7,35 kroner per aksje i 2022 til 6,65 i 2025, og det er satt ned én gang i perioden. Dagens yield på 3,7 % ligger over aksjens eget 5-årssnitt på 2,9 %.",
-      "hentet": "2026-12-31T13:41:56Z",
+      "hentet": "2026-12-31T15:45:55Z",
       "ask_status": "ja"
     },
     {
@@ -1284,7 +1284,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 19,30 til 26,28 kroner per aksje. Nivået har holdt seg jevnt fra år til år. Dagens yield på 7,7 % ligger nær aksjens eget 5-årssnitt på 6,6 %.",
-      "hentet": "2026-12-31T13:41:58Z",
+      "hentet": "2026-12-31T15:45:56Z",
       "ask_status": "ja"
     },
     {
@@ -1443,7 +1443,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 6,85 kroner per aksje i 2022 til 2,25 i 2025, og det er satt ned tre ganger i perioden. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 3,00 kroner per aksje, mot 2,25 kroner for 2025. Dagens yield på 4,5 % ligger nær aksjens eget 5-årssnitt på 5,6 %.",
-      "hentet": "2026-12-31T13:42:00Z",
+      "hentet": "2026-12-31T15:45:58Z",
       "ask_status": "ja"
     },
     {
@@ -1602,7 +1602,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 40,00 kroner per aksje i 2022 til 5,00 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 11,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 22,00 kroner per aksje, mot 5,00 kroner for 2025. Dagens yield på 5,5 % er lavere enn aksjens eget 5-årssnitt på 7,2 %.",
-      "hentet": "2026-12-31T13:42:02Z",
+      "hentet": "2026-12-31T15:45:59Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -1748,7 +1748,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 20,00 til 22,00 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. For 2026 er det betalt 10,00 kroner per aksje, mot 22,00 kroner for 2025. Dagens yield på 1,8 % er lavere enn aksjens eget 5-årssnitt på 4,2 %.",
-      "hentet": "2026-12-31T13:42:04Z",
+      "hentet": "2026-12-31T15:46:00Z",
       "ask_status": "ja"
     },
     {
@@ -1816,7 +1816,7 @@
         ],
         [
           "2022-09-22",
-          1.9039
+          1.9049
         ],
         [
           "2022-12-20",
@@ -1896,7 +1896,7 @@
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
         "2021": 0.0,
-        "2022": 9.3201,
+        "2022": 9.3211,
         "2023": 7.0301,
         "2024": 4.9193,
         "2025": 2.7522
@@ -1906,7 +1906,7 @@
         {
           "ar": 2022,
           "utbytte": 9.32,
-          "yield": 39.29,
+          "yield": 39.3,
           "maaneder": [
             2,
             3,
@@ -1977,7 +1977,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 9,32 kroner per aksje i 2022 til 2,75 i 2025, og det er satt ned tre ganger i perioden. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 6,6 % er lavere enn aksjens eget 4-årssnitt på 25,3 %.",
-      "hentet": "2026-12-31T13:42:06Z",
+      "hentet": "2026-12-31T15:46:02Z",
       "ask_status": "ja"
     },
     {
@@ -2016,16 +2016,16 @@
       ],
       "siste_utbytte": 12.7189,
       "siste_utbytte_dato": "2026-12-03",
-      "utbytte_12m": 34.0357,
+      "utbytte_12m": 34.0425,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-12",
-          "belop": 5.7117
+          "belop": 5.7148
         },
         {
           "ex_dato": "2026-06-11",
-          "belop": 6.7137
+          "belop": 6.7174
         },
         {
           "ex_dato": "2026-09-07",
@@ -2039,91 +2039,91 @@
       "utbetalinger": [
         [
           "2021-03-04",
-          3.407
+          3.4088
         ],
         [
           "2021-05-26",
-          1.8037
+          1.8047
         ],
         [
           "2021-08-31",
-          1.002
+          1.0026
         ],
         [
           "2021-11-19",
-          1.002
+          1.0026
         ],
         [
           "2022-03-04",
-          1.8037
+          1.8047
         ],
         [
           "2022-05-24",
-          3.1063
+          3.108
         ],
         [
           "2022-09-01",
-          2.0041
+          2.0052
         ],
         [
           "2022-11-21",
-          2.5051
+          2.5065
         ],
         [
           "2023-03-03",
-          5.2106
+          5.2135
         ],
         [
           "2023-05-26",
-          9.5194
+          9.5247
         ],
         [
           "2023-09-01",
-          8.1166
+          8.121
         ],
         [
           "2023-11-17",
-          8.0164
+          8.0208
         ],
         [
           "2024-03-05",
-          9.0184
+          9.0234
         ],
         [
           "2024-06-07",
-          10.0205
+          10.0259
         ],
         [
           "2024-09-09",
-          5.8119
+          5.8151
         ],
         [
           "2024-12-11",
-          4.2086
+          4.2109
         ],
         [
           "2025-03-07",
-          4.2086
+          4.2109
         ],
         [
           "2025-05-28",
-          2.8057
+          2.8073
         ],
         [
           "2025-09-04",
-          2.2045
+          2.2057
         ],
         [
           "2025-12-11",
-          4.0082
+          4.0104
         ],
         [
           "2026-03-12",
-          5.7117
+          5.7148
         ],
         [
           "2026-06-11",
-          6.7137
+          6.7174
         ],
         [
           "2026-09-07",
@@ -2138,11 +2138,11 @@
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
-        "2021": 7.2147,
-        "2022": 9.4192,
-        "2023": 30.863,
-        "2024": 29.0593,
-        "2025": 13.227
+        "2021": 7.2187,
+        "2022": 9.4244,
+        "2023": 30.8799,
+        "2024": 29.0753,
+        "2025": 13.2343
       },
       "utbytte_forste_ar": 2014,
       "historiske_utbytter": [
@@ -2159,7 +2159,7 @@
         },
         {
           "ar": 2023,
-          "utbytte": 30.86,
+          "utbytte": 30.88,
           "yield": 12.57,
           "maaneder": [
             3,
@@ -2170,8 +2170,8 @@
         },
         {
           "ar": 2024,
-          "utbytte": 29.06,
-          "yield": 11.83,
+          "utbytte": 29.08,
+          "yield": 11.84,
           "maaneder": [
             3,
             6,
@@ -2208,7 +2208,7 @@
         9,
         12
       ],
-      "snitt_yield_5ar": 7.31,
+      "snitt_yield_5ar": 7.32,
       "snitt_yield_ar": 5,
       "beskrivelse": "BW LPG eier og driver svært store gasstankskip, såkalte VLGC-er, som frakter flytende propan og butan over lange havstrekninger. Selskapet omtaler seg selv som verdens største eier og operatør av slike skip. Historien går tilbake til Bergesen-rederiet i Stavanger, som kom inn i gassfrakt i 1978. Sohmen-familien kjøpte flertallet i Bergesen i 2003, og virksomheten ble til BW. LPG-delen ble skilt ut og notert på Oslo Børs i 2013. I 2024 kom aksjen også på børsen i New York, selskapet flyttet sitt juridiske hjemsted fra Bermuda til Singapore, og det kjøpte tolv skip fra Avance Gas. BW Group er fortsatt største aksjonær.\n\nEn stor del av flåten kan gå på LPG som drivstoff. Ved siden av rederiet har BW LPG en handelsdel, Product Services, som kjøper og selger LPG-laster og sikrer prisene med derivater. Den lever av prisforskjeller mellom markeder, og det regnskapsførte resultatet kan svinge kraftig fra kvartal til kvartal fordi åpne posisjoner verdsettes til dagens priser. Selskapet eier også flertallet i BW LPG India, som frakter gass i indisk farvann.\n\nUtbyttet kommer hvert kvartal og regnes av overskuddet i shippingdelen, ikke av handelsdelen. Retningslinjen er halvparten av dette overskuddet, økt til tre firedeler eller hele overskuddet når netto gjeldsgrad er lav nok. Handelsdelen teller bare med gjennom det den sender videre til morselskapet. Styret kan dessuten justere for ekstraordinære poster, som gevinster når eldre skip selges. Utbyttet fastsettes i dollar og regnes om til kroner for aksjonærene på Oslo Børs, så kronebeløpet beveger seg også med valutakursen. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 37 milliarder kroner.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 8 år på rad. Direkteavkastningen er 5,4 %, og 5-årssnittet på 7,3 % plasserer BWLPG blant de solid-yielding aksjene i sin sektor. Utbetalingsgraden på 30 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 16,4 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 34,04 NOK per aksje i 2026, lavest 9,42 NOK i 2022.",
       "beskrivelse_intro": "BW LPG eier og driver svært store gasstankskip, såkalte VLGC-er, som frakter flytende propan og butan over lange havstrekninger. Selskapet omtaler seg selv som verdens største eier og operatør av slike skip. Historien går tilbake til Bergesen-rederiet i Stavanger, som kom inn i gassfrakt i 1978. Sohmen-familien kjøpte flertallet i Bergesen i 2003, og virksomheten ble til BW. LPG-delen ble skilt ut og notert på Oslo Børs i 2013. I 2024 kom aksjen også på børsen i New York, selskapet flyttet sitt juridiske hjemsted fra Bermuda til Singapore, og det kjøpte tolv skip fra Avance Gas. BW Group er fortsatt største aksjonær.\n\nEn stor del av flåten kan gå på LPG som drivstoff. Ved siden av rederiet har BW LPG en handelsdel, Product Services, som kjøper og selger LPG-laster og sikrer prisene med derivater. Den lever av prisforskjeller mellom markeder, og det regnskapsførte resultatet kan svinge kraftig fra kvartal til kvartal fordi åpne posisjoner verdsettes til dagens priser. Selskapet eier også flertallet i BW LPG India, som frakter gass i indisk farvann.\n\nUtbyttet kommer hvert kvartal og regnes av overskuddet i shippingdelen, ikke av handelsdelen. Retningslinjen er halvparten av dette overskuddet, økt til tre firedeler eller hele overskuddet når netto gjeldsgrad er lav nok. Handelsdelen teller bare med gjennom det den sender videre til morselskapet. Styret kan dessuten justere for ekstraordinære poster, som gevinster når eldre skip selges. Utbyttet fastsettes i dollar og regnes om til kroner for aksjonærene på Oslo Børs, så kronebeløpet beveger seg også med valutakursen.",
@@ -2218,7 +2218,7 @@
       "inkorporeringsland": "Singapore",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 9,42 til 13,23 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 3,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 13,9 % ligger over aksjens eget 5-årssnitt på 7,3 %.",
-      "hentet": "2026-12-31T13:42:07Z",
+      "hentet": "2026-12-31T15:46:03Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
@@ -2382,7 +2382,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,06 til 4,40 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,8 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 5,70 kroner per aksje, mot 4,40 kroner for 2025. Dagens yield på 0,5 % er lavere enn aksjens eget 5-årssnitt på 0,7 %.",
-      "hentet": "2026-12-31T13:42:09Z",
+      "hentet": "2026-12-31T15:46:04Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 3.5,
       "ask_status": "ja"
@@ -2432,7 +2432,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:42:11Z",
+      "hentet": "2026-12-31T15:46:05Z",
       "ask_status": "ja"
     },
     {
@@ -2444,8 +2444,8 @@
       "52u_hoy": 574.2,
       "52u_lav": 207.1,
       "markedsverdi_mrd": 121.7,
-      "utbytte_per_aksje": 75.85,
-      "utbytte_yield": 13.87,
+      "utbytte_per_aksje": 75.89,
+      "utbytte_yield": 13.88,
       "utbytte_vekst_5ar": 0.0,
       "payout_ratio": 83.5,
       "pe_ratio": 6.02,
@@ -2479,96 +2479,96 @@
         2025,
         2026
       ],
-      "siste_utbytte": 23.848,
+      "siste_utbytte": 23.8594,
       "siste_utbytte_dato": "2026-12-08",
-      "utbytte_12m": 83.8687,
+      "utbytte_12m": 83.909,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-11",
-          "belop": 10.3208
+          "belop": 10.3257
         },
         {
           "ex_dato": "2026-06-11",
-          "belop": 15.5312
+          "belop": 15.5387
         },
         {
           "ex_dato": "2026-09-17",
-          "belop": 34.1687
+          "belop": 34.1852
         },
         {
           "ex_dato": "2026-12-08",
-          "belop": 23.848
+          "belop": 23.8594
         }
       ],
       "utbetalinger": [
         [
           "2022-09-15",
-          1.503
+          1.5037
         ],
         [
           "2023-03-15",
-          10.7216
+          10.7267
         ],
         [
           "2023-06-15",
-          7.0141
+          7.0175
         ],
         [
           "2023-09-14",
-          8.0161
+          8.02
         ],
         [
           "2023-12-14",
-          3.006
+          3.0075
         ],
         [
           "2024-03-14",
-          3.7075
+          3.7092
         ],
         [
           "2024-06-13",
-          6.2125
+          6.2155
         ],
         [
           "2024-09-12",
-          6.2125
+          6.2155
         ],
         [
           "2024-12-10",
-          3.4069
+          3.4085
         ],
         [
           "2025-03-13",
-          2.004
+          2.005
         ],
         [
           "2025-06-11",
-          1.8036
+          1.8045
         ],
         [
           "2025-09-11",
-          3.6073
+          3.609
         ],
         [
           "2025-12-11",
-          1.9038
+          1.9047
         ],
         [
           "2026-03-11",
-          10.3208
+          10.3257
         ],
         [
           "2026-06-11",
-          15.5312
+          15.5387
         ],
         [
           "2026-09-17",
-          34.1687
+          34.1852
         ],
         [
           "2026-12-08",
-          23.848
+          23.8594
         ]
       ],
       "utbytte_runde": [],
@@ -2576,24 +2576,24 @@
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
         "2021": 0.0,
-        "2022": 1.503,
-        "2023": 28.7578,
-        "2024": 19.5393,
-        "2025": 9.3187
+        "2022": 1.5037,
+        "2023": 28.7717,
+        "2024": 19.5487,
+        "2025": 9.3232
       },
       "utbytte_forste_ar": 2001,
       "historiske_utbytter": [
         {
           "ar": 2022,
           "utbytte": 1.5,
-          "yield": 0.27,
+          "yield": 0.28,
           "maaneder": [
             9
           ]
         },
         {
           "ar": 2023,
-          "utbytte": 28.76,
+          "utbytte": 28.77,
           "yield": 5.26,
           "maaneder": [
             3,
@@ -2604,8 +2604,8 @@
         },
         {
           "ar": 2024,
-          "utbytte": 19.54,
-          "yield": 3.57,
+          "utbytte": 19.55,
+          "yield": 3.58,
           "maaneder": [
             3,
             6,
@@ -2616,7 +2616,7 @@
         {
           "ar": 2025,
           "utbytte": 9.32,
-          "yield": 1.7,
+          "yield": 1.71,
           "maaneder": [
             3,
             6,
@@ -2626,8 +2626,8 @@
         },
         {
           "ar": 2026,
-          "utbytte": 83.87,
-          "yield": 15.34,
+          "utbytte": 83.91,
+          "yield": 15.35,
           "maaneder": [
             3,
             6,
@@ -2644,7 +2644,7 @@
       ],
       "snitt_yield_5ar": 2.16,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Frontline eier tankskip for råolje og oljeprodukter i tre størrelser, fra de svære VLCC-ene ned til LR2/Aframax. Selskapet er registrert på Kypros, men den daglige driften ledes fra Oslo av Frontline Management AS. Juridisk hjemsted ble flyttet fra Bermuda til Kypros i desember 2022. Aksjen handles både i Oslo og i New York, og største aksjonær er Hemen Holding, som eies gjennom truster John Fredriksen har opprettet for familien sin.\n\nDet meste av flåten går i spotmarkedet, der inntekten følger dagraten tur for tur. I perioder med høye rater låser Frontline inn en del av inntekten ved å leie ut skip på tidscerteparti. Det gjorde selskapet med ettårige avtaler for flere VLCC-er i januar 2026, og med to- og treårige avtaler sommeren etter. Samtidig fornyes flåten. Tidlig i 2026 solgte Frontline flere av sine eldste VLCC-er og kjøpte nybyggkontrakter for moderne skip med scrubber fra et selskap tilknyttet Hemen. Kjøpet finansieres med kontanter og nye lån, og gevinsten fra salget av gamle skip er en engangspost.\n\nMålet er et kvartalsvis utbytte lik eller nær det justerte resultatet per aksje. Dermed speiler utbyttet fraktmarkedet nesten direkte og kan svinge kraftig fra ett kvartal til det neste. Salgsgevinster kan også gå rett tilbake til aksjonærene: etter salget av to VLCC-er høsten 2026 kom et engangsutbytte på toppen av kvartalsutbyttet. Utbyttet fastsettes i dollar. Lån finansierer en stor del av flåten, og renter og avdrag kommer før utdelingen. I 2026 forhandlet selskapet ned rentemarginen på flere av lånene. Selskapet er notert på Oslo Børs med en markedsverdi på rundt 122 milliarder kroner og er ett av de største børsnoterte selskapene i Norge.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 5 år på rad. Direkteavkastningen er 1,7 %, og 5-årssnittet på 2,2 % plasserer FRO i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 10 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 83,87 NOK per aksje i 2026, lavest 1,50 NOK i 2022.",
+      "beskrivelse": "Frontline eier tankskip for råolje og oljeprodukter i tre størrelser, fra de svære VLCC-ene ned til LR2/Aframax. Selskapet er registrert på Kypros, men den daglige driften ledes fra Oslo av Frontline Management AS. Juridisk hjemsted ble flyttet fra Bermuda til Kypros i desember 2022. Aksjen handles både i Oslo og i New York, og største aksjonær er Hemen Holding, som eies gjennom truster John Fredriksen har opprettet for familien sin.\n\nDet meste av flåten går i spotmarkedet, der inntekten følger dagraten tur for tur. I perioder med høye rater låser Frontline inn en del av inntekten ved å leie ut skip på tidscerteparti. Det gjorde selskapet med ettårige avtaler for flere VLCC-er i januar 2026, og med to- og treårige avtaler sommeren etter. Samtidig fornyes flåten. Tidlig i 2026 solgte Frontline flere av sine eldste VLCC-er og kjøpte nybyggkontrakter for moderne skip med scrubber fra et selskap tilknyttet Hemen. Kjøpet finansieres med kontanter og nye lån, og gevinsten fra salget av gamle skip er en engangspost.\n\nMålet er et kvartalsvis utbytte lik eller nær det justerte resultatet per aksje. Dermed speiler utbyttet fraktmarkedet nesten direkte og kan svinge kraftig fra ett kvartal til det neste. Salgsgevinster kan også gå rett tilbake til aksjonærene: etter salget av to VLCC-er høsten 2026 kom et engangsutbytte på toppen av kvartalsutbyttet. Utbyttet fastsettes i dollar. Lån finansierer en stor del av flåten, og renter og avdrag kommer før utdelingen. I 2026 forhandlet selskapet ned rentemarginen på flere av lånene. Selskapet er notert på Oslo Børs med en markedsverdi på rundt 122 milliarder kroner og er ett av de største børsnoterte selskapene i Norge.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 5 år på rad. Direkteavkastningen er 1,7 %, og 5-årssnittet på 2,2 % plasserer FRO i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 10 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 83,91 NOK per aksje i 2026, lavest 1,50 NOK i 2022.",
       "beskrivelse_intro": "Frontline eier tankskip for råolje og oljeprodukter i tre størrelser, fra de svære VLCC-ene ned til LR2/Aframax. Selskapet er registrert på Kypros, men den daglige driften ledes fra Oslo av Frontline Management AS. Juridisk hjemsted ble flyttet fra Bermuda til Kypros i desember 2022. Aksjen handles både i Oslo og i New York, og største aksjonær er Hemen Holding, som eies gjennom truster John Fredriksen har opprettet for familien sin.\n\nDet meste av flåten går i spotmarkedet, der inntekten følger dagraten tur for tur. I perioder med høye rater låser Frontline inn en del av inntekten ved å leie ut skip på tidscerteparti. Det gjorde selskapet med ettårige avtaler for flere VLCC-er i januar 2026, og med to- og treårige avtaler sommeren etter. Samtidig fornyes flåten. Tidlig i 2026 solgte Frontline flere av sine eldste VLCC-er og kjøpte nybyggkontrakter for moderne skip med scrubber fra et selskap tilknyttet Hemen. Kjøpet finansieres med kontanter og nye lån, og gevinsten fra salget av gamle skip er en engangspost.\n\nMålet er et kvartalsvis utbytte lik eller nær det justerte resultatet per aksje. Dermed speiler utbyttet fraktmarkedet nesten direkte og kan svinge kraftig fra ett kvartal til det neste. Salgsgevinster kan også gå rett tilbake til aksjonærene: etter salget av to VLCC-er høsten 2026 kom et engangsutbytte på toppen av kvartalsutbyttet. Utbyttet fastsettes i dollar. Lån finansierer en stor del av flåten, og renter og avdrag kommer før utdelingen. I 2026 forhandlet selskapet ned rentemarginen på flere av lånene.",
       "beskrivelse_fakta": "Frontline plc er et rederi som eier og driver råolje- og produkttankere globalt, herunder svært store råoljetankere (VLCC), Suezmax-tankere og LR2/Aframax-tankere. Per 31. desember 2025 opererte selskapet 80 fartøy, fordelt på 41 VLCC-er, 21 Suezmax-tankere og 18 LR2/Aframax-tankere. Frontline driver også befraktning samt kjøp og salg av fartøy. Selskapet ble stiftet i 1985 og har base i Limassol på Kypros.",
       "valuta": "NOK",
@@ -2652,7 +2652,7 @@
       "inkorporeringsland": "Kypros",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 1,50 til 9,32 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 19,2 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 13,9 % ligger over aksjens eget 5-årssnitt på 2,2 %.",
-      "hentet": "2026-12-31T13:42:15Z",
+      "hentet": "2026-12-31T15:46:08Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 8.02,
       "ask_status": "ja"
@@ -2815,7 +2815,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 10,40 kroner per aksje i 2022 til 8,75 i 2025, og det er satt ned to ganger i perioden. Dagens yield på 4,5 % ligger nær aksjens eget 5-årssnitt på 4,0 %.",
-      "hentet": "2026-12-31T13:42:17Z",
+      "hentet": "2026-12-31T15:46:09Z",
       "ask_status": "ja"
     },
     {
@@ -2969,7 +2969,7 @@
       "inkorporeringsland": "Luxembourg",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 1,00 til 13,00 kroner per aksje. Veksten er kraftig: siste år er 13,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 3,1 % ligger over aksjens eget 5-årssnitt på 1,3 %.",
-      "hentet": "2026-12-31T13:42:19Z",
+      "hentet": "2026-12-31T15:46:11Z",
       "ask_status": "ja",
       "hendelse": {
         "type": "fusjon",
@@ -3156,7 +3156,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 4,00 til 20,00 kroner per aksje. Veksten er kraftig: siste år er 5,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 2,8 % ligger over aksjens eget 5-årssnitt på 1,0 %.",
-      "hentet": "2026-12-31T13:42:21Z",
+      "hentet": "2026-12-31T15:46:12Z",
       "ask_status": "ja"
     },
     {
@@ -3252,7 +3252,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:42:23Z",
+      "hentet": "2026-12-31T15:46:13Z",
       "ask_status": "ja"
     },
     {
@@ -3398,7 +3398,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 4,50 til 6,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Dagens yield på 7,2 % ligger over aksjens eget 5-årssnitt på 5,4 %.",
-      "hentet": "2026-12-31T13:42:24Z",
+      "hentet": "2026-12-31T15:46:14Z",
       "ask_status": "ja"
     },
     {
@@ -3550,7 +3550,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. Dagens yield på 5,7 % ligger nær aksjens eget 5-årssnitt på 5,5 %.",
-      "hentet": "2026-12-31T13:42:26Z",
+      "hentet": "2026-12-31T15:46:16Z",
       "ask_status": "ja"
     },
     {
@@ -3693,7 +3693,7 @@
       "inkorporeringsland": "Færøyene",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,70 til 13,37 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 5,06 kroner per aksje, mot 13,37 kroner for 2025. Dagens yield på 1,2 % er lavere enn aksjens eget 5-årssnitt på 2,6 %.",
-      "hentet": "2026-12-31T13:42:28Z",
+      "hentet": "2026-12-31T15:46:17Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -3705,10 +3705,10 @@
       "52u_hoy": 106.0,
       "52u_lav": 51.7,
       "markedsverdi_mrd": 49.4,
-      "utbytte_per_aksje": 9.66,
-      "utbytte_yield": 10.46,
+      "utbytte_per_aksje": 9.67,
+      "utbytte_yield": 10.47,
       "utbytte_vekst_5ar": 0.0,
-      "payout_ratio": 68.7,
+      "payout_ratio": 68.8,
       "pe_ratio": 6.57,
       "pb_ratio": 1.6,
       "eps_12m": 14.06,
@@ -3725,130 +3725,130 @@
         2025,
         2026
       ],
-      "siste_utbytte": 5.0127,
+      "siste_utbytte": 5.0157,
       "siste_utbytte_dato": "2026-09-07",
-      "utbytte_12m": 9.6607,
+      "utbytte_12m": 9.6664,
       "utbytte_12m_antall": 3,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-05",
-          "belop": 1.7654
+          "belop": 1.7665
         },
         {
           "ex_dato": "2026-06-03",
-          "belop": 2.8826
+          "belop": 2.8843
         },
         {
           "ex_dato": "2026-09-07",
-          "belop": 5.0127
+          "belop": 5.0157
         }
       ],
       "utbetalinger": [
         [
           "2022-05-27",
-          0.2104
+          0.2105
         ],
         [
           "2022-09-01",
-          1.8656
+          1.8667
         ],
         [
           "2022-11-25",
-          2.8064
+          2.8081
         ],
         [
           "2023-03-03",
-          3.1631
+          3.165
         ],
         [
           "2023-05-25",
-          3.0499
+          3.0517
         ],
         [
           "2023-08-31",
-          2.5329
+          2.5344
         ],
         [
           "2023-11-23",
-          2.0359
+          2.0372
         ],
         [
           "2024-03-11",
-          2.4357
+          2.4372
         ],
         [
           "2024-05-22",
-          3.4497
+          3.4517
         ],
         [
           "2024-09-02",
-          4.0568
+          4.0593
         ],
         [
           "2024-12-05",
-          3.7973
+          3.7996
         ],
         [
           "2025-03-06",
-          0.2946
+          0.2947
         ],
         [
           "2025-05-22",
-          1.017
+          1.0176
         ],
         [
           "2025-09-03",
-          1.2123
+          1.2131
         ],
         [
           "2025-12-08",
-          1.4728
+          1.4737
         ],
         [
           "2026-03-05",
-          1.7654
+          1.7665
         ],
         [
           "2026-06-03",
-          2.8826
+          2.8843
         ],
         [
           "2026-09-07",
-          5.0127
+          5.0157
         ]
       ],
       "utbytte_runde": [
         {
           "ex_dato": "2025-12-08",
-          "belop": 1.4728
+          "belop": 1.4737
         },
         {
           "ex_dato": "2026-03-05",
-          "belop": 1.7654
+          "belop": 1.7665
         },
         {
           "ex_dato": "2026-06-03",
-          "belop": 2.8826
+          "belop": 2.8843
         },
         {
           "ex_dato": "2026-09-07",
-          "belop": 5.0127
+          "belop": 5.0157
         }
       ],
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
         "2021": 0.0,
-        "2022": 4.8824,
-        "2023": 10.7818,
-        "2024": 13.7396,
-        "2025": 3.9967
+        "2022": 4.8854,
+        "2023": 10.7883,
+        "2024": 13.7478,
+        "2025": 3.9991
       },
       "utbytte_forste_ar": 2020,
       "historiske_utbytter": [
         {
           "ar": 2022,
-          "utbytte": 4.88,
+          "utbytte": 4.89,
           "yield": 5.29,
           "maaneder": [
             5,
@@ -3858,8 +3858,8 @@
         },
         {
           "ar": 2023,
-          "utbytte": 10.78,
-          "yield": 11.67,
+          "utbytte": 10.79,
+          "yield": 11.68,
           "maaneder": [
             3,
             5,
@@ -3869,8 +3869,8 @@
         },
         {
           "ar": 2024,
-          "utbytte": 13.74,
-          "yield": 14.88,
+          "utbytte": 13.75,
+          "yield": 14.89,
           "maaneder": [
             3,
             5,
@@ -3891,8 +3891,8 @@
         },
         {
           "ar": 2026,
-          "utbytte": 9.66,
-          "yield": 10.46,
+          "utbytte": 9.67,
+          "yield": 10.47,
           "maaneder": [
             3,
             6,
@@ -3906,17 +3906,17 @@
         9,
         12
       ],
-      "snitt_yield_5ar": 7.23,
+      "snitt_yield_5ar": 7.24,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Hafnia eier og driver produkttankskip som frakter bensin, diesel, flydrivstoff og andre raffinerte oljeprodukter, i tillegg til vegetabilske oljer og enkle kjemikalier. Selskapet fikk dagens form i 2019, da Hafnia Tankers og BW Tankers ble slått sammen. Aksjen kom på Oslo Axess samme høst, ble flyttet til Oslo Børs i 2020 og handles i dag også i New York. Hovedkontoret ligger i Singapore, og i 2024 flyttet selskapet også sitt juridiske hjemsted dit fra Bermuda. Største eier er BW Group, som kontrolleres av familien Sohmen.\n\nEn stor del av flåten går i spotmarkedet eller i pooler som Hafnia selv driver, der også skip eid av andre rederier seiler. Det gir honorarer for poolforvaltning og drivstoffinnkjøp ved siden av fraktinntektene, men resultatet følger likevel dagens rater tett. Fra slutten av 2025 har Hafnia også bygget opp en stor minoritetspost i TORM, et annet produkttankrederi, og selskapet har sagt at det ser logikken i konsolidering i bransjen.\n\nUtbyttet kommer hvert kvartal og er en fast andel av nettoresultatet, justert for ekstraordinære poster. Hvor stor andelen er, avhenger av gjelden. Jo lavere netto belåning målt mot verdien av skipene og TORM-aksjene, jo mer av overskuddet deles ut, fra halvparten når gjelden er høy til ni tideler når den er lav. Utbyttet svinger dermed både med fraktratene og med skipsverdiene. Fra 2027 regnes også forpliktelser til nybygg inn i belåningen. Utbyttet fastsettes i dollar, så beløpet i kroner beveger seg med valutakursen, og låneavtalene kan stanse utdelinger hvis vilkårene i dem brytes. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 49 milliarder kroner.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 5 år på rad. Direkteavkastningen er 4,3 %, og 5-årssnittet på 7,2 % plasserer HAFNI blant de solid-yielding aksjene i sin sektor. Utbetalingsgraden på 28 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 13,74 NOK per aksje i 2024, lavest 4,00 NOK i 2025.",
+      "beskrivelse": "Hafnia eier og driver produkttankskip som frakter bensin, diesel, flydrivstoff og andre raffinerte oljeprodukter, i tillegg til vegetabilske oljer og enkle kjemikalier. Selskapet fikk dagens form i 2019, da Hafnia Tankers og BW Tankers ble slått sammen. Aksjen kom på Oslo Axess samme høst, ble flyttet til Oslo Børs i 2020 og handles i dag også i New York. Hovedkontoret ligger i Singapore, og i 2024 flyttet selskapet også sitt juridiske hjemsted dit fra Bermuda. Største eier er BW Group, som kontrolleres av familien Sohmen.\n\nEn stor del av flåten går i spotmarkedet eller i pooler som Hafnia selv driver, der også skip eid av andre rederier seiler. Det gir honorarer for poolforvaltning og drivstoffinnkjøp ved siden av fraktinntektene, men resultatet følger likevel dagens rater tett. Fra slutten av 2025 har Hafnia også bygget opp en stor minoritetspost i TORM, et annet produkttankrederi, og selskapet har sagt at det ser logikken i konsolidering i bransjen.\n\nUtbyttet kommer hvert kvartal og er en fast andel av nettoresultatet, justert for ekstraordinære poster. Hvor stor andelen er, avhenger av gjelden. Jo lavere netto belåning målt mot verdien av skipene og TORM-aksjene, jo mer av overskuddet deles ut, fra halvparten når gjelden er høy til ni tideler når den er lav. Utbyttet svinger dermed både med fraktratene og med skipsverdiene. Fra 2027 regnes også forpliktelser til nybygg inn i belåningen. Utbyttet fastsettes i dollar, så beløpet i kroner beveger seg med valutakursen, og låneavtalene kan stanse utdelinger hvis vilkårene i dem brytes. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 49 milliarder kroner.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 5 år på rad. Direkteavkastningen er 4,3 %, og 5-årssnittet på 7,2 % plasserer HAFNI blant de solid-yielding aksjene i sin sektor. Utbetalingsgraden på 28 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 13,75 NOK per aksje i 2024, lavest 4,00 NOK i 2025.",
       "beskrivelse_intro": "Hafnia eier og driver produkttankskip som frakter bensin, diesel, flydrivstoff og andre raffinerte oljeprodukter, i tillegg til vegetabilske oljer og enkle kjemikalier. Selskapet fikk dagens form i 2019, da Hafnia Tankers og BW Tankers ble slått sammen. Aksjen kom på Oslo Axess samme høst, ble flyttet til Oslo Børs i 2020 og handles i dag også i New York. Hovedkontoret ligger i Singapore, og i 2024 flyttet selskapet også sitt juridiske hjemsted dit fra Bermuda. Største eier er BW Group, som kontrolleres av familien Sohmen.\n\nEn stor del av flåten går i spotmarkedet eller i pooler som Hafnia selv driver, der også skip eid av andre rederier seiler. Det gir honorarer for poolforvaltning og drivstoffinnkjøp ved siden av fraktinntektene, men resultatet følger likevel dagens rater tett. Fra slutten av 2025 har Hafnia også bygget opp en stor minoritetspost i TORM, et annet produkttankrederi, og selskapet har sagt at det ser logikken i konsolidering i bransjen.\n\nUtbyttet kommer hvert kvartal og er en fast andel av nettoresultatet, justert for ekstraordinære poster. Hvor stor andelen er, avhenger av gjelden. Jo lavere netto belåning målt mot verdien av skipene og TORM-aksjene, jo mer av overskuddet deles ut, fra halvparten når gjelden er høy til ni tideler når den er lav. Utbyttet svinger dermed både med fraktratene og med skipsverdiene. Fra 2027 regnes også forpliktelser til nybygg inn i belåningen. Utbyttet fastsettes i dollar, så beløpet i kroner beveger seg med valutakursen, og låneavtalene kan stanse utdelinger hvis vilkårene i dem brytes.",
       "beskrivelse_fakta": "Hafnia Limited eier og driver produkttankere for oljeprodukter, med base på Bermuda. Virksomheten er delt i segmentene Long Range II, Long Range I, Medium Range, Handy size og Spesialiserte fartøy. Selskapet frakter rene og urene raffinerte oljeprodukter, vegetabilsk olje og enkle kjemikalier for nasjonale og internasjonale oljeselskaper, kjemikalieselskaper samt handels- og forsyningsselskaper, og opererer 207 fartøy. Hafnia leverer også skipseie, skipsforvaltning, investerings- og forvaltningstjenester, selskapsstøtte, agenturtjenester og befraktning.",
       "valuta": "NOK",
       "ask_egnet": false,
       "inkorporeringsland": "Singapore",
       "data_kilde": "yahoo",
-      "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 4,88 kroner per aksje i 2022 til 4,00 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 10,5 % ligger over aksjens eget 5-årssnitt på 7,2 %.",
-      "hentet": "2026-12-31T13:42:32Z",
+      "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 4,89 kroner per aksje i 2022 til 4,00 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 10,5 % ligger over aksjens eget 5-årssnitt på 7,2 %.",
+      "hentet": "2026-12-31T15:46:19Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos",
       "hendelse": {
@@ -4082,7 +4082,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 7,50 til 12,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,9 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 13,50 kroner per aksje, mot 12,50 kroner for 2025. Dagens yield på 6,0 % ligger over aksjens eget 5-årssnitt på 3,8 %.",
-      "hentet": "2026-12-31T13:42:34Z",
+      "hentet": "2026-12-31T15:46:21Z",
       "ask_status": "ja"
     },
     {
@@ -4223,7 +4223,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 6,00 til 10,30 kroner per aksje. Samlet er utbetalingen 1,7-doblet i perioden. For 2026 er det betalt 12,70 kroner per aksje, mot 10,30 kroner for 2025. Dagens yield på 6,2 % ligger over aksjens eget 5-årssnitt på 3,5 %.",
-      "hentet": "2026-12-31T13:42:36Z",
+      "hentet": "2026-12-31T15:46:22Z",
       "ask_status": "ja"
     },
     {
@@ -4402,7 +4402,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 10,50 kroner per aksje i 2022 til 9,00 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 4,8 % ligger over aksjens eget 5-årssnitt på 3,5 %.",
-      "hentet": "2026-12-31T13:42:38Z",
+      "hentet": "2026-12-31T15:46:23Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -4459,11 +4459,11 @@
       "utbetalinger": [
         [
           "2023-09-01",
-          0.6011
+          0.6016
         ],
         [
           "2023-11-10",
-          0.6011
+          0.6016
         ],
         [
           "2024-03-01",
@@ -4520,7 +4520,7 @@
       "utbytte_per_ar": {
         "2021": 0.0,
         "2022": 0.0,
-        "2023": 1.2022,
+        "2023": 1.2031,
         "2024": 2.5732,
         "2025": 6.828
       },
@@ -4585,7 +4585,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2023–2025, fra 1,20 til 6,83 kroner per aksje. Veksten er kraftig: siste år er 5,7 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 8,4 % ligger over aksjens eget 5-årssnitt på 1,9 %.",
-      "hentet": "2026-12-31T13:42:41Z",
+      "hentet": "2026-12-31T15:46:25Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
@@ -4741,7 +4741,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 7,00 til 9,00 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 11,25 kroner per aksje, mot 9,00 kroner for 2025. Dagens yield på 4,5 % ligger over aksjens eget 5-årssnitt på 3,0 %.",
-      "hentet": "2026-12-31T13:42:43Z",
+      "hentet": "2026-12-31T15:46:26Z",
       "ask_status": "ja"
     },
     {
@@ -4920,7 +4920,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 29,00 til 53,00 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 5,6 % ligger over aksjens eget 5-årssnitt på 2,9 %.",
-      "hentet": "2026-12-31T13:42:45Z",
+      "hentet": "2026-12-31T15:46:27Z",
       "ask_status": "ja"
     },
     {
@@ -4933,7 +4933,7 @@
       "52u_lav": 37.55,
       "markedsverdi_mrd": 8.6,
       "utbytte_per_aksje": 3.71,
-      "utbytte_yield": 7.86,
+      "utbytte_yield": 7.87,
       "utbytte_vekst_5ar": 23.7,
       "payout_ratio": 0,
       "pe_ratio": 0.0,
@@ -4958,135 +4958,135 @@
         2025,
         2026
       ],
-      "siste_utbytte": 0.6261,
+      "siste_utbytte": 0.6266,
       "siste_utbytte_dato": "2026-11-30",
-      "utbytte_12m": 3.7117,
+      "utbytte_12m": 3.7144,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-04",
-          "belop": 1.8333
+          "belop": 1.8347
         },
         {
           "ex_dato": "2026-05-21",
-          "belop": 0.6261
+          "belop": 0.6266
         },
         {
           "ex_dato": "2026-08-27",
-          "belop": 0.6261
+          "belop": 0.6266
         },
         {
           "ex_dato": "2026-11-30",
-          "belop": 0.6261
+          "belop": 0.6266
         }
       ],
       "utbetalinger": [
         [
           "2021-02-25",
-          0.3506
+          0.3509
         ],
         [
           "2021-06-01",
-          0.3506
+          0.3509
         ],
         [
           "2021-08-31",
-          0.3506
+          0.3509
         ],
         [
           "2021-11-26",
-          0.3506
+          0.3509
         ],
         [
           "2022-03-08",
-          0.3506
+          0.3509
         ],
         [
           "2022-06-08",
-          0.3506
+          0.3509
         ],
         [
           "2022-08-31",
-          0.3506
+          0.3509
         ],
         [
           "2022-11-22",
-          0.3506
+          0.3509
         ],
         [
           "2023-03-02",
-          0.3506
+          0.3509
         ],
         [
           "2023-05-26",
-          0.3506
+          0.3509
         ],
         [
           "2023-08-30",
-          0.3506
+          0.3509
         ],
         [
           "2023-11-20",
-          0.3506
+          0.3509
         ],
         [
           "2024-03-04",
-          0.8816
+          0.8822
         ],
         [
           "2024-05-28",
-          0.6261
+          0.6266
         ],
         [
           "2024-09-03",
-          0.6261
+          0.6266
         ],
         [
           "2024-11-19",
-          0.6261
+          0.6266
         ],
         [
           "2025-03-03",
-          1.4025
+          1.4036
         ],
         [
           "2025-06-04",
-          0.6261
+          0.6266
         ],
         [
           "2025-09-02",
-          0.6261
+          0.6266
         ],
         [
           "2025-11-19",
-          0.6261
+          0.6266
         ],
         [
           "2026-03-04",
-          1.8333
+          1.8347
         ],
         [
           "2026-05-21",
-          0.6261
+          0.6266
         ],
         [
           "2026-08-27",
-          0.6261
+          0.6266
         ],
         [
           "2026-11-30",
-          0.6261
+          0.6266
         ]
       ],
       "utbytte_runde": [],
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
-        "2021": 1.4025,
-        "2022": 1.4025,
-        "2023": 1.4025,
-        "2024": 2.76,
-        "2025": 3.2809
+        "2021": 1.4036,
+        "2022": 1.4036,
+        "2023": 1.4036,
+        "2024": 2.762,
+        "2025": 3.2833
       },
       "utbytte_forste_ar": 2011,
       "historiske_utbytter": [
@@ -5126,7 +5126,7 @@
         {
           "ar": 2025,
           "utbytte": 3.28,
-          "yield": 6.95,
+          "yield": 6.96,
           "maaneder": [
             3,
             6,
@@ -5137,7 +5137,7 @@
         {
           "ar": 2026,
           "utbytte": 3.71,
-          "yield": 7.86,
+          "yield": 7.87,
           "maaneder": [
             3,
             5,
@@ -5152,7 +5152,7 @@
         8,
         11
       ],
-      "snitt_yield_5ar": 4.34,
+      "snitt_yield_5ar": 4.35,
       "snitt_yield_ar": 5,
       "beskrivelse": "BW Offshore eier og driver flytende produksjonsskip, såkalte FPSO-er, for oljeselskaper. Selskapet er registrert på Bermuda, og rederigruppen BW Group er største eier. Flåten i drift er liten, så hvert skip betyr mye. BW Catcher produserer for Harbour Energy på britisk sokkel og har kontrakt ut 2030. BW Adolo ligger i Gabon for BW Energy, et annet selskap i BW-gruppen. BW Opal produserer gass for Santos på Barossa-feltet utenfor Australia. Ved siden av eier BW Offshore det meste av BW Ideol, som utvikler flytende fundamenter for havvind, og har sammen med BW Group startet BW Elara, som skal bygge flytende anlegg for avsalting av sjøvann.\n\nBW Opal avgjør mye av de neste årene. Skipet kom i produksjon i 2025, men den faste kontrakten på 15 år begynner først når anlegget er godkjent som ferdig. Den datoen er flyttet til andre kvartal 2027, fordi utstyr fra en underleverandør må skiftes ut. Fram til da får BW Offshore betalt etter hvor mye som produseres, og forsinkelsen ga en stor nedskrivning sommeren 2026. Samtidig forprosjekterer selskapet et produksjonsskip for Equinors Bay du Nord-felt utenfor Canada. I desember 2025 bekreftet BW Offshore at det vurderer strategiske alternativer etter interesse utenfra, men den prosessen er også forsinket av BW Opal.\n\nUtbyttet fastsettes i dollar hvert kvartal. I 2025 kom tre like kvartalsutbytter og et større for fjerde kvartal, slik at året samlet ble halvparten av resultatet. Hvor mye som kan deles ut framover, avhenger av når BW Opal går over på den faste dagraten, og av hvor mye kapital et nytt skip til Bay du Nord vil kreve.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 7 år på rad. Direkteavkastningen er 5,2 %, og 5-årssnittet på 4,3 % plasserer BWO blant de solid-yielding aksjene i sin sektor. Utbyttet har vokst med i snitt 23,7 % per år de siste fem årene.",
       "beskrivelse_intro": "BW Offshore eier og driver flytende produksjonsskip, såkalte FPSO-er, for oljeselskaper. Selskapet er registrert på Bermuda, og rederigruppen BW Group er største eier. Flåten i drift er liten, så hvert skip betyr mye. BW Catcher produserer for Harbour Energy på britisk sokkel og har kontrakt ut 2030. BW Adolo ligger i Gabon for BW Energy, et annet selskap i BW-gruppen. BW Opal produserer gass for Santos på Barossa-feltet utenfor Australia. Ved siden av eier BW Offshore det meste av BW Ideol, som utvikler flytende fundamenter for havvind, og har sammen med BW Group startet BW Elara, som skal bygge flytende anlegg for avsalting av sjøvann.\n\nBW Opal avgjør mye av de neste årene. Skipet kom i produksjon i 2025, men den faste kontrakten på 15 år begynner først når anlegget er godkjent som ferdig. Den datoen er flyttet til andre kvartal 2027, fordi utstyr fra en underleverandør må skiftes ut. Fram til da får BW Offshore betalt etter hvor mye som produseres, og forsinkelsen ga en stor nedskrivning sommeren 2026. Samtidig forprosjekterer selskapet et produksjonsskip for Equinors Bay du Nord-felt utenfor Canada. I desember 2025 bekreftet BW Offshore at det vurderer strategiske alternativer etter interesse utenfra, men den prosessen er også forsinket av BW Opal.\n\nUtbyttet fastsettes i dollar hvert kvartal. I 2025 kom tre like kvartalsutbytter og et større for fjerde kvartal, slik at året samlet ble halvparten av resultatet. Hvor mye som kan deles ut framover, avhenger av når BW Opal går over på den faste dagraten, og av hvor mye kapital et nytt skip til Bay du Nord vil kreve.",
@@ -5162,7 +5162,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 1,40 til 3,28 kroner per aksje. Samlet er utbetalingen 2,3-doblet i perioden. Dagens yield på 7,9 % ligger over aksjens eget 5-årssnitt på 4,3 %.",
-      "hentet": "2026-12-31T13:42:47Z",
+      "hentet": "2026-12-31T15:46:29Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
@@ -5315,7 +5315,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 7,70 til 10,00 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 14,50 kroner per aksje, mot 10,00 kroner for 2025. Dagens yield på 3,4 % ligger nær aksjens eget 5-årssnitt på 3,3 %.",
-      "hentet": "2026-12-31T13:42:49Z",
+      "hentet": "2026-12-31T15:46:30Z",
       "ask_status": "ja"
     },
     {
@@ -5460,7 +5460,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 3,50 til 4,70 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 5,40 kroner per aksje, mot 4,70 kroner for 2025. Dagens yield på 2,6 % ligger over aksjens eget 5-årssnitt på 1,8 %.",
-      "hentet": "2026-12-31T13:42:51Z",
+      "hentet": "2026-12-31T15:46:31Z",
       "ask_status": "ja"
     },
     {
@@ -5590,7 +5590,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,20 til 3,30 kroner per aksje. Veksten er kraftig: siste år er 16,5 ganger det første. Så bratte løft holder sjelden samme takt over tid. For 2026 er det betalt 8,60 kroner per aksje, mot 3,30 kroner for 2025. Dagens yield på 9,2 % ligger over aksjens eget 5-årssnitt på 3,3 %.",
-      "hentet": "2026-12-31T13:42:53Z",
+      "hentet": "2026-12-31T15:46:33Z",
       "ask_status": "ja"
     },
     {
@@ -5720,7 +5720,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:42:56Z",
+      "hentet": "2026-12-31T15:46:35Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -5816,7 +5816,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:42:59Z",
+      "hentet": "2026-12-31T15:46:37Z",
       "arsrate_kilde": "kun_engangs",
       "ask_status": "ja"
     },
@@ -5972,7 +5972,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 4,30 til 6,75 kroner per aksje. Samlet er utbetalingen 1,6-doblet i perioden. For 2026 er det betalt 7,30 kroner per aksje, mot 6,75 kroner for 2025. Dagens yield på 2,4 % ligger over aksjens eget 5-årssnitt på 1,7 %.",
-      "hentet": "2026-12-31T13:43:00Z",
+      "hentet": "2026-12-31T15:46:38Z",
       "ask_status": "ja"
     },
     {
@@ -6009,18 +6009,18 @@
         2025,
         2026
       ],
-      "siste_utbytte": 6.111,
+      "siste_utbytte": 6.1159,
       "siste_utbytte_dato": "2026-08-26",
-      "utbytte_12m": 16.2293,
+      "utbytte_12m": 16.2422,
       "utbytte_12m_antall": 2,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-10",
-          "belop": 10.1183
+          "belop": 10.1263
         },
         {
           "ex_dato": "2026-08-26",
-          "belop": 6.111
+          "belop": 6.1159
         }
       ],
       "utbetalinger": [
@@ -6034,7 +6034,7 @@
         ],
         [
           "2023-04-27",
-          5.1092
+          5.1133
         ],
         [
           "2023-11-09",
@@ -6058,11 +6058,11 @@
         ],
         [
           "2026-03-10",
-          10.1183
+          10.1263
         ],
         [
           "2026-08-26",
-          6.111
+          6.1159
         ]
       ],
       "utbytte_runde": [],
@@ -6071,7 +6071,7 @@
       "utbytte_per_ar": {
         "2021": 0.0,
         "2022": 1.4409,
-        "2023": 8.9045,
+        "2023": 8.9085,
         "2024": 18.6493,
         "2025": 24.2599
       },
@@ -6088,7 +6088,7 @@
         },
         {
           "ar": 2023,
-          "utbytte": 8.9,
+          "utbytte": 8.91,
           "yield": 4.91,
           "maaneder": [
             4,
@@ -6115,7 +6115,7 @@
         },
         {
           "ar": 2026,
-          "utbytte": 16.23,
+          "utbytte": 16.24,
           "yield": 8.95,
           "maaneder": [
             3,
@@ -6143,9 +6143,9 @@
         "valuta": "USD",
         "melding_dato": "2026-08-11"
       },
-      "hentet": "2026-12-31T13:43:03Z",
+      "hentet": "2026-12-31T15:46:40Z",
       "arsrate_kilde": "betalt_12m",
-      "arsrate_ekstra_trukket": 7.11,
+      "arsrate_ekstra_trukket": 7.12,
       "ask_status": "ja"
     },
     {
@@ -6248,7 +6248,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:43:05Z",
+      "hentet": "2026-12-31T15:46:41Z",
       "ask_status": "ja"
     },
     {
@@ -6390,7 +6390,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 0,42 til 1,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 7,5 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 1,90 kroner per aksje, mot 1,50 kroner for 2025. Dagens yield på 7,8 % ligger over aksjens eget 5-årssnitt på 2,9 %.",
-      "hentet": "2026-12-31T13:43:06Z",
+      "hentet": "2026-12-31T15:46:42Z",
       "ask_status": "ja"
     },
     {
@@ -6604,7 +6604,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Samlet er utbetalingen 1,6-doblet i perioden. Dagens yield på 11,9 % ligger over aksjens eget 4-årssnitt på 9,5 %.",
-      "hentet": "2026-12-31T13:43:09Z",
+      "hentet": "2026-12-31T15:46:44Z",
       "ask_status": "ja"
     },
     {
@@ -6828,7 +6828,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,70 til 1,38 kroner per aksje. Samlet er utbetalingen 2,0-doblet i perioden. Dagens yield på 6,9 % ligger over aksjens eget 5-årssnitt på 4,1 %.",
-      "hentet": "2026-12-31T13:43:11Z",
+      "hentet": "2026-12-31T15:46:45Z",
       "ask_status": "ja"
     },
     {
@@ -7037,7 +7037,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 1,84 til 22,82 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 25,9 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 8,7 % er lavere enn aksjens eget 4-årssnitt på 12,1 %.",
-      "hentet": "2026-12-31T13:43:14Z",
+      "hentet": "2026-12-31T15:46:47Z",
       "ask_status": "ja"
     },
     {
@@ -7179,7 +7179,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 5,00 kroner per aksje i 2022 til 4,25 i 2025, og det er satt ned én gang i perioden. For 2026 er det betalt 4,75 kroner per aksje, mot 4,25 kroner for 2025. Dagens yield på 2,9 % ligger over aksjens eget 5-årssnitt på 2,3 %.",
-      "hentet": "2026-12-31T13:43:16Z",
+      "hentet": "2026-12-31T15:46:48Z",
       "ask_status": "ja"
     },
     {
@@ -7318,7 +7318,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 4,00 kroner per aksje i 2022 til 3,50 i 2025, og det er satt ned to ganger i perioden. For 2026 er det betalt 3,75 kroner per aksje, mot 3,50 kroner for 2025. Dagens yield på 4,4 % ligger nær aksjens eget 5-årssnitt på 4,0 %.",
-      "hentet": "2026-12-31T13:43:17Z",
+      "hentet": "2026-12-31T15:46:49Z",
       "ask_status": "ja"
     },
     {
@@ -7441,7 +7441,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,00 kroner per aksje i 2022 til 1,75 i 2024, og det er satt ned én gang i perioden. Høyeste år er 2,6 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn.",
-      "hentet": "2026-12-31T13:43:23Z",
+      "hentet": "2026-12-31T15:46:53Z",
       "arsrate_kilde": "ingen_lopende",
       "ask_status": "ja"
     },
@@ -7476,9 +7476,9 @@
         2025,
         2026
       ],
-      "siste_utbytte": 3.6067,
+      "siste_utbytte": 3.6098,
       "siste_utbytte_dato": "2026-11-02",
-      "utbytte_12m": 9.4917,
+      "utbytte_12m": 9.4948,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
@@ -7495,7 +7495,7 @@
         },
         {
           "ex_dato": "2026-11-02",
-          "belop": 3.6067
+          "belop": 3.6098
         }
       ],
       "utbetalinger": [
@@ -7561,7 +7561,7 @@
         ],
         [
           "2024-11-05",
-          3.0056
+          3.0082
         ],
         [
           "2025-02-19",
@@ -7593,7 +7593,7 @@
         ],
         [
           "2026-11-02",
-          3.6067
+          3.6098
         ]
       ],
       "utbytte_runde": [],
@@ -7603,7 +7603,7 @@
         "2021": 1.276,
         "2022": 8.033,
         "2023": 12.787,
-        "2024": 13.6636,
+        "2024": 13.6662,
         "2025": 3.9338
       },
       "utbytte_forste_ar": 2019,
@@ -7632,8 +7632,8 @@
         },
         {
           "ar": 2024,
-          "utbytte": 13.66,
-          "yield": 11.44,
+          "utbytte": 13.67,
+          "yield": 11.45,
           "maaneder": [
             2,
             5,
@@ -7672,7 +7672,7 @@
       ],
       "snitt_yield_5ar": 6.65,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Klaveness Combination Carriers eier kombinasjonsskip, fartøy som kan ta både flytende last og tørrlast. Poenget er å slippe å seile tomme. Et vanlig tankskip eller bulkskip går ofte i ballast tilbake etter levering, mens KCC kombinerer lastene slik at skipet er lastet på flere av etappene. CABU-skipene frakter kaustisk soda den ene veien og tørrbulk som jernmalm, alumina og korn den andre. CLEANBU-skipene kombinerer raffinerte oljeprodukter med tørrbulk. Selskapet tjener dermed både på tankmarkedet og tørrlastmarkedet, men følger ingen av dem fullt ut.\n\nKonseptet er utviklet over flere tiår av Klaveness-rederiet, og selskapet ble etablert som eget holdingselskap i 2018 og børsnotert året etter. Rederiaksjeselskapet Torvald Klaveness er fortsatt største eier. I september 2026 solgte det seg ned til under halvparten av aksjene for å bedre likviditeten i aksjen, men har sagt at det vil beholde minst negativ kontroll. Det siste nybygget i tredje generasjon CABU-skip ble levert i august 2026. Dermed er det store byggeprogrammet avsluttet, og hele flåten er i drift.\n\nUtbyttet kommer hvert kvartal og fastsettes i dollar. Politikken er å dele ut minst fire femdeler av den justerte frie kontantstrømmen til egenkapitalen, og for andre kvartal 2026 ble hele denne kontantstrømmen delt ut. Utbyttet svinger dermed med fraktinntektene i begge markedene, og med hvor mange av skipene som ligger i dokk det enkelte kvartalet.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 8 år på rad. Direkteavkastningen er 3,3 %, og 5-årssnittet på 6,7 % plasserer KCC i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 34 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 32,5 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 13,66 NOK per aksje i 2024, lavest 3,93 NOK i 2025.",
+      "beskrivelse": "Klaveness Combination Carriers eier kombinasjonsskip, fartøy som kan ta både flytende last og tørrlast. Poenget er å slippe å seile tomme. Et vanlig tankskip eller bulkskip går ofte i ballast tilbake etter levering, mens KCC kombinerer lastene slik at skipet er lastet på flere av etappene. CABU-skipene frakter kaustisk soda den ene veien og tørrbulk som jernmalm, alumina og korn den andre. CLEANBU-skipene kombinerer raffinerte oljeprodukter med tørrbulk. Selskapet tjener dermed både på tankmarkedet og tørrlastmarkedet, men følger ingen av dem fullt ut.\n\nKonseptet er utviklet over flere tiår av Klaveness-rederiet, og selskapet ble etablert som eget holdingselskap i 2018 og børsnotert året etter. Rederiaksjeselskapet Torvald Klaveness er fortsatt største eier. I september 2026 solgte det seg ned til under halvparten av aksjene for å bedre likviditeten i aksjen, men har sagt at det vil beholde minst negativ kontroll. Det siste nybygget i tredje generasjon CABU-skip ble levert i august 2026. Dermed er det store byggeprogrammet avsluttet, og hele flåten er i drift.\n\nUtbyttet kommer hvert kvartal og fastsettes i dollar. Politikken er å dele ut minst fire femdeler av den justerte frie kontantstrømmen til egenkapitalen, og for andre kvartal 2026 ble hele denne kontantstrømmen delt ut. Utbyttet svinger dermed med fraktinntektene i begge markedene, og med hvor mange av skipene som ligger i dokk det enkelte kvartalet.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 8 år på rad. Direkteavkastningen er 3,3 %, og 5-årssnittet på 6,7 % plasserer KCC i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 34 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 32,5 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 13,67 NOK per aksje i 2024, lavest 3,93 NOK i 2025.",
       "beskrivelse_intro": "Klaveness Combination Carriers eier kombinasjonsskip, fartøy som kan ta både flytende last og tørrlast. Poenget er å slippe å seile tomme. Et vanlig tankskip eller bulkskip går ofte i ballast tilbake etter levering, mens KCC kombinerer lastene slik at skipet er lastet på flere av etappene. CABU-skipene frakter kaustisk soda den ene veien og tørrbulk som jernmalm, alumina og korn den andre. CLEANBU-skipene kombinerer raffinerte oljeprodukter med tørrbulk. Selskapet tjener dermed både på tankmarkedet og tørrlastmarkedet, men følger ingen av dem fullt ut.\n\nKonseptet er utviklet over flere tiår av Klaveness-rederiet, og selskapet ble etablert som eget holdingselskap i 2018 og børsnotert året etter. Rederiaksjeselskapet Torvald Klaveness er fortsatt største eier. I september 2026 solgte det seg ned til under halvparten av aksjene for å bedre likviditeten i aksjen, men har sagt at det vil beholde minst negativ kontroll. Det siste nybygget i tredje generasjon CABU-skip ble levert i august 2026. Dermed er det store byggeprogrammet avsluttet, og hele flåten er i drift.\n\nUtbyttet kommer hvert kvartal og fastsettes i dollar. Politikken er å dele ut minst fire femdeler av den justerte frie kontantstrømmen til egenkapitalen, og for andre kvartal 2026 ble hele denne kontantstrømmen delt ut. Utbyttet svinger dermed med fraktinntektene i begge markedene, og med hvor mange av skipene som ligger i dokk det enkelte kvartalet.",
       "beskrivelse_fakta": "Klaveness Combination Carriers ASA eier og driver kombinasjonsskip for tørrbulk- og produkttankmarkedet i Midtøsten, Australia, Oseania, Nordøst-Asia, Sør-Amerika, Nord-Amerika, Europa, Afrika, Sørøst-Asia og Sør-Asia. Fartøyene frakter kaustisk sodalut, flytende gjødsel, melasse, rene petroleumsprodukter, tunge flytende laster og ulike tørrbulkvarer. Selskapet eier og driver åtte CABU-skip, tre CABU-nybyggkontrakter og åtte CLEANBU-skip.",
       "valuta": "NOK",
@@ -7680,7 +7680,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 8,03 kroner per aksje i 2022 til 3,93 i 2025, og det er satt ned én gang i perioden. Spennet er stort: høyeste år er 3,5 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 8,0 % ligger nær aksjens eget 5-årssnitt på 6,7 %.",
-      "hentet": "2026-12-31T13:43:24Z",
+      "hentet": "2026-12-31T15:46:54Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -7693,9 +7693,9 @@
       "52u_hoy": 972.0,
       "52u_lav": 321.0,
       "markedsverdi_mrd": 37.6,
-      "utbytte_per_aksje": 158.3,
-      "utbytte_yield": 16.44,
-      "utbytte_vekst_5ar": 20.8,
+      "utbytte_per_aksje": 158.42,
+      "utbytte_yield": 16.45,
+      "utbytte_vekst_5ar": 20.9,
       "payout_ratio": 92.0,
       "pe_ratio": 5.59,
       "pb_ratio": 4.13,
@@ -7714,26 +7714,26 @@
         2025,
         2026
       ],
-      "siste_utbytte": 70.1312,
+      "siste_utbytte": 70.1877,
       "siste_utbytte_dato": "2026-11-20",
-      "utbytte_12m": 158.2963,
+      "utbytte_12m": 158.4236,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-03-02",
-          "belop": 15.5291
+          "belop": 15.5416
         },
         {
           "ex_dato": "2026-05-27",
-          "belop": 20.0375
+          "belop": 20.0536
         },
         {
           "ex_dato": "2026-08-13",
-          "belop": 52.5984
+          "belop": 52.6407
         },
         {
           "ex_dato": "2026-11-20",
-          "belop": 70.1312
+          "belop": 70.1877
         }
       ],
       "utbetalinger": [
@@ -7779,47 +7779,47 @@
         ],
         [
           "2024-06-04",
-          11.0206
+          11.0295
         ],
         [
           "2024-08-20",
-          11.0206
+          11.0295
         ],
         [
           "2024-11-15",
-          4.5084
+          4.5121
         ],
         [
           "2025-02-28",
-          3.5066
+          3.5094
         ],
         [
           "2025-06-02",
-          3.206
+          3.2086
         ],
         [
           "2025-08-21",
-          7.0131
+          7.0188
         ],
         [
           "2025-12-01",
-          7.5141
+          7.5201
         ],
         [
           "2026-03-02",
-          15.5291
+          15.5416
         ],
         [
           "2026-05-27",
-          20.0375
+          20.0536
         ],
         [
           "2026-08-13",
-          52.5984
+          52.6407
         ],
         [
           "2026-11-20",
-          70.1312
+          70.1877
         ]
       ],
       "utbytte_runde": [],
@@ -7829,8 +7829,8 @@
         "2021": 9.96,
         "2022": 6.1,
         "2023": 53.4,
-        "2024": 33.8197,
-        "2025": 21.2398
+        "2024": 33.841,
+        "2025": 21.2568
       },
       "utbytte_forste_ar": 2020,
       "historiske_utbytter": [
@@ -7856,7 +7856,7 @@
         },
         {
           "ar": 2024,
-          "utbytte": 33.82,
+          "utbytte": 33.84,
           "yield": 3.51,
           "maaneder": [
             3,
@@ -7867,7 +7867,7 @@
         },
         {
           "ar": 2025,
-          "utbytte": 21.24,
+          "utbytte": 21.26,
           "yield": 2.21,
           "maaneder": [
             2,
@@ -7878,8 +7878,8 @@
         },
         {
           "ar": 2026,
-          "utbytte": 158.3,
-          "yield": 16.44,
+          "utbytte": 158.42,
+          "yield": 16.45,
           "maaneder": [
             3,
             5,
@@ -7896,15 +7896,15 @@
       ],
       "snitt_yield_5ar": 2.59,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Okeanis Eco Tankers er et gresk rederi med hovedkontor i Athen-området og juridisk hjemsted på Marshalløyene. Selskapet ble stiftet i 2018, og familien Alafouzos står bak som sponsor og største eier. Aksjen handles både i Oslo og i New York, der den har tickeren ECO.\n\nFlåten består av VLCC- og Suezmax-tankere bygget med drivstoffbesparende design, og alle skipene har scrubber, et renseanlegg som lar dem bruke billigere tungolje og likevel holde svovelkravene. Okeanis sier selv at det velger spotmarkedet for å få hele gevinsten av dette. På en spottur er det rederiet som betaler drivstoffet, og et skip som bruker mindre olje gir derfor mer igjen per døgn. Baksiden er at resultatet følger dagratene tett. Flåten har vokst ved kjøp av nye Suezmax-skip fra et koreansk verft i 2025 og 2026, delvis finansiert med nye aksjer. Det gir flere skip å tjene penger på, men også flere aksjer å fordele utbyttet på.\n\nStyret fastsetter utbyttet hvert kvartal, uten at meldingene oppgir en fast andel av resultatet. Utbyttet vedtas i dollar, mens aksjonærer i den norske verdipapirsentralen får det i kroner. To praktiske detaljer følger av den doble noteringen. Ex-datoen i Oslo er én dag før ex-datoen i New York, fordi handler i Oslo gjøres opp en dag senere. Pengene kommer også noen dager senere til norske aksjonærer enn til dem i USA. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 38 milliarder kroner.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 7 år på rad. Direkteavkastningen er 2,2 %, og 5-årssnittet på 2,6 % plasserer OET i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 12 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 20,8 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 158,30 NOK per aksje i 2026, lavest 6,10 NOK i 2022.",
+      "beskrivelse": "Okeanis Eco Tankers er et gresk rederi med hovedkontor i Athen-området og juridisk hjemsted på Marshalløyene. Selskapet ble stiftet i 2018, og familien Alafouzos står bak som sponsor og største eier. Aksjen handles både i Oslo og i New York, der den har tickeren ECO.\n\nFlåten består av VLCC- og Suezmax-tankere bygget med drivstoffbesparende design, og alle skipene har scrubber, et renseanlegg som lar dem bruke billigere tungolje og likevel holde svovelkravene. Okeanis sier selv at det velger spotmarkedet for å få hele gevinsten av dette. På en spottur er det rederiet som betaler drivstoffet, og et skip som bruker mindre olje gir derfor mer igjen per døgn. Baksiden er at resultatet følger dagratene tett. Flåten har vokst ved kjøp av nye Suezmax-skip fra et koreansk verft i 2025 og 2026, delvis finansiert med nye aksjer. Det gir flere skip å tjene penger på, men også flere aksjer å fordele utbyttet på.\n\nStyret fastsetter utbyttet hvert kvartal, uten at meldingene oppgir en fast andel av resultatet. Utbyttet vedtas i dollar, mens aksjonærer i den norske verdipapirsentralen får det i kroner. To praktiske detaljer følger av den doble noteringen. Ex-datoen i Oslo er én dag før ex-datoen i New York, fordi handler i Oslo gjøres opp en dag senere. Pengene kommer også noen dager senere til norske aksjonærer enn til dem i USA. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 38 milliarder kroner.\n\nUtbyttet utbetales kvartalsvis — fire utbetalinger i året, og selskapet har holdt dette gående i 7 år på rad. Direkteavkastningen er 2,2 %, og 5-årssnittet på 2,6 % plasserer OET i det lavere sjiktet av aksjene i sin sektor. Utbetalingsgraden på 12 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 20,9 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 158,42 NOK per aksje i 2026, lavest 6,10 NOK i 2022.",
       "beskrivelse_intro": "Okeanis Eco Tankers er et gresk rederi med hovedkontor i Athen-området og juridisk hjemsted på Marshalløyene. Selskapet ble stiftet i 2018, og familien Alafouzos står bak som sponsor og største eier. Aksjen handles både i Oslo og i New York, der den har tickeren ECO.\n\nFlåten består av VLCC- og Suezmax-tankere bygget med drivstoffbesparende design, og alle skipene har scrubber, et renseanlegg som lar dem bruke billigere tungolje og likevel holde svovelkravene. Okeanis sier selv at det velger spotmarkedet for å få hele gevinsten av dette. På en spottur er det rederiet som betaler drivstoffet, og et skip som bruker mindre olje gir derfor mer igjen per døgn. Baksiden er at resultatet følger dagratene tett. Flåten har vokst ved kjøp av nye Suezmax-skip fra et koreansk verft i 2025 og 2026, delvis finansiert med nye aksjer. Det gir flere skip å tjene penger på, men også flere aksjer å fordele utbyttet på.\n\nStyret fastsetter utbyttet hvert kvartal, uten at meldingene oppgir en fast andel av resultatet. Utbyttet vedtas i dollar, mens aksjonærer i den norske verdipapirsentralen får det i kroner. To praktiske detaljer følger av den doble noteringen. Ex-datoen i Oslo er én dag før ex-datoen i New York, fordi handler i Oslo gjøres opp en dag senere. Pengene kommer også noen dager senere til norske aksjonærer enn til dem i USA.",
       "beskrivelse_fakta": "Okeanis Eco Tankers Corp. er et rederi som eier og driver tankskip globalt. Flåten består av 16 tankskip, fordelt på åtte moderne Suezmax-tankere og åtte moderne VLCC-tankere, med hovedvekt på transport av råolje. Selskapet ble stiftet i 2018 og har base i Neo Faliro i Hellas.",
       "valuta": "NOK",
       "ask_egnet": null,
       "inkorporeringsland": "Marshalløyene",
       "data_kilde": "yahoo",
-      "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,10 til 21,24 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 8,8 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 16,4 % ligger over aksjens eget 5-årssnitt på 2,6 %.",
-      "hentet": "2026-12-31T13:43:27Z",
+      "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,10 til 21,26 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 8,8 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 16,4 % ligger over aksjens eget 5-årssnitt på 2,6 %.",
+      "hentet": "2026-12-31T15:46:56Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "uavklart"
     },
@@ -8064,7 +8064,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,20 til 6,25 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 7,00 kroner per aksje, mot 6,25 kroner for 2025. Dagens yield på 6,1 % ligger over aksjens eget 5-årssnitt på 4,1 %.",
-      "hentet": "2026-12-31T13:43:29Z",
+      "hentet": "2026-12-31T15:46:57Z",
       "ask_status": "ja"
     },
     {
@@ -8164,7 +8164,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:43:31Z",
+      "hentet": "2026-12-31T15:46:58Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-08-14",
@@ -8317,7 +8317,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 0,25 til 0,35 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 0,70 kroner per aksje, mot 0,35 kroner for 2025. Dagens yield på 0,7 % ligger over aksjens eget 5-årssnitt på 0,5 %.",
-      "hentet": "2026-12-31T13:43:33Z",
+      "hentet": "2026-12-31T15:46:59Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -8471,7 +8471,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 1,00 kroner per aksje i 2022 til 0,50 i 2025, og det er satt ned én gang i perioden. Høyeste år er 2,0 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 0,55 kroner per aksje, mot 0,50 kroner for 2025. Dagens yield på 7,9 % ligger nær aksjens eget 5-årssnitt på 9,5 %.",
-      "hentet": "2026-12-31T13:43:34Z",
+      "hentet": "2026-12-31T15:47:00Z",
       "ask_status": "ja"
     },
     {
@@ -8626,7 +8626,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 5,00 kroner per aksje i 2022 til 1,25 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 5,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 1,00 kroner per aksje, mot 1,25 kroner for 2025. Dagens yield på 3,2 % er lavere enn aksjens eget 5-årssnitt på 9,8 %.",
-      "hentet": "2026-12-31T13:43:36Z",
+      "hentet": "2026-12-31T15:47:01Z",
       "ask_status": "ja"
     },
     {
@@ -8764,7 +8764,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 3,50 til 4,15 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 8,00 kroner per aksje, mot 4,15 kroner for 2025. Dagens yield på 15,9 % ligger over aksjens eget 5-årssnitt på 7,3 %.",
-      "hentet": "2026-12-31T13:43:38Z",
+      "hentet": "2026-12-31T15:47:03Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -8901,7 +8901,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 5,20 til 1,10 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 4,7 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 1,0 % er lavere enn aksjens eget 5-årssnitt på 2,6 %.",
-      "hentet": "2026-12-31T13:43:40Z",
+      "hentet": "2026-12-31T15:47:04Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -9057,7 +9057,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,00 kroner per aksje i 2022 til 2,15 i 2025, og det er satt ned én gang i perioden. Dagens yield på 2,5 % ligger nær aksjens eget 5-årssnitt på 2,4 %.",
-      "hentet": "2026-12-31T13:43:42Z",
+      "hentet": "2026-12-31T15:47:05Z",
       "ask_status": "ja"
     },
     {
@@ -9196,7 +9196,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,00 til 10,00 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. For 2026 er det betalt 5,00 kroner per aksje, mot 10,00 kroner for 2025. Dagens yield på 3,6 % er lavere enn aksjens eget 5-årssnitt på 6,0 %.",
-      "hentet": "2026-12-31T13:43:44Z",
+      "hentet": "2026-12-31T15:47:07Z",
       "ask_status": "ja",
       "hendelse": {
         "type": "fusjon",
@@ -9236,302 +9236,302 @@
         2025,
         2026
       ],
-      "siste_utbytte": 138.2746,
+      "siste_utbytte": 138.3802,
       "siste_utbytte_dato": "2026-04-29",
-      "utbytte_12m": 143.0842,
+      "utbytte_12m": 143.1934,
       "utbytte_12m_antall": 4,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-01-15",
-          "belop": 2.3046
+          "belop": 2.3063
         },
         {
           "ex_dato": "2026-02-18",
-          "belop": 1.503
+          "belop": 1.5041
         },
         {
           "ex_dato": "2026-03-17",
-          "belop": 1.002
+          "belop": 1.0028
         },
         {
           "ex_dato": "2026-04-29",
-          "belop": 138.2746
+          "belop": 138.3802
         }
       ],
       "utbetalinger": [
         [
           "2021-01-21",
-          0.6012
+          0.6017
         ],
         [
           "2021-02-19",
-          1.3026
+          1.3036
         ],
         [
           "2021-03-23",
-          0.3006
+          0.3008
         ],
         [
           "2021-04-21",
-          1.002
+          1.0028
         ],
         [
           "2021-05-20",
-          2.1042
+          2.1058
         ],
         [
           "2021-06-17",
-          3.006
+          3.0083
         ],
         [
           "2021-07-19",
-          2.4048
+          2.4066
         ],
         [
           "2021-08-20",
-          2.6052
+          2.6072
         ],
         [
           "2021-09-17",
-          3.2064
+          3.2088
         ],
         [
           "2021-10-19",
-          3.9078
+          3.9107
         ],
         [
           "2021-11-19",
-          4.9098
+          4.9135
         ],
         [
           "2021-12-16",
-          3.507
+          3.5096
         ],
         [
           "2022-01-20",
-          3.6072
+          3.6099
         ],
         [
           "2022-02-17",
-          0.6012
+          0.6017
         ],
         [
           "2022-03-18",
-          0.8016
+          0.8022
         ],
         [
           "2022-04-20",
-          1.2024
+          1.2033
         ],
         [
           "2022-05-19",
-          0.8016
+          0.8022
         ],
         [
           "2022-06-21",
-          2.6052
+          2.6072
         ],
         [
           "2022-07-21",
-          1.8036
+          1.805
         ],
         [
           "2022-08-19",
-          1.8036
+          1.805
         ],
         [
           "2022-09-20",
-          0.6012
+          0.6017
         ],
         [
           "2022-10-20",
-          0.6012
+          0.6017
         ],
         [
           "2022-11-21",
-          1.002
+          1.0028
         ],
         [
           "2022-12-20",
-          0.8016
+          0.8022
         ],
         [
           "2023-01-20",
-          0.9018
+          0.9025
         ],
         [
           "2023-02-20",
-          0.1002
+          0.1003
         ],
         [
           "2023-03-21",
-          0.1002
+          0.1003
         ],
         [
           "2023-04-20",
-          0.2004
+          0.2006
         ],
         [
           "2023-05-23",
-          0.7014
+          0.7019
         ],
         [
           "2023-06-22",
-          0.8016
+          0.8022
         ],
         [
           "2023-07-21",
-          0.4008
+          0.4011
         ],
         [
           "2023-08-22",
-          0.4008
+          0.4011
         ],
         [
           "2023-09-20",
-          0.3006
+          0.3008
         ],
         [
           "2023-10-24",
-          0.501
+          0.5014
         ],
         [
           "2023-11-21",
-          2.004
+          2.0055
         ],
         [
           "2023-12-21",
-          1.8036
+          1.805
         ],
         [
           "2024-01-23",
-          2.1042
+          2.1058
         ],
         [
           "2024-02-21",
-          1.002
+          1.0028
         ],
         [
           "2024-03-19",
-          1.002
+          1.0028
         ],
         [
           "2024-04-16",
-          17.9356
+          17.9493
         ],
         [
           "2024-05-15",
-          1.4028
+          1.4039
         ],
         [
           "2024-06-18",
-          1.8036
+          1.805
         ],
         [
           "2024-07-16",
-          2.004
+          2.0055
         ],
         [
           "2024-08-20",
-          2.004
+          2.0055
         ],
         [
           "2024-09-17",
-          1.7034
+          1.7047
         ],
         [
           "2024-10-17",
-          2.004
+          2.0055
         ],
         [
           "2024-11-19",
-          1.503
+          1.5041
         ],
         [
           "2024-12-12",
-          1.4028
+          1.4039
         ],
         [
           "2025-01-16",
-          0.501
+          0.5014
         ],
         [
           "2025-02-18",
-          0.3006
+          0.3008
         ],
         [
           "2025-03-20",
-          0.1002
+          0.1003
         ],
         [
           "2025-04-15",
-          0.6012
+          0.6017
         ],
         [
           "2025-05-15",
-          1.002
+          1.0028
         ],
         [
           "2025-06-17",
-          1.1022
+          1.103
         ],
         [
           "2025-07-15",
-          1.6032
+          1.6044
         ],
         [
           "2025-08-21",
-          1.503
+          1.5041
         ],
         [
           "2025-09-16",
-          2.004
+          2.0055
         ],
         [
           "2025-10-16",
-          1.9038
+          1.9052
         ],
         [
           "2025-11-20",
-          1.9038
+          1.9052
         ],
         [
           "2025-12-18",
-          2.1042
+          2.1058
         ],
         [
           "2026-01-15",
-          2.3046
+          2.3063
         ],
         [
           "2026-02-18",
-          1.503
+          1.5041
         ],
         [
           "2026-03-17",
-          1.002
+          1.0028
         ],
         [
           "2026-04-29",
-          138.2746
+          138.3802
         ]
       ],
       "utbytte_runde": [],
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
-        "2021": 28.8573,
-        "2022": 16.2322,
-        "2023": 8.2163,
-        "2024": 35.8712,
-        "2025": 14.6291
+        "2021": 28.8793,
+        "2022": 16.2446,
+        "2023": 8.2226,
+        "2024": 35.8986,
+        "2025": 14.6402
       },
       "utbytte_forste_ar": 2019,
       "historiske_utbytter": [
         {
           "ar": 2022,
-          "utbytte": 16.23,
-          "yield": 20.5,
+          "utbytte": 16.24,
+          "yield": 20.52,
           "maaneder": [
             1,
             2,
@@ -9551,7 +9551,7 @@
         {
           "ar": 2023,
           "utbytte": 8.22,
-          "yield": 7.85,
+          "yield": 7.86,
           "maaneder": [
             1,
             2,
@@ -9570,8 +9570,8 @@
         },
         {
           "ar": 2024,
-          "utbytte": 35.87,
-          "yield": 32.78,
+          "utbytte": 35.9,
+          "yield": 32.8,
           "maaneder": [
             1,
             2,
@@ -9590,7 +9590,7 @@
         },
         {
           "ar": 2025,
-          "utbytte": 14.63,
+          "utbytte": 14.64,
           "yield": 11.32,
           "maaneder": [
             1,
@@ -9610,7 +9610,7 @@
         },
         {
           "ar": 2026,
-          "utbytte": 143.08,
+          "utbytte": 143.19,
           "yield": null,
           "maaneder": [
             1,
@@ -9643,8 +9643,8 @@
       "ask_egnet": false,
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
-      "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 16,23 kroner per aksje i 2022 til 14,63 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 4,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
-      "hentet": "2026-12-31T13:43:47Z",
+      "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 16,24 kroner per aksje i 2022 til 14,64 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 4,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
+      "hentet": "2026-12-31T15:47:09Z",
       "arsrate_kilde": "ingen_lopende",
       "ask_status": "utenfor_eos",
       "snitt_fra_aar": 2026
@@ -9776,7 +9776,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:43:50Z",
+      "hentet": "2026-12-31T15:47:11Z",
       "ask_status": "ja"
     },
     {
@@ -9927,7 +9927,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 16,20 til 30,00 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 44,00 kroner per aksje, mot 30,00 kroner for 2025. Dagens yield på 5,7 % ligger over aksjens eget 5-årssnitt på 3,9 %.",
-      "hentet": "2026-12-31T13:43:52Z",
+      "hentet": "2026-12-31T15:47:12Z",
       "ask_status": "ja"
     },
     {
@@ -10080,7 +10080,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,19 til 8,43 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 3,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 7,67 kroner per aksje, mot 8,43 kroner for 2025. Dagens yield på 4,4 % ligger nær aksjens eget 5-årssnitt på 4,1 %.",
-      "hentet": "2026-12-31T13:43:55Z",
+      "hentet": "2026-12-31T15:47:14Z",
       "ask_status": "ja"
     },
     {
@@ -10244,7 +10244,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 3,85 til 6,40 kroner per aksje. Samlet er utbetalingen 1,7-doblet i perioden. For 2026 er det betalt 6,90 kroner per aksje, mot 6,40 kroner for 2025. Dagens yield på 9,4 % ligger over aksjens eget 5-årssnitt på 6,6 %.",
-      "hentet": "2026-12-31T13:43:58Z",
+      "hentet": "2026-12-31T15:47:16Z",
       "ask_status": "ja"
     },
     {
@@ -10435,7 +10435,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2023–2025, fra 1,21 til 2,78 kroner per aksje. Samlet er utbetalingen 2,3-doblet i perioden. Dagens yield på 5,2 % ligger nær aksjens eget 3-årssnitt på 6,4 %.",
-      "hentet": "2026-12-31T13:43:59Z",
+      "hentet": "2026-12-31T15:47:17Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-18",
@@ -10488,85 +10488,85 @@
         2025,
         2026
       ],
-      "siste_utbytte": 10.0222,
+      "siste_utbytte": 10.0275,
       "siste_utbytte_dato": "2026-11-24",
-      "utbytte_12m": 20.0443,
+      "utbytte_12m": 20.0551,
       "utbytte_12m_antall": 2,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-04-21",
-          "belop": 10.0222
+          "belop": 10.0275
         },
         {
           "ex_dato": "2026-11-24",
-          "belop": 10.0222
+          "belop": 10.0275
         }
       ],
       "utbetalinger": [
         [
           "2021-04-21",
-          2.5055
+          2.5069
         ],
         [
           "2021-11-09",
-          5.0111
+          5.0138
         ],
         [
           "2022-04-26",
-          5.0111
+          5.0138
         ],
         [
           "2022-11-23",
-          10.0222
+          10.0275
         ],
         [
           "2023-04-25",
-          12.5277
+          12.5344
         ],
         [
           "2023-11-22",
-          10.0222
+          10.0275
         ],
         [
           "2024-04-24",
-          15.0333
+          15.0413
         ],
         [
           "2024-11-21",
-          12.5277
+          12.5344
         ],
         [
           "2025-04-23",
-          12.5277
+          12.5344
         ],
         [
           "2025-11-19",
-          10.0222
+          10.0275
         ],
         [
           "2026-04-21",
-          10.0222
+          10.0275
         ],
         [
           "2026-11-24",
-          10.0222
+          10.0275
         ]
       ],
       "utbytte_runde": [],
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
-        "2021": 7.5166,
-        "2022": 15.0333,
-        "2023": 22.5499,
-        "2024": 27.561,
-        "2025": 22.5499
+        "2021": 7.5207,
+        "2022": 15.0413,
+        "2023": 22.562,
+        "2024": 27.5758,
+        "2025": 22.562
       },
       "utbytte_forste_ar": 2005,
       "historiske_utbytter": [
         {
           "ar": 2022,
-          "utbytte": 15.03,
+          "utbytte": 15.04,
           "yield": 4.2,
           "maaneder": [
             4,
@@ -10575,7 +10575,7 @@
         },
         {
           "ar": 2023,
-          "utbytte": 22.55,
+          "utbytte": 22.56,
           "yield": 6.3,
           "maaneder": [
             4,
@@ -10584,7 +10584,7 @@
         },
         {
           "ar": 2024,
-          "utbytte": 27.56,
+          "utbytte": 27.58,
           "yield": 7.7,
           "maaneder": [
             4,
@@ -10593,7 +10593,7 @@
         },
         {
           "ar": 2025,
-          "utbytte": 22.55,
+          "utbytte": 22.56,
           "yield": 6.3,
           "maaneder": [
             4,
@@ -10602,7 +10602,7 @@
         },
         {
           "ar": 2026,
-          "utbytte": 20.04,
+          "utbytte": 20.06,
           "yield": 5.6,
           "maaneder": [
             4,
@@ -10616,15 +10616,15 @@
       ],
       "snitt_yield_5ar": 5.32,
       "snitt_yield_ar": 5,
-      "beskrivelse": "Stolt-Nielsen ble grunnlagt i 1959 av Jacob Stolt-Nielsen, og familien er fortsatt største eier. Selskapet er registrert på Bermuda, men ledes fra London og omtaler seg som en langsiktig eier av virksomheter innen logistikk, distribusjon og oppdrett. Aksjen handles på Oslo Børs, og selskapet låner også penger i det norske obligasjonsmarkedet.\n\nKjernen er transport og lagring av kjemikalier og andre flytende spesialprodukter, fordelt på tre virksomheter som rapporteres hver for seg. Stolt Tankers driver kjemikalietankskip, og resultatet der følger fraktratene, volumene og drivstoffprisen. Stolthaven Terminals eier tankanlegg i havner og leier ut lagerplass. Stolt Tank Containers frakter væsker i tankcontainere på skip, tog og bil, og ble større da selskapet kjøpte det britiske Suttons i 2025. Ved siden av dette driver Stolt Sea Farm oppdrett av piggvar og tunge, og gjennom Stolt-Nielsen Gas er LNG-selskapet Avenir LNG nå eid sammen med japanske NYK, etter at halvparten ble solgt dit i 2026. Bredden gjør at et svakt år for skipene kan dempes av terminalene, men den gjør også selskapet tyngre å sammenligne med rene rederier.\n\nRegnskapsåret slutter 30. november, så kvartalene ligger forskjøvet i forhold til kalenderen. Utbyttet fastsettes i dollar og kommer to ganger i året: et interimutbytte om høsten og et sluttutbytte som styret anbefaler etter årsregnskapet og generalforsamlingen på Bermuda vedtar i april. Utdelingen konkurrerer med oppkjøp og investeringer i terminaler og skip, og konsernet finansierer seg både med banklån og obligasjoner. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 24 milliarder kroner.\n\nUtbyttet utbetales halvårlig — to utbetalinger i året, og selskapet har holdt dette gående i 22 år på rad. Direkteavkastningen er 5,5 %, og 5-årssnittet på 5,3 % plasserer SNI blant de solid-yielding aksjene i sin sektor. Utbetalingsgraden på 44 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 31,6 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 27,56 NOK per aksje i 2024, lavest 15,03 NOK i 2022.",
+      "beskrivelse": "Stolt-Nielsen ble grunnlagt i 1959 av Jacob Stolt-Nielsen, og familien er fortsatt største eier. Selskapet er registrert på Bermuda, men ledes fra London og omtaler seg som en langsiktig eier av virksomheter innen logistikk, distribusjon og oppdrett. Aksjen handles på Oslo Børs, og selskapet låner også penger i det norske obligasjonsmarkedet.\n\nKjernen er transport og lagring av kjemikalier og andre flytende spesialprodukter, fordelt på tre virksomheter som rapporteres hver for seg. Stolt Tankers driver kjemikalietankskip, og resultatet der følger fraktratene, volumene og drivstoffprisen. Stolthaven Terminals eier tankanlegg i havner og leier ut lagerplass. Stolt Tank Containers frakter væsker i tankcontainere på skip, tog og bil, og ble større da selskapet kjøpte det britiske Suttons i 2025. Ved siden av dette driver Stolt Sea Farm oppdrett av piggvar og tunge, og gjennom Stolt-Nielsen Gas er LNG-selskapet Avenir LNG nå eid sammen med japanske NYK, etter at halvparten ble solgt dit i 2026. Bredden gjør at et svakt år for skipene kan dempes av terminalene, men den gjør også selskapet tyngre å sammenligne med rene rederier.\n\nRegnskapsåret slutter 30. november, så kvartalene ligger forskjøvet i forhold til kalenderen. Utbyttet fastsettes i dollar og kommer to ganger i året: et interimutbytte om høsten og et sluttutbytte som styret anbefaler etter årsregnskapet og generalforsamlingen på Bermuda vedtar i april. Utdelingen konkurrerer med oppkjøp og investeringer i terminaler og skip, og konsernet finansierer seg både med banklån og obligasjoner. Aksjen er notert på Oslo Børs med en markedsverdi på rundt 24 milliarder kroner.\n\nUtbyttet utbetales halvårlig — to utbetalinger i året, og selskapet har holdt dette gående i 22 år på rad. Direkteavkastningen er 5,5 %, og 5-årssnittet på 5,3 % plasserer SNI blant de solid-yielding aksjene i sin sektor. Utbetalingsgraden på 44 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler. Utbyttet har vokst med i snitt 31,6 % per år de siste fem årene.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 27,58 NOK per aksje i 2024, lavest 15,04 NOK i 2022.",
       "beskrivelse_intro": "Stolt-Nielsen ble grunnlagt i 1959 av Jacob Stolt-Nielsen, og familien er fortsatt største eier. Selskapet er registrert på Bermuda, men ledes fra London og omtaler seg som en langsiktig eier av virksomheter innen logistikk, distribusjon og oppdrett. Aksjen handles på Oslo Børs, og selskapet låner også penger i det norske obligasjonsmarkedet.\n\nKjernen er transport og lagring av kjemikalier og andre flytende spesialprodukter, fordelt på tre virksomheter som rapporteres hver for seg. Stolt Tankers driver kjemikalietankskip, og resultatet der følger fraktratene, volumene og drivstoffprisen. Stolthaven Terminals eier tankanlegg i havner og leier ut lagerplass. Stolt Tank Containers frakter væsker i tankcontainere på skip, tog og bil, og ble større da selskapet kjøpte det britiske Suttons i 2025. Ved siden av dette driver Stolt Sea Farm oppdrett av piggvar og tunge, og gjennom Stolt-Nielsen Gas er LNG-selskapet Avenir LNG nå eid sammen med japanske NYK, etter at halvparten ble solgt dit i 2026. Bredden gjør at et svakt år for skipene kan dempes av terminalene, men den gjør også selskapet tyngre å sammenligne med rene rederier.\n\nRegnskapsåret slutter 30. november, så kvartalene ligger forskjøvet i forhold til kalenderen. Utbyttet fastsettes i dollar og kommer to ganger i året: et interimutbytte om høsten og et sluttutbytte som styret anbefaler etter årsregnskapet og generalforsamlingen på Bermuda vedtar i april. Utdelingen konkurrerer med oppkjøp og investeringer i terminaler og skip, og konsernet finansierer seg både med banklån og obligasjoner.",
       "beskrivelse_fakta": "Stolt-Nielsen Limited leverer transport-, lagrings- og distribusjonsløsninger for flytende bulkkjemikalier, spiselige oljer, syrer og andre spesialvæsker globalt, gjennom fem segmenter: Tankskip, Terminaler, Tankcontainere, Stolt Sea Farm og Stolt-Nielsen Gas. Selskapet produserer, bearbeider og markedsfører også sjømat som piggvar og tunge, og lagrer og håndterer kjemikalier, rene petroleumsprodukter, LPG, vegetabilske oljer og biodrivstoff, samt alternative drivstoff og råstoffer.",
       "valuta": "NOK",
       "ask_egnet": false,
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
-      "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 15,03 til 22,55 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,8 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. Dagens yield på 5,5 % ligger nær aksjens eget 5-årssnitt på 5,3 %.",
-      "hentet": "2026-12-31T13:44:02Z",
+      "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 15,04 til 22,56 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,8 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. Dagens yield på 5,5 % ligger nær aksjens eget 5-årssnitt på 5,3 %.",
+      "hentet": "2026-12-31T15:47:18Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -10783,7 +10783,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 3,75 til 6,00 kroner per aksje. Samlet er utbetalingen 1,6-doblet i perioden. Dagens yield på 2,9 % ligger over aksjens eget 5-årssnitt på 1,2 %.",
-      "hentet": "2026-12-31T13:44:03Z",
+      "hentet": "2026-12-31T15:47:19Z",
       "ask_status": "ja"
     },
     {
@@ -10963,7 +10963,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 5,50 til 7,00 kroner per aksje. Nivået har holdt seg jevnt fra år til år. Dagens yield på 3,9 % ligger over aksjens eget 5-årssnitt på 3,2 %.",
-      "hentet": "2026-12-31T13:44:05Z",
+      "hentet": "2026-12-31T15:47:21Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-03-31",
@@ -11149,7 +11149,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 2,31 til 3,70 kroner per aksje. Samlet er utbetalingen 1,6-doblet i perioden. Dagens yield på 5,3 % ligger nær aksjens eget 5-årssnitt på 5,4 %.",
-      "hentet": "2026-12-31T13:44:07Z",
+      "hentet": "2026-12-31T15:47:22Z",
       "ask_status": "ja"
     },
     {
@@ -11396,7 +11396,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 5,47 til 6,46 kroner per aksje. Nivået har holdt seg jevnt fra år til år. Dagens yield på 3,8 % ligger nær aksjens eget 5-årssnitt på 3,7 %.",
-      "hentet": "2026-12-31T13:44:09Z",
+      "hentet": "2026-12-31T15:47:23Z",
       "ask_status": "ja"
     },
     {
@@ -11469,7 +11469,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:12Z",
+      "hentet": "2026-12-31T15:47:25Z",
       "ask_status": "ja"
     },
     {
@@ -11610,7 +11610,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:18Z",
+      "hentet": "2026-12-31T15:47:29Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 1.11,
       "ask_status": "ja",
@@ -11796,7 +11796,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 0,50 kroner per aksje i 2022 til 0,30 i 2025, og det er satt ned to ganger i perioden. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. Dagens yield på 3,5 % er lavere enn aksjens eget 5-årssnitt på 7,9 %.",
-      "hentet": "2026-12-31T13:44:20Z",
+      "hentet": "2026-12-31T15:47:30Z",
       "ask_status": "ja"
     },
     {
@@ -11974,7 +11974,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 26,52 til 0,30 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 136,2 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
-      "hentet": "2026-12-31T13:44:22Z",
+      "hentet": "2026-12-31T15:47:32Z",
       "annonsert_utbytte": 1.5,
       "annonsert_ex": "2027-01-05",
       "ex_forbehold": "2026-12-31",
@@ -12092,7 +12092,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:23Z",
+      "hentet": "2026-12-31T15:47:33Z",
       "ask_status": "ja"
     },
     {
@@ -12223,7 +12223,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:26Z",
+      "hentet": "2026-12-31T15:47:34Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -12323,7 +12323,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:28Z",
+      "hentet": "2026-12-31T15:47:36Z",
       "ask_status": "ja"
     },
     {
@@ -12382,7 +12382,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:29Z",
+      "hentet": "2026-12-31T15:47:37Z",
       "ask_status": "ja"
     },
     {
@@ -12526,7 +12526,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 11,00 til 20,00 kroner per aksje. Samlet er utbetalingen 1,8-doblet i perioden. Dagens yield på 6,3 % ligger over aksjens eget 5-årssnitt på 4,2 %.",
-      "hentet": "2026-12-31T13:44:31Z",
+      "hentet": "2026-12-31T15:47:38Z",
       "ask_status": "ja"
     },
     {
@@ -12676,7 +12676,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,30 til 6,00 kroner per aksje. Veksten er kraftig: siste år er 20,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. For 2026 er det betalt 7,00 kroner per aksje, mot 6,00 kroner for 2025. Dagens yield på 2,6 % ligger over aksjens eget 5-årssnitt på 1,0 %.",
-      "hentet": "2026-12-31T13:44:33Z",
+      "hentet": "2026-12-31T15:47:39Z",
       "ask_status": "ja"
     },
     {
@@ -12849,7 +12849,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 6,50 til 7,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Dagens yield på 3,4 % er lavere enn aksjens eget 5-årssnitt på 4,6 %.",
-      "hentet": "2026-12-31T13:44:35Z",
+      "hentet": "2026-12-31T15:47:40Z",
       "ask_status": "ja"
     },
     {
@@ -13021,7 +13021,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,20 til 13,67 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 5,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 7,0 % ligger nær aksjens eget 5-årssnitt på 6,7 %.",
-      "hentet": "2026-12-31T13:44:37Z",
+      "hentet": "2026-12-31T15:47:42Z",
       "ask_status": "ja"
     },
     {
@@ -13193,7 +13193,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 3,20 til 13,67 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 5,4 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 7,0 % ligger nær aksjens eget 5-årssnitt på 6,7 %.",
-      "hentet": "2026-12-31T13:44:38Z",
+      "hentet": "2026-12-31T15:47:43Z",
       "ask_status": "ja"
     },
     {
@@ -13352,7 +13352,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 11,00 til 32,52 kroner per aksje. Samlet er utbetalingen 3,0-doblet i perioden. For 2026 er det betalt 22,27 kroner per aksje, mot 32,52 kroner for 2025. Dagens yield på 6,3 % ligger over aksjens eget 5-årssnitt på 4,5 %.",
-      "hentet": "2026-12-31T13:44:41Z",
+      "hentet": "2026-12-31T15:47:45Z",
       "ask_status": "ja",
       "hendelse": {
         "type": "fusjon_overtar",
@@ -13448,7 +13448,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:43Z",
+      "hentet": "2026-12-31T15:47:46Z",
       "ask_status": "ja"
     },
     {
@@ -13551,7 +13551,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:45Z",
+      "hentet": "2026-12-31T15:47:47Z",
       "arsrate_kilde": "betalt_12m",
       "kapital_tilbake": {
         "andel": 1.0,
@@ -13679,7 +13679,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:49Z",
+      "hentet": "2026-12-31T15:47:50Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -13841,7 +13841,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 10,05 til 16,50 kroner per aksje. Samlet er utbetalingen 1,6-doblet i perioden. For 2026 er det betalt 18,75 kroner per aksje, mot 16,50 kroner for 2025. Dagens yield på 4,0 % ligger over aksjens eget 5-årssnitt på 2,6 %.",
-      "hentet": "2026-12-31T13:44:51Z",
+      "hentet": "2026-12-31T15:47:51Z",
       "ask_status": "ja"
     },
     {
@@ -13944,7 +13944,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:53Z",
+      "hentet": "2026-12-31T15:47:52Z",
       "ask_status": "ja"
     },
     {
@@ -14074,7 +14074,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:44:56Z",
+      "hentet": "2026-12-31T15:47:54Z",
       "arsrate_kilde": "pause",
       "ask_status": "ja",
       "hendelse": {
@@ -14232,7 +14232,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 8,87 til 15,00 kroner per aksje. Samlet er utbetalingen 1,7-doblet i perioden. For 2026 er det betalt 17,00 kroner per aksje, mot 15,00 kroner for 2025. Dagens yield på 6,3 % ligger over aksjens eget 5-årssnitt på 4,2 %.",
-      "hentet": "2026-12-31T13:44:58Z",
+      "hentet": "2026-12-31T15:47:56Z",
       "ask_status": "ja"
     },
     {
@@ -14396,7 +14396,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 4,50 til 8,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 1,9 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 12,00 kroner per aksje, mot 8,50 kroner for 2025. Dagens yield på 5,8 % ligger over aksjens eget 5-årssnitt på 3,2 %.",
-      "hentet": "2026-12-31T13:45:00Z",
+      "hentet": "2026-12-31T15:47:57Z",
       "ask_status": "ja"
     },
     {
@@ -14543,7 +14543,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 6,00 til 8,50 kroner per aksje. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 12,00 kroner per aksje, mot 8,50 kroner for 2025. Dagens yield på 5,3 % ligger over aksjens eget 5-årssnitt på 3,3 %.",
-      "hentet": "2026-12-31T13:45:02Z",
+      "hentet": "2026-12-31T15:47:58Z",
       "ask_status": "ja"
     },
     {
@@ -14681,7 +14681,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 5,00 til 8,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. For 2026 er det betalt 11,00 kroner per aksje, mot 8,50 kroner for 2025. Dagens yield på 5,8 % ligger over aksjens eget 5-årssnitt på 3,0 %.",
-      "hentet": "2026-12-31T13:45:05Z",
+      "hentet": "2026-12-31T15:48:00Z",
       "ask_status": "ja"
     },
     {
@@ -14693,10 +14693,10 @@
       "52u_hoy": 183.8,
       "52u_lav": 86.4,
       "markedsverdi_mrd": 8.5,
-      "utbytte_per_aksje": 20.54,
-      "utbytte_yield": 11.46,
+      "utbytte_per_aksje": 20.56,
+      "utbytte_yield": 11.47,
       "utbytte_vekst_5ar": 0.0,
-      "payout_ratio": 129.9,
+      "payout_ratio": 130.0,
       "pe_ratio": 11.33,
       "pb_ratio": 5.51,
       "eps_12m": 15.81,
@@ -14710,104 +14710,104 @@
         2025,
         2026
       ],
-      "siste_utbytte": 2.0042,
+      "siste_utbytte": 2.0055,
       "siste_utbytte_dato": "2026-12-18",
-      "utbytte_12m": 20.5436,
+      "utbytte_12m": 20.5567,
       "utbytte_12m_antall": 12,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-01-19",
-          "belop": 1.3028
+          "belop": 1.3036
         },
         {
           "ex_dato": "2026-02-19",
-          "belop": 0.6013
+          "belop": 0.6017
         },
         {
           "ex_dato": "2026-03-16",
-          "belop": 0.6013
+          "belop": 0.6017
         },
         {
           "ex_dato": "2026-04-17",
-          "belop": 0.6013
+          "belop": 0.6017
         },
         {
           "ex_dato": "2026-05-18",
-          "belop": 1.5032
+          "belop": 1.5042
         },
         {
           "ex_dato": "2026-06-19",
-          "belop": 2.2047
+          "belop": 2.2061
         },
         {
           "ex_dato": "2026-07-17",
-          "belop": 2.2047
+          "belop": 2.2061
         },
         {
           "ex_dato": "2026-08-20",
-          "belop": 2.2047
+          "belop": 2.2061
         },
         {
           "ex_dato": "2026-09-17",
-          "belop": 2.5053
+          "belop": 2.5069
         },
         {
           "ex_dato": "2026-10-16",
-          "belop": 2.806
+          "belop": 2.8077
         },
         {
           "ex_dato": "2026-11-20",
-          "belop": 2.0042
+          "belop": 2.0055
         },
         {
           "ex_dato": "2026-12-18",
-          "belop": 2.0042
+          "belop": 2.0055
         }
       ],
       "utbetalinger": [
         [
           "2024-02-21",
-          0.1002
+          0.1003
         ],
         [
           "2024-03-18",
-          0.3006
+          0.3008
         ],
         [
           "2024-04-18",
-          0.3006
+          0.3008
         ],
         [
           "2024-05-22",
-          0.4008
+          0.4011
         ],
         [
           "2024-06-14",
-          0.4008
+          0.4011
         ],
         [
           "2024-07-18",
-          0.5011
+          0.5014
         ],
         [
           "2024-08-16",
-          0.6013
+          0.6017
         ],
         [
           "2024-09-16",
-          0.7015
+          0.7019
         ],
         [
           "2024-10-17",
-          1.0021
+          1.0028
         ],
         [
           "2024-11-15",
-          0.4008
+          0.4011
         ],
         [
           "2024-12-13",
-          0.1002
+          0.1003
         ],
         [
           "2025-01-20",
@@ -14823,87 +14823,87 @@
         ],
         [
           "2025-04-14",
-          0.4008
+          0.4011
         ],
         [
           "2025-05-19",
-          0.2505
+          0.2507
         ],
         [
           "2025-06-17",
-          0.3006
+          0.3008
         ],
         [
           "2025-07-18",
-          0.5011
+          0.5014
         ],
         [
           "2025-08-18",
-          0.4008
+          0.4011
         ],
         [
           "2025-09-15",
-          1.0021
+          1.0028
         ],
         [
           "2025-10-17",
-          1.0021
+          1.0028
         ],
         [
           "2025-11-14",
-          0.7015
+          0.7019
         ],
         [
           "2025-12-12",
-          1.0021
+          1.0028
         ],
         [
           "2026-01-19",
-          1.3028
+          1.3036
         ],
         [
           "2026-02-19",
-          0.6013
+          0.6017
         ],
         [
           "2026-03-16",
-          0.6013
+          0.6017
         ],
         [
           "2026-04-17",
-          0.6013
+          0.6017
         ],
         [
           "2026-05-18",
-          1.5032
+          1.5042
         ],
         [
           "2026-06-19",
-          2.2047
+          2.2061
         ],
         [
           "2026-07-17",
-          2.2047
+          2.2061
         ],
         [
           "2026-08-20",
-          2.2047
+          2.2061
         ],
         [
           "2026-09-17",
-          2.5053
+          2.5069
         ],
         [
           "2026-10-16",
-          2.806
+          2.8077
         ],
         [
           "2026-11-20",
-          2.0042
+          2.0055
         ],
         [
           "2026-12-18",
-          2.0042
+          2.0055
         ]
       ],
       "utbytte_runde": [],
@@ -14913,15 +14913,15 @@
         "2021": 0.0,
         "2022": 0.0,
         "2023": 0.0,
-        "2024": 4.8102,
-        "2025": 5.7121
+        "2024": 4.8133,
+        "2025": 5.7158
       },
       "utbytte_forste_ar": 2024,
       "historiske_utbytter": [
         {
           "ar": 2024,
           "utbytte": 4.81,
-          "yield": 2.68,
+          "yield": 2.69,
           "maaneder": [
             2,
             3,
@@ -14938,7 +14938,7 @@
         },
         {
           "ar": 2025,
-          "utbytte": 5.71,
+          "utbytte": 5.72,
           "yield": 3.19,
           "maaneder": [
             1,
@@ -14957,8 +14957,8 @@
         },
         {
           "ar": 2026,
-          "utbytte": 20.54,
-          "yield": 11.46,
+          "utbytte": 20.56,
+          "yield": 11.47,
           "maaneder": [
             1,
             2,
@@ -14991,7 +14991,7 @@
       ],
       "snitt_yield_5ar": 0,
       "snitt_yield_ar": 2,
-      "beskrivelse": "Himalaya Shipping ble stiftet på Bermuda i 2021 med ett formål: å eie nye Newcastlemax-skip, store tørrbulkskip for capesize-markedet. Alle skipene ble bygget ved New Times-verftet i Kina, kan gå på LNG i tillegg til vanlig drivstoff og har scrubber. Største aksjonær er Drew Holdings, som eies av en trust opprettet for Tor Olav Trøim og familien hans. Ledelsen er ikke ansatt i selskapet. Konsernsjef, finansdirektør og den daglige driften leies inn fra 2020 Bulkers Management, og etter et kjøp av flere aksjer har Himalaya eid flertallet i det selskapet siden 1. april 2026.\n\nAksjen kom først på Euronext Growth Oslo, ble flyttet til Euronext Expand i 2022, fikk notering i New York i 2023 og gikk over til Oslo Børs i juni 2025. Skipene er leid ut på tidscerteparti der dagraten følger Baltic-indeksen for capesize pluss et tillegg, så inntekten går opp og ned med markedet uten at skipene må befraktes på nytt. Etter avtale med befrakteren kan raten låses til en fast sats for en periode, og det har selskapet gjort for flere skip i 2026. Skipene er finansiert ved salg og tilbakeleie med kinesiske leasingselskaper.\n\nHimalaya deler ut penger hver måned, så lenge skipene tjener nok til det. Beløpet fastsettes i dollar og kommer i kroner til aksjonærer i den norske verdipapirsentralen. Utdelingene tas fra kontoen for innskutt overskudd (contributed surplus), og i august 2026 vedtok aksjonærene å flytte mer kapital over til den. Leieavtalene krever at hvert skipseiende datterselskap holder igjen en kontantbuffer, og leien går foran utdelingene. Derfor varierer beløpet fra måned til måned med capesizeratene.\n\nUtbyttet utbetales månedlig — tolv ganger per år, og selskapet har betalt utbytte de siste 3 årene. Direkteavkastningen er 3,2 %. Utbetalingsgraden på 36 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 20,54 NOK per aksje i 2026, lavest 4,81 NOK i 2024.",
+      "beskrivelse": "Himalaya Shipping ble stiftet på Bermuda i 2021 med ett formål: å eie nye Newcastlemax-skip, store tørrbulkskip for capesize-markedet. Alle skipene ble bygget ved New Times-verftet i Kina, kan gå på LNG i tillegg til vanlig drivstoff og har scrubber. Største aksjonær er Drew Holdings, som eies av en trust opprettet for Tor Olav Trøim og familien hans. Ledelsen er ikke ansatt i selskapet. Konsernsjef, finansdirektør og den daglige driften leies inn fra 2020 Bulkers Management, og etter et kjøp av flere aksjer har Himalaya eid flertallet i det selskapet siden 1. april 2026.\n\nAksjen kom først på Euronext Growth Oslo, ble flyttet til Euronext Expand i 2022, fikk notering i New York i 2023 og gikk over til Oslo Børs i juni 2025. Skipene er leid ut på tidscerteparti der dagraten følger Baltic-indeksen for capesize pluss et tillegg, så inntekten går opp og ned med markedet uten at skipene må befraktes på nytt. Etter avtale med befrakteren kan raten låses til en fast sats for en periode, og det har selskapet gjort for flere skip i 2026. Skipene er finansiert ved salg og tilbakeleie med kinesiske leasingselskaper.\n\nHimalaya deler ut penger hver måned, så lenge skipene tjener nok til det. Beløpet fastsettes i dollar og kommer i kroner til aksjonærer i den norske verdipapirsentralen. Utdelingene tas fra kontoen for innskutt overskudd (contributed surplus), og i august 2026 vedtok aksjonærene å flytte mer kapital over til den. Leieavtalene krever at hvert skipseiende datterselskap holder igjen en kontantbuffer, og leien går foran utdelingene. Derfor varierer beløpet fra måned til måned med capesizeratene.\n\nUtbyttet utbetales månedlig — tolv ganger per år, og selskapet har betalt utbytte de siste 3 årene. Direkteavkastningen er 3,2 %. Utbetalingsgraden på 36 % er lav og gir selskapet solid buffer til å opprettholde utbyttet ved svakere kvartaler.\n\nFraktrater varierer kraftig med globalt handelsmønster og flåtekapasitet, og utbyttet svinger tilsvarende. Historikken viser klare svingninger: høyest utbytte var 20,56 NOK per aksje i 2026, lavest 4,81 NOK i 2024.",
       "beskrivelse_intro": "Himalaya Shipping ble stiftet på Bermuda i 2021 med ett formål: å eie nye Newcastlemax-skip, store tørrbulkskip for capesize-markedet. Alle skipene ble bygget ved New Times-verftet i Kina, kan gå på LNG i tillegg til vanlig drivstoff og har scrubber. Største aksjonær er Drew Holdings, som eies av en trust opprettet for Tor Olav Trøim og familien hans. Ledelsen er ikke ansatt i selskapet. Konsernsjef, finansdirektør og den daglige driften leies inn fra 2020 Bulkers Management, og etter et kjøp av flere aksjer har Himalaya eid flertallet i det selskapet siden 1. april 2026.\n\nAksjen kom først på Euronext Growth Oslo, ble flyttet til Euronext Expand i 2022, fikk notering i New York i 2023 og gikk over til Oslo Børs i juni 2025. Skipene er leid ut på tidscerteparti der dagraten følger Baltic-indeksen for capesize pluss et tillegg, så inntekten går opp og ned med markedet uten at skipene må befraktes på nytt. Etter avtale med befrakteren kan raten låses til en fast sats for en periode, og det har selskapet gjort for flere skip i 2026. Skipene er finansiert ved salg og tilbakeleie med kinesiske leasingselskaper.\n\nHimalaya deler ut penger hver måned, så lenge skipene tjener nok til det. Beløpet fastsettes i dollar og kommer i kroner til aksjonærer i den norske verdipapirsentralen. Utdelingene tas fra kontoen for innskutt overskudd (contributed surplus), og i august 2026 vedtok aksjonærene å flytte mer kapital over til den. Leieavtalene krever at hvert skipseiende datterselskap holder igjen en kontantbuffer, og leien går foran utdelingene. Derfor varierer beløpet fra måned til måned med capesizeratene.",
       "beskrivelse_fakta": "Himalaya Shipping Ltd. leverer tørrbulktransport globalt, og betjener store råvarehandelsselskaper, aktører innen råvarer og energiomstilling samt multimodale transportselskaper. Per 31. desember 2024 eide og drev selskapet en flåte på 12 Newcastlemax tørrbulkskip, hvert med kapasitet på rundt 210 000 dødvekttonn. Selskapet ble stiftet i 2021 og har base i Hamilton på Bermuda.",
       "valuta": "NOK",
@@ -14999,7 +14999,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:07Z",
+      "hentet": "2026-12-31T15:48:02Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "utenfor_eos"
     },
@@ -15091,7 +15091,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:12Z",
+      "hentet": "2026-12-31T15:48:05Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 2.0,
       "ask_status": "ja"
@@ -15227,7 +15227,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:16Z",
+      "hentet": "2026-12-31T15:48:07Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 0.4,
       "kapital_tilbake": {
@@ -15325,7 +15325,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:17Z",
+      "hentet": "2026-12-31T15:48:08Z",
       "ask_status": "ja"
     },
     {
@@ -15540,7 +15540,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,75 kroner per aksje i 2022 til 2,00 i 2025, og det er satt ned én gang i perioden. Høyeste år er 2,0 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 3,00 kroner per aksje, mot 2,00 kroner for 2025. Dagens yield på 1,6 % er lavere enn aksjens eget 5-årssnitt på 4,8 %.",
-      "hentet": "2026-12-31T13:45:19Z",
+      "hentet": "2026-12-31T15:48:09Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -15684,7 +15684,7 @@
       "inkorporeringsland": "Kypros",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:21Z",
+      "hentet": "2026-12-31T15:48:11Z",
       "arsrate_kilde": "pause",
       "kapital_tilbake": {
         "andel": 1.0,
@@ -15925,7 +15925,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet ligger omtrent på samme nivå som i 2022, men har svingt underveis og er satt ned to ganger. Dagens yield på 4,2 % ligger over aksjens eget 5-årssnitt på 1,9 %.",
-      "hentet": "2026-12-31T13:45:23Z",
+      "hentet": "2026-12-31T15:48:12Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -16031,7 +16031,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 2,99 til 0,30 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 19,9 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
-      "hentet": "2026-12-31T13:45:25Z",
+      "hentet": "2026-12-31T15:48:13Z",
       "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
@@ -16176,7 +16176,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,75 til 1,86 kroner per aksje. Samlet er utbetalingen 2,5-doblet i perioden. Dagens yield på 3,5 % ligger nær aksjens eget 4-årssnitt på 3,1 %.",
-      "hentet": "2026-12-31T13:45:31Z",
+      "hentet": "2026-12-31T15:48:17Z",
       "ask_status": "ja"
     },
     {
@@ -16253,7 +16253,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:32Z",
+      "hentet": "2026-12-31T15:48:18Z",
       "ask_status": "ja"
     },
     {
@@ -16383,7 +16383,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:34Z",
+      "hentet": "2026-12-31T15:48:19Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-05",
@@ -16448,7 +16448,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:36Z",
+      "hentet": "2026-12-31T15:48:21Z",
       "ask_status": "ja"
     },
     {
@@ -16585,7 +16585,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 1,70 til 2,30 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Høyeste år er 2,3 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 1,49 kroner per aksje, mot 2,30 kroner for 2025. Dagens yield på 12,8 % ligger nær aksjens eget 5-årssnitt på 14,3 %.",
-      "hentet": "2026-12-31T13:45:38Z",
+      "hentet": "2026-12-31T15:48:22Z",
       "ask_status": "ja"
     },
     {
@@ -16633,7 +16633,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:39Z",
+      "hentet": "2026-12-31T15:48:23Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -16762,7 +16762,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 0,37 til 0,56 kroner per aksje i 2023–2025, men det er satt ned én gang underveis. Spennet er stort: høyeste år er 12,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år.",
-      "hentet": "2026-12-31T13:45:42Z",
+      "hentet": "2026-12-31T15:48:25Z",
       "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
@@ -16882,7 +16882,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:44Z",
+      "hentet": "2026-12-31T15:48:26Z",
       "arsrate_kilde": "pause",
       "kapital_tilbake": {
         "andel": 1.0,
@@ -17064,7 +17064,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,60 til 0,90 kroner per aksje. Samlet er utbetalingen 1,5-doblet i perioden. Dagens yield på 11,3 % ligger over aksjens eget 5-årssnitt på 8,8 %.",
-      "hentet": "2026-12-31T13:45:46Z",
+      "hentet": "2026-12-31T15:48:28Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-10-29",
@@ -17117,7 +17117,7 @@
       "inkorporeringsland": "Storbritannia",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:48Z",
+      "hentet": "2026-12-31T15:48:29Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -17177,7 +17177,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:49Z",
+      "hentet": "2026-12-31T15:48:30Z",
       "ask_status": "ja"
     },
     {
@@ -17205,9 +17205,9 @@
         2025,
         2026
       ],
-      "siste_utbytte": 0.2358,
+      "siste_utbytte": 0.2357,
       "siste_utbytte_dato": "2026-12-29",
-      "utbytte_12m": 1.0073,
+      "utbytte_12m": 1.0072,
       "utbytte_12m_antall": 5,
       "utbytte_12m_liste": [
         {
@@ -17220,15 +17220,15 @@
         },
         {
           "ex_dato": "2026-06-29",
-          "belop": 0.2358
+          "belop": 0.2357
         },
         {
           "ex_dato": "2026-09-29",
-          "belop": 0.2358
+          "belop": 0.2357
         },
         {
           "ex_dato": "2026-12-29",
-          "belop": 0.2358
+          "belop": 0.2357
         }
       ],
       "utbetalinger": [
@@ -17250,15 +17250,15 @@
         ],
         [
           "2026-06-29",
-          0.2358
+          0.2357
         ],
         [
           "2026-09-29",
-          0.2358
+          0.2357
         ],
         [
           "2026-12-29",
-          0.2358
+          0.2357
         ]
       ],
       "utbytte_runde": [
@@ -17268,15 +17268,15 @@
         },
         {
           "ex_dato": "2026-06-29",
-          "belop": 0.2358
+          "belop": 0.2357
         },
         {
           "ex_dato": "2026-09-29",
-          "belop": 0.2358
+          "belop": 0.2357
         },
         {
           "ex_dato": "2026-12-29",
-          "belop": 0.2358
+          "belop": 0.2357
         }
       ],
       "utbytte_supplert": [],
@@ -17329,7 +17329,7 @@
       "inkorporeringsland": "Sverige",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:45:51Z",
+      "hentet": "2026-12-31T15:48:31Z",
       "annonsert_utland": {
         "belop": 0.25,
         "valuta": "SEK",
@@ -17515,7 +17515,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 4,00 til 20,00 kroner per aksje. Veksten er kraftig: siste år er 5,0 ganger det første. Så bratte løft holder sjelden samme takt over tid. Dagens yield på 2,9 % ligger over aksjens eget 5-årssnitt på 1,0 %.",
-      "hentet": "2026-12-31T13:45:52Z",
+      "hentet": "2026-12-31T15:48:32Z",
       "ask_status": "ja"
     },
     {
@@ -17655,7 +17655,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 3,00 kroner per aksje i 2022 til 2,00 i 2025, og det er satt ned to ganger i perioden. Spennet er stort: høyeste år er 3,0 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 3,30 kroner per aksje, mot 2,00 kroner for 2025. Tallene er uten særutbytte, som var 20,40 kroner i 2025. Dagens yield på 5,3 % ligger over aksjens eget 5-årssnitt på 2,4 %.",
-      "hentet": "2026-12-31T13:45:54Z",
+      "hentet": "2026-12-31T15:48:34Z",
       "ask_status": "ja",
       "saerutbytte": [
         {
@@ -17803,7 +17803,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 10,00 til 3,50 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Høyeste år er 2,9 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn. For 2026 er det betalt 8,00 kroner per aksje, mot 3,50 kroner for 2025. Dagens yield på 1,9 % ligger over aksjens eget 5-årssnitt på 1,5 %.",
-      "hentet": "2026-12-31T13:45:56Z",
+      "hentet": "2026-12-31T15:48:35Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "ja"
     },
@@ -17969,7 +17969,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 16,20 til 20,10 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. For 2026 er det betalt 24,50 kroner per aksje, mot 20,10 kroner for 2025. Tallene er uten særutbytte, som var 10,00 kroner i 2025. Dagens yield på 5,2 % ligger over aksjens eget 5-årssnitt på 3,5 %.",
-      "hentet": "2026-12-31T13:45:58Z",
+      "hentet": "2026-12-31T15:48:36Z",
       "ask_status": "ja",
       "saerutbytte": [
         {
@@ -18125,7 +18125,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 5,35 til 9,50 kroner per aksje. Samlet er utbetalingen 1,8-doblet i perioden. For 2026 er det betalt 11,70 kroner per aksje, mot 9,50 kroner for 2025. Dagens yield på 7,8 % ligger over aksjens eget 5-årssnitt på 4,6 %.",
-      "hentet": "2026-12-31T13:46:01Z",
+      "hentet": "2026-12-31T15:48:38Z",
       "ask_status": "ja"
     },
     {
@@ -18286,7 +18286,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 10,50 til 13,50 kroner per aksje. Nivået har holdt seg jevnt fra år til år. Dagens yield på 7,3 % ligger over aksjens eget 5-årssnitt på 5,9 %.",
-      "hentet": "2026-12-31T13:46:05Z",
+      "hentet": "2026-12-31T15:48:41Z",
       "ask_status": "ja"
     },
     {
@@ -18376,7 +18376,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:08Z",
+      "hentet": "2026-12-31T15:48:42Z",
       "ask_status": "ja",
       "hendelse": {
         "type": "fusjon_overtar",
@@ -18532,7 +18532,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 5,00 kroner per aksje, mot 9,00 kroner for 2025.",
-      "hentet": "2026-12-31T13:46:10Z",
+      "hentet": "2026-12-31T15:48:44Z",
       "arsrate_kilde": "pause",
       "ask_status": "ja",
       "hendelse": {
@@ -18684,7 +18684,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 5,50 til 20,00 kroner per aksje. Veksten er kraftig: siste år er 3,6 ganger det første. Så bratte løft holder sjelden samme takt over tid. For 2026 er det betalt 22,00 kroner per aksje, mot 20,00 kroner for 2025. Dagens yield på 7,5 % ligger over aksjens eget 5-årssnitt på 3,9 %.",
-      "hentet": "2026-12-31T13:46:12Z",
+      "hentet": "2026-12-31T15:48:45Z",
       "ask_status": "ja"
     },
     {
@@ -18821,7 +18821,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 7,84 til 10,50 kroner per aksje. Nivået har holdt seg jevnt fra år til år. Dagens yield på 6,3 % ligger over aksjens eget 5-årssnitt på 4,9 %.",
-      "hentet": "2026-12-31T13:46:14Z",
+      "hentet": "2026-12-31T15:48:46Z",
       "ask_status": "growth"
     },
     {
@@ -18955,7 +18955,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 7,74 til 9,00 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. For 2026 er det betalt 4,90 kroner per aksje, mot 9,00 kroner for 2025. Dagens yield på 4,5 % er lavere enn aksjens eget 5-årssnitt på 6,5 %.",
-      "hentet": "2026-12-31T13:46:16Z",
+      "hentet": "2026-12-31T15:48:47Z",
       "ask_status": "growth"
     },
     {
@@ -19092,7 +19092,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 8,40 til 10,50 kroner per aksje i 2022–2025, men det er satt ned én gang underveis. Dagens yield på 6,7 % ligger over aksjens eget 5-årssnitt på 5,3 %.",
-      "hentet": "2026-12-31T13:46:17Z",
+      "hentet": "2026-12-31T15:48:48Z",
       "ask_status": "growth",
       "hendelse": {
         "type": "fusjon",
@@ -19243,7 +19243,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 8,00 til 15,00 kroner per aksje. Samlet er utbetalingen 1,9-doblet i perioden. For 2026 er det betalt 13,50 kroner per aksje, mot 15,00 kroner for 2025. Dagens yield på 6,0 % ligger over aksjens eget 5-årssnitt på 4,2 %.",
-      "hentet": "2026-12-31T13:46:20Z",
+      "hentet": "2026-12-31T15:48:50Z",
       "ask_status": "growth"
     },
     {
@@ -19382,7 +19382,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet ligger omtrent på samme nivå som i 2022, men har svingt underveis og er satt ned én gang. Dagens yield på 5,9 % er lavere enn aksjens eget 5-årssnitt på 7,5 %.",
-      "hentet": "2026-12-31T13:46:22Z",
+      "hentet": "2026-12-31T15:48:52Z",
       "ask_status": "growth",
       "hendelse": {
         "type": "fusjon_overtar",
@@ -19533,7 +19533,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 10,00 kroner per aksje, mot 9,00 kroner for 2025. Dagens yield på 7,1 % ligger over aksjens eget 5-årssnitt på 5,3 %.",
-      "hentet": "2026-12-31T13:46:24Z",
+      "hentet": "2026-12-31T15:48:53Z",
       "ask_status": "growth"
     },
     {
@@ -19561,74 +19561,74 @@
         2025,
         2026
       ],
-      "siste_utbytte": 6.5136,
+      "siste_utbytte": 6.5186,
       "siste_utbytte_dato": "2026-12-08",
-      "utbytte_12m": 21.4446,
+      "utbytte_12m": 21.4613,
       "utbytte_12m_antall": 5,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-01-06",
-          "belop": 0.501
+          "belop": 0.5014
         },
         {
           "ex_dato": "2026-04-14",
-          "belop": 1.6033
+          "belop": 1.6046
         },
         {
           "ex_dato": "2026-06-02",
-          "belop": 6.4133
+          "belop": 6.4183
         },
         {
           "ex_dato": "2026-10-15",
-          "belop": 6.4133
+          "belop": 6.4183
         },
         {
           "ex_dato": "2026-12-08",
-          "belop": 6.5136
+          "belop": 6.5186
         }
       ],
       "utbetalinger": [
         [
           "2025-10-01",
-          0.501
+          0.5014
         ],
         [
           "2026-01-06",
-          0.501
+          0.5014
         ],
         [
           "2026-04-14",
-          1.6033
+          1.6046
         ],
         [
           "2026-06-02",
-          6.4133
+          6.4183
         ],
         [
           "2026-10-15",
-          6.4133
+          6.4183
         ],
         [
           "2026-12-08",
-          6.5136
+          6.5186
         ]
       ],
       "utbytte_runde": [
         {
           "ex_dato": "2026-04-14",
-          "belop": 1.6033
+          "belop": 1.6046
         },
         {
           "ex_dato": "2026-06-02",
-          "belop": 6.4133
+          "belop": 6.4183
         },
         {
           "ex_dato": "2026-10-15",
-          "belop": 6.4133
+          "belop": 6.4183
         },
         {
           "ex_dato": "2026-12-08",
-          "belop": 6.5136
+          "belop": 6.5186
         }
       ],
       "utbytte_supplert": [],
@@ -19638,7 +19638,7 @@
         "2022": 0.0,
         "2023": 0.0,
         "2024": 0.0,
-        "2025": 0.501
+        "2025": 0.5014
       },
       "utbytte_forste_ar": 2025,
       "historiske_utbytter": [
@@ -19652,8 +19652,8 @@
         },
         {
           "ar": 2026,
-          "utbytte": 21.44,
-          "yield": 9.79,
+          "utbytte": 21.46,
+          "yield": 9.8,
           "maaneder": [
             1,
             4,
@@ -19676,7 +19676,7 @@
       "inkorporeringsland": "Belgia",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:26Z",
+      "hentet": "2026-12-31T15:48:54Z",
       "kapital_tilbake": {
         "andel": 0.6769,
         "melding_dato": "2026-12-08",
@@ -19717,58 +19717,58 @@
         2025,
         2026
       ],
-      "siste_utbytte": 0.1804,
+      "siste_utbytte": 0.1805,
       "siste_utbytte_dato": "2026-05-28",
-      "utbytte_12m": 0.1804,
+      "utbytte_12m": 0.1805,
       "utbytte_12m_antall": 1,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-05-28",
-          "belop": 0.1804
+          "belop": 0.1805
         }
       ],
       "utbetalinger": [
         [
           "2021-08-30",
-          0.3006
+          0.3008
         ],
         [
           "2022-05-23",
-          0.7015
+          0.702
         ],
         [
           "2022-08-30",
-          0.3006
+          0.3008
         ],
         [
           "2023-05-25",
-          0.4008
+          0.4011
         ],
         [
           "2025-05-30",
-          0.3006
+          0.3008
         ],
         [
           "2026-05-28",
-          0.1804
+          0.1805
         ]
       ],
       "utbytte_runde": [],
       "utbytte_supplert": [],
       "utbytte_korrigert": [],
       "utbytte_per_ar": {
-        "2021": 0.3006,
-        "2022": 1.0021,
-        "2023": 0.4008,
+        "2021": 0.3008,
+        "2022": 1.0028,
+        "2023": 0.4011,
         "2024": 0.0,
-        "2025": 0.3006
+        "2025": 0.3008
       },
       "utbytte_forste_ar": 2005,
       "historiske_utbytter": [
         {
           "ar": 2022,
           "utbytte": 1.0,
-          "yield": 14.69,
+          "yield": 14.7,
           "maaneder": [
             5,
             8
@@ -19793,7 +19793,7 @@
         {
           "ar": 2026,
           "utbytte": 0.18,
-          "yield": 2.64,
+          "yield": 2.65,
           "maaneder": [
             5
           ]
@@ -19812,7 +19812,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet er ned fra 1,00 til 0,30 kroner per aksje i 2022–2025, men for 2024 har vi ikke registrert noe utbytte. Spennet er stort: høyeste år er 3,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. For 2026 er det betalt 0,18 kroner per aksje, mot 0,30 kroner for 2025. Dagens yield på 2,5 % er lavere enn aksjens eget 5-årssnitt på 5,9 %.",
-      "hentet": "2026-12-31T13:46:29Z",
+      "hentet": "2026-12-31T15:48:56Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -19942,7 +19942,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:32Z",
+      "hentet": "2026-12-31T15:48:58Z",
       "ask_status": "ja"
     },
     {
@@ -19969,7 +19969,7 @@
       "utbytteaar": [
         2024
       ],
-      "siste_utbytte": 0.2004,
+      "siste_utbytte": 0.2006,
       "siste_utbytte_dato": "2024-11-28",
       "utbytte_12m": 0,
       "utbytte_12m_antall": 0,
@@ -19981,19 +19981,19 @@
         ],
         [
           "2024-03-01",
-          0.501
+          0.5015
         ],
         [
           "2024-05-31",
-          1.0021
+          1.0029
         ],
         [
           "2024-08-21",
-          1.0021
+          1.0029
         ],
         [
           "2024-11-28",
-          0.2004
+          0.2006
         ]
       ],
       "utbytte_runde": [],
@@ -20003,7 +20003,7 @@
         "2021": 0.0,
         "2022": 0.0,
         "2023": 0.0,
-        "2024": 3.2296,
+        "2024": 3.2318,
         "2025": 0.0
       },
       "utbytte_forste_ar": 2024,
@@ -20038,7 +20038,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:34Z",
+      "hentet": "2026-12-31T15:48:59Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -20167,7 +20167,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:36Z",
+      "hentet": "2026-12-31T15:49:01Z",
       "arsrate_kilde": "betalt_12m",
       "ask_status": "growth"
     },
@@ -20265,7 +20265,7 @@
       "inkorporeringsland": "Marshalløyene",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:38Z",
+      "hentet": "2026-12-31T15:49:02Z",
       "arsrate_kilde": "betalt_12m",
       "kapital_tilbake": {
         "andel": 1.0,
@@ -20369,7 +20369,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet gikk ned fra 1,00 kroner per aksje i 2022 til 0,50 i 2024, og det er satt ned én gang i perioden. Høyeste år er 2,0 ganger det laveste — merkbare svingninger, men innenfor et gjenkjennelig spenn.",
-      "hentet": "2026-12-31T13:46:39Z",
+      "hentet": "2026-12-31T15:49:03Z",
       "ask_status": "growth",
       "hendelse": {
         "type": "oppkjop",
@@ -20423,7 +20423,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:41Z",
+      "hentet": "2026-12-31T15:49:04Z",
       "ask_status": "growth"
     },
     {
@@ -20471,7 +20471,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:43Z",
+      "hentet": "2026-12-31T15:49:05Z",
       "ask_status": "growth"
     },
     {
@@ -20587,7 +20587,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2023–2025, uten kutt. Dagens yield på 0,9 % ligger nær aksjens eget 3-årssnitt på 0,8 %.",
-      "hentet": "2026-12-31T13:46:44Z",
+      "hentet": "2026-12-31T15:49:06Z",
       "ask_status": "ja"
     },
     {
@@ -20664,7 +20664,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:46Z",
+      "hentet": "2026-12-31T15:49:07Z",
       "ask_status": "ja"
     },
     {
@@ -20691,20 +20691,20 @@
       "utbytteaar": [
         2026
       ],
-      "siste_utbytte": 1.726,
+      "siste_utbytte": 1.7246,
       "siste_utbytte_dato": "2026-05-27",
-      "utbytte_12m": 1.726,
+      "utbytte_12m": 1.7246,
       "utbytte_12m_antall": 1,
       "utbytte_12m_liste": [
         {
           "ex_dato": "2026-05-27",
-          "belop": 1.726
+          "belop": 1.7246
         }
       ],
       "utbetalinger": [
         [
           "2026-05-27",
-          1.726
+          1.7246
         ]
       ],
       "utbytte_runde": [],
@@ -20721,7 +20721,7 @@
       "historiske_utbytter": [
         {
           "ar": 2026,
-          "utbytte": 1.73,
+          "utbytte": 1.72,
           "yield": 1.73,
           "maaneder": [
             5
@@ -20741,7 +20741,7 @@
       "inkorporeringsland": "Sveits",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:48Z",
+      "hentet": "2026-12-31T15:49:08Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -20802,7 +20802,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:50Z",
+      "hentet": "2026-12-31T15:49:10Z",
       "ask_status": "ja"
     },
     {
@@ -20900,7 +20900,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:52Z",
+      "hentet": "2026-12-31T15:49:11Z",
       "ask_status": "growth"
     },
     {
@@ -20974,7 +20974,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:46:56Z",
+      "hentet": "2026-12-31T15:49:14Z",
       "ask_status": "ja"
     },
     {
@@ -21084,7 +21084,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:00Z",
+      "hentet": "2026-12-31T15:49:17Z",
       "arsrate_kilde": "kun_engangs",
       "kapital_tilbake": {
         "andel": 1.0,
@@ -21208,7 +21208,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2022–2025, fra 0,18 til 0,42 kroner per aksje. Samlet er utbetalingen 2,3-doblet i perioden.",
-      "hentet": "2026-12-31T13:47:02Z",
+      "hentet": "2026-12-31T15:49:18Z",
       "arsrate_kilde": "stoppet",
       "ask_status": "ja"
     },
@@ -21263,27 +21263,27 @@
       "utbetalinger": [
         [
           "2024-09-12",
-          2.2045
+          2.2061
         ],
         [
           "2024-12-03",
-          2.2045
+          2.2061
         ],
         [
           "2025-03-11",
-          2.2045
+          2.2061
         ],
         [
           "2025-06-03",
-          2.2045
+          2.2061
         ],
         [
           "2025-09-02",
-          2.2045
+          2.2061
         ],
         [
           "2025-12-02",
-          2.2045
+          2.2061
         ],
         [
           "2026-03-05",
@@ -21309,8 +21309,8 @@
         "2021": 0.0,
         "2022": 0.0,
         "2023": 0.0,
-        "2024": 4.409,
-        "2025": 8.818
+        "2024": 4.4122,
+        "2025": 8.8243
       },
       "utbytte_forste_ar": 2024,
       "historiske_utbytter": [
@@ -21326,7 +21326,7 @@
         {
           "ar": 2025,
           "utbytte": 8.82,
-          "yield": 16.51,
+          "yield": 16.52,
           "maaneder": [
             3,
             6,
@@ -21362,7 +21362,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:05Z",
+      "hentet": "2026-12-31T15:49:20Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -21410,7 +21410,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:06Z",
+      "hentet": "2026-12-31T15:49:21Z",
       "ask_status": "ja"
     },
     {
@@ -21500,7 +21500,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:08Z",
+      "hentet": "2026-12-31T15:49:22Z",
       "ask_status": "growth"
     },
     {
@@ -21580,7 +21580,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:10Z",
+      "hentet": "2026-12-31T15:49:24Z",
       "ask_status": "ja"
     },
     {
@@ -21733,7 +21733,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har vært stabilt eller stigende gjennom hele 2022–2025, uten kutt. Nivået har holdt seg jevnt fra år til år. For 2026 er det betalt 2,50 kroner per aksje, mot 2,25 kroner for 2025. Tallene er uten særutbytte, som var 85,66 kroner i 2024 og 2,22 kroner i 2025. Dagens yield på 1,1 % ligger over aksjens eget 5-årssnitt på 0,9 %.",
-      "hentet": "2026-12-31T13:47:12Z",
+      "hentet": "2026-12-31T15:49:25Z",
       "ask_status": "ja",
       "saerutbytte": [
         {
@@ -21808,7 +21808,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:14Z",
+      "hentet": "2026-12-31T15:49:26Z",
       "ask_status": "ja"
     },
     {
@@ -21865,7 +21865,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:16Z",
+      "hentet": "2026-12-31T15:49:27Z",
       "ask_status": "ja"
     },
     {
@@ -21942,7 +21942,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:17Z",
+      "hentet": "2026-12-31T15:49:28Z",
       "ask_status": "ja"
     },
     {
@@ -22016,7 +22016,7 @@
         ],
         [
           "2025-05-12",
-          2.2546
+          2.2563
         ],
         [
           "2025-08-08",
@@ -22055,7 +22055,7 @@
         "2022": 0.0,
         "2023": 0.0,
         "2024": 10.9835,
-        "2025": 12.8755
+        "2025": 12.8772
       },
       "utbytte_forste_ar": 2024,
       "historiske_utbytter": [
@@ -22110,7 +22110,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:21Z",
+      "hentet": "2026-12-31T15:49:31Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-23",
@@ -22228,7 +22228,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "",
-      "hentet": "2026-12-31T13:47:23Z",
+      "hentet": "2026-12-31T15:49:32Z",
       "kapital_tilbake": {
         "andel": 1.0,
         "melding_dato": "2026-11-20",
@@ -22637,7 +22637,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har gått opp fra 1,00 til 4,43 kroner per aksje i 2022–2025, men det er satt ned to ganger underveis. Spennet er stort: høyeste år er 10,3 ganger det laveste, så størrelsen på utbetalingen er lite forutsigbar fra år til år. Dagens yield på 9,8 % ligger nær aksjens eget 4-årssnitt på 11,5 %.",
-      "hentet": "2026-12-31T13:47:24Z",
+      "hentet": "2026-12-31T15:49:33Z",
       "ask_status": "growth"
     },
     {
@@ -22805,7 +22805,7 @@
       "inkorporeringsland": "Bermuda",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet har steget uten et eneste kutt fra 2023–2025, fra 2,53 til 6,08 kroner per aksje. Samlet er utbetalingen 2,4-doblet i perioden. Dagens yield på 9,4 % ligger over aksjens eget 3-årssnitt på 6,6 %.",
-      "hentet": "2026-12-31T13:47:27Z",
+      "hentet": "2026-12-31T15:49:34Z",
       "ask_status": "utenfor_eos"
     },
     {
@@ -22941,7 +22941,7 @@
       "inkorporeringsland": "Norge",
       "data_kilde": "yahoo",
       "utbyttehistorikk_tekst": "Utbyttet ligger omtrent på samme nivå som i 2023, men har svingt underveis og er satt ned én gang. Dagens yield på 1,2 % er lavere enn aksjens eget 3-årssnitt på 3,4 %.",
-      "hentet": "2026-12-31T13:47:28Z",
+      "hentet": "2026-12-31T15:49:35Z",
       "arsrate_kilde": "betalt_12m",
       "arsrate_ekstra_trukket": 0.45,
       "ask_status": "growth"
