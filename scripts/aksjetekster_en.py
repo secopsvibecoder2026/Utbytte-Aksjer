@@ -211,7 +211,7 @@ TEKSTER = {
         "The dividend was NOK {fra} per share in {forste_ar} and NOK {til} in {siste_ar}",
     "{forlop}, men for {hull_tekst} har vi ikke registrert noe utbytte.":
         "{forlop}, but for {hull_tekst} we have not recorded any dividend.",
-    ("Utbyttet har steget uten et eneste kutt fra {ar_str}, fra {forste_utbytte} til {siste_utbytte} kroner "
+    ("Utbyttet har steget uten et eneste kutt i {ar_str}, fra {forste_utbytte} til {siste_utbytte} kroner "
      "per aksje."):
         ("The dividend rose without a single cut in {ar_str}, from NOK {forste_utbytte} to NOK {siste_utbytte} "
          "per share."),

@@ -5077,10 +5077,10 @@ Found by the `tallkontroll` agent on its first run:
   «additional dividend» (652620), and the dividend for 2025 came in one go in
   April 2026: 2,20 kr ordinary plus 3,50 kr special (665028). As «Halvårlig»
   the page showed last year's 4,40 kr. With «Årlig» the paid-12m rule takes
-  the special out and gives the ordinary 2,20. The specials are not in
-  `saerutbytte`: the 2024 notices do not say whether any of the 14 kr
-  (pre-split) was special, and listing only the later ones would read as a cut.
-  The first data run still showed 4,40, for two reasons. The payment round
+  the special out and gives the ordinary 2,20. The specials were left out
+  of `saerutbytte` then, on the wrong reading that the 2024 notices do not split
+  the amount. They do; see «Special dividends for KOG, GJF, AKSO and SRHA
+  (2027-01-01)». The first data run still showed 4,40, for two reasons. The payment round
   kept October 2025 for its 45 days of slack (until 23 November), so an
   annual payer had two payments. And the 5,70 paid was 29,5 % above 4,40,
   under the 30 % that decides whether NewsWeb is asked at all: the special
@@ -9362,3 +9362,19 @@ BW LPG's 0,67 dollars from June 2026 read 6,73 kr; the company paid 6,20.
 
 Simulated on all 155: 18 stocks move, 2026 by 3 to 7 percent down. Tests:
 `TestDollarutbytte` (10).
+
+## Special dividends for KOG, GJF, AKSO and SRHA (2027-01-01)
+
+Once 2026 became the last whole year, its special dividends counted as growth:
+Gjensidige read +17,1 % a year, and ordinary it is 6,8 %. Every special since 2021 is
+now in `saerutbytte`, read from the notices.
+
+- **KOG** has paid one every year: 1,00 (524398), 2,40 (553406), 1,68 (581959), 1,40
+  (610324: 7,00 ordinary and 7,00 special for 2023, before the 5:1 split), 2,40
+  (652620) and 3,50 (665028). Ordinary per year: 0,66, 0,72, 1,40, 2,00 and 2,20. The
+  older claim in this file, that the dividend for 2023 was ordinary and paid in two
+  halves, was wrong. Its five-year growth goes *up*, 16,8 to 35,1 %, since the
+  ordinary dividend rose faster than the total.
+- **AKSO** paid 21,00 kr in November 2024 (633044), which Yahoo lacks altogether.
+  `utbetalinger_fra_melding` adds it, and `saerutbytte` keeps it out of the averages.
+- The annual rates do not move. Test: `TestSaerutbytteNyttaar` (2).

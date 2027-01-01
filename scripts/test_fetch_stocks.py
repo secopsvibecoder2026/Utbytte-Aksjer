@@ -4387,6 +4387,30 @@ class TestHullaar(unittest.TestCase):
                                                "2023-04-27T06:00:00Z"))
 
 
+class TestSaerutbytteNyttaar(unittest.TestCase):
+    """Særutbyttene fra 2026 ble regnet som vekst da 2026 ble siste hele år."""
+
+    def test_ordinaert_per_aar(self):
+        kog = {"ticker": "KOG", "utbytte_per_ar": {"2022": 3.06, "2023": 2.4, "2024": 2.8,
+                                                  "2025": 4.4, "2026": 5.7}}
+        fs.sett_saerutbytte(kog, None, datetime.date(2027, 1, 1))
+        self.assertEqual({k: round(v, 2) for k, v in fs.ordinaer_per_ar(kog).items()},
+                         {"2022": 0.66, "2023": 0.72, "2024": 1.4, "2025": 2.0, "2026": 2.2})
+        gjf = {"ticker": "GJF", "utbytte_per_ar": {"2022": 7.7, "2023": 8.25, "2024": 8.75,
+                                                   "2025": 10.0, "2026": 14.5}}
+        fs.sett_saerutbytte(gjf, None, datetime.date(2027, 1, 1))
+        self.assertEqual(gjf["utbytte_vekst_5ar"], 6.8)
+
+    def test_aker_solutions_2024_fylles_inn(self):
+        import pandas as pd
+        idx = pd.DatetimeIndex(["2023-04-14", "2024-04-12", "2025-04-29", "2026-04-17"])
+        serie = pd.Series([1.0, 2.0, 3.3, 8.6], index=idx.tz_localize("Europe/Oslo"))
+        ut, lagt = fs.suppler_utbytteserie(serie, fs.UTBETALINGER_FRA_MELDING["AKSO"], 38.9,
+                                           datetime.date(2027, 1, 1))
+        self.assertEqual([x["belop"] for x in lagt], [21.0])
+        self.assertEqual(round(float(ut[ut.index.year == 2024].sum()), 2), 23.0)
+
+
 class TestDollarutbytte(unittest.TestCase):
     """Yahoo viser dollarutbytte med dagens kurs. Siden skal vise kursen fra ex-dagen.
 
