@@ -70,7 +70,9 @@ UT_MULIG = re.compile(
     # varsel i fem uker. Målt mot NewsWeb 1.9–14.10: treffer MULTI (3), SKUE,
     # ROMER og NISB, og ingen konserninterne fusjoner.
     r"|\bmerger of equals\b|\bcross[\s-]*border merger\b|\bproposed merger\b"
-    r"|\bcombined company\b|sammenslåing",
+    # «The merger between Multiconsult and Rejlers is proceeding following receipt of
+    # all required clearances» (689366) traff ingenting (lagt til 01.01.2027).
+    r"|\bcombined company\b|sammenslåing|\bmerger between\b",
     re.I)
 
 # Noen kjøper eller selger en aksjepost i et selskap i katalogen (12.12.2026).

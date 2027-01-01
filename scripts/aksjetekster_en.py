@@ -291,10 +291,13 @@ TEKSTER = {
      "langt over det selskapet pleier å betale, er ikke sikkert å holde"):
         ("The yield of {yld} is far above the stock's own {a} of {snitt}, measured against the same price. A "
          "dividend so far above what the company usually pays is not certain to hold"),
-    ("Selskapet rapporterer i USD mens aksjen handles i kroner, så utbyttet i norske kroner svinger med "
-     "USDNOK"):
-        ("The company reports in USD while the share trades in kroner, so the dividend in Norwegian kroner "
-         "moves with USDNOK"),
+    "Utbyttet er oppgitt i {valuta}, så beløpet i norske kroner følger valutakursen":
+        "The dividend is declared in {valuta}, so the amount in Norwegian kroner follows the exchange rate",
+    "dollar": "US dollars",
+    "euro": "euros",
+    "danske kroner": "Danish kroner",
+    "svenske kroner": "Swedish kronor",
+    "sveitsiske franc": "Swiss francs",
     ("Utbetalingene har ikke fulgt et fast mønster, så tidspunkt og størrelse er vanskelige å planlegge "
      "etter"):
         "The payments have not followed a fixed pattern, so the timing and size are hard to plan for",

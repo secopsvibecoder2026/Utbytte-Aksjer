@@ -17,7 +17,7 @@ from fetch_stocks import (oppdater_rundet_antall_i_sider, generer_aksjesider, ge
                           generer_sitemap, _last_kurshistorikk_fra_disk,
                           generer_rapportkalender, generer_rapportsider, sett_ask_felter, sett_hendelse, sett_snitt_felter,
                           sett_utenfor_rangering, sett_snitt_fra_aar,
-                          sett_payout, sett_saerutbytte, sett_utbetalingsmaaneder,
+                          sett_payout, sett_saerutbytte, sett_utbyttevaluta, sett_utbetalingsmaaneder,
                           oppdater_app_noscript_liste, oppdater_antall_i_sider,
                           oppdater_aarstall_i_sider, oppdater_forside_uka, oppdater_uke_side, oppdater_bevegelser, oppdater_forside_liste, oppdater_forside_topp, oppdater_sokefiler, oppdater_utbytteskatt,
                           oppdater_bygg_utbytteaar,
@@ -40,6 +40,7 @@ def main():
         frekvens_map      = {t["ticker"]: t["frekvens"] for t in ticker_data if t.get("frekvens")}
         hendelse_map      = {t["ticker"]: t.get("hendelse") for t in ticker_data}
         rangering_map     = {t["ticker"]: t.get("utenfor_rangering") for t in ticker_data}
+        valuta_map        = {t["ticker"]: t.get("utbyttevaluta") for t in ticker_data}
         snitt_fra_map     = {t["ticker"]: t.get("snitt_fra_aar") for t in ticker_data}
 
     with open(AKSJER_F, encoding="utf-8") as f:
@@ -108,6 +109,7 @@ def main():
         sett_hendelse(a, hendelse_map.get(a["ticker"]))
         sett_utenfor_rangering(a, rangering_map.get(a["ticker"]))
         sett_snitt_fra_aar(a, snitt_fra_map.get(a["ticker"]))
+        sett_utbyttevaluta(a, valuta_map.get(a["ticker"]))
         sett_saerutbytte(a)
         # Bygges på nytt fra tallene, som beskrivelsen over — appen leser feltet
         # fra aksjer.json og ville ellers vist en frosset tekst.
