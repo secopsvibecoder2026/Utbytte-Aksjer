@@ -180,6 +180,7 @@
       <thead><tr><th>Source</th><th>What we fetch</th></tr></thead>
       <tbody>
         <tr><td>Yahoo Finance</td><td>Price, price history, dividend history (amount and ex-date for each payment), annual rate, market value, P/E and earnings per share.</td></tr>
+        <tr><td>Norges Bank</td><td>The US dollar rate on the ex-dividend date, for companies that declare their dividend in dollars. Yahoo converts the whole history at today's rate.</td></tr>
         <tr><td>Euronext</td><td>The list of listed shares with ISIN and market. Used to detect delistings, to check country of incorporation and exchange, and as a backup for the price when Yahoo does not respond.</td></tr>
         <tr><td>NewsWeb (Oslo Børs)</td><td>The companies' own notices: ex-date, payment date, amount and currency, whether the dividend is proposed or approved, whether it is extraordinary or a return of paid-in capital, and the date of the next quarterly report. Payments Yahoo is missing are filled in from here when the amount is stated in Norwegian kroner.</td></tr>
         <tr><td>DNB Markets</td><td>Their dividend calendar is an extra source of upcoming ex-dates. The amount is used only when the notice to Oslo Børs confirms it in Norwegian kroner.</td></tr>
@@ -225,7 +226,7 @@
 
     <h2 id="begrensninger">Known limitations</h2>
     <ul>
-      <li><strong>Yahoo Finance has errors.</strong> The annual rate can be made up of payments from different periods, and kroner amounts for dividends declared in dollars can be provisional. The rules above catch a lot, but not everything.</li>
+      <li><strong>Yahoo Finance has errors.</strong> The annual rate can be put together from payments in different periods, and when the dividend is declared in dollars, the kroner amount you received can differ a little from what is shown here. The rules above catch a lot, but not everything.</li>
       <li><strong>One-off dividends are not always labelled.</strong> If the company does not itself call a dividend extraordinary in its notice, it may be counted in the annual rate.</li>
       <li><strong>Currency.</strong> Many companies declare their dividend in dollars. The kroner amount is set only after the record date, and the calendar shows the amount in the currency the company has announced.</li>
       <li><strong>The history is short for new companies,</strong> and the NewsWeb archive goes back only a little over a year for most notices.</li>

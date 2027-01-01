@@ -1,5 +1,5 @@
 {
-  "sist_oppdatert": "2027-01-01T13:21:27Z",
+  "sist_oppdatert": "2027-01-01T13:51:54Z",
   "tickere": {
     "EQNR": {
       "sist_ok": "2027-01-01",
@@ -63,7 +63,8 @@
     },
     "KMAR": {
       "sist_ok": "2027-01-01",
-      "sist_navn_yahoo": "Kongsberg Maritime ASA"
+      "sist_navn_yahoo": "Kongsberg Maritime ASA",
+      "sist_markedsverdi": 56875533781.7
     },
     "FRO": {
       "sist_ok": "2027-01-01",
@@ -277,7 +278,8 @@
     },
     "AHTS": {
       "sist_ok": "2027-01-01",
-      "sist_navn_yahoo": "AHTS Group Ltd."
+      "sist_navn_yahoo": "AHTS Group Ltd.",
+      "sist_markedsverdi": 4306575353.5
     },
     "DOF": {
       "sist_ok": "2027-01-01",
