@@ -6174,7 +6174,7 @@ def _lag_utbyttehistorikk_tekst(a, i_dag_ar=None, o=None):
                        forlop=forlop, hull_tekst=hull_tekst))
     elif kutt == 0 and okning >= 2:
         deler.append(
-            o("Utbyttet har steget uten et eneste kutt fra {ar_str}, fra {forste_utbytte} til "
+            o("Utbyttet har steget uten et eneste kutt i {ar_str}, fra {forste_utbytte} til "
               "{siste_utbytte} kroner per aksje.",
               ar_str=ar_str, forste_utbytte=o.nf(forste['utbytte'], 2), siste_utbytte=o.nf(siste['utbytte'], 2))
         )

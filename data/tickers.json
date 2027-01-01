@@ -266,7 +266,39 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "saerutbytte": [
+      {
+        "ex_dato": "2021-05-07",
+        "belop": 1.0,
+        "melding": "524398"
+      },
+      {
+        "ex_dato": "2022-05-12",
+        "belop": 2.4,
+        "melding": "553406"
+      },
+      {
+        "ex_dato": "2023-05-12",
+        "belop": 1.68,
+        "melding": "581959"
+      },
+      {
+        "ex_dato": "2024-10-09",
+        "belop": 1.4,
+        "melding": "610324"
+      },
+      {
+        "ex_dato": "2025-10-09",
+        "belop": 2.4,
+        "melding": "652620"
+      },
+      {
+        "ex_dato": "2026-04-14",
+        "belop": 3.5,
+        "melding": "665028"
+      }
+    ]
   },
   {
     "ticker": "KMAR",
@@ -557,7 +589,29 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "saerutbytte": [
+      {
+        "ex_dato": "2021-01-27",
+        "belop": 2.4,
+        "melding": "522996"
+      },
+      {
+        "ex_dato": "2021-11-08",
+        "belop": 4.0,
+        "melding": "545438"
+      },
+      {
+        "ex_dato": "2025-03-21",
+        "belop": 1.0,
+        "melding": "637060"
+      },
+      {
+        "ex_dato": "2026-03-27",
+        "belop": 4.5,
+        "melding": "664390"
+      }
+    ]
   },
   {
     "ticker": "STB",
@@ -587,7 +641,26 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "saerutbytte": [
+      {
+        "ex_dato": "2024-11-25",
+        "belop": 21.0,
+        "melding": "633044"
+      },
+      {
+        "ex_dato": "2026-04-17",
+        "belop": 5.0,
+        "melding": "668746"
+      }
+    ],
+    "utbetalinger_fra_melding": [
+      {
+        "ex_dato": "2024-11-25",
+        "belop": 21.0,
+        "melding_id": "633044"
+      }
+    ]
   },
   {
     "ticker": "OKEA",
@@ -1008,7 +1081,14 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "saerutbytte": [
+      {
+        "ex_dato": "2026-03-27",
+        "belop": 17.65,
+        "melding": "665831"
+      }
+    ]
   },
   {
     "ticker": "HELG",
