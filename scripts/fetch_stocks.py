@@ -287,6 +287,10 @@ SNITT_FRA_AAR = {t["ticker"]: int(t["snitt_fra_aar"]) for t in _ticker_data
 # fra selskapets ex-melding. Se kommentaren over SUPPLER_DAGER.
 UTBETALINGER_FRA_MELDING = {t["ticker"]: t["utbetalinger_fra_melding"]
                             for t in _ticker_data if t.get("utbetalinger_fra_melding")}
+# Antall aksjer fra selskapets melding, for aksjer der Yahoo verken har
+# markedsverdi eller antall (Kongsberg Maritime, AHTS). Brukes bare da.
+ANTALL_AKSJER = {t["ticker"]: t["antall_aksjer"]["antall"]
+                 for t in _ticker_data if t.get("antall_aksjer")}
 # Valutaen selskapet selv oppgir utbyttet i, når det ikke er kroner.
 UTBYTTEVALUTA = {t["ticker"]: t["utbyttevaluta"] for t in _ticker_data if t.get("utbyttevaluta")}
 # Beløp lest av for hånd fra selskapets melding, der Yahoo har et annet: «belop»
@@ -1129,7 +1133,8 @@ _BLOKK_BELOP_RE = re.compile(
     # ordet «amount», og beløpet ble aldri lest (22.11.2026).
     r"(?:(?:dividend|distribution)\s+amount\s*(?:\(per\s+share\)\s*)?"
     r"|(?:extra[\s-]?ordinary|special)\s+(?:cash\s+)?dividend\s*)"
-    r":\s*(?:(NOK|USD|EUR|SEK|DKK|\$)\s*)?"
+    # «US$0.20 per share» (Himalaya Shipping 688539) ble ikke lest før 2027.
+    r":\s*(?:(NOK|USD|EUR|SEK|DKK|US\$|\$)\s*)?"
     r"(\d+(?:[.,]\d+)?)(?![\d.,]*\s*(?:m\b|mn\b|mill|bn\b|billion|mrd))", re.I)
 
 # Beløpet i løpende tekst, for meldinger uten linjen «Dividend amount:». BW LPG
@@ -1370,7 +1375,7 @@ def _parse_utbetalinger(tekst):
         belop = _tall(b.group(2)) if b else None
         # «Dividend amount: $0.80 per share» — Frontline skriver dollartegnet.
         kode = (b.group(1) or "").upper() if b else ""
-        valuta = (("USD" if kode == "$" else kode) or valuta_i_teksten) if b else None
+        valuta = (("USD" if kode in ("$", "US$") else kode) or valuta_i_teksten) if b else None
         belop_utland = valuta_utland = None
         # Står bare totalen på linjen, kan beløpet per aksje stå i parentes etter
         # den (ENH 685738). Kronebeløpet brukes ikke når meldingen kaller det et
@@ -2589,6 +2594,13 @@ def i_rangering(a):
 # Kort merke i sektortabellen for aksjer utenfor rangeringene. Speiler
 # RANGERING_KORT i assets/ui.js.
 RANGERING_KORT = {"salgsproveny": "utdeling fra salg"}
+
+
+def sett_utbyttevaluta(a, valuta):
+    """Valutaen selskapet oppgir utbyttet i, når det ikke er kroner."""
+    a.pop("utbyttevaluta", None)
+    if valuta:
+        a["utbyttevaluta"] = valuta
 
 
 def sett_utenfor_rangering(a, verdi):
@@ -5256,7 +5268,7 @@ def hent_aksje(meta):
         # Markedsverdi i milliarder NOK
         mkt_cap = safe_float(info.get("marketCap"))
         if not mkt_cap:
-            mkt_cap = markedsverdi_fra_fast_info(stk)
+            mkt_cap = markedsverdi_fra_fast_info(stk) or pris * ANTALL_AKSJER.get(ticker, 0)
         markedsverdi_mrd = round(mkt_cap / 1e9, 1)
 
         # Nøkkeltall
@@ -6518,11 +6530,14 @@ def _selskapsrisikoer(a, o=None):
               "holde", yld=o.pst(yield_, 1), a=o.snitt(a), snitt=o.pst(snitt, 1))
         )
 
-    # Utbytte fastsatt i USD på en NOK-notert aksje.
-    if (a.get("valuta") or "NOK").upper() == "USD":
+    # Utbytte oppgitt i en annen valuta. Regelen leste `valuta`, som er
+    # kursvalutaen og alltid NOK, og punktet sto derfor aldri (01.01.2027).
+    valuta = {"USD": o("dollar"), "EUR": o("euro"), "DKK": o("danske kroner"),
+              "SEK": o("svenske kroner"), "CHF": o("sveitsiske franc")}.get(a.get("utbyttevaluta"))
+    if valuta and not uten_utbyttebevis(a):
         ut.append(
-            o("Selskapet rapporterer i USD mens aksjen handles i kroner, så utbyttet i norske "
-              "kroner svinger med USDNOK")
+            o("Utbyttet er oppgitt i {valuta}, så beløpet i norske kroner følger valutakursen",
+              valuta=valuta)
         )
 
     # Ikke på en aksje som aldri har betalt (KMAR, BWE, CDLR, ISLAX, AFISH,
@@ -11702,6 +11717,16 @@ def generer_sektorsider(aksjer, root_dir):
   <title>Norske utbytteaksjer etter sektor | exday.no</title>
   <meta name="description" content="Finn norske utbytteaksjer på Oslo Børs sortert etter sektor — energi, finans, shipping, havbruk og mer."/>
   <link rel="canonical" href="https://exday.no/aksjer/sektor/"/>{engelsk_hreflang("/aksjer/sektor/", "/en/stocks/sectors/") if any(engelsk_sektorside(s) for s in sektorer) else ""}
+  <meta property="og:title" content="Norske utbytteaksjer etter sektor | exday.no"/>
+  <meta property="og:description" content="Finn norske utbytteaksjer på Oslo Børs sortert etter sektor — energi, finans, shipping, havbruk og mer."/>
+  <meta property="og:url" content="https://exday.no/aksjer/sektor/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://exday.no/assets/og-bilde.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:locale" content="nb_NO"/>
+  <meta property="og:site_name" content="exday.no"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   {brodsmule_ld_script(brod_ld)}
   <meta name="theme-color" content="#2f7352"/>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"/>
@@ -13997,6 +14022,7 @@ def main():
         sett_hendelse(aksje, HENDELSE.get(aksje["ticker"]))
         sett_utenfor_rangering(aksje, UTENFOR_RANGERING.get(aksje["ticker"]))
         sett_snitt_fra_aar(aksje, SNITT_FRA_AAR.get(aksje["ticker"]))
+        sett_utbyttevaluta(aksje, UTBYTTEVALUTA.get(aksje["ticker"]))
         sett_saerutbytte(aksje)
         # Etter frekvens og ex-dato er satt: årets måneder når året er komplett.
         sett_utbetalingsmaaneder(aksje)

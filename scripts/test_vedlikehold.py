@@ -63,6 +63,13 @@ class TestUtAvKatalogen(unittest.TestCase):
 class TestFusjon(unittest.TestCase):
     """Fusjoner som ikke ble fanget før 14.10.2026. Titlene er ekte."""
 
+    def test_klarering_av_fusjonen(self):
+        # 689366, 18.12.2026: siste handelsdag sto i meldingen, og ingen gruppe fikk den.
+        r = v.klassifiser([melding(
+            "MULTI", "The merger between Multiconsult and Rejlers is proceeding following "
+            "receipt of all required clearances, including conditional approval")], KATALOG)
+        self.assertEqual(len(r["ut_mulig"]), 1)
+
     def test_fusjon_mellom_likeverdige(self):
         r = v.klassifiser([
             melding("MULTI", "Multiconsult and Rejlers to create a leading pan-Nordic "

@@ -4387,6 +4387,33 @@ class TestHullaar(unittest.TestCase):
                                                "2023-04-27T06:00:00Z"))
 
 
+class TestSmaating0101(unittest.TestCase):
+    """Småfeilene fra statuslista 01.01.2027."""
+
+    def rad(self, **felt):
+        return {"ticker": "FRO", "sektor": "Shipping", "valuta": "NOK", "utbytte_yield": 13.3,
+                "utbytte_per_aksje": 72.8, "pris": 546.9, "ar_med_utbytte": 20, **felt}
+
+    def test_valutapunktet_staar(self):
+        # Regelen leste kursvalutaen, som alltid er NOK, og punktet sto aldri.
+        self.assertTrue(any("oppgitt i dollar" in p for p in
+                            fs._selskapsrisikoer(self.rad(utbyttevaluta="USD"))))
+        self.assertFalse(any("oppgitt i" in p for p in fs._selskapsrisikoer(self.rad())))
+
+    def test_utbyttevaluta_kopieres_og_fjernes(self):
+        a = {"utbyttevaluta": "EUR"}
+        fs.sett_utbyttevaluta(a, None)
+        self.assertNotIn("utbyttevaluta", a)
+
+    def test_himalayas_dollartegn(self):
+        u = fs._parse_utbetalinger("Dividend amount: US$0.20 per share\n"
+                                   "Ex-date: 18 December 2026\nPayment date: 30 December 2026")
+        self.assertEqual((u[0]["belop"], u[0]["valuta"]), (0.20, "USD"))
+
+    def test_antall_aksjer_der_yahoo_mangler_dem(self):
+        self.assertEqual(fs.ANTALL_AKSJER, {"KMAR": 879609245, "AHTS": 1230450101})
+
+
 class TestSaerutbytteNyttaar(unittest.TestCase):
     """Særutbyttene fra 2026 ble regnet som vekst da 2026 ble siste hele år."""
 

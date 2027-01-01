@@ -1832,7 +1832,7 @@ FASTE_SIDER = {
                 "adsense": False,
                 "head": '\n  <script async src="https://fundingchoicesmessages.google.com/i/'
                         'pub-3981936786393038?ers=1"></script>'},
-    "terms": {"nb": "/vilkaar/", "smule": "Terms of use",
+    "terms": {"nb": "/vilkaar/", "smule": "Terms of use", "adsense": False,
               "tittel": "Terms of use | exday.no",
               "beskr": "The terms for using exday.no: no financial advice, no guarantee for the data, "
                        "and what you may reuse."},

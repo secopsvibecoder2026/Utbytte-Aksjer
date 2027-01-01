@@ -9378,3 +9378,17 @@ now in `saerutbytte`, read from the notices.
 - **AKSO** paid 21,00 kr in November 2024 (633044), which Yahoo lacks altogether.
   `utbetalinger_fra_melding` adds it, and `saerutbytte` keeps it out of the averages.
 - The annual rates do not move. Test: `TestSaerutbytteNyttaar` (2).
+
+## Small faults from the list of 2027-01-01
+
+- **The currency risk point had never been shown.** It read `valuta`, the trading
+  currency, which is always NOK. It now reads `utbyttevaluta` (`sett_utbyttevaluta()`,
+  both scripts) and stands on 32 pages. The app has no such point.
+- **`antall_aksjer` in `tickers.json`** gives the market cap where Yahoo has neither
+  cap nor share count (KMAR 671211, AHTS 689694). Update it after a share issue.
+- «Dividend amount: US$0.20» is read (Himalaya Shipping). On 230 dividend notices
+  since August only its five change.
+- `/en/terms/` has no AdSense script, like `/vilkaar/`. `/aksjer/sektor/` has og tags.
+- `UT_MULIG` catches «the merger between …» (689366). One hit in 10 952 titles.
+
+Tests: `TestSmaating0101` (4) and `test_vedlikehold.py` (+1).
