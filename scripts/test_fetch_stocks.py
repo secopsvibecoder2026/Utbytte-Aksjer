@@ -1986,6 +1986,58 @@ class TestHunterJacktel(unittest.TestCase):
             self.assertIn("DHT Puma", tekst)
 
 
+class TestArsratenOverNyttaar(unittest.TestCase):
+    """1. januar 2027 hoppet 23 årsrater, fordi «fjoråret» ble det samme som vinduet det skulle kontrollere."""
+
+    JAN = datetime.date(2027, 1, 1)
+
+    def test_januar_maaler_mot_aaret_foer(self):
+        from fetch_stocks import referanseaar
+        d = datetime.date
+        self.assertEqual(referanseaar(d(2026, 4, 14), d(2026, 12, 31)), 2025)
+        self.assertEqual(referanseaar(d(2026, 4, 14), self.JAN), 2025)        # KOG: samme svar
+        self.assertEqual(referanseaar(d(2026, 12, 8), d(2027, 3, 1)), 2025)
+        self.assertEqual(referanseaar(d(2027, 4, 14), d(2027, 4, 14)), 2026)  # har betalt i år
+        self.assertEqual(referanseaar(d(2025, 5, 2), self.JAN), 2026)         # ELK: stoppet
+        self.assertEqual(referanseaar(None, self.JAN), 2026)
+
+    def test_bewi_regnes_fortsatt_som_gjenopptatt(self):
+        from fetch_stocks import gjenopptatt_etter_pause
+        a = {"utbytte_forste_ar": 2021, "utbytte_12m": 1.15,
+             "utbytte_12m_liste": [{"ex_dato": "2026-12-02", "belop": 1.15}],
+             "utbytte_per_ar": {"2022": 1.1, "2023": 0, "2024": 0, "2025": 0, "2026": 1.15}}
+        self.assertTrue(gjenopptatt_etter_pause(a, datetime.date(2026, 12, 31)))
+        self.assertTrue(gjenopptatt_etter_pause(a, self.JAN))
+
+    def test_kongsberg_spoer_fortsatt_om_saerutbytte(self):
+        from fetch_stocks import sporre_om_engangsutbytte
+        a = {"frekvens": "Årlig", "pris": 406.0, "utbytte_12m": 5.7, "utbytte_12m_antall": 1,
+             "utbytte_12m_liste": [{"ex_dato": "2026-04-14", "belop": 5.7}], "utbytte_yield": 1.08,
+             "utbytte_per_ar": {"2025": 4.4, "2026": 5.7}}
+        # 2025 som referanse gir 4,40, og da blir det spurt. 5,70 mot seg selv ga ingen spørsmål.
+        self.assertTrue(sporre_om_engangsutbytte(dict(a, utbytte_per_aksje=4.4), dict(a, utbytte_per_aksje=4.4),
+                                                 i_dag=self.JAN))
+        self.assertFalse(sporre_om_engangsutbytte(dict(a, utbytte_per_aksje=5.7), dict(a, utbytte_per_aksje=5.7),
+                                                  i_dag=self.JAN))
+
+    def test_uten_rate_fra_yahoo_brukes_det_betalte(self):
+        # DNB: 16,75 for 2025 og 18,00 betalt i 2026. Yahoo svarte ikke.
+        from fetch_stocks import rate_uten_yahoo
+        self.assertEqual(rate_uten_yahoo(16.75, 18.0, 1, "Årlig"), 18.0)
+        self.assertEqual(rate_uten_yahoo(9.6, 9.7, 2, "Halvårlig"), 9.7)
+        self.assertEqual(rate_uten_yahoo(9.6, 5.0, 1, "Halvårlig"), 9.6)   # halvt vindu
+        self.assertEqual(rate_uten_yahoo(9.6, 0.0, 0, "Uregelmessig"), 9.6)
+
+    def test_kunngjort_utbytte_stopper_ikke_en_uregelmessig_betaler(self):
+        # HUNT 1.1.2027: 3,73 kr betalt, 1,50 kr vedtatt med ex-dato 5. januar.
+        from fetch_stocks import betalt_kan_bli_arsrate
+        a = {"frekvens": "Uregelmessig", "pris": 32.0, "utbytte_per_aksje": 0.3, "utbytte_12m": 3.73,
+             "utbytte_12m_antall": 4, "utbytte_12m_liste": [{"ex_dato": "2026-09-29", "belop": 1.5}],
+             "annonsert_utbytte": 1.5, "annonsert_ex": "2027-01-05", "utbytte_per_ar": {"2025": 0.3, "2026": 3.73}}
+        self.assertTrue(betalt_kan_bli_arsrate(a, self.JAN))
+        self.assertFalse(betalt_kan_bli_arsrate(dict(a, frekvens="Kvartalsvis"), self.JAN))
+
+
 class TestRekkenSierHvilkeAar(unittest.TestCase):
     """Tallkontrollen 28.12.2026: «aldri gått ned» leste som hele rekken, og 100 % er ikke mer enn 100 %."""
 

@@ -9311,3 +9311,31 @@ other three forms, in both languages.
 `over_hele_overskuddet()` decides «deler ut mer enn det tjener»: the rounded payout
 must be above 100. At exactly 100 % (Cambi) the downturn test says «omtrent hele
 overskuddet». Tests: `TestRekkenSierHvilkeAar` (2).
+
+## The annual rate jumped for 24 stocks on New Year's Day (2027-01-01)
+
+The first data run after midnight moved 24 rates: Kongsberg 2,20 → 5,70 kr with the
+special dividend inside, BEWI 0 → 1,15 (a one-off), Frontline 75,97 → 95,41.
+
+**Root cause.** Every check of the rate starts by comparing it with «the last
+whole year», `today.year - 1`. Until 31 December that was 2025. From 1 January
+it was 2026, which is the very payments the check is meant to control. They
+were measured against themselves, the difference was zero, and NewsWeb was never
+asked about one-offs. The two job logs show it: «avviker 50% fra ref=4.40 (2025-total)»
+before midnight, «ref=5.70 (2026-total)» after.
+
+- **`referanseaar()`** gives the year before the newest payments: two years back
+  while the newest payment lies in last year, otherwise last year. Each stock
+  moves on when it pays for the first time in the new year. Used by the guard in
+  `hent_aksje()` and by `gjenopptatt_etter_pause()`.
+- **`rate_uten_yahoo()`**: when Yahoo gives no rate, a full window of payments is used
+  before the reference year. Without it DNB would have shown 2025's 16,75 kr
+  whenever Yahoo did not answer.
+- **An announced dividend does not stop the paid rule for an irregular payer.**
+  Hunter's 1,50 kr was approved on 31 December with ex-date 5 January, and the
+  rate would have been 0,30 for four days.
+- **Checked** by running the whole data job in a copy and comparing with 31 December.
+- **A rule with a year in it is tested on 31 December and on 1 January.** A test in
+  `ui.test.js` also failed only in January («en måned siden» was last year).
+
+Tests: `TestArsratenOverNyttaar` (5).
