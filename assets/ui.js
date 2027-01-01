@@ -4946,8 +4946,12 @@ function supplertFotnote(a) {
   if (lagt) setninger.push(`Utbetaling${lagt.endelse} med ex-dato ${lagt.tekst} mangler i Yahoos utbytteserie og er hentet fra selskapets melding til Oslo Børs.`);
   // Kronebeløpet selskapet selv fastsatte, der Yahoo hadde et foreløpig beløp
   // (korriger_med_nok_omregning() i fetch_stocks.py, Equinor 2021–2023).
+  const antallRettet = (a.utbytte_korrigert || []).filter(s => s && s.ex_dato).length;
   const rettet = liste(a.utbytte_korrigert || []);
-  if (rettet) setninger.push(`For utbetaling${rettet.endelse} med ex-dato ${rettet.tekst} brukes kronebeløpet selskapet meldte til Oslo Børs. Yahoo hadde et foreløpig beløp.`);
+  if (antallRettet > 5) setninger.push(`For ${antallRettet} av utbetalingene brukes kronebeløpet selskapet meldte til Oslo Børs.`);
+  else if (rettet) setninger.push(`For utbetaling${rettet.endelse} med ex-dato ${rettet.tekst} brukes kronebeløpet selskapet meldte til Oslo Børs. Yahoo har et annet beløp.`);
+  // Dollarutbytte med kursen på ex-datoen (regn_om_dollarutbytte()).
+  if (a.utbytte_omregnet) setninger.push('Utbytte selskapet har oppgitt i dollar, er regnet om til kroner med Norges Banks kurs på ex-datoen.');
   return setninger.join(' ');
 }
 

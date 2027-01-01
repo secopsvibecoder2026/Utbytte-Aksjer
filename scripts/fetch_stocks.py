@@ -4,6 +4,7 @@ Henter utbyttedata for norske aksjer fra Yahoo Finance og lagrer til data/aksjer
 Kjøres daglig via GitHub Actions.
 """
 
+import bisect
 import json
 import math
 import os
@@ -286,6 +287,14 @@ SNITT_FRA_AAR = {t["ticker"]: int(t["snitt_fra_aar"]) for t in _ticker_data
 # fra selskapets ex-melding. Se kommentaren over SUPPLER_DAGER.
 UTBETALINGER_FRA_MELDING = {t["ticker"]: t["utbetalinger_fra_melding"]
                             for t in _ticker_data if t.get("utbetalinger_fra_melding")}
+# Valutaen selskapet selv oppgir utbyttet i, når det ikke er kroner.
+UTBYTTEVALUTA = {t["ticker"]: t["utbyttevaluta"] for t in _ticker_data if t.get("utbyttevaluta")}
+# Beløp lest av for hånd fra selskapets melding, der Yahoo har et annet: «belop»
+# i kroner, eller «usd» når meldingen bare oppgir dollar.
+# BW LPG oppgir utbyttet i dollar og kroner i samme melding; Bouvets utbytte i
+# november 2022 (0,50 kr) står med 0,01 hos Yahoo.
+BELOP_FRA_MELDING = {t["ticker"]: t["belop_fra_melding"]
+                     for t in _ticker_data if t.get("belop_fra_melding")}
 # Når selskapet bak tickeren har skiftet virksomhet, hører utbyttehistorikken
 # til et annet selskap. 2020 Bulkers solgte alle skipene i april 2026, betalte
 # ut salgssummen og kjøpte offshorefartøy i september. Historikken står, men
@@ -2006,6 +2015,145 @@ def korriger_med_nok_omregning(dividends, omregninger):
     return serie, korrigert
 
 
+# ── DOLLARUTBYTTE, REGNET OM MED KURSEN DA DET VAR EX ─────────────────────────
+#
+# Mange rederier oppgir utbyttet i dollar. Yahoo viser da hele historikken
+# regnet om med *dagens* kurs: 01.01.2027 var hver eneste utbetaling fra
+# Frontline siden 2001 nøyaktig dollarbeløpet × 10,0373, og beløpene flyttet
+# seg fra dag til dag med valutakursen. Den som fikk 0,67 dollar fra BW LPG i
+# juni 2026, fikk 6,20 kr; siden sa 6,73.
+#
+# Kursen Yahoo bruker, står ikke noe sted, men den lar seg lese ut av serien:
+# delt på den blir alle beløpene runde dollarbeløp. yahoo_dollarkurs() krever
+# minst tre ulike beløp som går opp. Det er ikke nok alene: kroneutbytte som er
+# justert for en emisjon, kan gå opp i en tilfeldig kurs (DNB, Melhus). Derfor
+# gjelder regelen bare selskaper med "utbyttevaluta": "USD" i tickers.json, lest
+# av fra selskapets egne meldinger. Beløp Yahoo alt har i kroner fra da (Aker BP, Höegh
+# Autoliners), går ikke opp og står urørt.
+NORGES_BANK_USD_URL = ("https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP"
+                       "?startPeriod=2000-01-01&format=csv&locale=no")
+NORGES_BANK_USD = None      # {"2026-12-03": 9.8615, …}, hentes én gang per kjøring
+DOLLARKURS_SPENN = 0.04     # så langt fra Norges Banks siste kurs letes det
+DOLLARKURS_PRESISJON = 3e-7  # Yahoo lagrer beløpene med sju gjeldende sifre
+DOLLARKURS_MIN_BELOP = 3
+DOLLARKURS_DAGER = 6 * 366   # eldre beløp er ofte justert for splitt og emisjon
+
+
+def _parse_norges_bank(tekst):
+    """{dato: kurs} fra Norges Banks CSV (semikolon, desimalkomma)."""
+    linjer = tekst.lstrip("\ufeff").splitlines()
+    if not linjer:
+        return {}
+    hode = [h.strip().strip('"') for h in linjer[0].split(";")]
+    if "TIME_PERIOD" not in hode or "OBS_VALUE" not in hode:
+        return {}
+    d, v = hode.index("TIME_PERIOD"), hode.index("OBS_VALUE")
+    ut = {}
+    for l in linjer[1:]:
+        felt = [f.strip().strip('"') for f in l.split(";")]
+        try:
+            ut[felt[d]] = float(felt[v].replace(",", "."))
+        except (IndexError, ValueError):
+            continue
+    return ut
+
+
+def hent_norges_bank_usd():
+    """Norges Banks dollarkurser, hentet én gang. Tom når tjenesten ikke svarer."""
+    global NORGES_BANK_USD
+    if NORGES_BANK_USD is None:
+        NORGES_BANK_USD = {}
+        for forsok in range(3):
+            try:
+                req = urllib.request.Request(NORGES_BANK_USD_URL,
+                                             headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    NORGES_BANK_USD = _parse_norges_bank(r.read().decode("utf-8"))
+                if NORGES_BANK_USD:
+                    break
+            except Exception as e:
+                print(f"  Advarsel Norges Bank (forsøk {forsok + 1}): {e}")
+        if not NORGES_BANK_USD:
+            print("  Norges Bank svarte ikke: dollarutbytte står med Yahoos omregning")
+    return NORGES_BANK_USD
+
+
+def _dollarbelop(belop, kurs):
+    """Dollarbeløpet når `belop` er et rundt dollarbeløp (fire desimaler) × `kurs`."""
+    usd = round(belop / kurs, 4)
+    return usd if usd > 0 and abs(usd * kurs / belop - 1) < DOLLARKURS_PRESISJON else None
+
+
+def yahoo_dollarkurs(belop, omtrent):
+    """Kursen Yahoo har ganget dollarbeløpene med, eller None.
+
+    Et beløp med høyst fire desimaler kan være oppgitt i kroner. Det teller
+    ikke som bevis, ellers ville 1,00, 2,00 og 3,00 kr «gått opp» i kurs 10.
+    """
+    bevis = sorted({b for b in belop if b > 0 and abs(round(b, 4) / b - 1) > DOLLARKURS_PRESISJON})
+    if len(bevis) < DOLLARKURS_MIN_BELOP or not omtrent:
+        return None
+    best, poeng = None, (0, 0)
+    for anker in bevis[:DOLLARKURS_MIN_BELOP]:
+        fra = int(anker / (omtrent * (1 + DOLLARKURS_SPENN)) * 1e4)
+        til = int(anker / (omtrent * (1 - DOLLARKURS_SPENN)) * 1e4) + 1
+        for n in range(max(fra, 1), til + 1):
+            kurs = anker / (n / 1e4)
+            usd = [u for u in (_dollarbelop(b, kurs) for b in bevis) if u]
+            # Flere kurser kan gå opp i fire desimaler. Selskapene oppgir runde
+            # beløp («USD 1.25»), så den riktige er den som gir færrest desimaler.
+            p = (len(usd), -sum(len(f"{u:.4f}".rstrip("0").split(".")[1]) for u in usd))
+            if p > poeng:
+                best, poeng = kurs, p
+    # Minst halvparten må gå opp: hos Equinor og Aker BP er bare et par gamle
+    # beløp regnet om, og da treffer også en tilfeldig kurs tre av dem.
+    return best if poeng[0] >= max(DOLLARKURS_MIN_BELOP, len(bevis) / 2) else None
+
+
+def regn_om_dollarutbytte(dividends, kurser, utbyttevaluta="USD", lest=None):
+    """(serie, antall): dollarutbytte med Norges Banks kurs på ex-datoen.
+
+    `lest` er dollarbeløp lest av for hånd ({"ex_dato", "usd"}), for selskaper der
+    Yahoo har kronebeløpet fra da på de fleste utbetalingene og dagens kurs på én.
+    Uten kurser er serien urørt.
+    """
+    if utbyttevaluta != "USD" or dividends is None or dividends.empty or not kurser:
+        return dividends, 0
+    datoer = sorted(kurser)
+    nye = dividends[dividends.index >= dividends.index[-1] - datetime.timedelta(days=DOLLARKURS_DAGER)]
+    kurs = yahoo_dollarkurs([float(b) for b in nye], kurser[datoer[-1]])
+    kjent = {b["ex_dato"]: b["usd"] for b in lest or [] if b.get("usd")}
+    serie, antall = dividends.astype(float).copy(), 0
+    for i, d in enumerate(serie.index):
+        dato = (d.date() if hasattr(d, "date") else d).isoformat()
+        usd = kjent.get(dato) or (kurs and _dollarbelop(float(serie.iloc[i]), kurs))
+        # Norges Bank har ingen kurs i helger og på helligdager: bruk den forrige.
+        plass = bisect.bisect_right(datoer, dato)
+        if usd and plass:
+            serie.iloc[i] = usd * kurser[datoer[plass - 1]]
+            antall += 1
+    return (serie, antall) if antall else (dividends, 0)
+
+
+def bruk_belop_fra_melding(dividends, belop):
+    """(serie, korrigert): beløp lest av for hånd fra meldingen (tickers.json)."""
+    if dividends is None or dividends.empty or not belop:
+        return dividends, []
+    serie, korrigert = dividends.astype(float).copy(), []
+    datoer = [(d.date() if hasattr(d, "date") else d).isoformat() for d in serie.index]
+    for b in belop:
+        if not b.get("belop") or b["ex_dato"] not in datoer:
+            continue
+        i = datoer.index(b["ex_dato"])
+        yahoo = float(serie.iloc[i])
+        if abs(yahoo / b["belop"] - 1) < NOK_OMREGNING_MIN_AVVIK:
+            continue
+        serie.iloc[i] = b["belop"]
+        korrigert.append({"ex_dato": b["ex_dato"], "yahoo": round(yahoo, 4),
+                          "belop": b["belop"], "melding_id": b.get("melding_id")})
+    return serie, korrigert
+
+
 # ── TILBAKEBETALING AV INNBETALT KAPITAL ──────────────────────────────────────
 #
 # Noen selskaper betaler ikke utbytte i skattemessig forstand, men tilbake
@@ -2785,6 +2933,9 @@ def saerutbytte_fotnote(a, i_dag_ar=None, o=None):
               liste=liste, a=o.snitt(a).capitalize()))
 
 
+FOTNOTE_MAKS_DATOER = 5
+
+
 def supplert_fotnote(a, o=None):
     """Sier hvilke utbetalinger som er hentet fra børsmeldingen, ikke fra Yahoo.
 
@@ -2806,13 +2957,19 @@ def supplert_fotnote(a, o=None):
             o("Utbetalingen med ex-dato {datoer} mangler i Yahoos utbytteserie og er hentet fra "
               "selskapets melding til Oslo Børs.", datoer=datoer))
     rettet = [s for s in a.get("utbytte_korrigert") or [] if s.get("ex_dato")]
-    if rettet:
+    if len(rettet) > FOTNOTE_MAKS_DATOER:
+        setninger.append(o("For {antall} av utbetalingene brukes kronebeløpet selskapet meldte til "
+                           "Oslo Børs.", antall=len(rettet)))
+    elif rettet:
         datoer, flere = liste(rettet)
         setninger.append(
             o("For utbetalingene med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo "
-              "Børs. Yahoo hadde et foreløpig beløp.", datoer=datoer) if flere else
+              "Børs. Yahoo har et annet beløp.", datoer=datoer) if flere else
             o("For utbetalingen med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo "
-              "Børs. Yahoo hadde et foreløpig beløp.", datoer=datoer))
+              "Børs. Yahoo har et annet beløp.", datoer=datoer))
+    if a.get("utbytte_omregnet"):
+        setninger.append(o("Utbytte selskapet har oppgitt i dollar, er regnet om til kroner med "
+                           "Norges Banks kurs på ex-datoen."))
     return " ".join(setninger)
 
 
@@ -4874,8 +5031,17 @@ def hent_aksje(meta):
         today = datetime.datetime.today()
         last_complete_year = today.year - 1  # settes under, se referanseaar()
 
+        # Dollarutbytte med kursen da aksjen gikk ex, ikke med dagens. Se
+        # kommentaren over NORGES_BANK_USD_URL.
+        dividends, utbytte_omregnet = regn_om_dollarutbytte(
+            dividends, hent_norges_bank_usd(), UTBYTTEVALUTA.get(ticker),
+            BELOP_FRA_MELDING.get(ticker))
+        if utbytte_omregnet:
+            print(f"    {ticker}: {utbytte_omregnet} dollarutbytter regnet om med "
+                  f"Norges Banks kurs på ex-datoen")
+
         # Utbetalinger Oslo Børs har meldt ex-dato for, men som Yahoo mangler.
-        # Først, så alle tallene under bygger på den samme serien. Se
+        # Før resten, så alle tallene under bygger på den samme serien. Se
         # kommentaren over SUPPLER_DAGER.
         utbytte_supplert = []
         if not dividends.empty:
@@ -4902,6 +5068,9 @@ def hent_aksje(meta):
         if not dividends.empty:
             dividends, utbytte_korrigert = korriger_med_nok_omregning(
                 dividends, nok_omregninger(ticker, today.date()))
+            dividends, fra_melding = bruk_belop_fra_melding(
+                dividends, BELOP_FRA_MELDING.get(ticker))
+            utbytte_korrigert += fra_melding
             for k in utbytte_korrigert:
                 print(f"    {ticker}: {k['ex_dato']} rettet fra {k['yahoo']} til {k['belop']} kr "
                       f"(selskapets kronebeløp, NewsWeb {k['melding_id']})")
@@ -5159,6 +5328,7 @@ def hent_aksje(meta):
             "utbytte_runde": utbytte_runde,
             "utbytte_supplert": utbytte_supplert,
             "utbytte_korrigert": utbytte_korrigert,
+            "utbytte_omregnet": utbytte_omregnet,
             "utbytte_per_ar": utbytte_per_ar,
             "utbytte_forste_ar": utbytte_forste_ar,
             "historiske_utbytter": historiske_utbytter,

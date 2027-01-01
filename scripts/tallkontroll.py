@@ -257,6 +257,22 @@ def hent_raadata(ticker_yf):
 _UTBYTTEORD = ("dividend", "distribution", "utbytte", "utdeling")
 
 
+def med_dollarkurs(ticker, utbytter):
+    """Dollarutbytte med Norges Banks kurs på ex-datoen, som i fetch_stocks.py.
+
+    Yahoo viser dem med dagens kurs. Uten dette ville kontrollen melde Frontline,
+    Hafnia og de andre rederiene som avvik hver uke.
+    """
+    import pandas as pd
+    import fetch_stocks as fs
+    if fs.UTBYTTEVALUTA.get(ticker) != "USD" or not utbytter:
+        return utbytter
+    serie = pd.Series([b for _, b in utbytter], index=pd.DatetimeIndex([d for d, _ in utbytter]))
+    ut, _ = fs.regn_om_dollarutbytte(serie, fs.hent_norges_bank_usd(), "USD",
+                                     fs.BELOP_FRA_MELDING.get(ticker))
+    return [(d, float(b)) for (d, _), b in zip(utbytter, ut)]
+
+
 def utbyttemeldinger(ticker, maks=8):
     """Tekst fra de nyeste «Key information … dividend»-meldingene på NewsWeb.
 
@@ -453,6 +469,7 @@ def main():
             continue
         try:
             kurs, utb = hent_raadata(tickere_yf[t])
+            utb = med_dollarkurs(t, utb)
         except Exception as e:  # nettverk / 429 — rapporteres, ikke gjettes
             feilet.append((t, f"Yahoo: {e}"))
             time.sleep(5)

@@ -11,7 +11,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "DNB",
@@ -98,7 +99,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "NHY",
@@ -154,7 +156,15 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2022-09-22",
+        "usd": 0.19,
+        "melding_id": "571759"
+      }
+    ]
   },
   {
     "ticker": "BWLPG",
@@ -168,7 +178,80 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Singapore"
+    "inkorporeringsland": "Singapore",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2022-03-04",
+        "belop": 1.58996,
+        "melding_id": "555266"
+      },
+      {
+        "ex_dato": "2022-05-24",
+        "belop": 2.999,
+        "melding_id": "562576"
+      },
+      {
+        "ex_dato": "2022-09-01",
+        "belop": 1.93222,
+        "melding_id": "569908"
+      },
+      {
+        "ex_dato": "2022-11-21",
+        "belop": 2.50313,
+        "melding_id": "575845"
+      },
+      {
+        "ex_dato": "2023-03-03",
+        "belop": 5.4,
+        "melding_id": "583718"
+      },
+      {
+        "ex_dato": "2023-05-26",
+        "belop": 10.328,
+        "melding_id": "591248"
+      },
+      {
+        "ex_dato": "2023-09-01",
+        "belop": 8.668,
+        "melding_id": "598136"
+      },
+      {
+        "ex_dato": "2023-11-17",
+        "belop": 8.89,
+        "melding_id": "603864"
+      },
+      {
+        "ex_dato": "2024-03-05",
+        "belop": 9.478,
+        "melding_id": "612169"
+      },
+      {
+        "ex_dato": "2025-12-11",
+        "belop": 4.0474,
+        "melding_id": "661022"
+      },
+      {
+        "ex_dato": "2026-03-12",
+        "belop": 5.4297,
+        "melding_id": "667317"
+      },
+      {
+        "ex_dato": "2026-06-11",
+        "belop": 6.196,
+        "melding_id": "675125"
+      },
+      {
+        "ex_dato": "2026-09-07",
+        "belop": 8.8914,
+        "melding_id": "681100"
+      },
+      {
+        "ex_dato": "2026-12-03",
+        "belop": 12.7189,
+        "melding_id": "687253"
+      }
+    ],
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "KOG",
@@ -206,7 +289,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Kypros"
+    "inkorporeringsland": "Kypros",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "NONG",
@@ -320,7 +404,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Færøyene"
+    "inkorporeringsland": "Færøyene",
+    "utbyttevaluta": "DKK"
   },
   {
     "ticker": "HAFNI",
@@ -341,7 +426,8 @@
       "melding": "688436",
       "aksjeutdeling_ex": "2026-12-17",
       "tekst": "Styret har vedtatt å betale utbyttet for tredje kvartal 2026 i TORM-aksjer, ikke i kontanter: om lag 0,0380 TORM-aksjer per Hafnia-aksje, eller én TORM-aksje for hver 26,3 Hafnia-aksjer. Selskapet sier at utdelingen dekker det vanlige utbyttet for både tredje og fjerde kvartal. Ex-datoen på Oslo Børs er 17. desember 2026, og aksjene leveres rundt 5. januar 2027 gjennom den amerikanske verdipapirsentralen DTC. Brøkdeler av en aksje betales i kontanter, og den som ikke kan ta imot aksjer der, bør lese selskapets informasjonsdokument. Årsraten på siden er kontantutbyttet som er betalt de siste tolv månedene, og den synker etter hvert som de gamle utbetalingene faller ut, til selskapet betaler i kontanter igjen."
-    }
+    },
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "MING",
@@ -398,7 +484,20 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2023-09-01",
+        "usd": 0.06,
+        "melding_id": "597621"
+      },
+      {
+        "ex_dato": "2023-11-10",
+        "usd": 0.06,
+        "melding_id": "602813"
+      }
+    ]
   },
   {
     "ticker": "VEI",
@@ -442,7 +541,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "GJF",
@@ -545,7 +645,25 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2023-04-27",
+        "belop": 5.41416,
+        "melding_id": "589054"
+      },
+      {
+        "ex_dato": "2026-03-10",
+        "belop": 9.7564,
+        "melding_id": "667871"
+      },
+      {
+        "ex_dato": "2026-08-26",
+        "belop": 5.6885,
+        "melding_id": "680789"
+      }
+    ]
   },
   {
     "ticker": "NORCO",
@@ -617,7 +735,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "BRG",
@@ -674,7 +793,20 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2024-11-05",
+        "usd": 0.3,
+        "melding_id": "631205"
+      },
+      {
+        "ex_dato": "2026-11-02",
+        "usd": 0.36,
+        "melding_id": "685278"
+      }
+    ]
   },
   {
     "ticker": "OET",
@@ -688,7 +820,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": null,
-    "inkorporeringsland": "Marshalløyene"
+    "inkorporeringsland": "Marshalløyene",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "SBMO",
@@ -841,7 +974,15 @@
     "inkorporeringsland": "Bermuda",
     "frekvens": "Uregelmessig",
     "snitt_fra_aar": 2026,
-    "lopende_utbytte_fra": "2026-05-01"
+    "lopende_utbytte_fra": "2026-05-01",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2026-04-29",
+        "belop": 129.5,
+        "melding_id": "671755"
+      }
+    ]
   },
   {
     "ticker": "DOF",
@@ -852,7 +993,8 @@
     "beskrivelse": "DOF Group eier og driver skip som forsyner olje- og gassfelt, håndterer ankre og utfører arbeid på havbunnen. Selskapet selger også hele undervannsoppdrag, med egne ingeniører og fjernstyrte undervannsfarkoster om bord. Rederiet ble grunnlagt i Austevoll i 1981 for å være med i den nye offshoreindustrien i Nordsjøen, og mange av skipene bærer fortsatt Skandi-navn. I dag går flåten over store deler av verden: i Nordsjøen, i Nord-Amerika og Guyana, i Asia og Australia, og ikke minst i Brasil. Der har Petrobras mange av skipene på lange kontrakter, og i mai 2026 fikk DOF tolvårige kontrakter for fire nye skip som skal bygges ved et brasiliansk verft.\n\nSelskapet på børsen i dag er ikke det samme som det gamle DOF. Etter årene med overkapasitet i offshoreflåten kom rederiet ikke ut av gjelden, og i mars 2023 overtok kreditorene hele konsernet. De gamle aksjonærene, med Møgster-familien som den største, satt igjen med aksjer i et selskap som ikke lenger eide noe av driften. I 2024 kjøpte DOF Maersk Supply Service fra A.P. Møller Holding, delvis betalt med nye aksjer, slik at danskene ble en stor eier. Aksjen handles under tickeren DOFG.\n\nUtbyttet kom først da gjelden var refinansiert i 2025, og det betales nå hvert kvartal. Det fastsettes i dollar og betales i kroner. Selskapet har sagt at kontanter utover det gjeldsnivået det sikter mot, skal tilbake til aksjonærene. Hvor mye det blir, avhenger av hvor mange skip som er i arbeid, og av byggingen av de fire nye skipene, som etter planen i stor grad skal lånefinansieres lokalt i Brasil.",
     "navn_dnb": "DOF Group",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "SRHA",
@@ -922,7 +1064,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "MEDI",
@@ -970,7 +1113,14 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2022-11-14",
+        "belop": 0.5,
+        "melding_id": "575268"
+      }
+    ]
   },
   {
     "ticker": "TGS",
@@ -985,7 +1135,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "NSKOG",
@@ -1020,7 +1171,8 @@
         "belop": 1.1073,
         "melding": "685540"
       }
-    ]
+    ],
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "ITERA",
@@ -1160,7 +1312,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "ODFB",
@@ -1174,7 +1327,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "SKUE",
@@ -1355,7 +1509,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "GOD",
@@ -1440,7 +1595,8 @@
       "tekst": "SED Energy Holdings og Ventura Offshore har inngått en intensjonsavtale om å slå seg sammen gjennom et aksjebytte. SED Energy Holdings skal være det børsnoterte morselskapet etterpå. Det er ennå ingen endelig avtale. I rapporten for tredje kvartal skriver selskapet at utdelingene for andre halvår 2026 er utsatt til sammenslåingen er gjennomført, fordi avtalene ikke tillater utdelinger før det. Utdelingen for andre kvartal står fast."
     },
     "ask_egnet": true,
-    "inkorporeringsland": "Kypros"
+    "inkorporeringsland": "Kypros",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "PROT",
@@ -1481,7 +1637,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "EUR"
   },
   {
     "ticker": "ENDUR",
@@ -1631,7 +1788,8 @@
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
     "inkorporeringsland": "Sverige",
-    "navn_dnb": "Public Property Invest ASA"
+    "navn_dnb": "Public Property Invest ASA",
+    "utbyttevaluta": "SEK"
   },
   {
     "ticker": "WWIB",
@@ -1888,7 +2046,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Belgia"
+    "inkorporeringsland": "Belgia",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "JIN",
@@ -1901,7 +2060,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "SOMA",
@@ -1914,7 +2074,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "BORR",
@@ -1927,7 +2088,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Bermuda"
+    "inkorporeringsland": "Bermuda",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "WEST",
@@ -2043,7 +2205,8 @@
     "beskrivelse_fakta_kilde": "yahoo_finance",
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
-    "inkorporeringsland": "Sveits"
+    "inkorporeringsland": "Sveits",
+    "utbyttevaluta": "CHF"
   },
   {
     "ticker": "HEX",
@@ -2122,7 +2285,40 @@
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": false,
     "inkorporeringsland": "Bermuda",
-    "navn_dnb": "Paratus Energy Services AS"
+    "navn_dnb": "Paratus Energy Services AS",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2024-09-12",
+        "usd": 0.22,
+        "melding_id": "627348"
+      },
+      {
+        "ex_dato": "2024-12-03",
+        "usd": 0.22,
+        "melding_id": "633683"
+      },
+      {
+        "ex_dato": "2025-03-11",
+        "usd": 0.22,
+        "melding_id": "640878"
+      },
+      {
+        "ex_dato": "2025-06-03",
+        "belop": 2.23,
+        "melding_id": "648184"
+      },
+      {
+        "ex_dato": "2025-09-02",
+        "belop": 2.23,
+        "melding_id": "654460"
+      },
+      {
+        "ex_dato": "2025-12-02",
+        "belop": 2.25,
+        "melding_id": "661023"
+      }
+    ]
   },
   {
     "ticker": "ACR",
@@ -2252,7 +2448,15 @@
     "beskrivelse_fakta_sprak": "en",
     "ask_egnet": true,
     "inkorporeringsland": "Norge",
-    "navn_dnb": "Stainless Tankers AS"
+    "navn_dnb": "Stainless Tankers AS",
+    "utbyttevaluta": "USD",
+    "belop_fra_melding": [
+      {
+        "ex_dato": "2025-05-12",
+        "usd": 0.5,
+        "melding_id": "645966"
+      }
+    ]
   },
   {
     "ticker": "IWS",
@@ -2273,7 +2477,8 @@
     "bors": "Euronext Growth Oslo",
     "beskrivelse": "NorAm Drilling leier ut landbaserte borerigger til olje- og gasselskaper i Permian-bassenget i Texas, det største oljeproduserende området i Nord-Amerika. Riggene er AC-drevne og oppgradert med gangsystem, slik at de kan flytte seg mellom brønnene på samme borested uten å rigges ned. De er bygget for lange horisontale brønner. Kundene er produsenter som borer i Permian, og i 2026 var det ifølge selskapet særlig de private produsentene som sto bak økningen i riggtallet. Kontraktene er korte, noen gjelder bare ett borested om gangen, og ordreboken dekker bare noen måneder fram.\n\nSelskapet ble stiftet i Oslo i 2007 og har tidligere boret i Louisiana, New Mexico og Oklahoma før hele flåten ble samlet i Permian. Aksjen ble flyttet fra Euronext NOTC til Euronext Growth Oslo i oktober 2022, samtidig med en emisjon. Største aksjonær er Geveran Trading, som kontrolleres indirekte av truster John Fredriksen har opprettet for familien sin. Selskapet er et norsk aksjeselskap, men inntektene er i dollar og utdelingene vedtas i dollar. Aksjonærer i VPS får dem i kroner, så kronebeløpet avhenger også av valutakursen.\n\nNorAm har ingen rentebærende gjeld og har som strategi å dele ut all overskuddslikviditet. Styret vedtar en utdeling hver måned, og størrelsen settes etter den frie kontantstrømmen måneden før. Formelt tas pengene fra en konto med overkurs aksjonærene tidligere har skutt inn. Uten avdrag å betale følger utdelingen riggaktiviteten tett. Da riggtallet i Permian falt i 2025 og en del av flåten sto uten kontrakt, var utdelingen per aksje lavere enn i årene etter noteringen. I februar 2026 fikk de ledige riggene kontrakt, fra mars var hele flåten under kontrakt for første gang siden 2023, og utdelingen ble hevet flere ganger utover året.",
     "ask_egnet": true,
-    "inkorporeringsland": "Norge"
+    "inkorporeringsland": "Norge",
+    "utbyttevaluta": "USD"
   },
   {
     "ticker": "OTL",

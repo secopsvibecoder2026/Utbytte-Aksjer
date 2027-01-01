@@ -4387,6 +4387,80 @@ class TestHullaar(unittest.TestCase):
                                                "2023-04-27T06:00:00Z"))
 
 
+class TestDollarutbytte(unittest.TestCase):
+    """Yahoo viser dollarutbytte med dagens kurs. Siden skal vise kursen fra ex-dagen.
+
+    Beløpene er Yahoos egne 01.01.2027, da kursen var 10,0373.
+    """
+    KURS = {"2025-12-08": 10.1, "2026-03-13": 9.7, "2026-06-05": 9.55,
+            "2026-09-16": 9.3, "2026-12-08": 9.9, "2026-12-31": 10.0156}
+    FRO = {"2026-03-16": 10.338419, "2026-06-05": 15.557815, "2026-09-17": 34.227196,
+           "2026-12-08": 23.888774}
+
+    def serie(self, verdier):
+        import pandas as pd
+        idx = pd.DatetimeIndex([pd.Timestamp(d) for d in verdier]).tz_localize("Europe/Oslo")
+        return pd.Series(list(verdier.values()), index=idx, dtype="float64")
+
+    def test_kursen_leses_ut_av_serien(self):
+        self.assertAlmostEqual(fs.yahoo_dollarkurs(list(self.FRO.values()), 10.0156), 10.0373, 4)
+
+    def test_utbyttet_regnes_om_med_kursen_paa_ex_datoen(self):
+        serie, antall = fs.regn_om_dollarutbytte(self.serie(self.FRO), self.KURS)
+        self.assertEqual(antall, 4)
+        # 16. mars er en mandag uten kurs i tabellen: kursen fra fredagen før.
+        self.assertEqual([round(x, 4) for x in serie],
+                         [round(1.03 * 9.7, 4), round(1.55 * 9.55, 4),
+                          round(3.41 * 9.3, 4), round(2.38 * 9.9, 4)])
+
+    def test_kroneutbytte_roeres_ikke(self):
+        # Melhus Sparebank: justert for emisjon, og går opp i en tilfeldig kurs.
+        s = self.serie(self.FRO)
+        self.assertEqual(fs.regn_om_dollarutbytte(s, self.KURS, None)[1], 0)
+        # 1,00, 2,00 og 3,00 kr går alltid opp når kursen er nær ti.
+        runde = self.serie({"2024-05-02": 1.0, "2025-05-02": 2.0, "2026-05-02": 3.0})
+        self.assertEqual(fs.regn_om_dollarutbytte(runde, self.KURS)[1], 0)
+
+    def test_kroner_fra_da_staar_selv_om_to_gamle_er_regnet_om(self):
+        # Equinor: to av mange beløp er regnet om, resten er selskapets kronebeløp.
+        s = self.serie({"2023-01-09": 9.03357, "2023-05-11": 1.806714, "2024-05-15": 7.52581,
+                        "2024-08-15": 7.37262, "2025-05-15": 3.72814, "2026-05-15": 3.68823})
+        self.assertEqual(fs.regn_om_dollarutbytte(s, self.KURS)[1], 0)
+
+    def test_uten_kurser_staar_yahoos_beloep(self):
+        s = self.serie(self.FRO)
+        self.assertIs(fs.regn_om_dollarutbytte(s, {})[0], s)
+
+    def test_dollarbeloep_lest_av_for_haand(self):
+        s = self.serie({"2026-09-01": 2.794, "2026-12-08": 3.613428})
+        ut, antall = fs.regn_om_dollarutbytte(
+            s, self.KURS, "USD", [{"ex_dato": "2026-12-08", "usd": 0.36}])
+        self.assertEqual((antall, round(ut.iloc[0], 4), round(ut.iloc[1], 4)), (1, 2.794, 3.564))
+
+    def test_selskapets_kronebeloep_vinner(self):
+        s = self.serie({"2022-05-24": 1.8, "2022-11-14": 0.01})
+        ut, k = fs.bruk_belop_fra_melding(
+            s, [{"ex_dato": "2022-11-14", "belop": 0.5, "melding_id": "575268"}])
+        self.assertEqual(round(float(ut.sum()), 2), 2.3)
+        self.assertEqual(k[0]["melding_id"], "575268")
+
+    def test_norges_banks_csv(self):
+        csv = ("\ufeffFREQ;TIME_PERIOD;OBS_VALUE\nB;2026-12-30;10,0011\nB;2026-12-31;10,0156\n")
+        self.assertEqual(fs._parse_norges_bank(csv), {"2026-12-30": 10.0011, "2026-12-31": 10.0156})
+        self.assertEqual(fs._parse_norges_bank("<html>feil</html>"), {})
+
+    def test_bare_oppgitte_dollarselskaper(self):
+        self.assertEqual(fs.UTBYTTEVALUTA.get("FRO"), "USD")
+        for t in ("DNB", "MELG", "VAR", "SUBC", "HUNT", "YAR"):
+            self.assertNotIn(t, fs.UTBYTTEVALUTA)
+
+    def test_fotnoten_sier_det(self):
+        self.assertIn("Norges Banks kurs på ex-datoen", fs.supplert_fotnote({"utbytte_omregnet": 4}))
+        rad = {"utbytte_korrigert": [{"ex_dato": f"2026-0{i}-01"} for i in range(1, 8)]}
+        self.assertEqual(fs.supplert_fotnote(rad),
+                         "For 7 av utbetalingene brukes kronebeløpet selskapet meldte til Oslo Børs.")
+
+
 class TestNokOmregning(unittest.TestCase):
     """Kronebeløpet selskapet selv fastsetter, der Yahoo har et foreløpig beløp.
 
@@ -4452,7 +4526,7 @@ class TestNokOmregning(unittest.TestCase):
         a = {"utbytte_korrigert": [{"ex_dato": "2023-01-09", "yahoo": 8.42, "belop": 9.02}]}
         tekst = fs.supplert_fotnote(a)
         self.assertIn("kronebeløpet selskapet meldte til Oslo Børs", tekst)
-        self.assertIn("foreløpig beløp", tekst)
+        self.assertIn("et annet beløp", tekst)
         self.assertNotIn("mangler i Yahoos", tekst)
 
 

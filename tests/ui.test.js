@@ -517,7 +517,8 @@ test('supplertFotnote: nevner kronebeløp hentet fra selskapets melding (EQNR 20
   const t = supplertFotnote({ utbytte_korrigert: [
     { ex_dato: '2023-05-11', yahoo: 8.42, belop: 9.58 }, { ex_dato: '2023-01-09', yahoo: 8.42, belop: 9.02 }] });
   assert.match(t, /^For utbetalingene med ex-dato 9\. jan.* og 11\. mai/);
-  assert.match(t, /Yahoo hadde et foreløpig beløp\.$/);
+  assert.match(t, /Yahoo har et annet beløp\.$/);
+  assert.match(supplertFotnote({ utbytte_omregnet: 4 }), /Norges Banks kurs på ex-datoen\.$/);
   assert.doesNotMatch(t, /mangler i Yahoos/);
 });
 

@@ -57,13 +57,18 @@ TEKSTER = {
         ("The payment with ex-dividend date {datoer} is missing from Yahoo's dividend series and is taken from "
          "the company's notice to Oslo Børs."),
     ("For utbetalingene med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo Børs. Yahoo "
-     "hadde et foreløpig beløp."):
+     "har et annet beløp."):
         ("For the payments with ex-dividend dates {datoer} we use the kroner amount the company announced to "
-         "Oslo Børs. Yahoo had a provisional amount."),
-    ("For utbetalingen med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo Børs. Yahoo hadde "
-     "et foreløpig beløp."):
+         "Oslo Børs. Yahoo has a different amount."),
+    ("For utbetalingen med ex-dato {datoer} brukes kronebeløpet selskapet meldte til Oslo Børs. Yahoo har "
+     "et annet beløp."):
         ("For the payment with ex-dividend date {datoer} we use the kroner amount the company announced to Oslo "
-         "Børs. Yahoo had a provisional amount."),
+         "Børs. Yahoo has a different amount."),
+    "For {antall} av utbetalingene brukes kronebeløpet selskapet meldte til Oslo Børs.":
+        "For {antall} of the payments we use the kroner amount the company announced to Oslo Børs.",
+    "Utbytte selskapet har oppgitt i dollar, er regnet om til kroner med Norges Banks kurs på ex-datoen.":
+        "Dividends the company declared in US dollars are converted to kroner at the Norges Bank rate on the "
+        "ex-dividend date.",
     "Siste 12 mnd": "Last 12 months",
     'Snitt <span class="nowrap">{fra}–{til}</span>': 'Average <span class="nowrap">{fra}–{til}</span>',
     "<tr><td>{periode_tekst}</td><td>{belop} kr</td><td>{y}</td></tr>":
