@@ -581,6 +581,14 @@ function initFire() {
 // modalen for alle aksjer i de sektorene.
 const ARTIKLER = [
   {
+    slug: '/artikler/beste-utbytteaksjer-2027/',
+    tittel: 'Beste utbytteaksjer 2027: hva tallene for Oslo Børs viser',
+    ingress: 'Høyest yield, lengst rekke og jevnest vekst gir tre ulike lister over norske utbytteaksjer, og ingen selskaper står på alle tre. Tallene er fra inngangen til 2027.',
+    meta: '1. januar 2027 · 8 min',
+    tags: ['Guide', 'Oslo Børs'],
+    sektorer: [],
+  },
+  {
     slug: '/artikler/euronext-growth-ask/',
     tittel: 'Euronext Growth på ASK fra 2027: dette endrer seg',
     ingress: 'Fra 2027 kan aksjer og egenkapitalbevis på Euronext Growth stå på aksjesparekonto. Det du allerede eier på vanlig konto, må selges og kjøpes på nytt. Her er kravene, aksjene det gjelder, og hva byttet koster.',
@@ -610,14 +618,6 @@ const ARTIKLER = [
     ingress: 'Etter rentefradrag og aksjeskatt er marginen typisk under ett prosentpoeng — og utbytteaksjer utenfor ASK kommer dårligst ut.',
     meta: '12. september 2026 · 12 min',
     tags: ['Guide', 'Skatt'],
-    sektorer: [],
-  },
-  {
-    slug: '/artikler/beste-utbytteaksjer-2026/',
-    tittel: 'Beste utbytteaksjer 2026 — en gjennomgang av Oslo Børs',
-    ingress: 'Fire av de ti høyeste direkteavkastningene deler ut mer enn de tjener, og bare to har betalt utbytte i over ti år.',
-    meta: '30. august 2026 · 13 min',
-    tags: ['Guide', 'Oslo Børs'],
     sektorer: [],
   },
   {

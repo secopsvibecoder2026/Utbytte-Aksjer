@@ -5867,6 +5867,8 @@ class TestArtikkelKontrollert(unittest.TestCase):
             if not os.path.isfile(sti):
                 continue
             t = open(sti, encoding="utf-8").read()
+            if 'http-equiv="refresh"' in t:   # fjorårets utgave videresender
+                continue
             dm = _re.search(r'"dateModified":\s*"(\d{4}-\d\d-\d\d)"', t)
             self.assertIsNotNone(dm, f"{slug} mangler dateModified")
             linje = _re.search(r'class="sist-kontrollert[^"]*">.*?<time datetime="([\d-]+)"', t, _re.S)
@@ -7277,6 +7279,8 @@ class TestSidetopp(unittest.TestCase):
             if gammel:
                 self.assertIn('class="brodsmule"', gammel.group(0), f"{rel}: gammel brødsmule")
             syn = self._brodsmule_synlig(side)
+            if 'http-equiv="refresh"' in side:
+                continue
             if rel in self.MED_BRODSMULE or rel.startswith("artikler/"):
                 self.assertIsNotNone(syn, f"{rel} mangler brødsmule")
             if syn is None:
