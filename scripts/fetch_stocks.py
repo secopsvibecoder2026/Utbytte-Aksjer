@@ -3455,6 +3455,25 @@ def vist_over_betalt(a):
 KUTT_MED_EN_MANGLENDE = 0.9
 
 
+def referanseaar(siste_ex, i_dag):
+    """Året årsraten måles mot: det siste hele året FØR utbetalingene som gjelder nå.
+
+    Vanligvis er det i fjor. I januar har nesten ingen betalt for det nye året,
+    og «i fjor» er da selve vinduet tallet skal måles mot. 1. januar 2027 var
+    det betalte derfor likt referansen for 23 aksjer, reglene for engangsutbytte
+    slo ikke inn, og raten hoppet: Kongsberg 2,20 → 5,70 kr med særutbyttet
+    inne, BEWI 0 → 1,15 og Frontline 75,97 → 95,41. Ligger siste utbetaling i
+    fjor, måles den mot året før. Aksjene skifter da én og én når de betaler.
+    """
+    return i_dag.year - (2 if siste_ex and siste_ex.year == i_dag.year - 1 else 1)
+
+
+def rate_uten_yahoo(ref, runde_sum, antall, frekvens):
+    """Årsraten når Yahoo ikke oppgir noen: det betalte ved fullt vindu, ellers `ref`."""
+    forventet = {"Årlig": 1, **UTBETALINGER_PR_AAR}.get(frekvens)
+    return runde_sum if forventet and antall >= forventet and runde_sum > 0 else ref
+
+
 def velg_arsrate(fjor_sum, trailing_sum, trailing_antall, frekvens):
     """Årsraten vakten skal bruke når Yahoos rate avviker ≥ 50 % fra fjoråret.
 
@@ -4083,7 +4102,12 @@ def betalt_kan_bli_arsrate(a, i_dag=None, min_avvik=BETALT_MIN_AVVIK):
     # beløpene for samme ex-dato, så ingen annen aksje berøres.
     utland = a.get("annonsert_utland") or {}
     erklart_utenlands = bool(utland.get("belop")) and utland.get("ex") == a.get("annonsert_ex")
+    #
+    # En uregelmessig betaler har ingen ny rate å kunngjøre. Raten er det som er
+    # betalt, og det kunngjorte kommer med på ex-dagen. Hunters 1,50 kr ble
+    # vedtatt 31.12.2026 med ex-dato 5. januar, og raten falt til 0,30.
     if (a.get("annonsert_utbytte") and (a.get("annonsert_ex") or "") >= i_dag.isoformat()
+            and frekvens != "Uregelmessig"
             and not a.get("ex_forbehold")
             and not _i_vinduet(a, a.get("annonsert_ex"))
             and not erklart_utenlands):
@@ -4134,7 +4158,9 @@ def gjenopptatt_etter_pause(a, i_dag=None):
     noe å gjenoppta.
     """
     i_dag = i_dag or datetime.date.today()
-    fjor = i_dag.year - 1
+    datoer = [x.get("ex_dato") or "" for x in a.get("utbytte_12m_liste") or []]
+    siste = max(datoer, default="")
+    fjor = referanseaar(datetime.date.fromisoformat(siste) if siste else None, i_dag)
     per_ar = a.get("utbytte_per_ar") or {}
     forste = a.get("utbytte_forste_ar")
     if not isinstance(per_ar, dict) or not forste or forste >= fjor:
@@ -4846,7 +4872,7 @@ def hent_aksje(meta):
         # eller ved periodeveksling (f.eks. H2 forrige år + Q1 inneværende år)
         # summerer trailing 12 mnd betalinger fra ulike perioder og gir for høy verdi.
         today = datetime.datetime.today()
-        last_complete_year = today.year - 1
+        last_complete_year = today.year - 1  # settes under, se referanseaar()
 
         # Utbetalinger Oslo Børs har meldt ex-dato for, men som Yahoo mangler.
         # Først, så alle tallene under bygger på den samme serien. Se
@@ -4881,6 +4907,7 @@ def hent_aksje(meta):
                       f"(selskapets kronebeløp, NewsWeb {k['melding_id']})")
 
         if not dividends.empty:
+            last_complete_year = referanseaar(dividends.index[-1].date(), today.date())
             tz = dividends.index.tz
             y_start = datetime.datetime(last_complete_year, 1, 1, tzinfo=tz) if tz else datetime.datetime(last_complete_year, 1, 1)
             y_end   = datetime.datetime(last_complete_year, 12, 31, tzinfo=tz) if tz else datetime.datetime(last_complete_year, 12, 31)
@@ -4938,7 +4965,10 @@ def hent_aksje(meta):
                 print(f"    Advarsel: Yahoo dividendRate={raw_div_rate:.2f} avviker {avvik*100:.0f}% fra ref={ref:.2f}. Bruker {valgt:.2f} ({kilde}).")
                 raw_div_rate = valgt
         elif ref > 0 and raw_div_rate == 0:
-            raw_div_rate = ref
+            # Yahoo svarer av og til uten rate (DNB, TEL, MOWI og EQNR 1.1.2027).
+            # Et fullt vindu er det ferskeste vi vet; ellers referansen.
+            raw_div_rate = rate_uten_yahoo(
+                ref, runde_sum, len(runde), FREKVENS_OVERSTYRT.get(ticker) or frekvens_label(len(runde)))
 
         # Yahoo Finance returnerer av og til dividendRate som yield-prosent
         # (f.eks. 13.93) i stedet for absolutt beløp per aksje (f.eks. 7.10 NOK).
