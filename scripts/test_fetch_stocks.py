@@ -1986,6 +1986,37 @@ class TestHunterJacktel(unittest.TestCase):
             self.assertIn("DHT Puma", tekst)
 
 
+class TestRekkenSierHvilkeAar(unittest.TestCase):
+    """Tallkontrollen 28.12.2026: «aldri gått ned» leste som hele rekken, og 100 % er ikke mer enn 100 %."""
+
+    def _a(self, belop, **k):
+        iaar = datetime.date.today().year
+        aar = range(iaar - len(belop), iaar)
+        return {"ticker": "LSG", "navn": "Lerøy Seafood Group ASA", "frekvens": "Kvartalsvis",
+                "utbytteaar": list(range(2003, iaar)), "ar_med_utbytte": iaar - 2003,
+                "historiske_utbytter": [{"ar": y, "utbytte": b, "yield": 5.0} for y, b in zip(aar, belop)],
+                "utbytte_per_ar": {str(y): b for y, b in zip(aar, belop)}, "utbytte_forste_ar": 2003, **k}
+
+    def test_aarene_staar_i_setningen(self):
+        from fetch_stocks import _lag_utbytterekken
+        iaar = datetime.date.today().year
+        for belop, fast in (([2.5, 2.5, 2.5, 3.0], "gikk utbyttet ikke ned"),
+                            ([3.0, 2.0, 2.5, 3.0], "gikk utbyttet ned ett enkelt år"),
+                            ([3.0, 2.0, 2.5, 2.0], "er satt ned to ganger")):
+            html_ = _lag_utbytterekken(self._a(belop))
+            self.assertIn(fast, html_)
+            self.assertIn(f"ra {iaar - 4} til {iaar - 1}", html_)
+            self.assertNotIn("vi har tall for", html_)
+
+    def test_hundre_prosent_er_ikke_mer_enn_overskuddet(self):
+        from fetch_stocks import _lag_nedtur_test, _selskapsrisikoer, _lag_investor_vurdering
+        for payout, mer in ((100.0, False), (100.4, False), (101.0, True)):
+            a = self._a([0.3, 0.3, 0.3, 0.3], payout_ratio=payout, utbytte_yield=3.0, sektor="Industri")
+            tekst = " ".join([_lag_nedtur_test(a), " ".join(map(str, _selskapsrisikoer(a))),
+                              _lag_investor_vurdering(a, {"Industri": 3.0})])
+            self.assertEqual("deler ut mer enn" in tekst or "deler i dag ut mer enn" in tekst, mer, payout)
+
+
 class TestBetalingsdatoVps(unittest.TestCase):
     """Aksjer på Oslo Børs (VPS) betales senere enn hoveddatoen hos noen selskaper.
 

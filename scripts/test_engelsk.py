@@ -1077,7 +1077,7 @@ class TestAksjetekster(unittest.TestCase):
             aar = fs._lag_utbetalingsaar(a, en.EN)
         self.assertIn("years in a row", rekke)
         self.assertIn("the financial crisis of 2008", rekke)
-        self.assertIn("never fallen from one year to the next", rekke)
+        self.assertIn("did not fall from one year to the next", rekke)
         self.assertIn("Test ASA pays out twice a year", aar)
         self.assertIn("May and November", aar)
         self.assertIn("NOK 2.00 per share each time", aar)

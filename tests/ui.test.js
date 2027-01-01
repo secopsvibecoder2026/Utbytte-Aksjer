@@ -141,10 +141,8 @@ test('beregnYtdInntekt returnerer 0 for tom beholdning', () => {
 });
 
 test('beregnYtdInntekt inkluderer betaling som har passert i år', () => {
-  const idag = new Date();
-  const forrigeManed = new Date(idag);
-  forrigeManed.setMonth(idag.getMonth() - 1);
-  const datoStr = forrigeManed.toISOString().slice(0, 10);
+  // 1. januar i år. «For en måned siden» falt i fjor hver januar.
+  const datoStr = `${new Date().getFullYear()}-01-01`;
   const beholdning = [{
     antall: 100,
     siste_utbytte: 5,
