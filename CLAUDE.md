@@ -5270,17 +5270,12 @@ This section documents recurring patterns where Yahoo Finance returns incorrect 
 
 **Affected stocks:** WAWI (canonical example), potentially other mixed NOK/USD payers.
 
-### 2. Stale USD/NOK exchange rate in dividend history
+### 2. Dollar dividends are shown at today's rate (corrected 2027-01-01)
 
-**Symptom:** Historical dividends stored in NOK show inflated/deflated amounts compared to what investors actually received in real-time.
-
-**Root cause:** Yahoo Finance stores dividends for Oslo Børs stocks (`.OL` tickers) in NOK, converting USD-denominated dividends at the exchange rate at the time of payment. When the exchange rate changes significantly (e.g. USD weakens from 10.5 to 12.5 NOK/USD), the stored NOK values become stale. A dividend of 1.01 USD paid when USDNOK=9.45 is stored as 9.54 NOK, but at current USDNOK=12.5 it should be 12.63 NOK.
-
-**How to detect:** `valuta` field may show "USD" even for `.OL` tickers (Yahoo uses corporate reporting currency). The discrepancy is visible by comparing displayed yield vs. Nordnet.
-
-**Affected stocks:** WAWI, GOGL (USD), FLNG (USD), COOL (USD) — all companies that declare dividends in USD but trade on Oslo Børs in NOK.
-
-**Note:** `valuta=USD` in our data for `.OL` stocks means the company reports in USD, not that prices or dividends are displayed in USD. Prices are always in NOK for `.OL` tickers.
+**Root cause.** For many companies that declare in dollars, Yahoo multiplies the
+whole dividend history by *today's* USD/NOK rate. This file said the opposite
+until 1 January 2027. Fixed by `regn_om_dollarutbytte()`, see «Dollar dividends at
+the rate of the ex-date (2027-01-01)» at the end.
 
 ### 2b. Frequency derived from a disturbed dividend series
 
@@ -9339,3 +9334,31 @@ before midnight, «ref=5.70 (2026-total)» after.
   `ui.test.js` also failed only in January («en måned siden» was last year).
 
 Tests: `TestArsratenOverNyttaar` (5).
+
+## Dollar dividends at the rate of the ex-date (2027-01-01)
+
+Every Frontline payment since 2001 stood in Yahoo's series as the dollar amount
+times 10,0373, the rate on 1 January 2027, and moved with the currency every day.
+BW LPG's 0,67 dollars from June 2026 read 6,73 kr; the company paid 6,20.
+
+- **`utbyttevaluta` in `tickers.json`** names the currency the company itself
+  declares in, read from its notices (28 in USD, and ELO, BAKKA, PUBLI, SWON).
+  Set it on a new stock that does not declare in kroner.
+- **`regn_om_dollarutbytte()`** runs first in `hent_aksje()`, for USD only.
+  `yahoo_dollarkurs()` reads Yahoo's rate out of the series: the one that turns the
+  amounts into round dollar amounts. Each is then multiplied by Norges Bank's rate on
+  the ex-date (`hent_norges_bank_usd()`, one request per run, no key). If Norges
+  Bank does not answer, Yahoo's amounts stand for that run.
+- **The pattern alone is not proof.** Kroner amounts adjusted for a rights issue
+  (DNB, Melhus) fit some rate by chance, and so do three old Equinor payments.
+  Hence the field, and at least half of the last six years must fit.
+- **`belop_fra_melding`** holds amounts read by hand from the notice: `belop` in
+  kroner (BWLPG, WAWI, PLSV, AHTS, and Bouvet's 0,50 kr from November 2022, which is
+  0,01 at Yahoo), or `usd` where only one payment of many is at today's rate (KCC,
+  ODL, MPCC, STST).
+- The kroner amount the holder received can differ by a couple of percent, since
+  companies convert on their own day. The «Faktisk betalt» box and `/metode/` say so.
+- `tallkontroll.py` converts the same way (`med_dollarkurs()`).
+
+Simulated on all 155: 18 stocks move, 2026 by 3 to 7 percent down. Tests:
+`TestDollarutbytte` (10).

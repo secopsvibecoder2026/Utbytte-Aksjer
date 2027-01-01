@@ -215,6 +215,7 @@
       <thead><tr><th>Kilde</th><th>Hva vi henter</th></tr></thead>
       <tbody>
         <tr><td>Yahoo Finance</td><td>Kurs, kurshistorikk, utbyttehistorikk (beløp og ex-dato for hver utbetaling), årsrate, markedsverdi, P/E og resultat per aksje.</td></tr>
+        <tr><td>Norges Bank</td><td>Dollarkursen på ex-datoen, for selskaper som oppgir utbyttet i dollar. Yahoo regner hele historikken om med dagens kurs.</td></tr>
         <tr><td>Euronext</td><td>Lista over noterte aksjer med ISIN og markedsplass. Brukes til å oppdage avnoteringer, kontrollere hjemland og børs, og som reserve for kursen når Yahoo ikke svarer.</td></tr>
         <tr><td>NewsWeb (Oslo Børs)</td><td>Selskapenes egne meldinger: ex-dato, betalingsdato, beløp og valuta, om utbyttet er foreslått eller vedtatt, om det er ekstraordinært eller tilbakebetaling av innbetalt kapital, og datoen for neste kvartalsrapport. Utbetalinger Yahoo mangler, fylles inn herfra når beløpet står i kroner.</td></tr>
         <tr><td>DNB Markets</td><td>Utbyttekalenderen deres er en ekstra kilde til kommende ex-datoer. Beløpet brukes bare når meldingen til Oslo Børs bekrefter det i kroner.</td></tr>
@@ -260,7 +261,7 @@
 
     <h2 id="begrensninger">Kjente begrensninger</h2>
     <ul>
-      <li><strong>Yahoo Finance har feil.</strong> Årsraten kan være satt sammen av utbetalinger fra ulike perioder, og kronebeløp for utbytte vedtatt i dollar kan være foreløpige. Reglene over fanger mye, men ikke alt.</li>
+      <li><strong>Yahoo Finance har feil.</strong> Årsraten kan være satt sammen av utbetalinger fra ulike perioder, og når utbyttet er oppgitt i dollar, kan kronebeløpet du fikk, avvike litt fra det som står her. Reglene over fanger mye, men ikke alt.</li>
       <li><strong>Engangsutbytter er ikke alltid merket.</strong> Kaller ikke selskapet selv et utbytte ekstraordinært i meldingen, kan det telles med i årsraten.</li>
       <li><strong>Valuta.</strong> Mange selskaper vedtar utbyttet i dollar. Kronebeløpet fastsettes først etter eierregisterdatoen, og kalenderen viser beløpet i valutaen selskapet har meldt.</li>
       <li><strong>Historikken er kort for nye selskaper,</strong> og NewsWeb sitt arkiv går bare et drøyt år tilbake for de fleste meldinger.</li>
