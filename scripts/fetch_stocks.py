@@ -13240,21 +13240,40 @@ def _sitemap_side(root_dir, loc):
     return os.path.join(root_dir, sti, "index.html") if sti else os.path.join(root_dir, "index.html")
 
 
+def sitemap_innhold(side):
+    """Det leseren kom for: tittel, beskrivelse og teksten i <main>.
+
+    Menyen, bunnteksten, stilene og skriptene står på alle sidene. Regnet av hele
+    filen flyttet en ny menylenke datoen på alle 680 (desember 2026), og da sier
+    datoen ingenting.
+    """
+    hode = re.findall(r"<title>.*?</title>|<meta name=\"description\"[^>]*>", side, re.S)
+    main = re.search(r"<main\b.*</main>", side, re.S)
+    kropp = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", " ", main.group(0) if main else side, flags=re.S)
+    return re.sub(r"\s+", " ", " ".join(hode) + " " + re.sub(r"<[^>]+>", " ", kropp)).strip()
+
+
 def sitemap_lastmod(locs, root_dir, today, lagret):
     """{loc: {"sha", "dato"}}: datoen flyttes til today bare når sidens innhold er endret.
 
-    En side som ikke finnes (eller ikke kan leses) får today, slik som før.
+    En side som ikke finnes (eller ikke kan leses) får today, slik som før. En
+    lagret sha av hele filen, slik de var til 01.01.2027, godtas også: ellers
+    ville overgangen flyttet datoen på alle sidene.
     """
     import hashlib
+
+    def _sha(b):
+        return hashlib.sha256(b).hexdigest()[:16]
     ut = {}
     for loc in locs:
         try:
             with open(_sitemap_side(root_dir, loc), "rb") as f:
-                sha = hashlib.sha256(f.read()).hexdigest()[:16]
+                raa = f.read()
+            sha = _sha(sitemap_innhold(raa.decode("utf-8", "replace")).encode("utf-8"))
         except OSError:
-            sha = None
+            sha, raa = None, b""
         gml = lagret.get(loc) if isinstance(lagret, dict) else None
-        if sha and isinstance(gml, dict) and gml.get("sha") == sha and gml.get("dato"):
+        if sha and isinstance(gml, dict) and gml.get("sha") in (sha, _sha(raa)) and gml.get("dato"):
             ut[loc] = {"sha": sha, "dato": gml["dato"]}
         else:
             ut[loc] = {"sha": sha, "dato": today}

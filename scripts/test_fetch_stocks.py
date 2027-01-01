@@ -4926,6 +4926,28 @@ class TestSitemapLastmod(unittest.TestCase):
         self.assertEqual(andre["https://exday.no/faq/"]["dato"], "2026-10-26")
         self.assertEqual(andre["https://exday.no/"]["dato"], "2026-10-01")
 
+    SIDE = ('<title>FAQ</title><meta name="description" content="Svar"/><nav>{meny}</nav>'
+            '<main class="{kl}"><p>{tekst}</p></main><footer>{meny}</footer>')
+
+    def test_menyen_flytter_ikke_datoen(self):
+        L = ["https://exday.no/faq/"]
+        self._skriv("faq/index.html", self.SIDE.format(meny="Aksjer", kl="a", tekst="Svar"))
+        forste = fs.sitemap_lastmod(L, self.rot, "2026-10-01", {})
+        self._skriv("faq/index.html", self.SIDE.format(meny="Aksjer, Verktøy", kl="b", tekst="Svar"))
+        andre = fs.sitemap_lastmod(L, self.rot, "2026-12-24", forste)
+        self.assertEqual(andre[L[0]]["dato"], "2026-10-01")
+        self._skriv("faq/index.html", self.SIDE.format(meny="Aksjer", kl="b", tekst="Nytt svar"))
+        self.assertEqual(fs.sitemap_lastmod(L, self.rot, "2026-12-25", andre)[L[0]]["dato"], "2026-12-25")
+
+    def test_overgangen_fra_sha_av_hele_filen(self):
+        import hashlib
+        side = self.SIDE.format(meny="Aksjer", kl="a", tekst="Svar")
+        self._skriv("faq/index.html", side)
+        gml = {"https://exday.no/faq/": {"sha": hashlib.sha256(side.encode()).hexdigest()[:16],
+                                         "dato": "2026-09-14"}}
+        ut = fs.sitemap_lastmod(["https://exday.no/faq/"], self.rot, "2027-01-01", gml)
+        self.assertEqual(ut["https://exday.no/faq/"]["dato"], "2026-09-14")
+
     def test_manglende_side_og_tom_lagring_gir_dagens_dato(self):
         ut = fs.sitemap_lastmod(["https://exday.no/finnes-ikke/"], self.rot, "2026-10-26", None)
         self.assertEqual(ut["https://exday.no/finnes-ikke/"]["dato"], "2026-10-26")

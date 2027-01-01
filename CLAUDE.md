@@ -6,6 +6,20 @@ This is a Progressive Web App (PWA) for tracking Norwegian dividend-paying stock
 
 ---
 
+## Pause on visible changes while Google updates (from 2027-01-01)
+
+Google's January 2027 core update is rolling out, and December had many changes. The
+owner: «Vi må ikke ødelegge for oss selv med å endre for mye på kort tid om det er
+noe Google reagerer på». **Until one week after the update is finished** (check
+https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history):
+
+- no new page types, no change of titles, descriptions, H1 or URLs, and no change of
+  the template that moves many pages at once;
+- allowed: data, error fixes, new report summaries, events and delistings, and the
+  yearly edition «Beste utbytteaksjer 2027».
+
+Remove this section when the pause is over.
+
 ## Project Color Palette
 
 **IMPORTANT: This project uses green as its primary brand color — NOT the Arctic organization colors.**
@@ -9392,3 +9406,11 @@ now in `saerutbytte`, read from the notices.
 - `UT_MULIG` catches «the merger between …» (689366). One hit in 10 952 titles.
 
 Tests: `TestSmaating0101` (4) and `test_vedlikehold.py` (+1).
+
+## The sitemap date follows the content, not the menu (2027-01-01)
+
+`sitemap_lastmod()` hashed the whole file, so each menu change in December gave all
+680 pages a new date, and a date that always moves tells Google nothing.
+`sitemap_innhold()` now gives the hash the title, the description and the text in
+`<main>`. A stored hash of the whole file is still accepted, so the switch itself
+moved no dates. Tests: `TestSitemapLastmod` (+2).
