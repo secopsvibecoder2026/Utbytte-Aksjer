@@ -8323,7 +8323,7 @@ dividend described as unbroken streaks, counts that disagreed with each other).
   50 % did not hold: the eleven stocks with 27 years in a row span 21 to 111 %.
 - **Payout was not always right on the site** (found while checking that
   article). Fixed the same day, see «Payout is our own rate over earnings».
-- **`beste-utbytteaksjer-2026` stays Norwegian only** (owner). It gets a 2027
+- **`beste-utbytteaksjer-2026` stayed Norwegian only** (owner). It got a 2027
   edition in January with fresh figures, and that one is translated
   (`ROADMAP.md`).
 - **`/en/articles/`** (`artikler_side_en()`) lists the English articles from
@@ -9414,3 +9414,14 @@ Tests: `TestSmaating0101` (4) and `test_vedlikehold.py` (+1).
 `sitemap_innhold()` now gives the hash the title, the description and the text in
 `<main>`. A stored hash of the whole file is still accepted, so the switch itself
 moved no dates. Tests: `TestSitemapLastmod` (+2).
+
+## «Beste utbytteaksjer 2027» (2027-01-01)
+
+`/artikler/beste-utbytteaksjer-2027/` and `/en/articles/best-norwegian-dividend-stocks-2027/`
+replace the 2026 edition, whose address redirects. Every figure is from
+`data/aksjer.json` on 1 January 2027, and the callout at the top says so: they are not
+updated. Selection: `i_rangering()` with a running rate; streaks from
+`utbytterekke()`; growth from `ordinaer_per_ar()`. In January 2028: a new address and
+a redirect from this one.
+
+Article tables put the sector last, so yield and payout show at 390 px.

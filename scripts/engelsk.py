@@ -1979,6 +1979,12 @@ FASTE_SIDER = {
         "tittel": "Payout ratio: what it says about a dividend | exday.no",
         "beskr": "The payout ratio shows how much of its profit a company pays out. How to read it, what lies behind a ratio above 100%, and when it says nothing.",
         "artikkel": "What is the payout ratio, and what does it say about the dividend?"},
+    "articles/best-norwegian-dividend-stocks-2027": {
+        "nb": "/artikler/beste-utbytteaksjer-2027/", "smule": "Best Norwegian dividend stocks 2027",
+        "tittel": "Best Norwegian dividend stocks 2027 | exday.no",
+        "beskr": "The highest yield, the longest run and the steadiest growth give three different "
+                 "lists. Figures for dividend stocks on Oslo Børs at the start of 2027.",
+        "artikkel": "Best Norwegian dividend stocks 2027: what the figures for Oslo Børs show"},
     "faq": {"nb": "/faq/", "smule": "FAQ",
             "tittel": "Dividend stocks on Oslo Børs: frequently asked questions | exday.no",
             "beskr": "Answers about dividends on Oslo Børs: ex-dates, the last day to buy, payment, "

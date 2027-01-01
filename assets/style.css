@@ -1868,3 +1868,7 @@ div:has(> #us-for:not([hidden])) ~ div .us-for-note { display: block; }
    Googles egen (support.google.com/adsense/answer/10762946). Den rører bare
    plasser Google selv har merket som ikke fylt, aldri en annonse. */
 ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+
+/* «Les også» i artiklene: lenkene har ikon. `.prose ul` på hver side vant over
+   Tailwinds list-none, og punktene sto halvveis utenfor skjermen på mobil. */
+.prose ul.list-none { list-style: none; }
