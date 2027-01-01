@@ -9298,3 +9298,16 @@ disputes (689179, 689432). Both are in now, in both languages. Sector stays
 Shipping. **To follow up:** the result of the arbitration, what comes after DHT
 Puma, and the move from Euronext Expand to Oslo Børs in the first quarter
 (688532; `bors` already says Oslo Børs). Test: `TestHunterJacktel` (1).
+
+## The streak text names its years (2027-01-01)
+
+«I de årene vi har tall for har utbyttet aldri gått ned» stood on 22 stock pages
+right after «Rekken strekker seg minst tilbake til 2003». The years come from
+`utbytteaar`, but the amounts only from `historiske_utbytter`, four to five years.
+Lerøy's dividend fell from 2019 to 2020 (477835, 506673). The
+sentence now says «Fra 2023 til 2026 gikk utbyttet ikke ned …», and so do the
+other three forms, in both languages.
+
+`over_hele_overskuddet()` decides «deler ut mer enn det tjener»: the rounded payout
+must be above 100. At exactly 100 % (Cambi) the downturn test says «omtrent hele
+overskuddet». Tests: `TestRekkenSierHvilkeAar` (2).

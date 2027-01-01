@@ -6241,6 +6241,11 @@ STANDARD_RISIKOER = [
 ]
 
 
+def over_hele_overskuddet(payout):
+    """Deler selskapet ut mer enn det tjener? Ved nøyaktig 100 % gjør det ikke det."""
+    return round(payout or 0) > 100
+
+
 def _selskapsrisikoer(a, o=None):
     """Risikopunkter utledet av selskapets egne tall.
 
@@ -6268,7 +6273,7 @@ def _selskapsrisikoer(a, o=None):
     # På pause deles ingenting ut (HSPG med 104 %, 02.12.2026).
     if utdelinger_paa_pause(a):
         pass
-    elif payout >= 100:
+    elif over_hele_overskuddet(payout):
         ut.append(
             o("Payout ratio på {payout} betyr at selskapet deler ut mer enn det tjener. Det kan "
               "ikke vare uten at inntjeningen tar seg opp", payout=o.pst(payout, 0))
@@ -6630,25 +6635,30 @@ def _lag_utbytterekken(a, o=None):
     ned = rekke_nedganger(a, iaar)
     if ned:
         nedganger, noen_ned = ned
+        # Årene står i setningen. Rekken går gjerne tilbake til 2003, men kronene
+        # kjenner vi bare for de siste årene: LSG sto med «minst tilbake til 2003
+        # … aldri gått ned», og utbyttet falt fra 2019 til 2020 (28.12.2026).
+        aarene = _hele_og_aarets(a, iaar)
+        fra, til = aarene[0]["ar"], aarene[-1]["ar"]
         if nedganger == 0 and not noen_ned:
             jevnhet = (
-                o(" I de årene vi har tall for har utbyttet aldri gått ned fra ett år til det "
-                  "neste.")
+                o(" Fra {fra} til {til} gikk utbyttet ikke ned fra ett år til det neste.",
+                  fra=fra, til=til)
             )
         elif nedganger == 0:
             jevnhet = (
-                o(" I de årene vi har tall for har utbyttet aldri gått ned med mer enn 5\u00a0% fra "
-                  "ett år til det neste.")
+                o(" Fra {fra} til {til} gikk utbyttet aldri ned med mer enn 5\u00a0% fra ett år til "
+                  "det neste.", fra=fra, til=til)
             )
         elif nedganger == 1:
             jevnhet = (
-                o(" Utbyttet har gått ned ett enkelt år i perioden vi har tall for — resten av "
-                  "tiden opp eller flatt.")
+                o(" Fra {fra} til {til} gikk utbyttet ned ett enkelt år. De andre årene gikk det "
+                  "opp eller sto stille.", fra=fra, til=til)
             )
         else:
             jevnhet = (
                 o(" Lengden betyr ikke at nivået har vært jevnt: utbyttet er satt ned "
-                  "{nedganger} i perioden vi har tall for.", nedganger=o.ganger(nedganger))
+                  "{nedganger} fra {fra} til {til}.", nedganger=o.ganger(nedganger), fra=fra, til=til)
             )
 
     return (
@@ -6679,11 +6689,18 @@ def _lag_nedtur_test(a, o=None):
     # Hvor mye kan inntjeningen falle før payout treffer 100 %?
     slark = (1 - payout / 100) * 100
 
-    if payout >= 100:
+    if over_hele_overskuddet(payout):
         dom = (
             o("{navn} deler i dag ut mer enn selskapet tjener ({payout} av inntjeningen). Det "
               "kan finansieres en stund av oppsparte midler eller salg av eiendeler, men det er "
               "ikke et nivå som kan holdes år etter år uten at inntjeningen tar seg opp.",
+              navn=navn, payout=o.pst(payout, 0))
+        )
+    elif round(payout) == 100:
+        # CAMBI: 0,30 kr av 0,30 kr er like mye, ikke mer (28.12.2026).
+        dom = (
+            o("{navn} deler i dag ut omtrent hele overskuddet ({payout}). Faller inntjeningen, må "
+              "selskapet enten tære på kassen, låne, eller sette ned utbyttet.",
               navn=navn, payout=o.pst(payout, 0))
         )
     else:
@@ -7320,7 +7337,7 @@ def _lag_investor_vurdering(a, sektor_snitt, o=None):
                 + ("." if utbyttekutt(a) or aarets_nedgang(a, grense=KUTT_ANDEL)
                    else o(" og rom for utbytteøkninger fremover."))
             )
-        elif payout >= 100:
+        elif over_hele_overskuddet(payout):
             # «De fleste av overskuddskronene deles ut» sto ved 441 % (AKAST),
             # 311 % (PUBLI) og 22 andre (tallkontrollen 2026-12-07).
             vurdering_deler.append(

@@ -305,18 +305,19 @@ TEKSTER = {
     "Rekken går minst tilbake til {start} og har blant annet stått gjennom {hendelser}.":
         "The streak goes back at least to {start} and has come through {hendelser}, among other things.",
     "Rekken går minst tilbake til {start}.": "The streak goes back at least to {start}.",
-    " I de årene vi har tall for har utbyttet aldri gått ned fra ett år til det neste.":
-        " In the years we have figures for, the dividend has never fallen from one year to the next.",
-    " I de årene vi har tall for har utbyttet aldri gått ned med mer enn 5\u00a0% fra ett år til det neste.":
-        (" In the years we have figures for, the dividend has never fallen by more than 5% from one year to the "
-         "next."),
-    " Utbyttet har gått ned ett enkelt år i perioden vi har tall for — resten av tiden opp eller flatt.":
-        (" The dividend fell in a single year in the period we have figures for, and rose or held the rest of "
-         "the time."),
-    (" Lengden betyr ikke at nivået har vært jevnt: utbyttet er satt ned {nedganger} i perioden vi har tall "
-     "for."):
-        (" A long streak does not mean a steady level: the dividend has been cut {nedganger} in the period we "
-         "have figures for."),
+    " Fra {fra} til {til} gikk utbyttet ikke ned fra ett år til det neste.":
+        " From {fra} to {til} the dividend did not fall from one year to the next.",
+    " Fra {fra} til {til} gikk utbyttet aldri ned med mer enn 5\u00a0% fra ett år til det neste.":
+        " From {fra} to {til} the dividend never fell by more than 5% from one year to the next.",
+    (" Fra {fra} til {til} gikk utbyttet ned ett enkelt år. De andre årene gikk det opp eller sto "
+     "stille."):
+        " From {fra} to {til} the dividend fell in a single year. In the other years it rose or held.",
+    " Lengden betyr ikke at nivået har vært jevnt: utbyttet er satt ned {nedganger} fra {fra} til {til}.":
+        " A long streak does not mean a steady level: the dividend was cut {nedganger} from {fra} to {til}.",
+    ("{navn} deler i dag ut omtrent hele overskuddet ({payout}). Faller inntjeningen, må selskapet enten "
+     "tære på kassen, låne, eller sette ned utbyttet."):
+        ("{navn} currently pays out about all of its profit ({payout}). If earnings fall, the company must "
+         "draw on cash, borrow or cut the dividend."),
     ('<div class="rekke-seksjon"><h2>Utbytterekken til {ticker}</h2><p>{navn} har betalt utbytte {ar} år på '
      'rad. {gjennom}{jevnhet}</p><p>En lang rekke er ingen garanti, men den sier noe en enkelt yield ikke '
      'gjør: at utbyttet har vært prioritert også i år da det kostet noe å opprettholde det.</p></div>'):
